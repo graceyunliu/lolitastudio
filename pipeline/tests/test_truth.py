@@ -68,6 +68,49 @@ def set_yaml(pid, fn):
     open(f, "w", encoding="utf-8").write(yaml.safe_dump(y, allow_unicode=True, sort_keys=False))
 
 
+def satisfy_prompt_gate(lgc, pid):
+    """Give this pricing fixture current prompt provenance; the gate itself has its own tests."""
+    import knowledge_gate, videogen, yaml
+    d, p, shots, edit, takes, media = lgc.load(pid)
+    required = knowledge_gate.prompt_required_sources(d)
+    for source in required:
+        path = os.path.join(TMP, source) if source.startswith(("kb/", "pipeline/")) else os.path.join(d, source)
+        if source.endswith("/"):
+            os.makedirs(path, exist_ok=True)
+        elif not os.path.exists(path):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            open(path, "w", encoding="utf-8").write("test fixture\n")
+    provenances = {}
+    for shot in shots:
+        prompt = lgc.video_prompt(d, shot)["full"]
+        model = lgc.resolve_model(p, shot)[0]
+        start = shot.get("keeper_still") or shot.get("start_frame")
+        has_image = bool(start) and str(start).lower().endswith((".png", ".jpg", ".jpeg", ".webp"))
+        text_only = model in videogen.TEXT_ONLY or ((p.get("project") or {}).get("allow_text_to_video") and model in videogen.T2V and not has_image)
+        if text_only:
+            prompt = lgc._scene_prompt(shot, prompt)
+        provenance = {
+            "author": "test_fixture", "authored_at": "2026-12-06T00:00:00-05:00",
+            "sources_read": required, "before_sending": True,
+            "resolved_prompt_sha256": knowledge_gate.prompt_sha256(prompt),
+        }
+        shot["prompt_provenance"] = provenance
+        provenances[shot["id"]] = provenance
+        active_version = p.get("_version")
+        if active_version:
+            shot.setdefault("versions", {}).setdefault(active_version, {})["prompt_provenance"] = provenance
+    open(os.path.join(d, "shots.yaml"), "w", encoding="utf-8").write(yaml.safe_dump({"shots": shots}, allow_unicode=True, sort_keys=False))
+    review_path = os.path.join(d, "review.yaml")
+    if os.path.isfile(review_path):
+        review = yaml.safe_load(open(review_path, encoding="utf-8")) or {}
+        for version_rows in review.values():
+            if isinstance(version_rows, dict):
+                for shot_id, row in version_rows.items():
+                    if isinstance(row, dict) and shot_id in provenances:
+                        row["prompt_provenance"] = provenances[shot_id]
+        open(review_path, "w", encoding="utf-8").write(yaml.safe_dump(review, allow_unicode=True, sort_keys=False))
+
+
 def main():
     setup()
     import lgc, ui, images
@@ -310,6 +353,7 @@ def main():
     if shutil.which("node"):
         r = subprocess.run(["node", "--check", jf], capture_output=True, text=True)
         check("ui.html script parses (node --check)", r.returncode == 0, r.stderr[:300])
+    satisfy_prompt_gate(lgc, "jiuweihu3")
     system_fixes(lgc, ui, P, html)
     model_dialog(lgc, ui, P, html)
     for f in ("bin/lgc.py", "bin/images.py", "bin/ui.py", "bin/ui.html", "bin/videogen.py", "rules/models.yaml", "templates/shots.yaml",
@@ -412,6 +456,7 @@ def system_fixes(lgc, ui, P, html):
     check("shots template names no model (empty, no wan3/kling4 suggestion)", ml.split("#")[0].strip() == 'model: ""' and "wan3" not in ml and "kling4" not in ml, ml)
 
     # ---- 11. Dreamina cost: credits, never $0. A stand-in dreamina-canvas (signed in, nothing else) under a temp HOME.
+    satisfy_prompt_gate(lgc, "jiuweihu3")
     home = os.path.join(TMP, "home")
     os.makedirs(os.path.join(home, ".local", "bin"), exist_ok=True)
     fake = os.path.join(home, ".local", "bin", "dreamina-canvas")
@@ -424,14 +469,14 @@ def system_fixes(lgc, ui, P, html):
     jf = os.path.join(P, "jiuweihu3", "jobs.jsonl")
     jobs_before = open(jf, encoding="utf-8").read() if os.path.exists(jf) else ""   # the real project has real jobs since 21:12
     try:
-        check("Dreamina rate from models.yaml: Seedance 2.0 Pro 17 credits/s at $0.0033", V.dreamina_rate({}) == ("Seedance 2.0 Pro", 17.0, 0.0033), V.dreamina_rate({}))
+        check("Dreamina rate from models.yaml: Seedance 2.0 Pro 17 credits/s at $0.0015", V.dreamina_rate({}) == ("Seedance 2.0 Pro", 17.0, 0.0015), V.dreamina_rate({}))
         check("Dreamina rates: Fast 8, Mini 5, 2.5 is 37", [V.dreamina_rate({"DREAMINA_MODEL": m})[1] for m in ("Seedance 2.0 Fast", "seedance-2.0-mini", "Seedance 2.5")] == [8, 5, 37])
         check("Dreamina rate unknown for a model not in the table", V.dreamina_rate({"DREAMINA_MODEL": "Veo 3"})[1] is None)
         sid = shots[0]["id"]
         r = ui.estimate("jiuweihu3", {"kind": "clips", "shot": sid})
         it = (r.get("items") or [{}])[0]
         dur = int(__import__("re").search(r"(\d+) s", it.get("what", "0 s")).group(1)) if it else 0
-        exp = f"about {17 * dur} credits (about ${17 * dur * 0.0033:.2f})"
+        exp = f"about {17 * dur} credits (about ${17 * dur * 0.0015:.2f})"
         check("Make clip window, Dreamina: 'about N credits (about $X)' per clip and in the total", it.get("cost_text") == exp and r.get("total_text") == exp and it.get("est", 0) > 0, (r.get("items"), r.get("total_text"), r.get("errors")))
         check("Make clip window, Dreamina: no '$0' anywhere in the cost text", "$0 " not in (it.get("cost_text") or "") + " " and "$0.00" not in (r.get("total_text") or ""))
         keepm = open(os.path.join(PIPE, "rules", "models.yaml"), encoding="utf-8").read()
@@ -465,6 +510,7 @@ def model_dialog(lgc, ui, P, html):
     jobs_before = open(jf, encoding="utf-8").read() if os.path.exists(jf) else ""
     # The live project may change model (Grace set kling4 at 22:15); this test pins its own copy to seedance_dreamina.
     set_yaml("jiuweihu3", lambda y: y["project"].update(video_model="seedance_dreamina"))
+    satisfy_prompt_gate(lgc, "jiuweihu3")
     # spend_now must never run anything here: the CLI call and the task runner are replaced by recorders.
     ran = []
     real_cli, real_task = ui._cli, ui._task

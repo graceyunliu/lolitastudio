@@ -270,7 +270,7 @@ def test_endpoints():
     """The Cut tab's calls on a second Studio started from the throwaway tree."""
     s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
     home = os.path.join(TMP, "home"); os.makedirs(home, exist_ok=True)
-    env = {"HOME": home, "PATH": os.path.dirname(sys.executable) + os.pathsep + "/usr/bin:/bin", "TMPDIR": TMP, "PYTHONDONTWRITEBYTECODE": "1"}
+    env = {"HOME": home, "PATH": os.path.dirname(sys.executable) + os.pathsep + "/usr/bin:/bin", "TMPDIR": TMP, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": os.environ.get("PYTHONPATH", "")}
     pr = subprocess.Popen([sys.executable, "bin/lgc.py", "ui", "jiuweihu4", "--port", str(port), "--no-open"], cwd=PIPE, env=env,
                           stdout=open(os.path.join(TMP, "studio.log"), "w"), stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     base = f"http://127.0.0.1:{port}"

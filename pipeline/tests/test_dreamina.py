@@ -117,10 +117,39 @@ def main():
                       PYTHONPATH=os.path.dirname(os.path.dirname(os.path.realpath(_y.__file__))), PATH=os.path.join(HOME, ".local", "bin") + os.pathsep + os.environ.get("PATH", ""))
     import videogen as V
     import lgc
+    import knowledge_gate
     d3 = os.path.join(P, "jiuweihu3")
     global K01, K02          # the start stills Grace approved (S01 moved from gpt2 to gpt3 at 22:09); read, never typed
     _sh = {s["id"]: s for s in lgc.load("jiuweihu3")[2]}
     K01, K02 = (os.path.basename(str(_sh[i].get("keeper_still") or "")) for i in ("S01", "S02"))
+    required = knowledge_gate.prompt_required_sources(d3)
+    for source in required:
+        path = os.path.join(LGC, source) if source.startswith(("kb/", "pipeline/")) else os.path.join(d3, source)
+        if source.endswith("/"):
+            os.makedirs(path, exist_ok=True)
+        elif not os.path.exists(path):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            open(path, "w", encoding="utf-8").write("test fixture\n")
+    shots_path = os.path.join(d3, "shots.yaml")
+    shot_doc = _y.safe_load(open(shots_path, encoding="utf-8"))
+    for shot in shot_doc["shots"]:
+        prompt = lgc.video_prompt(d3, shot)["full"]
+        provenance = {"author": "test_fixture", "authored_at": "2026-12-06T00:00:00-05:00", "sources_read": required,
+                      "before_sending": True, "resolved_prompt_sha256": knowledge_gate.prompt_sha256(prompt)}
+        shot["prompt_provenance"] = provenance
+        for override in (shot.get("versions") or {}).values():
+            override["prompt_provenance"] = provenance
+    open(shots_path, "w", encoding="utf-8").write(_y.safe_dump(shot_doc, allow_unicode=True, sort_keys=False))
+    review_path = os.path.join(d3, "review.yaml")
+    if os.path.isfile(review_path):
+        review = _y.safe_load(open(review_path, encoding="utf-8")) or {}
+        by_id = {shot["id"]: shot["prompt_provenance"] for shot in shot_doc["shots"]}
+        for rows in review.values():
+            if isinstance(rows, dict):
+                for shot_id, row in rows.items():
+                    if isinstance(row, dict) and shot_id in by_id:
+                        row["prompt_provenance"] = by_id[shot_id]
+        open(review_path, "w", encoding="utf-8").write(_y.safe_dump(review, allow_unicode=True, sort_keys=False))
 
     # ---- 1. masters from project.yaml file: paths (the bug: refs [girl, riverbank] were looked up as masters/girl)
     check("LGC_ROOT of the copy is the stand-in lolitagc folder", os.path.realpath(V.LGC_ROOT) == os.path.realpath(LGC), V.LGC_ROOT)

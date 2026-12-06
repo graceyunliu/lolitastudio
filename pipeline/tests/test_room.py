@@ -179,7 +179,7 @@ def t_ask():
     new = calls()[n0:]
     check("ask: 6 seat calls, no smoke call (a fresh setup.json is reused)", len([c for c in new if c.get("call") == "p"]) == 6, [c.get("seat") for c in new])
     cw = {c["cwd"] for c in new if c.get("call") == "p"}
-    check("ask: seats run in the project folder", cw == {os.path.join(PIPE, "projects", "roomtest")}, cw)
+    check("ask: seats run in the project folder", {os.path.realpath(path) for path in cw} == {os.path.realpath(os.path.join(PIPE, "projects", "roomtest"))}, cw)
     a = next(c["argv"] for c in new if c.get("seat") == "producer")
     need = ["--output-format", "json", "--json-schema", "--model", "sonnet", "--system-prompt-file", "--tools", "Read,Grep,Glob", "--disallowedTools",
             "--permission-mode", "dontAsk", "--permission-prompts", "none", "--strict-mcp-config", "--mcp-config", "--settings", "--max-turns", "8",

@@ -203,8 +203,8 @@ def t_polling():
     check("fp polls every 3 s in front, 30 s hidden", 'setTimeout(fpPoll,pageHidden()?30000:3000)' in h)
     check("jobs poll waits 60 s hidden and checks an active Cut render every 2 s",
           'setTimeout(pollJobs,document.visibilityState==="hidden"?60000:RB.id!==null?2000:J.running?5000:20000)' in h)
-    check("Room poll waits 30 s while hidden, 1.5 s or 5 s in front as before",
-          'setTimeout(roomPoll,document.visibilityState==="hidden"?30000:RM.running?1500:5000)' in h)
+    check("Room poll waits 30 s while hidden, 1.5 s while active or building, and 5 s while idle",
+          'setTimeout(roomPoll,document.visibilityState==="hidden"?30000:RM.running||building?1500:5000)' in h)
     check("coming back to the tab polls fp, jobs and the open Room at once",
           re.search(r'addEventListener\("visibilitychange",\(\)=>\{if\(pageHidden\(\)\)return;fpPoll\(\);pollJobs\(\);.*roomPoll\(\)', h) is not None)
     js = "\n".join(re.findall(r"<script>(.*?)</script>", h, re.S))

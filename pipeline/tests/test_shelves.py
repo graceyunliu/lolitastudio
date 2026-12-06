@@ -167,7 +167,7 @@ def server_parts(ui):
     r = ui.set_shelf({"id": "formats", "shelf": "parked"})
     t1 = open(pyaml("formats"), encoding="utf-8").read()
     ch = changed(before, tree(os.path.join(PIPE, "projects")))
-    check("set_shelf: writes only that project's project.yaml", r.get("ok") and ch == ["formats/project.yaml"], (r, ch))
+    check("set_shelf: writes only that project's project.yaml and its recovery copy", r.get("ok") and ch == ["formats/.project.yaml.previous", "formats/project.yaml"], (r, ch))
     check("set_shelf: only the shelf line differs", ndiff(t0, t1) == ["-  shelf: inventory\n", "+  shelf: parked\n"], ndiff(t0, t1))
     check("set_shelf: the card moves to Parked", next(p for p in ui.upcoming()["projects"] if p["id"] == "formats")["shelf"] == "parked")
     ui.set_shelf({"id": "formats", "shelf": "inventory"})
@@ -192,7 +192,7 @@ def free_port():
 def start_studio(port, pid):
     home = os.path.join(TMP, "home")
     os.makedirs(home, exist_ok=True)
-    env = {"HOME": home, "PATH": os.path.dirname(sys.executable) + os.pathsep + "/usr/bin:/bin", "TMPDIR": TMP, "PYTHONDONTWRITEBYTECODE": "1"}
+    env = {"HOME": home, "PATH": os.path.dirname(sys.executable) + os.pathsep + "/usr/bin:/bin", "TMPDIR": TMP, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": os.environ.get("PYTHONPATH", "")}
     log = open(os.path.join(TMP, "studio.log"), "w")
     pr = subprocess.Popen([sys.executable, "bin/lgc.py", "ui", pid, "--port", str(port), "--no-open"], cwd=PIPE, env=env,
                           stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)

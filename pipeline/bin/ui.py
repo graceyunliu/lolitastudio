@@ -535,6 +535,10 @@ def state(pid):
     scf = os.path.join(d, "structure", "story-check.md")
     R = lgc.yload(os.path.join(lgc.ROOT, "rules", "story-check.yaml")) if os.path.exists(os.path.join(lgc.ROOT, "rules", "story-check.yaml")) else {}
     formats = [{"id": f, "label": ((R or {}).get("formats") or {}).get(f, {}).get("label", f)} for f in lgc.FORMATS]
+    try:
+        preproduction = capability_runner.preproduction_state(pid)
+    except capability_tasks.CapabilityTaskError:
+        preproduction = None
     return dict(
         id=pid, title=pr.get("title"), format=pr.get("format"), target=pr.get("target_seconds"), phase=ph,
         phases=lgc.PHASES, gates={g: p.get("gates", {}).get(g, "open") for g in lgc.PHASES},
@@ -557,7 +561,7 @@ def state(pid):
         release_package=os.path.isfile(os.path.join(d, "release", "release-package.yaml")), release_record=p.get("release") if isinstance(p.get("release"), dict) else {},
                 renders=renders[:8], keys=keys, inbox=inbox_files, inbox_dir=inbox,
         skin=studio_settings().get("skin", "plain"),
-        bible=pr.get("bible"), dev=dev_state(d, p), preproduction=capability_runner.preproduction_state(pid), scenes=(ensure_scene_sheets(pid) and None) or scenes_info(pid, loaded), script=script_info(d), idea=story_idea(d), shotlist=_doc_info(d, "shotlist"),
+        bible=pr.get("bible"), dev=dev_state(d, p), preproduction=preproduction, scenes=(ensure_scene_sheets(pid) and None) or scenes_info(pid, loaded), script=script_info(d), idea=story_idea(d), shotlist=_doc_info(d, "shotlist"),
         projects=sorted(x for x in os.listdir(lgc.PROJ) if not x.startswith((".", "_")) and os.path.isdir(os.path.join(lgc.PROJ, x))),
     )
 
@@ -1510,13 +1514,13 @@ def render_compile(pid, body):
         ratings = autoedit.ratings_for_round(d, p, body["job"], body.get("round"))
     else:
         e, tagm = current_edit(pid, st, sound)
+    if body.get("edited") and tagm != "edit":     # explain the missing creative plan before showing lower-level provenance details
+        return {"ok": False, "no_edit": True, "msg": "There is no edited cut yet. Draft and approve the plan in Plan settings."}
     try:
         import knowledge_gate
         knowledge_gate.require_edit(d, e, "Studio current cut")
     except knowledge_gate.GateError as x:
         return {"ok": False, "knowledge_gate": True, "msg": str(x)}
-    if body.get("edited") and tagm != "edit":     # the Edited cut button: the clips in a row already play on the right (2026-11-30)
-        return {"ok": False, "no_edit": True, "msg": "There is no edited cut yet. Draft and approve the plan in Plan settings."}
     n_seg = len(e.get("segments") or [])
     if not n_seg:
         return {"ok": False, "msg": "Nothing approved yet to compile."}
@@ -3337,8 +3341,12 @@ def jobs(pid):
                               state="done" if saved_state == "done" else "failed",
                               msg=row.get("msg") or "Studio closed before this run reported its results."))
     tasks.sort(key=lambda t: t["started"])
-    return {"tasks": tasks[-20:][::-1], "jobs": J[-40:][::-1], "capability_tasks": capability_tasks.list_tasks(pid)[:40],
-            "capability_events": capability_tasks.events(pid)[-40:][::-1],
+    try:
+        cap_tasks, cap_events = capability_tasks.list_tasks(pid)[:40], capability_tasks.events(pid)[-40:][::-1]
+    except capability_tasks.CapabilityTaskError:
+        cap_tasks, cap_events = [], []
+    return {"tasks": tasks[-20:][::-1], "jobs": J[-40:][::-1], "capability_tasks": cap_tasks,
+            "capability_events": cap_events,
             "running": sum(1 for j in J if j["state"] in ("submitted", "submitting")) + sum(1 for t in TASKS if t["pid"] == pid and t["state"] == "running"),
             "stuck": sum(1 for j in J if j["state"] == "stuck"),
             "unconfirmed": sum(1 for j in J if j["state"] == "submission_unknown"), "others": other_jobs(pid)}
@@ -4187,6 +4195,20 @@ class H(BaseHTTPRequestHandler):
                     return self._send(400, {"ok": False, "msg": "Choose a staged capability task."})
                 result = capability_runner.approve(self.pid, task_id)
                 return self._send(200, {"ok": True, "task": task_id, "msg": result.get("detail")})
+            if u.path == "/api/capability/revise":
+                task_id = body.get("task")
+                if not task_id:
+                    return self._send(400, {"ok": False, "msg": "Choose a staged capability task."})
+                task = capability_tasks.load_task(self.pid, task_id)
+                capability = task.get("capability")
+                if capability not in capability_runner.PREPRODUCTION:
+                    return self._send(400, {"ok": False, "msg": "Only preproduction artifacts can be revised here."})
+                def go_revision():
+                    result = capability_runner.revise_preproduction(self.pid, task_id, body.get("answers") or [])
+                    ok = result.get("status") == "needs_approval"
+                    return ok, result.get("detail") or result.get("status") or "Revision finished."
+                t = _task(self.pid, "project", "capability", f"revise {capability.replace('_', ' ')}", 0, go_revision)
+                return self._send(200, {"ok": True, "task": t["id"], "msg": "Studio is revising the artifact around your answers. It will return here for review."})
             if u.path == "/api/release/record":
                 return self._send(200, record_release(self.pid, body))
             if u.path == "/api/learning/promote":

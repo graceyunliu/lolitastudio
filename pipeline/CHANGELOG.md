@@ -5,6 +5,16 @@ The full history, one row per change with the reason and the backup folder, is i
 Every change to `bin/`, `rules/`, `templates/` goes here with the date and which chat made it.
 Rule: pipeline code is changed in the **pipeline chat**. A production chat may hot-fix a blocker, but must add an entry here and flag it to the pipeline chat.
 
+## 2026-12-06 12:10 Story decision and failure UX (Codex, pipeline chat)
+- Compressed Preproduction into a responsive stage strip; completed work no longer occupies full rows and the active task is the only expanded stage.
+- Added an actionable failed state: See problem explains the stored task error, Open Jobs shows its history, and Try again is a separate recovery action.
+- Put source-brief questions before the artifact, added in-place answers and Let Studio decide, and collapsed long constraints and technical details.
+
+## 2026-12-06 12:10 AGE-388 Slice 2, one check command (Codex, pipeline chat)
+- Added `bin/check fast|full|ui`, with a 41-suite manifest, isolated runs, unregistered-suite detection and concise failure summaries.
+- Reconciled stale prompt/edit provenance fixtures and protected temporary projects that do not have capability-task storage.
+- Full non-browser coverage now has a single repeatable entry point; browser checks remain an explicit UI lane.
+
 ## 2026-12-06 11:36 AGE-388 Slice 1, versioned ground truth (Codex, pipeline chat)
 - Established one root git repository boundary for pipeline code, KB text and project plans.
 - Added and audited the root ignore policy: credentials, production media, generated runs, local archives, bundled runtimes and alternate source copies remain local; frozen fixture media remains versioned.

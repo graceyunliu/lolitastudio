@@ -59,6 +59,16 @@ def main():
         assert state["complete"] and state["next"] is None
         assert yaml.safe_load(open(os.path.join(root, "groups.yaml"), encoding="utf-8"))["groups"][0]["shots"] == ["S01"]
 
+        revise = stage(root, "develop_source", {"title": "Flood", "premise": "Cross before dawn", "source_brief": "Draft.", "creative_constraints": [], "open_questions": ["Red or blue coat?"]})
+        original_run = runner.run_preproduction
+        try:
+            runner.run_preproduction = lambda project, capability, pipe=tasks.PIPE, revision=None: {"status": "needs_approval", "revision": revision}
+            revised = runner.revise_preproduction(root, revise, [{"q": "Red or blue coat?", "a": "Red"}])
+            assert revised["revision"]["answers"] == [{"q": "Red or blue coat?", "a": "Red"}]
+            assert tasks.load_task(root, revise)["status"] == "rejected"
+        finally:
+            runner.run_preproduction = original_run
+
         invalid = stage(root, "plan_shots", {"shots": [{"id": "S02", "time": "5-8"}], "groups": [{"id": "G02", "shots": ["missing"]}]})
         try:
             runner.approve(root, invalid)
@@ -73,6 +83,11 @@ def main():
         assert 'Technical details' in ui
         assert 'Nothing changes until you approve.' in ui
         assert 'review-summary' in ui and 'review-foot' in ui
+        assert 'Send answers for revision' in ui and 'Let Studio decide' in ui
+        assert '/api/capability/revise' in ui
+        assert 'data-capproblem' in ui and 'showCapabilityProblem' in ui
+        assert 'Open Jobs' in ui and 'Try again' in ui
+        assert '.prepro-step.done .meta{display:none}' in ui
         assert '$("#devsteps").hidden=native' in ui
         assert 'Go to Studio assignment' in ui
         assert 'Review and apply</button>' not in ui

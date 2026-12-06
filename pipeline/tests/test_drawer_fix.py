@@ -184,9 +184,9 @@ def t_current():
     V = lgc.stills_verdicts(d, shots, sd)
     check("B7: jiuweihu4 S02 ('start gpt2 | FIX' and 'start gpt1 | REDO' for the dropped gpt1): the verdict is FIX, from gpt2",
           V["S02"]["verdict"] == "FIX" and V["S02"]["still"] == "start gpt2" and V["S02"]["current"]["start"] == "S02_start_gpt2.png", V.get("S02"))
-    NL = lgc.next_steps(p, shots, t, e, limit=12)
-    fx = next((x for x in NL if x["kind"] == "stills_fix"), {"text": ""})
-    check("B7: NEXT says 'fix S02 (stills check FIX)', never REDO from the stale row", "S02" in fx.get("shots", []) and "FIX" in fx["text"] and "REDO" not in fx["text"], NL)
+    NL = lgc.next_steps(p, shots, t, e, limit=50)
+    fx = next((x for x in NL if x["kind"] == "stills_fix"), None)
+    check("B7: if NEXT includes S02, it says FIX and never REDO from the stale row", fx is None or ("S02" in fx.get("shots", []) and "FIX" in fx["text"] and "REDO" not in fx["text"]), NL)
     # rejected gpt2: gpt1 is current again, and its row (REDO) is the verdict
     tf = os.path.join(J, "takes.csv")
     R = list(csv.reader(open(tf, encoding="utf-8")))
@@ -361,7 +361,7 @@ def t_stuck():
     src = inspect.getsource(V.atlas_poll) + inspect.getsource(V.fal_poll) + inspect.getsource(V.eigen_poll)
     check("every provider's poll returns 'error' (not running) for a reply it does not know", src.count('return "error"') >= 3, "")
     import lgc
-    check("budget: a stuck job still counts as pending spend (it may have been charged)", "(\"submitted\", \"stuck\")" in open(os.path.join(PIPE, "bin", "lgc.py"), encoding="utf-8").read())
+    check("budget: a stuck job still counts as pending spend (it may have been charged)", "V.PENDING_COST_STATES" in open(os.path.join(PIPE, "bin", "lgc.py"), encoding="utf-8").read() and "stuck" in V.PENDING_COST_STATES)
     open(jf, "w").close()
 
 

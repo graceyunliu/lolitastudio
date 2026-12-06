@@ -18,6 +18,7 @@ import edittools
 import room
 import roomapply
 import videogen
+import knowledge_gate
 
 
 def main():
@@ -37,6 +38,10 @@ def main():
         os.makedirs(clips)
         with open(os.path.join(d, "project.yaml"), "w", encoding="utf-8") as f:
             f.write("project: {id: fixture, media_root: media, target_seconds: 2}\n")
+        os.makedirs(os.path.join(d, "edit"), exist_ok=True)
+        required = knowledge_gate.edit_required_sources(d)
+        with open(os.path.join(d, "edit", "plan.md"), "w", encoding="utf-8") as f:
+            f.write("# Fixture edit plan\n\n## Sources read\n" + "\n".join(f"- {source}" for source in required) + "\n\nApproved by Grace: test fixture\n")
         ff, _ = autoedit._tools()
         subprocess.run([ff, "-v", "error", "-f", "lavfi", "-i", "testsrc=s=64x64:r=30:d=2",
                         "-pix_fmt", "yuv420p", os.path.join(clips, "a.mp4")], check=True)
@@ -234,12 +239,15 @@ def main():
             team = os.path.join(projects, "mock-team")
             os.makedirs(team)
             autoedit._write_json(os.path.join(team, "setup.json"), {"ok": True})
+            with open(os.path.join(d, "edit", "plan.md"), "a", encoding="utf-8") as f:
+                f.write("\n## Sources read\n" + "\n".join(f"- {source}" for source in required) + "\n\nApproved by Grace: test fixture\n")
             seat.return_value = {"status": "ok", "reply": "The timing and continuity checks pass.",
                                  "proposals": [{"kind": "edit_gate", "args": {"pacing": "pass",
                                                 "story_order": "pass", "continuity": "pass"}}]}
             with patch.object(room, "TEAM", team), patch.object(ui, "state", return_value={}), \
                  patch.object(edittools, "auto_check", return_value={"rows": [["PASS"]], "fails": 0, "warns": 0}):
-                assert ui.render_compile("fixture", {"job": job["pid"], "round": 1, "edited": True})["ok"]
+                result = ui.render_compile("fixture", {"job": job["pid"], "round": 1, "edited": True})
+                assert result["ok"], result
                 for _ in range(200):
                     exports = [row for row in autoedit.review_states(d, p) if row["export"]]
                     if exports and (exports[0]["rounds"][0]["review"] or {}).get("status") == "done":

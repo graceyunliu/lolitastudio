@@ -175,12 +175,15 @@ Group plan:
     return tasks.transition(project, task["id"], "needs_approval", detail=f"{capability} staged for approval.", pipe=pipe)
 
 
-def run_preproduction(project, capability, pipe=tasks.PIPE):
+def run_preproduction(project, capability, pipe=tasks.PIPE, revision=None):
     spec = PREPRODUCTION.get(capability)
     if not spec:
         raise tasks.CapabilityTaskError(f"no preproduction runner for {capability}")
     directory = tasks.project_dir(project, pipe)
-    task = tasks.prepare(project, capability, scope={"project": str(project)}, inputs={"project": str(project)}, runner="studio_seat_task", pipe=pipe)
+    task_inputs = {"project": str(project)}
+    if revision:
+        task_inputs["revision"] = {"answers": revision.get("answers") or []}
+    task = tasks.prepare(project, capability, scope={"project": str(project)}, inputs=task_inputs, runner="studio_seat_task", pipe=pipe)
     tasks.transition(project, task["id"], "running", pipe=pipe)
     seat = _seat(spec["seat"])
     source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
@@ -190,18 +193,50 @@ def run_preproduction(project, capability, pipe=tasks.PIPE):
         with open(card, encoding="utf-8") as card_file:
             fh.write(card_file.read())
         fh.write("\n\nThis is a Studio production task. Return the complete structured artifact requested by the response schema. Do not edit project files; Grace approves the staged result first.\n")
+    revision_note = ""
+    if revision:
+        revision_note = f"""
+
+Grace reviewed the previous draft and answered its questions. Revise the complete artifact around these decisions. Do not ask these questions again, and do not merely append the answers: make the brief internally consistent with them.
+
+Decisions:
+{yaml.safe_dump(revision.get('answers') or [], allow_unicode=True, sort_keys=False)}
+
+Previous staged artifact:
+{yaml.safe_dump(revision.get('artifact') or {}, allow_unicode=True, sort_keys=False)}
+"""
     prompt = f"""{spec['instruction']}
 
 Studio selected and fingerprinted the complete knowledge pack below. Reopen every source now; earlier session reading does not count:
 {source_lines}
 
 Your result will become the canonical input to the next production stage after approval. Be concrete, internally consistent, and production-ready.
+For open_questions, include only decisions that truly require Grace. Resolve ordinary craft and implementation choices yourself. Ask at most three concise questions.
+{revision_note}
 """
     result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=spec["schema"])
     if result.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
     tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
     return tasks.transition(project, task["id"], "needs_approval", detail=f"{capability.replace('_', ' ')} staged for review; no canonical production files changed.", pipe=pipe)
+
+
+def revise_preproduction(project, task_id, answers, pipe=tasks.PIPE):
+    """Reject one staged draft and run the same capability again with Grace's decisions."""
+    task = tasks.load_task(project, task_id, pipe)
+    capability = task.get("capability")
+    if capability not in PREPRODUCTION or task.get("status") != "needs_approval":
+        raise tasks.CapabilityTaskError("only a staged preproduction artifact can be revised")
+    directory = tasks.project_dir(project, pipe)
+    artifact = _artifact(directory, task)
+    questions = [str(x).strip() for x in artifact.get("open_questions") or [] if str(x).strip()]
+    by_question = {str(x.get("q") or "").strip(): str(x.get("a") or "").strip() for x in answers or [] if isinstance(x, dict)}
+    missing = [q for q in questions if not by_question.get(q)]
+    if missing:
+        raise tasks.CapabilityTaskError(f"answer every open question before revision ({len(missing)} left)")
+    decisions = [{"q": q, "a": by_question[q]} for q in questions]
+    tasks.transition(project, task_id, "rejected", detail="Grace answered the open questions; Studio is preparing a revised artifact.", pipe=pipe)
+    return run_preproduction(project, capability, pipe=pipe, revision={"answers": decisions, "artifact": artifact})
 
 
 def preproduction_state(project, pipe=tasks.PIPE):

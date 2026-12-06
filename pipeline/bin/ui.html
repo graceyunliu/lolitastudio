@@ -179,14 +179,16 @@ nav .nright .btn{white-space:nowrap}
 @media (max-width:1180px){.nright>a,#lessonsBtn{display:none}}
 @media (max-width:820px){.hrow{gap:8px}.budget{min-width:auto}.nextwork{padding-left:16px;padding-right:16px}.hnext .first{display:block}.gates{display:none}:root{--padx:16px}}
 
-.prepro-head{display:flex;align-items:start;justify-content:space-between;gap:16px;margin-bottom:4px}
-.prepro-steps{display:grid;margin-top:8px}
-.prepro-step{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.prepro-step:first-child{border-top:0}
+.prepro-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.prepro-head .hint{margin:2px 0 0!important}.prepro-steps{display:flex;gap:7px;align-items:stretch;flex-wrap:wrap}
+.prepro-step{display:flex;gap:7px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:9px;min-width:150px;flex:1 1 180px;background:var(--sunk)}
+.prepro-step.done{flex:0 1 auto;min-width:0;background:transparent}.prepro-step.active{border-color:color-mix(in srgb,var(--accent) 38%,var(--line));background:var(--accent-soft)}
 .prepro-mark{width:22px;height:22px;border:1px solid var(--faint);border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:11px}
 .prepro-step.done .prepro-mark{background:var(--ok);border-color:var(--ok);color:#fff}
 .prepro-step.active .prepro-mark{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);color:var(--accent)}
-.prepro-step b{display:block}.prepro-foot{margin:8px 0 0 38px}
+.prepro-step b{display:block;font-size:13px;white-space:nowrap}.prepro-step .meta{display:block;margin:1px 0 0;font-size:11px}.prepro-step.done .meta{display:none}.prepro-foot{margin:9px 0 0;display:flex;align-items:center;gap:8px}
+.prepro-step.problem{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--accent-soft)}.prepro-step .problem-actions{display:flex;gap:5px;margin-left:auto}.prepro-problem{max-width:620px}.prepro-problem .review-body{margin-top:12px}
+@media(max-width:740px){.prepro-step,.prepro-step.done{flex:1 1 100%;min-width:0}.prepro-step.done .meta{display:block}}
 #devrow:has(#devnative){max-width:980px}.idea-box{max-width:820px}.idea-box textarea{background:var(--surface);max-height:240px}
 .compact-empty{max-width:760px;margin:0 auto;text-align:left;padding:18px}.compact-empty .empty-actions{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .setup-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
@@ -442,6 +444,12 @@ pre.log{white-space:pre-wrap;font:12px var(--mono);background:var(--sunk);border
 .capreview .review-summary{border-left:1px solid var(--line);background:color-mix(in srgb,var(--sunk) 55%,var(--surface));padding:18px;overflow:auto}
 .capreview .review-summary h4{margin:0 0 12px}.capreview .review-summary dl{margin:0;display:grid;gap:13px}.capreview .review-summary dt{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.capreview .review-summary dd{margin:2px 0 0;line-height:1.45}
 .capreview .review-foot{border-top:1px solid var(--line);padding:12px 22px;background:var(--surface);display:flex;justify-content:space-between;align-items:center;gap:12px}.capreview .review-foot .acts{position:static;margin:0;padding:0}
+.capreview .review-focus{border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface));border-radius:12px;padding:14px 16px;margin:12px 0 16px}
+.capreview .review-focus>h4{margin:0 0 3px}.capreview .review-focus>.meta{margin:0 0 12px}
+.capreview .decision-row{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:11px 12px;margin-top:9px}
+.capreview .decision-row p{margin:0 0 8px;line-height:1.45}.capreview .decision-answer{display:flex;gap:7px;align-items:center}
+.capreview .decision-answer input{min-width:0;flex:1;border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:var(--card);color:var(--ink);font:inherit}
+.capreview .constraint-preview{margin:8px 0 0}.capreview .constraint-preview li{margin:3px 0}.capreview details.review-section{margin:14px 0;border-top:1px solid var(--line);padding-top:11px}.capreview details.review-section>summary{cursor:pointer;font-weight:600}
 @media (max-width:760px){.mbox.capreview{width:100%;height:96vh}.capreview .review-layout{grid-template-columns:1fr}.capreview .review-summary{display:none}.capreview .review-grid{grid-template-columns:1fr}.capreview .review-kv{grid-template-columns:1fr}.capreview .review-foot{align-items:flex-start;flex-direction:column}.capreview .review-foot .acts{width:100%;justify-content:flex-end}}
 .jobsbtn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
 .jrow{display:grid;grid-template-columns:70px 1fr 90px 70px 150px;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
@@ -1325,10 +1333,17 @@ function renderPreproduction(){
   const labels={develop_source:"Source brief",design_structure:"Structured script",build_bibles:"Visual bibles",plan_shots:"Shot and group plan"};
   const owners={develop_source:"Showrunner",design_structure:"Showrunner",build_bibles:"Production Designer",plan_shots:"Cinematographer + Script Supervisor"};
   const active=p.stages.find(x=>x.task&&["prepared","running","needs_approval"].includes(x.task.status)),status={prepared:"queued",running:"working",needs_approval:"ready to review",approved:"approved",failed:"needs attention"};
-  el.innerHTML=`<div class="prepro-head"><div><h3>Preproduction</h3><p class="hint" style="margin:3px 0 0">Four approvals turn the project idea into a production-ready plan.</p></div>${p.complete?`<span class="badge">Complete</span>`:""}</div>
-    <div class="prepro-steps">${p.stages.map((x,i)=>{const isActive=x===active||(!active&&!x.done&&x.capability===p.next);return `<div class="prepro-step ${x.done?"done":""} ${isActive?"active":""}"><span class="prepro-mark">${x.done?"✓":i+1}</span><span><b>${esc(labels[x.capability])}</b><span class="meta">${esc(owners[x.capability])}${x.task?" · "+esc(status[x.task.status]||x.task.status.replaceAll("_"," ")):""}</span></span>${x.task?.status==="needs_approval"?`<button class="btn small primary" data-capapply="${esc(x.task.id)}">Review ${esc(labels[x.capability].toLowerCase())}</button>`:""}</div>`}).join("")}</div>
-    <div class="prepro-foot">${p.complete?`<b>Shots and groups are ready for production.</b>`:active?`<span class="meta">${active.task.status==="needs_approval"?"This artifact is ready for your decision.":"The specialist is working. You can leave this page."}</span>`:`<button class="btn primary" id="prepro-run">Assign ${esc(labels[p.next])}</button> <span class="meta">to ${esc(owners[p.next])}</span>`}</div>`;
+  el.innerHTML=`<div class="prepro-head"><div><h3>Preproduction</h3><p class="hint">Four approvals to a production-ready plan</p></div>${p.complete?`<span class="badge">Complete</span>`:""}</div>
+    <div class="prepro-steps">${p.stages.map((x,i)=>{const isActive=x===active||(!active&&!x.done&&x.capability===p.next),failed=x.task?.status==="failed";return `<div class="prepro-step ${x.done?"done":""} ${isActive?"active":""} ${failed?"problem":""}" title="${esc(owners[x.capability])}"><span class="prepro-mark">${x.done?"✓":i+1}</span><span><b>${esc(labels[x.capability])}</b>${isActive||failed?`<span class="meta">${esc(owners[x.capability])}${x.task?" · "+esc(status[x.task.status]||x.task.status.replaceAll("_"," ")):""}</span>`:""}</span>${x.task?.status==="needs_approval"?`<button class="btn small primary" data-capapply="${esc(x.task.id)}">Review</button>`:failed?`<span class="problem-actions"><button class="btn small" data-capproblem="${esc(x.task.id)}">See problem</button></span>`:""}</div>`}).join("")}</div>
+    ${p.complete?`<div class="prepro-foot"><b>Shots and groups are ready for production.</b></div>`:!active?`<div class="prepro-foot"><button class="btn primary" id="prepro-run">${p.stages.find(x=>x.capability===p.next)?.task?.status==="failed"?"Try again":"Assign "+esc(labels[p.next])}</button> <span class="meta">${p.stages.find(x=>x.capability===p.next)?.task?.status==="failed"?"The previous attempt did not finish.":"to "+esc(owners[p.next])}</span></div>`:""}`;
   const b=$("#prepro-run");if(b)b.onclick=async()=>{b.disabled=true;b.textContent="Assigning…";const r=await api("/api/capability/run",{capability:p.next});toast(r.msg||"Assigned");if(!r.ok)b.disabled=false;pollJobs();load()};
+}
+function showCapabilityProblem(taskId){
+  const stage=S.preproduction?.stages?.find(x=>x.task?.id===taskId),t=stage?.task;if(!t)return toast("Studio could not find that task.");
+  const label={develop_source:"Source brief",design_structure:"Structured script",build_bibles:"Visual bibles",plan_shots:"Shot and group plan"}[stage.capability]||"Preproduction task",box=$("#mbox");
+  box.classList.remove("wide","capreview");box.classList.add("prepro-problem");
+  box.innerHTML=`<h3>${esc(label)} needs attention</h3><p class="hint">Studio stopped before changing the project.</p><div class="review-body"><b>What happened</b><p>${esc(t.detail||"The specialist did not return a usable result. Try the stage again; if it repeats, open Jobs for the full task history.")}</p></div><div class="acts"><button class="btn" id="problem-jobs">Open Jobs</button><button class="btn primary" id="problem-retry">Try again</button></div>`;
+  $("#modal").classList.add("on");$("#problem-jobs").onclick=()=>{closeModal();tab("jobs")};$("#problem-retry").onclick=()=>{closeModal();$("#prepro-run")?.click()};
 }
 function renderCharacterBibles(){
   const data=S.character_bibles||{}, panel=$("#character-bibles"), box=$("#character-bible-cards");
@@ -2214,7 +2229,7 @@ function openQs(){
   const f=$("#mbox [data-qa]"); if(f) f.focus();
 }
 let costMore=false;   // "More options" stays open while the same clip window re-prices; closed again for the next window
-function closeModal(){$("#modal").classList.remove("on");$("#mbox").classList.remove("wide","home","costwin","capreview");costMore=false}
+function closeModal(){$("#modal").classList.remove("on");$("#mbox").classList.remove("wide","home","costwin","capreview","prepro-problem");costMore=false}
 $("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
 function msLine(ms){
   const M=["wan3","kling4","seedance2","seedance25","seedance_dreamina","eigen_h3","eigen_h3_pro"];
@@ -3358,9 +3373,14 @@ function reviewObject(value,depth=0){
   return Object.entries(value).map(([key,row])=>`<div class="review-kv"><b>${esc(key.replaceAll("_"," ").replace(/^./,c=>c.toUpperCase()))}</b><div>${reviewObject(row,depth+1)}</div></div>`).join("");
 }
 function artifactReview(cap,a){
-  if(cap==="develop_source")return `<div class="review-lead">${esc(a.premise||"")}</div>
-    <h4>Source brief</h4><div class="review-body">${md(a.source_brief||"")}</div>
-    <div class="review-grid"><div class="review-card"><h5>Creative constraints</h5>${reviewList(a.creative_constraints)}</div><div class="review-card"><h5>Questions to resolve</h5>${reviewList(a.open_questions,"No open questions")}</div></div>`;
+  if(cap==="develop_source"){
+    const constraints=a.creative_constraints||[],questions=a.open_questions||[],preview=constraints.slice(0,3);
+    return `<div class="review-lead">${esc(a.premise||"")}</div>
+      ${questions.length?`<section class="review-focus"><h4>${questions.length} decision${questions.length===1?"":"s"} needed</h4><p class="meta">Answer here. Studio will revise the whole brief before you approve it.</p>${questions.map((q,i)=>`<div class="decision-row"><p><b>${i+1}.</b> ${esc(q)}</p><div class="decision-answer"><input data-decision="${i}" placeholder="Your answer"><button class="btn small ghost" data-studio-decide="${i}">Let Studio decide</button></div></div>`).join("")}</section>`:`<section class="review-focus"><h4>No decisions needed</h4><p class="meta" style="margin:0">The brief is ready for your approval.</p></section>`}
+      <h4>Must preserve <span class="meta">${constraints.length}</span></h4>${reviewList(preview,"No special constraints")}
+      ${constraints.length>preview.length?`<details class="review-section"><summary>Show all ${constraints.length} constraints</summary>${reviewList(constraints)}</details>`:""}
+      <details class="review-section"><summary>Read the full source brief</summary><div class="review-body">${md(a.source_brief||"")}</div></details>`;
+  }
   if(cap==="design_structure")return `<div class="review-lead">${esc(a.logline||"")}</div><details open><summary><b>Story beats</b> · ${a.beats?.length||0}</summary>${reviewObject(a.beats)}</details>
     <div class="review-grid"><div class="review-card"><h5>Characters</h5>${reviewList(a.characters)}</div><div class="review-card"><h5>Sets</h5>${reviewList(a.sets)}</div></div>
     <h4>Dialogue notes</h4>${reviewList(a.dialogue_notes,"No special dialogue notes")}`;
@@ -3382,9 +3402,12 @@ async function reviewCapability(taskId){
       ${a.open_risks?.length?`<h4>Open risks</h4>${reviewList(a.open_risks)}`:""}
       <details style="margin-top:18px"><summary class="meta" style="cursor:pointer">Technical details</summary><p class="meta">Knowledge pack: ${esc(t.knowledge_pack?.name||"")} · fingerprint ${esc((t.knowledge_pack?.digest||"").slice(0,12))}</p><pre class="log">${esc(JSON.stringify(a,null,2))}</pre></details></div>
       <aside class="review-summary"><h4>Decision summary</h4><dl><div><dt>Status</dt><dd>Validated and ready</dd></div><div><dt>Prepared by</dt><dd>${esc(owner)}</dd></div><div><dt>Will save to</dt><dd>${esc(target)}</dd></div><div><dt>Open questions</dt><dd>${questions}</dd></div><div><dt>Open risks</dt><dd>${risks}</dd></div></dl></aside></div>
-    <footer class="review-foot"><span class="meta">Nothing changes until you approve.</span><div class="acts"><button class="btn" id="capcancel">Close</button><button class="btn primary" id="capapprove">Approve ${esc(label)}</button></div></footer>`;
-  $("#modal").classList.add("on");$("#capcancel").onclick=closeModal;$("#capapprove").onclick=async()=>{const b=$("#capapprove");b.disabled=true;b.textContent="Applying…";
-    const out=await api("/api/capability/apply",{task:taskId});toast(out.msg||"Applied");if(out.ok){closeModal();pollJobs();load();if(t.capability==="promote_learning")reviewLearningPromotion(taskId)}else{b.disabled=false;b.textContent="Approve and save"}};
+    <footer class="review-foot"><span class="meta">${questions?"Answer these before approval; Studio will bring back a revised brief.":"Nothing changes until you approve."}</span><div class="acts"><button class="btn" id="capcancel">Close</button><button class="btn primary" id="capapprove">${questions?"Send answers for revision":"Approve "+esc(label)}</button></div></footer>`;
+  $("#modal").classList.add("on");$("#capcancel").onclick=closeModal;
+  $$('[data-studio-decide]').forEach(b=>b.onclick=()=>{const i=b.dataset.studioDecide,input=$(`[data-decision="${i}"]`);input.value="Use your best judgment and make the production-ready choice.";input.focus()});
+  $("#capapprove").onclick=async()=>{const b=$("#capapprove");
+    if(questions){const answers=(a.open_questions||[]).map((q,i)=>({q,a:($(`[data-decision="${i}"]`)?.value||"").trim()})),missing=answers.findIndex(x=>!x.a);if(missing>=0){toast(`Answer decision ${missing+1}, or choose Let Studio decide.`);$(`[data-decision="${missing}"]`).focus();return}b.disabled=true;b.textContent="Sending…";const out=await api("/api/capability/revise",{task:taskId,answers});toast(out.msg||"Revision assigned");if(out.ok){closeModal();pollJobs();load()}else{b.disabled=false;b.textContent="Send answers for revision"}return}
+    b.disabled=true;b.textContent="Applying…";const out=await api("/api/capability/apply",{task:taskId});toast(out.msg||"Applied");if(out.ok){closeModal();pollJobs();load();if(t.capability==="promote_learning")reviewLearningPromotion(taskId)}else{b.disabled=false;b.textContent="Approve and save"}};
 }
 async function reviewLearningPromotion(taskId){
   const r=await api("/api/learning/promotion?task="+encodeURIComponent(taskId)),box=$("#mbox");
@@ -3392,6 +3415,7 @@ async function reviewLearningPromotion(taskId){
   $("#modal").classList.add("on");$("#lpcancel").onclick=closeModal;$("#lppromote").onclick=async()=>{const b=$("#lppromote");b.disabled=true;b.textContent="Promoting…";const out=await api("/api/learning/promote",{task:taskId});toast(out.applied?"Learning promoted to canonical knowledge":(out.msg||out.errors?.join("; ")||"Could not promote"));if(out.applied){closeModal();load()}else{b.disabled=false;b.textContent="Promote"}};
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-capapply]");if(!b)return;e.preventDefault();reviewCapability(b.dataset.capapply)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-capproblem]");if(!b)return;e.preventDefault();showCapabilityProblem(b.dataset.capproblem)});
 $("#jobsBtn").onclick=()=>tab("jobs");
 $("#jcheck").onclick=async()=>{const b=$("#jcheck");b.disabled=true;const r=await api("/api/collect",{});b.disabled=false;toast(r.msg?r.msg.split("\n").slice(-1)[0]:"Checked");pollJobs();load()};
 pollJobs();
