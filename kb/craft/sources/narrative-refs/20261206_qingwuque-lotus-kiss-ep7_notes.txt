@@ -1,0 +1,5 @@
+# 20261206_qingwuque-lotus-kiss-ep7: 9.6 s, 8 shots (detector), median 1.25 s. Cuts: [0.17, 2.08, 3.37, 4.58, 5.23, 7.05, 9.12]
+# Sound: loudness per second (dB) [-30.3, -18.6, -21.9, -15.3, -13.5, -12.2, -11.5, -13.0, -15.5]; harmonic/percussive 4.5 dB; 8% of energy below 120 Hz; cuts on beat 3/7 (chance 44%).
+# On-screen text (OCR every 0.5 s):
+
+# Speech recognition (en): [[0.0, 2.0, "You"]]

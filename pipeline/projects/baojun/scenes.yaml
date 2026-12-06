@@ -1,0 +1,37 @@
+# Coordinates and cameras migrated from structure/previs/canyon-3d.html (Three.js x/z metres).
+aspect: "9:16"
+scenes:
+- id: dunhuang_canyon
+  cast: {luna: 露娜, libai: 李白, baojun: 暴君}
+  line: [luna_ground_left, libai_ground_right]
+  sun: {bearing: 180, elevation: low, source: 黄昏日光从峡谷西侧、人物身后照来}
+  marks:
+    canyon_west: [-40, 0]
+    boss_head: [6.4, 0]
+    luna_ground_left: [3, -8]
+    libai_ground_right: [3, 8]
+    luna_attack: [-5, -6]
+    luna_air_left: [7, -0.75]
+    libai_air_right: [7, 0.75]
+    luna_blast_left: [-2, -14]
+    libai_blast_right: [-2, 14]
+    luna_standoff_left: [-30, -4.5]
+    libai_standoff_right: [-30, 4.5]
+  shapes:
+  - {kind: wall, label: north mural cliff, rect: [-80, -34, 64, -18]}
+  - {kind: wall, label: south mural cliff, rect: [-80, 18, 64, 34]}
+  - {kind: ground, label: canyon floor, rect: [-80, -18, 64, 18]}
+  props: {canyon_mouth: {at: [64, 0], r: 3}, dragon: {at: [9, 0], r: 8}}
+  cameras:
+    c01: {at: [-74, 0], facing: 0, lens: 24, height: 20}
+    c02: {at: [-13.6, 2.4], facing: 35.8, lens: 85, height: 1.75}
+    c03: {at: [-25, 12], facing: 336, lens: 35, height: 3.5}
+    c04: {at: [-16, -12.5], facing: 30.6, lens: 35, height: 1.4}
+    c05: {at: [-19, 0], facing: 0, lens: 28, height: 5}
+    c06: {at: [1.7, -6.7], facing: 326.8, lens: 100, height: 1.3}
+    c07: {at: [1.75, 6.4], facing: 52, lens: 135, height: 1.72}
+    c08: {at: [-22, 2], facing: 356.2, lens: 24, height: 1.6}
+    c09: {at: [2.2, -0.4], facing: 4.8, lens: 50, height: 7.7}
+    c10: {at: [-36, 0], facing: 0, lens: 24, height: 7}
+    c11: {at: [-8, 0], facing: 0, lens: 28, height: 15}
+    c12: {at: [-58, 0], facing: 0, lens: 24, height: 2.4}

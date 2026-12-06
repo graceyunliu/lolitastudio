@@ -1,0 +1,5 @@
+# 20261206_shiqu-dangzhou-baitou: 16.9 s, 6 shots (detector), median 2.8 s. Cuts: [2.0, 4.34, 8.24, 11.81, 15.08]
+# Sound: loudness per second (dB) [-14.7, -13.2, -14.8, -14.1, -13.4, -13.0, -12.7, -11.8, -14.5, -13.3, -14.8, -15.0, -12.8, -12.8, -14.3, -23.2]; harmonic/percussive 4.0 dB; 9% below 120 Hz; cuts on beat 3/5 (chance 39%).
+# On-screen text (OCR every 0.5 s):
+
+# Speech recognition: [[0.0, 11.9, "再用一瞬间慢"]]

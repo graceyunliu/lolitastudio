@@ -1,0 +1,585 @@
+#!/usr/bin/env python3
+"""Run durable agent capabilities through Studio's shared task boundary.
+
+Initial pilot: write_group_prompt. The result is staged for approval; it never
+silently changes groups.yaml or submits a paid generation.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+
+import yaml
+
+import capability_tasks as tasks
+import room
+import knowledge_gate
+import prompt_context
+from studio_files import atomic_write, take_lock
+
+
+PROMPT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "prompt": {"type": "string"},
+        "decisions_used": {"type": "array", "items": {"type": "string"}},
+        "open_risks": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["prompt", "decisions_used", "open_risks"],
+}
+
+DIRECTION_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "story_purpose": {"type": "string"},
+        "viewer_feeling": {"type": "string"},
+        "non_negotiables": {"type": "array", "items": {"type": "string"}},
+        "reasoning": {"type": "string"},
+    },
+    "required": ["story_purpose", "viewer_feeling", "non_negotiables", "reasoning"],
+}
+
+VIDEO_REVIEW_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "summary": {"type": "string"},
+        "continuity_issues": {"type": "array", "items": {"type": "string"}},
+        "action_and_camera_issues": {"type": "array", "items": {"type": "string"}},
+        "identity_and_prop_issues": {"type": "array", "items": {"type": "string"}},
+        "recommendation": {"type": "string", "enum": ["keep", "revise", "reject"]},
+        "revision_brief": {"type": "string"},
+    },
+    "required": ["summary", "continuity_issues", "action_and_camera_issues", "identity_and_prop_issues", "recommendation", "revision_brief"],
+}
+
+FINISH_SCHEMAS = {
+    "finish_and_release": {
+        "seat": "copywriter", "schema": {"type": "object", "properties": {
+            "title": {"type": "string"}, "caption": {"type": "string"},
+            "hashtags": {"type": "array", "items": {"type": "string"}},
+            "disclosure": {"type": "string"}, "posting_checklist": {"type": "array", "items": {"type": "string"}},
+        }, "required": ["title", "caption", "hashtags", "disclosure", "posting_checklist"]},
+        "instruction": "Prepare the final release package for the approved cut. Preserve the project's audience promise and do not invent claims not supported by the project.",
+    },
+    "promote_learning": {
+        "seat": "asset_librarian", "schema": {"type": "object", "properties": {
+            "observations": {"type": "array", "items": {"type": "string"}},
+            "proposed_lessons": {"type": "array", "items": {"type": "object", "properties": {
+                "target": {"type": "string"}, "find": {"type": "string"}, "replace": {"type": "string"}, "evidence": {"type": "string"}},
+                "required": ["target", "find", "replace", "evidence"]}},
+            "kb_updates": {"type": "array", "items": {"type": "object", "properties": {
+                "target": {"type": "string"}, "find": {"type": "string"}, "replace": {"type": "string"}, "evidence": {"type": "string"}},
+                "required": ["target", "find", "replace", "evidence"]}},
+            "do_not_promote": {"type": "array", "items": {"type": "string"}},
+        }, "required": ["observations", "proposed_lessons", "kb_updates", "do_not_promote"]},
+        "instruction": "Turn this project's production evidence and feedback into conservative learning proposals. Separate one-off observations from reusable lessons. Do not edit canonical KB or rules.",
+    },
+}
+
+PREPRODUCTION = {
+    "develop_source": {
+        "seat": "showrunner",
+        "schema": {
+            "type": "object", "properties": {
+                "title": {"type": "string"}, "premise": {"type": "string"},
+                "source_brief": {"type": "string"},
+                "creative_constraints": {"type": "array", "items": {"type": "string"}},
+                "open_questions": {"type": "array", "items": {"type": "string"}},
+            }, "required": ["title", "premise", "source_brief", "creative_constraints", "open_questions"],
+        },
+        "instruction": "Develop the project's source material into a production-ready source brief. Preserve canon and clearly separate facts, creative choices, constraints, and open questions.",
+    },
+    "design_structure": {
+        "seat": "showrunner",
+        "schema": {
+            "type": "object", "properties": {
+                "logline": {"type": "string"},
+                "beats": {"type": "array", "items": {"type": "object"}},
+                "characters": {"type": "array", "items": {"type": "string"}},
+                "sets": {"type": "array", "items": {"type": "string"}},
+                "dialogue_notes": {"type": "array", "items": {"type": "string"}},
+            }, "required": ["logline", "beats", "characters", "sets", "dialogue_notes"],
+        },
+        "instruction": "Turn the approved source brief into one coherent structured script. Each beat needs id, time, story purpose, visible action, characters, and location. Include dialogue only when needed.",
+    },
+    "build_bibles": {
+        "seat": "production_designer",
+        "schema": {
+            "type": "object", "properties": {
+                "project_look": {"type": "object"},
+                "characters": {"type": "object"},
+                "scenes": {"type": "array", "items": {"type": "object"}},
+            }, "required": ["project_look", "characters", "scenes"],
+        },
+        "instruction": "Build the visual production bibles from the approved script: project look, reusable character identity/costume prompt lines, and scene/set geography. Do not invent story beats.",
+    },
+    "plan_shots": {
+        "seat": "cinematographer",
+        "schema": {
+            "type": "object", "properties": {
+                "shots": {"type": "array", "items": {"type": "object"}},
+                "groups": {"type": "array", "items": {"type": "object"}},
+            }, "required": ["shots", "groups"],
+        },
+        "instruction": "Create an executable shot and generation-group plan from the approved script and bibles. Every shot needs id, time, beat, framing, composition, camera, subject_action, set, and scene. Every group needs id, title, shots, and anchor.",
+    },
+}
+
+
+def _load(path):
+    with open(path, encoding="utf-8") as fh:
+        return yaml.safe_load(fh) or {}
+
+
+def _group(directory, group_id):
+    data = _load(os.path.join(directory, "groups.yaml"))
+    rows = data.get("groups") if isinstance(data, dict) else data
+    for row in rows or []:
+        if str(row.get("id")) == str(group_id):
+            return row
+    raise tasks.CapabilityTaskError(f"group not found: {group_id}")
+
+
+def _seat(seat_id):
+    seat = room.seat_map().get(seat_id)
+    if not seat:
+        raise tasks.CapabilityTaskError(f"seat not found: {seat_id}")
+    return seat
+
+
+def _run_seat_artifact(project, capability, seat_id, group, model, schema, instruction, pipe):
+    directory = tasks.project_dir(project, pipe)
+    task = tasks.prepare(project, capability, scope={"group": group["id"]}, inputs={"group": group}, model=model, runner="studio_seat_task", pipe=pipe)
+    tasks.transition(project, task["id"], "running", pipe=pipe)
+    seat = _seat(seat_id)
+    source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
+    card = os.path.join(pipe, "team", seat["card"])
+    system = os.path.join(directory, task["artifact_dir"], "system.md")
+    with open(system, "w", encoding="utf-8") as fh:
+        with open(card, encoding="utf-8") as card_file:
+            fh.write(card_file.read())
+        fh.write("\n\nThis is a Studio production task, not a Room reply. Produce the complete artifact requested by the response schema. Do not use the Room brevity rules. Do not edit project files.\n")
+    prompt = f"""{instruction}
+
+Studio selected and fingerprinted this knowledge pack. Reopen every source during this task:
+{source_lines}
+
+Group plan:
+{yaml.safe_dump(group, allow_unicode=True, sort_keys=False)}
+"""
+    result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=schema)
+    if result.get("status") != "ok":
+        return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
+    tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
+    return tasks.transition(project, task["id"], "needs_approval", detail=f"{capability} staged for approval.", pipe=pipe)
+
+
+def run_preproduction(project, capability, pipe=tasks.PIPE):
+    spec = PREPRODUCTION.get(capability)
+    if not spec:
+        raise tasks.CapabilityTaskError(f"no preproduction runner for {capability}")
+    directory = tasks.project_dir(project, pipe)
+    task = tasks.prepare(project, capability, scope={"project": str(project)}, inputs={"project": str(project)}, runner="studio_seat_task", pipe=pipe)
+    tasks.transition(project, task["id"], "running", pipe=pipe)
+    seat = _seat(spec["seat"])
+    source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
+    card = os.path.join(pipe, "team", seat["card"])
+    system = os.path.join(directory, task["artifact_dir"], "system.md")
+    with open(system, "w", encoding="utf-8") as fh:
+        with open(card, encoding="utf-8") as card_file:
+            fh.write(card_file.read())
+        fh.write("\n\nThis is a Studio production task. Return the complete structured artifact requested by the response schema. Do not edit project files; Grace approves the staged result first.\n")
+    prompt = f"""{spec['instruction']}
+
+Studio selected and fingerprinted the complete knowledge pack below. Reopen every source now; earlier session reading does not count:
+{source_lines}
+
+Your result will become the canonical input to the next production stage after approval. Be concrete, internally consistent, and production-ready.
+"""
+    result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=spec["schema"])
+    if result.get("status") != "ok":
+        return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
+    tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
+    return tasks.transition(project, task["id"], "needs_approval", detail=f"{capability.replace('_', ' ')} staged for review; no canonical production files changed.", pipe=pipe)
+
+
+def preproduction_state(project, pipe=tasks.PIPE):
+    directory = tasks.project_dir(project, pipe)
+    legacy_production = _has_rows(os.path.join(directory, "shots.yaml"), "shots")
+    checks = {
+        "develop_source": os.path.isfile(os.path.join(directory, "source", "source-brief.md")) or (legacy_production and _dir_has_files(os.path.join(directory, "source"))),
+        "design_structure": os.path.isfile(os.path.join(directory, "source", "script-spec.yaml")) or (legacy_production and _dir_has_files(os.path.join(directory, "structure"))),
+        "build_bibles": os.path.isfile(os.path.join(directory, "bibles", "project-look.yaml")) or (legacy_production and _dir_has_files(os.path.join(directory, "bibles"))),
+        "plan_shots": _has_rows(os.path.join(directory, "shots.yaml"), "shots") and _has_rows(os.path.join(directory, "groups.yaml"), "groups"),
+    }
+    order = list(PREPRODUCTION)
+    next_capability = next((name for name in order if not checks[name]), None)
+    latest = {}
+    for task in tasks.list_tasks(project, pipe):
+        if task.get("capability") in PREPRODUCTION and task["capability"] not in latest:
+            latest[task["capability"]] = task
+    return {"stages": [{"capability": name, "done": checks[name], "task": latest.get(name)} for name in order], "next": next_capability, "complete": next_capability is None}
+
+
+def _has_rows(path, key):
+    if not os.path.isfile(path):
+        return False
+    data = _load(path)
+    rows = data.get(key) if isinstance(data, dict) else data
+    return bool(rows)
+
+
+def _dir_has_files(path):
+    return os.path.isdir(path) and any(files for _base, _dirs, files in os.walk(path))
+
+
+def run_group_prompt(project, group_id, model, pipe=tasks.PIPE):
+    directory = tasks.project_dir(project, pipe)
+    group = _group(directory, group_id)
+    context = prompt_context.group_context(directory, group)
+    creative_missing = [row for row in context["missing"] if row["owner"] == "creative_director"]
+    if creative_missing:
+        return _run_seat_artifact(
+            project, "direct_group_prompt", "creative_director", group, model, DIRECTION_SCHEMA,
+            "Define this group's story purpose, intended viewer feeling and non-negotiable creative decisions. Do not write the provider prompt. The Seedance engineer will author it after Grace approves this direction.", pipe)
+    task = tasks.prepare(project, "write_group_prompt", scope={"group": group_id}, inputs={"group": group, "role_decisions": context}, model=model, runner="studio_seat_task", pipe=pipe)
+    tasks.transition(project, task["id"], "running", pipe=pipe)
+    seat = _seat("seedance_engineer")
+    source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
+    card = os.path.join(pipe, "team", seat["card"])
+    system = os.path.join(directory, task["artifact_dir"], "system.md")
+    with open(system, "w", encoding="utf-8") as fh:
+        fh.write(open(card, encoding="utf-8").read())
+        fh.write("\n\nThis is a Studio production task, not a Room reply. Produce the complete artifact requested by the response schema. Do not use the Room brevity rules. Do not edit project files.\n")
+    prompt = f"""Write one coherent final video prompt for group {group_id} using model {model}.
+
+Studio has selected and fingerprinted this knowledge pack. Reopen every listed source during this task; earlier session reading does not count:
+{source_lines}
+
+Group plan:
+{yaml.safe_dump(group, allow_unicode=True, sort_keys=False)}
+
+Approved upstream role decisions and unresolved gaps:
+{yaml.safe_dump(context, allow_unicode=True, sort_keys=False)}
+
+Keep one authorial voice. Incorporate approved upstream decisions; do not concatenate role fragments. Return the prompt, the decisions used, and only risks that require review.
+"""
+    result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=PROMPT_SCHEMA)
+    if result.get("status") != "ok":
+        tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
+        return tasks.load_task(project, task["id"], pipe)
+    tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
+    return tasks.transition(project, task["id"], "needs_approval", detail="Prompt staged; Studio has not changed groups.yaml or spent credits.", pipe=pipe)
+
+
+def run_video_review(project, group_id, take, pipe=tasks.PIPE):
+    directory = tasks.project_dir(project, pipe)
+    group = _group(directory, group_id)
+    clip = take if os.path.isabs(str(take)) else os.path.join(directory, "media", "clips", os.path.basename(str(take)))
+    if not os.path.isfile(clip) or not clip.lower().endswith((".mp4", ".mov")):
+        raise tasks.CapabilityTaskError(f"take not found: {take}")
+    task = tasks.prepare(project, "review_video", scope={"group": group_id, "take": os.path.basename(clip)},
+                         inputs={"group": group, "take": os.path.basename(clip)}, runner="studio_seat_task", pipe=pipe)
+    tasks.transition(project, task["id"], "running", pipe=pipe)
+    task_dir = os.path.join(directory, task["artifact_dir"])
+    strip = os.path.join(task_dir, "frame-strip.jpg")
+    ffmpeg = __import__("videogen").tool("ffmpeg") or "ffmpeg"
+    result = subprocess.run([ffmpeg, "-v", "error", "-nostdin", "-y", "-i", clip, "-vf",
+                             "fps=2,scale=270:-1,tile=6x5", "-frames:v", "1", strip], capture_output=True, text=True)
+    if result.returncode != 0 or not os.path.isfile(strip):
+        return tasks.transition(project, task["id"], "failed", detail="Could not build the review frame strip: " + result.stderr[-300:], pipe=pipe)
+    seat = _seat("script_supervisor")
+    source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
+    card = os.path.join(pipe, "team", seat["card"])
+    system = os.path.join(task_dir, "system.md")
+    with open(system, "w", encoding="utf-8") as fh:
+        with open(card, encoding="utf-8") as src:
+            fh.write(src.read())
+        fh.write("\n\nThis is a Studio production review. Inspect the supplied frame strip and return the structured review. Do not edit project files and do not make the final keep/reject decision for Grace.\n")
+    prompt = f"""Review take {os.path.basename(clip)} for group {group_id} against the approved group plan and production knowledge.
+
+Reopen every selected source now:
+{source_lines}
+
+Frame strip to inspect:
+{os.path.relpath(strip, os.path.dirname(pipe))}
+
+Approved group plan:
+{yaml.safe_dump(group, allow_unicode=True, sort_keys=False)}
+
+Name observable continuity, action/camera, identity, costume, weapon or prop failures. Recommend keep, revise or reject, then give one concrete revision brief. Grace makes the final decision.
+"""
+    response = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=VIDEO_REVIEW_SCHEMA)
+    if response.get("status") != "ok":
+        return tasks.transition(project, task["id"], "failed", detail=response.get("error") or response.get("status"), pipe=pipe)
+    tasks.save_artifact(project, task["id"], response["artifact"], pipe=pipe)
+    return tasks.transition(project, task["id"], "needs_approval", detail=f"Specialist review of {os.path.basename(clip)} is ready for Grace.", pipe=pipe)
+
+
+def run_finish_task(project, capability, pipe=tasks.PIPE):
+    spec = FINISH_SCHEMAS.get(capability)
+    if not spec:
+        raise tasks.CapabilityTaskError(f"no finish runner for {capability}")
+    directory = tasks.project_dir(project, pipe)
+    finish_input = {}
+    if not os.path.isabs(str(project)):
+        import lgc
+        d, p, shots, edit, takes, media = lgc.load(str(project))
+        progress = lgc.progress(p, shots, d)
+        if capability == "finish_and_release":
+            if progress["gates"]["edit"]["state"] != "done":
+                raise tasks.CapabilityTaskError("the exact cut must pass export, Editor and Grace approval before release packaging")
+            final = (((lgc._review(d).get(p.get("_version") or "_") or {}).get("_cut") or {}).get("final"))
+            finish_input["approved_cut"] = final
+        elif progress["gates"]["release"]["state"] != "done":
+            raise tasks.CapabilityTaskError("record release evidence before proposing reusable learning")
+    task = tasks.prepare(project, capability, scope={"project": str(project)}, inputs=finish_input, runner="studio_seat_task", pipe=pipe)
+    tasks.transition(project, task["id"], "running", pipe=pipe)
+    seat = _seat(spec["seat"]); task_dir = os.path.join(directory, task["artifact_dir"])
+    system = os.path.join(task_dir, "system.md")
+    with open(system, "w", encoding="utf-8") as fh:
+        with open(os.path.join(pipe, "team", seat["card"]), encoding="utf-8") as src: fh.write(src.read())
+        fh.write("\n\nThis is a Studio task. Return the complete structured artifact and do not edit project files.\n")
+    sources = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
+    prompt = f"{spec['instruction']}\n\nReopen every selected source now:\n{sources}\n\nApproved workflow input:\n{yaml.safe_dump(finish_input, allow_unicode=True, sort_keys=False)}\nYour result is staged for Grace's approval."
+    response = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=spec["schema"])
+    if response.get("status") != "ok": return tasks.transition(project, task["id"], "failed", detail=response.get("error") or response.get("status"), pipe=pipe)
+    tasks.save_artifact(project, task["id"], response["artifact"], pipe=pipe)
+    return tasks.transition(project, task["id"], "needs_approval", detail=f"{capability.replace('_', ' ')} staged for approval.", pipe=pipe)
+
+
+def approve_group_direction(project, task_id, pipe=tasks.PIPE):
+    directory = tasks.project_dir(project, pipe)
+    task = tasks.load_task(project, task_id, pipe)
+    if task.get("capability") != "direct_group_prompt" or task.get("status") != "needs_approval":
+        raise tasks.CapabilityTaskError("only staged group direction can be approved")
+    artifact = _load(os.path.join(directory, (task.get("artifact") or {}).get("path") or ""))
+    if not artifact.get("story_purpose") or not artifact.get("viewer_feeling"):
+        raise tasks.CapabilityTaskError("creative direction is incomplete")
+    groups_path = os.path.join(directory, "groups.yaml")
+    with take_lock(groups_path):
+        data = _load(groups_path)
+        rows = data.get("groups") if isinstance(data, dict) else data
+        group_id = (task.get("scope") or {}).get("group")
+        group = next((row for row in rows or [] if str(row.get("id")) == str(group_id)), None)
+        if not group:
+            raise tasks.CapabilityTaskError(f"group not found: {group_id}")
+        group["story_purpose"] = artifact["story_purpose"]
+        group["viewer_feeling"] = artifact["viewer_feeling"]
+        group["non_negotiables"] = artifact.get("non_negotiables") or []
+        group["direction_provenance"] = {"task": task_id, "knowledge_pack": task["knowledge_pack"]}
+        atomic_write(groups_path, yaml.safe_dump(data, allow_unicode=True, sort_keys=False), recover=True)
+    return tasks.transition(project, task_id, "completed", detail=f"Creative direction applied to group {group_id}; prompt authoring is now ready.", pipe=pipe)
+
+
+def approve(project, task_id, pipe=tasks.PIPE):
+    task = tasks.load_task(project, task_id, pipe)
+    if task.get("capability") == "direct_group_prompt":
+        return approve_group_direction(project, task_id, pipe)
+    if task.get("capability") == "write_group_prompt":
+        return approve_group_prompt(project, task_id, pipe)
+    if task.get("capability") in PREPRODUCTION:
+        return approve_preproduction(project, task_id, pipe)
+    if task.get("capability") == "review_video":
+        return approve_video_review(project, task_id, pipe)
+    if task.get("capability") in FINISH_SCHEMAS:
+        return approve_finish_task(project, task_id, pipe)
+    raise tasks.CapabilityTaskError("this capability has no apply handler")
+
+
+def approve_video_review(project, task_id, pipe=tasks.PIPE):
+    directory = tasks.project_dir(project, pipe)
+    task = tasks.load_task(project, task_id, pipe)
+    if task.get("capability") != "review_video" or task.get("status") != "needs_approval":
+        raise tasks.CapabilityTaskError("only a staged video review can be approved")
+    artifact = _artifact(directory, task)
+    if artifact.get("recommendation") not in ("keep", "revise", "reject") or not artifact.get("summary"):
+        raise tasks.CapabilityTaskError("video review is incomplete")
+    group_id = str((task.get("scope") or {}).get("group") or "unknown")
+    take = os.path.basename(str((task.get("scope") or {}).get("take") or "take"))
+    path = os.path.join(directory, "reviews", "video", f"{group_id}-{os.path.splitext(take)[0]}-{task_id}.yaml")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with take_lock(path):
+        atomic_write(path, yaml.safe_dump({"group": group_id, "take": take, "review": artifact,
+                                           "provenance": {"task": task_id, "knowledge_pack": task.get("knowledge_pack")}},
+                                          allow_unicode=True, sort_keys=False), recover=True)
+    return tasks.transition(project, task_id, "completed", detail=f"Specialist review saved for {take}; Grace still decides keep or reject.", pipe=pipe)
+
+
+def approve_finish_task(project, task_id, pipe=tasks.PIPE):
+    directory = tasks.project_dir(project, pipe); task = tasks.load_task(project, task_id, pipe)
+    capability = task.get("capability")
+    if capability not in FINISH_SCHEMAS or task.get("status") != "needs_approval": raise tasks.CapabilityTaskError("only staged finish work can be approved")
+    artifact = _artifact(directory, task)
+    relative = "release/release-package.yaml" if capability == "finish_and_release" else f"learning/proposals/{task_id}.yaml"
+    path = os.path.join(directory, relative); os.makedirs(os.path.dirname(path), exist_ok=True)
+    with take_lock(path): atomic_write(path, yaml.safe_dump({capability: artifact, "provenance": {"task": task_id, "knowledge_pack": task.get("knowledge_pack")}}, allow_unicode=True, sort_keys=False), recover=True)
+    detail = "Release package saved; posting still requires Grace." if capability == "finish_and_release" else "Learning proposal saved; canonical KB and rules remain unchanged until separately promoted."
+    return tasks.transition(project, task_id, "completed", detail=detail, pipe=pipe)
+
+
+def learning_promotion(project, task_id, apply=False, pipe=tasks.PIPE):
+    directory = tasks.project_dir(project, pipe); task = tasks.load_task(project, task_id, pipe)
+    if task.get("capability") != "promote_learning" or task.get("status") != "completed":
+        raise tasks.CapabilityTaskError("approve the learning proposal before promoting it")
+    artifact = _artifact(directory, task); changes = list(artifact.get("proposed_lessons") or []) + list(artifact.get("kb_updates") or [])
+    root = os.path.dirname(pipe); prepared, errors, texts = [], [], {}
+    for i, change in enumerate(changes, 1):
+        target = str(change.get("target") or ""); find = str(change.get("find") or ""); replace = str(change.get("replace") or "")
+        allowed = target == "pipeline/rules/lessons.yaml" or target.startswith("kb/")
+        path = os.path.realpath(os.path.join(root, target))
+        if not allowed or not path.startswith(os.path.realpath(root) + os.sep) or not os.path.isfile(path):
+            errors.append(f"change {i}: target is not an existing allowed KB/rules file: {target}"); continue
+        text = texts.get(path)
+        if text is None: text = open(path, encoding="utf-8").read()
+        if not find or text.count(find) != 1: errors.append(f"change {i}: find text must occur exactly once in {target}"); continue
+        if not replace or not str(change.get("evidence") or "").strip(): errors.append(f"change {i}: replacement and evidence are required"); continue
+        texts[path] = text.replace(find, replace, 1)
+        prepared.append({"target": target, "find": find, "replace": replace, "evidence": change["evidence"]})
+    receipt = os.path.join(directory, "learning", "promotions", f"{task_id}.yaml")
+    if apply:
+        if errors or not prepared: raise tasks.CapabilityTaskError("promotion validation failed: " + "; ".join(errors or ["no changes"] ))
+        if os.path.exists(receipt): raise tasks.CapabilityTaskError("this proposal was already promoted")
+        for path, text in texts.items():
+            with take_lock(path): atomic_write(path, text, recover=True)
+        os.makedirs(os.path.dirname(receipt), exist_ok=True)
+        atomic_write(receipt, yaml.safe_dump({"task": task_id, "changes": prepared}, allow_unicode=True, sort_keys=False), recover=True)
+    return {"ok": not errors and bool(prepared), "task": task_id, "changes": prepared, "errors": errors, "applied": bool(apply)}
+
+
+def _artifact(directory, task):
+    path = os.path.join(directory, (task.get("artifact") or {}).get("path") or "")
+    if not os.path.isfile(path):
+        raise tasks.CapabilityTaskError("staged artifact is missing")
+    return _load(path)
+
+
+def _require(value, label):
+    if not value:
+        raise tasks.CapabilityTaskError(f"staged artifact has no {label}")
+    return value
+
+
+def _write_yaml(directory, relative, data):
+    path = os.path.join(directory, relative)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with take_lock(path):
+        atomic_write(path, yaml.safe_dump(data, allow_unicode=True, sort_keys=False), recover=True)
+
+
+def approve_preproduction(project, task_id, pipe=tasks.PIPE):
+    directory = tasks.project_dir(project, pipe)
+    task = tasks.load_task(project, task_id, pipe)
+    capability = task.get("capability")
+    if capability not in PREPRODUCTION or task.get("status") != "needs_approval":
+        raise tasks.CapabilityTaskError("only staged preproduction work can be approved")
+    artifact = _artifact(directory, task)
+    provenance = {"task": task_id, "knowledge_pack": task.get("knowledge_pack")}
+    if capability == "develop_source":
+        title = _require(str(artifact.get("title") or "").strip(), "title")
+        brief = _require(str(artifact.get("source_brief") or "").strip(), "source brief")
+        text = f"# {title}\n\n## Premise\n\n{artifact.get('premise', '').strip()}\n\n## Source brief\n\n{brief}\n\n## Creative constraints\n\n" + "\n".join(f"- {x}" for x in artifact.get("creative_constraints") or []) + "\n\n## Open questions\n\n" + "\n".join(f"- {x}" for x in artifact.get("open_questions") or []) + f"\n\n<!-- Studio task: {task_id} -->\n"
+        path = os.path.join(directory, "source", "source-brief.md")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with take_lock(path):
+            atomic_write(path, text, recover=True)
+    elif capability == "design_structure":
+        beats = _require(artifact.get("beats"), "beats")
+        ids = [str(row.get("id") or "") for row in beats]
+        if any(not value for value in ids) or len(ids) != len(set(ids)):
+            raise tasks.CapabilityTaskError("script beats need unique non-empty ids")
+        _write_yaml(directory, "source/script-spec.yaml", {**artifact, "provenance": provenance})
+        story = f"# Story structure\n\n**Logline:** {artifact.get('logline', '')}\n\n" + "\n\n".join(
+            f"## {row.get('id')} · {row.get('time', '')}\n\n{row.get('story_purpose') or row.get('purpose') or ''}\n\n{row.get('visible_action') or row.get('action') or ''}" for row in beats)
+        path = os.path.join(directory, "structure", "story.md")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with take_lock(path):
+            atomic_write(path, story + f"\n\n<!-- Studio task: {task_id} -->\n", recover=True)
+    elif capability == "build_bibles":
+        characters = _require(artifact.get("characters"), "characters")
+        scenes = _require(artifact.get("scenes"), "scenes")
+        _write_yaml(directory, "bibles/project-look.yaml", {"project_look": artifact.get("project_look") or {}, "provenance": provenance})
+        _write_yaml(directory, "bibles/characters.yaml", {"use_in_video_prompt": False, "characters": characters, "provenance": provenance})
+        _write_yaml(directory, "scenes.yaml", {"scenes": scenes, "provenance": provenance})
+    elif capability == "plan_shots":
+        shots = _require(artifact.get("shots"), "shots")
+        groups = _require(artifact.get("groups"), "groups")
+        shot_ids = [str(row.get("id") or "") for row in shots]
+        group_ids = [str(row.get("id") or "") for row in groups]
+        if any(not value for value in shot_ids) or len(shot_ids) != len(set(shot_ids)):
+            raise tasks.CapabilityTaskError("shots need unique non-empty ids")
+        if any(not value for value in group_ids) or len(group_ids) != len(set(group_ids)):
+            raise tasks.CapabilityTaskError("groups need unique non-empty ids")
+        known = set(shot_ids)
+        unknown = sorted({str(sid) for group in groups for sid in group.get("shots") or []} - known)
+        if unknown:
+            raise tasks.CapabilityTaskError("groups reference unknown shots: " + ", ".join(unknown))
+        required = ("time", "beat", "framing", "composition", "camera", "subject_action", "set", "scene")
+        incomplete = [row["id"] for row in shots if any(not row.get(key) for key in required)]
+        if incomplete:
+            raise tasks.CapabilityTaskError("shots missing required production fields: " + ", ".join(incomplete))
+        _write_yaml(directory, "shots.yaml", {"shots": shots, "provenance": provenance})
+        _write_yaml(directory, "groups.yaml", {"groups": groups, "provenance": provenance})
+    return tasks.transition(project, task_id, "completed", detail=f"Approved {capability.replace('_', ' ')} and wrote its canonical project artifacts.", pipe=pipe)
+
+
+def approve_group_prompt(project, task_id, pipe=tasks.PIPE):
+    directory = tasks.project_dir(project, pipe)
+    task = tasks.load_task(project, task_id, pipe)
+    if task.get("capability") != "write_group_prompt" or task.get("status") != "needs_approval":
+        raise tasks.CapabilityTaskError("only a staged group-prompt task can be approved")
+    artifact_ref = task.get("artifact") or {}
+    artifact_path = os.path.join(directory, artifact_ref.get("path") or "")
+    artifact = _load(artifact_path)
+    prompt = str(artifact.get("prompt") or "").strip()
+    if not prompt:
+        raise tasks.CapabilityTaskError("staged artifact has no prompt")
+    groups_path = os.path.join(directory, "groups.yaml")
+    with take_lock(groups_path):
+        data = _load(groups_path)
+        rows = data.get("groups") if isinstance(data, dict) else data
+        group_id = (task.get("scope") or {}).get("group")
+        group = next((row for row in rows or [] if str(row.get("id")) == str(group_id)), None)
+        if not group:
+            raise tasks.CapabilityTaskError(f"group not found: {group_id}")
+        group["prompt"] = prompt
+        group.pop("prompt_source", None)
+        group["prompt_provenance"] = {
+            "author": "studio:seedance_engineer",
+            "authored_at": task.get("updated_at"),
+            "knowledge_pack": task["knowledge_pack"],
+            "resolved_prompt_sha256": knowledge_gate.prompt_sha256(prompt),
+            "task": task_id,
+        }
+        group.pop("revision_required", None)
+        problems = knowledge_gate.validate_prompt(directory, str(group_id), prompt, group["prompt_provenance"])
+        if problems:
+            raise tasks.CapabilityTaskError("prompt failed validation: " + "; ".join(problems))
+        atomic_write(groups_path, yaml.safe_dump(data, allow_unicode=True, sort_keys=False), recover=True)
+    return tasks.transition(project, task_id, "completed", detail=f"Approved prompt applied to group {group_id}.", pipe=pipe)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="command", required=True)
+    gp = sub.add_parser("group-prompt")
+    gp.add_argument("project")
+    gp.add_argument("group")
+    gp.add_argument("--model", required=True)
+    approve = sub.add_parser("approve-group-prompt")
+    approve.add_argument("project")
+    approve.add_argument("task")
+    args = ap.parse_args(argv)
+    try:
+        result = (run_group_prompt(args.project, args.group, args.model) if args.command == "group-prompt"
+                  else approve(args.project, args.task))
+    except Exception as exc:
+        print(f"BLOCKED: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result.get("status") in ("needs_approval", "completed") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

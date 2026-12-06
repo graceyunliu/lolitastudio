@@ -1,0 +1,370 @@
+# Shot ledger for 长风谣 (snow on the bamboo road). Written 2026-11-26 from source/changfengyao-beats.md (draft beats v1).
+# All times are placeholders until the 30 s section of the TikTok sound is chosen (open question in project.yaml).
+# Geography and cameras: scenes.yaml (bamboo_road). Every camera is on the WEST side of the road axis:
+# up the road (north, the glow, his side) reads frame left or deep; down the road (south, her side) reads frame right or near.
+# Costume locks used below: his jian hilt above his RIGHT shoulder, strap right shoulder to left hip, gourd on his left hip;
+# her sabre scabbard on her LEFT hip, black leather with IRON fittings (never brass), drawn sabre in her RIGHT hand.
+# Her hair is not named in any prompt until she picks round bun or 朝天髻 (open question).
+# Video model for every shot: seedance_dreamina (Seedance 2.0 Pro on Dreamina, provider dreamina).
+# Nov 26: camera moves merged from source/changfengyao-camera-blocking-v1.md, mirrored to this map (v1 was drawn from the east bank).
+# Nov 27 (version B2): after S04 the fight leaves the road: S04b to S04d are a 50 m chase through the east grove,
+# S05 to S10 play in the clearing. Map: structure/paths-map-B2.png. Chase rule: camera on the runners' LEFT, so they move
+# right to left. Clearing line runs him (south-west) to her (north-east); cameras south-east of it.
+# This file is now the source of truth for camera moves. `camera` = the one move per clip, in plain words (no timings);
+# the setup in scenes.yaml is where the move starts. `join` = the L062 label (CUT, CHAIN, END); `transition_out` = the edit join (L065).
+# `light` = where the key light (the dusk glow up the road, scenes.yaml sun) sits in this frame (L066).
+shots:
+- id: S01
+  flags_ok: [L011]   # Grace, Nov 26 23:52: he first appears 19 m away on purpose (the hook); S02 is his readable medium
+  sequence: seq-01
+  time: [0.0, 3.0]
+  beat: he walks out of the dusk glow
+  lyric: ""
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_road
+  camera_setup: hook
+  refs: [swordsman-face, swordsman-turnaround, swordswoman-face, swordswoman-turnaround, location-bamboo-road-A-16x9]
+  framing: WS, 24mm, knee height
+  composition: her back large and near on the right third, low in frame; him small at frame centre in the glow where the road bends left; road leads straight away from camera into depth at centre, bamboo walls filling both sides of the wide frame
+  camera: slow push in from behind her along the road, past her left shoulder toward him
+  subject_action: he walks down the road out of the dusk glow toward her
+  emotion: {swordswoman: still resolve, swordsman: weary calm}
+  blocking:
+    swordswoman: {start: her_block, facing: 90}
+    swordsman: {start: him_enter, end: him_walk, facing: her_block}
+  set: location A, the bamboo road at dusk; fresh ankle-deep snow with faint cart ruts, dense snow-laden bamboo walls leaning in to a tunnel, amber and rose glow at the far bend, foreground in cool blue shadow, light snow falling, wind streaming the leaves
+  sfx: wind through bamboo, his boots in snow far off
+  start_frame: as location A from the same low angle; her back fills the near right of frame (sabre scabbard on her left hip, toward frame left of her body), he is a small dark figure stepping out of the glow at the bend
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: The low camera pushes in slowly along the road from behind her, past her left shoulder. Far down the snowy road, the swordsman walks slowly out of the dusk glow toward camera. In the near foreground the swordswoman stands still with her back to camera, cloak and ribbons moving in the wind. Snow sifts from the bamboo.
+  transition_out: hard_cut
+  join: CUT    # v1's HOLD into S02 does not fit: he walks about 7 m off screen between S01 and S02 (time_jump), so S02 is a new size and angle
+  light: key is the dusk glow deep in frame, just left of centre behind him (back light); her back and the near road in cool blue shadow; shadows fall toward camera
+  locks: [location A layout (road straight away into depth, bend left at the glow), her sabre on her LEFT hip with iron fittings, his jian hilt above his right shoulder]
+  risk_tags: [still_over_1s]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: "Hook. HOLD in the draft beat = a held static frame, then cut. His first appearance is deliberately far (silhouette in the glow); S02 is his readable medium (see L011 note in the report). Nov 26 merge. v1's slow push in adopted from Studio's hook spot (0.4 m west of the axis, which is on axis for the eye); the push passes her LEFT shoulder, the same side as S02's over-the-shoulder. A size change inside the take, so it gets an end still (L062 PUSH). Old end frame plan (before start only, Nov 28): the same view a step closer (L062 PUSH); her back and left shoulder larger at the right edge, sabre scabbard on her left hip; him a little larger at frame centre, still small, nearer the camera than at the start, the glow and the left bend behind him"
+
+- id: S02
+  sequence: seq-01
+  time: [3.0, 6.0]
+  beat: he stops; wind drives snow between them
+  lyric: ""
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_road
+  camera_setup: ots
+  time_jump: true            # he walked on between S01 and S02 (about 7 m of road, off screen)
+  refs: [swordsman-face, swordsman-turnaround, swordswoman-face, swordswoman-turnaround, location-bamboo-road-A-16x9]
+  framing: MS on him over her left shoulder, 50mm
+  composition: OTS, him at centre; her soft left shoulder, cloak and sabre hilt on the right edge; road and glow behind him
+  camera: breathing push over her left shoulder (slight push in, settle, ease back)
+  subject_action: he takes his last step and stops, facing her
+  emotion: {swordsman: guarded calm, swordswoman: still resolve}
+  blocking:
+    swordsman: {start: [0, 10.3], end: him_stop, facing: her_block}
+    swordswoman: {start: her_block, facing: 90}
+  set: same road; dusk glow behind him; a gust drives blown snow sideways between them
+  sfx: wind gust, snow hiss
+  start_frame: over her left shoulder (soft, frame right edge, sabre hilt at her left hip just visible) to him a step before his mark, glow behind him, snow blowing across
+  end_frame: 'none: first frame only'
+  motion_prompt: Over the swordswoman's left shoulder, the camera breathes, a slight push in, a pause, an easing back. The swordsman takes one last step and stops, looking at her. A gust drives blown snow sideways between them; his cloak and red belt ends whip in the wind.
+  transition_out: hard_cut
+  join: CUT
+  light: key is the dusk glow behind him, in frame on the left third (back light, rim on his cloak and hair); her shoulder dark in the foreground
+  locks: [his face and costume, red belt ends, jian hilt above right shoulder]
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: Same axis as S01 (camera behind her, west of the line). Nov 26 merge. v1's breathing push adopted; Studio's left shoulder kept (v1's right shoulder mirrors to the left on this map). The push returns to about the start size, so no end still.
+
+- id: S03
+  sequence: seq-01
+  time: [6.0, 8.0]
+  beat: she draws the iron sabre
+  lyric: ""
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_road
+  camera_setup: draw
+  refs: [swordswoman-face, swordswoman-turnaround, location-bamboo-road-A-16x9]
+  framing: CU, 85mm, hip height
+  composition: CU centre on her left hip; her right hand crosses to the grip; the blade comes out toward frame left (up the road) against bright snow
+  camera: static
+  subject_action: her right hand draws the sabre from the scabbard on her left hip
+  emotion: {swordswoman: cold focus}
+  blocking:
+    swordswoman: {start: her_block, facing: 90}
+  set: same road, her near side; snow-bright road behind the blade, bamboo soft
+  sfx: steel leaving leather, wind
+  start_frame: close on her LEFT hip, black leather scabbard with plain iron fittings and round iron guard, moss-grey grip with short indigo pommel ribbon, her right hand closing on the grip across her body
+  end_frame: 'none: first frame only'
+  motion_prompt: Static close-up. Her right hand grips the sabre at her left hip and draws it out in one fast pull; the bare blade flashes against the bright snow. Snow blows past.
+  transition_out: cut_on_action
+  join: CUT    # cut on the draw into S04
+  light: key from frame left and slightly behind camera (the glow is up the road, behind camera left); warm side light on her right hand, the iron guard and the hilt; the scabbard's far edge in shadow
+  locks: [scabbard on her LEFT hip, iron fittings (not brass), round iron guard, indigo pommel ribbon, right hand on grip]
+  risk_tags: [recurring_prop]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: Seedance minimum is 4 s; make 4 s and trim to 2 s. Cut on the draw into S04; both start their charge across this cut (S04 opens one step from contact). This shot must not run until the turnaround sabre fix is approved. Nov 26 merge. v1 also has it static, close on hands and hip, her right hand drawing from the left hip; Studio's spot north-west of her is v1's north-east mirrored, so nothing changed.
+
+- id: S04
+  sequence: seq-01
+  time: [8.0, 23.0]
+  beat: first clash on the road; he breaks away, she chases him through the bamboo, catches him in the clearing and they lock blades [CLASH-FX]
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_road
+  camera_setup: clash
+  refs: [swordsman-face, swordsman-turnaround, swordswoman-face, swordswoman-turnaround, location-bamboo-road-A-16x9]
+  framing: 'one 15 s take in four beats: MS two-shot low on the road, side-tracking chase through the grove, high follow dropping into the clearing, MCU two-shot at the lock'
+  composition: him on the left, her on the right in every beat; during the chase they run toward frame left, him ahead
+  camera: 'starts low three-quarter from the left roadside (S04 start frame), then follows them: side track on their left through the bamboo, rising over the bamboo tops, dropping into the clearing, settling on a close two-shot at the lock'
+  subject_action: they lunge and their blades meet; he breaks off and runs into the east bamboo; she chases him through the grove; he leaps and lands in a snowy clearing and turns; she lands opposite and they lock blades, neither giving
+  emotion: {swordsman: 'fierce, then hunted, then strained respect', swordswoman: 'fierce resolve, then relentless, then unyielding'}
+  blocking:
+    swordsman: {start: him_lunge, end: him_clash, facing: her_lunge}
+    swordswoman: {start: her_lunge, end: her_clash, facing: him_lunge}
+  set: the snowy bamboo road at dusk, then the open bamboo grove beside it, then the round clearing of open snow ringed by bamboo
+  sfx: steel clash, running footfalls in snow, bamboo rattling, landings, blades grinding, breath
+  start_frame: S04_start_gpt1 (the approved S04 start still)
+  end_frame: 'none: start only (Grace, Nov 28)'
+  motion_prompt: '[0-3 s] Low three-quarter view on the snowy bamboo road at dusk. The swordsman and the swordswoman lunge the last step and their blades meet; sparks and snow burst at the contact and snow drops off the bamboo. [3-7 s] He breaks off and sprints into the bamboo beside the road; she chases right behind him. The camera tracks low alongside them on their left; they run toward frame left, him ahead, bamboo trunks whipping past close to the lens. [7-11 s] The camera rises over the snowy bamboo tops following them; he springs off a bamboo stalk and drops into an open snowy clearing, turning to face back; she lands opposite him. [11-15 s] Close two-shot in the clearing, him on the left, her on the right: they close the last step and lock blades, pressing against each other, cold breath between the steel, snow sifting down. Him always on the left, her always on the right. Her curved sabre stays in her right hand, his straight jian in his right hand.'
+  hold: false
+  transition_out: hard_cut
+  join: CUT
+  light: dusk glow from the bend behind him on the road; warm beams through the bamboo gaps in the grove; in the clearing the glow sits deep just left of centre behind them
+  locks: ['him frame LEFT, her frame RIGHT throughout', running right to left in the chase, 'her curved sabre in RIGHT hand, scabbard on LEFT hip, iron fittings', his straight jian in his right hand]
+  risk_tags: [contact_pose, fast_motion, occlusion, multi_location, long_take]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: 'Nov 28, Grace: S04, S04b, S04c, S04d and S05 merged into this one 15 s take (Seedance 2.0 maximum); start frame only, from S04_start. Timed beats in the prompt follow the KB rule for Seedance multi-beat takes (xianxia notes, note 21). Route and sides as in structure/paths-map-B2.png. Old S04b to S05 stills are kept but unused. Speed the chase up 1.3 to 1.5x in the edit if it reads slow.'
+
+- id: S06
+  flags_ok: [L011]   # Grace's go on B2, Nov 27: the killers are faceless by design; their first look is meant to be a group, not a face
+  sequence: seq-01
+  time: [23.0, 25.0]
+  beat: masked killers drop from the bamboo on both sides of the clearing
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: canopy2
+  refs: [location-bamboo-road-A-16x9, killer-turnaround]
+  framing: WS, 14mm, starts at canopy height, ends low
+  composition: killers behind him falling on the left third, killers behind her on the right; snow-laden canopy around them at the start, the clearing and the landings at the end
+  camera: drops with the killers from canopy height on the south-east side of the clearing to chest height
+  subject_action: masked killers drop from the bamboo canopy with falling snow and land at the clearing edges, behind each of them
+  emotion: {killers_sw: menace, killers_ne: menace}
+  blocking:
+    killers_sw: {start: drop_sw, facing: c2, elevation: 6}
+    killers_ne: {start: drop_ne, facing: c2, elevation: 6}
+  set: from the bamboo canopy on the south-east side of the clearing, dropping toward the snow; snow bursting off the leaves as the bodies fall
+  sfx: bamboo whip, snow falling in clumps, landings
+  start_frame: level with the snowy canopy at the clearing edge; dark figures in plain black with blank faceless masks leaping down from the leaves, a group at frame left (behind him) and a group at frame right (behind her), the open clearing below
+  end_frame: 'none: first frame only'
+  motion_prompt: The camera drops with them from the bamboo canopy toward the snow. Masked killers in black fall from the bamboo at both sides of frame and land at the edges of the clearing, shaking loose heavy falls of snow. Their masks are blank and identical.
+  hold: false   # L032: no hold line for fights and big movement
+  transition_out: hard_cut
+  join: CUT
+  light: glow from frame left and deep, backlighting the falling bodies and snow
+  locks: ['faceless identical masks, black clothing', 'group behind him frame LEFT, group behind her frame RIGHT']
+  risk_tags: [crowd]
+  notes: 'Version B2 (Nov 27, Grace: go): drawn on structure/paths-map-B2.png from masters/location-aerial-map-16x9.png. Make 4 s, trim to 2 s. Killer master: masters/killer-turnaround.png (approved Nov 27).'
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+
+
+- id: S06b
+  sequence: seq-01
+  time: [25.0, 26.5]
+  beat: over the locked blades they look at each other; one small nod
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: lock2
+  refs: [swordsman-face, swordsman-turnaround, swordswoman-face, swordswoman-turnaround, location-bamboo-road-A-16x9]
+  framing: CU two-shot, 50mm
+  composition: him on the left third, her on the right third, faces close either side of the locked blades; the glow deep just left of centre behind them
+  camera: static
+  subject_action: blades still locked, they hear the killers land; their eyes meet; he gives one small nod and she answers it
+  emotion: {swordsman: decision, swordswoman: decision}
+  blocking:
+    swordsman: {start: him_lock, facing: swordswoman}
+    swordswoman: {start: her_lock, facing: swordsman}
+  set: the clearing; snow still sifting down; killers out of frame
+  sfx: breath, the last thumps of landings in snow
+  start_frame: 'S05 positions, closer: faces either side of the locked blades, eyes on each other'
+  end_frame: 'none: first frame only'
+  motion_prompt: Static close shot. Their blades stay locked between them. Their eyes meet; he gives one small nod and she answers it with a nod of her own. Snow drifts down between their faces.
+  transition_out: cut_on_action
+  join: CUT
+  light: glow deep and just left of centre behind them; rims on both faces, faces in cool fill
+  locks: ['him frame LEFT, her frame RIGHT', blades locked as in S05, her sabre in RIGHT hand]
+  risk_tags: [faces]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: 'Story check fix 2 (Grace yes, Nov 27): the moment they decide to trust each other. Make 4 s, trim to 1.5 s. Same camera as S05.'
+
+- id: S07
+  sequence: seq-01
+  time: [26.5, 29.5]
+  beat: they break the lock and step back to back
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: b2b2
+  refs: [swordsman-face, swordsman-turnaround, swordswoman-face, swordswoman-turnaround, location-bamboo-road-A-16x9]
+  framing: MS two-shot, 35mm, three-quarter from the south-east
+  composition: him on the left third turning to face the killers behind him (frame left), her on the right turning to face the killers behind her (frame right); their backs meet near centre, both bodies readable
+  camera: 'slow pull back (Grace, Nov 28: widens from waist up to full figures as they step back to back; keeps S07_end_gpt2)'
+  subject_action: they throw their blades apart, each turns half round, and they step back until their backs touch
+  emotion: {swordsman: alert, swordswoman: alert}
+  blocking:
+    swordsman: {start: him_lock, end: him_b2b2, facing: 225}
+    swordswoman: {start: her_lock, end: her_b2b2, facing: 45}
+  set: the clearing; killers landing at both edges, just out of frame
+  sfx: steel slide, boots in snow
+  start_frame: S04 end positions in the clearing seen three-quarter; him frame left, her frame right, blades locked
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: The camera pulls back slowly and smoothly, widening from waist up to full figures. The two throw their blades apart, each turns half round, and they step back until their backs touch. He ends facing toward frame left; she ends facing toward frame right. Cloaks swing, snow sifts down.
+  hold: false   # L032: no hold line for fights and big movement
+  transition_out: cut_on_action
+  join: CUT
+  light: glow deep and just left of centre behind them; rims on both
+  locks: ['him frame LEFT (south-west), her frame RIGHT (north-east)', 'her sabre in RIGHT hand, scabbard on LEFT hip', cameras south-east of the line only, no swap of sides; each turns in place]
+  risk_tags: [recurring_prop]
+  notes: "Version B2 (Nov 27, Grace: go): drawn on structure/paths-map-B2.png from masters/location-aerial-map-16x9.png. He turns to face the south-west killers, she the north-east ones; neither crosses the other. Old end frame plan (before start only, Nov 28): back to back at the centre of the clearing; him on the left facing frame left (south-west), jian in his right hand; her on the right facing frame right (north-east), sabre in her RIGHT hand, empty scabbard on her LEFT hip"
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+
+- id: S08
+  flags_ok: [share the center]   # back to back by design
+  sequence: seq-01
+  time: [29.5, 32.5]
+  beat: killers close in from both sides of the clearing
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: high2
+  refs: [swordsman-turnaround, swordswoman-face, swordswoman-turnaround, location-bamboo-road-A-16x9, killer-turnaround]
+  framing: EWS high angle, 24mm, about 10 m up
+  composition: the pair small at the centre of the round clearing; killers advancing out of the bamboo from frame left (behind him) and from upper right (behind her); bamboo tops framing the edges
+  camera: slow rising track high on the south-east side of the clearing; never crosses the line
+  subject_action: the two groups of killers close in on the pair
+  emotion: {swordsman: ready, swordswoman: ready, killers_sw: menace, killers_ne: menace}
+  blocking:
+    swordsman: {start: him_b2b2, facing: 225}
+    swordswoman: {start: her_b2b2, facing: 45}
+    killers_sw: {start: drop_sw, end: close_sw, facing: c2}
+    killers_ne: {start: drop_ne, end: close_ne, facing: c2}
+  set: the clearing from above at an angle; open snow with a ring of bamboo, footprints from the chase leading in
+  sfx: wind, many boots in snow
+  start_frame: high wide over the clearing; the pair back to back at frame centre, him facing frame left, her facing upper right; killers stepping out of the bamboo at both sides
+  end_frame: 'none: first frame only'
+  motion_prompt: High angle; the camera rises slowly while tracking a little to the left. The two stand back to back at the centre of a snowy clearing ringed by bamboo. Masked killers step out of the bamboo on both sides and close in on them through the snow.
+  hold: false   # L032: no hold line for fights and big movement
+  transition_out: hard_cut
+  join: CUT
+  light: glow deep at the upper left beyond the bamboo; long shadows toward the lower right
+  locks: ['him frame LEFT (south-west), her frame RIGHT (north-east)', 'her sabre in RIGHT hand, scabbard on LEFT hip', 'cameras south-east of the line only']
+  risk_tags: [crowd]
+  notes: 'Version B2 (Nov 27, Grace: go): drawn on structure/paths-map-B2.png from masters/location-aerial-map-16x9.png. Replaces the road-diagonal version.'
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+
+- id: S09
+  flags_ok: [share the center]   # back to back by design
+  sequence: seq-01
+  time: [32.5, 35.5]
+  beat: shared hero move, one sweeping arc, killers thrown back [CLASH-FX]
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: sweep2
+  refs: [swordsman-face, swordsman-turnaround, swordswoman-face, swordswoman-turnaround, location-bamboo-road-A-16x9, killer-turnaround]
+  framing: FS low angle, 18mm, starts side-on from the south-east
+  composition: centre by intent, the pair as one turning axis; killers at both frame edges flung outward
+  camera: static, low, side-on from the south-east (Grace, Nov 27, arc dropped; the spin carries the shot)
+  subject_action: back to back they turn one full circle together, jian and sabre sweeping one arc
+  emotion: {swordsman: fierce focus, swordswoman: fierce focus, killers_sw: shock, killers_ne: shock}
+  blocking:
+    swordsman: {start: him_b2b2, facing: 225}
+    swordswoman: {start: her_b2b2, facing: 45}
+    killers_sw: {start: close_sw, end: thrown_sw, facing: c2}
+    killers_ne: {start: close_ne, end: thrown_ne, facing: c2}
+  set: centre of the clearing; slow motion; snow and sparks thrown outward in a ring
+  sfx: blade whoosh, impacts, snow burst
+  start_frame: low, side-on from the south-east; back to back, him on the left facing frame left, her on the right facing frame right, sabre in her right hand; killers lunging in at both edges
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: Slow motion, static camera. Back to back, the two turn together through one full circle, jian and sabre sweeping one continuous arc; the masked killers are thrown back out of frame into the bamboo. The pair finish exactly as they began, him on the left, her on the right, a ring of snow and sparks settling around them.
+  hold: false   # L032: no hold line for fights and big movement
+  transition_out: hard_cut
+  join: CHAIN
+  light: glow deep in frame at the upper left beyond the bamboo, backlighting the spin and the snow ring
+  locks: ['him frame LEFT (south-west), her frame RIGHT (north-east)', 'her sabre in RIGHT hand, scabbard on LEFT hip', cameras south-east of the line only, ends in the start facings (one full turn), static camera]
+  risk_tags: [contact_pose, crowd, slow_speed]
+  notes: "Version B2 (Nov 27, Grace: go): drawn on structure/paths-map-B2.png from masters/location-aerial-map-16x9.png. Arc dropped Nov 27 (Grace kept S09_end from the same angle as the start); static camera, S10 starts from this camera spot. Freeze and slow-motion ramps go in the edit. Old end frame plan (before start only, Nov 28): same camera as the start; the pair back to back at centre, him left, her right, blades out after the full turn; killers thrown back into the bamboo and gone from frame; a ring of snow and sparks settling"
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+
+- id: S10
+  flags_ok: [share the center, composition says]   # back to back at centre by design
+  sequence: seq-01
+  time: [35.5, 40.5]
+  beat: still, back to back; the shaken bamboo drops its snow all around
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: end2
+  refs: [swordsman-face, swordsman-turnaround, swordswoman-face, swordswoman-turnaround, location-bamboo-road-A-16x9]
+  framing: WS, 18mm, knee height at the start, rising
+  composition: centre by intent, the pair back to back at frame centre, him on the left side of the pair facing frame left, her on the right side facing frame right; the ring of bamboo around the clearing, the glow deep at the left third
+  camera: slow pull back and rise from S09 camera spot (side-on from the south-east), away from the pair; stays south-east of the line
+  subject_action: they stand motionless back to back while snow falls from the shaken bamboo all around the clearing; at the very end she turns her head slightly toward him
+  emotion: {swordswoman: spent calm, swordsman: spent calm}
+  blocking:
+    swordsman: {start: him_b2b2, facing: 225}
+    swordswoman: {start: her_b2b2, facing: 45}
+  set: the clearing from knee height; snow pouring off the bamboo in veils on every side, trampled snow, killers gone
+  sfx: wind, snow sliding off leaves
+  start_frame: 'chain: the real last frame of the kept S09 take (L062 CHAIN)'
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: The camera pulls back slowly and rises. The two stand still back to back in the snowy clearing while snow falls from the shaken bamboo all around them in slow veils. At the very end she turns her head slightly toward him.
+  transition_out: hard_cut
+  join: END
+  light: glow deep in frame on the left third beyond the bamboo; rims on both, faces in cool fill
+  locks: [both still except her small head turn at the end, same facings as S09 end, 'her sabre in RIGHT hand, scabbard on LEFT hip']
+  risk_tags: [still_over_1s]
+  notes: "Version B2 (Nov 27, Grace: go): drawn on structure/paths-map-B2.png from masters/location-aerial-map-16x9.png. No longer mirrors S01 on the road; the ending is surrounded by bamboo instead. Old end frame plan (before start only, Nov 28): wider and higher, made from S09 approved end still once the S09 take is kept; the pair small at the centre of the clearing, bamboo all around, snow veils falling"
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null

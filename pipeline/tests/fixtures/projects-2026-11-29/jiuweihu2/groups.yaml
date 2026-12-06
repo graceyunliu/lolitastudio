@@ -1,0 +1,19 @@
+groups:
+- {id: G1, title: down the mountain, shots: [S01, S02], anchor: S02, keeper_still: media/stills/S02_start_b.png, model: kling4, prompt: 'WS angle, 28mm: the man and the fox walk down the path side by side.'}
+- {id: G2, title: she looks up, shots: [S03], anchor: S03, model: kling4, keeper_still: media/stills/S03_start_a.png}
+- {id: G3, title: he smiles, shots: [S04], anchor: S04, model: kling4, keeper_still: media/stills/S04_start_b.png}
+- {id: G4, title: the river, shots: [S05, S06], anchor: S05, keeper_still: media/stills/S05_start_a.png, prompt: 'Shot 1 (0.0-2.0 s), EWS, 24mm: the pair step out onto the riverbank as mist drifts over the water.
+
+    Shot 2 (2.0-6.0 s), cut to MS, 50mm, low near the water: the fox turns around, walks toward the river, lowers her head and laps at the river, rings spreading. camera closes in slowly', model: kling4}
+- {id: G5, title: he watches, shots: [S07], anchor: S07, model: kling4, keeper_still: media/stills/S07_start_b.png}
+- {id: G6, title: the change, shots: [S08, S09], anchor: S08, end_frame: S09, keeper_still: media/stills/S08_start_b.png, end_still: media/stills/S09_end_a.png}
+- {id: G6b, title: she sits up and opens her eyes, shots: [S09b], anchor: S09b, model: kling4, keeper_still: media/stills/S09b_start_a.png, prompt: 'One continuous shot, 6 seconds, MS, 50mm, low, same framing held, camera static.
+
+    (0.0-3.0 s) she slowly draws both hands out of the water and straightens her back, still kneeling at the river''s edge, her face lifting toward the light with her eyes closed; water drips from her fingers.
+
+    (3.0-6.0 s) she lowers her chin a little and slowly opens her eyes, calm and newly awake, her ribbons and gauze sleeves stirring in the breeze. She stays kneeling the whole time; she does not stand, bow or move toward the water.'}
+- {id: G7, title: she opens her eyes, shots: [S10], anchor: S10, model: kling4, keeper_still: media/stills/S10_from_bridge_fix_c1.png, prompt: 'Shot 1 (0.0-3.0 s), CU, 85mm, camera static: she stays kneeling exactly where she is; she lowers her chin a little and slowly opens her eyes, a soft breath, her ribbons stirring in the breeze. She does not bow, stand or move toward the water.'}
+- {id: G8, title: mesmerized, shots: [S11], anchor: S11, model: kling4, keeper_still: media/stills/S11_start_a.png}
+- {id: G9, title: she rises, shots: [S12], anchor: S12, keeper_still: media/stills/S12_start_a.png, prompt: 'Shot 1 (0.0-3.5 s), MS two-shot, 35mm: she rises and turns around to him'}
+- {id: G10, title: the head pat, shots: [S13], anchor: S13, model: kling4, keeper_still: media/stills/S13_start_a.png}
+- {id: G11, title: together, shots: [S14], anchor: S14, keeper_still: media/stills/S14_start_a.png, model: kling4, prompt: 'Shot 1 (0.0-3 s), EWS, 24mm: the two stand together by the river as the mist drifts; camera moves up into an aerial view'}

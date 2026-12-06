@@ -1,0 +1,8 @@
+# Edit decision list. `lgc.py render <project>` builds the video from this file,
+# so every version is reproducible. Never edit by hand in an NLE without writing the op here.
+edit:
+  version: 1
+  fps: 24
+  size: [1920, 1080]
+  guide_audio: null
+  ops: []

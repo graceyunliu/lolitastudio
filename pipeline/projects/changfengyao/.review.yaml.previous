@@ -1,0 +1,70 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  S01:
+    status: stills_approved
+    keeper_still: S01_start_gpt1.png
+    reviewed: '2026-11-28T01:19:27'
+  S02:
+    status: keeper
+    keeper_still: S02_start_gpt1.png
+    reviewed: '2026-11-30T17:12:04'
+    keeper_clip: S02_v1_seedance_dreamina.mp4
+  S03:
+    status: keeper
+    keeper_still: S03_start_gpt1.png
+    reviewed: '2026-11-30T17:12:02'
+    keeper_clip: S03_v1_seedance_dreamina.mp4
+  S04:
+    status: keeper
+    keeper_still: S04_start_gpt1.png
+    reviewed: '2026-11-30T17:11:58'
+    keeper_clip: S04_v2_seedance_dreamina.mp4
+  S04b:
+    status: stills_approved
+    keeper_still: S04b_start_gpt1.png
+    reviewed: '2026-11-28T01:19:27'
+  S04c:
+    status: stills_approved
+    keeper_still: S04c_start_gpt1.png
+    reviewed: '2026-11-28T01:19:27'
+  S04d:
+    status: stills_approved
+    keeper_still: S04d_start_gpt1.png
+    reviewed: '2026-11-28T01:19:28'
+  S05:
+    status: keeper
+    keeper_still: S05_start_gpt4.png
+    reviewed: '2026-11-30T17:12:37'
+    keeper_clip: S05_v1_seedance_dreamina.mp4
+  S06:
+    status: keeper
+    keeper_still: S06_start_gpt2.png
+    reviewed: '2026-12-03T00:20:54'
+    keeper_clip: S06_v1_seedance_dreamina.mp4
+  S06b:
+    status: keeper
+    keeper_still: S06b_start_gpt2.png
+    reviewed: '2026-11-30T17:12:44'
+    keeper_clip: S06b_v1_seedance_dreamina.mp4
+  S07:
+    status: keeper
+    keeper_still: S07_start_gpt2.png
+    reviewed: '2026-11-30T17:12:47'
+    keeper_clip: S07_v1_seedance_dreamina.mp4
+  S08:
+    status: keeper
+    keeper_still: S08_start_gpt1.png
+    reviewed: '2026-11-30T17:12:53'
+    keeper_clip: S08_v1_seedance_dreamina.mp4
+  S09:
+    status: motion_ready
+    keeper_still: S09_start_gpt1.png
+    reviewed: '2026-11-30T15:01:41'
+  S10:
+    status: keeper
+    reviewed: '2026-11-30T17:13:16'
+    keeper_clip: S10_v1_seedance_dreamina.mp4
+  S08b:
+    status: motion_ready
+    keeper_still: S08b_start_gpt1.png
+    reviewed: '2026-11-30T20:07:37'

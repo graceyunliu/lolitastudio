@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, pale celadon and white palette, delicate glowing highlights. A medium shot of a bamboo pavilion in morning mist. A slender, strikingly beautiful man of twenty-five with fine delicate features, fair jade-like skin, a clean-shaven face and waist-length loose black hair half tied with a white silk ribbon, wearing layered flowing white robes with wide sleeves sits upright reading a bamboo scroll. A tall, elegant man of twenty-six with refined handsome features, a clean-shaven face and long black hair in a high ponytail tied with a red ribbon, wearing flowing black robes with dark red lining leans on the railing beside him, chin in hand, watching him with a lazy smile. [Shot 2] At 00:05.000, the camera cuts to a close-up of the same elegant man in black robes with the red hair ribbon leaning in closer, eyes bright with mischief. He (S1) says in a light, teasing young man's voice: <d>[Chinese] 师兄，你耳朵红了。</d> [Shot 3] At 00:10.000, the camera cuts to a close-up of the same beautiful man in white robes with the white hair ribbon, face perfectly calm, ears bright red, slowly raising the scroll to hide his face. Bamboo leaves drift down.\n\noverall_soundscape: Bamboo rustling, a distant bird, a scroll creaking as it is raised.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

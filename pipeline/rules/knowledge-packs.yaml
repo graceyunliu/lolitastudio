@@ -1,0 +1,228 @@
+# Task knowledge is resolved by Studio. Seats do not have to remember these lists.
+version: 1
+packs:
+  project_intent:
+    required:
+      - pipeline/team/cards/producer.md
+      - pipeline/team/cards/counsel.md
+    project_inputs: [project.yaml]
+
+  source_development:
+    required:
+      - pipeline/team/cards/showrunner.md
+      - kb/story/structure.md
+    project_inputs: [project.yaml]
+    optional_project_inputs: [source/]
+
+  story_review:
+    required:
+      - pipeline/team/cards/showrunner.md
+      - pipeline/team/cards/creative_director.md
+      - kb/story/structure.md
+    project_inputs: [project.yaml, source/, structure/]
+
+  visual_development:
+    required:
+      - pipeline/team/cards/production_designer.md
+      - pipeline/team/cards/creative_director.md
+      - kb/shenmei/palettes.md
+      - kb/guzhuang/formulas.md
+    project_inputs: [project.yaml, source/, structure/]
+
+  shot_planning:
+    required:
+      - pipeline/team/cards/cinematographer.md
+      - pipeline/team/cards/script_supervisor.md
+      - kb/craft/camera-moves.md
+      - kb/craft/composition.md
+    project_inputs: [project.yaml, source/, structure/, bibles/, scenes.yaml, shots.yaml]
+
+  blocking_review:
+    required:
+      - pipeline/team/cards/script_supervisor.md
+      - kb/craft/composition.md
+    project_inputs: [project.yaml, scenes.yaml, shots.yaml, bibles/]
+
+  video_review:
+    required:
+      - pipeline/team/cards/script_supervisor.md
+      - pipeline/team/cards/cinematographer.md
+    project_inputs: [project.yaml, shots.yaml, groups.yaml, takes.csv, bibles/, media/clips/]
+
+  fight_planning:
+    required:
+      - pipeline/team/cards/showrunner.md
+      - pipeline/team/cards/cinematographer.md
+      - kb/craft/action-principles.md
+      - kb/craft/fight-rhythm.md
+      - kb/craft/techniques.yaml
+    project_inputs: [project.yaml, source/, structure/beat-map.md, shots.yaml]
+
+  demand_research:
+    required:
+      - pipeline/docs/specs/demand-research-2026-12-01/tech-spec.md
+      - pipeline/team/cards/research_strategist.md
+    project_inputs: []
+
+  idea_evaluation:
+    required:
+      - pipeline/team/cards/creative_director.md
+      - pipeline/team/cards/research_strategist.md
+    project_inputs: []
+
+  script_development:
+    required:
+      - pipeline/team/cards/showrunner.md
+      - kb/story/structure.md
+      - kb/craft/dialogue-scenes.md
+    project_inputs:
+      - project.yaml
+      - source/
+
+  storyboard_planning:
+    required:
+      - pipeline/team/cards/cinematographer.md
+      - pipeline/team/cards/script_supervisor.md
+      - kb/craft/camera-moves.md
+      - kb/craft/composition.md
+    project_inputs:
+      - project.yaml
+      - source/
+      - bibles/
+      - scenes.yaml
+      - structure/beat-map.md
+
+  group_prompt:
+    required:
+      - pipeline/team/cards/seedance_engineer.md
+      - kb/craft/seedance-prompting.md
+      - kb/craft/camera-moves.md
+      - pipeline/rules/models.yaml
+    project_inputs:
+      - project.yaml
+      - shots.yaml
+      - groups.yaml
+      - scenes.yaml
+      - prompts.yaml
+      - bibles/
+      - takes.csv
+
+  prompt_direction:
+    required:
+      - pipeline/team/cards/creative_director.md
+      - kb/shenmei/palettes.md
+      - kb/craft/README.md
+    project_inputs:
+      - project.yaml
+      - source/
+      - structure/
+      - shots.yaml
+      - groups.yaml
+      - prompts.yaml
+
+  group_prompt_fight:
+    extends: group_prompt
+    required:
+      - kb/craft/action-principles.md
+      - kb/craft/fight-prompts.md
+      - kb/craft/fight-rhythm.md
+      - kb/craft/techniques.yaml
+    project_inputs:
+      - structure/beat-map.md
+
+  eigen_prompt:
+    required:
+      - pipeline/team/cards/cinematographer.md
+      - kb/craft/camera-moves.md
+      - kb/craft/flythrough.md
+      - pipeline/rules/models.yaml
+    project_inputs:
+      - project.yaml
+      - shots.yaml
+      - scenes.yaml
+      - prompts.yaml
+      - bibles/
+      - takes.csv
+
+  stills_job:
+    required:
+      - pipeline/team/cards/production_designer.md
+      - pipeline/team/cards/script_supervisor.md
+      - pipeline/team/stills-check-method.md
+    project_inputs:
+      - project.yaml
+      - shots.yaml
+      - scenes.yaml
+      - prompts.yaml
+      - bibles/
+
+  still_review:
+    required:
+      - pipeline/team/cards/script_supervisor.md
+      - pipeline/team/stills-check-method.md
+    project_inputs:
+      - project.yaml
+      - shots.yaml
+      - scenes.yaml
+      - bibles/
+      - media/stills/
+
+  edit_planning:
+    required:
+      - pipeline/team/cards/editor.md
+      - kb/craft/editing.md
+      - kb/craft/techniques.yaml
+    conditional:
+      fight:
+        - kb/craft/fight-rhythm.md
+        - kb/craft/action-principles.md
+    project_inputs:
+      - project.yaml
+      - shots.yaml
+      - takes.csv
+      - structure/beat-map.md
+      - media/clips/
+
+  edit_review:
+    extends: edit_planning
+    project_inputs:
+      - edit/
+      - media/renders/
+
+  learning_proposal:
+    required:
+      - pipeline/team/cards/asset_librarian.md
+      - pipeline/rules/lessons.yaml
+      - kb/README.md
+    project_inputs:
+      - project.yaml
+      - takes.csv
+      - review.yaml
+
+  release:
+    required:
+      - pipeline/team/cards/editor.md
+      - pipeline/team/cards/copywriter.md
+      - pipeline/team/cards/growth.md
+    project_inputs:
+      - project.yaml
+    optional_project_inputs:
+      - media/renders/
+      - release/
+
+  external_take_receipt:
+    required:
+      - pipeline/rules/models.yaml
+    project_inputs:
+      - project.yaml
+      - shots.yaml
+      - groups.yaml
+      - takes.csv
+
+  craft_reference_study:
+    required:
+      - pipeline/team/cards/creative_director.md
+      - kb/README.md
+      - kb/craft/README.md
+    project_inputs:
+      - project.yaml

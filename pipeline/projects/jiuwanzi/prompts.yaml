@@ -1,0 +1,52 @@
+# Prompts for `lgc.py gen jiuwanzi <key>`. The suffix is added to every prompt unless no_suffix: true.
+# Built from bibles/characters.md and bibles/world.md. Edit freely; every take logs which key and seed it used.
+size: [1360, 768]   # landscape first; vertical drafts use [768, 1360]
+suffix: >-
+  Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features,
+  natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze,
+  monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic
+  colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet
+  believable, no glossy mobile-game aesthetic, ancient pre-dynastic bronze-age world, 9:16 vertical, no text, no watermark
+# style: kb/craft/styles/stylized-cinematic-mythic-realism (Style B, chosen 2026-11-12). Old photoreal suffix retired.
+# Style by stage (project.style_stages): stills and frames are photoreal on purpose; Style B is added to motion prompts.
+still_suffix: >-
+  Photoreal cinematic film still, real human actors, practical costumes and sets, natural skin texture,
+  ancient pre-dynastic bronze-age world, practical lightning as key light, heavy rain and steam,
+  cinematic color grade, subtle film grain, no text, no watermark
+video_suffix: >-
+  Render in stylized cinematic Chinese mythological realism: subtly idealized features, painterly atmospheric depth,
+  muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded
+  elemental effects, mythic yet believable, no glossy mobile-game aesthetic.
+prompts:
+  nuba_portrait: >-
+    Medium close-up portrait of a young Chinese woman in her early twenties, a goddess, long phoenix eyes with lifted outer
+    corners, dark straight brows, a small glowing red-gold vertical mark between her brows, very long black hair half tied
+    in a simple high knot with a plain bone-white hairpin, the rest falling loose to her waist and lifting in rising heat,
+    deep celadon-green layered robe with crossed collar and faint thunder-cloud pattern woven at the cuffs, sleeves bound at
+    the forearm with green cord, jade arc pendant on a red cord, calm unreadable expression, standing in heavy rain at night,
+    raindrops turning to steam on her shoulders, lightning rim light, 85mm lens, shallow depth of field, headroom above her head
+  nuba_fullbody: >-
+    Full-body shot of a young Chinese goddess in her early twenties standing barefoot in mud on a storm-dark battlefield,
+    very long black hair half up with a bone-white pin, deep celadon-green layered ancient robe with wide sleeves bound at the
+    forearm, faint thunder-cloud pattern at the hem, jade arc pendant on a red cord at her waist, rain hissing into steam all
+    around her body, the ground cracking dry under her feet, lightning behind her, 35mm lens, thirds composition, headroom
+  fengbo: >-
+    Medium shot of the Wind Earl, an ageless lean Chinese man floating in the air in a storm, grey-white hair whipping sideways,
+    pale grey-blue robes in long torn strips streaming in the wind, an ancient bronze mask pushed up on his head, pale streaks
+    of visible wind slicing through the rain around his hands, cruel playful smile, lightning behind, 50mm lens
+  yushi: >-
+    Medium shot of the Rain Master, a broad heavy Chinese man with a long wet beard, soaked black-blue robes and a cape of
+    woven reeds shedding water, pale rain-colored eyes, raising one hand as the rain bends into a whip of water above him,
+    grounded and immense, standing in a flooded field, lightning, 50mm lens
+  chiyou_warrior: >-
+    Medium shot of an ancient bronze-age warrior of Chiyou's army in heavy rain, a bronze taotie mask with bull horns covering
+    the face, bronze scale armor over wet hide, holding a bronze dagger-axe, rows of identical masked warriors behind him in the
+    rain, menacing, torchlight and lightning, 50mm lens
+  storm_valley: >-
+    Extreme wide shot of a vast river plain between jagged mountains under a black rotating supercell, lightning forks walking
+    along the ridges, a flooding brown river, an ancient army camp with tall horned banners on a ridge in heavy rain, tiny
+    figures for scale, low horizon with the sky filling two thirds of the frame, epic scale
+  village_road_north: >-
+    Wide shot at pale dawn after a storm, a few ancient reed-and-timber houses on stilts at the edge of a wet plain, wooden doors
+    closed, thin smoke, cracked drying earth turning into a thin snowfield toward distant northern mountains, a small figure in a
+    green robe walking away north on the right third, soft snow falling from a clear pale sky, low sun behind

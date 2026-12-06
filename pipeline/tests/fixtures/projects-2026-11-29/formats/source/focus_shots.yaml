@@ -1,0 +1,185 @@
+shots:
+- id: D01
+  sequence: focus
+  time:
+  - 0
+  - 14
+  beat: D01 耽美 · 断袖 cut sleeve, 35mm drama + dry narrator (scientist)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action period drama on 35mm film: long-lens close-ups, shallow depth of field, soft daylight through gauze curtains, fine grain, a palette of black, deep red and gold. Slow push in. A Western Han emperor in his thirties in a black robe with wide red-edged sleeves sits at a low lacquer table covered with bamboo-slip scrolls. Beside him a court official in his thirties in dark blue robes has fallen asleep at the table, his head resting on the emperor''s wide sleeve. The emperor glances at the door, then down at him. A dry, warm woman (S1) says in an off-screen voiceover: <d>[English] Han dynasty. The emperor has a meeting. His favourite is asleep on his sleeve.</d> [Shot 2] At 00:06.000, the camera cuts to an extreme close-up of the emperor''s hand drawing a small bronze knife and slowly cutting through the black silk of his own sleeve. She (S1) says in an off-screen voiceover: <d>[English] So he cuts the sleeve.</d> [Shot 3] At 00:09.500, the camera cuts to a static wide shot: the emperor tiptoes out with one sleeve missing; the official sleeps on, the cut sleeve under his cheek. She (S1) says in an off-screen voiceover: <d>[English] Chinese still calls it cut sleeve. Historians say they were close friends.</d> Both men''s lips remain closed. No subtitles, no on-screen text.
+
+
+    overall_soundscape: A quiet hall, silk rustling, a blade parting cloth, soft footsteps on wood, slow breathing.
+
+
+    non_diegetic_music: A single guqin, sparse slow plucked notes, very quiet.'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test (Grace: 耽美 and 15 s time travel). Advisor''s prompt sent exactly as written, seed 101. Judge: how well does Eigen handle it (acting, restraint, two men in frame, period accuracy, narration)?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: D02
+  sequence: focus
+  time:
+  - 0
+  - 14
+  beat: D02 耽美 · 知己 Just Good Friends, bamboo grove in rain + newsreader (professor)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action historical drama, photorealistic, 85mm lens, slow push in, shallow depth of field; heavy rain at dusk in a bamboo grove, desaturated green-grey palette, soft diffusion. Two men in their thirties stand very close under one small oil-paper umbrella: a general in dark armour holding the umbrella, and a strategist in pale grey scholar''s robes holding a folded fan. The general tilts the umbrella so the strategist stays dry and his own shoulder is soaked. Neither speaks; they hold each other''s gaze. A brisk, official-sounding American newsreader (S1) says in an off-screen voiceover: <d>[English] The general and his strategist. Colleagues. Close colleagues.</d> [Shot 2] At 00:08.000, the camera cuts to a close-up of the strategist''s hand reaching up to brush a raindrop from the general''s cheek, then stopping an inch away and lowering. The newsreader (S1) continues, firmly: <d>[English] Just very good friends. Nothing to see here.</d>
+
+
+    overall_soundscape: Heavy rain on bamboo leaves and on the paper umbrella, distant thunder, one held breath.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test (Grace: 耽美 and 15 s time travel). Advisor''s prompt sent exactly as written, seed 101. Judge: how well does Eigen handle it (acting, restraint, two men in frame, period accuracy, narration)?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: D03
+  sequence: focus
+  time:
+  - 0
+  - 14
+  beat: D03 耽美 · Very Good Friends, bridge in rain + historian voiceover (engineer)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Period romance drama cinematography, soft diffusion, shallow focus, backlit rain, cool teal night with warm lantern light. A medium two-shot on a stone bridge at night in heavy rain: a tall general in his thirties in worn leather armour holds an oil-paper umbrella over a court astronomer in his thirties in dark teal robes who is studying a star chart. The umbrella is tilted entirely over the astronomer; rain soaks the general''s shoulder. [Shot 2] At 00:04.000, the camera cuts to a close-up of the astronomer. He looks up from the chart, sees the wet shoulder, then meets the general''s eyes and holds the look. He (S1), in a low, quiet, even voice, says: <d>[Chinese] 你肩膀湿了。</d> [Shot 3] At 00:07.500, the camera cuts to a close-up of the general in slight slow motion, rain running off his armour. He almost smiles. He (S2), in a warm, rough, easy voice, says: <d>[Chinese] 没注意。</d> [Shot 4] At 00:11.000, the camera cuts to a wide shot from behind as the two walk away under the one umbrella, the astronomer now half a step closer. A dry, authoritative English historian in his sixties (S3) says in an off-screen voiceover: <d>[English] Historians agree they were very good friends.</d>
+
+
+    overall_soundscape: Heavy rain on stone and oiled paper, a distant night watchman''s wooden clapper, footsteps on the wet bridge.
+
+
+    non_diegetic_music: A single slow bamboo flute phrase enters at the held look and stops dead just before the historian speaks.'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test (Grace: 耽美 and 15 s time travel). Advisor''s prompt sent exactly as written, seed 101. Judge: how well does Eigen handle it (acting, restraint, two men in frame, period accuracy, narration)?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: D04
+  sequence: focus
+  time:
+  - 0
+  - 14
+  beat: D04 耽美 · Very Good Friends, museum audio guide (showrunner)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Photorealistic cinematic live-action footage in the style of a high-budget Chinese wuxia drama, 85mm lens, shallow depth of field, soft grey-green rainy daylight, gentle slow motion. A medium shot of two adult Chinese men in their thirties walking side by side along a misty mountain road in the rain under one small oil-paper umbrella: a stern, broad-shouldered swordsman in a dark teal robe with a silver hair crown and a sword on his back, and a slighter, smiling physician in a pale grey robe with a brown medicine gourd at his belt. The swordsman holds the umbrella entirely over the physician, his own shoulder soaked. A narrator (S1), a dry, prim, elderly American woman like a museum audio guide, says in an off-screen voiceover: <d>[English] The swordsman and the physician travelled together for eleven years.</d> [Shot 2] At 00:05.000, the camera cuts to a wide shot inside a small candle-lit inn room at night with one narrow bed. The same swordsman in the dark teal robe and the same physician in the pale grey robe stand side by side looking at the bed, then glance at each other and both look away. The narrator (S1) continues in the off-screen voiceover: <d>[English] Records show they always shared one room. To save money.</d> [Shot 3] At 00:10.000, the camera cuts to a close-up by candlelight of the swordsman in the dark teal robe asleep sitting upright against the wall, as the physician in the pale grey robe gently draws a blanket over his shoulders and pauses, looking at him. The narrator (S1) says firmly in the off-screen voiceover: <d>[English] Historians agree. They were very good friends.</d> No on-screen text, no subtitles.
+
+
+    overall_soundscape: Steady rain on an oil-paper umbrella and wet footsteps; then a quiet inn room, a candle flame, rain on roof tiles, soft cloth rustling.
+
+
+    non_diegetic_music: A slow, tender melody on solo guqin and xiao flute, sincere and romantic, swelling on the last line.'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test (Grace: 耽美 and 15 s time travel). Advisor''s prompt sent exactly as written, seed 101. Judge: how well does Eigen handle it (acting, restraint, two men in frame, period accuracy, narration)?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: X01
+  sequence: focus
+  time:
+  - 0
+  - 14
+  beat: X01 时间旅行 · 15 Seconds in Chang'an AD 750, action camera (scientist)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action first-person footage as if filmed on a small action camera held at chest height: very wide lens, slight walking wobble, natural dusk light, dust in the air, no modern objects anywhere. POV shot walking forward through the crowded West Market of Tang dynasty Chang''an: a bearded Sogdian merchant leads one camel past cloth awnings, and women in high-waisted Tang skirts turn to look at the camera. A dry, unhurried woman (S1) says in an off-screen voiceover: <d>[English] Chang''an, year 750. A million people. You are the only one with a camera.</d> [Shot 2] At 00:05.500, the camera cuts to a static close-up of a baker''s hands slapping a round sesame flatbread onto the inner wall of a glowing clay oven. She (S1) says in an off-screen voiceover: <d>[English] Dinner is sesame flatbread. A poet reviewed it. Five stars.</d> [Shot 3] At 00:10.500, the camera cuts to a low-angle shot looking up at a drum tower as a drummer strikes a huge drum; the crowd below starts to hurry. She (S1) says in an off-screen voiceover: <d>[English] That drum is curfew. Eight hundred beats. Run.</d> No subtitles, no on-screen text.
+
+
+    overall_soundscape: Market chatter, camel bells, dough slapping on hot clay, fire crackle, then deep slow drumbeats and running feet.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test (Grace: 耽美 and 15 s time travel). Advisor''s prompt sent exactly as written, seed 101. Judge: how well does Eigen handle it (acting, restraint, two men in frame, period accuracy, narration)?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: X02
+  sequence: focus
+  time:
+  - 0
+  - 14
+  beat: X02 时间旅行 · Kaifeng night market 1120, walking POV (professor)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action historical travel footage, photorealistic, a 24mm wide lens carried at eye level as a walking point-of-view shot with gentle handheld sway; night, warm paper-lantern light against deep blue shadow, steam drifting across the lens. The camera walks slowly forward down a crowded night-market street in the Northern Song capital: timber shopfronts with plain cloth banners, food stalls with bamboo steamers and charcoal grills, men in round-collared robes and women in long narrow-sleeved jackets eating at low tables. A calm woman in her thirties (S1) says in an off-screen voiceover, like a travel vlogger: <d>[English] Fifteen seconds in Kaifeng, the year 1120. No curfew. This market runs past midnight.</d> [Shot 2] At 00:09.000, the camera cuts to a medium tracking shot of a young waiter in a short tunic hurrying out of a restaurant doorway, carrying a covered wooden food box into the crowd. The same woman (S1) continues in the off-screen voiceover: <d>[English] And yes. The restaurants deliver.</d>
+
+
+    overall_soundscape: A busy night market: sizzling oil, vendors calling, wooden clappers, chatter, footsteps on packed earth.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test (Grace: 耽美 and 15 s time travel). Advisor''s prompt sent exactly as written, seed 101. Judge: how well does Eigen handle it (acting, restraint, two men in frame, period accuracy, narration)?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: X03
+  sequence: focus
+  time:
+  - 0
+  - 14
+  beat: X03 时间旅行 · Tang West Market, phone footage, closing gong (engineer)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Handheld smartphone travel footage, wide lens, natural afternoon light, slightly overexposed sky, small shakes. Walking POV through a crowded Tang dynasty market street in Chang''an: packed earth, timber stalls with plain cloth awnings, loaded Bactrian camels led by a bearded Sogdian merchant in a belted caftan and pointed felt hat. Two women in high-waisted Tang skirts turn and stare straight at the camera, puzzled. Every object is handmade from wood, cloth, clay or bronze. [Shot 2] At 00:04.000, the camera cuts to a handheld close-up of a baker slapping a round sesame flatbread onto the inner wall of a clay oven; glowing coals, smoke, sesame seeds falling. [Shot 3] At 00:07.500, the camera cuts to a handheld medium shot of a dancer spinning fast on a small round carpet, sleeves flying, while a seated man plays a pear-shaped lute and onlookers clap in time. [Shot 4] At 00:11.000, the camera cuts to a handheld wide shot down the street as the light turns gold. A deep bronze gong begins to strike, slow and steady; vendors at once start folding awnings and the crowd walks toward the gate.
+
+
+    overall_soundscape: Dense market chatter, camel bells, flatbread slapping on hot clay and crackling coals, fast lute and hand claps, then a deep gong striking again and again over the thinning crowd.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test (Grace: 耽美 and 15 s time travel). Advisor''s prompt sent exactly as written, seed 101. Judge: how well does Eigen handle it (acting, restraint, two men in frame, period accuracy, narration)?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: X04
+  sequence: focus
+  time:
+  - 0
+  - 14
+  beat: X04 时间旅行 · 四合院 as a real-estate listing tour (showrunner)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Photorealistic live-action footage in the style of a bright, glossy American real-estate listing video: smooth gimbal glide at chest height, very wide 16mm lens, crisp midday sun, saturated colours. The camera glides forward through the open red wooden gate of a traditional Qing dynasty Beijing courtyard house with grey brick walls and grey roof tiles, straight toward a carved grey brick spirit screen wall that blocks the view, then slides around it. No modern objects, no cars, no wires, no tourists. A narrator (S1), an upbeat, polished American woman real-estate agent, says in an off-screen voiceover: <d>[English] Welcome home. This wall keeps out ghosts. They only walk in straight lines.</d> [Shot 2] At 00:05.500, the camera cuts to a smooth rising wide shot of the square inner courtyard, with low grey-brick buildings with red pillars and lattice windows on every side, a pomegranate tree heavy with red fruit and a large ceramic goldfish bowl in the middle. The narrator (S1) continues in the off-screen voiceover: <d>[English] One courtyard. Four wings. A pomegranate tree, for grandchildren.</d> [Shot 3] At 00:10.000, the camera cuts to a slow glide toward the open doors of the largest building, where an elderly Chinese grandmother in a dark blue silk Qing dynasty robe sits upright on a carved chair, staring straight at the camera, unsmiling. The narrator (S1) says brightly in the off-screen voiceover: <d>[English] The sunny north room is his mother''s. You get the east wing.</d> The grandmother slowly sips her tea without looking away. No on-screen text, no subtitles.
+
+
+    overall_soundscape: Bright outdoor air, sparrows, a soft breeze in leaves, water rippling in the fish bowl, a teacup lid clinking.
+
+
+    non_diegetic_music: Cheerful, generic real-estate video music with ukulele, hand claps and light piano.'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test (Grace: 耽美 and 15 s time travel). Advisor''s prompt sent exactly as written, seed 101. Judge: how well does Eigen handle it (acting, restraint, two men in frame, period accuracy, narration)?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []

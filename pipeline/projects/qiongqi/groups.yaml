@@ -1,0 +1,35 @@
+# Beats for QIONGQI: groups of shots generated as ONE take.
+# Redone 2026-11-24 by Claude under L062 / L063 (join labels first, then beats):
+#   - A beat boundary sits only at a CUT. Every continuation (a move that never cuts) stays inside one clip.
+#   - Cuts can also sit inside a beat (the prompt says "cut to"), but only when the anchor still shows everyone in it.
+#   - Every join between beats is labeled below (HOLD / CHAIN / PUSH-PULL / CUT). All 22 are CUTs, so no beat starts from a
+#     chain; each start still is made up front and must match the end of the beat before it (see "match" notes).
+#   - PUSH/PULL inside one take (size changes, no cut) has an end_frame: G13, G17, G22, G23.
+#   - Fallbacks if a long take fails: G13, G22, G23 split at the shot noted and chain (start: chain) from the real last frame.
+# Keys: shots, anchor (its approved start still starts the take), start: chain, end_frame (shot whose end still the take lands on),
+#   prompt / look (overrides), model: seedance2 (default), seedance25, wan3, kling4.
+# Short beats (1.5 to 3 s) are generated at the model's minimum (Seedance 4 s, Kling 3 s) and trimmed in the Cut tab.
+groups:
+- {id: G1,  title: the beating,        shots: [S01, S02],            anchor: S01}   # Ivy only. Inside: S01 to S02 is a cut on the punch (same camera spot, ECU to MCU)
+- {id: G2,  title: the girl escapes,   shots: [S02b],                anchor: S02b, model: kling4}   # join from G1: CUT, reverse to Ivy's POV. match: Ivy against the wall, men not yet moved. Girl has no reference yet
+- {id: G3,  title: the taunts,         shots: [S03, S04, S05, S06],  anchor: S03}   # join: CUT to the overhead master. match: Ivy seated at the east wall. Inside: overhead, then coverage of Man 1, Man 2, Men 2 and 3
+- {id: G4,  title: defiance,           shots: [S07],                 anchor: S07, model: kling4}   # join: CUT. match: Ivy right of center, facing the men on the left
+- {id: G5,  title: the hair grab and slam, shots: [S08], anchor: S08, model: seedance_dreamina, refs: ["man1.jpeg: the bald man (Man 1), so his face, bald head, short beard, scar over one eyebrow, brown distressed leather jacket over a black hoodie and taped knuckles must match this image exactly"]}   # bald Man 1 shoves her LEFT (south), she lands head south, face to camera B. S11/S12 get their own beat later (floor cameras S and N). Old 3-shot G5 in groups.yaml.bak-g5b
+- {id: G6,  title: overpowered,        shots: [S09, S10],            anchor: S09}   # cutaways over G5: overhead (she is face down, head north, Man 3 kneeling on her, Man 1 and Man 2 approaching) then Man 1 and the belt. S11 moved into G5 on 2026-11-25
+# G7 (the shard, S12) is now part of G5, 2026-11-25. Backup: groups.yaml.bak-g5
+- {id: G8,  title: it's not for you,   shots: [S13, S14],            anchor: S13}   # join: CUT. match: shard closed in her left hand, Man 3 crouched on her north side
+- {id: G9,  title: the cut,            shots: [S15],                 anchor: S15, model: kling4}   # join: CUT-in. match: shard held low in her left hand, her right palm open
+- {id: G10, title: the blood drop,     shots: [S16],                 anchor: S16, model: kling4}   # join: CUT-in. match: blood on her right fingers, puddle at her right
+- {id: G11, title: darkness closes in, shots: [S17, S18, S19],       anchor: S17}   # join: CUT, a short time jump. match: Ivy seated at the right edge, men standing back
+- {id: G12, title: pure terror,        shots: [S20],                 anchor: S20, model: kling4}   # join: CUT. match: Man 3 left of the group, looking up
+- {id: G13, title: the reveal,         shots: [S21, S22],            anchor: S21, end_frame: S22}   # join: CUT, eyeline up to the creature. INSIDE: S21 to S22 is one PULL (same camera at the street end, face to full wings-spread wide), so one clip with S22's end still as the target. Fallback: split, G13 = S21, G13b = S22 chained
+- {id: G14, title: the men break,      shots: [S23, S24],            anchor: S23}   # join: CUT on the roar. match: Ivy and Qiongqi off to the right, men spread across the street end. Inside: S24 ends on the wing blacking out the frame
+- {id: G15, title: the snarl,          shots: [S25, S26],            anchor: S25}   # join: CUT out of the wing blackout (the seam hides in it). INSIDE: S25 to S26 is a HOLD (same camera, Qiongqi's head, snarl then claw)
+- {id: G16, title: the throw,          shots: [S27],                 anchor: S27}   # join: CUT on the claw's fastest point. Own start still because Man 3 appears here and not in G15's frame
+- {id: G17, title: the final plea,     shots: [S28],                 anchor: S28, end_frame: S28}   # join: CUT. One orbit from tight close-up to profile two-shot (a PULL), so S28's end still is the target. Cut at contact, no bite
+- {id: G18, title: the wall,           shots: [S29],                 anchor: S29, model: kling4}   # join: CUT at contact (end of S28)
+- {id: G19, title: the reversal,       shots: [S30, S31],            anchor: S30}   # join: CUT. Same overhead master as S03 and S09; Ivy and Qiongqi only
+- {id: G20, title: reunion,            shots: [S32, S33, S34],       anchor: S32}   # join: CUT. match: Qiongqi's head lowering, Ivy turned south toward it. S34 has her line: lip sync
+- {id: G21, title: goodbye,            shots: [S35, S36, S37],       anchor: S35}   # join: CUT. match: forehead against forehead, still dark. Inside: Qiongqi dissolves in S36, S37 is Ivy alone from the alley entrance
+- {id: G22, title: the long pullback,  shots: [S38, S39, S39b],      anchor: S38, end_frame: S39b}   # join: CUT, reverse (S37 looks south, S38 faces her as she walks toward the camera). INSIDE: one continuous PULL, close-up to overhead to the watcher's shoulder. Fallback: G22 = S38 + S39, then G22b = S39b chained
+- {id: G23, title: found her,          shots: [S40, S41],            anchor: S40, end_frame: S41}   # join: CUT to the watcher's jaw (Ivy's script cuts here). INSIDE: S40 to S41 is one PULL (jaw to skyline). Bifang is revealed by the move, not in the start still. Fallback: G23 = S40, G23b = S41 chained

@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] Animated Chinese gongbi ink painting on silk: fine brush linework, flat soft mineral colours, pale ochre silk texture, very gentle motion. A medium shot of a quiet study at night with a round moon window. A slender, strikingly beautiful man of twenty-five with fine delicate features, fair jade-like skin, a clean-shaven face and waist-length loose black hair half tied with a white silk ribbon, wearing layered flowing white robes with wide sleeves has fallen asleep at a low desk over an open book, his cheek on his sleeve, loose hair spilling over the desk. An oil lamp glows. [Shot 2] At 00:05.000, the camera cuts to a medium shot as a tall, elegant man of twenty-six with refined handsome features, a clean-shaven face and long black hair in a high ponytail tied with a red ribbon, wearing flowing black robes with dark red lining steps in silently, takes off his own black outer robe and lays it over the sleeping man's shoulders with great care. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same elegant man in black robes with the red hair ribbon crouched beside the desk, looking at the sleeping face, his expression unguarded and tender. He (S1) whispers very quietly: <d>[Chinese] 又不好好睡。</d> He lowers the lamp wick and the light dims.\n\noverall_soundscape: Night insects, cloth settling softly, slow sleeping breaths.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic, shot like a 2018 Chinese palace drama: 85mm lens, shallow depth of field, soft overcast daylight, muted plum, ivory and grey-green palette. A medium two-shot in a garden pavilion. A woman in her thirties in a plum-red high-collared Ming-style court jacket, hair in a high bun with one gold hairpin, sits holding a teacup. A woman in her twenties in pale green court dress stands before her, smiling sweetly. The woman in pale green (S1) says in a light, sugary voice: <d>[Chinese] 姐姐这支簪子真别致，是皇上去年赏的吧？</d> [Shot 2] At 00:06.000, the camera cuts to a slow push-in close-up of the same woman in plum red with the gold hairpin. She smiles without her eyes smiling. The woman in plum red (S2) says in a calm, low voice: <d>[Chinese] 妹妹有心了。</d> [Shot 3] At 00:11.000, the camera cuts to a close-up of the same woman in pale green as her smile freezes; behind her a maid lowers her eyes. There is no on-screen text and there are no subtitles.\n\noverall_soundscape: A quiet garden, a distant bird, silk rustling, a teacup set down on wood with one sharp click at the end.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

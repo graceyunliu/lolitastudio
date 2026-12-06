@@ -1,0 +1,506 @@
+# Shot ledger for 长风谣 (snow on the bamboo road). Written 2026-11-26 from source/changfengyao-beats.md (draft beats v1).
+# All times are placeholders until the 30 s section of the TikTok sound is chosen (open question in project.yaml).
+# Geography and cameras: scenes.yaml (bamboo_road). Every camera is on the WEST side of the road axis:
+# up the road (north, the glow, his side) reads frame left or deep; down the road (south, her side) reads frame right or near.
+# Costume locks used below: his jian hilt above his RIGHT shoulder, strap right shoulder to left hip, gourd on his left hip;
+# her sabre scabbard on her LEFT hip, black leather with IRON fittings (never brass), drawn sabre in her RIGHT hand.
+# Her hair is not named in any prompt until she picks round bun or 朝天髻 (open question).
+# Video model for every shot: seedance_dreamina (Seedance 2.0 Pro on Dreamina, provider dreamina).
+# Nov 26: camera moves merged from source/changfengyao-camera-blocking-v1.md, mirrored to this map (v1 was drawn from the east bank).
+# Nov 27 (version B2): after S04 the fight leaves the road: S04b to S04d are a 50 m chase through the east grove,
+# S05 to S10 play in the clearing. Map: structure/paths-map-B2.png. Chase rule: camera on the runners' LEFT, so they move
+# right to left. Clearing line runs him (south-west) to her (north-east); cameras south-east of it.
+# This file is now the source of truth for camera moves. `camera` = the one move per clip, in plain words (no timings);
+# the setup in scenes.yaml is where the move starts. `join` = the L062 label (CUT, CHAIN, END); `transition_out` = the edit join (L065).
+# `light` = where the key light (the dusk glow up the road, scenes.yaml sun) sits in this frame (L066).
+shots:
+- id: S01
+  flags_ok: [L011]   # Grace, Nov 26 23:52: he first appears 19 m away on purpose (the hook); S02 is his readable medium
+  sequence: seq-01
+  time: [0.0, 1.0]   # Dec 3: re-timed to the 36.8 s song from the released v11 (was [0.0, 3.0])
+  beat: he walks out of the dusk glow
+  lyric: ""
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_road
+  camera_setup: hook
+  refs:   # Nov 30 16:50 batch: Chinese notes so Dreamina's image labels match the prompt
+    - 'swordsman-face: 男剑客的脸'
+    - 'swordsman-turnaround: 男剑客全身三视图（服装、发型、背上剑鞘）'
+    - 'swordswoman-face: 女刀客的脸'
+    - 'swordswoman-turnaround: 女刀客全身三视图（服装、发型、左胯刀鞘）'
+    - 'location-bamboo-road-A-16x9: 竹林雪路场景'
+  framing: WS, 24mm, knee height
+  composition: her back large and near on the right third, low in frame; him small at frame centre in the glow where the road bends left; road leads straight away from camera into depth at centre, bamboo walls filling both sides of the wide frame
+  camera: slow push in from behind her along the road, past her left shoulder toward him
+  subject_action: he walks down the road out of the dusk glow toward her
+  emotion: {swordswoman: still resolve, swordsman: weary calm}
+  blocking:
+    swordswoman: {start: her_block, facing: 90}
+    swordsman: {start: him_enter, end: him_walk, facing: her_block}
+  set: location A, the bamboo road at dusk; fresh ankle-deep snow with faint cart ruts, dense snow-laden bamboo walls leaning in to a tunnel, amber and rose glow at the far bend, foreground in cool blue shadow, light snow falling, wind streaming the leaves
+  sfx: wind through bamboo, his boots in snow far off
+  start_frame: as location A from the same low angle; her back fills the near right of frame (sabre scabbard on her left hip, toward frame left of her body), he is a small dark figure stepping out of the glow at the bend
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: >-
+    开场构图同图片1，场景参照图片6。严格保持同一位男剑客和同一位女刀客，全程不变脸、不换装、不改变身体比例。男剑客（图片2、图片3）：黑发高髻，深褐皮条束发，一根素铁簪横穿发髻，其余长发披到背中；灰褐粗麻交领外袍，内衬黛蓝；陶砂灰橙厚毡披风，米色衬里，木褐窄边；砖红织带缠腰两道，旧铜镂空扣片；左胯挂蜜色小葫芦；深褐编绳从右肩斜过胸前；素铁直剑插在背上的木鞘里，剑柄从右肩后露出，没有拔剑。女刀客（图片4、图片5）：朝天髻，深靛青丝带束发，两条长飘带垂到肩胛，一根素银簪；燕麦白圆领长袍，下摆有淡墨竹叶绣；鼠尾草绿兜帽斗篷，兜帽落在肩后，木扣系颈；宽黑皮腰带；单刃微弯长刀插在左胯的黑皮铁装刀鞘里，刀柄末端系一小段靛青短带，还没有拔刀。画质：写实次世代实时游戏渲染，皮肤有毛孔和自然瑕疵，布料看得见织纹和磨损，画面干净锐利，无颗粒无雾化，雪地亮部保留细节不过曝；低饱和冷色，暮光在路远处的拐弯处，从人物背后照来，近处在冷蓝的阴影里；不要金色轮廓光，不要光柱，不要发光特效。色彩分工：他的陶砂灰橙和她的鼠尾草绿各占一边，全身只有她发带的深靛青是亮色。镜头：膝盖高度的低机位，从女刀客身后沿着雪路缓慢推近，经过她的左肩，朝远处的他推去；镜头锚点是远处的男剑客。【0-1秒】女刀客背对镜头站在近处画右，斗篷和发带被风吹动，她没有回头。远处路的拐弯处，暮光里出现男剑客的身影。【1-3秒】他从暮光里沿着雪路一步步朝她走来，靴子陷进积雪，竹叶上的雪被风吹落成雾。【3-4秒】镜头推到她左肩后停住，他仍在远处画面中央，还在往前走。守则：他始终远而小，是逆光里的剪影；她始终背对镜头；画面里只有这两个人；无字幕，无文字，无水印。
+  transition_out: hard_cut
+  join: CUT    # v1's HOLD into S02 does not fit: he walks about 7 m off screen between S01 and S02 (time_jump), so S02 is a new size and angle
+  light: key is the dusk glow deep in frame, just left of centre behind him (back light); her back and the near road in cool blue shadow; shadows fall toward camera
+  locks: [location A layout (road straight away into depth, bend left at the glow), her sabre on her LEFT hip with iron fittings, his jian hilt above his right shoulder]
+  risk_tags: [still_over_1s]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: "Nov 30 16:50 prompt v2 (Seedance engineer card: identity lines, look, anchor, a reason for each move). Prompt v1: The low camera pushes in slowly along the road from behind her, past her left shoulder. Far down the snowy road, the swordsman walks slowly out of the dusk glow toward camera. In the near foreground the swordswoman stands still with her back to camera, cloak and ribbons moving in the wind. Snow sifts from the bamboo. Hook. HOLD in the draft beat = a held static frame, then cut. His first appearance is deliberately far (silhouette in the glow); S02 is his readable medium (see L011 note in the report). Nov 26 merge. v1's slow push in adopted from Studio's hook spot (0.4 m west of the axis, which is on axis for the eye); the push passes her LEFT shoulder, the same side as S02's over-the-shoulder. A size change inside the take, so it gets an end still (L062 PUSH). Old end frame plan (before start only, Nov 28): the same view a step closer (L062 PUSH); her back and left shoulder larger at the right edge, sabre scabbard on her left hip; him a little larger at frame centre, still small, nearer the camera than at the start, the glow and the left bend behind him"
+
+- id: S02
+  sequence: seq-01
+  time: [1.0, 3.0]   # Dec 3: re-timed to the 36.8 s song from the released v11 (was [3.0, 6.0])
+  beat: he stops; wind drives snow between them
+  lyric: ""
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_road
+  camera_setup: ots
+  time_jump: true            # he walked on between S01 and S02 (about 7 m of road, off screen)
+  refs:   # Nov 30 16:50 batch: Chinese notes so Dreamina's image labels match the prompt
+    - 'swordsman-face: 男剑客的脸'
+    - 'swordsman-turnaround: 男剑客全身三视图（服装、发型、背上剑鞘）'
+    - 'swordswoman-face: 女刀客的脸'
+    - 'swordswoman-turnaround: 女刀客全身三视图（服装、发型、左胯刀鞘）'
+    - 'location-bamboo-road-A-16x9: 竹林雪路场景'
+  framing: MS on him over her left shoulder, 50mm
+  composition: OTS, him at centre; her soft left shoulder, cloak and sabre hilt on the right edge; road and glow behind him
+  camera: breathing push over her left shoulder (slight push in, settle, ease back)
+  subject_action: he takes his last step and stops, facing her
+  emotion: {swordsman: guarded calm, swordswoman: still resolve}
+  blocking:
+    swordsman: {start: [0, 10.3], end: him_stop, facing: her_block}
+    swordswoman: {start: her_block, facing: 90}
+  set: same road; dusk glow behind him; a gust drives blown snow sideways between them
+  sfx: wind gust, snow hiss
+  start_frame: over her left shoulder (soft, frame right edge, sabre hilt at her left hip just visible) to him a step before his mark, glow behind him, snow blowing across
+  end_frame: 'none: first frame only'
+  motion_prompt: >-
+    开场构图同图片1，场景参照图片6。严格保持同一位男剑客和同一位女刀客，全程不变脸、不换装、不改变身体比例。男剑客（图片2、图片3）：黑发高髻，深褐皮条束发，一根素铁簪横穿发髻，其余长发披到背中；灰褐粗麻交领外袍，内衬黛蓝；陶砂灰橙厚毡披风，米色衬里，木褐窄边；砖红织带缠腰两道，旧铜镂空扣片；左胯挂蜜色小葫芦；深褐编绳从右肩斜过胸前；素铁直剑插在背上的木鞘里，剑柄从右肩后露出，没有拔剑。女刀客（图片4、图片5）：朝天髻，深靛青丝带束发，两条长飘带垂到肩胛，一根素银簪；燕麦白圆领长袍，下摆有淡墨竹叶绣；鼠尾草绿兜帽斗篷，兜帽落在肩后，木扣系颈；宽黑皮腰带；单刃微弯长刀插在左胯的黑皮铁装刀鞘里，刀柄末端系一小段靛青短带，还没有拔刀。画质：写实次世代实时游戏渲染，皮肤有毛孔和自然瑕疵，布料看得见织纹和磨损，画面干净锐利，无颗粒无雾化，雪地亮部保留细节不过曝；低饱和冷色，暮光在他身后画左三分之一处，勾出他披风和头发的轮廓，近处她的肩膀在暗处；不要金色轮廓光，不要光柱，不要发光特效。色彩分工：他的陶砂灰橙和她的鼠尾草绿各占一边，全身只有她发带的深靛青是亮色。镜头：越过女刀客的左肩拍男剑客，轻微的呼吸感推近、停住、再缓缓退回，幅度很小；镜头锚点是男剑客。【0-1秒】他迈出最后一步，在她面前几步外停下，抬眼看她。【1-3秒】一阵风把雪横着吹过两人之间，他的披风和砖红腰带末端被风扯起；他的手垂在身侧，没有去碰剑。【3-4秒】风停一瞬，他仍看着她，眼神戒备而平静。守则：她只露出左肩、斗篷和刀柄，在画面右边缘虚化；他看着她，不看镜头；无字幕，无文字，无水印。
+  transition_out: hard_cut
+  join: CUT
+  light: key is the dusk glow behind him, in frame on the left third (back light, rim on his cloak and hair); her shoulder dark in the foreground
+  locks: [his face and costume, red belt ends, jian hilt above right shoulder]
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: "Nov 30 16:50 prompt v2 (Seedance engineer card). Prompt v1: Over the swordswoman’s left shoulder, the camera breathes, a slight push in, a pause, an easing back. The swordsman takes one last step and stops, looking at her. A gust drives blown snow sideways between them; his cloak and red belt ends whip in the wind. Same axis as S01 (camera behind her, west of the line). Nov 26 merge. v1's breathing push adopted; Studio's left shoulder kept (v1's right shoulder mirrors to the left on this map). The push returns to about the start size, so no end still."
+
+- id: S03
+  sequence: seq-01
+  time: [3.0, 4.5]   # Dec 3: re-timed to the 36.8 s song from the released v11 (was [6.0, 8.0])
+  beat: she draws the iron sabre
+  lyric: ""
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_road
+  camera_setup: draw
+  refs:   # Nov 30 16:50 batch: Chinese notes so Dreamina's image labels match the prompt
+    - 'swordswoman-turnaround: 女刀客全身三视图（服装、发型、左胯刀鞘）'
+    - 'location-bamboo-road-A-16x9: 竹林雪路场景'
+  framing: CU, 85mm, hip height
+  composition: CU centre on her left hip; her right hand crosses to the grip; the blade comes out toward frame left (up the road) against bright snow
+  camera: static
+  subject_action: her right hand draws the sabre from the scabbard on her left hip
+  emotion: {swordswoman: cold focus}
+  blocking:
+    swordswoman: {start: her_block, facing: 90}
+  set: same road, her near side; snow-bright road behind the blade, bamboo soft
+  sfx: steel leaving leather, wind
+  start_frame: close on her LEFT hip, black leather scabbard with plain iron fittings and round iron guard, moss-grey grip with short indigo pommel ribbon, her right hand closing on the grip across her body
+  end_frame: 'none: first frame only'
+  motion_prompt: >-
+    开场构图同图片1，场景参照图片3。女刀客（图片2）：朝天髻，深靛青丝带束发，两条长飘带垂到肩胛，一根素银簪；燕麦白圆领长袍，下摆有淡墨竹叶绣；鼠尾草绿兜帽斗篷，兜帽落在肩后，木扣系颈；宽黑皮腰带；单刃微弯长刀插在左胯的黑皮铁装刀鞘里，刀柄末端系一小段靛青短带，还没有拔刀。画质：写实次世代实时游戏渲染，皮肤有毛孔和自然瑕疵，布料看得见织纹和磨损，画面干净锐利，无颗粒无雾化，雪地亮部保留细节不过曝；低饱和冷色，左侧稍后方来的暮光，暖光落在她的右手、铁刀镡和刀柄上，刀鞘远端在阴影里；不要金色轮廓光，不要光柱，不要发光特效。镜头：静止特写，镜头不动，锚点是左胯的刀柄与刀鞘。【0-1秒】她的右手越过身体握住左胯的刀柄，手指一紧。【1-2秒】一次干脆的拔刀：带弧度的刀身从黑皮刀鞘里抽出，朝画左划出，刃口在雪光里一闪。【2-4秒】刀完全出鞘，刀尖指向画左，风把雪吹过刀身；刀鞘留在左胯。守则：刀是单刃微弯的长刀，不是直剑；圆形铁刀镡，铁件不是铜；只拍腰胯和手，不出现脸；无字幕，无文字，无水印。
+  transition_out: cut_on_action
+  join: CUT    # cut on the draw into S04
+  light: key from frame left and slightly behind camera (the glow is up the road, behind camera left); warm side light on her right hand, the iron guard and the hilt; the scabbard's far edge in shadow
+  locks: [scabbard on her LEFT hip, iron fittings (not brass), round iron guard, indigo pommel ribbon, right hand on grip]
+  risk_tags: [recurring_prop]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: "Nov 30 16:50 prompt v2 (Seedance engineer card). Prompt v1: Static close-up. Her right hand grips the sabre at her left hip and draws it out in one fast pull; the bare blade flashes against the bright snow. Snow blows past. Seedance minimum is 4 s; make 4 s and trim to 2 s. Cut on the draw into S04; both start their charge across this cut (S04 opens one step from contact). This shot must not run until the turnaround sabre fix is approved. Nov 26 merge. v1 also has it static, close on hands and hip, her right hand drawing from the left hip; Studio's spot north-west of her is v1's north-east mirrored, so nothing changed."
+
+- id: S04
+  sequence: seq-01
+  time: [4.5, 10.5]   # Dec 3: re-timed to the 36.8 s song from the released v11 (was [8.0, 16.0])
+  beat: first clash on the road; he breaks away into the bamboo and she chases him [CLASH-FX]
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_road
+  camera_setup: clash
+  refs: [swordsman-face, swordsman-turnaround, swordswoman-face, swordswoman-turnaround, location-bamboo-road-A-16x9, location-set-side-grove]
+  framing: MS two-shot, low, then a low side track into the grove
+  composition: him on the left, her on the right; during the chase they run toward frame left, him ahead
+  camera: starts low three-quarter from the left roadside (S04 start still), then follows them low alongside, on their left, into the bamboo
+  subject_action: their blades meet; he shoves free and sprints off the road into the bamboo; she chases right behind him
+  emotion: {swordsman: 'fierce, then hunted', swordswoman: 'fierce resolve, then relentless'}
+  blocking:
+    swordsman: {start: him_lunge, end: him_clash, facing: her_lunge}
+    swordswoman: {start: her_lunge, end: her_clash, facing: him_lunge}
+  set: the snowy bamboo road at dusk, then the open bamboo grove beside it (location-set-side-grove)
+  sfx: steel clash, running footfalls in snow, bamboo rattling
+  start_frame: S04_start_gpt1
+  end_frame: 'none: start only (Grace, Nov 28)'
+  motion_prompt: The two lunge the last step and their blades meet in the centre of frame with a burst of sparks and snow; snow drops off the bamboo above. He shoves free, turns and sprints off the road into the bamboo toward frame left; she chases right behind him. The camera follows low alongside them, keeping both in frame, him ahead on the left, her behind on the right, bamboo trunks sweeping past close to the lens. Her curved sabre stays in her right hand, his straight jian in his right hand.
+  hold: false
+  transition_out: cut_on_action
+  join: CUT
+  light: dusk glow from the bend behind him on the road; warm beams through the bamboo gaps as they enter the grove
+  locks: ['him frame LEFT, her frame RIGHT throughout', running right to left in the chase, 'her curved sabre in RIGHT hand, scabbard on LEFT hip', his straight jian in his right hand, both always in frame]
+  risk_tags: [contact_pose, fast_motion, occlusion]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: 'Nov 28 split: the 15 s merged take (S04_v2) froze at the clash, lost both of them in the trees, landed back on the road and fused the blades at the lock. Now S04 is clash plus chase only (8 s); the landing and lock are S05 from their own start still. Start frame only. Grove look from location-set-side-grove (single panel cut from the set sheet). Speed the chase up 1.3 to 1.5x in the edit if it reads slow.'
+
+
+- id: S05
+  sequence: seq-01
+  time: [10.5, 12.5]   # Dec 3: re-timed to the 36.8 s song from the released v11 (was [16.0, 22.0])
+  beat: 'in the clearing: they close the last step and lock blades; neither gives'
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: lock2
+  refs: [swordsman-face, swordsman-turnaround, swordswoman-face, swordswoman-turnaround, location-set-side-grove, location-set-high]
+  framing: full shot pushing in to a medium close two-shot, 24 to 35mm
+  composition: him on the left third, her on the right third, facing each other; the crossed blades between them; the glow deep just left of centre behind them
+  camera: slow push in from the full two-shot of the start still to a medium close two-shot
+  subject_action: snow still settling from their landing; they close the last step and cross blades in an X between them, each gripping their own hilt with both hands, pressing; neither gives
+  emotion: {swordsman: strained respect, swordswoman: unyielding}
+  blocking:
+    swordsman: {start: him_lock, facing: swordswoman}
+    swordswoman: {start: her_lock, facing: swordsman}
+  set: the round clearing of open snow ringed by bamboo
+  sfx: landing snow settling, blades meeting and grinding, breath
+  start_frame: 'S05_start_gpt4 (a copy of the approved S04d end still: them just landed in the clearing, facing each other)'
+  end_frame: 'none: start only (Grace, Nov 28)'
+  motion_prompt: Snow is still settling from their landing in the clearing. The two close the last step toward each other and cross their blades in an X between them, each gripping their own hilt with both hands, pressing against each other; neither gives; cold breath clouds between the steel. The camera pushes in slowly from the full two-shot to a medium close two-shot. Him on the left, her on the right throughout. Her curved sabre in her right hand, his straight jian in his right hand.
+  hold: false
+  transition_out: hard_cut
+  join: CUT
+  light: glow deep in frame just left of centre behind them; rims on both faces and the blades
+  locks: ['him frame LEFT, her frame RIGHT', each holds only their own hilt; blades cross in an X, her curved sabre in RIGHT hand, his straight jian in his right hand]
+  risk_tags: [contact_pose, faces]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: Nov 28 split from the 15 s S04 take. Starts from the S04d end still (copied as S05_start_gpt4) so the model sees the clearing from frame one. S06b and S07 continue from this lock.
+
+- id: S06
+  flags_ok: [L011]   # Grace's go on B2, Nov 27: the killers are faceless by design; their first look is meant to be a group, not a face
+  sequence: seq-01
+  time: [12.5, 14.5]   # Dec 3: re-timed to the 36.8 s song from the released v11 (was [22.0, 24.0])
+  beat: masked killers drop from the bamboo on both sides of the clearing
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: canopy2
+  refs:   # Nov 30 16:50 batch: Chinese notes so Dreamina's image labels match the prompt
+    - 'killer-turnaround: 蒙面刺客'
+  framing: WS, 14mm, starts at canopy height, ends low
+  composition: killers behind him falling on the left third, killers behind her on the right; snow-laden canopy around them at the start, the clearing and the landings at the end
+  camera: drops with the killers from canopy height on the south-east side of the clearing to chest height
+  subject_action: masked killers drop from the bamboo canopy with falling snow and land at the clearing edges, behind each of them
+  emotion: {killers_sw: menace, killers_ne: menace}
+  blocking:
+    killers_sw: {start: drop_sw, facing: c2, elevation: 6}
+    killers_ne: {start: drop_ne, facing: c2, elevation: 6}
+  set: from the bamboo canopy on the south-east side of the clearing, dropping toward the snow; snow bursting off the leaves as the bodies fall
+  sfx: bamboo whip, snow falling in clumps, landings
+  start_frame: level with the snowy canopy at the clearing edge; dark figures in plain black with blank faceless masks leaping down from the leaves, a group at frame left (behind him) and a group at frame right (behind her), the open clearing below
+  end_frame: 'none: first frame only'
+  motion_prompt: >-
+    开场构图同图片1。蒙面刺客按图片2：深色圆领短衣，贴头兜帽蒙面，圆头布鞋，单刃直刀带环首，所有刺客一模一样。画质：写实次世代实时游戏渲染，皮肤有毛孔和自然瑕疵，布料看得见织纹和磨损，画面干净锐利，无颗粒无雾化，雪地亮部保留细节不过曝；低饱和冷色，竹林深处左上方一片低垂的暖光从背后照来；不要金色轮廓光，不要光柱，不要发光特效。镜头：从竹梢的高度随刺客一起向下降到胸口高度，锚点是下落的刺客。【0-1秒】竹梢被压弯，第一批蒙面刺客从空地两侧的竹林顶上跃下，积雪从竹叶上成团炸落。【1-3秒】刺客随着落雪一起下坠，画左一组，画右一组，衣摆被风拉起；镜头跟着下降。【3-4秒】刺客落在空地边缘的雪里，屈膝卸力，雪粉溅起，各自握刀抬头。守则：刺客全部蒙面、一模一样；画面里不出现两位主角；无字幕，无文字，无水印。
+  hold: false   # L032: no hold line for fights and big movement
+  transition_out: hard_cut
+  join: CUT
+  light: glow from frame left and deep, backlighting the falling bodies and snow
+  locks: ['faceless identical masks, black clothing', 'group behind him frame LEFT, group behind her frame RIGHT']
+  risk_tags: [crowd]
+  notes: 'Nov 30 16:50 prompt v2 (Seedance engineer card: identity lines, look, anchor, a reason for each move). Prompt v1: The camera drops with them from the bamboo canopy toward the snow. Masked killers in black fall from the bamboo at both sides of frame and land at the edges of the clearing, shaking loose heavy falls of snow. Their masks are blank and identical. Version B2 (Nov 27, Grace: go): drawn on structure/paths-map-B2.png from masters/location-aerial-map-16x9.png. Make 4 s, trim to 2 s. Killer master: masters/killer-turnaround.png (approved Nov 27).'
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+
+
+- id: S06b
+  sequence: seq-01
+  time: [14.5, 15.5]   # Dec 3: re-timed to the 36.8 s song from the released v11 (was [24.0, 25.5])
+  beat: over the locked blades they look at each other; one small nod
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: lock2
+  refs:   # Nov 30 16:50 batch: Chinese notes so Dreamina's image labels match the prompt
+    - 'swordsman-face: 男剑客的脸'
+    - 'swordsman-turnaround: 男剑客全身三视图（服装、发型、背上剑鞘）'
+    - 'swordswoman-face: 女刀客的脸'
+    - 'swordswoman-turnaround: 女刀客全身三视图（服装、发型、左胯刀鞘）'
+  framing: CU two-shot, 50mm
+  composition: him on the left third, her on the right third, faces close either side of the locked blades; the glow deep just left of centre behind them
+  camera: static
+  subject_action: blades still locked, they hear the killers land; their eyes meet; he gives one small nod and she answers it
+  emotion: {swordsman: decision, swordswoman: decision}
+  blocking:
+    swordsman: {start: him_lock, facing: swordswoman}
+    swordswoman: {start: her_lock, facing: swordsman}
+  set: the clearing; snow still sifting down; killers out of frame
+  sfx: breath, the last thumps of landings in snow
+  start_frame: 'S05 positions, closer: faces either side of the locked blades, eyes on each other'
+  end_frame: 'none: first frame only'
+  motion_prompt: >-
+    开场构图同图片1。严格保持同一位男剑客和同一位女刀客，全程不变脸、不换装、不改变身体比例。男剑客（图片2、图片3）：黑发高髻，深褐皮条束发，一根素铁簪横穿发髻，其余长发披到背中；灰褐粗麻交领外袍，内衬黛蓝；陶砂灰橙厚毡披风，米色衬里，木褐窄边；砖红织带缠腰两道，旧铜镂空扣片；左胯挂蜜色小葫芦；深褐编绳从右肩斜过胸前；右手握素铁直剑，剑已出鞘，背上的木鞘是空的，肩后不露剑柄。女刀客（图片4、图片5）：朝天髻，深靛青丝带束发，两条长飘带垂到肩胛，一根素银簪；燕麦白圆领长袍，下摆有淡墨竹叶绣；鼠尾草绿兜帽斗篷，兜帽落在肩后，木扣系颈；宽黑皮腰带；右手握单刃微弯长刀，刀身明显带弧度，不是直剑，刀柄末端系一小段靛青短带，黑皮铁装刀鞘留在左胯。画质：写实次世代实时游戏渲染，皮肤有毛孔和自然瑕疵，布料看得见织纹和磨损，画面干净锐利，无颗粒无雾化，雪地亮部保留细节不过曝；低饱和冷色，竹林深处左上方一片低垂的暖光从背后照来，勾出两张脸的轮廓，脸在冷色的柔光里；不要金色轮廓光，不要光柱，不要发光特效。色彩分工：他的陶砂灰橙和她的鼠尾草绿各占一边，全身只有她发带的深靛青是亮色。镜头：静止近景，不推不摇，锚点是两人之间交叉相抵的刀剑。他在画左，她在画右。【0-1秒】两人仍在角力，刀剑交叉相抵微微颤动，呼出的白气在刃间散开；身后传来刺客落地的闷响，两人的眼神同时一动。【1-3秒】因为来了共同的敌人，他们的视线相遇；他很轻地点一下头，她停半拍，也点一下头。【3-4秒】两人手上的力同时松了半分，刀剑仍然交叉。守则：表情克制，不笑；两人看着对方，不看镜头；刀剑不融合；无字幕，无文字，无水印。
+  transition_out: cut_on_action
+  join: CUT
+  light: glow deep and just left of centre behind them; rims on both faces, faces in cool fill
+  locks: ['him frame LEFT, her frame RIGHT', blades locked as in S05, her sabre in RIGHT hand]
+  risk_tags: [faces]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: 'Nov 30 16:50 prompt v2 (Seedance engineer card: identity lines, look, anchor, a reason for each move). Prompt v1: Static close shot. Their blades stay locked between them. Their eyes meet; he gives one small nod and she answers it with a nod of her own. Snow drifts down between their faces. Story check fix 2 (Grace yes, Nov 27): the moment they decide to trust each other. Make 4 s, trim to 1.5 s. Same camera as S05.'
+
+- id: S07
+  sequence: seq-01
+  time: [15.5, 16.5]   # Dec 3: re-timed to the 36.8 s song from the released v11 (was [25.5, 28.5])
+  beat: they break the lock and step back to back
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: b2b2
+  refs:   # Nov 30 16:50 batch: Chinese notes so Dreamina's image labels match the prompt
+    - 'swordsman-face: 男剑客的脸'
+    - 'swordsman-turnaround: 男剑客全身三视图（服装、发型、背上剑鞘）'
+    - 'swordswoman-face: 女刀客的脸'
+    - 'swordswoman-turnaround: 女刀客全身三视图（服装、发型、左胯刀鞘）'
+  framing: MS two-shot, 35mm, three-quarter from the south-east
+  composition: him on the left third turning to face the killers behind him (frame left), her on the right turning to face the killers behind her (frame right); their backs meet near centre, both bodies readable
+  camera: 'slow pull back (Grace, Nov 28: widens from waist up to full figures as they step back to back; keeps S07_end_gpt2)'
+  subject_action: they throw their blades apart, each turns half round, and they step back until their backs touch
+  emotion: {swordsman: alert, swordswoman: alert}
+  blocking:
+    swordsman: {start: him_lock, end: him_b2b2, facing: 225}
+    swordswoman: {start: her_lock, end: her_b2b2, facing: 45}
+  set: the clearing; killers landing at both edges, just out of frame
+  sfx: steel slide, boots in snow
+  start_frame: S05 positions seen three-quarter; him frame left, her frame right, blades locked
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: >-
+    开场构图同图片1。严格保持同一位男剑客和同一位女刀客，全程不变脸、不换装、不改变身体比例。男剑客（图片2、图片3）：黑发高髻，深褐皮条束发，一根素铁簪横穿发髻，其余长发披到背中；灰褐粗麻交领外袍，内衬黛蓝；陶砂灰橙厚毡披风，米色衬里，木褐窄边；砖红织带缠腰两道，旧铜镂空扣片；左胯挂蜜色小葫芦；深褐编绳从右肩斜过胸前；右手握素铁直剑，剑已出鞘，背上的木鞘是空的，肩后不露剑柄。女刀客（图片4、图片5）：朝天髻，深靛青丝带束发，两条长飘带垂到肩胛，一根素银簪；燕麦白圆领长袍，下摆有淡墨竹叶绣；鼠尾草绿兜帽斗篷，兜帽落在肩后，木扣系颈；宽黑皮腰带；右手握单刃微弯长刀，刀身明显带弧度，不是直剑，刀柄末端系一小段靛青短带，黑皮铁装刀鞘留在左胯。画质：写实次世代实时游戏渲染，皮肤有毛孔和自然瑕疵，布料看得见织纹和磨损，画面干净锐利，无颗粒无雾化，雪地亮部保留细节不过曝；低饱和冷色，竹林深处左上方一片低垂的暖光从背后照来；不要金色轮廓光，不要光柱，不要发光特效。色彩分工：他的陶砂灰橙和她的鼠尾草绿各占一边，全身只有她发带的深靛青是亮色。镜头：三分之二侧面，从腰部以上缓缓后拉到全身，锚点是两人之间的中心。【0-1秒】两人同时把相抵的刀剑向两侧推开，钢刃一擦，迸出几点橙色火星。【1-3秒】刺客已经落在他们身后，他向画左转身去面对左边的刺客，她向画右转身去面对右边的刺客，各自原地转半圈，不交换位置。【3-4秒】两人各退一步，后背贴在一起，刀剑朝外；他在画左面朝左，她在画右面朝右；披风扬起，雪往下落。守则：刺客在画外，只听见脚步；两人的头和四条腿完整、分开、不交叉；无字幕，无文字，无水印。
+  hold: false   # L032: no hold line for fights and big movement
+  transition_out: cut_on_action
+  join: CUT
+  light: glow deep and just left of centre behind them; rims on both
+  locks: ['him frame LEFT (south-west), her frame RIGHT (north-east)', 'her sabre in RIGHT hand, scabbard on LEFT hip', cameras south-east of the line only, no swap of sides; each turns in place]
+  risk_tags: [recurring_prop]
+  notes: "Nov 30 16:50 prompt v2 (Seedance engineer card: identity lines, look, anchor, a reason for each move). Prompt v1: The camera pulls back slowly and smoothly, widening from waist up to full figures. The two throw their blades apart, each turns half round, and they step back until their backs touch. He ends facing toward frame left; she ends facing toward frame right. Cloaks swing, snow sifts down. Version B2 (Nov 27, Grace: go): drawn on structure/paths-map-B2.png from masters/location-aerial-map-16x9.png. He turns to face the south-west killers, she the north-east ones; neither crosses the other. Old end frame plan (before start only, Nov 28): back to back at the centre of the clearing; him on the left facing frame left (south-west), jian in his right hand; her on the right facing frame right (north-east), sabre in her RIGHT hand, empty scabbard on her LEFT hip"
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+
+- id: S08
+  flags_ok: [share the center]   # back to back by design
+  sequence: seq-01
+  time: [16.5, 17.5]   # Dec 3: re-timed to the 36.8 s song from the released v11 (was [28.5, 31.5])
+  beat: killers close in from both sides of the clearing
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: high2
+  refs:   # Nov 30 16:50 batch: Chinese notes so Dreamina's image labels match the prompt
+    - 'swordsman-turnaround: 男剑客全身三视图（服装、发型、背上剑鞘）'
+    - 'swordswoman-turnaround: 女刀客全身三视图（服装、发型、左胯刀鞘）'
+    - 'killer-turnaround: 蒙面刺客'
+  framing: EWS high angle, 24mm, about 10 m up
+  composition: the pair small at the centre of the round clearing; killers advancing out of the bamboo from frame left (behind him) and from upper right (behind her); bamboo tops framing the edges
+  camera: slow rising track high on the south-east side of the clearing; never crosses the line
+  subject_action: the two groups of killers close in on the pair
+  emotion: {swordsman: ready, swordswoman: ready, killers_sw: menace, killers_ne: menace}
+  blocking:
+    swordsman: {start: him_b2b2, facing: 225}
+    swordswoman: {start: her_b2b2, facing: 45}
+    killers_sw: {start: drop_sw, end: close_sw, facing: c2}
+    killers_ne: {start: drop_ne, end: close_ne, facing: c2}
+  set: the clearing from above at an angle; open snow with a ring of bamboo, footprints from the chase leading in
+  sfx: wind, many boots in snow
+  start_frame: high wide over the clearing; the pair back to back at frame centre, him facing frame left, her facing upper right; killers stepping out of the bamboo at both sides
+  end_frame: 'none: first frame only'
+  motion_prompt: >-
+    开场构图同图片1。两位主角很小，服装按图片2（男剑客，陶砂灰橙披风）和图片3（女刀客，鼠尾草绿斗篷）。蒙面刺客按图片4：深色圆领短衣，贴头兜帽蒙面，圆头布鞋，单刃直刀带环首，所有刺客一模一样。画质：写实次世代实时游戏渲染，皮肤有毛孔和自然瑕疵，布料看得见织纹和磨损，画面干净锐利，无颗粒无雾化，雪地亮部保留细节不过曝；低饱和冷色，竹林外左上方的暖光，长长的影子投向右下；不要金色轮廓光，不要光柱，不要发光特效。镜头：约十米高的高机位远景，从东南侧缓慢上升并略向左移，锚点是空地中央背靠背的两人，镜头不越过两人连线。【0-1秒】两人背靠背站在圆形雪地空地中央，他在画左，她在画右，重心下沉、握刀戒备，随呼吸轻微起伏。【1-4秒】蒙面刺客从左右两侧的竹林里走出，踏雪一步步向中央合围，雪地上留下一串串脚印。守则：刺客蒙面、一模一样；两位主角留在空地中央各自那一侧；无字幕，无文字，无水印。
+  hold: false   # L032: no hold line for fights and big movement
+  transition_out: hard_cut
+  join: CUT
+  light: glow deep at the upper left beyond the bamboo; long shadows toward the lower right
+  locks: ['him frame LEFT (south-west), her frame RIGHT (north-east)', 'her sabre in RIGHT hand, scabbard on LEFT hip', 'cameras south-east of the line only']
+  risk_tags: [crowd]
+  notes: 'Nov 30 16:50 prompt v2 (Seedance engineer card: identity lines, look, anchor, a reason for each move). Prompt v1: High angle; the camera rises slowly while tracking a little to the left. The two stand back to back at the centre of a snowy clearing ringed by bamboo. Masked killers step out of the bamboo on both sides and close in on them through the snow. Version B2 (Nov 27, Grace: go): drawn on structure/paths-map-B2.png from masters/location-aerial-map-16x9.png. Replaces the road-diagonal version.'
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+
+
+- id: S08b
+  sequence: seq-01
+  time: [17.5, 29.5]   # Dec 3: re-timed to the 36.8 s song from the released v11 (was [31.5, 46.5])
+  beat: 'the crowd fight in the clearing: back to back, they cut through wave after wave of killers [CLASH-FX]'
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: b2b2
+  refs: [swordsman-face, swordsman-turnaround, swordswoman-face, swordswoman-turnaround, killer-turnaround, location-set-side-grove, location-set-high]
+  framing: one 15 s fight phrase, timed beats of 1.5 to 2 s (KB fight-prompts.md, 战斗篇 structure)
+  composition: him always on the left, her on the right; killers faceless around them
+  camera: 'per beat in the prompt: low push in, side tracking, low angle up at a diving killer, pull back to wide, high rising overhead, back to a medium on the return pose'
+  subject_action: 'back to back, the two cut through the killers: his chain on the left, her sweep on the right, her leap and air cut, a combined move, the ring closes, blades crossed in an X block, a joint push throws them all back, return to back to back'
+  emotion: {swordsman: fierce focus, swordswoman: fierce focus, killers_sw: menace, killers_ne: menace}
+  set: the round clearing of open snow ringed by bamboo, dusk glow deep in the bamboo
+  sfx: steel clashes, footfalls in snow, cloth snapping, bodies landing, snow sliding off leaves
+  start_frame: 'S08b_start_gpt1 (a copy of the approved S07 end still: back to back in the clearing)'
+  end_frame: 'none: start only'
+  motion_prompt: '使用图片1作为视频首帧与场景参考，图片2至图片5为两位主角的唯一人物参考（图片2、3为男剑客的脸与全身三视图，图片4、5为女刀客的脸与全身三视图），图片6为蒙面刺客的唯一外形参考，图片7、8为竹林空地的场景参考。生成约15秒、16:9横版的写实武侠CG群战片段。严格保持两位主角同一张脸、同一发型、同一身材比例、同一套服装：男剑客赭红褐斗篷、红色腰带、直身长剑握在右手；女刀客燕麦白长袍、鼠尾草绿斗篷、深靛青发带、单刃弯刀握在右手、刀鞘挂在左腰。全程不变脸、不换装、不改变身体比例、不交换武器。
+
+    整体为次世代实时游戏渲染的写实画面，PBR材质、全局光照、自然景深、适度动态模糊、真实布料与发丝动力学。黄昏雪中的竹林圆形空地，四周是积雪的竹子，竹林深处一道低沉的暖色夕光。冷蓝灰的雪地与竹影、炭黑的刺客、暖金的刀剑火花、被踢起的白色雪雾形成统一视觉。刺客全部为同一款炭灰夜行衣、兜帽与半面罩，只露眼睛，面目不清，不抢主角视觉中心，只负责围攻、格挡、受击、倒飞和变换阵型。无血腥表现。男剑客始终在画面左侧，女刀客始终在画面右侧。
+
+    【0.0-1.5秒】严格对齐图片1首帧：两人背靠背站在空地中央。四周刺客同时扑来。1秒内直接开打，不要摆姿势。镜头低机位快速推近。
+
+    【1.5-3.5秒】中景侧面跟拍。男剑客向左迎上，连续完成格挡、反手横斩、转身直刺，两名刺客被击中向后倒飞，撞落竹叶上的积雪。
+
+    【3.5-5.5秒】切到女刀客近景。她向右冲出，弯刀连续上挑、回身横扫、矮身削腿，三名刺客被扫倒在雪中，雪雾向右后方扬起。
+
+    【5.5-7.0秒】一名刺客从竹梢上方俯冲而下，镜头低角度仰拍。女刀客踏竹借力腾空，空中横斩，刺客被斩落，暖金火花沿刀刃方向飞散。
+
+    【7.0-9.0秒】镜头快速后拉成全景。两人重新靠近，交替出手：他挡下劈向她的一刀，她顺势从他肩侧刺出，配合流畅。刺客阵型被冲散又重新围拢。
+
+    【9.0-11.0秒】高角度俯拍，镜头缓慢旋转升起。空地上两人背靠背缓慢转动，刺客围成一圈逐步逼近，雪地上留下纷乱脚印。
+
+    【11.0-13.0秒】切回中近景。刺客从四面同时扑上，两人同时出手，剑与刀在前方交叉成X形挡住多把刀刃，火花迸射，只进行极短蓄力。
+
+    【13.0-15.0秒】两人同时发力将刺客全部震退，刺客倒飞入竹林，积雪从竹叶上大片落下。镜头回到中景，两人回到首帧的背靠背站姿，刀剑向外，呼吸化作白气。
+
+    人物必须始终可见，脚步真实落在雪地上，不得漂浮滑行，不能突然消失或跳位，不能交换左右位置。
+
+    完整动作链必须连续执行：背靠背起势→男剑客左侧连斩击飞两人→女刀客右侧扫倒三人→女刀客腾空斩落俯冲刺客→二人交替配合→高空俯视围圈→刀剑交叉挡下群攻→合力震退→回到背靠背站姿。
+
+    音效：刀剑碰撞、踏雪、衣袍猎猎、刺客倒地、竹叶落雪。无背景音乐，无人声。'
+  hold: false
+  transition_out: cut_on_action
+  join: CUT
+  light: warm dusk glow deep in the bamboo behind them; cool blue snow; warm sparks at every blade contact
+  locks: ['him frame LEFT, her frame RIGHT', his straight jian in his right hand, 'her curved sabre in RIGHT hand, scabbard on LEFT hip', killers identical and faceless, no blood]
+  risk_tags: [crowd, contact_pose, fast_motion, long_take]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: 'Nov 30, Grace: more fighting; the last 10 s of the cut felt repetitive. One 15 s fight phrase written by KB fight-prompts.md (identity lock, one look paragraph, timed beats with camera then moves then effect, a guard, the move chain again at the end; L073), adapted from the 战斗篇 crowd prompt and test 1 (Grace liked it). Replaces the repeated S09 takes in the edit; S09 sweep stays as the finish. Chinese prompt, as in the KB examples. Image numbers follow the order Studio sends: start still, then refs in the order listed.'
+
+- id: S09
+  flags_ok: [share the center]   # back to back by design
+  sequence: seq-01
+  time: [29.5, 34.5]   # Dec 3: re-timed to the 36.8 s song from the released v11 (was [46.5, 49.5])
+  beat: shared hero move, one sweeping arc, killers thrown back [CLASH-FX]
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: sweep2
+  refs:   # Nov 30 15:35: option B test (Grace 15:27, try 1 and 2); one key frame as action reference
+    - 'swordsman-face: 男剑客的脸'
+    - 'swordsman-turnaround: 男剑客全身三视图（服装、发型、背上剑鞘）'
+    - 'swordswoman-face: 女刀客的脸'
+    - 'swordswoman-turnaround: 女刀客全身三视图（服装、发型、左胯刀鞘）'
+    - 'killer-turnaround: 蒙面刺客'
+    - 'media/stills/S09_optB_gpt1.png: 关键一瞬的动作和站位参考（两人同时向外横斩），不是首帧'
+  framing: FS low angle, 18mm, starts side-on from the south-east
+  composition: centre by intent, the pair as one turning axis; killers at both frame edges flung outward
+  camera: static, low, side-on from the south-east (Grace, Nov 27, arc dropped; the spin carries the shot)
+  subject_action: back to back they turn one full circle together, jian and sabre sweeping one arc
+  emotion: {swordsman: fierce focus, swordswoman: fierce focus, killers_sw: shock, killers_ne: shock}
+  blocking:
+    swordsman: {start: him_b2b2, facing: 225}
+    swordswoman: {start: her_b2b2, facing: 45}
+    killers_sw: {start: close_sw, end: thrown_sw, facing: c2}
+    killers_ne: {start: close_ne, end: thrown_ne, facing: c2}
+  set: centre of the clearing; slow motion; snow and sparks thrown outward in a ring
+  sfx: blade whoosh, impacts, snow burst
+  start_frame: low, side-on from the south-east; back to back, him on the left facing frame left, her on the right facing frame right, sabre in her right hand; killers lunging in at both edges
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: >-
+    图片7只作这一镜关键一瞬的动作和站位参考，不作首帧或尾帧，画质以图片1为准。严格保持同一位男剑客和同一位女刀客，全程不变脸、不换装、不改变身体比例。男剑客（图片2、图片3）：黑发高髻，深褐皮条束发，一根素铁簪横穿发髻，其余长发披到背中；灰褐粗麻交领外袍，内衬黛蓝；陶砂灰橙厚毡披风，米色衬里，木褐窄边；砖红织带缠腰两道，旧铜镂空扣片；左胯挂蜜色小葫芦；深褐编绳从右肩斜过胸前；右手握素铁直剑，剑已出鞘，背上的木鞘是空的，肩后不露剑柄。女刀客（图片4、图片5）：朝天髻，深靛青丝带束发，两条长飘带垂到肩胛，一根素银簪；燕麦白圆领长袍，下摆有淡墨竹叶绣；鼠尾草绿兜帽斗篷，兜帽落在肩后，木扣系颈；宽黑皮腰带；右手握单刃微弯长刀，刀柄末端系一小段靛青短带，黑皮铁装刀鞘挂在左胯。全身只有发带的深靛青是亮色。蒙面刺客按图片6：深色圆领短衣，贴头兜帽蒙面，圆头布鞋，单刃直刀带环首。画质：写实次世代实时游戏渲染，皮肤有毛孔和自然瑕疵，布料看得见织纹和磨损，画面干净锐利，无颗粒无雾化，雪地亮部保留细节不过曝；低饱和冷色，竹林深处左上方一片低垂的暖光从背后照来，不要金色轮廓光，不要光柱，不要发光特效。色彩分工：他的陶砂灰橙和她的鼠尾草绿各占一边，刀剑相撞的橙色火星是画面里唯一的亮暖色。镜头：固定机位，低机位侧拍，镜头锚点是两人背靠背的中心轴，全程不推不摇不切，动作用正常速度、有力、连贯，慢放在剪辑里做。【0-1秒】开场构图同图片1：男剑客在画左面朝左，女刀客在画右面朝右，后背贴紧；两侧蒙面刺客从左右同时踏雪扑来，两人重心下沉、握刀手收紧。【1-2秒】刺客扑到面前的同一瞬间，两人同时各自向外出刀，不转身：他的直剑向画左横斩，她的弯刀向画右横斩，两侧刀刃接触处各迸出一小团橙色火星（关键一瞬参考图片7）。【2-3秒】两个刺客同时被击飞离地，左右两侧雪粉同时炸开挡住刀刃。【3-4秒】两个刺客分别撞进左右两侧竹林，竹竿被撞弯，竹梢积雪成片倾泻，雪雾升起。【4-5秒】两人仍然背靠背，没有转身，刀剑向外平伸亮相，呼吸起伏，披风、发带和雪仍在飘动；雪雾和零星火星缓缓落下。守则：画面里只有这两位主角和蒙面刺客；两人的头和四条腿始终完整在画面内、分开、不交叉；兵器不融合；两人的视线跟着各自的兵器和对手，不看镜头；不要任何弧光拖尾或刀气特效；无字幕，无文字，无水印。完整动作链：重心下沉→两侧刺客同时扑到→两人同时向外横斩火星迸溅→两刺客同时被击飞→竹林撞弯积雪倾泻→背靠背亮相。
+  hold: false   # L032: no hold line for fights and big movement
+  transition_out: hard_cut
+  join: CHAIN
+  light: glow deep in frame at the upper left beyond the bamboo, backlighting the spin and the snow ring
+  locks: ['him frame LEFT (south-west), her frame RIGHT (north-east)', 'her sabre in RIGHT hand, scabbard on LEFT hip', cameras south-east of the line only, ends in the start facings (one full turn), static camera]
+  risk_tags: [contact_pose, crowd, slow_speed]
+  notes: "Nov 30 14:20 prompt v3 by the Seedance engineer card (five sources; L071 no slow motion asked of the model, L073 named moves, wind-up, move chain, back to the first frame; L013 and L014 costume words from source/changfengyao-casting-kit.md Messages 4 and 5; 画质 from Message 1). v2 at 14:05 (my draft, same refs) asked for slow motion and had no costume lines. Prompt v2 (structure/S09-fight-draft-2026-11-30.md): timed beats, storyboard frames as refs, make 5 s and ramp to the hits in the edit. Prompt v1: Slow motion, static camera. Back to back, the two turn together through one full circle, jian and sabre sweeping one continuous arc; the masked killers are thrown back out of frame into the bamboo. The pair finish exactly as they began, him on the left, her on the right, a ring of snow and sparks settling around them. Version B2 (Nov 27, Grace: go): drawn on structure/paths-map-B2.png from masters/location-aerial-map-16x9.png. Arc dropped Nov 27 (Grace kept S09_end from the same angle as the start); static camera, S10 starts from this camera spot. Freeze and slow-motion ramps go in the edit. Old end frame plan (before start only, Nov 28): same camera as the start; the pair back to back at centre, him left, her right, blades out after the full turn; killers thrown back into the bamboo and gone from frame; a ring of snow and sparks settling"
+  status: clip_ready   # Nov 30 16:26: Grace kept S09_v2 (option B, both cut outward at once)
+  keeper_still: S09_start_gpt1.png   # Nov 30 14:55: the start still (takes.csv keeper yes, Nov 28) set as the clip's first frame for the S09 test clip, Grace's go
+  keeper_clip: S09_v2_seedance_dreamina.mp4
+  usable: null
+
+- id: S10
+  flags_ok: [share the center, composition says]   # back to back at centre by design
+  sequence: seq-01
+  time: [34.5, 36.8]   # Dec 3: re-timed to the 36.8 s song from the released v11 (was [49.5, 54.5])
+  beat: still, back to back; the shaken bamboo drops its snow all around
+  lyric: ''
+  tier: C
+  model: seedance_dreamina
+  scene: bamboo_clearing
+  camera_setup: end2
+  refs:   # Nov 30 16:50 batch: Chinese notes so Dreamina's image labels match the prompt
+    - 'swordsman-face: 男剑客的脸'
+    - 'swordsman-turnaround: 男剑客全身三视图（服装、发型、背上剑鞘）'
+    - 'swordswoman-face: 女刀客的脸'
+    - 'swordswoman-turnaround: 女刀客全身三视图（服装、发型、左胯刀鞘）'
+  framing: WS, 18mm, knee height at the start, rising
+  composition: centre by intent, the pair back to back at frame centre, him on the left side of the pair facing frame left, her on the right side facing frame right; the ring of bamboo around the clearing, the glow deep at the left third
+  camera: slow pull back and rise from S09 camera spot (side-on from the south-east), away from the pair; stays south-east of the line
+  subject_action: they stand motionless back to back while snow falls from the shaken bamboo all around the clearing; at the very end she turns her head slightly toward him
+  emotion: {swordswoman: spent calm, swordsman: spent calm}
+  blocking:
+    swordsman: {start: him_b2b2, facing: 225}
+    swordswoman: {start: her_b2b2, facing: 45}
+  set: the clearing from knee height; snow pouring off the bamboo in veils on every side, trampled snow, killers gone
+  sfx: wind, snow sliding off leaves
+  start_frame: 'chain: the real last frame of the kept S09 take (L062 CHAIN)'
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: >-
+    开场构图同图片1（上一镜的最后一帧）。严格保持同一位男剑客和同一位女刀客，全程不变脸、不换装、不改变身体比例。男剑客（图片2、图片3）：黑发高髻，深褐皮条束发，一根素铁簪横穿发髻，其余长发披到背中；灰褐粗麻交领外袍，内衬黛蓝；陶砂灰橙厚毡披风，米色衬里，木褐窄边；砖红织带缠腰两道，旧铜镂空扣片；左胯挂蜜色小葫芦；深褐编绳从右肩斜过胸前；右手握素铁直剑，剑已出鞘，背上的木鞘是空的，肩后不露剑柄。女刀客（图片4、图片5）：朝天髻，深靛青丝带束发，两条长飘带垂到肩胛，一根素银簪；燕麦白圆领长袍，下摆有淡墨竹叶绣；鼠尾草绿兜帽斗篷，兜帽落在肩后，木扣系颈；宽黑皮腰带；右手握单刃微弯长刀，刀身明显带弧度，不是直剑，刀柄末端系一小段靛青短带，黑皮铁装刀鞘留在左胯。画质：写实次世代实时游戏渲染，皮肤有毛孔和自然瑕疵，布料看得见织纹和磨损，画面干净锐利，无颗粒无雾化，雪地亮部保留细节不过曝；低饱和冷色，竹林外画左三分之一处的暖光，勾出两人的轮廓，脸在冷色的柔光里；不要金色轮廓光，不要光柱，不要发光特效。色彩分工：他的陶砂灰橙和她的鼠尾草绿各占一边，全身只有她发带的深靛青是亮色。镜头：从图片1的机位缓缓后拉并上升，锚点是两人背靠背的中心，人物在画面中央慢慢变小。【0-2秒】打斗结束，两人慢慢收势，刀剑垂下，呼吸起伏；倒在雪里的刺客一动不动。【2-4秒】被撞动的竹林把竹梢上的积雪成片抖落，雪在空地四周像帘幕一样缓缓落下。【4-5秒】她把头微微转向他，只转一点。守则：不再有打斗动作；他在画左，她在画右，后背相贴；无字幕，无文字，无水印。
+  transition_out: hard_cut
+  join: END
+  light: glow deep in frame on the left third beyond the bamboo; rims on both, faces in cool fill
+  locks: [both still except her small head turn at the end, same facings as S09 end, 'her sabre in RIGHT hand, scabbard on LEFT hip']
+  risk_tags: [still_over_1s]
+  notes: "Nov 30 16:50 prompt v2 (Seedance engineer card: identity lines, look, anchor, a reason for each move). Prompt v1: The camera pulls back slowly and rises. The two stand still back to back in the snowy clearing while snow falls from the shaken bamboo all around them in slow veils. At the very end she turns her head slightly toward him. Version B2 (Nov 27, Grace: go): drawn on structure/paths-map-B2.png from masters/location-aerial-map-16x9.png. No longer mirrors S01 on the road; the ending is surrounded by bamboo instead. Old end frame plan (before start only, Nov 28): wider and higher, made from S09 approved end still once the S09 take is kept; the pair small at the centre of the clearing, bamboo all around, snow veils falling"
+  status: planned
+  keeper_still: S10_start_chain.png   # the last frame of S09_v2 (L062 CHAIN), Nov 30
+  keeper_clip: null
+  usable: null

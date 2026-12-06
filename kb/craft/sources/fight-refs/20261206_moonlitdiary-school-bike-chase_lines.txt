@@ -1,0 +1,9 @@
+# Korean dialogue (speech recognition, faster-whisper small; approximate). On-screen subtitles are Burmese (a re-upload) and not transcribed.
+   5.7-  6.7  오늘 밤도
+   6.7- 12.6  제아
+  12.6- 14.6  위에서 지시내려왔어
+  14.6- 23.2  레고체?
+  23.2- 28.4  야 가자!
+  28.4- 29.4  아직 안 가?
+# Korean caption lines seen under the video: 절대 경기에 못 나가게 (make sure she never gets to the race), 상대 부담스럽다 다들 찾아
+# Name card at 27.5 s: hanja name over hangul reading, K-drama convention.

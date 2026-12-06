@@ -1,0 +1,1344 @@
+# Shot ledger for Eigen prompt tests, group ED (everyday and fantasy): 40 prompts. seq-01 is batch 1 (run first), seq-02 is batch 2. Tracker Sheet: https://claude.ai/artifact/3sFjJCSoZ8Ltt3AjgAyoLC
+shots:
+- id: ED01
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Fantasy: Native format vs our usual style (A/B)'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Fantasy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Native format vs our usual style (A/B)
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Hand-painted 2D watercolor animation, ink-wash palette, a wide shot of a small white fox with one fluffy tail sitting on the snowy steps of a lantern-lit tea house at night. Snow drifts; the fox lifts its head toward a glowing paper window. The camera pushes in with small amplitude at slow speed. [Shot 2] At 00:06.000, the camera cuts to a close-up of the fox''s amber eyes reflecting lantern light as it blinks once.
+
+
+    overall_soundscape: Soft wind, snow settling on roof tiles, a distant wooden wind chime.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED02
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Fantasy: Freeform Chinese control for ED01'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Fantasy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Freeform Chinese control for ED01
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 手绘2D水彩古风动画，水墨淡彩。夜晚，一只白色小狐狸坐在挂着灯笼的茶馆石阶上，雪花飘落，狐狸抬头望向透着暖光的纸窗。镜头缓慢推进。第6秒切到狐狸琥珀色眼睛的特写，倒映灯笼的光，它眨了一下眼。音效：轻风，雪落在瓦片上，远处木质风铃。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED03
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Noir drama: Push in, small and slow'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Noir drama
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Push in, small and slow
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium-wide shot of an old letter-writer''s stall in a rainy Hong Kong alley at night. The camera pushes in with small amplitude at slow speed toward the red envelope in his hands as he seals it with wax. Neon ripples in puddles.
+
+
+    overall_soundscape: Steady rain on a tin awning, distant traffic, paper rustle, a soft wax hiss.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED04
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Landscape reveal: Pan right, large and fast'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Landscape reveal
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Pan right, large and fast
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot of a woman in a hanfu cloak at a mountain temple gate at dawn. The camera pans right with large amplitude at fast speed, revealing a sea of clouds and a thousand stone steps vanishing into fog.
+
+
+    overall_soundscape: Mountain wind, fabric flapping, one temple bell strike.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED07
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Product / still life: Arc shot, object kept centered'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Product / still life
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Arc shot, object kept centered
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, golden hour, a ceramic tea bowl on a stone table in a bamboo courtyard. The camera performs an arc shot with large amplitude at slow speed, circling 180 degrees while the bowl stays centered and the light direction stays constant. Steam curls upward.
+
+
+    overall_soundscape: Bamboo leaves rustling, trickling water, one bird call.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED10
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Thriller: Dolly zoom (zoom and pull-out at once)'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Thriller
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Dolly zoom (zoom and pull-out at once)
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, thriller, a medium shot of a man at the end of a long hospital corridor. The camera pulls out at slow speed while the lens zooms in at the same rate, so he stays the same size as the corridor stretches behind him.
+
+
+    overall_soundscape: Fluorescent buzz, distant monitor beeps, shaky breathing.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED13
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Fantasy: Old bracket camera syntax'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Fantasy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Old bracket camera syntax
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A white cat sits on a red lacquered windowsill in a Song-dynasty study, hand-painted 2D watercolor, plum petals falling. [Truck left, Pan right] The camera circles the cat as it turns its head to follow a petal. [Push in] The shot ends on the cat's face. Soft wind and a page turning.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED14
+  sequence: seq-01
+  time:
+  - 0
+  - 15
+  beat: 'Travel: Five shot sizes in 15 s'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Travel
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Five shot sizes in 15 s
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, cinematic, an extreme wide shot of a fisherman on a bamboo raft on the misty Li River at dawn. [Shot 2] At 00:03.000, the camera cuts to a full shot of him with two cormorants. [Shot 3] At 00:06.000, the shot cuts to a medium shot as he lifts a lantern. [Shot 4] At 00:09.000, the camera cuts to a close-up of his weathered face. [Shot 5] At 00:12.000, the shot cuts to an extreme close-up of a droplet falling from the lantern.
+
+
+    overall_soundscape: River water, cormorant calls, creaking bamboo.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED22
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Drama: English lip-sync, one speaker'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Drama
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: English lip-sync, one speaker
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium close-up of an old ferry captain at the wheel of a night ferry, harbor lights behind. The captain with a deep, gravelly voice and slow pace (S1) glances at the camera and says: <d>[English] Last crossing tonight. Hold on to something.</d> He turns the wheel as rain streaks the window.
+
+
+    overall_soundscape: Diesel rumble, rain on glass, a distant foghorn.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED24
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: '古风 drama: Mandarin lip-sync in our house style'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 古风 drama
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Mandarin lip-sync in our house style
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Hand-painted 2D watercolor, ancient Chinese style, a medium shot of a young tea house owner in a pale blue robe pouring tea by a window on a snowy night. The young woman with a gentle, clear voice and slow pace (S1) looks up and says: <d>[Chinese] 雪这么大，客官今晚就住下吧。</d> Steam rises from the cup.
+
+
+    overall_soundscape: Tea pouring, charcoal crackling, wind on the paper window.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED26
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Myth narration: Off-screen narrator, no lip movement'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Myth narration
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Off-screen narrator, no lip movement
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Hand-painted 2D watercolor, ink-wash mountains, a wide shot of a white fox walking alone along a snowy ridge at dusk. A mature woman with a warm, slow storytelling voice (S1) says in an off-screen voiceover: <d>[Chinese] 青丘之山，有狐九尾，千年只等一人。</d> No one on screen speaks.
+
+
+    overall_soundscape: Wind over snow, soft crunching paw steps.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED28
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Comedy: Talking animal lip-sync'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Comedy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Talking animal lip-sync
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 3D CG stylized animation, a close-up of a fat white cat in a tiny scholar''s hat on a stack of books, a broken teacup beside it. The smug cat with a squeaky, fast voice (S1) narrows its eyes and says: <d>[English] I did not knock it over. Gravity did.</d>
+
+
+    overall_soundscape: A ticking clock, a tail thumping on paper.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED30
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Cyberpunk: Chinese text on screen'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Cyberpunk
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Chinese text on screen
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, cyberpunk, a rainy night street in Chongqing, a medium-wide shot of a tiny noodle shop. A red neon sign reading "营业中" flickers on above the door, then a white sign reading "老王面馆" lights up beside it. The camera pushes in with small amplitude at slow speed.
+
+
+    overall_soundscape: Neon buzz and click, rain on awnings, a wok sizzling inside.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED31
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Brand: English text, graphic animation'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Brand
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: English text, graphic animation
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Motion graphics, minimal, pure black background. Thin white brush strokes draw the word "EIGEN" left to right, then resolve into solid white letters as the small line "free to imagine" appears beneath. The camera pushes in with very small amplitude, then holds.
+
+
+    overall_soundscape: A soft brush swish per stroke, then one deep percussive hit.
+
+
+    non_diegetic_music: A low synth swell rising into the hit.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED32
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Craft / ASMR: Chinese characters forming stroke by stroke'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Craft / ASMR
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Chinese characters forming stroke by stroke
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, macro, top-down static shot, a calligrapher''s hand writes the characters "山海经" in black ink with a wolf-hair brush on rice paper, one stroke at a time, ink feathering slightly at the edges. Soft window light.
+
+
+    overall_soundscape: Brush hairs dragging on paper, a breath between characters, a sleeve rustle.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED34
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Youth drama: Wan''s Chinese multi-shot syntax on H3'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Youth drama
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Wan's Chinese multi-shot syntax on H3
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 一个关于放弃与重拾希望的短片，写实电影风格。镜头1[0-3秒]：黄昏的操场，一个男孩独自坐在台阶上读一封信，轻轻叹气。镜头2[3-6秒]：硬切，固定镜头，男孩眼睛的特写，泪光闪动。镜头3[6-10秒]：硬切，教室里，一个短发女孩把一支笔放进他手里，表情温柔而坚定。音效：风声，远处的哨声，纸张翻动声。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED35
+  sequence: seq-01
+  time:
+  - 0
+  - 15
+  beat: '古风 short: Same character held across 3 shots'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 古风 short
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Same character held across 3 shots
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Hand-painted 2D watercolor, a full shot of a girl with a red ribbon in her black braid and a mustard-yellow jacket, carrying a paper umbrella into a misty bamboo forest. [Shot 2] At 00:05.000, the camera cuts to a medium shot of the same girl, same red ribbon and yellow jacket, kneeling to pick up a white feather. [Shot 3] At 00:10.000, the shot cuts to a front close-up of her face, ribbon visible, as she blows the feather away.
+
+
+    overall_soundscape: Bamboo creaking, birdsong, a soft breath.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED37
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Nature: Background score only (Chinese instruments)'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Nature
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Background score only (Chinese instruments)
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Hand-painted 2D watercolor, a wide shot of a white crane landing on a frozen lake at dawn. The camera trucks right with small amplitude at slow speed.
+
+
+    overall_soundscape: Soft wind, wings beating, faint ice creaks.
+
+
+    non_diegetic_music: A solo guqin plays a slow pentatonic phrase, joined halfway by a sustained xiao flute, then both fade out together.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED05
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Street doc: Tracking with subject motion kept separate'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Street doc
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Tracking with subject motion kept separate
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, documentary, a waist-up shot of a delivery rider walking his bicycle through a crowded night market toward the camera. The camera tracks backward at his walking pace and trucks left with small amplitude past steaming stalls. He never stops walking.
+
+
+    overall_soundscape: Sizzling woks, vendors calling, bicycle chain ticking, crowd murmur without clear words.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED06
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Family animation: Pedestal up reveal'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Family animation
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Pedestal up reveal
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 3D CG stylized animation, a street-level shot of a tiny paper-lantern shop. The camera pedestals up with large amplitude at slow speed, rising past the sign and rooftops to reveal a floating city of lanterns over a river at dusk.
+
+
+    overall_soundscape: Water lapping, a soft breeze, lanterns knocking gently.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED08
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Music video: Camera roll, plus a small music test'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Music video
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Camera roll, plus a small music test
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, music-video look, a close-up of a young dancer lying on a mirrored floor under colored stage lights. The camera rolls clockwise with large amplitude at slow speed as she opens her eyes and smiles.
+
+
+    overall_soundscape: Low room hum, soft breathing, fabric rustle.
+
+
+    non_diegetic_music: A slow synth pad over a muted kick drum, steady tempo.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED09
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Adventure: POV shot with slight shake'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Adventure
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: POV shot with slight shake
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, POV shot of a rider on a galloping horse crossing grassland toward snowy mountains, gloved hands gripping the reins at the bottom of frame. The camera shakes slightly with each stride.
+
+
+    overall_soundscape: Pounding hooves, heavy horse breathing, roaring wind, creaking leather.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED11
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Slice of life: Static shot, subject leaves frame'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Slice of life
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Static shot, subject leaves frame
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, watercolor, a static shot of a stone bridge over a Jiangnan canal in spring rain. The camera holds a static shot as a woman with an oil-paper umbrella crosses left to right and exits the frame; the empty bridge remains, rain rings spreading on the water.
+
+
+    overall_soundscape: Light rain on water and stone, wooden clogs on the bridge, a distant oar creak.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED12
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Found-footage horror: Strong shake, plus a cut to stillness'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Found-footage horror
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Strong shake, plus a cut to stillness
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, found-footage horror, green night-vision tint, the camera shakes strongly as a handheld operator runs down a dark forest path, flashlight swinging. [Shot 2] At 00:06.000, the camera cuts to a static shot of the dropped camera lying in leaves as footsteps fade.
+
+
+    overall_soundscape: Ragged breathing, snapping branches, crunching leaves, then sudden silence with crickets.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED15
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Lifestyle: Lens choice, shallow depth of field, rack focus'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Lifestyle
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Lens choice, shallow depth of field, rack focus
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, 85mm lens at f/1.4, shallow depth of field, jasmine tea leaves unfurling in a glass cup in the foreground, a blurred woman reading by a window behind. At 00:04.000, focus racks from the cup to her face as she looks up.
+
+
+    overall_soundscape: Quiet room tone, a page turning, a faint kettle whistle.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED16
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Sports / action: Ultra-wide low angle, fast action'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Sports / action
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Ultra-wide low angle, fast action
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, 14mm ultra-wide lens, extreme low angle from the ground, a skateboarder pops a kickflip directly over the camera on a sunlit plaza; the board flips once and he lands cleanly. The camera tilts up at fast speed to follow him against blue sky.
+
+
+    overall_soundscape: Wheels on concrete, the tail snap, a clean landing thud, friends cheering.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED17
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Physics: Breakage, liquid, matching sound'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Physics
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Breakage, liquid, matching sound
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, cinematic, a close shot of a full wine glass near the edge of a dark wooden table. Fingertips knock the rim; the glass tips, falls, and shatters on stone, wine splashing and fragments sliding to a stop. The camera pushes in with small amplitude at slow speed.
+
+
+    overall_soundscape: A light tap, glass scraping wood, a sharp crash, skittering fragments, dripping.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED18
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Physics / abstract: Fluid behavior'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Physics / abstract
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Fluid behavior
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action macro, a static shot of one drop of black ink falling into a clear glass of water against white, blooming into slow curling tendrils that twist like smoke. Slow motion, soft even studio light.
+
+
+    overall_soundscape: A single soft plip, then near silence with a faint hum.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED19
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Sports: Complex body motion'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Sports
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Complex body motion
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, sports broadcast look, a wide shot of a gymnast on a balance beam in a bright arena. She does a back handspring into a full twisting layout and lands with arms raised, the beam vibrating slightly. The camera tracks her laterally at fast speed.
+
+
+    overall_soundscape: Palms slapping the beam, a landing thud, crowd erupting in applause.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED20
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Wuxia: Sword fight, three-shot coverage'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Wuxia
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Sword fight, three-shot coverage
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action wuxia, cold blue palette, mist, a wide shot of two swordsmen facing off in a bamboo forest in light snow. [Shot 2] At 00:04.000, the camera cuts to a tracking shot as they charge and blades clash three times, sparks flying, bamboo splitting behind. [Shot 3] At 00:10.000, the shot cuts to a close-up of one face as a cut strand of hair drifts down.
+
+
+    overall_soundscape: Wind in bamboo, rapid steps on snow, ringing steel, a stalk cracking and falling.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED21
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Kids / stylized: Material texture, slow motion'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Kids / stylized
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Material texture, slow motion
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Claymation, stop-motion texture with visible fingerprints, a small orange clay fox leaps across a felt stream in slow motion. The camera moves under its belly as it flies overhead, then it lands on mossy stones and shakes itself.
+
+
+    overall_soundscape: Bubbling stream, a soft squish on landing, a tiny happy yip.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED23
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Film noir: Two speakers, shot/reverse shot'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Film noir
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Two speakers, shot/reverse shot
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, 1940s film noir, black and white, a medium shot of a weary detective behind a cluttered desk. The detective with a low, dry voice (S1) says: <d>[English] You''re late. And you''re lying.</d> [Shot 2] At 00:04.500, the camera cuts to a close-up of a woman in a veiled hat; the woman with a soft, amused voice (S2) smiles and says: <d>[English] Only about one of those.</d>
+
+
+    overall_soundscape: Rain on blinds, a ticking ceiling fan, a lighter click.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED25
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Period drama: Two Mandarin speakers, dialogue across a cut'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Period drama
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Two Mandarin speakers, dialogue across a cut
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, period drama, a medium close-up of a young general in armor in a candlelit tent. The general with a firm, low voice (S1) says: <d>[Chinese] 明日破城，你可愿随我？</d> <scenetrans> [Shot 2] At 00:05.000, the camera cuts to a close-up of a woman in a white cloak at the entrance, audio continuing across the cut. The woman with a calm, cool voice (S2) answers: <d>[Chinese] 我早已备好马。</d>
+
+
+    overall_soundscape: Candle flutter, distant war drums, wind on canvas.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED27
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Romance / music: Duet singing, on-screen guitar'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Romance / music
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Duet singing, on-screen guitar
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, cinematic, two street musicians on a rainy Shanghai rooftop at night. The young man strums a slow chord pattern on guitar. The young man with a warm tenor and the young woman with a bright soprano (S1,S2) sing together, <d>[Chinese] 月亮照着我们回家。</d> The camera arcs around them with small amplitude at slow speed.
+
+
+    overall_soundscape: Light rain, distant traffic.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED29
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'UGC ad: Vertical talking head, casual realism'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: UGC ad
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Vertical talking head, casual realism
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, vertical 9:16, handheld phone selfie framing, chest-up, a young woman in a messy bedroom lit by a soft lamp, natural skin texture. The casual, upbeat young woman with a fast pace (S1) holds up a jade hairpin and says: <d>[English] Okay, this cost four dollars and I''m obsessed.</d> She tilts it toward the lens.
+
+
+    overall_soundscape: Natural room tone, faint fan hum.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED33
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Adventure: Four cuts in 10 s, H3 syntax'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Adventure
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Four cuts in 10 s, H3 syntax
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot from behind a female explorer pushing aside jungle vines. [Shot 2] At 00:02.500, the camera cuts to a reverse close-up of her awed face. [Shot 3] At 00:05.000, the shot cuts to a tracking shot as her hand brushes moss off a carved stone face. [Shot 4] At 00:07.500, the camera cuts to a high-angle crane shot of her tiny before a vast ruined temple.
+
+
+    overall_soundscape: Rustling leaves, bird calls, insects, steps on wet stone.
+
+
+    non_diegetic_music: Low strings swelling slowly in the final shot.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED36
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Ambience: Sound design only, with one timed event'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Ambience
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Sound design only, with one timed event
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, a static wide shot of an empty old temple courtyard in heavy summer rain at night, one lantern swinging under the eaves. At 00:06.000, lightning flashes and a bronze bell under the roof sways and rings once.
+
+
+    overall_soundscape: Heavy rain on clay tiles, water gushing from a spout, rolling thunder, a deep bell ring decaying slowly, a creaking lantern chain.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED38
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Performance: Music played on screen, sound matching fingers'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Performance
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Music played on screen, sound matching fingers
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium close-up of a woman in a Tang-dynasty dress playing a pipa in a candlelit pavilion; her right-hand fingers roll rapidly in a tremolo, then pluck three sharp notes, the pipa sound matching each finger. The camera pushes in slowly toward her hands.
+
+
+    overall_soundscape: Candle crackle, a distant fountain.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED39
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Festival: Large crowd, many lights'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Festival
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Large crowd, many lights
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Live-action, aerial drone shot at night over a lantern festival in an old Chinese town, thousands of people crossing a stone bridge as hundreds of sky lanterns rise. The camera pushes in with large amplitude at slow speed toward the bridge.
+
+
+    overall_soundscape: Dense crowd murmur without clear words, distant firecrackers, river water below.
+
+
+    non_diegetic_music: N/A'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: ED40
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Game trailer: Menus, numbers, interface text'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Game trailer
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Menus, numbers, interface text
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 3D CG game footage, a fantasy RPG equipment screen: a knight in silver armor rotates on a pedestal while menu panels slide in from the left labeled "ATTACK 128" and "DEFENSE 96". [Shot 2] At 00:05.000, the camera pushes in on the sword as a gold loading bar fills and "LEVEL UP" flashes.
+
+
+    overall_soundscape: Soft UI clicks, a metallic shimmer, a rising chime.
+
+
+    non_diegetic_music: A short orchestral fanfare in the last two seconds.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null

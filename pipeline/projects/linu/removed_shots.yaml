@@ -1,0 +1,108 @@
+# removed in Studio 2026-11-22T02:08:02
+- id: C01B
+  sequence: seq-01
+  time: [0, 14]
+  beat: "书房雨夜 · the same scene as one paragraph (comparison)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "The Cat Who Stays In"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "书房雨夜 · the same scene as one paragraph (comparison)"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖烛光映着冷蓝的雨色。深夜的中式旧书房里，一只小小的白猫蜷睡在木案上一本摊开的书上，通身雪白，只有一条尾巴是纯黑的，圆脸，爪子收在身下，黑尾巴绕在身前。案上还有一方砚台、一筒毛笔和一支蜡烛，后面是一扇圆形花格窗，雨水顺窗而下，窗外竹影摇动。先是猫的身体随呼吸缓缓起伏，接着黑色的尾尖轻甩一下，一只耳朵朝远处的闷雷一抖，最后一页纸角被风吹起又落下，一切回到安静。镜头固定不动，一个连续镜头。烛火微微摇曳，在书页和白毛上投下暖光。声音：稳定的雨声，风中的竹叶，蜡烛轻爆，缓慢的呼吸，没有人声。"
+  video_look: ""
+  review_note: "Same scene as C01A, written as one paragraph. Run on the same seed as C01A."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+# removed in Studio 2026-11-22T02:29:22
+- id: C10
+  sequence: seq-01
+  time: [0, 14]
+  beat: "元宵，兔子灯"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "The Cat Who Stays In"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "元宵，兔子灯"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖红灯笼光映深蓝夜色。元宵节的夜晚，一条老宅的木廊下：廊柱边放着一盏白纸糊的兔子灯，灯里烛光透亮，灯下垂着红色的流苏，远处的夜空里有几点别家的灯火。\n猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，蹲坐在兔子灯前，歪着头看它，那条黑尾巴绕在脚边。\n音效：远处零星的爆竹声、风吹流苏的轻响、烛火轻爆。无配乐，无人声。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：兔子灯里的烛光轻轻跳动，把猫的白毛映成暖色。流苏在风里摆动。猫伸出鼻子凑近闻了闻灯，又坐回去。黑色的尾尖轻轻一甩。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Source: the Lantern Festival custom of rabbit lanterns."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+# removed in Studio 2026-11-22T02:29:41
+- id: C03
+  sequence: seq-01
+  time: [0, 14]
+  beat: "谷雨，牡丹花下"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "The Cat Who Stays In"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "谷雨，牡丹花下"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖金午后阳光映淡粉花色。暮春午后，一座中式庭院的一角：一丛盛开的粉色牡丹，一块太湖石，青砖地面上落着几片花瓣。\n猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，端坐在牡丹花下，仰头看着花，那条黑尾巴绕在脚边。\n音效：远近的鸟鸣、微风拂过花叶、一只蜜蜂的嗡嗡声。无配乐，无人声。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫安静地仰头坐着。一片花瓣缓缓飘落，落在它的头顶，它轻轻抖了一下耳朵。牡丹在微风里轻轻摇动。黑色的尾尖慢慢摆了一下。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Source: the Song-dynasty painting 《富贵花狸图》 (a cat beneath peonies)."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+# removed in Studio 2026-11-22T03:07:06
+- id: F09
+  sequence: seq-01
+  time: [0, 9]
+  beat: "白狐 · 午后药铺"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "A White Fox, Long Ago"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "午后药铺"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金斜阳映深棕木色。晴朗的午后，一间老药铺，一张深色的旧木柜台，身后是一整面带小抽屉的深色药柜，柜台的另一头放着一杆小铜秤和几包用纸包好的药，屋檐下挂着一只小风铃。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它趴卧在柜台上，离镜头很近，四肢收在身下，尾巴裹在身边。先是它抬起鼻子在空气里嗅了嗅，接着歪了一下头，最后舒服地眯起眼睛，把下巴搁在前爪上。镜头固定不动，一个连续镜头。一道阳光斜照在柜台和白毛上，光里的细小浮尘慢慢飘动，檐下的风铃轻轻转。声音：风铃清脆的轻响，远处一下一下的捣药声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Source: everyday life in an old town; no literary source. (v2, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null

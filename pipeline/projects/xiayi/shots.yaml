@@ -1,0 +1,170 @@
+# Shot ledger for 留白里的侠: three wordless 10 s tests, each on Wan 3 (W) and Kling 4 (K). Seedance versions are run in Dreamina.
+shots:
+- id: X01W
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: The lantern (Wan 3)
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: 留白里的侠
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: The lantern
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: 'X01 start (ChatGPT image): snowy cliff path at night, tiny cloaked figure on the path, red lantern still hanging on the hut eave'
+  end_frame: none
+  motion_prompt: 'A steep mountain path at night in light snowfall, a cliff edge on the right with a deep misty ravine below, a small wooden hut with one warm window far up the slope. 0 to 3 s: a lone figure in a dark straw cloak and bamboo hat walks slowly up the path, very small in the frame. A gust of wind tears a glowing red paper lantern from the hut''s eave and it tumbles over the cliff edge into the ravine. 3 to 7 s: the figure stops, then leaps off the cliff after it without hesitation and vanishes into the mist. A long moment of silence and falling snow. 7 to 10 s: the red lantern rises slowly back up out of the ravine on its own, still glowing, and settles gently back onto the hut''s eave. The figure does not reappear. Only the empty path and fresh footprints remain. Camera: locked wide shot, very slow push in. Sound: wind, soft snowfall, a faint creak of the lantern. Vertical 9:16 composition like a Chinese hanging scroll painting: the lower third holds the subject, the upper two thirds are open mist and sky. Photoreal cinematic, muted ink-wash palette, low saturation, soft diffused light. The person is always tiny in frame, seen from a distance or from behind, face never visible. One continuous shot, no cuts. Sound: only natural ambient sound described below. No music, no voices, no dialogue, no narration, no text on screen.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/X01W_start_a.png
+  keeper_clip: null
+- id: X01K
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: The lantern (Kling 4)
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: 留白里的侠
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: The lantern
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: 'X01 start (ChatGPT image): snowy cliff path at night, tiny cloaked figure on the path, red lantern still hanging on the hut eave'
+  end_frame: none
+  motion_prompt: 'A steep mountain path at night in light snowfall, a cliff edge on the right with a deep misty ravine below, a small wooden hut with one warm window far up the slope. 0 to 3 s: a lone figure in a dark straw cloak and bamboo hat walks slowly up the path, very small in the frame. A gust of wind tears a glowing red paper lantern from the hut''s eave and it tumbles over the cliff edge into the ravine. 3 to 7 s: the figure stops, then leaps off the cliff after it without hesitation and vanishes into the mist. A long moment of silence and falling snow. 7 to 10 s: the red lantern rises slowly back up out of the ravine on its own, still glowing, and settles gently back onto the hut''s eave. The figure does not reappear. Only the empty path and fresh footprints remain. Camera: locked wide shot, very slow push in. Sound: wind, soft snowfall, a faint creak of the lantern. Vertical 9:16 composition like a Chinese hanging scroll painting: the lower third holds the subject, the upper two thirds are open mist and sky. Photoreal cinematic, muted ink-wash palette, low saturation, soft diffused light. The person is always tiny in frame, seen from a distance or from behind, face never visible. One continuous shot, no cuts. Sound: only natural ambient sound described below. No music, no voices, no dialogue, no narration, no text on screen.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/X01K_start_a.png
+  keeper_clip: null
+- id: X02W
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: The crane (Wan 3)
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: 留白里的侠
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: The crane
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: 'X02 start (ChatGPT image): misty river at dawn, tiny swordsman far out on the water, white crane caught in a net in the near reeds'
+  end_frame: none
+  motion_prompt: 'A wide still river at dawn covered in thick white mist, tall dry reeds along the near bank, distant mountains faint as ink washes. 0 to 3 s: a lone swordsman in pale grey robes walks across the surface of the river toward the reeds, his steps leaving no ripples, small in the frame. 3 to 7 s: in the reeds a white crane is struggling, one wing caught in an old fishing net. The swordsman stops beside it. A single flash of a blade, the net falls apart, and the crane bursts upward into the mist. 7 to 10 s: the swordsman turns and walks back across the water into the mist without looking back, fading until he is gone. The crane circles once high above the empty river. Camera: locked wide shot from the far bank. Sound: water lapping, reeds rustling, the crane''s wingbeats and one distant call. Vertical 9:16 composition like a Chinese hanging scroll painting: the lower third holds the subject, the upper two thirds are open mist and sky. Photoreal cinematic, muted ink-wash palette, low saturation, soft diffused light. The person is always tiny in frame, seen from a distance or from behind, face never visible. One continuous shot, no cuts. Sound: only natural ambient sound described below. No music, no voices, no dialogue, no narration, no text on screen.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/X02W_start_a.png
+  keeper_clip: null
+- id: X02K
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: The crane (Kling 4)
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: 留白里的侠
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: The crane
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: 'X02 start (ChatGPT image): misty river at dawn, tiny swordsman far out on the water, white crane caught in a net in the near reeds'
+  end_frame: none
+  motion_prompt: 'A wide still river at dawn covered in thick white mist, tall dry reeds along the near bank, distant mountains faint as ink washes. 0 to 3 s: a lone swordsman in pale grey robes walks across the surface of the river toward the reeds, his steps leaving no ripples, small in the frame. 3 to 7 s: in the reeds a white crane is struggling, one wing caught in an old fishing net. The swordsman stops beside it. A single flash of a blade, the net falls apart, and the crane bursts upward into the mist. 7 to 10 s: the swordsman turns and walks back across the water into the mist without looking back, fading until he is gone. The crane circles once high above the empty river. Camera: locked wide shot from the far bank. Sound: water lapping, reeds rustling, the crane''s wingbeats and one distant call. Vertical 9:16 composition like a Chinese hanging scroll painting: the lower third holds the subject, the upper two thirds are open mist and sky. Photoreal cinematic, muted ink-wash palette, low saturation, soft diffused light. The person is always tiny in frame, seen from a distance or from behind, face never visible. One continuous shot, no cuts. Sound: only natural ambient sound described below. No music, no voices, no dialogue, no narration, no text on screen.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/X02K_start_a.png
+  keeper_clip: null
+- id: X03W
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: The rain (Wan 3)
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: 留白里的侠
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: The rain
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: 'X03 start (ChatGPT image): bamboo forest in heavy rain, tiny cloaked figure on the path, kitten curled under the stone lantern'
+  end_frame: none
+  motion_prompt: 'A dense bamboo forest in heavy rain, tall stalks rising out of frame into grey mist, a moss-covered stone lantern beside a narrow path. A small stray kitten is curled up shivering against the base of the stone lantern. 0 to 3 s: a lone figure in a dark cloak with a sword on the back walks along the path through the rain, small in the frame. 3 to 7 s: the figure pauses beside the stone lantern for one breath, raises two fingers, and the raindrops falling above the kitten freeze in mid-air, forming a still, shimmering dome of suspended droplets over it. 7 to 10 s: the figure walks on into the mist and disappears. Everywhere else the rain keeps falling, but the dome of frozen droplets over the sleeping kitten stays perfectly still. Camera: locked wide shot, slight slow tilt down toward the kitten at the end. Sound: heavy rain on bamboo leaves, water dripping, then a pocket of silence around the kitten. Vertical 9:16 composition like a Chinese hanging scroll painting: the lower third holds the subject, the upper two thirds are open mist and sky. Photoreal cinematic, muted ink-wash palette, low saturation, soft diffused light. The person is always tiny in frame, seen from a distance or from behind, face never visible. One continuous shot, no cuts. Sound: only natural ambient sound described below. No music, no voices, no dialogue, no narration, no text on screen.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/X03W_start_a.png
+  keeper_clip: null
+- id: X03K
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: The rain (Kling 4)
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: 留白里的侠
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: The rain
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: 'X03 start (ChatGPT image): bamboo forest in heavy rain, tiny cloaked figure on the path, kitten curled under the stone lantern'
+  end_frame: none
+  motion_prompt: 'A dense bamboo forest in heavy rain, tall stalks rising out of frame into grey mist, a moss-covered stone lantern beside a narrow path. A small stray kitten is curled up shivering against the base of the stone lantern. 0 to 3 s: a lone figure in a dark cloak with a sword on the back walks along the path through the rain, small in the frame. 3 to 7 s: the figure pauses beside the stone lantern for one breath, raises two fingers, and the raindrops falling above the kitten freeze in mid-air, forming a still, shimmering dome of suspended droplets over it. 7 to 10 s: the figure walks on into the mist and disappears. Everywhere else the rain keeps falling, but the dome of frozen droplets over the sleeping kitten stays perfectly still. Camera: locked wide shot, slight slow tilt down toward the kitten at the end. Sound: heavy rain on bamboo leaves, water dripping, then a pocket of silence around the kitten. Vertical 9:16 composition like a Chinese hanging scroll painting: the lower third holds the subject, the upper two thirds are open mist and sky. Photoreal cinematic, muted ink-wash palette, low saturation, soft diffused light. The person is always tiny in frame, seen from a distance or from behind, face never visible. One continuous shot, no cuts. Sound: only natural ambient sound described below. No music, no voices, no dialogue, no narration, no text on screen.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/X03K_start_a.png
+  keeper_clip: null

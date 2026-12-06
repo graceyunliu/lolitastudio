@@ -1,0 +1,10 @@
+# 山海经 universe: shared across 九尾狐, 九万字, 九尾狐 II and III. REFERENCE ONLY.
+# Since 2026-11-26 (Grace approved at 20:04) Studio no longer adds this file's `magic` line to any prompt: it put every
+# character's powers into every shot. Each character's effect colours live in that character's bible (for 九万字:
+# projects/jiuwanzi/bibles/characters.md, lightning in bibles/world.md). The Seedance engineer writes only the powers a
+# shot shows into that shot's motion_prompt. Keep this list as the world's shared reference, and add each new character
+# here and to its bible. Taken from 九万字's bibles/world.md and characters.md, plus the 九尾狐 videos.
+magic: >-
+  Effect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground;
+  风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white;
+  九尾狐's change is silver-white mist and a soft white flash.

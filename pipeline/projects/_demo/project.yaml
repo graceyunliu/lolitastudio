@@ -1,0 +1,6 @@
+project: {id: _demo, title: blocking demo, format: narrative_short, modules: [character_continuity], target_seconds: 12, budget_cap_usd: 0, media_root: media}
+gates: {intent: done, source: done, structure: done, continuity: done, plan: open}
+open_questions: []
+song:
+  section_seconds: 12
+  beat_grid: {bpm: 96.0, downbeat: 0.4, file: source/beats.yaml}

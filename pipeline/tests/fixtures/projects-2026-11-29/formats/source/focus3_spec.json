@@ -1,0 +1,66 @@
+[
+ {
+  "shot": "D09",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, a pale celadon, indigo and white palette, delicate glowing highlights. A medium shot of a study with an open window onto winter plum blossoms. A slender, strikingly beautiful man of twenty-five with fine delicate features, fair skin, a clean-shaven face and waist-length loose black hair held by a small silver crown and a jade hairpin, wearing layered pale celadon-green robes with wide sleeves sits upright at a desk writing calligraphy with a brush, perfectly composed. A tall, elegant man of twenty-six with refined handsome features, a clean-shaven face and long black hair in a high ponytail held by a gold cuff, wearing deep indigo robes with gold embroidery at the collar sits on the edge of the desk beside him, bored, swinging one foot, watching him. [Shot 2] At 00:05.000, the camera cuts to a close two-shot. The same elegant man in indigo robes with the gold hair cuff dips a fingertip in the ink stone and, grinning, dabs a small black dot on the tip of the other man's nose. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same beautiful man in pale celadon robes with the silver crown, eyes closed, a black ink dot on his nose, brush frozen in mid-air, one eyebrow twitching. He (S1) says in a calm, cool, quiet young man's voice: <d>[Chinese] 别闹。</d> The corner of his mouth lifts very slightly. Plum petals drift past the window.\n\noverall_soundscape: A brush on paper, a soft laugh, wind in plum branches.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "D10",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, a pale celadon, indigo and white palette, delicate glowing highlights. A wide shot of a tiled rooftop at night under a huge full moon, a lantern-lit town far below. A tall, elegant man of twenty-six with refined handsome features, a clean-shaven face and long black hair in a high ponytail held by a gold cuff, wearing deep indigo robes with gold embroidery at the collar lounges on the roof ridge with a small wine jar. A slender, strikingly beautiful man of twenty-five with fine delicate features, fair skin, a clean-shaven face and waist-length loose black hair held by a small silver crown and a jade hairpin, wearing layered pale celadon-green robes with wide sleeves sits beside him with a straight back, hands on his knees, looking at the moon. [Shot 2] At 00:05.000, the camera cuts to a close two-shot. The same elegant man in indigo robes with the gold hair cuff holds the wine jar out with a hopeful smile. The same beautiful man in pale celadon robes with the silver crown looks at the jar, then away, expression stern. The same elegant man in indigo robes with the gold hair cuff sighs and turns to look at the moon. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same beautiful man in pale celadon robes with the silver crown quietly taking the jar while the other is not looking and drinking one small sip, his cheeks turning pink. He (S1) says in a calm, cool, quiet young man's voice: <d>[Chinese] 只此一次。</d>\n\noverall_soundscape: Night wind over roof tiles, crickets, wine sloshing in a clay jar.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "D11",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, a pale celadon, indigo and white palette, delicate glowing highlights. A medium shot of a bamboo veranda at dusk. A tall, elegant man of twenty-six with refined handsome features, a clean-shaven face and long black hair in a high ponytail held by a gold cuff, wearing deep indigo robes with gold embroidery at the collar sits on the steps holding out one hand with a shallow cut across the palm, looking sheepish. A slender, strikingly beautiful man of twenty-five with fine delicate features, fair skin, a clean-shaven face and waist-length loose black hair held by a small silver crown and a jade hairpin, wearing layered pale celadon-green robes with wide sleeves kneels in front of him unrolling a strip of white cloth, frowning. [Shot 2] At 00:05.000, the camera cuts to a close-up of slender hands in celadon sleeves winding the white cloth carefully around the other man's palm. The same beautiful man in pale celadon robes with the silver crown (S1) says in a calm, cool, quiet young man's voice, without looking up: <d>[Chinese] 疼就说。</d> [Shot 3] At 00:10.000, the camera cuts to a close-up of the same elegant man in indigo robes with the gold hair cuff, smiling brightly. He (S2) says in a light, cheerful young man's voice: <d>[Chinese] 不疼。</d> The cloth is pulled tight; he winces, eyes watering, still smiling.\n\noverall_soundscape: Evening cicadas, cloth being wound, a sharp little intake of breath.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "D12",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, a pale celadon, indigo and white palette, delicate glowing highlights. A medium shot of a quiet study at night with a round moon window. A slender, strikingly beautiful man of twenty-five with fine delicate features, fair skin, a clean-shaven face and waist-length loose black hair held by a small silver crown and a jade hairpin, wearing layered pale celadon-green robes with wide sleeves has fallen asleep at a low desk over an open book, his cheek on his sleeve, loose hair spilling over the desk. An oil lamp glows. [Shot 2] At 00:05.000, the camera cuts to a medium shot as a tall, elegant man of twenty-six with refined handsome features, a clean-shaven face and long black hair in a high ponytail held by a gold cuff, wearing deep indigo robes with gold embroidery at the collar steps in silently, takes off his indigo outer robe and lays it over the sleeping man's shoulders with great care. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same elegant man in indigo robes with the gold hair cuff crouched beside the desk, chin on his folded arms, looking at the sleeping face with a soft unguarded smile. He (S1) whispers in a light, gentle young man's voice: <d>[Chinese] 又不好好睡。</d> He lowers the lamp wick and the light dims.\n\noverall_soundscape: Night insects, cloth settling softly, slow sleeping breaths.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "X08",
+  "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic historical reconstruction, macro beauty cinematography, soft window daylight, shallow depth of field. Everything is handmade and period-correct: wood, bamboo, ceramic, paper, cloth and oil lamps only. A close-up of a round polished bronze mirror on a lacquer stand, reflecting the face of a Tang dynasty court lady in her twenties with a full round face, her hair in a tall looped bun. A woman narrator (S1) with a young, relaxed, conversational Mandarin voice, like telling a friend, says in an off-screen voiceover: <d>[Chinese] 十五秒，看唐朝姑娘怎么化妆。</d> [Shot 2] At 00:04.000, the camera cuts to an extreme close-up of her forehead as her fingertip presses a small red flower-shaped decal between her short, wide, dark eyebrows. The narrator (S1) says: <d>[Chinese] 额头这朵花，叫花钿。</d> [Shot 3] At 00:08.000, the camera cuts to an extreme close-up of a fine brush painting a red crescent mark beside her eye at the temple, over white face powder and rosy cheeks. The narrator (S1) says: <d>[Chinese] 眼角两道红，叫斜红。</d> [Shot 4] At 00:12.000, the camera cuts to a close-up of her finished face with tiny red dots at the corners of her small red lips. She smiles at the mirror. The narrator (S1) says: <d>[Chinese] 点上面靥，出门。</d>\n\noverall_soundscape: A quiet chamber, small ceramic lids clinking, a brush on skin, silk rustling, birds outside.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "X09",
+  "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic historical reconstruction, macro food cinematography, soft daylight through a paper lattice window, shallow depth of field. Everything is handmade and period-correct: wood, bamboo, ceramic, paper, cloth and oil lamps only. A close-up of a dark glazed tea bowl on a wooden table as a hand in a Song dynasty sleeve pours hot water from a slender ewer onto fine green tea powder. A woman narrator (S1) with a young, relaxed, conversational Mandarin voice, like telling a friend, says in an off-screen voiceover: <d>[Chinese] 十五秒，回宋朝喝杯茶。</d> [Shot 2] At 00:05.000, the camera cuts to an extreme close-up of a bamboo whisk beating the tea fast into thick pale foam that climbs the dark bowl. The narrator (S1) says: <d>[Chinese] 茶粉加水，用茶筅打出沫。</d> [Shot 3] At 00:10.000, the camera cuts to a close-up of two bowls of white foam side by side as two young scholars in their twenties lean in to compare them. The narrator (S1) says: <d>[Chinese] 谁的沫先散，谁就输。这叫斗茶。</d>\n\noverall_soundscape: Water pouring, a fast soft bamboo whisking, a quiet teahouse murmur.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "X10",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, warm lantern gold against deep night blue, delicate glowing highlights. A wide shot walking into a night market street in the Northern Song capital: wooden stalls under cloth awnings, paper lanterns, steam rising from bamboo steamers, men in round-collared robes and women with high buns strolling. A woman narrator (S1) with a young, relaxed, conversational Mandarin voice, like telling a friend, says in an off-screen voiceover: <d>[Chinese] 十五秒，逛一趟宋朝夜市。</d> [Shot 2] At 00:05.000, the camera cuts to a close-up of a stall counter: bamboo steamers of white buns, lamb skewers on a clay charcoal brazier, celadon bowls of iced sweet soup. The narrator (S1) says: <d>[Chinese] 羊肉、包子、冰饮子，开到后半夜。</d> [Shot 3] At 00:10.000, the camera cuts to a close-up of a celadon bowl of noodles in clear broth with green scallions and wooden chopsticks. The narrator (S1) says: <d>[Chinese] 只是没有辣椒，还得再等五百年。</d>\n\noverall_soundscape: Crowd murmur, vendors calling, sizzling, wooden clappers, bowls clinking.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "S04",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, warm gold and crimson palette, delicate glowing highlights. A medium shot of two young court ladies in their twenties facing each other across a banquet table, one in crimson robes with a gold phoenix hairpin, one in pale blue robes with a jade hairpin, glaring at each other. The lady in crimson (S1) says loudly in a cold, haughty young woman's voice: <d>[Chinese] 妹妹今日这身，真是别致。</d> [Shot 2] At 00:05.000, the camera cuts to a tight two-shot as both ladies turn away and hide behind one round silk fan, heads together, shaking with silent laughter. The lady in pale blue (S2) whispers in a casual young American voice: <d>[English] Girl, I cannot keep a straight face.</d> The lady in crimson (S1) whispers back in a casual young American voice: <d>[English] Hold it together. He's watching.</d> [Shot 3] At 00:10.000, the camera cuts to a close-up of a handsome young prince in black and gold robes at the high table, watching them over his wine cup with narrowed eyes. He (S3) says slowly in a low young man's voice: <d>[Chinese] 有意思。</d>\n\noverall_soundscape: Banquet murmur, silk rustling, a muffled snort of laughter, a wine cup set down.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ }
+]

@@ -1,0 +1,30 @@
+# Shot ledger: the single source of truth for prompts, file names, QC and the edit.
+# One entry per shot. Fields marked (req) must be filled before the plan gate closes.
+# Copy the example and delete it.
+shots:
+  - id: S01                      # (req) also the file-name prefix: S01_start.png, S01_v1.mp4
+    sequence: seq-01
+    time: [0.0, 3.0]             # (req) in/out on the music timeline, seconds
+    beat: ""                     # (req) story beat in a few words
+    lyric: ""                    # line under this shot (music_video)
+    tier: B                      # (req) A = code only | B = still + parallax/effects | C = generated video
+    framing: ""                  # (req) e.g. "MCU, 85mm"
+    composition: ""              # (req) thirds L/R | center by intent (say why) | OTS | lead room L/R | horizon high/low
+    camera: ""                   # (req) one move from kb/craft/camera-moves.md, or static
+    subject_action: ""           # (req) one action only
+    emotion: {}                  # (req) {character: emotion} for everyone visible
+    set: ""                      # (req) room/set setup: location, light, weather, props in frame
+    sfx: ""                      # sound effects or ambience (music-only projects: "none")
+    start_frame: ""              # (req for C) description or file of the first frame
+    end_frame: ""                # (req for C moving shots) last frame; chain to next shot's start when cutting on action
+    motion_prompt: ""            # what moves, how, and what the camera does (one action)
+    model: ""                    # leave empty: the project's video_model is used. Set only for a shot that must use another model, with model_by
+    model_by: ""                 # who chose this shot's model (grace, or a seat). Without it, a template-default model (wan3, kling4) yields to video_model
+    transition_out: hard_cut     # (req) hard_cut | cut_on_action | dissolve | wipe(object) | match_cut
+    locks: []                    # what must not change: identity, costume, prop geometry, hand
+    risk_tags: []                # contact_pose | far_pullback | slow_speed | still_over_1s | reverse_needed | recurring_prop | crowd | dialogue | over_5s
+    status: planned              # planned | stills_ready | stills_approved | motion_ready | keeper | cut
+    keeper_still: null
+    keeper_clip: null
+    usable: null                 # [in, out] seconds inside the keeper clip
+    notes: ""

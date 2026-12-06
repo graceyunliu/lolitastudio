@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>武当 · ten candidate rooms (review)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#efe6d2;color:#1f2422;font-family:Inter,"Noto Serif SC",system-ui,sans-serif}
+  #gridview{max-width:1240px;margin:0 auto;padding:28px 22px 60px}
+  #gridview h1{font-family:"Noto Serif SC",serif;font-size:26px;margin:0 0 4px}
+  #gridview .sub{color:#56605c;font-size:14px;margin:0 0 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .gcard{position:relative;text-align:left;border:0;padding:0;background:#f6f1e4;border-radius:10px;overflow:hidden;cursor:pointer;box-shadow:0 1px 0 rgba(31,36,34,.12),0 12px 26px -18px rgba(30,30,20,.5);font:inherit;color:inherit}
+  .gcard:hover{transform:translateY(-2px)}
+  .gcard .th{display:block;width:100%;aspect-ratio:8/5}
+  .gcard .meta{padding:10px 12px 12px}
+  .gcard .nm{font-family:"Noto Serif SC",serif;font-weight:600;font-size:15px}
+  .gcard .pl{font-size:12px;color:#56605c;margin-top:3px}
+  .gcard .by{font-size:11px;color:#4E7E8C;margin-top:5px;letter-spacing:.3px}
+  .badge{position:absolute;left:8px;top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:12px;color:#fff}
+  .badge.keep{background:#4f7a52} .badge.maybe{background:#b08a2e} .badge.cut{background:#8a3a30}
+  .vtag{position:absolute;right:8px;top:8px;font-family:"Noto Serif SC",serif;font-size:11px;padding:2px 7px;border-radius:10px;background:rgba(245,240,230,.92);color:#a8382c;border:1px solid rgba(168,56,44,.5)}
+  .btn{font-family:"Noto Serif SC",serif;font-size:13px;border:1px solid rgba(31,36,34,.35);background:rgba(245,240,230,.85);color:#1f2422;padding:5px 12px;border-radius:14px;cursor:pointer}
+  .btn:hover{background:#1f2422;color:#f5f0e6}
+  #picks{display:none;width:100%;max-width:640px;height:150px;margin-top:10px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+  #play{display:none;position:fixed;inset:0}
+  #c{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+  #bar{position:fixed;left:10px;right:10px;top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;z-index:3}
+  #bar .title{font-family:"Noto Serif SC",serif;font-size:14px;background:rgba(245,240,230,.85);padding:4px 10px;border-radius:12px}
+  #bar .place{font-size:12px;color:#56605c;background:rgba(245,240,230,.7);padding:3px 8px;border-radius:10px}
+  #rverify{font-family:"Noto Serif SC",serif;font-size:11px;padding:2px 7px;border-radius:10px;background:rgba(245,240,230,.92);color:#a8382c;border:1px solid rgba(168,56,44,.5)}
+  #judge{position:fixed;right:10px;bottom:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;z-index:3}
+  #judge .row{display:flex;gap:6px}
+  #judge .v.on#v-keep{background:#4f7a52;color:#fff;border-color:#4f7a52} #judge .v.on#v-maybe{background:#b08a2e;color:#fff;border-color:#b08a2e} #judge .v.on#v-cut{background:#8a3a30;color:#fff;border-color:#8a3a30}
+  #note{width:260px;font:13px Inter,sans-serif;padding:5px 8px;border-radius:8px;border:1px solid rgba(31,36,34,.3);background:rgba(245,240,230,.92)}
+  #spec{display:none;position:fixed;left:90px;right:300px;bottom:12px;max-height:34vh;overflow:auto;background:rgba(245,240,230,.95);border:1px solid rgba(31,36,34,.2);border-radius:10px;padding:10px 14px;font-size:12.5px;line-height:1.55;z-index:3}
+  #spec.on{display:block} #spec b{font-weight:600;color:#4E7E8C}
+  #line{position:fixed;left:0;right:0;top:12vh;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s ease;padding:0 6vw;color:#1f2422;z-index:2;text-shadow:0 0 8px #efe6d2,0 0 16px #efe6d2,0 0 26px #efe6d2}
+  #line.on{opacity:1}
+  #line .zh{font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:clamp(18px,2.6vw,32px);line-height:1.3}
+  #line .en{font-family:Inter,system-ui,sans-serif;font-size:clamp(11px,1.25vw,15px);margin-top:8px;opacity:.78}
+  #line.night{color:#f3ebd6;text-shadow:0 0 14px rgba(10,16,24,.95),0 0 4px rgba(10,16,24,.8)}
+</style>
+</head>
+<body>
+<div id="gridview">
+  <h1>候选房间 · Candidate rooms</h1>
+  <div class="sub"><span>For review only. Click a room to play it alone, then mark Keep, Maybe or Cut.</span><button class="btn" id="copy">复制我的选择 Copy my picks</button></div>
+  <div id="grid"></div>
+  <textarea id="picks" readonly></textarea>
+</div>
+<div id="play">
+  <canvas id="c"></canvas>
+  <div id="bar"><button class="btn" id="back">← 返回 Grid</button><button class="btn" id="prev">‹ 上一个</button><button class="btn" id="next">下一个 ›</button><button class="btn" id="replay">重来 Replay</button>
+    <span class="title" id="rname"></span><span class="place" id="rplace"></span><span id="rverify">待核实</span><button class="btn" id="spectoggle">规格 Spec</button></div>
+  <div id="judge"><div class="row"><button class="btn v" id="v-keep">留 Keep</button><button class="btn v" id="v-maybe">再看 Maybe</button><button class="btn v" id="v-cut">删 Cut</button></div>
+    <input id="note" placeholder="一句备注 One line note" maxlength="200"><button class="btn" id="copy2">复制我的选择 Copy my picks</button></div>
+  <div id="line"><div class="zh"></div><div class="en"></div></div>
+  <div id="spec"></div>
+</div>
+<script>
+(function(){
+'use strict';
+var cv = document.getElementById('c'), ctx = cv.getContext('2d');
+var W = 960, H = 600, CX = 480, CY = 300, TAU = Math.PI*2;
+var fit = 1, offX = 0, offY = 0;
+var PAPER = '#efe6d2', INK = '#1f2422', RED = '#a8382c', GOLD = '#c49a45';
+var CJK = '"Ma Shan Zheng","Noto Serif SC","Songti SC","SimSun",serif';
+function rng(seed){ var a = seed>>>0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a>>>15, 1 | a); t = t + Math.imul(t ^ t>>>7, 61 | t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }; }
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+function eio(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+function eout(t){ return 1-Math.pow(1-t,3); }
+var jr = rng(7), jit = []; for(var i=0;i<256;i++) jit.push(jr());
+function fb(x, seed){
+  function n(v){ var s=Math.sin(v*12.9898+seed*78.233)*43758.5453; return s-Math.floor(s); }
+  var t=0, amp=1, f=1, tot=0;
+  for(var o=0;o<4;o++){ var xi=Math.floor(x*f), xf=x*f-xi, u=xf*xf*(3-2*xf); t+=lerp(n(xi),n(xi+1),u)*amp; tot+=amp; amp*=.5; f*=2.1; }
+  return t/tot;
+}
+
+/* ---------- paper texture ---------- */
+var paper = document.createElement('canvas'); paper.width = 1200; paper.height = 800;
+(function(){
+  var p = paper.getContext('2d'), r = rng(11);
+  p.fillStyle = PAPER; p.fillRect(0,0,1200,800);
+  for(var i=0;i<1800;i++){
+    var x=r()*1200, y=r()*800, l=5+r()*24, a=r()*TAU;
+    p.strokeStyle = r()<.5 ? 'rgba(255,252,240,.35)' : 'rgba(120,105,70,.07)';
+    p.lineWidth = .5+r()*.7; p.beginPath(); p.moveTo(x,y); p.lineTo(x+Math.cos(a)*l, y+Math.sin(a)*l); p.stroke();
+  }
+  for(i=0;i<3500;i++){ p.fillStyle='rgba(90,80,55,'+(r()*.06)+')'; p.fillRect(r()*1200, r()*800, 1.2, 1.2); }
+})();
+function resize(){
+  var dpr = Math.min(window.devicePixelRatio||1, 2);
+  cv.width = Math.max(2, Math.round(window.innerWidth*dpr)); cv.height = Math.max(2, Math.round(window.innerHeight*dpr));
+  fit = Math.min(cv.width/W, cv.height/H);
+  offX = (cv.width-W*fit)/2; offY = (cv.height-H*fit)/2;
+}
+window.addEventListener('resize', resize); resize();
+
+/* ---------- transforms ---------- */
+var PX = 40, PY = 16;
+function setBase(){ ctx.setTransform(fit,0,0,fit,offX,offY); }
+function setL(d, v){
+  var s = 1 + v.push*(.22+.95*d), px = -(pm.x-.5)*2*PX*d, py = -(pm.y-.5)*2*PY*d;
+  var k = s*v.g;
+  var tx = ((px-CX)*s + CX - v.cx)*v.g + v.cx, ty = ((py-CY)*s + CY - v.cy)*v.g + v.cy;
+  ctx.setTransform(fit*k,0,0,fit*k, offX+fit*tx, offY+fit*ty);
+}
+function L2S(x, y, d, v, out){
+  var s = 1 + v.push*(.22+.95*d);
+  var x1 = (x-(pm.x-.5)*2*PX*d-CX)*s+CX, y1 = (y-(pm.y-.5)*2*PY*d-CY)*s+CY;
+  out[0] = v.cx+(x1-v.cx)*v.g; out[1] = v.cy+(y1-v.cy)*v.g; return out;
+}
+function devFill(style){ ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = style; ctx.fillRect(0,0,cv.width,cv.height); }
+function devGrad(stops){
+  var g = ctx.createLinearGradient(0, offY, 0, offY+H*fit);
+  for(var i=0;i<stops.length;i++) g.addColorStop(stops[i][0], stops[i][1]);
+  return g;
+}
+function bgPaper(){ ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.drawImage(paper,0,0,cv.width,cv.height); }
+
+/* ---------- brush + shapes ---------- */
+function brush(p0, c, p1, w0, w1, col, alpha, seed){
+  var len = Math.hypot(c[0]-p0[0], c[1]-p0[1]) + Math.hypot(p1[0]-c[0], p1[1]-c[1]);
+  var n = Math.max(6, Math.ceil(len/2.4));
+  ctx.fillStyle = col; ctx.globalAlpha = alpha; ctx.beginPath();
+  for(var i=0;i<=n;i++){
+    var u=i/n, a=(1-u)*(1-u), b=2*u*(1-u), d=u*u;
+    var x=a*p0[0]+b*c[0]+d*p1[0], y=a*p0[1]+b*c[1]+d*p1[1];
+    var j = jit[(seed*31+i*7)&255];
+    var w = lerp(w0,w1,u)*(.84+.3*j)*(.55+.45*Math.min(1,u*7));
+    ctx.moveTo(x+w/2, y); ctx.arc(x+(j-.5)*.9, y, w/2, 0, TAU);
+  }
+  ctx.fill(); ctx.globalAlpha = 1;
+}
+function ridge(x0, x1, base, amp, sx, seed){
+  var p = new Path2D(); p.moveTo(x0, base+1400);
+  for(var x=x0; x<=x1; x+=10) p.lineTo(x, base - fb(x/sx, seed)*amp + (fb(x/38, seed+5)-.5)*amp*.12);
+  p.lineTo(x1, base+1400); p.closePath(); return p;
+}
+function peak(apexX, apexY, flat, slope, seed){
+  var p = new Path2D(); p.moveTo(apexX-1500, apexY+2600);
+  for(var x=apexX-1500; x<=apexX+1500; x+=8){
+    var d = Math.abs(x-apexX)-flat;
+    p.lineTo(x, d<=0 ? apexY : apexY + Math.pow(d,1.08)*slope + (fb(x/60,seed)-.5)*Math.min(d,110)*.9);
+  }
+  p.lineTo(apexX+1500, apexY+2600); p.closePath(); return p;
+}
+function fillGrad(path, y0, y1, c0, c1){ var g = ctx.createLinearGradient(0,y0,0,y1); g.addColorStop(0,c0); g.addColorStop(1,c1); ctx.fillStyle = g; ctx.fill(path); }
+function mist(list, col){ ctx.fillStyle = col; ctx.beginPath(); for(var i=0;i<list.length;i++) ctx.ellipse(list[i][0],list[i][1],list[i][2],list[i][3],0,0,TAU); ctx.fill(); }
+var ART = {
+  cF1: ridge(-600,1560,330,150,300,3), cF2: ridge(-600,1560,380,110,210,8),
+  tF1: ridge(-600,1560,400,170,320,13), tF2: ridge(-600,1560,440,120,200,17),
+  eFar: ridge(-800,1760,470,190,340,23), ePeak: peak(480,410,26,1.15,31), eSide: peak(120,520,10,1.0,37), eSide2: peak(900,560,10,.95,41),
+  yF1: ridge(-600,1560,470,260,230,61), yF2: ridge(-600,1560,520,190,170,67), yPeak: peak(640,318,46,1.25,31),
+  aF1: ridge(-600,1560,350,170,300,71), aF2: ridge(-600,1560,400,120,200,77),
+  sF1: ridge(-600,1560,560,470,120,43), sF2: ridge(-600,1560,600,380,90,47),
+  wF1: ridge(-600,1560,340,190,280,53), wF2: ridge(-600,1560,410,130,190,57)
+};
+var sr = rng(77), STARS = [];
+for(i=0;i<170;i++) STARS.push([-500+sr()*1960, -500+sr()*960, .5+sr()*1.3, .35+sr()*.6]);
+var POLE = [480,104];
+var DIP = [[250,214],[296,198],[338,208],[376,230],[384,268],[434,274],[446,238]];
+
+function roof(xL, xR, yE, yR, inset, up, cTop, cBot){
+  var wd = xR-xL, o1 = Math.min(34, wd*.05), o2 = Math.min(78, wd*.12), big = wd>400;
+  var g = ctx.createLinearGradient(0,yR,0,yE); g.addColorStop(0,cTop||'#3d5c4e'); g.addColorStop(1,cBot||'#22362e');
+  function eave(){ ctx.moveTo(xL, yE-up); ctx.quadraticCurveTo(xL+o1, yE, xL+o2, yE); ctx.lineTo(xR-o2, yE); ctx.quadraticCurveTo(xR-o1, yE, xR, yE-up); }
+  ctx.fillStyle = g; ctx.beginPath(); eave(); ctx.lineTo(xR-inset, yR); ctx.lineTo(xL+inset, yR); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(12,22,18,.38)'; ctx.lineWidth = 1.3; ctx.beginPath();
+  var n = Math.max(6, Math.round((wd-2*inset)/9));
+  for(var k=0;k<=n;k++){ var u=k/n; ctx.moveTo(lerp(xL+inset,xR-inset,u), yR+2); ctx.lineTo(lerp(xL+16,xR-16,u), yE-2-up*Math.pow(Math.abs(u-.5)*2,6)); }
+  ctx.stroke();
+  ctx.strokeStyle = '#16241f'; ctx.lineWidth = big ? 4 : Math.max(2.5,(yE-yR)*.1); ctx.lineCap = 'round'; ctx.beginPath(); eave(); ctx.stroke();
+  ctx.lineWidth = big ? 6 : Math.max(3,(yE-yR)*.14); ctx.beginPath(); ctx.moveTo(xL+inset-8, yR); ctx.lineTo(xR-inset+8, yR); ctx.stroke();
+  if(big){
+    ctx.fillStyle = '#16241f';
+    ctx.beginPath(); ctx.moveTo(xL+inset-10,yR+3); ctx.quadraticCurveTo(xL+inset-16,yR-12,xL+inset-2,yR-16); ctx.lineTo(xL+inset+4,yR+3); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(xR-inset+10,yR+3); ctx.quadraticCurveTo(xR-inset+16,yR-12,xR-inset+2,yR-16); ctx.lineTo(xR-inset-4,yR+3); ctx.fill();
+    ctx.strokeStyle = 'rgba(196,154,69,.7)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(xL+80, yE+3); ctx.lineTo(xR-80, yE+3); ctx.stroke();
+  }
+}
+function pine(x, y, flip, col, sc){
+  ctx.save(); ctx.translate(x,y); ctx.scale(flip*(sc||1), sc||1);
+  brush([-120,10],[60,-6],[250,84], 20, 6, col, .95, 61);
+  brush([70,6],[130,-30],[210,-22], 9, 3, col, .95, 62);
+  brush([150,40],[190,84],[176,130], 8, 3, col, .95, 63);
+  var cl = [[250,84,58],[210,-22,50],[176,130,46],[110,2,44],[150,52,40],[30,0,46],[232,30,40]];
+  ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.lineCap='round'; ctx.globalAlpha = .9; ctx.beginPath();
+  for(var c=0;c<cl.length;c++){
+    for(var k=0;k<22;k++){ var a = Math.PI*(1.05+.9*k/21)+ (jit[(c*17+k*3)&255]-.5)*.2, r = cl[c][2]*(.7+.4*jit[(c*29+k*5)&255]);
+      ctx.moveTo(cl[c][0], cl[c][1]); ctx.lineTo(cl[c][0]+Math.cos(a)*r, cl[c][1]+Math.sin(a)*r*.75); }
+  }
+  ctx.stroke(); ctx.globalAlpha = 1; ctx.restore();
+}
+function postFG(x, y, dir, col){ // the dark foreground post and rail from v3
+  ctx.fillStyle = col; ctx.globalAlpha = .95;
+  ctx.fillRect(x-26,y+24,52,900); ctx.beginPath(); ctx.ellipse(x,y,30,26,0,0,TAU); ctx.fill(); ctx.fillRect(x-16,y+16,32,12);
+  if(dir>0){ ctx.fillRect(x+26,y+66,1200,26); ctx.fillRect(x+26,y+128,1200,600); }
+  else { ctx.fillRect(x-1226,y+66,1200,26); ctx.fillRect(x-1226,y+128,1200,600); }
+  ctx.globalAlpha = 1;
+}
+function balustrade(y, col){
+  ctx.fillStyle = col;
+  for(var c=-6;c<12;c++){ var px=80+c*176; ctx.fillRect(px-9,y,18,70); ctx.beginPath(); ctx.ellipse(px,y-4,11,9,0,0,TAU); ctx.fill(); }
+  ctx.fillRect(-900,y+16,2760,9); ctx.fillRect(-900,y+44,2760,7);
+}
+function shadow(x,y,rx){ ctx.fillStyle='rgba(30,30,20,.15)'; ctx.beginPath(); ctx.ellipse(x,y,rx,rx*.15,0,0,TAU); ctx.fill(); }
+function yinyang(R, ink, pale){
+  var h=R/2;
+  ctx.fillStyle=pale; ctx.beginPath(); ctx.arc(0,0,R,0,TAU); ctx.fill();
+  ctx.fillStyle=ink; ctx.beginPath(); ctx.arc(0,0,R,-Math.PI/2,Math.PI/2,true); ctx.arc(0,h,h,Math.PI/2,Math.PI*1.5,false); ctx.arc(0,-h,h,Math.PI/2,-Math.PI/2,true); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.arc(0,h,R/6,0,TAU); ctx.fill(); ctx.fillStyle=pale; ctx.beginPath(); ctx.arc(0,-h,R/6,0,TAU); ctx.fill();
+  ctx.strokeStyle=ink; ctx.lineWidth=Math.max(1,R*.08); ctx.beginPath(); ctx.arc(0,0,R,0,TAU); ctx.stroke();
+}
+/* ---------- the figure: a few brush strokes, topknot, small smile ---------- */
+function headDraw(hx, hy, look, col, fillCol){
+  var hr = 21;
+  ctx.fillStyle = fillCol; ctx.globalAlpha = .92; ctx.beginPath(); ctx.arc(hx,hy,hr,0,TAU); ctx.fill();
+  ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineWidth = 4.6; ctx.beginPath(); ctx.arc(hx,hy,hr,-1.2+look*.2,4.6+look*.2); ctx.stroke();
+  ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(hx+look*2,hy-hr-6,7,8,0,0,TAU); ctx.fill();
+  ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(hx+look*5,hy+1,10,.22*Math.PI,.78*Math.PI); ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+function handA(t){ return [30+95*Math.sin(t), -190-70*Math.cos(t)]; }
+function handB(t){ return [-30+95*Math.sin(t), -190+70*Math.cos(t)]; }
+function figure(pose, ox, oy, sc, col, fillCol, o){
+  ctx.save(); ctx.translate(ox,oy); ctx.scale(sc,sc);
+  var bob = Math.sin(S.time*1.25)*1.6, wash = col===INK ? '#3a4441' : '#cfd6cf', q;
+  if(pose==='cloud'){
+    var t=o.t, sway=Math.sin(t)*16, A=handA(t), B=handB(t);
+    var hip=[sway*.45,-105], neck=[sway,-245+bob], upper = Math.cos(t)>0 ? A : B, look = clamp(upper[0]/120,-1,1);
+    brush([neck[0],neck[1]+8],[sway*.9,-170],[hip[0],hip[1]+26], 40, 62, wash, .13, 3);
+    brush([hip[0]-12,hip[1]-4],[-42+sway*.3,-53],[-70,0], 12, 7, col, .9, 11);
+    brush([hip[0]+12,hip[1]-4],[42+sway*.3,-53],[70,0], 12, 7, col, .9, 12);
+    brush([-82,0],[-70,3],[-50,1], 6, 3, col, .9, 13); brush([58,1],[72,3],[84,0], 6, 3, col, .9, 14);
+    brush(neck,[sway*1.1,-177],hip, 15, 11, col, .92, 1);
+    var sR=[neck[0]+30,-233+bob], sL=[neck[0]-30,-233+bob];
+    brush([neck[0]+6,-235+bob],[sR[0],-237+bob],sR, 9, 8, col, .9, 4);
+    brush([neck[0]-6,-235+bob],[sL[0],-237+bob],sL, 9, 8, col, .9, 5);
+    brush(sR,[(sR[0]+A[0])/2+20,(sR[1]+A[1])/2+24],A, 9, 4.5, col, .9, 6);
+    brush(sL,[(sL[0]+B[0])/2-20,(sL[1]+B[1])/2+24],B, 9, 4.5, col, .9, 7);
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(A[0],A[1],5.2,0,TAU); ctx.arc(B[0],B[1],5.2,0,TAU); ctx.fill();
+    headDraw(sway*1.2+look*3, -279+bob, look, col, fillCol);
+  } else if(pose==='stand'){ // lift 0..1: his arms rise and his chest opens as he breathes with your hold
+    var lf=o.lift||0, ny=-246-7*lf+bob*.5;
+    brush([0,ny+8],[0,-170],[0,-80], 42+14*lf, 64+10*lf, wash, .13+.05*lf, 3);
+    brush([-10,-108],[-32,-55],[-40,0], 12, 7, col, .9, 11); brush([10,-108],[32,-55],[40,0], 12, 7, col, .9, 12);
+    brush([-52,0],[-40,3],[-22,1], 6, 3, col, .9, 13); brush([22,1],[40,3],[52,0], 6, 3, col, .9, 14);
+    brush([0,ny],[0,-178],[0,-106], 15+3*lf, 11, col, .92, 1);
+    var sx2 = 30+3*lf, sy2 = ny+12, hxx = 20+44*lf, hyy = -172-58*lf, ex = 74+22*lf, ey = -196-16*lf;
+    brush([6,ny+10],[sx2,sy2-4],[sx2,sy2], 9, 8, col, .9, 4); brush([-6,ny+10],[-sx2,sy2-4],[-sx2,sy2], 9, 8, col, .9, 5);
+    brush([sx2,sy2],[ex,ey],[hxx,hyy], 9, 4.5, col, .9, 6);
+    brush([-sx2,sy2],[-ex,ey],[-hxx,hyy], 9, 4.5, col, .9, 7);
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(hxx,hyy,5.2,0,TAU); ctx.arc(-hxx,hyy,5.2,0,TAU); ctx.fill();
+    headDraw((o.look||0)*5, ny-34, o.look||0, col, fillCol);
+  } else { // seated behind a low table. p 0..1: he lifts the pot high and pours
+    var p=o.pour, wv=o.wv, fill=o.fill, ny2=-150+bob*.6;
+    brush([-74,-4],[0,-62],[74,-4], 36, 36, wash, .2, 3);
+    brush([-80,-2],[0,-8],[80,-2], 9, 9, col, .85, 13);
+    brush([0,ny2],[0,-96],[0,-34], 15, 12, col, .92, 1);
+    var pc=[60-18*p, -108-72*p], lh=[-52,-74], tilt=-.95*p, PK=1.3;
+    brush([6,ny2+10],[30,ny2+6],[30,ny2+12], 9, 8, col, .9, 4); brush([-6,ny2+10],[-30,ny2+6],[-30,ny2+12], 9, 8, col, .9, 5);
+    brush([30,ny2+12],[92-10*p,-124-30*p],[pc[0]+20,pc[1]+2], 9, 4.5, col, .9, 6);
+    brush([-30,ny2+12],[-72,-108],lh, 9, 4.5, col, .9, 7);
+    headDraw(-6*p, ny2-34+2*p, -.8*p, col, fillCol);
+    // table
+    ctx.fillStyle='#2a1e16'; ctx.fillRect(-156,-66,312,12); ctx.fillRect(-138,-54,11,54); ctx.fillRect(127,-54,11,54);
+    ctx.fillStyle='rgba(233,162,90,.4)'; ctx.fillRect(-156,-66,312,2);
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(lh[0],lh[1]+2,5,0,TAU); ctx.fill();
+    // cups: the near one fills as you stay steady
+    var cup=[-16,-66], slosh = Math.sin(S.time*9)*wv*3*(p>.3?1:0);
+    function cupAt(x,y,k,f){
+      var tw=17*k, bw=11*k, hh=22*k;
+      ctx.fillStyle='#e2dbc8'; ctx.beginPath(); ctx.moveTo(x-tw,y-hh); ctx.lineTo(x+tw,y-hh); ctx.lineTo(x+bw,y); ctx.lineTo(x-bw,y); ctx.closePath(); ctx.fill();
+      if(f>0){ var lv=(hh-3)*f, wl=lerp(bw,tw,lv/hh)-1.5; ctx.fillStyle='#c98f3f'; ctx.beginPath(); ctx.moveTo(x-wl,y-lv+slosh); ctx.lineTo(x+wl,y-lv-slosh); ctx.lineTo(x+bw-1.5,y-1.5); ctx.lineTo(x-bw+1.5,y-1.5); ctx.closePath(); ctx.fill(); }
+      ctx.strokeStyle='rgba(120,110,90,.6)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x-tw,y-hh); ctx.lineTo(x+tw,y-hh); ctx.stroke();
+    }
+    cupAt(cup[0],cup[1],1,fill); cupAt(-104,-66,.72,o.fill2||0);
+    // pot
+    ctx.save(); ctx.translate(pc[0],pc[1]); ctx.rotate(tilt); ctx.scale(PK,PK);
+    ctx.fillStyle='#6a3226'; ctx.beginPath(); ctx.ellipse(0,0,17,13,0,0,TAU); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-13,-2); ctx.lineTo(-30,-10); ctx.lineTo(-27,-4); ctx.lineTo(-13,6); ctx.closePath(); ctx.fill();
+    ctx.fillRect(-7,-17,14,5); ctx.beginPath(); ctx.arc(0,-19,3,0,TAU); ctx.fill();
+    ctx.strokeStyle='#6a3226'; ctx.lineWidth=3.5; ctx.beginPath(); ctx.arc(18,0,9,-1.2,1.2); ctx.stroke();
+    ctx.fillStyle='rgba(240,190,130,.35)'; ctx.beginPath(); ctx.ellipse(-4,-5,8,3,-.3,0,TAU); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(pc[0]+21,pc[1]+2,5,0,TAU); ctx.fill();
+    // the pour: one unbroken thread when you are steady, a broken splashing mess when you are not
+    if(p>.4){
+      var ca=Math.cos(tilt), sa=Math.sin(tilt), tip=[pc[0]+(-29*PK)*ca-(-8*PK)*sa, pc[1]+(-29*PK)*sa+(-8*PK)*ca];
+      var end=[cup[0], cup[1]-6-16*fill], n=26, a0=clamp((p-.4)/.3,0,1);
+      for(var pass=0;pass<2;pass++){
+        ctx.strokeStyle = pass===0 ? '#d9a650' : 'rgba(255,238,200,.75)'; ctx.lineCap='round'; ctx.lineWidth = pass===0 ? 4.6-1.2*Math.min(1,wv) : 1.4; ctx.globalAlpha=a0;
+        if(wv>.3) ctx.setLineDash([4+7/(wv+.2), 3+wv*10]); ctx.lineDashOffset = -S.time*120;
+        ctx.beginPath();
+        for(q=0;q<=n;q++){
+          var u=q/n, x=lerp(tip[0],end[0],Math.pow(u,.7)), y=lerp(tip[1],end[1],u*u*.6+u*.4);
+          x += wv*Math.sin(u*9+S.time*14)*10*u + wv*(jit[(q*13+Math.floor(S.time*30))&255]-.5)*7*u;
+          if(q===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.globalAlpha=1;
+      if(wv>.45){ ctx.fillStyle='#d9a650'; for(q=0;q<9;q++){ var jx=jit[(q*37+Math.floor(S.time*24))&255], jy=jit[(q*53+Math.floor(S.time*24))&255]; ctx.beginPath(); ctx.arc(cup[0]+(jx-.5)*90, cup[1]-2-jy*38, 1.4+jx*1.6, 0, TAU); ctx.fill(); } }
+    }
+    if(fill>.12){ // steam grows as the cup fills
+      ctx.strokeStyle='rgba(240,232,214,'+(.18+.34*fill)+')'; ctx.lineWidth=2.4; ctx.lineCap='round';
+      for(var sj=-1;sj<=1;sj++){ ctx.beginPath(); for(q=0;q<=16;q++){ var hh2=q*(2.2+4.2*fill), xx=cup[0]+sj*7+Math.sin(hh2*.1+S.time*1.6+sj)*5*(q/16); if(q===0) ctx.moveTo(xx,cup[1]-26); else ctx.lineTo(xx,cup[1]-26-hh2); } ctx.stroke(); }
+    }
+    if((o.fill2||0)>.3){ ctx.strokeStyle='rgba(240,232,214,'+(.4*o.fill2)+')'; ctx.lineWidth=2; ctx.beginPath(); for(q=0;q<=14;q++){ var hh3=q*4*o.fill2, xx3=-104+Math.sin(hh3*.1+S.time*1.4)*4*(q/14); if(q===0) ctx.moveTo(xx3,-84); else ctx.lineTo(xx3,-84-hh3); } ctx.stroke(); }
+  }
+  ctx.restore();
+}
+/* ================= ten candidate rooms ================= */
+var SQ='#4E7E8C', SL='#6E8F6A', JUAN='#F5F0E6', MQ='#2E3E42';
+var PCACHE = {};
+function R_(key, x0,x1,base,amp,sx,seed){ return PCACHE[key] || (PCACHE[key] = ridge(x0,x1,base,amp,sx,seed)); }
+function K_(key, ax,ay,flat,slope,seed){ return PCACHE[key] || (PCACHE[key] = peak(ax,ay,flat,slope,seed)); }
+function juanSky(top){ bgPaper(); devFill(devGrad([[0,top||'rgba(78,126,140,.16)'],[.55,'rgba(245,240,230,.25)'],[1,'rgba(110,143,106,.12)']])); }
+function farHills(seedA, seedB, b1, b2){
+  setL(.08,V0);
+  fillGrad(R_('h'+seedA,-600,1560,b1,170,300,seedA), b1-170, b1+200, 'rgba(78,126,140,.55)', 'rgba(78,126,140,0)');
+  fillGrad(R_('h'+seedB,-600,1560,b2,120,210,seedB), b2-120, b2+220, 'rgba(110,143,106,.6)', 'rgba(110,143,106,0)');
+}
+function inkFig(x,y,sc,o){ figure('stand', x, y, sc, (o&&o.night)?'#ebe3cf':INK, (o&&o.night)?'rgba(30,40,46,.9)':'rgba(236,228,208,.95)', {lift:(o&&o.lift)||0, look:(o&&o.look)||0}); }
+function frozen(fn){ var t = S.time; S.time = 0; fn(); S.time = t; }
+function cnt(path){ return path; }
+function pathLen(pts){ var c=[0]; for(var i=1;i<pts.length;i++) c.push(c[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); return c; }
+function pathAt(pts, cum, f){ var L = cum[cum.length-1]*clamp(f,0,1), i=1; while(i<pts.length-1 && cum[i]<L) i++; var u=(L-cum[i-1])/Math.max(1e-6,cum[i]-cum[i-1]); return [lerp(pts[i-1][0],pts[i][0],u), lerp(pts[i-1][1],pts[i][1],u), i]; }
+function strokePath(pts, cum, f){ var e = pathAt(pts,cum,f); ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for(var i=1;i<e[2];i++) ctx.lineTo(pts[i][0],pts[i][1]); ctx.lineTo(e[0],e[1]); ctx.stroke(); return e; }
+function tinyHall(x,y,s,roofTop,roofBot){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s); ctx.fillStyle='#b9b19a'; ctx.fillRect(-36,0,72,7); ctx.fillStyle=RED; ctx.fillRect(-28,-22,56,22); ctx.fillStyle='#3a1a14'; ctx.fillRect(-6,-15,12,15); roof(-44,44,-20,-38,16,6,roofTop||'#3d5c4e',roofBot||'#22362e'); ctx.restore(); }
+function inkMonkey(x,y,s,o){ // a small ink monkey; o.sit, o.climb, o.reach
+  ctx.save(); ctx.translate(x,y); ctx.scale(s*(o.flip||1),s); ctx.fillStyle=INK; ctx.strokeStyle=INK; ctx.lineCap='round';
+  if(o.climb){ ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(-6,-14); ctx.lineTo(-10,-26); ctx.moveTo(6,-14); ctx.lineTo(10,-24); ctx.moveTo(-4,6); ctx.lineTo(-9,16); ctx.moveTo(4,6); ctx.lineTo(9,14); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0,-2,7,11,0,0,TAU); ctx.fill(); ctx.beginPath(); ctx.arc(0,-17,6,0,TAU); ctx.fill(); }
+  else { ctx.beginPath(); ctx.ellipse(0,-10,9,11,0,0,TAU); ctx.fill(); ctx.beginPath(); ctx.arc(2,-25,6.5,0,TAU); ctx.fill();
+    ctx.fillStyle='#d9c7a8'; ctx.beginPath(); ctx.ellipse(4,-24,3.5,3,0,0,TAU); ctx.fill(); ctx.fillStyle=INK;
+    ctx.lineWidth=3.2; ctx.beginPath(); ctx.moveTo(-6,-2); ctx.quadraticCurveTo(-26,4,-24,-18); ctx.stroke();
+    ctx.lineWidth=2.6; ctx.beginPath(); ctx.moveTo(6,-14); ctx.lineTo(12+(o.reach||0)*16,-8-(o.reach||0)*4); ctx.stroke(); }
+  ctx.restore();
+}
+
+/* ---------- 1. wall 红墙 ---------- */
+var WALL = [[262,512],[352,486],[282,452],[388,418],[320,382],[446,348],[398,312],[528,278],[612,246],[690,222]], WCUM = pathLen(WALL);
+function drawWall(q){
+  juanSky(); farHills(3, 8, 300, 360);
+  setL(.3,V0);
+  var g = ctx.createLinearGradient(0,200,0,600); g.addColorStop(0,SQ); g.addColorStop(1,SL);
+  ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(-600,620); ctx.lineTo(120,560); ctx.quadraticCurveTo(420,300,700,210); ctx.quadraticCurveTo(860,250,1500,420); ctx.lineTo(1500,1200); ctx.lineTo(-600,1200); ctx.closePath(); ctx.fill();
+  for(var k=0;k<30;k++){ var x=200+jit[k]*700, y=300+jit[k+40]*260; brush([x-24,y],[x-4,y+8],[x+14,y+22], 2.2, .6, MQ, .25, 300+k); }
+  tinyHall(714,214,.9,'#3d5c4e','#22362e');
+  // the wall: built bend by bend as you stay steady
+  var f = q.pv, e;
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.strokeStyle='rgba(46,62,66,.2)'; ctx.lineWidth=15; ctx.setLineDash([2,9]); strokePath(WALL,WCUM,1); ctx.setLineDash([]);
+  if(f>.004){
+    ctx.strokeStyle='#9a3528'; ctx.lineWidth=14; e = strokePath(WALL,WCUM,f);
+    ctx.save(); ctx.translate(0,-7); ctx.strokeStyle='#22362e'; ctx.lineWidth=4; strokePath(WALL,WCUM,f); ctx.restore();
+    if(q===S && q.calm>.05 && f<1){ var pul=.5+.5*Math.sin(S.time*6); ctx.fillStyle='rgba(31,36,34,'+(.5+.4*pul)*q.calm+')'; ctx.beginPath(); ctx.arc(e[0],e[1]-2,7+3*pul,0,TAU); ctx.fill(); }
+    if(q===S && q.rush>.15){ // rushing: the stroke snaps straight and stiff toward the top
+      ctx.strokeStyle='rgba(168,56,44,'+(.5*q.rush)+')'; ctx.lineWidth=12; ctx.lineCap='butt'; ctx.beginPath(); ctx.moveTo(e[0],e[1]); ctx.lineTo(690+(jit[Math.floor(S.time*20)&255]-.5)*14,222); ctx.stroke();
+    }
+  }
+  // the gate at the bottom
+  ctx.fillStyle='#8c2f23'; ctx.fillRect(238,488,10,30); ctx.fillRect(276,488,10,30); roof(228,296,490,474,10,4);
+  shadow(232,544,30); inkFig(232,544,.42,{lift:q.calm*.3});
+  // the wink: an ink cat walks along the top from the north end, sits, and looks at you
+  if(q.wink>0){
+    var w = q.wink, u = 1-.3*eio(clamp(w/.65,0,1)), p = pathAt(WALL,WCUM,u), sit = w>.65;
+    ctx.save(); ctx.translate(p[0], p[1]-15); ctx.fillStyle=INK; ctx.strokeStyle=INK; ctx.lineCap='round';
+    if(!sit){ var step = Math.sin(S.time*9)*2; ctx.beginPath(); ctx.ellipse(0,0,11,5,0,0,TAU); ctx.fill(); ctx.beginPath(); ctx.arc(-11,-4,4.5,0,TAU); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-14,-7); ctx.lineTo(-13,-12); ctx.lineTo(-10,-8); ctx.moveTo(-9,-8); ctx.lineTo(-7,-12); ctx.lineTo(-6,-7); ctx.fill();
+      ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-6,3); ctx.lineTo(-6+step,8); ctx.moveTo(6,3); ctx.lineTo(6-step,8); ctx.stroke(); ctx.beginPath(); ctx.moveTo(10,-1); ctx.quadraticCurveTo(20,-4,19,-13); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.ellipse(0,-2,6.5,9,0,0,TAU); ctx.fill(); ctx.beginPath(); ctx.arc(0,-13,5,0,TAU); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-4,-16); ctx.lineTo(-4,-22); ctx.lineTo(-1,-17); ctx.moveTo(1,-17); ctx.lineTo(4,-22); ctx.lineTo(4,-16); ctx.fill();
+      ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(5,5); ctx.quadraticCurveTo(14,6,12,-4); ctx.stroke();
+      ctx.fillStyle='#e8c46a'; ctx.beginPath(); ctx.arc(-2,-13,1.2,0,TAU); ctx.arc(2,-13,1.2,0,TAU); ctx.fill(); }
+    ctx.restore();
+  }
+  setL(.7,V0); mist([[120,560,380,26],[860,520,320,22]],'rgba(245,240,230,.75)');
+  setL(1,V0); pine(1010,10,-1,'#1d2824');
+}
+
+/* ---------- 2. xuanwu 玄武 ---------- */
+var TORT = [], tr0 = rng(41);
+(function(){ var cx=560, cy=182, k;
+  for(k=0;k<16;k++){ var a=k/16*TAU; TORT.push({x:cx+150*Math.cos(a), y:cy+62*Math.sin(a), ring:1}); }
+  [[0,0],[-66,-26],[66,-26],[-66,26],[66,26],[-112,0],[112,0],[0,-48],[0,48]].forEach(function(p){ TORT.push({x:cx+p[0]*.92, y:cy+p[1]*.76, ring:0}); });
+  TORT.push({x:cx+196,y:cy-8,ring:2}); TORT.push({x:cx+220,y:cy-14,ring:2});
+  [[-104,58],[104,58],[-104,-58],[104,-58]].forEach(function(p){ TORT.push({x:cx+p[0]*1.05,y:cy+p[1]*1.1,ring:3}); });
+  TORT.forEach(function(t){ t.sx = 80+tr0()*820; t.sy = 30+tr0()*300; });
+})();
+var SNAKE = []; (function(){ for(var k=0;k<=90;k++){ var u=k/90, a=-.6+u*TAU*1.6, r=186-u*76; SNAKE.push([560+r*Math.cos(a), 182+r*Math.sin(a)*.46]); } })();
+function drawXuanwu(q){
+  devFill(devGrad([[0,'#0f1822'],[.55,'#1d2c38'],[.85,'#2E3E42'],[1,'#3d5050']]));
+  ctx.globalAlpha=.07; ctx.drawImage(paper,0,0,cv.width,cv.height); ctx.globalAlpha=1;
+  setL(.05,V0);
+  for(var i=0;i<STARS.length;i++){ ctx.fillStyle='rgba(255,248,228,'+(STARS[i][3]*.7)+')'; ctx.fillRect(STARS[i][0],STARS[i][1],STARS[i][2],STARS[i][2]); }
+  var t = eio(clamp(Math.max(q.tort||0, .12*q.calm),0,1)), bob = 0;
+  if(q.wink>0) bob = -10*Math.sin(Math.PI*clamp((q.wink-.2)/.75,0,1));   // the tortoise settles a beat after the snake
+  var P2 = TORT.map(function(p){ return [lerp(p.sx,p.x,t), lerp(p.sy,p.y,t)+bob*t]; });
+  ctx.strokeStyle='rgba(244,236,216,'+(.55*t)+')'; ctx.lineWidth=1.1; ctx.beginPath();
+  for(i=0;i<16;i++){ var a=P2[i], b=P2[(i+1)%16]; ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); }
+  var inner=[16,17,18,19,20,21,22,23,24]; [[16,17],[16,18],[16,19],[16,20],[17,23],[18,23],[19,24],[20,24],[17,21],[19,21],[18,22],[20,22]].forEach(function(e){ ctx.moveTo(P2[e[0]][0],P2[e[0]][1]); ctx.lineTo(P2[e[1]][0],P2[e[1]][1]); });
+  ctx.moveTo(P2[0][0],P2[0][1]); ctx.lineTo(P2[25][0],P2[25][1]); ctx.lineTo(P2[26][0],P2[26][1]); ctx.stroke();
+  for(i=0;i<P2.length;i++){ var r = 1.6+1.6*t+(TORT[i].ring===0?.8:0); var g=ctx.createRadialGradient(P2[i][0],P2[i][1],0,P2[i][0],P2[i][1],r*4); g.addColorStop(0,'rgba(255,240,205,'+(.5+.5*t)+')'); g.addColorStop(1,'rgba(255,240,205,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(P2[i][0],P2[i][1],r*4,0,TAU); ctx.fill(); ctx.fillStyle='#fff8e6'; ctx.beginPath(); ctx.arc(P2[i][0],P2[i][1],r*.6,0,TAU); ctx.fill(); }
+  // the snake: an ink brush coil drawn with your hold; rushing makes it uncoil and slide away
+  var sl = q.slide||0, sn = Math.floor(clamp(q.pv,0,1)*SNAKE.length);
+  if(sn>2 && sl<1100){
+    ctx.save(); ctx.translate(sl, sl*.08);
+    for(i=1;i<sn;i++){ var u=i/SNAKE.length, ww=lerp(11,3,u); brush(SNAKE[i-1], [(SNAKE[i-1][0]+SNAKE[i][0])/2,(SNAKE[i-1][1]+SNAKE[i][1])/2], SNAKE[i], ww, ww*.92, '#d8d2c0', .85, i); }
+    var hd = SNAKE[sn-1]; ctx.fillStyle='#e8e2d0'; ctx.beginPath(); ctx.ellipse(hd[0],hd[1],9,6,0,0,TAU); ctx.fill();
+    ctx.restore();
+  }
+  setL(.25,V0); fillGrad(R_('xm',-600,1560,470,190,340,23), 300, 620, 'rgba(52,70,74,.95)', 'rgba(60,78,78,.3)');
+  // the stone archway at the foot of the mountain
+  setL(.55,V0);
+  ctx.fillStyle='#1f2b2e'; ctx.fillRect(-600,520,2200,400);
+  ctx.fillStyle=MQ; [[300,26],[400,22],[538,22],[634,26]].forEach(function(p){ ctx.fillRect(p[0],300,p[1],230); });
+  ctx.fillRect(280,290,400,22); ctx.fillRect(296,330,368,12); ctx.fillStyle='#263437'; ctx.fillRect(268,272,424,20);
+  ctx.fillStyle='#3d5050'; ctx.fillRect(432,296,96,32); ctx.fillStyle='rgba(235,227,207,.85)'; ctx.font='400 18px '+CJK; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('治世玄岳',480,312);
+  shadow(480,540,30); inkFig(480,540,.42,{night:true, look:0, lift:q.calm*.25});
+}
+
+/* ---------- 3. needle 磨针 ---------- */
+function drawNeedle(q){
+  juanSky(); farHills(13,17,330,390);
+  setL(.3,V0);
+  var g = ctx.createLinearGradient(0,430,0,600); g.addColorStop(0,'#d2cab0'); g.addColorStop(1,'#b6ad92'); ctx.fillStyle=g; ctx.fillRect(-600,448,2200,600);
+  tinyHall(700,448,1.6);
+  pine(-160,280,1,'#33423c',1.3);
+  setL(.55,V0);
+  // the well
+  ctx.fillStyle='#8f8770'; ctx.beginPath(); ctx.ellipse(420,500,46,14,0,0,TAU); ctx.fill(); ctx.fillStyle='#a59c83'; ctx.fillRect(374,500,92,26); ctx.fillStyle='#8f8770'; ctx.beginPath(); ctx.ellipse(420,526,46,12,0,0,Math.PI); ctx.fill();
+  ctx.fillStyle='#2b3431'; ctx.beginPath(); ctx.ellipse(420,500,34,9,0,0,TAU); ctx.fill();
+  // the old woman at her whetstone
+  var gr = q===S ? Math.sin(S.t*4.2)*12*q.calm : 0, th = lerp(22,1.1,1-Math.pow(1-clamp(q.pv,0,1),1.6));
+  ctx.fillStyle='#7d786c'; ctx.fillRect(520,508,64,16); ctx.fillStyle='#9a958a'; ctx.fillRect(522,502,60,8);
+  shadow(625,532,40);
+  brush([612,530],[640,520],[660,528], 10, 8, INK, .9, 21);
+  brush([630,526],[624,486],[606,460], 16, 12, INK, .92, 22);
+  ctx.fillStyle='rgba(236,228,208,.95)'; ctx.beginPath(); ctx.arc(598,446,13,0,TAU); ctx.fill(); ctx.strokeStyle=INK; ctx.lineWidth=3.4; ctx.beginPath(); ctx.arc(598,446,13,-1,4.4); ctx.stroke();
+  ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(608,438,5.5,0,TAU); ctx.fill(); ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(594,448,5,.25*Math.PI,.75*Math.PI); ctx.stroke();
+  var lift = q.wink>0 ? eio(clamp(q.wink/.3,0,1)) : 0, hx = lerp(560+gr, 590, lift), hy = lerp(496, 404, lift);
+  brush([606,470],[586,486],[hx,hy], 8, 5, INK, .9, 23);
+  if(lift<.5){ // the bar on the stone
+    ctx.save(); ctx.translate(hx-6,hy+4); ctx.rotate(-.08); var bg=ctx.createLinearGradient(0,-th,0,th); bg.addColorStop(0,'#55605a'); bg.addColorStop(.5,'#9aa6a0'); bg.addColorStop(1,'#2e3833'); ctx.fillStyle=bg;
+    ctx.beginPath(); ctx.moveTo(-82,-th/2); ctx.lineTo(10,-th/2); ctx.lineTo(10,th/2); ctx.lineTo(-82,th/2); ctx.lineTo(-90,0); ctx.closePath(); ctx.fill(); ctx.restore();
+    if(q===S && q.calm>.1 && q.rush<.15){ ctx.fillStyle='rgba(90,98,94,.6)'; for(var k=0;k<8;k++){ var fx=hx-40+jit[(k*29+Math.floor(S.time*12))&255]*50, fy=505+((S.time*40+k*9)%22); ctx.fillRect(fx,fy,1.6,1.6); } }
+    if(q===S && q.rush>.15){ ctx.fillStyle=INK; for(k=0;k<16;k++){ var jx=jit[(k*37+Math.floor(S.time*24))&255], jy=jit[(k*53+Math.floor(S.time*24))&255]; ctx.globalAlpha=.75; ctx.beginPath(); ctx.arc(hx-40+(jx-.5)*170, 470-jy*90, 1.5+jx*3.5, 0, TAU); ctx.fill(); } ctx.globalAlpha=1; }
+  } else { // the needle, held up, too thin to see
+    ctx.strokeStyle='#c9d2cc'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(hx,hy); ctx.lineTo(hx,hy-26); ctx.stroke();
+    var gl=.5+.5*Math.sin(S.time*5); ctx.fillStyle='rgba(255,250,225,'+(.6*gl)+')'; ctx.beginPath(); ctx.arc(hx,hy-26,3+2*gl,0,TAU); ctx.fill();
+  }
+  // our figure, a bundle on his back, half turned toward the way down
+  var down = q.wink>.6 ? 1 : 0, fx2 = 300;
+  shadow(fx2,532,34);
+  if(!down){ ctx.fillStyle='#5a4a3a'; ctx.beginPath(); ctx.ellipse(fx2-20,412,17,15,0,0,TAU); ctx.fill(); ctx.strokeStyle='#3a2e22'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(fx2-30,400); ctx.lineTo(fx2+6,428); ctx.stroke(); }
+  else { ctx.fillStyle='#5a4a3a'; ctx.beginPath(); ctx.ellipse(fx2-48,524,17,11,0,0,TAU); ctx.fill(); }
+  inkFig(fx2,532,.5,{look:q.wink>0?1:-.6, lift:q.calm*.2});
+  if(q.wink>.25 && q.wink<.6){ ctx.strokeStyle=INK; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(fx2-2,386); ctx.lineTo(fx2+6,388); ctx.moveTo(fx2+10,388); ctx.lineTo(fx2+16,386); ctx.stroke(); }
+  if(q.wink>.35){ var tt = clamp((q.wink-.35)/.35,0,1); ctx.strokeStyle='rgba(60,60,55,.8)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(hx,hy-26); ctx.quadraticCurveTo(450,360,lerp(hx,fx2+30,tt),lerp(hy-26,446,tt)); ctx.stroke();
+    if(tt>.9){ ctx.strokeStyle=INK; ctx.lineWidth=1.2; for(var s2=0;s2<4;s2++){ ctx.beginPath(); ctx.moveTo(fx2+24+s2*4,440); ctx.lineTo(fx2+27+s2*4,450); ctx.stroke(); } } }
+  setL(1,V0); pine(1010,10,-1,'#1d2824');
+}
+
+/* ---------- 4. shaolin 少林与武当 ---------- */
+function drawShaolin(q){
+  bgPaper();
+  setL(.15,V0);
+  ctx.fillStyle='#ddd4ba'; ctx.fillRect(60,170,840,420);
+  ctx.strokeStyle='rgba(120,110,85,.25)'; ctx.lineWidth=1; ctx.beginPath(); for(var x=60;x<=900;x+=42){ ctx.moveTo(x,170); ctx.lineTo(x,590); } for(var y=170;y<=590;y+=30){ ctx.moveTo(60,y); ctx.lineTo(900,y); } ctx.stroke();
+  ctx.fillStyle='#9a3528'; ctx.fillRect(20,150,40,460); ctx.fillRect(900,150,40,460); ctx.fillRect(20,130,920,40);
+  ctx.fillStyle='#22362e'; ctx.fillRect(14,124,932,12); ctx.fillRect(14,150,52,8); ctx.fillRect(894,150,52,8);
+  roof(220,740,120,60,90,18); ctx.fillStyle='#9a3528'; ctx.fillRect(300,106,360,16);
+  pine(-120,90,1,'#33423c',1.1); pine(1080,90,-1,'#33423c',1.1);
+  setL(.4,V0);
+  var sep = q===S ? 34*q.rush : 0, bow = q.wink>0 ? Math.sin(Math.PI*clamp(q.wink/.8,0,1)) : 0, near = 18*bow;
+  var ax = 400-sep+near, bx2 = 560+sep-near, fy = 470;
+  shadow(ax,fy+2,34); shadow(bx2,fy+2,34);
+  // the shared circle, in ink: his straight punch is caught and turned
+  var c = q.calm, pv = q.pv;
+  if(pv>.004){ ctx.strokeStyle=INK; ctx.lineWidth=5; ctx.lineCap='round'; ctx.globalAlpha=.75; ctx.beginPath(); ctx.ellipse(480,400,150,92,0,Math.PI,Math.PI+TAU*clamp(pv,0,1)); ctx.stroke(); ctx.globalAlpha=1; }
+  var fx = bx2-58, fyy = fy-116;
+  if(q===S && q.rush>.15){ // head on: two straight lines of force collide
+    ctx.strokeStyle=INK; ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(ax+40,fyy); ctx.lineTo(480,fyy); ctx.moveTo(fx,fyy); ctx.lineTo(480,fyy); ctx.stroke();
+    for(var k=0;k<14;k++){ var a=k/14*TAU+S.time*3, r=10+jit[(k*13+Math.floor(S.time*20))&255]*34; ctx.fillStyle=INK; ctx.globalAlpha=.7; ctx.beginPath(); ctx.arc(480+Math.cos(a)*r, fyy+Math.sin(a)*r, 2+jit[k]*3, 0, TAU); ctx.fill(); } ctx.globalAlpha=1;
+  } else if(q.wink<=0){ // the punch line: straight at rest, bending into the circle as you hold
+    ctx.strokeStyle='rgba(31,36,34,.8)'; ctx.lineWidth=4; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(fx,fyy);
+    var ex = lerp(ax+46, 330, c), ey = lerp(fyy, 400, c); ctx.quadraticCurveTo(lerp(470,480,c), lerp(fyy, 300, c), ex, ey); ctx.stroke();
+    ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(ex,ey,4,0,TAU); ctx.fill();
+  }
+  ctx.save(); ctx.translate(ax,fy); ctx.rotate(.5*bow); figure('cloud',0,0,.48,INK,'rgba(236,228,208,.95)',{t:q===S? .9+.6*c : .9}); ctx.restore();
+  // the other: a plain robe, a firm stance, a straight punch
+  ctx.save(); ctx.translate(bx2,fy); ctx.rotate(-.5*bow); ctx.scale(.48,.48);
+  brush([0,-245],[0,-170],[0,-80], 56, 80, '#8a6a3a', .25, 3);
+  brush([-10,-108],[-60,-60],[-84,0], 13, 8, INK, .9, 11); brush([10,-108],[56,-58],[82,0], 13, 8, INK, .9, 12);
+  brush([0,-246],[0,-178],[0,-106], 16, 12, INK, .92, 1);
+  var pr2 = q.wink>0 ? 0 : 1;
+  brush([-28,-232],[-80,-236],[lerp(-30,-120,pr2),lerp(-190,-236,pr2)], 10, 6, INK, .9, 6);
+  brush([28,-232],[52,-200],[30,-172], 10, 6, INK, .9, 7);
+  ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(lerp(-30,-124,pr2),lerp(-190,-236,pr2),8,0,TAU); ctx.fill();
+  ctx.fillStyle='rgba(236,228,208,.95)'; ctx.beginPath(); ctx.arc(0,-280,21,0,TAU); ctx.fill(); ctx.strokeStyle=INK; ctx.lineWidth=4.6; ctx.beginPath(); ctx.arc(0,-280,21,0,TAU); ctx.stroke();
+  ctx.lineWidth=2.4; if(q.wink>.55){ ctx.beginPath(); ctx.arc(-4,-279,10,.22*Math.PI,.78*Math.PI); ctx.stroke(); } else { ctx.beginPath(); ctx.moveTo(-10,-272); ctx.lineTo(2,-272); ctx.stroke(); }
+  ctx.restore();
+  if(bow>.85){ ctx.strokeStyle=INK; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(476,fy-150); ctx.lineTo(472,fy-162); ctx.moveTo(484,fy-150); ctx.lineTo(488,fy-162); ctx.stroke(); }
+}
+
+/* ---------- 5. xiaoyao 逍遥 ---------- */
+var STREAM = [[900,250],[760,300],[640,330],[560,380],[470,410],[380,440],[260,480],[120,540],[-40,600]], SCUM = pathLen(STREAM);
+function drawXiaoyao(q){
+  juanSky('rgba(110,143,106,.18)'); farHills(61,67,300,330);
+  setL(.3,V0);
+  ctx.strokeStyle=JUAN; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=60; ctx.beginPath(); ctx.moveTo(STREAM[0][0],STREAM[0][1]); for(var i=1;i<STREAM.length;i++) ctx.lineTo(STREAM[i][0],STREAM[i][1]); ctx.stroke();
+  ctx.strokeStyle='rgba(78,126,140,.25)'; ctx.lineWidth=64; ctx.globalCompositeOperation='destination-over'; ctx.stroke(); ctx.globalCompositeOperation='source-over';
+  // cliffs on both sides
+  var g=ctx.createLinearGradient(0,0,420,0); g.addColorStop(0,MQ); g.addColorStop(1,SL);
+  ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(-600,-100); ctx.lineTo(230,-100); ctx.lineTo(300,120); ctx.lineTo(250,260); ctx.lineTo(330,380); ctx.lineTo(220,470); ctx.lineTo(40,520); ctx.lineTo(-600,600); ctx.closePath(); ctx.fill();
+  g=ctx.createLinearGradient(1000,0,600,0); g.addColorStop(0,MQ); g.addColorStop(1,SQ);
+  ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(1600,-100); ctx.lineTo(700,-100); ctx.lineTo(660,140); ctx.lineTo(720,250); ctx.lineTo(820,300); ctx.lineTo(760,420); ctx.lineTo(600,500); ctx.lineTo(520,620); ctx.lineTo(1600,700); ctx.closePath(); ctx.fill();
+  // flow strokes on the water
+  var flow = q===S ? lerp(.25,1.2,q.calm) : .25, churn = q===S ? q.rush : 0;
+  ctx.strokeStyle='rgba(78,126,140,.6)'; ctx.lineWidth=1.6;
+  for(i=0;i<26;i++){ var u = ((jit[i]+S.time*.06*flow)%1), p = pathAt(STREAM,SCUM,u), dx = (jit[i+30]-.5)*36, j2 = churn*(jit[(i*7+Math.floor(S.time*14))&255]-.5)*30;
+    ctx.beginPath(); ctx.moveTo(p[0]+dx+j2, p[1]+dx*.3); ctx.lineTo(p[0]+dx-18+j2, p[1]+dx*.3+5+churn*8); ctx.stroke(); }
+  if(churn>.1){ ctx.fillStyle='rgba(255,255,255,'+(.7*churn)+')'; for(i=0;i<20;i++){ var pp=pathAt(STREAM,SCUM,jit[i+60]); ctx.beginPath(); ctx.arc(pp[0]+(jit[(i*11+Math.floor(S.time*16))&255]-.5)*40, pp[1]+(jit[i]-.5)*18, 3+jit[i+9]*4, 0, TAU); ctx.fill(); } }
+  // the snag rock and the leaf
+  ctx.fillStyle='#55665d'; ctx.beginPath(); ctx.ellipse(470,412,16,8,0,0,TAU); ctx.fill();
+  var lu = clamp(q.pv,0,1)*.95+.02; if(q===S && q.rush>.15) lu = Math.min(lu,.5);
+  var lp = pathAt(STREAM,SCUM,lu), wob = (q===S && q.rush>.15) ? Math.sin(S.time*18)*.6 : Math.sin(S.time*1.3)*.3;
+  ctx.save(); ctx.translate(lp[0],lp[1]-2); ctx.rotate(wob); ctx.fillStyle='#b5832e'; ctx.beginPath(); ctx.ellipse(0,0,10,4.5,0,0,TAU); ctx.fill(); ctx.strokeStyle='#6d4c1c'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(-10,0); ctx.lineTo(12,0); ctx.stroke(); ctx.restore();
+  // the trees overhead
+  setL(.45,V0);
+  brush([180,-40],[200,120],[170,330], 18, 10, '#2a2a24', .95, 81); brush([770,-40],[740,110],[760,300], 18, 10, '#2a2a24', .95, 82);
+  pine(-60,40,1,'#1d2824',1.1); pine(1020,30,-1,'#1d2824',1.1);
+  // the flat rock and the seated figure
+  ctx.fillStyle='#8a8772'; ctx.beginPath(); ctx.ellipse(330,500,80,18,0,0,TAU); ctx.fill(); ctx.fillStyle='#a6a28a'; ctx.beginPath(); ctx.ellipse(330,494,76,14,0,0,TAU); ctx.fill();
+  ctx.save(); ctx.translate(320,494); ctx.scale(.5,.5); var bob = Math.sin(S.time*1.25)*1.6;
+  brush([0,-60],[0,-110],[0,-170+bob], 16, 12, INK, .92, 1);
+  brush([0,-62],[40,-66],[76,-58], 12, 9, INK, .9, 11); brush([76,-58],[86,-30],[96,4], 10, 7, INK, .9, 12);
+  brush([0,-62],[34,-60],[64,-52], 12, 9, INK, .9, 13); brush([64,-52],[66,-24],[78,8], 10, 7, INK, .9, 14);
+  brush([0,-156+bob],[34,-120],[66,-72], 9, 5, INK, .9, 6); brush([0,-156+bob],[-20,-110],[20,-80], 9, 5, INK, .9, 7);
+  headDraw(4,-196+bob,.3,INK,'rgba(236,228,208,.95)'); ctx.restore();
+  // the cup by his side, and the monkeys
+  var cupT = q.wink>0 ? eio(clamp((q.wink-.2)/.5,0,1)) : 0;
+  var spots = [[410,486,560,150],[452,470,800,120],[230,486,190,170],[480,500,740,210]];
+  for(var m=0;m<4;m++){
+    var k = clamp((q.pv-m*.2)/.28,0,1); if(q===S && q.rush>.15) k *= (1-q.rush); var e2 = eio(k), sp=spots[m];
+    var mx = lerp(sp[2],sp[0],e2), my = lerp(sp[3],sp[1],e2);
+    inkMonkey(mx,my,.9,{climb:e2<.95, flip: sp[0]>330 ? -1 : 1, reach: m===0 ? cupT : 0});
+  }
+  var cx = lerp(372,410,cupT), cy = lerp(490,462,cupT);
+  ctx.fillStyle='#efe9da'; ctx.strokeStyle='rgba(31,36,34,.6)'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(cx-10,cy-14); ctx.lineTo(cx+10,cy-14); ctx.lineTo(cx+7,cy); ctx.lineTo(cx-7,cy); ctx.closePath(); ctx.fill(); ctx.stroke();
+}
+
+/* ---------- 6. steps 登山 ---------- */
+var STEPS = [[440,560,150],[470,522,140],[506,488,128],[476,454,118],[440,424,108],[468,396,98],[508,370,90],[484,344,82],[452,322,74],[478,300,66],[512,280,58],[492,262,52],[466,246,46]];
+function drawSteps(q){
+  juanSky(); farHills(23,29,320,360);
+  setL(.3,V0);
+  var g=ctx.createLinearGradient(0,0,380,0); g.addColorStop(0,MQ); g.addColorStop(1,SQ);
+  ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(-600,-100); ctx.lineTo(250,-100); ctx.lineTo(330,200); ctx.lineTo(360,420); ctx.lineTo(300,620); ctx.lineTo(-600,700); ctx.closePath(); ctx.fill();
+  g=ctx.createLinearGradient(1000,0,600,0); g.addColorStop(0,MQ); g.addColorStop(1,SL);
+  ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(1600,-100); ctx.lineTo(700,-100); ctx.lineTo(620,200); ctx.lineTo(600,420); ctx.lineTo(660,620); ctx.lineTo(1600,700); ctx.closePath(); ctx.fill();
+  for(var k=0;k<24;k++){ var x=k<12?140+jit[k]*180:640+jit[k]*200, y=60+jit[k+30]*500; brush([x-20,y],[x-4,y+8],[x+12,y+22], 2.2, .6, '#1d2824', .3, 300+k); }
+  // the stair: three stones at rest, one more for each steady breath
+  var built = 3+q.pv*(STEPS.length-3), rushing = q===S && q.rush>.15;
+  for(var i=STEPS.length-1;i>=0;i--){
+    var a = clamp(built-i,0,1); if(a<=0) continue;
+    var s = STEPS[i], w = s[2], h = 10+w*.05, top = (rushing && i===Math.floor(built)-1);
+    ctx.globalAlpha = a; ctx.fillStyle='#8f8770'; ctx.fillRect(s[0]-w/2, s[1], w, h); ctx.fillStyle='#bdb49a'; ctx.beginPath(); ctx.ellipse(s[0],s[1],w/2,h*.5,0,0,TAU); ctx.fill();
+    if(i===4){ ctx.fillStyle='rgba(95,88,70,.55)'; ctx.beginPath(); ctx.ellipse(s[0],s[1]+1,w*.18,h*.22,0,0,TAU); ctx.fill();
+      if(q.wink>0){ var gl=.5+.5*Math.sin(S.time*3); ctx.strokeStyle='rgba(255,246,210,'+(.8*q.wink*gl)+')'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.ellipse(s[0],s[1]+1,w*.24,h*.32,0,0,TAU); ctx.stroke(); } }
+    if(top){ ctx.fillStyle='#8f8770'; for(var c=0;c<10;c++){ ctx.beginPath(); ctx.arc(s[0]+(jit[c*7]-.5)*w, s[1]+8+((S.time*90+c*14)%60), 2+jit[c]*3, 0, TAU); ctx.fill(); } }
+    ctx.globalAlpha = 1;
+  }
+  ctx.fillStyle='rgba(245,240,230,.95)'; ctx.beginPath(); ctx.ellipse(470,220,260,46,0,0,TAU); ctx.ellipse(380,180,200,34,0,0,TAU); ctx.ellipse(600,190,180,30,0,0,TAU); ctx.fill();
+  // him: one step above you, climbing
+  var fi = Math.max(1, built-1.4), i0 = Math.floor(fi), u = fi-i0, s0 = STEPS[i0], s1 = STEPS[Math.min(i0+1,STEPS.length-1)];
+  var fx = lerp(s0[0],s1[0],u), fy = lerp(s0[1],s1[1],u)-Math.sin(u*Math.PI)*8, sc = lerp(.42,.24,clamp(fi/12,0,1));
+  ctx.save(); ctx.translate(fx,fy); if(rushing) ctx.rotate(Math.sin(S.time*14)*.18*q.rush); inkFig(0,0,sc,{lift:q===S?q.calm*.3:0}); ctx.restore();
+}
+
+/* ---------- 7. sweep 扫院 ---------- */
+var LEAVES = []; (function(){ var r = rng(91), hx = 560, hy = 520; for(var i=0;i<150;i++){ var x=80+r()*800, y=430+r()*160; LEAVES.push({x:x,y:y,a:r()*TAU,d:Math.hypot(x-hx,y-hy),hx:hx+(r()-.5)*44,hy:hy+(r()-.5)*12-r()*14,fl:r()*TAU,sz:.8+r()*.5}); }
+  LEAVES.sort(function(a,b){ return a.d-b.d; }); LEAVES.forEach(function(l,i){ l.rank = i/LEAVES.length; }); })();
+function ginkgo(x,y,a,s){ ctx.save(); ctx.translate(x,y); ctx.rotate(a); ctx.scale(s,s); ctx.fillStyle='#d6a536'; ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,7,-2.4,-.7); ctx.closePath(); ctx.fill(); ctx.strokeStyle='#8c6a1e'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(1,5); ctx.stroke(); ctx.restore(); }
+function drawSweep(q){
+  juanSky(); farHills(31,37,300,340);
+  setL(.3,V0);
+  var g = ctx.createLinearGradient(0,400,0,600); g.addColorStop(0,'#d5ccb2'); g.addColorStop(1,'#bdb398'); ctx.fillStyle=g; ctx.fillRect(-600,404,2200,700);
+  ctx.strokeStyle='rgba(110,100,78,.25)'; ctx.lineWidth=1; ctx.beginPath(); for(var y=420;y<640;y+=26){ ctx.moveTo(-600,y); ctx.lineTo(1600,y); } for(var x=-600;x<1600;x+=60){ ctx.moveTo(x,404); ctx.lineTo(x+((x-480)*.25),640); } ctx.stroke();
+  ctx.fillStyle='#9a3528'; ctx.fillRect(-600,320,2200,88); ctx.fillStyle='#22362e'; ctx.fillRect(-600,308,2200,14);
+  roof(220,740,300,240,80,16); ctx.fillStyle='#9a3528'; ctx.fillRect(280,300,400,24);
+  // the ginkgo tree in the corner
+  brush([860,410],[880,300],[840,160], 20, 10, '#3a3128', .95, 51);
+  ctx.fillStyle='rgba(214,165,54,.55)'; for(var k=0;k<40;k++){ ctx.beginPath(); ctx.arc(780+jit[k]*180, 100+jit[k+50]*110, 14+jit[k+90]*16, 0, TAU); ctx.fill(); }
+  setL(.5,V0);
+  // the clean arcs the broom leaves on the stone
+  if(q.pv>.02){ ctx.strokeStyle='rgba(245,240,230,'+(.55*q.pv)+')'; ctx.lineWidth=2; for(k=0;k<7;k++){ var r = 60+k*55*q.pv; ctx.beginPath(); ctx.ellipse(560,520,r,r*.22,0,Math.PI*.95,Math.PI*1.85); ctx.stroke(); } }
+  // the painted leaf that never moves
+  ginkgo(300,566,.6,1.25); if(q.wink>0){ var gl=.5+.5*Math.sin(S.time*3); ctx.strokeStyle='rgba(120,90,30,'+(.7*q.wink*gl)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.ellipse(300,563,13,8,.6,0,TAU); ctx.stroke(); }
+  var rush = q===S ? q.rush : 0;
+  for(var i=0;i<LEAVES.length;i++){ var l = LEAVES[i], kk = eio(clamp((q.pv*1.15-l.rank)/.16,0,1));
+    var fx = (rush>.15) ? Math.cos(l.fl)*rush*80*(1+jit[i&255]) : 0, fy = (rush>.15) ? Math.sin(l.fl)*rush*30 : 0;
+    ginkgo(lerp(l.x,l.hx,kk)+fx, lerp(l.y,l.hy,kk)+fy, l.a+kk*2+rush*Math.sin(S.time*9+i), l.sz); }
+  // him and the broom
+  var sw = q===S ? Math.sin(S.t*1.6)*.55*q.calm : 0, fx2 = 470, fy2 = 530;
+  shadow(fx2,fy2+2,36);
+  inkFig(fx2,fy2,.5,{lift:.05});
+  ctx.save(); ctx.translate(fx2+10,fy2-86); ctx.rotate(.5+sw);
+  ctx.strokeStyle='#6a5232'; ctx.lineWidth=3; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,96); ctx.stroke();
+  ctx.strokeStyle='#8a7244'; ctx.lineWidth=1.3; ctx.beginPath(); for(k=-6;k<=6;k++){ ctx.moveTo(0,90); ctx.lineTo(k*3.4,124); } ctx.stroke(); ctx.restore();
+  setL(1,V0); pine(-40,6,1,'#1d2824');
+}
+
+/* ---------- 8. root 站桩 ---------- */
+var ROOTS = []; (function(){ var r = rng(17);
+  function grow(x,y,a,len,w,t0,depth){ var x2=x+Math.cos(a)*len, y2=y+Math.sin(a)*len; ROOTS.push({x:x,y:y,x2:x2,y2:y2,w:w,t0:t0,t1:t0+.18}); if(depth<5){ var n = depth<2?2:(r()<.6?2:1); for(var i=0;i<n;i++) grow(x2,y2,a+(r()-.5)*1.1+(i?.35:-.35),len*(.7+r()*.2),w*.68,t0+.16,depth+1); } }
+  grow(462,432,Math.PI*.66,42,6,0,0); grow(498,432,Math.PI*.34,42,6,0,0); grow(480,432,Math.PI*.5,36,5,.08,1); })();
+function drawRoot(q){
+  bgPaper(); devFill(devGrad([[0,'rgba(240,196,160,.32)'],[.5,'rgba(245,240,230,.2)'],[1,'rgba(110,143,106,.15)']]));
+  var wind = q===S ? q.calm : 0, rush = q===S ? q.rush : 0, gust = wind*(.75+.25*Math.sin(S.time*1.7));
+  setL(.08,V0); ctx.fillStyle='rgba(230,150,110,.6)'; ctx.beginPath(); ctx.arc(250,190,32,0,TAU); ctx.fill();
+  fillGrad(R_('h71',-600,1560,330,170,300,71), 160, 520, 'rgba(78,126,140,.55)', 'rgba(78,126,140,0)');
+  fillGrad(R_('h77',-600,1560,390,120,210,77), 270, 600, 'rgba(110,143,106,.6)', 'rgba(110,143,106,0)');
+  setL(.3,V0);
+  var g = ctx.createLinearGradient(0,390,0,600); g.addColorStop(0,'#d7cfb5'); g.addColorStop(1,'#c4bb9f'); ctx.fillStyle=g; ctx.fillRect(-600,392,2200,700);
+  ctx.strokeStyle='rgba(110,100,78,.18)'; ctx.lineWidth=1; ctx.beginPath(); for(var y=410;y<640;y+=26){ ctx.moveTo(-600,y); ctx.lineTo(1600,y); } ctx.stroke();
+  // everything around him bends in the wind
+  ctx.save(); ctx.translate(100,400); ctx.transform(1,0,-.35*gust,1,0,0); pine(-40,-200,1,'#33423c',1); ctx.restore();
+  ctx.save(); ctx.translate(860,400); ctx.transform(1,0,-.35*gust,1,0,0); pine(80,-210,-1,'#33423c',1); ctx.restore();
+  ctx.strokeStyle='#4a5a50'; ctx.lineWidth=1.6; ctx.beginPath(); for(var k=0;k<40;k++){ var x = 60+k*22+(k>18&&k<24?200:0), bend = gust*18+Math.sin(S.time*3+k)*(2+gust*4); ctx.moveTo(x,446); ctx.quadraticCurveTo(x+bend*.3,434,x+bend,424-jit[k]*8); } ctx.stroke();
+  if(wind>.03){ ctx.strokeStyle=INK; ctx.lineCap='round'; ctx.lineWidth=1.5; for(k=0;k<12;k++){ var wl=160+80*jit[k], wx=((S.time*(360+30*k)+k*211)%1500)-300, wy=110+k*34; ctx.globalAlpha=.3*wind; ctx.beginPath(); ctx.moveTo(wx,wy); ctx.quadraticCurveTo(wx-wl*.5,wy-8,wx-wl,wy+3); ctx.stroke(); } ctx.globalAlpha=1; }
+  // the roots, growing down into the paper; rushing snaps them
+  var rp = q.pv;
+  for(var i=0;i<ROOTS.length;i++){ var r2 = ROOTS[i], u = clamp((rp-r2.t0)/(r2.t1-r2.t0),0,1); if(u<=0) continue;
+    var x2 = lerp(r2.x,r2.x2,u), y2 = lerp(r2.y,r2.y2,u), br = rush>.15 && (i%3===0);
+    if(br){ x2 = lerp(r2.x,r2.x2,u*.5); y2 = lerp(r2.y,r2.y2,u*.5); }
+    brush([r2.x,r2.y],[(r2.x+x2)/2,(r2.y+y2)/2+2],[x2,y2], r2.w, r2.w*.6, INK, .85, i);
+    if(br){ ctx.fillStyle=INK; ctx.globalAlpha=.6; ctx.beginPath(); ctx.arc(lerp(r2.x,r2.x2,u*.7)+jit[i]*4, lerp(r2.y,r2.y2,u*.7)+6, 2, 0, TAU); ctx.fill(); ctx.globalAlpha=1; } }
+  // him: the one thing that does not move
+  shadow(480,434,44);
+  ctx.save(); ctx.translate(480,432); if(rush>.15) ctx.rotate(Math.sin(S.time*9)*.12*rush); frozen(function(){ inkFig(0,0,.62,{lift:.42}); }); ctx.restore();
+  // the wink: a small bird lands on his rounded arm, and leaves the instant you rush
+  if(q.wink>0 || (q===S && S.bird>0)){ var b = q===S ? S.bird : 1, bx = lerp(900,506,eio(b)), by = lerp(120,310,eio(b))-Math.sin(Math.PI*b)*40, flap = b<.98 ? Math.sin(S.time*22)*5 : 0;
+    ctx.fillStyle=INK; ctx.beginPath(); ctx.ellipse(bx,by,7,4.5,0,0,TAU); ctx.fill(); ctx.beginPath(); ctx.arc(bx-6,by-3,3.2,0,TAU); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(bx-9,by-3); ctx.lineTo(bx-13,by-2); ctx.lineTo(bx-9,by-1); ctx.fill(); ctx.strokeStyle=INK; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(bx-1,by-2); ctx.lineTo(bx+5,by-8-flap); ctx.moveTo(bx+6,by); ctx.lineTo(bx+12,by-3); ctx.stroke(); }
+}
+
+/* ---------- 9. water 上善若水 ---------- */
+function drawWater(q){
+  bgPaper();
+  var g = ctx.createLinearGradient(0,0,0,600); g.addColorStop(0,'#3e5a5e'); g.addColorStop(.5,SQ); g.addColorStop(1,'#5d7a6a'); devFill(g);
+  ctx.globalAlpha=.12; ctx.drawImage(paper,0,0,cv.width,cv.height); ctx.globalAlpha=1;
+  setL(.2,V0);
+  ctx.strokeStyle='rgba(31,40,40,.35)'; ctx.lineWidth=2; for(var k=0;k<34;k++){ var x=jit[k]*960, y=jit[k+40]*600; brush([x,y],[x+(jit[k+80]-.5)*30,y+40],[x+(jit[k+120]-.5)*40,y+90], 3, 1, '#1f2a2a', .35, 400+k); }
+  ctx.fillStyle='rgba(110,143,106,.75)'; for(k=0;k<26;k++){ ctx.beginPath(); ctx.ellipse(jit[k+5]*960, 120+jit[k+60]*420, 18+jit[k]*30, 8+jit[k+9]*10, jit[k]*3, 0, TAU); ctx.fill(); }
+  setL(.4,V0);
+  // the overhang and the drip
+  ctx.fillStyle=MQ; ctx.beginPath(); ctx.moveTo(-600,-100); ctx.lineTo(1600,-100); ctx.lineTo(1600,150); ctx.quadraticCurveTo(700,170,520,186); ctx.quadraticCurveTo(480,200,440,184); ctx.quadraticCurveTo(200,165,-600,160); ctx.closePath(); ctx.fill();
+  ctx.fillStyle=SL; ctx.globalAlpha=.6; ctx.beginPath(); ctx.ellipse(300,168,140,10,0,0,TAU); ctx.ellipse(700,164,160,9,0,0,TAU); ctx.fill(); ctx.globalAlpha=1;
+  // the stone and the hollow your patience carves
+  var sx=480, sy=468;
+  ctx.fillStyle='#6d7468'; ctx.beginPath(); ctx.ellipse(sx,sy+40,170,60,0,0,TAU); ctx.fill();
+  ctx.fillStyle='#8d9384'; ctx.beginPath(); ctx.ellipse(sx,sy,160,38,0,0,TAU); ctx.fill();
+  var hp = 1-Math.pow(1-clamp(q.pv,0,1),2), hr = 6+34*hp;
+  if(q===S && q.calm>.02){ ctx.fillStyle='rgba(50,70,70,'+(.42*q.calm)+')'; ctx.beginPath(); ctx.ellipse(sx,sy,70,20,0,0,TAU); ctx.fill(); }
+  ctx.fillStyle='rgba(60,70,64,'+(.35+.4*hp)+')'; ctx.beginPath(); ctx.ellipse(sx,sy,hr,hr*.32,0,0,TAU); ctx.fill();
+  ctx.strokeStyle='rgba(230,232,220,'+(.5*hp)+')'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.ellipse(sx,sy+1,hr,hr*.32,0,.1,Math.PI-.1); ctx.stroke();
+  if(hp>.2){ ctx.fillStyle='rgba(150,190,200,'+(.5*hp)+')'; ctx.beginPath(); ctx.ellipse(sx,sy+1,hr*.8,hr*.22,0,0,TAU); ctx.fill(); }
+  ctx.fillStyle='rgba(50,54,48,'+(.5*(1-hp))+')'; for(k=0;k<40;k++){ ctx.fillRect(sx-150+jit[k]*300, sy-30+jit[k+70]*60, 2+jit[k+3]*3, 1.5); }
+  // the hanging drop and the falling ones
+  var hang = q===S ? S.hang : .6;
+  ctx.fillStyle='rgba(200,230,235,.95)'; ctx.beginPath(); ctx.ellipse(480,194+4*hang,3+2*hang,4+4*hang,0,0,TAU); ctx.fill();
+  if(q===S) for(var d=0;d<S.drops.length;d++){ var dr=S.drops[d];
+    if(dr.y<sy){ ctx.fillStyle='rgba(225,242,245,.98)'; ctx.beginPath(); ctx.ellipse(dr.x,dr.y,4.5,9,0,0,TAU); ctx.fill(); ctx.strokeStyle='rgba(225,242,245,.35)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(dr.x,dr.y-10); ctx.lineTo(dr.x,dr.y-40); ctx.stroke(); }
+    else { var a = 1-dr.age/(dr.side?.7:.5); if(a>0){ if(dr.side){ ctx.fillStyle='rgba(210,235,240,'+a+')'; for(var sp=0;sp<7;sp++){ var ang=Math.PI*(1.05+sp*.13), rr=dr.age*190; ctx.beginPath(); ctx.arc(dr.x+Math.cos(ang)*rr*(sp%2?1:-1), sy-6+Math.sin(ang)*rr*.5+dr.age*dr.age*300, 2.4, 0, TAU); ctx.fill(); } }
+      else { ctx.strokeStyle='rgba(235,248,250,'+a+')'; ctx.lineWidth=2.2; ctx.beginPath(); ctx.ellipse(sx,sy,8+dr.age*110,(8+dr.age*110)*.3,0,0,TAU); ctx.stroke(); } } } }
+  // the wink: the hollow is exactly the tea cup from the tea room
+  if(q.wink>0){ var a2 = clamp(q.wink/.5,0,1), tw = hr, th2 = hr*1.15; ctx.strokeStyle='rgba(245,240,230,'+(.85*a2)+')'; ctx.lineWidth=1.4; ctx.setLineDash([3,4]);
+    ctx.beginPath(); ctx.moveTo(sx-tw,sy-th2*.1-th2); ctx.lineTo(sx+tw,sy-th2*.1-th2); ctx.lineTo(sx+tw*.65,sy-th2*.1); ctx.lineTo(sx-tw*.65,sy-th2*.1); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha=a2*.5; ctx.strokeStyle='rgba(240,232,214,.7)'; ctx.lineWidth=2; ctx.beginPath(); for(var q3=0;q3<=12;q3++){ var hh=q3*4, xx=sx+Math.sin(hh*.1+S.time*1.6)*4*(q3/12); if(q3===0) ctx.moveTo(xx,sy-th2*1.2); else ctx.lineTo(xx,sy-th2*1.2-hh); } ctx.stroke(); ctx.globalAlpha=1; }
+  // him, small, watching
+  shadow(250,520,30); inkFig(250,520,.42,{look:.9, lift:q===S?q.calm*.2:0});
+}
+
+/* ---------- 10. brush 写一个道 ---------- */
+var DAO = [ [[78,24],[88,40]], [[128,20],[116,38]], [[58,52],[104,49],[152,48]], [[106,52],[98,62],[90,70]],
+  [[72,74],[72,112],[72,150]], [[72,74],[140,72],[140,110],[140,150]], [[74,100],[106,99],[138,98]], [[74,124],[106,123],[138,123]], [[74,150],[106,150],[138,150]],
+  [[24,60],[32,68],[40,76]], [[14,100],[42,98],[38,118],[28,140]], [[28,140],[70,170],[120,178],[192,176]] ];
+var DCUM = DAO.map(pathLen);
+function daoPt(x,y){ return [330+x*1.5, 220+y*1.5]; }
+function drawBrush(q){
+  bgPaper(); devFill(devGrad([[0,'rgba(78,126,140,.12)'],[1,'rgba(110,143,106,.1)']]));
+  setL(.1,V0); fillGrad(R_('h53',-600,1560,250,130,280,53), 140, 420, 'rgba(78,126,140,.5)', 'rgba(78,126,140,0)');
+  setL(.25,V0);
+  roof(-120,1080,96,20,150,26); ctx.fillStyle='#9a3528'; ctx.fillRect(-120,96,1200,22); ctx.fillStyle='#7a2a20'; ctx.fillRect(120,118,14,200); ctx.fillRect(826,118,14,200);
+  setL(.45,V0);
+  ctx.fillStyle='#3a2a1e'; ctx.fillRect(160,520,640,18); ctx.fillRect(190,538,16,80); ctx.fillRect(754,538,16,80);
+  ctx.fillStyle='#f6f1e4'; ctx.save(); ctx.shadowColor='rgba(0,0,0,.2)'; ctx.shadowBlur=10; ctx.fillRect(300,200,360,322); ctx.restore();
+  ctx.fillStyle='#2a2320'; ctx.fillRect(690,500,40,12); ctx.fillStyle='#111'; ctx.beginPath(); ctx.ellipse(710,500,16,5,0,0,TAU); ctx.fill();
+  // the character, one stroke per breath, with dry-brush streaks where the brush runs out
+  var n = DAO.length, f = clamp(q.pv,0,1)*n, tip = null;
+  for(var s=0;s<n;s++){ var u = clamp(f-s,0,1); if(u<=0) break; var pts = DAO[s].map(function(p){ return daoPt(p[0],p[1]); }), cum = pathLen(pts), e = pathAt(pts,cum,u), last = [pts[0]];
+    for(var i=1;i<e[2];i++) last.push(pts[i]); last.push([e[0],e[1]]);
+    for(i=1;i<last.length;i++){ var a=last[i-1], b=last[i], w0 = s<4||s===9 ? 15 : 12; brush(a,[(a[0]+b[0])/2,(a[1]+b[1])/2],b, w0*(i===1?1.25:1), w0*(i===last.length-1 && u>=1 ? .55 : .95), INK, .93, s*7+i); }
+    if(u>=1 && s!==9 && s!==0 && s!==1){ var end = pts[pts.length-1], pre = pts[pts.length-2]; ctx.strokeStyle='#f6f1e4'; ctx.lineWidth=1.2; for(var fb2=0;fb2<4;fb2++){ var o=(fb2-1.5)*2.6; ctx.beginPath(); ctx.moveTo(lerp(pre[0],end[0],.55)+o*.3,lerp(pre[1],end[1],.55)+o); ctx.lineTo(end[0]+o*.3,end[1]+o); ctx.stroke(); } }
+    if(u<1) tip = [e[0],e[1]];
+  }
+  if(q===S) for(i=0;i<S.blots.length;i++){ var bl=S.blots[i]; ctx.fillStyle='rgba(20,22,20,'+(.85*bl.a)+')'; ctx.beginPath(); ctx.ellipse(bl.x,bl.y,bl.r*1.6,bl.r,bl.ang,0,TAU); ctx.fill(); }
+  // the brush itself
+  var bt = tip || (q.pv>=1 ? daoPt(192,176) : daoPt(78,24)), lift = (q===S && q.calm>.05 && tip) ? 0 : 18;
+  ctx.save(); ctx.translate(bt[0]+4,bt[1]-lift); ctx.rotate(.35); ctx.fillStyle='#1a1a18'; ctx.beginPath(); ctx.moveTo(0,0); ctx.quadraticCurveTo(-6,-14,-5,-26); ctx.lineTo(5,-26); ctx.quadraticCurveTo(6,-14,0,0); ctx.fill(); ctx.fillStyle='#6a5232'; ctx.fillRect(-3,-120,6,96); ctx.restore();
+  // the wink: the seal he stamps is your own three stars
+  if(q.wink>0){ var sa = clamp((q.wink-.2)/.4,0,1); ctx.save(); ctx.translate(608,470); ctx.scale(lerp(1.4,1,sa),lerp(1.4,1,sa)); ctx.globalAlpha=sa; ctx.fillStyle=RED; ctx.fillRect(-24,-24,48,48);
+    ctx.strokeStyle='rgba(246,241,228,.9)'; ctx.lineWidth=1.5; ctx.strokeRect(-19,-19,38,38); ctx.fillStyle='#f6f1e4'; [[-9,-6],[2,-12],[10,6]].forEach(function(p,i){ ctx.beginPath(); ctx.arc(p[0],p[1],3.2,0,TAU); ctx.fill(); }); ctx.strokeStyle='#f6f1e4'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(-9,-6); ctx.lineTo(2,-12); ctx.lineTo(10,6); ctx.stroke(); ctx.restore(); }
+  shadow(820,590,34); inkFig(820,590,.5,{look:-.9, lift:q===S?q.calm*.15:0});
+}
+
+/* ---------- the room table ---------- */
+var ROOMS = [
+ {key:'wall', zh:'红墙', en:'The Red Walls', place:'太子坡 九曲黄河墙', by:'CD', verify:false, draw:drawWall,
+  line:['明朝永乐皇帝一边修北京紫禁城，一边修武当宫观，人称"北建故宫，南修武当"。','The same Ming emperor who built the Forbidden City built Wudang’s palaces: "the palace in the north, Wudang in the south."'],
+  spec:{dot:'紫禁城的红墙 / The Forbidden City’s red walls', hold:'Steady: the red wall builds bend by bend up the slope toward the hall. Rushing: the stroke snaps straight and stiff, then falls back.', wink:'An ink cat walks along the top from the north end, sits and looks at you.', offer:'tickets', verify:'Chair: check 永乐 built both, and the saying.'}},
+ {key:'xuanwu', zh:'玄武', en:'The Black Tortoise', place:'玄岳门 (治世玄岳)', by:'CD', verify:false, night:true, draw:drawXuanwu,
+  line:['武当供奉真武大帝，他的前身就是北方之神玄武，龟蛇合体。','Wudang’s patron god began as the Black Tortoise, the north’s guardian: a tortoise wound with a snake.'],
+  spec:{dot:'四神兽里的玄武 / The Black Tortoise from games and anime', hold:'Steady: stars link into a tortoise shell constellation and an ink snake coils around it. Rushing: the snake uncoils and slides off; the tortoise stays.', wink:'The tortoise settles a beat after the snake. The slow one always stays.', offer:'none (lights the northern sky of the ending)', verify:'Chair: check 真武 and 玄武 link.'}},
+ {key:'needle', zh:'磨针', en:'Iron into a Needle', place:'磨针井 (纯阳宫)', by:'CD', verify:false, draw:drawNeedle,
+  line:['相传真武少年修道想下山，遇老妇磨铁杵成针，便回山再修。','Legend says young Zhenwu was quitting, met an old woman grinding an iron bar into a needle, and went back.'],
+  spec:{dot:'只要功夫深 / Keep at it', hold:'Steady: she grinds and the iron bar thins from a rod to a thread. Rushing: ink sparks fly and the bar swells back.', wink:'She holds up the needle, too thin to see; he squints; she stitches his torn sleeve and he puts his bundle down.', offer:'清修营', verify:'Legend, marked 相传.'}},
+ {key:'shaolin', zh:'少林与武当', en:'Shaolin and Wudang', place:'玉虚宫 courtyard', by:'CD', verify:false, draw:drawShaolin,
+  line:['少林以外家拳闻名，武当以内家拳闻名，世称"北崇少林，南尊武当"。','Shaolin is famed for external fists, Wudang for internal ones: "Shaolin in the north, Wudang in the south."'],
+  spec:{dot:'少林功夫 / Shaolin kung fu', hold:'Steady: the visitor’s straight punch line bends into our figure’s circle and an ink circle closes round both (changed from dust, see note). Rushing: two straight lines collide head on and they skid apart.', wink:'Both bow at once, bump heads lightly, and smile.', offer:'tai chi study', verify:'Chair: check the saying and 玉虚宫 as largest complex.'}},
+ {key:'xiaoyao', zh:'逍遥', en:'Free and Easy', place:'逍遥谷', by:'CD', verify:false, draw:drawXiaoyao,
+  line:['"逍遥"二字出自《庄子·逍遥游》，这条山谷就叫逍遥谷，谷里住着野猴。','"Free and easy wandering" is Zhuangzi’s; this valley is named for it, and wild monkeys live here.'],
+  spec:{dot:'随遇而安 / Go with the flow', hold:'Steady: the stream runs, a leaf drifts across, monkeys climb down one by one. Rushing: the water churns, the leaf snags on a rock, the monkeys scatter up.', wink:'One monkey takes his cup, and he lets it.', offer:'hike', verify:'Chair: check monkeys at 逍遥谷.'}},
+ {key:'steps', zh:'登山', en:'Climbing the Steps', place:'古神道 from 南岩 toward 金顶', by:'PD', verify:true, draw:drawSteps,
+  line:['千百年来，香客一级一级走上金顶。慢，才走得到。','For centuries pilgrims climbed to the summit one step at a time. Slow is how you get there.'],
+  spec:{dot:'一级台阶 / a single stair', hold:'Steady: a new stone step is laid under his feet and he climbs it. Rushing: he slips and the top step crumbles.', wink:'One step has a shallow dip worn in the middle.', offer:'hike from 南岩, cable car as the alternative', verify:'Verify the exact stretch and a worn stair to photograph.'}},
+ {key:'sweep', zh:'扫院', en:'Sweeping the Courtyard', place:'紫霄宫 courtyard (candidate)', by:'PD', verify:true, draw:drawSweep,
+  line:['道观的一天，常从扫地开始。扫的是院子，静的是心。','A day in a Daoist temple often starts with sweeping. The broom cleans the courtyard and quiets the mind.'],
+  spec:{dot:'一把扫帚 / a broom', hold:'Steady: the broom swings and ginkgo leaves gather into one heap, leaving clean arcs on the stone (changed from a spiral, see note). Rushing: the leaves fling back across the courtyard.', wink:'One leaf never moves. It is painted on the stone.', offer:'清修营', verify:'Verify daily sweeping can be shown at 紫霄宫.'}},
+ {key:'root', zh:'站桩', en:'Standing like a Tree', place:'a training square at the foot (玉虚宫 area, candidate)', by:'PD', verify:true, still:true, draw:drawRoot,
+  line:['学武当拳，常常先学站。看着不动，里面一直在动。','Many who learn Wudang boxing start by learning to stand. It looks still; inside, it never stops.'],
+  spec:{dot:'一棵树 / a tree', hold:'Hold and keep the pointer still: roots grow from his feet and the wind bends everything except him. Moving the pointer counts as rushing: roots snap and he sways.', wink:'A small bird lands on his arm, and leaves the instant you rush.', offer:'tai chi study', verify:'Verify a specific open training spot.'}},
+ {key:'water', zh:'上善若水', en:'Water', place:'a dripping rock face near 南岩', by:'PD', verify:true, draw:drawWater,
+  line:['《道德经》说"上善若水"。水最柔，却能把石头磨穿。','The Dao De Jing says the highest good is like water. The softest thing wears through stone.'],
+  spec:{dot:'一滴水 / a drop of water', hold:'Steady: one drop per breath falls and carves a smooth cup in the stone. Rushing: drops come fast, splash sideways, and the stone stays rough.', wink:'The hollow is exactly the tea cup from the tea room.', offer:'none (pairs with the hike)', verify:'Verify a real drip spot.'}},
+ {key:'brush', zh:'写一个道', en:'Writing One Character', place:'a hall plaque, 紫霄宫 (candidate)', by:'PD', verify:true, draw:drawBrush,
+  line:['道可道，非常道。《道德经》开篇第一个字，就是这个"道"。','"The Dao that can be told is not the constant Dao." The Dao De Jing opens with this one word.'],
+  spec:{dot:'一支笔 / a brush', hold:'Steady: 道 is written stroke by stroke, with dry-brush streaks. Rushing: a fat blot drops and smears.', wink:'The seal he stamps under it is your own three stars.', offer:'none (card and shop keepsake)', verify:'Verify which plaque and that it may be photographed.'}}
+];
+
+/* ================= three terrace variants (Chair) ================= */
+function L2(a,b,t){ return [lerp(a[0],b[0],t), lerp(a[1],b[1],t)]; }
+function lerpPose(A,B,t){ var o={}; for(var k in A) o[k] = (typeof A[k]==='number') ? lerp(A[k],B[k],t) : L2(A[k],B[k],t); return o; }
+function poseFig(x,y,sc,p,col,fill,rot){
+  ctx.save(); ctx.translate(x,y); if(rot) ctx.rotate(rot); ctx.scale(sc,sc);
+  var wash = col===INK ? '#3a4441' : '#cfd6cf', N=p.neck, Hp=p.hip, sR=[N[0]+28,N[1]+12], sL=[N[0]-28,N[1]+12];
+  function seg(a,b,w0,w1,sd){ brush(a,[(a[0]+b[0])/2,(a[1]+b[1])/2],b,w0,w1,col,.9,sd); }
+  brush([N[0],N[1]+8],[(N[0]+Hp[0])/2,(N[1]+Hp[1])/2],[Hp[0],Hp[1]+26], 40, 62, wash, .13, 3);
+  seg([Hp[0]-10,Hp[1]],p.kL,12,10,11); seg(p.kL,p.fL,10,7,12); seg([Hp[0]+10,Hp[1]],p.kR,12,10,13); seg(p.kR,p.fR,10,7,14);
+  brush(N,[(N[0]+Hp[0])/2,(N[1]+Hp[1])/2],Hp,15,11,col,.92,1);
+  brush([N[0]-6,N[1]+10],[N[0],N[1]+8],[N[0]+6,N[1]+10],9,9,col,.9,2);
+  seg(sR,p.eR,9,8,4); seg(p.eR,p.hR,8,4.5,6); seg(sL,p.eL,9,8,5); seg(p.eL,p.hL,8,4.5,7);
+  ctx.fillStyle=col; ctx.beginPath(); ctx.arc(p.hR[0],p.hR[1],5.2,0,TAU); ctx.arc(p.hL[0],p.hL[1],5.2,0,TAU); ctx.fill();
+  headDraw(N[0]+(p.look||0)*4, N[1]-34, p.look||0, col, fill);
+  ctx.restore();
+}
+var P_NEUT = {hip:[0,-105],neck:[0,-245],eR:[40,-172],hR:[34,-122],eL:[-40,-172],hL:[-34,-122],kR:[18,-55],fR:[24,0],kL:[-18,-55],fL:[-24,0],look:0};
+var P_CRANE0 = {hip:[0,-104],neck:[0,-244],eR:[56,-200],hR:[12,-214],eL:[-54,-172],hL:[-10,-152],kR:[26,-55],fR:[40,0],kL:[-26,-55],fL:[-40,0],look:0};
+var P_CRANE1 = {hip:[10,-100],neck:[8,-242],eR:[74,-282],hR:[62,-336],eL:[-52,-164],hL:[-80,-118],kR:[24,-54],fR:[32,0],kL:[-40,-48],fL:[-70,-8],look:.4};
+var P_SPAR = {hip:[8,-104],neck:[14,-244],eR:[84,-206],hR:[140,-206],eL:[50,-186],hL:[106,-196],kR:[46,-54],fR:[82,0],kL:[-28,-52],fL:[-68,0],look:.8};
+var P_ROO1 = {hip:[-4,-108],neck:[-2,-248],eR:[52,-226],hR:[40,-292],eL:[-48,-172],hL:[-76,-124],kR:[34,-152],fR:[20,-82],kL:[-6,-56],fL:[-8,0],look:0};
+function terraceBG(){
+  bgPaper(); devFill(devGrad([[0,'rgba(214,220,208,.3)'],[.6,'rgba(239,230,210,0)'],[1,'rgba(190,180,150,.25)']]));
+  setL(.08,V0);
+  fillGrad(R_('ta1',-600,1560,350,170,300,71), 190, 520, 'rgba(78,126,140,.55)', 'rgba(78,126,140,0)');
+  fillGrad(R_('ta2',-600,1560,400,120,200,77), 290, 560, 'rgba(110,143,106,.65)', 'rgba(110,143,106,0)');
+  mist([[240,392,520,34],[900,372,460,28]],'rgba(239,230,210,.55)');
+  setL(.3,V0);
+  pine(-190,270,1,'#33423c',1.5);
+  ctx.fillStyle='#b9b19a'; ctx.fillRect(690,436,200,14);
+  ctx.fillStyle='#8c2f23'; for(var c=0;c<4;c++) ctx.fillRect(706+c*54,330,9,106);
+  roof(668,912,334,290,62,14);
+}
+function crew(form, f, q){ // the 7am crew on the far terrace: they fall into step with him as you stay steady
+  var sync = q===S ? clamp(q.pv,0,1) : 0, rush = q===S ? q.rush : 0, off = [.5,-.45,.3];
+  for(var i=0;i<3;i++){
+    var ph = clamp(f + (1-sync)*(off[i] + .22*Math.sin(S.time*(.8+i*.37)+i)) + (rush>.15 ? (jit[(i*41+Math.floor(S.time*10))&255]-.5)*.8*rush : 0), 0, 1);
+    var pz = form==='crane' ? lerpPose(P_CRANE0,P_CRANE1,ph) : (form==='rooster' ? lerpPose(P_NEUT,P_ROO1,ph) : lerpPose(P_NEUT,P_SPAR,ph));
+    poseFig(726+i*58, 438, .2, pz, 'rgba(46,56,52,.9)', 'rgba(232,224,204,.9)', rush>.15 ? Math.sin(S.time*9+i)*.1*rush : 0);
+  }
+}
+function terraceFront(){ setL(.3,V0); balustrade(410,'#a9a188');
+  setL(.55,V0);
+  var g = ctx.createLinearGradient(0,468,0,680); g.addColorStop(0,'#cdc4aa'); g.addColorStop(1,'#b0a68a'); ctx.fillStyle=g; ctx.fillRect(-900,468,2760,1800);
+  ctx.strokeStyle='rgba(90,84,66,.25)'; ctx.lineWidth=1.2; ctx.beginPath(); for(var c=0;c<5;c++){ var yy=502+c*c*9+c*14; ctx.moveTo(-900,yy); ctx.lineTo(1860,yy); } ctx.stroke();
+}
+function terraceFG(){ setL(1,V0); pine(-40,6,1,'#1d2824'); postFG(868,470,1,'#1a211f'); }
+
+/* 1. 白鹤亮翅: an ink crane forms out of his arm lines */
+function inkCrane(cx,cy,span,a,flap,col){
+  ctx.save(); ctx.translate(cx,cy); ctx.globalAlpha=a;
+  for(var s=-1;s<=1;s+=2){ ctx.save(); ctx.scale(s,1); ctx.rotate(-flap*s*0);
+    var wy = -span*.18 - flap*span*.25;
+    brush([10,0],[span*.45,wy-20],[span,wy+span*.06], 14, 4, col, .9, 30+s);
+    for(var k=0;k<7;k++){ var u=.35+k*.1, px=span*u, py=lerp(-6,wy+span*.06,u)-10*Math.sin(u*Math.PI); brush([px,py],[px+8,py+16],[px+4,py+30+k*3], 4, 1, col, .75, 40+k); }
+    ctx.restore(); }
+  ctx.fillStyle=col; ctx.beginPath(); ctx.ellipse(0,6,26,11,0,0,TAU); ctx.fill();
+  brush([-18,0],[-36,-30],[-30,-58], 5, 3, col, .9, 51);
+  ctx.beginPath(); ctx.arc(-30,-62,5,0,TAU); ctx.fill(); ctx.fillStyle=RED; ctx.beginPath(); ctx.arc(-29,-67,3,0,TAU); ctx.fill();
+  ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-34,-61); ctx.lineTo(-50,-56); ctx.moveTo(22,10); ctx.lineTo(60,30); ctx.moveTo(18,12); ctx.lineTo(56,36); ctx.stroke();
+  ctx.restore(); ctx.globalAlpha=1;
+}
+function drawCrane(q){
+  terraceBG();
+  var rush = q===S ? q.rush : 0, f = eio(clamp(.25*q.calm+.75*q.pv,0,1)), fig=[440,540,.8];
+  crew('crane', f, q);
+  terraceFront();
+  // the crane: grows out of his arm lines as you hold, flaps off in ink spatter when you rush
+  var a = clamp(.28*q.calm+.72*q.pv,0,1), up = rush*90, flap = rush>.15 ? Math.sin(S.time*14) : 0;
+  if(a>.01){ inkCrane(480, 200-up, lerp(90,330,eio(clamp(q.pv,0,1))), a*(1-.5*rush), flap, INK);
+    if(rush>.15){ ctx.fillStyle=INK; for(var k=0;k<18;k++){ var jx=jit[(k*37+Math.floor(S.time*24))&255], jy=jit[(k*53+Math.floor(S.time*24))&255]; ctx.globalAlpha=.6; ctx.beginPath(); ctx.arc(480+(jx-.5)*520, 200-up+(jy-.5)*200, 2+jx*5, 0, TAU); ctx.fill(); } ctx.globalAlpha=1; }
+    var hr = lerpPose(P_CRANE0,P_CRANE1,f).hR; ctx.strokeStyle='rgba(31,36,34,'+(.25*a)+')'; ctx.lineWidth=2; ctx.setLineDash([3,6]); ctx.beginPath(); ctx.moveTo(fig[0]+hr[0]*fig[2], fig[1]+hr[1]*fig[2]); ctx.lineTo(450,200-up); ctx.stroke(); ctx.setLineDash([]); }
+  shadow(fig[0],fig[1]+3,52);
+  poseFig(fig[0],fig[1],fig[2], lerpPose(P_CRANE0,P_CRANE1,f), INK, 'rgba(232,224,204,.95)', rush>.15 ? Math.sin(S.time*10)*.06*rush : 0);
+  // the wink: a real small crane lands on the rail
+  if(q.wink>0){ var w = eio(clamp(q.wink/.8,0,1)), bx = lerp(1000,630,w), by = lerp(150,392,w); setL(.3,V0);
+    ctx.save(); ctx.translate(bx,by); ctx.scale(.42,.42); ctx.fillStyle='#f4efe2'; ctx.strokeStyle=INK; ctx.lineWidth=2.4;
+    ctx.beginPath(); ctx.ellipse(0,-30,22,12,0,0,TAU); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-16,-36); ctx.quadraticCurveTo(-30,-66,-22,-84); ctx.stroke(); ctx.fillStyle=RED; ctx.beginPath(); ctx.arc(-22,-88,4,0,TAU); ctx.fill();
+    ctx.fillStyle=INK; ctx.beginPath(); ctx.ellipse(14,-28,14,7,.3,0,TAU); ctx.fill(); ctx.beginPath(); ctx.moveTo(-26,-86); ctx.lineTo(-44,-80); ctx.stroke();
+    if(w>.95){ ctx.beginPath(); ctx.moveTo(-4,-20); ctx.lineTo(-6,6); ctx.moveTo(4,-20); ctx.lineTo(6,6); ctx.stroke(); } else { ctx.beginPath(); ctx.moveTo(10,-24); ctx.lineTo(34,-14); ctx.stroke(); }
+    ctx.restore(); }
+  terraceFG();
+}
+
+/* 2. 揽雀尾: a sparrow on his palm cannot push off */
+function sparrow(x,y,s,o){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  var fl = o.fluff||0, wing = o.wing||0;
+  ctx.fillStyle='#7a5a3a'; ctx.beginPath(); ctx.ellipse(0,-8,10+3*fl,8+3*fl,0,0,TAU); ctx.fill();
+  ctx.fillStyle='#e9dcc2'; ctx.beginPath(); ctx.ellipse(-3,-5,6+2*fl,5+2*fl,0,0,TAU); ctx.fill();
+  ctx.fillStyle='#5a3e26'; ctx.beginPath(); ctx.arc(-8,-16-fl,6,0,TAU); ctx.fill(); ctx.fillStyle=INK; ctx.beginPath(); ctx.moveTo(-14,-16-fl); ctx.lineTo(-18,-14-fl); ctx.lineTo(-13,-13-fl); ctx.fill();
+  if(o.sleep){ ctx.strokeStyle=INK; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(-11,-17-fl); ctx.lineTo(-7,-17-fl); ctx.stroke(); } else { ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(-9,-17-fl,1.3,0,TAU); ctx.fill(); }
+  ctx.fillStyle='#4a3420'; ctx.beginPath(); ctx.moveTo(6,-10); ctx.lineTo(18+4*wing,-22-14*wing); ctx.lineTo(12,-4); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(8,-6); ctx.lineTo(20,0); ctx.lineTo(9,-2); ctx.fill();
+  ctx.restore(); }
+function drawSparrow(q){
+  terraceBG();
+  var rush = q===S ? q.rush : 0, live = q===S, fig=[420,540,.8];
+  crew('sparrow', 1, q);
+  terraceFront();
+  // the push cycle: every second or so the bird crouches and tries to push off
+  var cyc = (S.time*.9)%1, push = cyc>.3 && cyc<.55 ? Math.sin((cyc-.3)/.25*Math.PI) : 0, yieldOn = live && q.calm>.2 && rush<.15;
+  var fly = live ? S.spFly : 0, done = q.wink>0;
+  if(done){ push = 0; }
+  var dip = yieldOn ? push*16*q.calm : 0, hop = yieldOn ? push*3 : push*16;
+  var pz = lerpPose(P_SPAR,P_SPAR,0); pz.hR = [pz.hR[0], pz.hR[1]+dip/fig[2]]; pz.eR = [pz.eR[0], pz.eR[1]+dip*.5/fig[2]]; pz.hip = [pz.hip[0]-(yieldOn?push*4:0), pz.hip[1]];
+  shadow(fig[0],fig[1]+3,52);
+  poseFig(fig[0],fig[1],fig[2], pz, INK, 'rgba(232,224,204,.95)', 0);
+  var px = fig[0]+pz.hR[0]*fig[2], py = fig[1]+pz.hR[1]*fig[2]-4;
+  if(yieldOn && q.wink<=0){ ctx.strokeStyle='rgba(31,36,34,'+(.35*q.calm)+')'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.ellipse(px,py+4,28+push*12,8+push*4,0,0,TAU); ctx.stroke();
+    if(push>.6){ ctx.fillStyle='rgba(31,36,34,.5)'; ctx.font='600 13px "Noto Serif SC",serif'; ctx.textAlign='center'; } }
+  var bx = lerp(px, 160, eio(fly)), by = lerp(py-hop, 120, eio(fly)) - Math.sin(Math.PI*fly)*60;
+  sparrow(bx, by, 1.5, {wing: fly>.02 ? .5+.5*Math.sin(S.time*30) : push, fluff: done ? eio(clamp(q.wink/.6,0,1)) : 0, sleep: q.wink>.6});
+  terraceFG();
+}
+
+/* 3. 金鸡独立: one leg, and a balance arc that levels out */
+function inkRooster(x,y,s,lift){ ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.strokeStyle=INK; ctx.lineWidth=3; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(-4,-20); ctx.lineTo(-4,0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(6,-20); ctx.lineTo(lerp(6,14,lift),lerp(0,-12,lift)); ctx.lineTo(lerp(6,20,lift),lerp(0,-10,lift)); ctx.stroke();
+  ctx.fillStyle=INK; ctx.beginPath(); ctx.ellipse(0,-34,18,14,0,0,TAU); ctx.fill();
+  for(var k=0;k<5;k++) brush([12,-40],[28+k*3,-62-k*4],[34+k*5,-40+k*6], 4, 1, INK, .85, 60+k);
+  ctx.beginPath(); ctx.arc(-14,-52,7,0,TAU); ctx.fill(); ctx.fillStyle=RED; ctx.beginPath(); ctx.arc(-15,-61,4,0,TAU); ctx.arc(-11,-60,3,0,TAU); ctx.fill(); ctx.beginPath(); ctx.arc(-18,-46,2.5,0,TAU); ctx.fill();
+  ctx.fillStyle=GOLD; ctx.beginPath(); ctx.moveTo(-21,-53); ctx.lineTo(-28,-51); ctx.lineTo(-21,-49); ctx.fill();
+  ctx.restore(); }
+function drawRooster(q){
+  terraceBG();
+  var rush = q===S ? q.rush : 0, live = q===S, f = eio(clamp(.4*q.calm+.6*q.pv,0,1)), fig=[460,540,.8];
+  crew('rooster', f, q);
+  terraceFront();
+  // the balance arc: tipped and swaying at rest, levelling as you hold, tipping hard when you rush
+  var tilt = (live ? (1-q.calm)*.3*Math.sin(S.time*1.6) + (1-q.pv)*.12*Math.sin(S.time*2.3) + rush*.45*Math.sin(S.time*7) : .22);
+  var cx = fig[0], cy = 238;
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(tilt);
+  ctx.strokeStyle='rgba(31,36,34,.8)'; ctx.lineWidth=5; ctx.lineCap='round'; ctx.beginPath(); ctx.arc(0,240,300,-Math.PI/2-.62,-Math.PI/2+.62); ctx.stroke();
+  ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(0,-72); ctx.lineTo(0,-50); ctx.stroke();
+  var bead = clamp(tilt*3.2,-1,1)*.55; ctx.fillStyle = Math.abs(tilt)<.03 ? RED : INK; ctx.beginPath(); ctx.arc(Math.sin(bead)*300, 240-Math.cos(bead)*300, 9, 0, TAU); ctx.fill();
+  ctx.restore();
+  shadow(fig[0],fig[1]+3,40);
+  poseFig(fig[0],fig[1],fig[2], lerpPose(P_NEUT,P_ROO1,f), INK, 'rgba(232,224,204,.95)', tilt*.35);
+  if(q.wink>0){ setL(.55,V0); inkRooster(170,566,1.2,eio(clamp(q.wink/.6,0,1))); }
+  terraceFG();
+}
+var TERR_LINE = ['你的手刚做了公园里早上七点那群人的动作。相传，它从这座山开始。','Your hand just did the move the 7am park crew does. Legend has it, it started on this mountain.'];
+ROOMS.push(
+ {key:'terrace-crane', zh:'白鹤亮翅', en:'White Crane Spreads Its Wings', place:'stone terrace (tai chi in the park)', by:'Chair', verify:false, draw:drawCrane, line:TERR_LINE,
+  spec:{dot:'太极拳 / tai chi in the park', hold:'Steady: one arm rises, one sinks, and an ink crane grows out of his arm lines and spreads across the sky; the crew falls into step. Rushing: the crane flaps off in ink spatter and the crew loses the beat.', wink:'A small real crane lands on the terrace rail.', offer:'tai chi study', verify:'Legend line, marked 相传.'}},
+ {key:'terrace-sparrow', zh:'揽雀尾', en:'Grasp the Bird’s Tail', place:'stone terrace (tai chi in the park)', by:'Chair', verify:false, draw:drawSparrow,
+  line:[TERR_LINE[0]+' 相传，太极高手掌心托鸟，鸟借不上力，飞不起来。', TERR_LINE[1]+' Legend says a tai chi master’s palm gives a bird nothing to push off from, so it can’t fly.'],
+  spec:{dot:'太极拳 / tai chi in the park', hold:'Steady: each time the sparrow pushes off, his palm yields and it cannot take off; the crew falls into step. Rushing: the bird flies off to the pine and only comes back when you are steady again.', wink:'The sparrow gives up, fluffs and naps on his hand.', offer:'tai chi study', verify:'Both lines marked 相传, no master named.'}},
+ {key:'terrace-rooster', zh:'金鸡独立', en:'Golden Rooster Stands on One Leg', place:'stone terrace (tai chi in the park)', by:'Chair', verify:false, draw:drawRooster, line:TERR_LINE,
+  spec:{dot:'太极拳 / tai chi in the park', hold:'Steady: he lifts one knee and the big ink balance arc levels out, its bead settling in the middle; the crew falls into step. Rushing: he wobbles and the arc tips hard.', wink:'A small ink rooster in the corner copies him on one leg.', offer:'tai chi study', verify:'Legend line, marked 相传.'}}
+);
+
+/* ================= the review app ================= */
+var S = { time:0, t:0, speed:0, pressed:false, drag:0, stead:0, rush:0, prog:0, pv:0, calm:0, wink:0, phase:'practice', phaseT:0, idle:0, pressAt:-9, px:0, py:0,
+          spFly:0, tort:0, slide:0, bird:0, hang:0, drops:[], dropT:0, blots:[] };
+var REST = { pv:0, prog:0, calm:0, rush:0, stead:0, wink:0, tort:0, slide:0 };
+var pm = {x:.5,y:.5}, pmT = {x:.5,y:.5}, V0 = {push:0, g:1, cx:CX, cy:CY, streak:0};
+var BASE = 1.118, cur = -1, running = false;
+var lineEl = document.getElementById('line'), playEl = document.getElementById('play'), gridEl = document.getElementById('grid');
+function showLine(zh, en, night){ lineEl.querySelector('.zh').textContent = zh; lineEl.querySelector('.en').textContent = en; lineEl.classList.toggle('night', !!night); lineEl.classList.add('on'); }
+function hideLine(now){ if(now){ lineEl.style.transition='none'; lineEl.classList.remove('on'); void lineEl.offsetWidth; lineEl.style.transition=''; } else lineEl.classList.remove('on'); }
+
+/* light ink dust in the air, as in the main app */
+var N = 260, P = [], pr = rng(23);
+for(var i=0;i<N;i++) P.push({hx:pr()*960, hy:60+pr()*480, x:0, y:0, vx:0, vy:0, ph:pr()*TAU, sz:.8+pr()*1.2, dark:i%2===0});
+function dustReset(){ for(var i=0;i<N;i++){ P[i].x=P[i].hx; P[i].y=P[i].hy; P[i].vx=P[i].vy=0; } }
+function dustStep(dt){ var k = 2+10*S.stead, kick = S.rush*1800, damp = 2*Math.sqrt(k)*.75;
+  for(var i=0;i<N;i++){ var p=P[i], hx=p.hx+Math.sin(S.time*.3+p.ph)*18, hy=p.hy+Math.cos(S.time*.25+p.ph)*10;
+    p.vx += (k*(hx-p.x)-damp*p.vx+(Math.random()-.5)*(kick+14))*dt; p.vy += (k*(hy-p.y)-damp*p.vy+(Math.random()-.5)*(kick+14))*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; } }
+function dustDraw(night){ setBase(); for(var pass=0;pass<2;pass++){ ctx.fillStyle = night ? (pass?'rgba(190,205,215,.5)':'rgba(255,248,228,.6)') : (pass?'rgba(110,120,112,.5)':'rgba(28,33,31,.45)'); ctx.beginPath();
+  for(var i=pass;i<N;i+=2){ var p=P[i]; ctx.rect(p.x-p.sz/2,p.y-p.sz/2,p.sz,p.sz); } ctx.fill(); } }
+
+function resetRoom(){
+  S.t=0; S.speed=0; S.pressed=false; S.drag=0; S.stead=0; S.rush=0; S.prog=0; S.pv=0; S.calm=0; S.wink=0; S.phase='practice'; S.phaseT=0; S.idle=0; S.pressAt=-9;
+  S.spFly=0; S.tort=0; S.slide=0; S.bird=0; S.hang=0; S.drops=[]; S.dropT=0; S.blots=[]; hideLine(true); dustReset();
+}
+function update(dt){
+  S.time += dt; S.phaseT += dt;
+  pm.x += (pmT.x-pm.x)*(1-Math.exp(-dt*4)); pm.y += (pmT.y-pm.y)*(1-Math.exp(-dt*4));
+  var R = ROOMS[cur];
+  S.drag *= Math.exp(-dt*7);
+  var target = S.pressed ? BASE + Math.min(S.drag/230, 8) : 0;
+  S.speed += (target-S.speed)*(1-Math.exp(-dt*(S.pressed?7:1.6)));
+  S.t += S.speed*dt;
+  if(R.still) S.rush = S.pressed ? clamp((S.drag-25)/90,0,1) : 0;          // standing like a tree: any movement counts as rushing
+  else S.rush = clamp((S.speed-(BASE+.55))/2.2, 0, 1);
+  var goal = S.pressed ? 1-S.rush : 0, rate = goal>S.stead ? .65 : (S.rush>0 ? 4.5 : .45);
+  S.stead += clamp(goal-S.stead, -rate*dt, rate*dt);
+  if(S.pressed) S.idle = 0; else S.idle += dt;
+  if(S.phase==='practice'){
+    var steady = S.pressed && S.rush<.15;
+    if(steady && S.stead>.45) S.prog += dt/5.95;                          // v8's shortened steady spell
+    if(S.rush>=.15) S.prog = Math.max(0, S.prog - dt*(.15+S.rush*.8));
+    else if(!S.pressed) S.prog = Math.max(0, S.prog - dt*.04);
+    if(S.prog>=1){ S.prog=1; S.phase='wink'; S.phaseT=0; }
+  } else if(S.phase==='wink'){
+    S.wink = Math.min(1, S.wink+dt/3.2);
+    if(S.phaseT>3.8){ S.phase='line'; S.phaseT=0; showLine(R.line[0], R.line[1], R.night); }
+  }
+  var cT = S.phase!=='practice' ? 1 : (S.pressed ? 1-S.rush : 0);
+  S.calm += (cT-S.calm)*(1-Math.exp(-dt*(cT>S.calm ? 4.5 : 2.6)));
+  var pT = S.phase!=='practice' ? 1 : S.prog; S.pv += (pT-S.pv)*(1-Math.exp(-dt*4));
+  S.tort = Math.max(S.tort, S.pv);
+  if(S.rush>.15) S.slide += dt*S.rush*700; else S.slide *= Math.exp(-dt*1.2);
+  // standing like a tree: the bird
+  if(R.key==='terrace-sparrow'){ var ft = (S.pressed && S.rush>.15) ? 1 : ((S.pressed && S.rush<.15) || S.phase!=='practice' ? 0 : S.spFly); S.spFly += (ft-S.spFly)*(1-Math.exp(-dt*(ft>S.spFly?3:1.2))); }
+  if(R.key==='root'){ var bt = (S.phase!=='practice' && !(S.pressed && S.rush>.15)) ? 1 : 0; S.bird += (bt-S.bird)*(1-Math.exp(-dt*(bt?.9:6))); }
+  // water: one drop per breath; rushing sends them fast and sideways
+  if(R.key==='water'){
+    S.hang = Math.min(1, S.hang+dt*(S.pressed?1.4:.25));
+    var iv = S.rush>.15 ? .22 : 1.0;
+    if(S.pressed && S.phase==='practice'){ S.dropT -= dt; if(S.dropT<=0){ S.drops.push({x:480+(S.rush>.15?(Math.random()-.5)*30:0), y:200, vy:60, age:0, side:S.rush>.15}); S.dropT = iv; S.hang = 0; } }
+    else S.dropT = 0;
+    for(var d=S.drops.length-1; d>=0; d--){ var dr=S.drops[d]; if(dr.y<468){ dr.vy += 1400*dt; dr.y += dr.vy*dt; } else { dr.age += dt; if(dr.age>.8) S.drops.splice(d,1); } }
+  }
+  // brush: rushing drops a fat blot
+  if(R.key==='brush'){
+    if(S.rush>.15 && S.phase==='practice' && Math.random()<dt*6){ var n = DAO.length, f = clamp(S.prog,0,1)*n, s = Math.min(n-1,Math.floor(f)), pts = DAO[s].map(function(p){ return daoPt(p[0],p[1]); }), e = pathAt(pts,pathLen(pts),f-s);
+      S.blots.push({x:e[0]+(Math.random()-.5)*20, y:e[1]+(Math.random()-.5)*14, r:6+Math.random()*9, ang:Math.random()*3, a:1}); }
+    for(var b=S.blots.length-1;b>=0;b--){ S.blots[b].a -= dt*.3; if(S.blots[b].a<=0) S.blots.splice(b,1); }
+  }
+  dustStep(dt);
+}
+function hud(){
+  var R = ROOMS[cur], night = !!R.night, col = night ? '#ebe3cf' : INK;
+  setBase();
+  var since = S.time-S.pressAt;
+  if(since<.8){ var kk = since/.8; ctx.strokeStyle = night ? 'rgba(235,227,207,'+(.55*(1-kk))+')' : 'rgba(31,36,34,'+(.45*(1-kk))+')'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(S.px,S.py,10+60*eout(kk),0,TAU); ctx.stroke(); }
+  // v8's progress ring, unchanged
+  var mx=44, my=H-40;
+  ctx.lineCap='round'; ctx.lineWidth=3; ctx.globalAlpha=.2; ctx.strokeStyle=col; ctx.beginPath(); ctx.arc(mx,my,14,0,TAU); ctx.stroke();
+  ctx.globalAlpha=1; ctx.strokeStyle = S.rush>.15 ? RED : col;
+  ctx.beginPath(); ctx.arc(mx,my,14,-Math.PI/2,-Math.PI/2+TAU*clamp(S.prog,0,1)); ctx.stroke();
+  ctx.fillStyle = S.rush>.15 ? RED : col; ctx.globalAlpha=.25+.75*S.stead; ctx.beginPath(); ctx.arc(mx,my,3+5*S.stead,0,TAU); ctx.fill(); ctx.globalAlpha=1;
+  if(S.phase!=='practice') return;
+  var rush = S.rush>.15, cueA = 0, word = '按住 Hold';
+  if(rush){ cueA = 1; word = R.still ? '别动 Stay still' : '慢 Slower'; } else if(!S.pressed) cueA = clamp((S.idle-1)/.8,0,1);
+  if(cueA<=0) return;
+  ctx.font='600 17px "Noto Serif SC", serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.shadowColor = night ? 'rgba(10,16,24,.9)' : 'rgba(239,230,210,.95)'; ctx.shadowBlur = 10*fit;
+  ctx.fillStyle = rush ? RED : col; ctx.globalAlpha=.9*cueA; ctx.fillText(word, 480, 580); ctx.fillText(word, 480, 580); ctx.globalAlpha=1; ctx.shadowBlur=0;
+}
+function frame(now){
+  if(!running) return;
+  var dt = Math.min(.05,(now-last)/1000); last = now;
+  update(dt);
+  ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1;
+  ROOMS[cur].draw(S); dustDraw(ROOMS[cur].night); hud();
+  requestAnimationFrame(frame);
+}
+var last = performance.now();
+
+/* ---------- grid, thumbnails, verdicts ---------- */
+var VKEY = 'wudang_scene_review_v1';
+function loadV(){ try{ return JSON.parse(localStorage.getItem(VKEY)||'{}')||{}; }catch(e){ return {}; } }
+function saveV(v){ try{ localStorage.setItem(VKEY, JSON.stringify(v)); }catch(e){} }
+var VERD = loadV();
+function thumb(R){
+  var c = document.createElement('canvas'); c.width = 480; c.height = 300;
+  var kc = cv, kx = ctx, kf = fit, ko = offX, kp = offY, kpm = {x:pm.x,y:pm.y};
+  cv = c; ctx = c.getContext('2d'); fit = Math.min(480/W, 300/H); offX = (480-W*fit)/2; offY = (300-H*fit)/2; pm.x = .5; pm.y = .5;
+  try{ ctx.setTransform(1,0,0,1,0,0); R.draw(REST); } finally { cv = kc; ctx = kx; fit = kf; offX = ko; offY = kp; pm.x = kpm.x; pm.y = kpm.y; }
+  return c;
+}
+function badge(v){ return v ? {keep:'留 Keep', maybe:'再看 Maybe', cut:'删 Cut'}[v] : ''; }
+function buildGrid(){
+  gridEl.textContent = '';
+  ROOMS.forEach(function(R, i){
+    var card = document.createElement('button'); card.className = 'gcard'; card.setAttribute('data-key', R.key);
+    var t = thumb(R); t.className = 'th'; card.appendChild(t);
+    var v = VERD[R.key] && VERD[R.key].v;
+    if(v){ var b = document.createElement('span'); b.className = 'badge '+v; b.textContent = badge(v); card.appendChild(b); }
+    if(R.verify){ var vt = document.createElement('span'); vt.className = 'vtag'; vt.textContent = '待核实'; card.appendChild(vt); }
+    var m = document.createElement('div'); m.className = 'meta';
+    var h = document.createElement('div'); h.className = 'nm'; h.textContent = R.zh+'  '+R.en; m.appendChild(h);
+    var p = document.createElement('div'); p.className = 'pl'; p.textContent = R.place; m.appendChild(p);
+    var by = document.createElement('div'); by.className = 'by'; by.textContent = ({CD:'Creative director',PD:'Product designer',Chair:'Chair'}[R.by]||R.by)+' · '+R.key; m.appendChild(by);
+    card.appendChild(m);
+    card.addEventListener('click', function(){ openRoom(i); });
+    gridEl.appendChild(card);
+  });
+}
+function setPanel(){
+  var R = ROOMS[cur], v = VERD[R.key] || {};
+  document.getElementById('rname').textContent = (cur+1)+' / '+ROOMS.length+'  ·  '+R.zh+'  '+R.en;
+  document.getElementById('rplace').textContent = R.place+'  ·  '+R.by;
+  document.getElementById('rverify').style.display = R.verify ? 'inline-block' : 'none';
+  ['keep','maybe','cut'].forEach(function(k){ document.getElementById('v-'+k).classList.toggle('on', v.v===k); });
+  document.getElementById('note').value = v.note || '';
+  var sp = R.spec, el = document.getElementById('spec'); el.textContent = '';
+  [['Dot',sp.dot],['Hold',sp.hold],['Wink',sp.wink],['Origin',R.line[0]+'  /  '+R.line[1]],['Offering',sp.offer],['Verify',sp.verify]].forEach(function(r){ var d = document.createElement('div'); var b = document.createElement('b'); b.textContent = r[0]+': '; d.appendChild(b); d.appendChild(document.createTextNode(r[1])); el.appendChild(d); });
+}
+function openRoom(i){
+  cur = (i+ROOMS.length)%ROOMS.length; resetRoom(); setPanel();
+  gridEl.parentNode.style.display = 'none'; playEl.style.display = 'block'; resize();
+  if(!running){ running = true; last = performance.now(); requestAnimationFrame(frame); }
+}
+function backToGrid(){ running = false; S.pressed = false; hideLine(); playEl.style.display = 'none'; gridEl.parentNode.style.display = 'block'; buildGrid(); }
+function setVerdict(k){ var R = ROOMS[cur], v = VERD[R.key] || {}; v.v = (v.v===k ? null : k); VERD[R.key] = v; saveV(VERD); setPanel(); }
+document.getElementById('v-keep').addEventListener('click', function(){ setVerdict('keep'); });
+document.getElementById('v-maybe').addEventListener('click', function(){ setVerdict('maybe'); });
+document.getElementById('v-cut').addEventListener('click', function(){ setVerdict('cut'); });
+document.getElementById('note').addEventListener('input', function(e){ var R = ROOMS[cur], v = VERD[R.key] || {}; v.note = e.target.value; VERD[R.key] = v; saveV(VERD); });
+document.getElementById('note').addEventListener('keydown', function(e){ e.stopPropagation(); });
+document.getElementById('back').addEventListener('click', backToGrid);
+document.getElementById('prev').addEventListener('click', function(){ openRoom(cur-1); });
+document.getElementById('next').addEventListener('click', function(){ openRoom(cur+1); });
+document.getElementById('replay').addEventListener('click', function(){ resetRoom(); });
+document.getElementById('spectoggle').addEventListener('click', function(){ document.getElementById('spec').classList.toggle('on'); });
+function summary(){
+  return ['Wudang scene review picks'].concat(ROOMS.map(function(R){ var v = VERD[R.key] || {}; return R.key+' ('+R.zh+') | '+(v.v || 'no verdict')+' | '+((v.note||'').replace(/\s+/g,' ').trim() || '-'); })).join('\n');
+}
+function copyPicks(btn){
+  var txt = summary(), done = function(ok){ var o = btn.textContent; btn.textContent = ok ? '已复制 Copied' : '请手动复制 Copy below'; setTimeout(function(){ btn.textContent = o; }, 1800); };
+  var ta = document.getElementById('picks'); ta.value = txt; ta.style.display = 'block';
+  try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ ta.select(); done(document.execCommand && document.execCommand('copy')); });
+       else { ta.select(); done(document.execCommand('copy')); } }catch(e){ done(false); }
+  window.__rev.lastCopy = txt;
+}
+document.getElementById('copy').addEventListener('click', function(e){ copyPicks(e.target); });
+document.getElementById('copy2').addEventListener('click', function(e){ copyPicks(e.target); });
+document.addEventListener('keydown', function(e){ if(playEl.style.display!=='block') return; if(e.key==='ArrowRight') openRoom(cur+1); else if(e.key==='ArrowLeft') openRoom(cur-1); else if(e.key==='Escape') backToGrid(); });
+
+/* ---------- input: mouse first, touch too. Holding drives pace only ---------- */
+var lp = null;
+function toL(e){ var r = cv.getBoundingClientRect(), d = cv.width/r.width; return [((e.clientX-r.left)*d-offX)/fit, ((e.clientY-r.top)*d-offY)/fit]; }
+cv.addEventListener('pointerdown', function(e){ e.preventDefault(); if(S.phase!=='practice') return; var l = toL(e); S.pressed = true; S.pressAt = S.time; S.px = l[0]; S.py = l[1]; lp = [e.clientX, e.clientY, performance.now()]; try{ cv.setPointerCapture(e.pointerId); }catch(err){} });
+cv.addEventListener('pointermove', function(e){ var r = cv.getBoundingClientRect(); pmT.x = clamp((e.clientX-r.left)/r.width,0,1); pmT.y = clamp((e.clientY-r.top)/r.height,0,1);
+  if(!S.pressed || !lp) return; var now = performance.now(), dtm = Math.max(4, now-lp[2])/1000, v = Math.hypot(e.clientX-lp[0], e.clientY-lp[1])*(W/r.width)/dtm; S.drag = lerp(S.drag, v, .35); lp = [e.clientX, e.clientY, now]; });
+function up(){ S.pressed = false; lp = null; }
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); window.addEventListener('blur', up);
+cv.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+window.__rev = { S:S, rooms:ROOMS, open:openRoom, back:backToGrid, cur:function(){ return cur; }, verdicts:function(){ return VERD; }, summary:summary, lastCopy:null };
+buildGrid();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(playEl.style.display!=='block') buildGrid(); });
+
+})();
+</script>
+</body>
+</html>

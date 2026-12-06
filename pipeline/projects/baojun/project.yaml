@@ -1,0 +1,68 @@
+# lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
+project:
+  id: baojun
+  title: "露娜 vs 李白：暴君之争"
+  shelf: production             # production | inventory | parked (Projects menu; Done is worked out from the files)
+  format: music_video            # music_video | narrative_short | pov_short | explainer
+  modules: [music_video, historical, character_continuity, fight]   # fight added by Grace Dec 3 20:45
+  platform: tiktok
+  aspect_ratio: "9:16"
+  resolution: [1080, 1920]
+  target_seconds: 30
+  budget_cap_usd: 15
+  style: null                    # a folder in kb/craft/styles/, e.g. stylized-cinematic-mythic-realism
+  universe: null                 # shared world across projects, e.g. shanhaijing (九尾狐, 九万字)
+  video_model: seedance_dreamina   # every shot's video model unless a shot sets model (with model_by); from rules/models.yaml current_video at creation
+  still_model: openai_flare   # stills via API (rules/models.yaml images): openai_flare is written at creation only when OPENAI_API_KEY is in .env
+  media_root: media          # where stills, clips and renders live (absolute or relative to this file)
+  created: 2026-12-01
+
+song:                            # music_video module only
+  title: "Luz Roja (Slowed)"
+  artist: ""                     # not confirmed; Grace to read it off the TikTok sound
+  recording: "Luz Roja (Slowed).mp3, 121.2 s, the file Grace put in lolitagc/music source on Dec 3. The matching TikTok sound is not confirmed yet (L029)."   # exact version used on the platform
+  rights_route: tiktok_official_sound   # tiktok_official_sound | licensed | cover | original
+  section_in: 24.0               # seconds into the recording (0:24); Grace picked option B, Dec 3 16:11
+  section_out: 54.0              # 0:54
+  guide_audio: luz_roja_slowed.mp3              # local temp guide track for editing only; never published
+
+# Eight phases (spec section 3.1). Each gate: open | done | waived (add a reason).
+gates:
+  intent: waived  # waived by Grace Dec 3 20:45 for the one-prompt 30 s test edit
+  source: waived  # waived by Grace Dec 3 20:45 for the one-prompt 30 s test edit
+  structure: waived  # waived by Grace Dec 3 20:45 for the one-prompt 30 s test edit
+  continuity: waived  # waived by Grace Dec 3 20:45 for the one-prompt 30 s test edit
+  plan: waived  # waived by Grace Dec 3 20:45 for the one-prompt 30 s test edit
+  produce: waived  # waived by Grace Dec 3 20:45 for the one-prompt 30 s test edit
+  edit: open          # picture lock from edit.yaml, QC passed
+  release: open       # exported, posted, caption, disclosure
+  learn: open         # results logged, lessons promoted
+
+open_questions:
+  - "Confirm the slowed Luz Roja exists as a TikTok sound and that 0:24 to 0:54 of this file is inside it (L029). Needed before posting, not before generating."     # anything Grace must decide; blocks the next phase while not empty
+
+masters:
+  - {"id": "luna_master_sheet", "kind": "character", "file": "masters/luna_master_sheet_v9_correct_hair_tie_cape.png", "approved": false}
+  - {"id": "luna_face_angles", "kind": "character", "file": "masters/luna_face_angles.png", "approved": false}
+  - {"id": "libai_master_sheet", "kind": "character", "file": "masters/libai_master_sheet.png", "approved": false}
+  - {"id": "libai_face_angles", "kind": "character", "file": "masters/libai_face_angles.png", "approved": false}
+  - {"id": "baojun_master_sheet", "kind": "creature", "file": "media/inbox/baojun_master_sheet.png", "approved": false}
+
+sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
+  - id: seq-01
+    shots: [S01, S02, S03, S04, S05]
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+  - id: seq-02
+    shots: [S06, S07, S08, S09]
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+  - id: seq-03
+    shots: [S10, S11, S12]
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+
+notes: ""

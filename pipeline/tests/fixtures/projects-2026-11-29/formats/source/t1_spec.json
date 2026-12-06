@@ -1,0 +1,74 @@
+[
+ {
+  "shot": "T01",
+  "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic, shot like a 2018 Chinese palace drama: 85mm lens, shallow depth of field, soft overcast daylight, muted plum, ivory and grey-green palette. A medium two-shot in a garden pavilion. A woman in her thirties in a plum-red high-collared Ming-style court jacket, hair in a high bun with one gold hairpin, sits holding a teacup. A woman in her twenties in pale green court dress stands before her, smiling sweetly. The woman in pale green (S1) says in a light, sugary voice: <d>[Chinese] 姐姐这支簪子真别致，是皇上去年赏的吧？</d> [Shot 2] At 00:06.000, the camera cuts to a slow push-in close-up of the same woman in plum red with the gold hairpin. She smiles without her eyes smiling. The woman in plum red (S2) says in a calm, low voice: <d>[Chinese] 妹妹有心了。</d> [Shot 3] At 00:11.000, the camera cuts to a close-up of the same woman in pale green as her smile freezes; behind her a maid lowers her eyes. There is no on-screen text and there are no subtitles.\n\noverall_soundscape: A quiet garden, a distant bird, silk rustling, a teacup set down on wood with one sharp click at the end.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "T02",
+  "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic, styled as a 1994 corporate training videotape: soft VHS image, faint tracking lines, washed-out beige and grey, flat fluorescent light, locked-off camera. A wide shot of an office cubicle. A man in his thirties in a short-sleeved white shirt and brown tie sits at a bulky beige computer. A woman (S1) says in a calm off-screen voice: <d>[Chinese] 摸鱼。</d> A male narrator (S2) with a warm, slow, overly calm American training-video voice says in an off-screen voiceover: <d>[English] To touch fish.</d> [Shot 2] At 00:04.000, the camera cuts to a medium shot of the same man in the white shirt and brown tie slowly stroking a large live silver carp lying across his keyboard, as if it were a cat, while staring at a blank screen. A manager walks past behind him and the man nods seriously at the screen. The narrator (S2) says in an off-screen voiceover: <d>[English] To look very busy while doing nothing at all.</d> [Shot 3] At 00:10.000, the camera cuts to a static close-up of the silver carp on the keyboard, its mouth slowly opening and closing. The narrator (S2) says in an off-screen voiceover: <d>[English] Example. Kevin has been touching fish since March.</d> There is no on-screen text.\n\noverall_soundscape: Fluorescent hum, distant phones, a soft wet patting sound, VHS tape hiss.\n\nnon_diegetic_music: Cheerful cheap 1990s corporate synthesizer jingle, quiet under the narration.",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "T03",
+  "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic, styled as a 1970s Hong Kong kung fu film: faded colour film stock, heavy grain, small scratches, hard studio lighting, a teahouse set with a round table and a paper bill on a small tray in the centre. Two men in their fifties sit facing each other, one in a grey cotton robe, one in a brown cotton robe, hands hovering above the tray. The camera crash-zooms into the eyes of the man in grey. The man in grey (S1) says in a deep, theatrical, dubbed English voice slightly out of sync with his lips: <d>[English] Put the check down, Brother Chen.</d> [Shot 2] At 00:05.000, the camera cuts and crash-zooms into the narrowed eyes of the same man in the brown robe. The man in brown (S2) says in a sharp, theatrical, dubbed English voice: <d>[English] You paid in nineteen seventy-four. I have trained ever since.</d> [Shot 3] At 00:10.000, the camera cuts to a wide shot as both men slam one hand down on the tray at the same moment and the teacups jump; a young waiter stands frozen behind them holding a teapot. The man in grey (S1) says: <d>[English] My ancestors are watching!</d> There is no on-screen text.\n\noverall_soundscape: Old film hiss, an exaggerated whoosh with every movement, a loud wooden slap, teacups rattling.\n\nnon_diegetic_music: 1970s kung fu film brass stabs and a gong hit on each zoom.",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "T04",
+  "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic, shot like a Chinese historical drama at night: 85mm lens, shallow depth of field, warm lantern light against cold blue rain, slight slow motion. A first-person point-of-view shot from under a palace corridor roof. A tall man in his early thirties in black lamellar armour and a dark fur-collared cloak walks toward the camera through the rain, his face cold, as guards step aside. [Shot 2] At 00:05.000, the camera cuts to a close shot, still first-person, as the same man in black armour stops very close and looks down into the camera. His expression softens slightly. He unfastens his dark cloak and lifts it forward so its edge passes over the top of the frame, as if placing it around the viewer's shoulders. [Shot 3] At 00:10.000, the camera cuts to an extreme close-up of the same man's face, rain on his eyelashes, lantern light on one cheek. The man (S1) says in a low, quiet voice: <d>[Chinese] 有我在。</d> He holds the look. There is no on-screen text and there are no subtitles.\n\noverall_soundscape: Steady rain on roof tiles, armour leather creaking, one slow breath, cloth settling.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "T05",
+  "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic, shot like a Chinese historical drama at night: 85mm lens, shallow focus, warm lantern light, rain beyond a wooden veranda. A stern man in his early thirties in a dark blue official's robe, hair in a topknot with a silver crown, sits writing at a low table. A second man in his early thirties in a grey-green travelling robe, hair half tied, a cloth bandage on his forearm, sits down beside him, smiling, shaking rain from his sleeve. [Shot 2] At 00:05.000, the camera cuts to a close-up of the table as the same man in dark blue, without looking up, slides a cup of hot tea toward the man in grey-green. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same man in dark blue finally looking up, his eyes on the bandage. He (S1) says quietly: <d>[Chinese] 下次，别一个人去。</d> The man in grey-green stops smiling. There is no on-screen text and there are no subtitles.\n\noverall_soundscape: Steady rain, a brush set down, a cup sliding on wood, one breath.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "T06",
+  "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic, handheld first-person travel-vlog look, wide lens, warm paper-lantern light at night. A point-of-view shot walking into a crowded night market street in the Song dynasty capital: wooden stalls, cloth awnings, steam, people in Song robes and head wraps. A woman narrator (S1) with a dry, friendly American voice says in an off-screen voiceover: <d>[English] Fifteen seconds in a Song dynasty night market. The year is eleven hundred.</d> [Shot 2] At 00:05.000, the camera cuts to a close-up of a stall counter: a bamboo steamer of buns, skewers of lamb, bowls of iced sweet soup. The narrator (S1) says: <d>[English] Lamb, steamed buns, iced sweets. Open past midnight.</d> [Shot 3] At 00:10.000, the camera cuts to a close-up of a bowl of noodles in clear broth on the counter. The narrator (S1) says: <d>[English] One thing is missing. Chili. It won't arrive for almost five hundred years.</d> There is no on-screen text.\n\noverall_soundscape: Crowd murmur, vendors calling, sizzling, bowls clinking.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "T07",
+  "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic handheld travel-vlog footage, wide lens, natural colour, a humid grey evening turning to neon night. A light-rail train bursts straight out of the side of a tall grey apartment block on a hillside in Chongqing. A woman narrator (S1) with a dry, friendly American voice says in an off-screen voiceover: <d>[English] Fifteen seconds in Chongqing. The train goes through the building.</d> [Shot 2] At 00:04.000, the camera cuts to a point-of-view shot climbing steep stone stairs between old apartment blocks with laundry overhead. The narrator (S1) says: <d>[English] The ground floor is also the twelfth floor.</d> [Shot 3] At 00:08.000, the camera cuts to a close-up of a bubbling red hotpot crowded with dried chilies as chopsticks lift a slice of beef. [Shot 4] At 00:11.000, the camera cuts to a wide night shot of neon towers stacked up a hillside above two rivers meeting, mist between the buildings. The narrator (S1) says: <d>[English] Bring knees.</d> There is no on-screen text.\n\noverall_soundscape: Train rumble, street noise, footsteps on stone, hotpot bubbling, a ship horn on the river.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "T08",
+  "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic documentary footage, natural light, slow steady camera. An aerial shot descending toward a huge round earthen tulou building with a dark tiled ring roof among green tea terraces in Fujian. A woman narrator (S1) with a dry, friendly American voice says in an off-screen voiceover: <d>[English] Fifteen seconds in a tulou. One round house. One whole clan.</d> [Shot 2] At 00:05.000, the camera cuts to a point-of-view shot walking through the single thick wooden gate into the open circular courtyard, wooden balconies stacked in rings above, red lanterns, laundry, an old woman sorting tea leaves on a bamboo tray. The narrator (S1) says: <d>[English] The walls are rammed earth, as thick as a car is wide.</d> [Shot 3] At 00:10.000, the camera cuts to a shot looking straight up from the centre of the courtyard at the ring of roof and a circle of sky. The narrator (S1) says: <d>[English] Eight hundred years of family group chat.</d> There is no on-screen text.\n\noverall_soundscape: Mountain wind, chickens, wooden floorboards creaking, voices echoing in the courtyard.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "T09",
+  "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic macro food cinematography, shallow depth of field, warm tungsten light, steam. An extreme close-up of a cook's hands slapping and stretching a thick belt of biang biang noodle dough against a floured steel counter. [Shot 2] At 00:04.000, the camera cuts to a close-up of smoking hot oil being poured over a bowl of wide noodles topped with chili flakes and garlic, the chili sizzling and blooming red. [Shot 3] At 00:08.000, the camera cuts to a close-up of a knife chopping braised pork on a round wooden block and stuffing it into a split crisp flatbread, juice running. [Shot 4] At 00:12.000, the camera cuts to a close-up of chopsticks lifting one wide glossy noodle from the bowl toward the lens. There is no on-screen text, no subtitles and no speech.\n\noverall_soundscape: Loud rhythmic dough slaps on steel, a violent sizzle as hot oil hits chili, a cleaver thudding on wood, a busy kitchen behind.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ }
+]

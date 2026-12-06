@@ -1,0 +1,28 @@
+{
+ "shot": "S12",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "257c9b1b87224c2899f975fb57ad3077",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S12_start_b.png",
+ "end": null,
+ "prompt": "she rises and turns to him, robe and 披帛 lifting in the wind. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Effect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white. Sound effects: silk rustling in the wind, the river flowing. 全程没有背景音乐，没有配乐，没有任何乐器声，只有画面里发生的声音。",
+ "duration": 4,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.571,
+ "sig": "|S12|kling4|atlas|S12_start_b.png||4|720p|1|1452071c9d",
+ "submitted": "2026-11-23T19:22:20",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "she rises and turns to him, robe and 披帛 lifting in the wind. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Effect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white. Sound effects: silk rustling in the wind, the river flowing. 全程没有背景音乐，没有配乐，没有任何乐器声，只有画面里发生的声音。",
+  "duration": 4,
+  "resolution": "720p"
+ },
+ "file": "S12_v1_kling4.mp4",
+ "last_frame": "S12_v1_kling4_last.png",
+ "finished": "2026-11-23T19:27:08"
+}

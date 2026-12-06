@@ -1,0 +1,30 @@
+{
+ "shot": "G6b",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "ccb3471610a540179b141e3d2c07ac05",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S09b_start_a.png",
+ "end": null,
+ "prompt": "Keep every person, costume, prop, the light and the weather exactly as in the first frame; no one appears who is not already visible in the first frame.\nOne continuous shot, 6 seconds, MS, 50mm, low, same framing held, camera static.\n(0.0-3.0 s) she slowly draws both hands out of the water and straightens her back, still kneeling at the river's edge, her face lifting toward the light with her eyes closed; water drips from her fingers.\n(3.0-6.0 s) she lowers her chin a little and slowly opens her eyes, calm and newly awake, her ribbons and gauze sleeves stirring in the breeze. She stays kneeling the whole time; she does not stand, bow or move toward the water.\nStylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic.\nEffect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white.\nSound effects: water dripping from her fingers, soft breeze in gauze. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 6,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.85722,
+ "sig": "|G6b|kling4|atlas|S09b_start_a.png||6|720p|1|ffcb58c9d9",
+ "submitted": "2026-11-24T00:08:04",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "Keep every person, costume, prop, the light and the weather exactly as in the first frame; no one appears who is not already visible in the first frame.\nOne continuous shot, 6 seconds, MS, 50mm, low, same framing held, camera static.\n(0.0-3.0 s) she slowly draws both hands out of the water and straightens her back, still kneeling at the river's edge, her face lifting toward the light with her eyes closed; water drips from her fingers.\n(3.0-6.0 s) she lowers her chin a little and slowly opens her eyes, calm and newly awake, her ribbons and gauze sleeves stirring in the breeze. She stays kneeling the whole time; she does not stand, bow or move toward the water.\nStylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic.\nEffect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white.\nSound effects: water dripping from her fingers, soft breeze in gauze. No background music, no score, no instruments: only the sounds of what is on screen.",
+  "duration": 6,
+  "resolution": "720p"
+ },
+ "file": "G6b_v2_kling4.mp4",
+ "last_frame": "G6b_v2_kling4_last.png",
+ "finished": "2026-11-24T00:12:53",
+ "billed": true,
+ "est_before_bill": 0.857
+}

@@ -1,0 +1,30 @@
+{
+ "shot": "G4",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "a5539322c8b14f6e8a42ab9ee4e43bf4",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S05_start_a.png",
+ "end": null,
+ "prompt": "2-shot sequence, 6 seconds, one continuous scene in one place. Keep every person, costume, prop, the light and the weather exactly as in the first frame; no one appears who is not already visible in the first frame.\nShot 1 (0.0-2.0 s), EWS, 24mm: the pair step out onto the riverbank as mist drifts over the water.\nShot 2 (2.0-6.0 s), cut to MS, 50mm, low near the water: the fox turns around, walks toward the river, lowers her head and laps at the river, rings spreading. camera closes in slowly\nStylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic.\nEffect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white.\nSound effects: river flowing over stones, distant birds, soft wind; gentle lapping of water, the river flowing. No music.",
+ "duration": 6,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.85722,
+ "sig": "|G4|kling4|atlas|S05_start_a.png||6|720p|1|d3a5cd010c",
+ "submitted": "2026-11-21T23:44:34",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "2-shot sequence, 6 seconds, one continuous scene in one place. Keep every person, costume, prop, the light and the weather exactly as in the first frame; no one appears who is not already visible in the first frame.\nShot 1 (0.0-2.0 s), EWS, 24mm: the pair step out onto the riverbank as mist drifts over the water.\nShot 2 (2.0-6.0 s), cut to MS, 50mm, low near the water: the fox turns around, walks toward the river, lowers her head and laps at the river, rings spreading. camera closes in slowly\nStylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic.\nEffect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white.\nSound effects: river flowing over stones, distant birds, soft wind; gentle lapping of water, the river flowing. No music.",
+  "duration": 6,
+  "resolution": "720p"
+ },
+ "file": "G4_v1_kling4.mp4",
+ "last_frame": "G4_v1_kling4_last.png",
+ "finished": "2026-11-21T23:54:32",
+ "billed": true,
+ "est_before_bill": 0.857
+}

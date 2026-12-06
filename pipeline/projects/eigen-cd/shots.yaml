@@ -1,0 +1,1598 @@
+# Shot ledger for Eigen prompt tests, group CD (creative direction): 57 prompts. seq-01 is batch 1 (run first), seq-02 is batch 2. Tracker Sheet: https://claude.ai/artifact/3sFjJCSoZ8Ltt3AjgAyoLC
+shots:
+- id: CD03
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Food: Sound sync, slow motion'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Food
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Sound sync, slow motion
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Close-up in a bright kitchen, 10 s. A chef slices crisp vegetables in slow motion, drops butter into a hot pan where it sizzles and foams, then bites a golden fried piece with a loud crunch. Macro lens, shallow focus, warm key light. Sound: knife on board, sizzle, crisp crunch, layered and clean. No music, no speech.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD09
+  sequence: seq-01
+  time:
+  - 0
+  - 15
+  beat: 'Horror: Low light, POV shake, dread'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Horror
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Low light, POV shake, dread
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '1990s camcorder found footage, 15 s, night. First-person handheld: someone runs through a foggy forest panting, flashlight flickering over bare trunks. They stop and spin; a pale figure stands far between the trees, then is gone. Heavy grain, low-light noise, timestamp 10.31.1994 02:13AM in the corner, tape glitches. Sound: ragged breathing, snapping twigs, distant knocking. No music.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD16
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Sports comedy: Body physics, splash, commentary'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Sports comedy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Body physics, splash, commentary
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Olympic broadcast, 10 s. A tuxedo cat walks to the end of a springboard above an indoor competition pool, bounces twice, does one forward somersault and enters paws-first with a small realistic splash. Side broadcast camera, locked framing, bright arena light, blurred spectators. Sound: crowd gasp then cheers, splash, a commentator says: What a dive! No on-screen text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD18
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Comedy: Two-voice dialogue, puppets'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Comedy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Two-voice dialogue, puppets
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Stop-motion animation, 10 s, felt and clay puppets. A cheerful camper beside a tiny orange tent spreads his arms to the forest and says: I am one with nature! A big brown bear puppet behind him leans in and replies dryly: Nature would like some personal space. Slight frame jitter, handmade textures, warm dusk light. Sound: crickets, campfire crackle, both voices clear. No subtitles.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD22
+  sequence: seq-01
+  time:
+  - 0
+  - 15
+  beat: 'Short drama: Two speakers, shot/reverse-shot'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Short drama
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Two speakers, shot/reverse-shot
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 竖屏短剧，15秒。傍晚中国家庭餐桌，母亲放下筷子对女儿说：“你都三十了，还不结婚？”女儿沉默几秒，抬头说：“妈，我辞职了。”母亲愣住。中近景正反打，暖色吊灯，浅景深，克制真实的表演。声音：碗筷碰撞，电视背景声，无配乐，无字幕。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD25
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Anime: Cel shading, Japanese voice'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Anime
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Cel shading, Japanese voice
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '2000s TV anime style, cel shading, clean line art, 10 s. A high-school girl with a long navy ponytail walks toward a school gate under cherry blossoms, petals drifting. She stops, turns back to the camera, smiles and says in Japanese: おはよう、また遅刻？ Painted background, pastel sky. Sound: birds, light wind, her voice. No subtitles.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD28
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Claymation: Clay texture, slow-mo camera'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Claymation
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Clay texture, slow-mo camera
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Claymation, 10 s. A clay orange fox sprints to a canyon edge and leaps over a river of glowing plasticine lava in slow motion; the camera races underneath its belly mid-air, fingerprints visible in the clay. It lands, tumbles, shakes off dust. Slight stop-motion stutter. Sound: lava bubbling, squishy landing, wind.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD31
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Ink wash: Ink rendering during fast motion'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Ink wash
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Ink rendering during fast motion
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 水墨动画，10秒。宣纸肌理上，两名剑客在竹林中对决，墨线勾勒人物，挥剑时墨点飞溅化作竹叶，留白处雾气流动，最后一道浓墨横扫画面。镜头缓慢横移。声音：竹叶沙沙，剑刃相击，风声。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD33
+  sequence: seq-01
+  time:
+  - 0
+  - 15
+  beat: 'Kids cartoon: Letter rendering, narration'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Kids cartoon
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Letter rendering, narration
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Kids learning cartoon, 15 s, soft pastel 3D, rounded mascot. A big letter "A" bounces in, a friendly narrator says: A is for apple! The letter morphs into a shiny red apple, the round orange mascot catches it and takes a bite. Then "B" appears and becomes a ball the mascot kicks. Slow camera, no fast moves. Sound: cheerful boings, crunch, narrator voice.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD36
+  sequence: seq-01
+  time:
+  - 0
+  - 15
+  beat: 'Game UI: Literal UI text, timed beats'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Game UI
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Literal UI text, timed beats
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Cyberpunk game UI, 15 s. 0-4 s: overhead on a character with a chrome prosthetic arm, menu panel fades in titled "RIGHT ARM EQUIPMENT". 4-8 s: options cycle, "PHANTOM GRIP" then "CHRONOS CLAW", arm transforms to match. 8-12 s: loading bar fills. 12-15 s: camera pulls back into third-person follow through a neon slum. Sound: UI clicks, servo whirs. Do not misspell.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD38a
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Style range on one subject'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Style range on one subject
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A panda drinking coffee in a cafe in Paris, Van Gogh style
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD38b
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Style range on one subject'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Style range on one subject
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A panda drinking coffee in a cafe in Paris, oil painting
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD38c
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Style range on one subject'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Style range on one subject
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A panda drinking coffee in a cafe in Paris by Hokusai, in the style of Ukiyo
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD38d
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Style range on one subject'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Style range on one subject
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A panda drinking coffee in a cafe in Paris, black and white
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD38e
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Style range on one subject'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Style range on one subject
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A panda drinking coffee in a cafe in Paris, pixel art
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD38f
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Style range on one subject'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Style range on one subject
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A panda drinking coffee in a cafe in Paris, in cyberpunk style
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD38g
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Style range on one subject'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Style range on one subject
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A panda drinking coffee in a cafe in Paris, animated style
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD38h
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Style range on one subject'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Style range on one subject
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A panda drinking coffee in a cafe in Paris, watercolor painting
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD38i
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Style range on one subject'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Style range on one subject
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A panda drinking coffee in a cafe in Paris, surrealism style
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD39a
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Camera vocabulary obedience'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Camera vocabulary obedience
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: The bund Shanghai, in super slow motion
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD39b
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Camera vocabulary obedience'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Camera vocabulary obedience
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: The bund Shanghai, zoom in
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD39c
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Camera vocabulary obedience'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Camera vocabulary obedience
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: The bund Shanghai, zoom out
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD39d
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Camera vocabulary obedience'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Camera vocabulary obedience
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: The bund Shanghai, pan left
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD39e
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Camera vocabulary obedience'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Camera vocabulary obedience
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: The bund Shanghai, pan right
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD39f
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Camera vocabulary obedience'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Camera vocabulary obedience
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: The bund Shanghai, tilt up
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD39g
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Camera vocabulary obedience'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Camera vocabulary obedience
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: The bund Shanghai, tilt down
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD39h
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Camera vocabulary obedience'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Camera vocabulary obedience
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: The bund Shanghai, with an intense shaking effect
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD39i
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Camera vocabulary obedience'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Camera vocabulary obedience
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: The bund Shanghai, featuring a steady and smooth perspective
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD39j
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Camera vocabulary obedience'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Camera vocabulary obedience
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: The bund Shanghai, racking focus
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD01
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Documentary: Water physics, handheld sway'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Documentary
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Water physics, handheld sway
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Documentary footage, 10 s. A huge cargo ship pushes through a heavy grey sea under low overcast sky. Waves slam the hull and spray bursts over the bow, catching thin light as it rises and falls. Handheld camera braced on a deck railing, slight sway, telephoto compression. Cold desaturated grade, natural grain. Sound: wind roar, waves hitting steel, groaning hull, no music.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD02
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Nature: Feather texture, macro focus'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Nature
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Feather texture, macro focus
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Extreme close-up nature footage, 10 s. A Victoria crowned pigeon with a lacy blue crest and red eyes slowly turns its head, crest feathers trembling in a breeze. 100mm macro, very shallow depth of field, soft backlight through rainforest leaves. Sound: tropical birdsong, rustling leaves, soft coo.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD04
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'ASMR: Material sound, surreal object'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: ASMR
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Material sound, surreal object
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'A keyboard whose keys are translucent pastel hard candies, 10 s. Fingers type slowly; every key press gives a crunchy sugary click and tiny sugar crumbs bounce. Overhead close-up, soft studio light, glossy reflections. Sound: crisp candy crunch on each keystroke, a soft giggle at the end. No music.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD05
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Food vlog: Mandarin lip-sync, cheese pull'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Food vlog
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Mandarin lip-sync, cheese pull
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 竖屏手机自拍vlog，10秒。夜晚出租屋里，一个年轻女生对镜头说：“今晚就吃这个！”她打开纸盒，特写芝士汉堡，双手掰开拉出长长的芝士丝，咬一大口后夸张点头。手持晃动，暖色台灯，轻微噪点，真实不精修。声音：纸盒摩擦、咀嚼声、她的说话声，无音乐。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD06
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Product: Rigid-body precision, timed beats'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Product
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Rigid-body precision, timed beats
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Product film, 15 s, black seamless studio. 0-4 s: matte silver headphones rotate on a turntable, rim light tracing edges. 4-9 s: they separate into an exploded view, cups, drivers, cushions and band floating apart in alignment. 9-13 s: parts glide back and click together. 13-15 s: slow push-in hero shot. Sound: soft whooshes, precise clicks, low hum.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD07
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Fashion: Fast cuts, analog artifacts, firelight'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Fashion
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Fast cuts, analog artifacts, firelight
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Fashion film, 15 s, fast cuts. A woman with a platinum bob in a glossy black patent trench coat stands before a roaring bonfire at night, orange light sliding across the vinyl, black smoke rising. Cuts between the coat texture, her stare, boots on gravel. 90s camcorder look, VHS glitches, CCTV frames, scanlines, light leaks, heavy grain. Sound: fire crackle, distorted bass hit on each cut.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD08
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Music video: Singing lip-sync, guitar hands'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Music video
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Singing lip-sync, guitar hands
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Live club gig, 10 s. A young woman with pink hair sings into a microphone and plays a red electric guitar; left hand changes chords, right hand strums steadily, body sways. Spotlights through haze, drum kit partly visible, blurred audience clapping. Medium shot slowly pushing in. Sound: she sings an upbeat indie rock chorus, "tonight we run", crowd cheering.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD10
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Horror: Locked camera, timecode text, slow reveal'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Horror
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Locked camera, timecode text, slow reveal
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 中式恐怖，监控画面，10秒。深夜老小区楼道，固定俯拍机位，声控灯一层层亮起又熄灭。一个穿红睡衣的小女孩背对镜头站在走廊尽头一动不动，灯灭再亮时，她离镜头更近了。黑白监控画质，噪点，左上角时间码 03:14:07。声音：电流嗡鸣，滴水声，最后一声极轻的笑。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD11
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Sci-fi: Title rendering, scale, sound hit'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Sci-fi
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Title rendering, scale, sound hit
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Sci-fi teaser, 10 s. Ultra-wide: a tiny lone figure on wet black ground before a colossal ring gateway glowing faint red in the void. Slow push forward, mist softening edges, high contrast, reflections underfoot. At 8 s the condensed crimson title "THRESHOLD" resolves from blur at center. Sound: sub-bass pulse, metallic resonance, one heavy hit as the title locks, hard cut to black.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD12
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Fantasy battle: Collisions, inertia, destruction'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Fantasy battle
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Collisions, inertia, destruction
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Fantasy action, 15 s. In a crowded wooden tavern a huge green orc charges a lean elf ranger. She ducks; the orc smashes through a table, tankards and splinters flying, stumbles from his own momentum, recovers and swings again; she vaults over the bar. Handheld tracking, warm candlelight, dust in the air. Sound: wood cracking, glass shattering, patrons cheering.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD13
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Fantasy: Creature scale, drone tracking'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Fantasy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Creature scale, drone tracking
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: "Aerial drone shot, 15s. A colossal bronze-scaled dragon flies over Manhattan in hazy late-afternoon light, camera tracking from behind and slightly above; slow heavy wingbeats, skyscrapers sliding past below, its shadow crossing rooftops. Photoreal, atmospheric haze, golden rim light. Sound: deep wing gusts, distant traffic and sirens."   # edited in Studio 2026-11-23
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD14
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Drone: Continuous flight path, rain'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Drone
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Continuous flight path, rain
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'FPV drone flight, 15 s, one continuous shot, no cuts. The drone dives off a rooftop in monsoon rain, skims flooded streets of yellow taxis and umbrellas, threads under a rail bridge as a train passes, then climbs a glass tower into breaking clouds. Wide lens, slight fisheye, rain streaks on lens. Sound: rotor buzz, heavy rain, train horn, car horns.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD15
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Sports: Multi-angle beats, spray'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Sports
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Multi-angle beats, spray
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Motorsport broadcast, 15 s, night, heavy rain. 0-5 s: trackside fly-by of a Formula 1 car, spray plume, floodlight bloom. 5-10 s: onboard close-up, rain streaking the driver''s visor. 10-15 s: low rear shot, red rain light blinking, brief exhaust flame on downshift. Sound: screaming engine, tire hiss on wet asphalt, distant commentator.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD17
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Sports: Human body physics'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Sports
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Human body physics
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 体操比赛转播，10秒。一名女子体操运动员在平衡木上完成后空翻接转体，稳稳落木，双臂展开。侧面固定机位后缓慢推近，体育馆强光，观众席虚化。真实人体动力学，肢体不扭曲。声音：落木闷响，观众掌声，中文解说说：“完美落地！”
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD19
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Comedy: Talking-head timing, cutaway'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Comedy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Talking-head timing, cutaway
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Office mockumentary, 15 s. A middle manager in a short-sleeve shirt sits in a conference room for a talking-head interview, glances at camera and says proudly: I don''t micromanage. I just manage micro things. Cut to handheld through the glass: coworkers rolling their eyes. Flat fluorescent light, documentary snap zooms. Sound: room tone, keyboard clicks, no music.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD20
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Vlog: English lip-sync, accent'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Vlog
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: English lip-sync, accent
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Selfie vlog, 10 s, phone at arm''s length, her arm visible. A young British woman walks through a busy night market, glances at the lens and says: Okay, this is the best street food in the whole city, trust me. She points at a sizzling skewer stall. Slightly grainy phone look, mixed neon and tungsten light. Sound: crowd chatter, grill sizzle, her voice clear. No subtitles.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD21
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Vlog / ad: Mandarin lip-sync, hand-object'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Vlog / ad
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Mandarin lip-sync, hand-object
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 竖屏UGC广告，10秒。清晨自然光的浴室，一位二十多岁的女生对着手机镜头说：“这瓶精华我用了两周，你们看我的脸。”她举起透明滴管瓶，挤两滴在掌心，轻拍在脸颊上。手机直出画质，少修饰，真实皮肤纹理。声音：清晰的普通话，水龙头轻滴声，无音乐。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD23
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Period: Overlapping voices, crowd'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Period
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Overlapping voices, crowd
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '1960s American diner, 15 s. Camera drifts slowly down the counter: a waitress in a pink uniform refills coffee, a trucker tells the cook: So the horse walks into the bar... In a booth a teenage girl says to her date: It was not scary at all! Warm chrome reflections, Kodachrome color, soft grain. Sound: faint jukebox doo-wop, clattering plates.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD24
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Archival: B&W film artifacts, voiceover'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Archival
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: B&W film artifacts, voiceover
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '1940s newsreel, 10 s, black and white. A small American town in 1947: returning soldiers in period uniforms march down Main Street, children wave flags, a vintage truck follows. Handheld documentary camera, flicker, scratches, gate weave. Sound: tinny marching band, cheers, a crackly announcer voiceover says: The boys are home at last. No modern objects.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD26
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Anime: Typography, graphic transitions, music'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Anime
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Typography, graphic transitions, music
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Retro 1970s anime crime title sequence, 15 s. Black background; flat-color silhouettes of a detective, a femme fatale and a gunman slide in, split by red slash lines and vinyl-record wipes. White credits appear once each: "NIGHT CASE", "DIRECTED BY MO LIN". Comic collage, halftone dots. Sound: big-band jazz with tense brass stabs, freezing on a final chord.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD27
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '3D animation: Fur, emotion, flame light'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 3D animation
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Fur, emotion, flame light
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '3D animated feature style, 10 s. A small fluffy blue monster kneels beside a melting red candle in a dark room, wide eyes reflecting the flame. It reaches a paw toward the flame, which flickers; it jerks back and giggles. Warm rim light, soft fur, shallow depth of field. Sound: soft wick crackle, a tiny giggle.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD29
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Papercraft: Paper edges, layering, motion'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Papercraft
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Paper edges, layering, motion
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'A papercraft coral reef, 10 s. Layered cut-paper corals, fish and a sea turtle made of colored cardstock sway and swim; visible paper edges, folds and drop shadows between layers. Slow lateral camera slide. Soft diffused light. Sound: muffled underwater bubbles, gentle paper rustle.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD30
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Papercut: Folk papercut, ZH style terms'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Papercut
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Folk papercut, ZH style terms
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 中国传统红色剪纸动画，10秒。红纸剪成的一只公鸡站在窗花圆框里昂首啼叫，太阳从剪纸云层后升起，麦穗随风摆动。纸片层层叠加，有投影和纸边毛刺。镜头缓慢横移。声音：鸡鸣，纸张沙沙声，远处一句唢呐。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD32
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Comics: Speech bubble text, flat ink'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Comics
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Speech bubble text, flat ink
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Flat webcomic style, thick ink outlines, 10 s, locked camera. A calm cartoon cat in a bowler hat sips tea at a kitchen table while water rises around its chair. A speech bubble reads "ALL GOOD". At 6 s the cat says flatly: All good. Sound: dripping, rising water slosh, teacup clink. No other text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD34
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Motion graphics: Beat sync, 3D words'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Motion graphics
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Beat sync, 3D words
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Kinetic typography music video, 10 s, black, white and red. One androgynous dancer in white moves on a 160 BPM hyperpop beat; on every kick the space compresses, on every snare the frame duplicates. Giant 3D words COPY, SAME, TREND slam in as architecture the dancer climbs through. Motion: anticipation, attack, overshoot, settle. Sound: hyperpop track, glitch hits.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD35
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Timelapse: Timelapse motion, light trails'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Timelapse
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Timelapse motion, light trails
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 城市深夜高架桥延时摄影，10秒，固定机位。车流化作红白两色长光轨蜿蜒流动，云层快速掠过，远处写字楼的灯光一盏盏熄灭，天边逐渐泛蓝。长曝光质感，锐利清晰。声音：低沉的城市嗡鸣，偶尔远处鸣笛。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD37
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Experimental: Style switching in one clip'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Experimental
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Style switching in one clip
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15 s, one continuous journey. A small green dinosaur astronaut floats through space; every 3 seconds the world changes style while it keeps swimming forward: photoreal, glossy sci-fi CG, flat 2D cartoon, clay stop-motion, cel anime, and finally back to photoreal as it lands on the moon. Sound: soft whoosh at each style change, its happy chirp.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CD40
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Fantasy micro: Five separate micro-scenes, stillness'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Fantasy micro
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Five separate micro-scenes, stillness
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Macro product-style shot, 10 s. A woman''s hand rests perfectly still on black marble. Each of her five fingernails holds a tiny living world: a koi pond with ripples, falling cherry blossoms, a starry night sky, a misty pine forest, a sleeping baby dragon that opens one eye. Slow push-in along the fingers. Sound: tiny water ripple, soft wind, a small dragon huff.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null

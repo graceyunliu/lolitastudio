@@ -1,0 +1,29 @@
+# prompt_source bridges the reviewed Claude-authored prompt document into Studio.
+groups:
+- id: G01
+  title: 联手
+  shots: [S01, S02, S03, S04, S05]
+  anchor: S01
+  model: seedance_dreamina
+  input_mode: reference_images
+  references_approved: false
+  refs: [luna_master_sheet, luna_face_angles, libai_master_sheet, libai_face_angles, baojun_master_sheet, media/inbox/S01_start.png, media/inbox/S02_start.png, media/inbox/S03_start.png, media/inbox/S04_start.png, media/inbox/S05_start.png]
+  prompt_source: {file: structure/group-prompts-seedance.md, prepend_heading: Shared opening, heading: G1 · 联手}
+- id: G02
+  title: 转折
+  shots: [S06, S07, S08, S09]
+  anchor: S06
+  model: seedance_dreamina
+  input_mode: reference_images
+  references_approved: false
+  refs: [luna_master_sheet, luna_face_angles, libai_master_sheet, libai_face_angles, baojun_master_sheet, media/inbox/S06_start.png, media/inbox/S07_start.png, media/inbox/S08_start.png, media/inbox/S09_start.png]
+  prompt_source: {file: structure/group-prompts-seedance.md, prepend_heading: Shared opening, heading: G2 · 转折}
+- id: G03
+  title: 结局
+  shots: [S10, S11, S12]
+  anchor: S10
+  model: seedance_dreamina
+  input_mode: reference_images
+  references_approved: false
+  refs: [luna_master_sheet, luna_face_angles, libai_master_sheet, libai_face_angles, baojun_master_sheet, media/inbox/S10_start.png, media/inbox/S11_start.png, media/inbox/S12_start_b.png]
+  prompt_source: {file: structure/group-prompts-seedance.md, prepend_heading: Shared opening, heading: G3 · 结局}

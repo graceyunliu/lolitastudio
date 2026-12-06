@@ -1,0 +1,23 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  ED03:
+    status: keeper
+    reviewed: '2026-11-23T02:04:17'
+    keeper_clip: ED03_v1_eigen_h3.mp4
+  ED04:
+    status: keeper
+    reviewed: '2026-11-23T02:04:12'
+    keeper_clip: ED04_v1_eigen_h3.mp4
+  CD09:
+    status: keeper
+    reviewed: '2026-11-23T02:11:05'
+    keeper_clip: CD09_v1_eigen_h3.mp4
+    review_note: 'this came out really good, more realistic. '
+  CD25:
+    status: keeper
+    reviewed: '2026-11-23T02:13:16'
+    keeper_clip: CD25_v1_eigen_h3.mp4
+  CD36:
+    status: keeper
+    reviewed: '2026-11-23T02:13:54'
+    keeper_clip: CD36_v1_eigen_h3.mp4

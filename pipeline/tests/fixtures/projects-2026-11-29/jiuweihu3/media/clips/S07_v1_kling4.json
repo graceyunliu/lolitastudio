@@ -1,0 +1,30 @@
+{
+ "shot": "S07",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "d4e3797db1434cafa9a2710c57ac6855",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S07_start_gpt2.png",
+ "end": null,
+ "prompt": "Static medium shot, the camera does not move. On the right third, the white nine-tailed fox is midair at the instant of impact: a bright soft white flash blooms at her side and hides the point of contact; she flinches and curls, her nine tails flung outward, and is knocked back, falling toward frame left while her head still points toward frame right, the flash fading into a cool white glow on the mist. At the lower left edge, his back and the back of his head are partly out of frame; he just starts to turn toward frame right. No wound, no blood, no arrow visible in her. Only the flash, the fox and his turn move. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: a soft bright impact, a gasp of air. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 3,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.42861,
+ "sig": "|S07|kling4|atlas|S07_start_gpt2.png||3|720p|1|6ba63786e6",
+ "submitted": "2026-11-26T22:38:37",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "Static medium shot, the camera does not move. On the right third, the white nine-tailed fox is midair at the instant of impact: a bright soft white flash blooms at her side and hides the point of contact; she flinches and curls, her nine tails flung outward, and is knocked back, falling toward frame left while her head still points toward frame right, the flash fading into a cool white glow on the mist. At the lower left edge, his back and the back of his head are partly out of frame; he just starts to turn toward frame right. No wound, no blood, no arrow visible in her. Only the flash, the fox and his turn move. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: a soft bright impact, a gasp of air. No background music, no score, no instruments: only the sounds of what is on screen.",
+  "duration": 3,
+  "resolution": "720p"
+ },
+ "file": "S07_v1_kling4.mp4",
+ "last_frame": "S07_v1_kling4_last.png",
+ "finished": "2026-11-26T22:44:23",
+ "billed": true,
+ "est_before_bill": 0.429
+}

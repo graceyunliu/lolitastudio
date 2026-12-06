@@ -1,0 +1,15 @@
+# The v1-v17 assemblies were built ad hoc, so their exact ops were not recorded (lesson L001/L005).
+# Known operations, from edit-review/ file names, are listed for reference; in/out times unknown.
+edit:
+  version: 17
+  fps: 30
+  size: [1080, 1920]
+  guide_audio: null
+  latest_render: yuxitan-assembly-v17.mp4
+  known_ops:
+    - "02: slowed 2x (v5) then 4x (v8)"
+    - "03: crop tests at 3.2/4.0/4.9 s (top 60%), top glide into 05, reversed aerial at 0.7x composite (v11)"
+    - "03: motion interpolation (v9)"
+    - "01->02, 02->03, 03->05 joins reviewed; first fade/dissolve tried v5-v6"
+    - "06 and 07 added late (v12, v17)"
+  ops: []

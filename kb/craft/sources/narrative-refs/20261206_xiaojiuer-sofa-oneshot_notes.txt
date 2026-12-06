@@ -1,0 +1,5 @@
+# 20261206_xiaojiuer-sofa-oneshot: 15.2 s, 3 shots (detector), median 2.63 s. Cuts: [0.03, 12.55]
+# Sound: loudness per second (dB) [-17.8, -11.2, -10.5, -11.0, -10.7, -9.1, -9.7, -9.8, -9.9, -11.3, -11.2, -39.4, -119.5, -17.1, -10.6]; harmonic/percussive 9.1 dB; 15% of energy below 120 Hz; cuts on beat 2/2 (chance 37%).
+# On-screen text (OCR every 0.5 s):
+
+# Speech recognition (zh): []

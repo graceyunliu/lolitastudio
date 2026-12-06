@@ -1,0 +1,80 @@
+# lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
+project:
+  id: jiuwanzi
+  title: 九万字
+  format: music_video            # music_video | narrative_short | pov_short | explainer
+  modules: [music_video, character_continuity, high_risk_motion]   # 上古神话 仙侠, not a dynasty piece
+  platform: tiktok
+  aspect_ratio: "9:16"            # primary (TikTok)
+  resolution: [1080, 1920]
+  active_version: landscape          # which version commands work on (lgc.py version <id> <name>)
+  versions:                      # experiment (Grace, 2026-11-12): make both and compare; landscape first, then vertical
+    - {id: vertical,  aspect_ratio: "9:16", resolution: [1080, 1920]}
+    - {id: landscape, aspect_ratio: "16:9", resolution: [1920, 1080]}   # L004 applies per version: frames generated natively at each ratio, no crop between them
+  target_seconds: 40
+  budget_cap_usd: 15.0
+  style: stylized-cinematic-mythic-realism
+  style_stages: {stills: photoreal, video: stylized-cinematic-mythic-realism}   # machine-readable; prompts.yaml still_suffix / video_suffix
+  style_pipeline: "masters and still frames are photoreal by intent; Style B is applied at video generation (prompt suffix on the motion model). Do not flag photoreal stills as off-style."
+  universe: shanhaijing          # shared with the 九尾狐 video
+  media_root: media          # where stills, clips and renders live (absolute or relative to this file)
+  bible: https://claude.ai/artifact/5YCZZ8Ejz9WHA6DmxRDGG3   # shareable project bible (Claude Doc), Nov 14
+  created: 2026-11-11
+
+song:                            # music_video module only
+  title: 九万字
+  artist: 张靓颖 (solo cover; written by 黄诗扶)
+  recording: "the TikTok sound Grace picked: 张靓颖's solo version (ref https://youtu.be/2fupl2LH2pw); timings read from a lyric-captioned TikTok edit (https://www.tiktok.com/t/ZPL77qAvV/), confirmed by Grace to match"
+  rights_route: tiktok_official_sound   # tiktok_official_sound | licensed | cover | original
+  section: "second chorus, 合於一墳 through 各自紛呈, then instrumental to the end"
+  section_seconds: 39            # length of the TikTok sound
+  section_in: null               # position inside the full recording not needed: we cut to the sound itself
+  section_out: null
+  guide_audio: null              # no local guide; edit to the line map below, sync in TikTok at upload
+  lines:                         # seconds from the start of the sound, about +-1 s (read from on-screen lyrics)
+    - {at: 1,  until: 3,  text: 合於一墳}
+    - {at: 3,  until: 8,  text: 我愛你蒼涼雙眼 留有餘溫}
+    - {at: 8,  until: 11, text: 荒蕪的心 曠野徒奔}
+    - {at: 11, until: 17, text: 你會彈落煙塵 抹去指上灰痕}
+    - {at: 18, until: 19, text: 各自紛呈}
+    - {at: 19, until: 39, text: (instrumental)}
+  beat_grid: null                # tempo of this version not measured yet; cut on line starts until then
+
+# Eight phases (spec section 3.1). Each gate: open | done | waived (add a reason).
+gates:
+  intent: done        # audience, duration, budget, rights route
+  source: done        # section = second chorus 合於一墳..各自紛呈 + instrumental, 39 s; line map in song.lines (2026-11-12)        # song brief, lyric map, history vs legend, references
+  structure: done     # 女魃 vs the storm, see structure/story.md (locked 2026-11-12)     # treatment chosen, beat map, hook, ending
+  continuity: done    # all masters approved (Grace, 2026-11-13); photoreal by intent, Style B at video
+  plan: done      # set in Studio 2026-11-14 | was: shot ledger locked, joins planned, budget estimated
+  produce: done      # set in Studio 2026-11-14 | was: set in Studio 2026-11-14 | was: all keeper stills and clips logged
+  edit: done      # set in Studio 2026-11-14 | was: picture lock from edit.yaml, QC passed
+  release: done      # set in Studio 2026-11-14 | was: exported, posted, caption, disclosure
+  learn: done      # set in Studio 2026-11-14 | was: results logged, lessons promoted
+
+open_questions: []
+
+masters:            # from ~/Claude/Projects/Digital Arts/短剧/山海经/APPROVED-PHOTOREAL (Grace, 2026-11-12); copies in masters/approved-photoreal
+  - {id: nuba, kind: character, file: masters/approved-photoreal/01-goddess-turnaround.png, approved: true}     # green robes, barefoot, jade pendant
+  - {id: fengbo, kind: character, file: masters/approved-photoreal/02-wind-earl-turnaround.png, approved: true}  # wind earl, grey tattered layers, floats
+  - {id: yushi, kind: character, file: masters/approved-photoreal/03-rain-master-turnaround.png, approved: true} # rain master, straw cape, white beard
+  - {id: scale_lineup, kind: reference, file: masters/approved-photoreal/04-three-character-scale-lineup.png, approved: true}
+  - {id: storm_valley, kind: set, file: masters/approved-photoreal/01-goddess-reveal.png, approved: true}        # muddy battlefield, wrecked chariots, banners; also 02/03/04/05 scene frames
+  - {id: warriors, kind: character, file: masters/approved-photoreal/05-chiyou-turnaround.png, approved: true}   # id matches the blocking key "warriors" so the app attaches it. Grace 2026-11-13: the warriors all look like this (horned bronze crown, fur mantle, bronze plate over layered hide, faces visible). 蚩尤 himself stays a silhouette in S16.
+  - {id: village_road_north, kind: set, file: masters/approved-photoreal/01-village-road-north-master.png, approved: true}   # looking north up the road, houses on the west (left), mountains ahead; overcast, wet, no snow yet
+  - {id: north_road_mid, kind: set, file: masters/approved-photoreal/02-north-road-mid-journey.png, approved: true}        # extra coverage for the ending (Grace, 2026-11-13)
+  - {id: mountain_pass_storm, kind: set, file: masters/approved-photoreal/03-mountain-pass-storm-approach.png, approved: true}   # village edge with the storm in the distance; extra coverage for the ending (Grace, 2026-11-13)
+  - {id: battlefield_edge, kind: set, file: masters/approved-photoreal/04-battlefield-edge-arrival.png, approved: true}    # road leading into the storm battlefield; extra coverage for the ending (Grace, 2026-11-13)
+
+sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
+  - id: seq-01
+    shots: []
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+
+notes: |
+  Style: Style B 电影化国风幻想写实 (kb/craft/styles/stylized-cinematic-mythic-realism). Motion: Wan 3 for wides/weather/magic, Kling v4 for faces and quiet shots.
+  First project run on the pipeline. Budget $15 hard cap across all paid tools; use free daily credits
+  (即梦, 豆包, Dreamina plan already paid, ChatGPT Plus) first and log every take, free ones at $0.
+  Media lives in projects/jiuwanzi/media for now.

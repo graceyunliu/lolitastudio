@@ -1,0 +1,60 @@
+# Migrated 2026-11-11 from the Stage 1-7 docs and the assembly files. Reference project.
+project:
+  id: yuxitan
+  title: 虞兮叹
+  format: music_video
+  modules: [music_video, historical, character_continuity, high_risk_motion]
+  platform: tiktok
+  aspect_ratio: "9:16"
+  resolution: [1080, 1920]
+  target_seconds: 40
+  budget_cap_usd: null          # not recorded; Grace to fill actual spend in takes.csv
+  media_root:
+    - ~/Claude/Projects/Digital Arts/短剧/虞兮叹     # on the Mac
+    - ../../../../虞兮叹                             # inside Claude's shell mount
+  clips_dir: .
+  docs: "Stage 1-7 markdown files live next to the clips in media_root"
+  created: 2026-11-08
+
+song:
+  title: 虞兮叹
+  artist: 闻人听書_
+  recording: original 3:29 recording
+  rights_route: tiktok_official_sound
+  section_in: 132      # 2:12
+  section_out: 172     # 2:52
+  guide_audio: null
+
+gates:
+  intent: done
+  source: done
+  structure: done        # treatment: The Last Dance Before Dawn
+  continuity: done       # Yu Ji B, Xiang Yu D-B face on V2-D body
+  plan: done             # Stage 5 shot list (11 units); the cut later diverged, see notes
+  produce: done          # 7 keeper clips (01-07.mp4)
+  edit: open             # latest: yuxitan-assembly-v17.mp4, 31.5 s, 720x1280; edit ops not recorded
+  release: open
+  learn: open
+
+open_questions:
+  - "Total spend and which tools/models made the stills and clips 01-07? (fill takes.csv)"
+  - "Is v17 the final cut, or does the 40 s target still stand?"
+
+masters:
+  - {id: yuji, kind: character, file: null, approved: true}
+  - {id: xiangyu, kind: character, file: null, approved: true}
+  - {id: gaixia_camp, kind: set, file: null, approved: true}
+  - {id: jian_sword, kind: prop, file: null, approved: true}
+
+sequences:
+  - id: seq-01
+    shots: [S01, S02, S03, S04, S05, S06, S07, S08, S09A, S09B, S10]
+    frames_approved: true
+    motion_locked: true
+    picture_lock: false
+
+notes: |
+  The final assembly diverged from the Stage 5 list. v17 contact sheet shows: couple with sword and
+  banner under the moon (dance), a reversed aerial reveal from river valley down to the camp,
+  Yu Ji walking with the sword, the sword dance in the mud, and a tearful eye with the blade reflecting
+  the enemy camp. 17 assembly versions (v1 to v17), edit-review/ holds the frame checks.

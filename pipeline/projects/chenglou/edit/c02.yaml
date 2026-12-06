@@ -1,0 +1,31 @@
+# Studio edit file for the burning city wall duel take C02 (30 s, Seedance 2.5, realism prompt A). Dec 5 2026.
+# From structure/edit-plan-c02.md (Grace approved 17:40). Written for this take (L083). No music: Grace picks it on TikTok.
+# v2: the 0.5x slow-in before the disarm stretched motion-blurred frames that barely change and read as a stall; real speed into the freeze.
+# Night rule (editing.md 4): no look, saturation 1.0, light grain, no vignette, 720x1280 like the source.
+base: montage
+provenance: {edit_plan: structure/edit-plan-c02.md}
+source: {kind: hand, file: edit/c02.yaml, version: 2}
+version: 2
+size: [720, 1280]
+fps: 30
+grade: {contrast: 1.0, saturation: 1.0, grain: 2}
+fade_out_s: 0.5
+segments:
+- {clip: C02_take1.mp4, pieces: [[0.15, 1.80, 1.25]], keep_sound: true, note: '定场: wide on the burning wall, she lands'}
+- {clip: C02_take1.mp4, pieces: [[2.30, 3.95, 1.0]], keep_sound: true, hits: [{at: 0.75, strength: 2}], skip_hit_effects: [impact_frame], note: '攻: 燕子抄水 and the strike, contact 3.05'}
+- {clip: C02_take1.mp4, pieces: [[4.05, 4.62, 1.0]], keep_sound: true, note: 'insert: the jade pendant'}
+- {clip: C02_take1.mp4, pieces: [[4.85, 6.20, 1.0]], keep_sound: true, hits: [{at: 0.95, strength: 1}], skip_hit_effects: [impact_frame], note: 'his thrusts, she blocks behind her back, contact 5.80'}
+- {clip: C02_take1.mp4, pieces: [[6.22, 6.75, 1.25], [6.75, 7.45, 1.0]], keep_sound: true, hits: [{at: 0.674, strength: 2}], skip_hit_effects: [impact_frame], note: '击中: flip and down-slash, he blocks overhead, contact 7.00, banner wipe'}
+- {clip: C02_take1.mp4, pieces: [[7.48, 8.25, 1.25], [8.25, 9.55, 1.0]], keep_sound: true, hits: [{at: 0.946, strength: 1}], skip_hit_effects: [impact_frame], note: 'tower: break in, exchange, contact 8.58'}
+- {clip: C02_take1.mp4, pieces: [[9.62, 10.30, 1.0]], keep_sound: true, note: 'blade lock, short (straight blades)'}
+- {clip: C02_take1.mp4, pieces: [[11.02, 12.10, 1.0]], keep_sound: true, note: 'her face, tears welling'}
+- {clip: C02_take1.mp4, pieces: [[12.40, 13.98, 1.25]], keep_sound: true, note: 'shove, she crashes through the burning wall'}
+- {clip: C02_take1.mp4, pieces: [[14.02, 16.66, 1.25]], keep_sound: true, hits: [{at: 0.384, strength: 1}, {at: 1.76, strength: 2}], skip_hit_effects: [impact_frame], note: 'gate roof, pushed off the edge'}
+- {clip: C02_take1.mp4, pieces: [[16.70, 18.17, 1.25]], keep_sound: true, note: 'the fall'}
+- {clip: C02_take1.mp4, pieces: [[18.20, 18.80, 1.0], [18.80, 19.70, 1.25]], keep_sound: true, hits: [{at: 0.60, strength: 2}], skip_hit_effects: [impact_frame], note: 'landing, ground hit 18.80, slide'}
+- {clip: C02_take1.mp4, pieces: [[20.00, 21.10, 1.0]], keep_sound: true, note: 'he jumps down opposite her'}
+- {clip: C02_take1.mp4, pieces: [[21.62, 23.55, 1.25]], keep_sound: true, hits: [{at: 0.224, strength: 1}, {at: 0.544, strength: 1}], skip_hit_effects: [impact_frame], note: 'her dashes'}
+- {clip: C02_take1.mp4, pieces: [[23.55, 24.33, 1.0]], keep_sound: true, freeze: {at: 0.20, dur: 0.13, keep_sound: true}, hits: [{at: 0.20, strength: 3}], skip_hit_effects: [hit_stop, impact_frame], punch: {at: 0.20, amount: 0.12, tau: 0.15}, shake: {amp: 30, start: 0.33, end: 0.63}, note: '击中 signature: dash at real speed, freeze on the impact frame 23.75, sword flies (v2: slow-in removed, the blurred dash frames looked stuck)'}
+- {clip: C02_take1.mp4, pieces: [[24.37, 25.90, 1.0]], keep_sound: true, note: 'thrust stops at his neck and holds'}
+- {clip: C02_take1.mp4, pieces: [[26.60, 28.10, 1.0]], keep_sound: true, note: 'her face over the blade, tears'}
+- {clip: C02_take1.mp4, pieces: [[28.60, 30.05, 1.0]], keep_sound: true, note: '收势: end wide in front of the burning gate, end once'}

@@ -1,0 +1,1134 @@
+# Shot ledger for Eigen prompt tests, group SS (short social): 40 prompts. seq-01 is batch 1 (run first), seq-02 is batch 2. Tracker Sheet: https://claude.ai/artifact/3sFjJCSoZ8Ltt3AjgAyoLC
+shots:
+- id: SS01
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'City / camera: Camera command: tilt'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: City / camera
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: 'Camera command: tilt'
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: The bund Shanghai, tilt up
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS02
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'City / camera: Rack focus'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: City / camera
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Rack focus
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 上海外滩，焦点转移
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS03
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Style transfer: Art-style adherence'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Style transfer
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Art-style adherence
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 上海外滩，由北斋创作，浮世绘风格
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS07
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Objects: Static left/right'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Objects
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Static left/right
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: a bicycle on the left of a car, front view
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS08
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Animal: Position changing over time'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Animal
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Position changing over time
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 一只狐狸在一只鞋子前面，然后这只狐狸跑到了鞋子后面
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS12
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Objects: Count stays the same'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Objects
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Count stays the same
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 两个红色气球在空中飘浮
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS14
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Physics: Color mixing'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Physics
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Color mixing
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: Equal amounts of yellow and blue paint are rapidly combined, with the mixture being vigorously stirred until fully blended.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS17
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Pets: Two actions in order'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Pets
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Two actions in order
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A cat is lying in the sun, then it suddenly starts chasing its tail.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS23
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Animals: Exact count of 4'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Animals
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Exact count of 4
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: Exactly four golden retrievers run side by side across a green meadow toward the camera, ears flapping. Low tracking shot, bright sun, panting and paws on grass.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS27
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Sports: Body mechanics'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Sports
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Body mechanics
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: Someone does a backflip onto a large inflatable cushion.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS33
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Comedy: Emotion plus short dialogue'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Comedy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Emotion plus short dialogue
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'At a dinner table, a man finishes a joke and his cheeks flush red as friends burst out laughing. He says: "Okay, that one was bad." Medium close-up, warm tungsten light.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS36
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Signage: English text rendering'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Signage
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: English text rendering
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A small wooden sign beside a lawn reads "KEEP OFF THE GRASS" in white painted letters. Slow push-in, sprinklers ticking.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS37
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: '古风 sign: Chinese text rendering'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 古风 sign
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Chinese text rendering
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 手绘水彩古风2D画面，雨夜古镇茶馆门口挂着一面布幌，上面写着"听雨"两个大字，微风吹动布幌，雨声淅沥。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS39
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Film noir: Two-speaker dialogue, shot cut, music'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Film noir
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Two-speaker dialogue, shot cut, music
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] A rainy 1940s detective office lit by one desk lamp. A tired detective in a fedora (S1) looks up as a woman in a red coat (S2) enters. S1 says: <d>[English] We''re closed. Unless you brought the truth.</d> [Shot 2] At 00:05.000, the camera cuts to a close-up of S2, who answers coolly: <d>[English] I brought something better.</d>
+
+
+    overall_soundscape: Rain on glass, a ticking clock, a door creak.
+
+
+    non_diegetic_music: Slow muted trumpet over soft brushed drums, sparse.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS40
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: '说书 (storyteller) / fox: Chinese dialogue lip-sync, music cue'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 说书 (storyteller) / fox
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Chinese dialogue lip-sync, music cue
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'integrated_multimodal_description: 手绘水彩古风2D动画。[Shot 1] 雨夜古镇茶馆，烛光昏黄，说书先生(S1)一拍醒木，朗声道：<d>[Chinese] 话说那青丘山上，有一只白狐。</d> 满堂茶客屏息。[Shot 2] At 00:06.000, 镜头切到窗外，雨中一只白狐静静回望。
+
+
+    overall_soundscape: Wooden clapper crack, rain on roof tiles, teacups clinking.
+
+
+    non_diegetic_music: Solo guqin, slow plucked notes, soft and sparse.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS04
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Nature: Non-painterly style'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Nature
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Non-painterly style
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A beautiful coastal beach in spring, waves lapping on sand, pixel art
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS05
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Abstract dance: Material plus dance motion'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Abstract dance
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Material plus dance motion
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: Origami dancers in white paper, 3D render, on white background, studio shot, dancing modern dance.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS06
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Whimsical animal: Animal doing a human action, instrument sound'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Whimsical animal
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Animal doing a human action, instrument sound
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 一只考拉熊在森林中弹奏钢琴。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS09
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Scene change: State change mid-clip'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Scene change
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: State change mid-clip
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A streetlight changes from off to on.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS10
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Fantasy: Objects behaving like people'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Fantasy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Objects behaving like people
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 椅子和桌子正在举行茶会，优雅地摆放着茶杯和糕点
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS11
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Creature: Hybrid creature design'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Creature
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Hybrid creature design
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A lion with the wings of an eagle, soaring through the sky with majestic ease.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS13
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Physics: Zero-gravity liquid'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Physics
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Zero-gravity liquid
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 在空间站中，一个装着茶的杯子逐渐倾斜，液体向各个方向漂浮
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS15
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Human: Hand-off between two people'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Human
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Hand-off between two people
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 一个人递给另一个人一杯水
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS16
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Architecture: Orbit shot, 3D stays consistent'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Architecture
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Orbit shot, 3D stays consistent
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 钟楼，相机环绕镜头
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS18
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Tomb adventure (盗墓): Multi-beat plot in 15 s'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Tomb adventure (盗墓)
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Multi-beat plot in 15 s
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 深山古墓中，队长老李举着火把带队深入，石壁上刻满龙纹。众人发现一具巨大的龙骨，火光映照下龙骨的眼窝忽然亮起幽光，队员惊恐后退，墓道深处传来低沉的龙吟。15秒，电影感，冷暖对比光。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS19
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Landscape: Long camera descent, many details'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Landscape
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Long camera descent, many details
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: Dawn over an endless lavender field rolling like waves in the wind. The camera starts high and glides slowly down past golden-rimmed blooms, a bee lifts off a flower, and the sun clears distant hills. Soft wind, distant birds.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS20
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Garden / camera: Compound camera move'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Garden / camera
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Compound camera move
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 花园，第一人称视角，斜向拍摄角度，配合空中滑轨的动态运镜
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS21
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Kitchen: Color tied to the right object'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Kitchen
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Color tied to the right object
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: In a bright kitchen, a red toaster pops up two golden slices of bread beside a white refrigerator. Static medium shot, soft morning light, the ping of the toaster.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS22
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Street: Direction of movement'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Street
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Direction of movement
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A cyclist pedals steadily from the right edge of frame to the left edge along a quiet tree-lined street. Locked-off wide shot, late afternoon, the chain ticking.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS24
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Kids / whimsy: Two subjects with two different actions, music sync'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Kids / whimsy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Two subjects with two different actions, music sync
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: In a sunny backyard, a teddy bear strums a small guitar while a kangaroo hops in time beside it. Medium shot, cheerful acoustic strumming.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS25
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Night city: Light scattering in fog'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Night city
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Light scattering in fog
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A car drives slowly down a country road at night through dense fog, headlight beams clearly visible as solid shafts of light. Side tracking shot, engine hum, crickets.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS26
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Macro: Rainbow sheen on bubbles'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Macro
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Rainbow sheen on bubbles
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 阳光下许多肥皂泡在空中缓缓飘动，泡膜上流动着彩虹色的干涉条纹，微距慢动作，远处孩子的笑声。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS28
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Object physics: Material tearing'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Object physics
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Material tearing
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A piece of duct tape is pulled apart, revealing its sticky residue on both sides.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS29
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Action: Flight path and impact'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Action
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Flight path and impact
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A knife spins through the air before embedding itself in a corkboard, leaving a visible mark.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS30
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Winter: Footstep sound in sync'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Winter
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Footstep sound in sync
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A lone figure in a heavy parka trudges through knee-deep snow across an open field, wind howling and snow swirling. Wide shot. Each step crunches and compresses, timed to the boots.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS31
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Creature: Roar and heavy footfalls'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Creature
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Roar and heavy footfalls
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A giant spined dinosaur pushes out of a misty jungle, its back sail trembling as it lets out a deafening roar. Low-angle shot. Echoing roar, ground-shaking footsteps on wet earth.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS32
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Human close-up: Lips and mouth'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Human close-up
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Lips and mouth
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: Extreme close-up of a woman drinking water from a glass, lips resting on the rim, throat moving as she swallows. Soft window light, quiet sips.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS34
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Food: Pull-out reveal shot'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Food
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Pull-out reveal shot
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 镜头从一锅翻滚的高汤表面缓缓拉远，露出热闹的后厨，厨师们来回穿梭，锅铲碰撞声、热油爆响声此起彼伏。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS35
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Underwater: Craft-style world'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Underwater
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Craft-style world
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A handcrafted papercraft coral reef, layered paper fish drifting past folded anemones that sway. Slow lateral dolly, soft studio light, muffled underwater bubbles.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: SS38
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Maker: Time-lapse with progression'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Maker
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Time-lapse with progression
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: Time-lapse of a 3D printer building a small dragon figure layer by layer, from an empty build plate to a finished, detailed model. Static close shot, steady printer whirr.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null

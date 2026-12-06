@@ -1,0 +1,60 @@
+# lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
+project:
+  id: jiuweihu4
+  title: "九尾狐 IV: 山海经 journey (为你而来 part 4)"
+  shelf: production   # production | inventory | parked (Projects menu; Done is worked out from the files)
+  format: music_video            # music_video | narrative_short | pov_short | explainer
+  modules: [music_video, historical, character_continuity]
+  platform: tiktok
+  aspect_ratio: "9:16"
+  resolution: [1080, 1920]
+  target_seconds: 85   # Grace, Nov 28: longer shots for the camera moves (was 30)
+  budget_cap_usd: 10.0
+  style: stylized-cinematic-mythic-realism                    # a folder in kb/craft/styles/, e.g. stylized-cinematic-mythic-realism
+  universe: shanhaijing                 # shared world across projects, e.g. shanhaijing (九尾狐, 九万字)
+  video_model: seedance_dreamina   # Grace, Nov 27: Seedance in Dreamina for part 4 (credits, not Atlas)
+  media_root: media          # where stills, clips and renders live (absolute or relative to this file)
+  created: 2026-11-27
+
+song:                            # music_video module only
+  title: "为你而来"
+  artist: ""
+  recording: ""                  # exact version used on the platform
+  rights_route: tiktok_official_sound   # tiktok_official_sound | licensed | cover | original
+  section_in: null               # seconds into the recording
+  section_out: null
+  guide_audio: null              # local temp guide track for editing only; never published
+
+# Eight phases (spec section 3.1). Each gate: open | done | waived (add a reason).
+gates:
+  intent: done        # audience, duration, budget, rights route
+  source: open        # song brief, lyric map, history vs legend, references
+  structure: open     # treatment chosen, beat map, hook, ending
+  continuity: open    # character, set and prop masters approved
+  plan: open          # shot ledger locked, joins planned, budget estimated
+  produce: done      # set in Studio 2026-11-30 | was: all keeper stills and clips logged
+  edit: done      # set in Studio 2026-11-30 | was: set in Studio 2026-11-30 | was: set in Studio 2026-11-30 | was: picture lock from edit.yaml, QC passed
+  release: done      # set in Studio 2026-11-30 | was: exported, posted, caption, disclosure
+  learn: open         # results logged, lessons promoted
+
+open_questions: []     # anything Grace must decide; blocks the next phase while not empty
+
+masters:               # same official masters as part 3
+  - {id: girl, kind: character, file: masters/girl-turnaround-16x9.png, approved: true}
+  - {id: fox, kind: character, file: masters/fox-turnaround-16x9.png, approved: true}
+  - {id: man, kind: character, file: masters/man-upper-body-turnaround-16x9.png, approved: true}
+  - {id: man_full, kind: character, file: masters/man-full-body-turnaround-16x9.png, approved: true}
+  - {id: riverbank, kind: set, file: masters/location-riverbank-ref.png, approved: true}
+  - {id: couple, kind: character, file: masters/couple-scale-master-9x16.png, approved: true}
+  - {id: yaoshui_dawn, kind: set, file: media/stills/S01_end_gpt1.png, approved: true}   # Grace, Nov 28: S01's approved end still as the place and light reference for S02 (same water, lotus path, sun)
+  - {id: phoenix, kind: character, file: masters/phoenix-turnaround-16x9.png, approved: true}   # Grace, Nov 27: the summoned beast; made alone as a master first (QIONGQI lesson)
+
+sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
+  - id: seq-01
+    shots: []
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+
+notes: ""
+notes: "Created 2026-11-27 (Nov 26 evening). Direction from Grace: more 仙气灵灵 vibes, the two travelling through the 山海经 landscape, with special effects that show what they can do with their powers. Same song 为你而来 (TikTok sound, added at posting), Style B, 9:16, about 30 s, $10 cap, Seedance 2.0 in Dreamina (decided Nov 27). This is the series finale."

@@ -1,0 +1,9 @@
+date,shot,type,tool,model,prompt_ref,cost_usd,credits,keeper,failure_reasons,file,version
+2026-11-23,W01,video,eigen,eigen_h3 720p 15s,jobs.jsonl 55695d7f332b9ee7,0.0,,yes,,W01_v1_eigen_h3.mp4,
+2026-11-23,W02,video,eigen,eigen_h3 720p 15s,jobs.jsonl bcd6c2b7f57937cf,0.0,,,,W02_v1_eigen_h3.mp4,
+2026-11-23,W03,video,eigen,eigen_h3 720p 15s,jobs.jsonl e232b9fbf69d0ef6,0.0,,,,W03_v1_eigen_h3.mp4,
+2026-11-23,W04,video,eigen,eigen_h3 720p 15s,jobs.jsonl b1ec5e26404dcaf4,0.0,,no,"makes no sense, the row of birds fly horizontally into a hole that's way too small",W04_v1_eigen_h3.mp4,
+2026-11-23,W05,video,eigen,eigen_h3 720p 15s,jobs.jsonl a8b9bcbf5782b99f,0.0,,yes,,W05_v1_eigen_h3.mp4,
+2026-11-23,W06,video,eigen,eigen_h3 720p 15s,jobs.jsonl 717337f022590ca4,0.0,,,,W06_v1_eigen_h3.mp4,
+2026-11-23,W07,video,eigen,eigen_h3 720p 15s,jobs.jsonl e9a46848ab0c1797,0.0,,,,W07_v1_eigen_h3.mp4,
+2026-11-23,W02,video,eigen,eigen_h3_pro 720p 15s,jobs.jsonl 5d04bd444521bb99,0.0,,,,W02_v2_eigen_h3_pro.mp4,

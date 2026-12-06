@@ -1,0 +1,28 @@
+ 0.00- 0.50  S06_v1   0.60-1.40 x1.6  hook 1: killers leap in
+ 0.50- 1.00  S04_v3   2.30-2.80 x1.0  hook 2: first clash, sparks
+ 1.00- 1.50  S08b_v1  1.50-2.00 x1.0  hook 3: his strike
+ 1.50- 2.00  S05_v1   4.60-5.10 x1.0  hook 4: blades lock
+ 2.00- 2.50  S08b_v1  4.80-5.30 x1.0  hook 5: diving killer cut down, sparks
+ 2.50- 3.00  S09_v1   1.30-1.80 x1.0  hook 6: the sweep arc
+ 3.00- 4.50  S02_v1   0.00-1.50 x1.0  he walks in (calm after the hook)
+ 4.50- 5.90  S03_v1   2.00-3.40 x1.0  the draw
+ 5.90- 7.90  S04_v3   1.90-3.90 x1.0  lunge and clash
+ 7.90- 9.31  S04_v3   4.40-6.80 x1.7  he breaks off, she chases
+ 9.31-10.11  S04_v2   5.60-6.80 x1.5  chase from above
+10.11-11.80  S05_v1   1.20-3.40 x1.3  exchange in the grove
+11.80-12.60  S05_v1   4.70-5.50 x1.0  blades lock
+12.60-13.79  S06_v1   0.50-2.40 x1.6  killers drop
+13.79-14.49  S06b_v1  1.40-2.10 x1.0  the look
+14.49-15.49  S08_v1   0.50-1.70 x1.2  killers close in
+15.49-17.28  S07_v1   0.30-2.80 x1.4  they turn back to back
+17.28-23.38  S08b_v1  0.40-6.50 x1.0  crowd fight (Grace: looks great)
+23.38-24.73  S08b_v1  8.00-9.35 x1.0  overhead ring
+24.73-25.33  S08b_v1  11.00-11.60 x1.0  they face the crowd
+25.33-25.83  S08b_v1  12.00-12.50 x1.0  blades crossed
+25.83-26.43  S09_v3   1.00-1.60 x1.0  killers cut down
+26.43-28.23  S08b_v1  12.50-14.30 x1.0  regroup back to back on the dip
+28.23-29.78  S08_v1   2.45-4.00 x1.0  the last wave closes in
+29.78-31.98  S09_v1   0.00-2.20 x1.0  the sweep: one arc, killers thrown (the spin after it is cut, Grace)
+31.98-33.48  S09_v2   2.20-3.70 x1.0  match on the killers in the air: the bamboo falls on the last hits
+33.48-36.83  S10_v1   1.50-4.85 x1.0  they stand among the fallen as the music fades
+total 36.83 s, song from 0.0 s

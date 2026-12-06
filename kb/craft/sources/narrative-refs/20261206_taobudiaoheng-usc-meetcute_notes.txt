@@ -1,0 +1,15 @@
+@桃不掉衡 (Douyin, Nov 2; 6.9万 likes, 4,484 saves). 周以衡 杉矶篇, USC meet-cute
+Length 56.8 s; 21 shots; median 2.31 s; under 1 s: 0; tempo 129; cuts on beat 6/20 (chance 43%)
+Cuts (s): 1.7, 7.6, 10.4, 11.8, 15.4, 18.1, 20.3, 22.3, 24.6, 26.3, 31.0, 32.5, 34.1, 36.3, 40.1, 41.7, 46.0, 48.4, 52.1, 55.7
+
+Lines (ASR, checked against burned-in subtitles):
+   2.0-  7.1  You made it already that was quick the flight was fast apparently someone else couldn't wait to meet you
+   8.8- 15.2  Hey, Keo, Keo, this is Joe you guys have sort of met before
+  16.3- 18.3  Please tell me you forgot about the wine. I
+  19.3- 22.8  Remember the suit the suit survived didn't it barely
+  24.1- 34.2  Julian can you check the final project order give me a sec? I'll leave you guys to it. So I guess we're actually meeting now I
+  35.2- 37.2  Guess we are
+  37.5- 39.8  Julian said you were only free today
+  41.0- 45.8  Yeah, so
+  46.7- 51.5  Am I special or just lucky?
+  51.9- 56.8  Do I have to pick?

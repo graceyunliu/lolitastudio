@@ -1,0 +1,3 @@
+# Authored group prompts carry their own coherent look paragraph; no second style voice is concatenated.
+video_suffix: ""
+prompts: {}

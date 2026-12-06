@@ -1,0 +1,106 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  T01:
+    status: motion_ready
+  T04:
+    status: motion_ready
+  T07:
+    status: motion_ready
+  T08:
+    status: motion_ready
+  T09:
+    status: motion_ready
+  D06:
+    status: keeper
+    reviewed: '2026-11-23T06:52:00'
+    keeper_clip: D06_v1_eigen_h3.mp4
+  D08:
+    status: keeper
+    reviewed: '2026-11-23T06:52:00'
+    keeper_clip: D08_v1_eigen_h3.mp4
+  D09:
+    status: keeper
+    reviewed: '2026-11-23T07:09:00'
+    keeper_clip: D09_v1_eigen_h3.mp4
+  D10:
+    status: keeper
+    reviewed: '2026-11-23T07:09:00'
+    keeper_clip: D10_v1_eigen_h3.mp4
+  D11:
+    status: keeper
+    reviewed: '2026-11-23T07:09:00'
+    keeper_clip: D11_v1_eigen_h3.mp4
+  D12:
+    status: keeper
+    reviewed: '2026-11-23T07:09:00'
+    keeper_clip: D12_v1_eigen_h3.mp4
+  X08:
+    status: motion_ready
+  X10:
+    status: motion_ready
+  N01:
+    status: keeper
+    reviewed: '2026-11-23T07:37:00'
+    keeper_clip: N01_v1_eigen_h3.mp4
+  N06:
+    status: keeper
+    reviewed: '2026-11-23T07:37:00'
+    keeper_clip: N06_v1_eigen_h3.mp4
+  N07:
+    status: keeper
+    reviewed: '2026-11-23T07:37:00'
+    keeper_clip: N07_v1_eigen_h3.mp4
+  N08:
+    status: keeper
+    reviewed: '2026-11-23T07:37:00'
+    keeper_clip: N08_v1_eigen_h3.mp4
+  K01:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  K02:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  K03:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  K04:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  K05:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  K06:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  K07:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  K08:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  K09:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  K10:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'

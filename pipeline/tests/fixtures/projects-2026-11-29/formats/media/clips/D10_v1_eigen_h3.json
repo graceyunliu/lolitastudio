@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, a pale celadon, indigo and white palette, delicate glowing highlights. A wide shot of a tiled rooftop at night under a huge full moon, a lantern-lit town far below. A tall, elegant man of twenty-six with refined handsome features, a clean-shaven face and long black hair in a high ponytail held by a gold cuff, wearing deep indigo robes with gold embroidery at the collar lounges on the roof ridge with a small wine jar. A slender, strikingly beautiful man of twenty-five with fine delicate features, fair skin, a clean-shaven face and waist-length loose black hair held by a small silver crown and a jade hairpin, wearing layered pale celadon-green robes with wide sleeves sits beside him with a straight back, hands on his knees, looking at the moon. [Shot 2] At 00:05.000, the camera cuts to a close two-shot. The same elegant man in indigo robes with the gold hair cuff holds the wine jar out with a hopeful smile. The same beautiful man in pale celadon robes with the silver crown looks at the jar, then away, expression stern. The same elegant man in indigo robes with the gold hair cuff sighs and turns to look at the moon. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same beautiful man in pale celadon robes with the silver crown quietly taking the jar while the other is not looking and drinking one small sip, his cheeks turning pink. He (S1) says in a calm, cool, quiet young man's voice: <d>[Chinese] 只此一次。</d>\n\noverall_soundscape: Night wind over roof tiles, crickets, wine sloshing in a clay jar.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

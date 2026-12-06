@@ -1,0 +1,114 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  E1a1:
+    status: keeper
+    keeper_clip: E1a1_v1_eigen_h3.mp4
+    reviewed: '2026-11-24T18:16:48'
+  E1a2:
+    status: keeper
+    keeper_clip: E1a2_v1_eigen_h3.mp4
+    reviewed: '2026-11-24T18:17:52'
+  E1a3:
+    status: motion_ready
+  E1a4:
+    status: motion_ready
+  E1b1:
+    status: motion_ready
+  E1b2:
+    status: keeper
+    keeper_clip: E1b2_v1_eigen_h3.mp4
+    reviewed: '2026-11-24T18:20:26'
+  E1b3:
+    status: motion_ready
+  E1b4:
+    status: motion_ready
+  E1c1:
+    status: motion_ready
+  E1c2:
+    status: keeper
+    keeper_clip: E1c2_v1_eigen_h3.mp4
+    reviewed: '2026-11-24T18:21:22'
+  E1c3:
+    status: motion_ready
+  E1c4:
+    status: motion_ready
+  E1d1:
+    status: keeper
+    keeper_clip: E1d1_v1_eigen_h3.mp4
+    reviewed: '2026-11-24T18:22:18'
+  E1d2:
+    status: motion_ready
+  E1d3:
+    status: motion_ready
+  E1d4:
+    status: motion_ready
+  C01:
+    status: motion_ready
+  C02:
+    status: motion_ready
+  C03:
+    status: motion_ready
+  C04:
+    status: motion_ready
+  C05:
+    status: motion_ready
+  C06:
+    status: motion_ready
+  C07:
+    status: motion_ready
+  C08:
+    status: motion_ready
+  C09:
+    status: motion_ready
+  C10:
+    status: motion_ready
+  C11:
+    status: motion_ready
+  C12:
+    status: motion_ready
+  C13:
+    status: motion_ready
+  C14:
+    status: motion_ready
+  C15:
+    status: motion_ready
+  C16:
+    status: keeper
+    keeper_clip: C16_v1_eigen_h3.mp4
+    reviewed: '2026-11-24T18:25:43'
+  C17:
+    status: motion_ready
+  C18:
+    status: keeper
+    keeper_clip: C18_v1_eigen_h3.mp4
+    reviewed: '2026-11-24T18:26:01'
+  C19:
+    status: motion_ready
+  C20:
+    status: motion_ready
+  V01:
+    status: motion_ready
+  V02:
+    status: motion_ready
+  V03:
+    status: motion_ready
+  V04:
+    status: motion_ready
+  V05:
+    status: motion_ready
+  V06:
+    status: motion_ready
+  V07:
+    status: motion_ready
+  V08:
+    status: motion_ready
+  V09:
+    status: motion_ready
+  V10:
+    status: keeper
+    keeper_clip: V10_v1_eigen_h3.mp4
+    reviewed: '2026-11-24T18:26:27'
+  V11:
+    status: motion_ready
+  V12:
+    status: motion_ready

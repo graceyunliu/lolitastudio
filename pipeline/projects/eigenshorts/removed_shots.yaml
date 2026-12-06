@@ -1,0 +1,216 @@
+# removed in Studio 2026-11-22T05:34:20
+- id: H01
+  sequence: seq-01
+  time: [0, 6]
+  beat: "杭州 · 打树花"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "手上非遗"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "打树花"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "竖版纪实风格的夜景影片，中国北方一座古城的青砖城墙下。第一秒即是画面：远处一个戴宽檐帽的匠人背影剪影，把一勺烧得通红的铁水用力泼向高高的城墙，铁水撞上砖面，炸开成漫天金色的火花，像一棵发光的大树，又像金雨缓缓落下。固定低机位，极缓慢地向前推近，慢动作，无剪辑，不要开场全景。火星落在潮湿的石板地上，映出点点倒影，冷空气里有薄薄的白烟。火花的物理运动真实，不出现人脸和文字。音效：一声沉闷的泼击，火星落地的嘶嘶声，远处人群低低的惊叹；无对白。"
+  video_look: ""
+  review_note: "系列：手上非遗。出处：河北蔚县打树花。英文钩子：\"They throw molten iron at a wall. On purpose.\" 落款：打树花 Dashuhua, Yu County, Hebei."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+# removed in Studio 2026-11-22T00:35:41
+- id: S02
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Qiongqi on the fire escape"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "mythic beast in modern America"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Qiongqi on the fire escape"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical cinematic night scene behind a New York brownstone in steady rain. A huge mythical beast the size of a van, with a tiger's face, pale grey-white fur, long backward-curving horns, a bull's heavy body and vast folded feathered wings, lies curled around a black iron fire escape like a house cat, its tail hanging down and swaying. Make one slow, continuous push-in from the alley below up toward its face. Beside it a warm yellow window slides open and a small hand holds a red umbrella out over its head; it opens one crimson eye, then closes it again. Rain runs off its fur; wet brick and iron stay detailed. Believable weight, calm movement, moody restrained colors. Sound: rain on iron, distant traffic, a deep slow purr; no speech or narration."
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"my neighbor's cat is acting weird again\" | Tests: the protector-beast lane in a US setting"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+# removed in Studio 2026-11-22T00:41:04
+- id: S03
+  sequence: seq-01
+  time: [0, 6]
+  beat: "Bifang takes the subway"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "mythic beast in modern America"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Bifang takes the subway"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical cinematic scene on an almost empty New York subway platform late at night. A tall crane-like bird as high as a person, standing on a single leg, with dark teal feathers, a white beak and small blue-green flames along the edges of its wings, hops calmly out of the open train doors, shakes a few sparks from its wings and hops along the platform past a tired commuter in a grey hoodie who never looks up from a phone. Hold one static eye-level shot. Cool fluorescent light reflects on white tiles and the yellow safety line; the flames cast a soft moving glow on the floor. Grounded movement, natural colors, deadpan and calm. Sound: a door chime, the hum of the lights, soft hops on tile, a faint crackle of flame; no speech or narration."
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"nobody on the Q train even looked up\" | Tests: deadpan surreal, short enough to loop"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+# removed in Studio 2026-11-22T00:41:09
+- id: Z02
+  sequence: seq-01
+  time: [0, 9]
+  beat: "中文 · 穷奇趴在消防梯上"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Chinese version of S02"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "穷奇趴在消防梯上"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "风格化 3D 动画电影，竖版 9:16：手绘质感、可见笔触，浓郁情绪化光影，高级动画剧集质感。深夜，雨势稳定，纽约褐石公寓楼背面：一道黑色铁质消防梯，湿红砖墙，一扇暖黄光的窗，远处霓虹模糊。穷奇（山海经四凶之一）：一只厢车大小的巨兽，虎面，灰白毛发，赤红双目，向后弯的长角，牛身，宽大羽翼紧收，周身笼着一层淡红雾气。\n音效：雨打铁皮、远处车流、一声低沉缓慢的呼噜、窗户滑开的轻响。无配乐。\n直接从镜头一开始。不要建立镜头。\n镜头一，0 至 5 秒，从巷子低角度仰拍，固定机位：穷奇像家猫一样蜷在消防梯上，体型远超梯子，尾巴垂下轻晃，雨水顺着毛往下淌。\n镜头二，5 至 10 秒，切至脸部特写，固定机位：旁边的窗被推开，一只纤小的女子手掌伸出一把红伞罩在它头顶。它睁开一只赤红眼，看了一眼伞，又合上眼，呼噜声更响。"
+  video_look: ""
+  review_note: "Chinese version of S02, for the Chinese vs English comparison. 分组：神兽在现代美国。钩子文字：\"我邻居家的猫又不对劲了\"。测试点：守护神兽路线在美式场景里的表现。"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+# removed in Studio 2026-11-22T00:41:16
+- id: Z03
+  sequence: seq-01
+  time: [0, 6]
+  beat: "中文 · 毕方乘地铁"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Chinese version of S03"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "毕方乘地铁"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "风格化 3D 动画电影，竖版 9:16：手绘质感，比例略夸张，冷调荧光灯光。深夜，几乎无人的纽约地铁站台：白色瓷砖、黄色安全线、闪烁的灯管，一列车停着车门敞开。\n毕方（山海经独足火鸟）：一只一人多高的鹤形鸟，单足而立，墨绿青羽，白色喙，翼缘跳动着一簇簇青蓝色小火焰。\n一位疲惫的通勤者站在右侧，灰色卫衣、头戴耳机，低头看手机，自始至终未抬头。\n音效：车门提示音、灯管嗡鸣、瓷砖上的轻跳声、火焰的细微噼啪。无配乐。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 7 秒，平视，无剪辑：毕方以独足跳出车门，抖落几星青蓝火花，转头对镜头望了一瞬，随后平稳地从通勤者身前跳过，从画面左侧出画。"
+  video_look: ""
+  review_note: "Chinese version of S03, for the Chinese vs English comparison. 分组：神兽在现代美国。钩子文字：\"Q 线车上竟无一人抬头\"。测试点：冷脸荒诞风，短到可以无限循环。"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+# removed in Studio 2026-11-22T00:49:11
+- id: B06
+  sequence: seq-01
+  time: [0, 6]
+  beat: "NYC · Bifang on the stove"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Beasts of New York, No. 6"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Bifang on the stove"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical cinematic scene in a small dim apartment kitchen at night. A tall crane-like bird with dark teal feathers, a white beak and a single leg stands balanced on top of a plain white gas stove. It slowly opens its wings, and small blue-green flames flicker along the edges of the feathers, lighting the room. Hold one static shot at eye level with a very slight push-in. The flame light dances on the tiled wall, a steel kettle and the dark window; the feathers stay crisp and detailed. No people, no readable text. Grounded movement, calm and deadpan. Single continuous take, no cuts, no establishing shot. Sound: a smoke alarm beeping steadily, a soft crackle of flame, a faint rustle of feathers; no speech or narration."
+  video_look: ""
+  review_note: "Hook: \"The smoke alarm was right this time.\" Caption fact: Bifang has one leg and appears before unexplained fires."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+# removed in Studio 2026-11-22T00:49:17
+- id: B05
+  sequence: seq-01
+  time: [0, 9]
+  beat: "NYC · Qiongqi downtown"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Beasts of New York, No. 5"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Qiongqi downtown"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical naturalistic wildlife film at dawn in an empty canyon of tall stone office buildings. A huge mythical beast with a tiger's face, pale grey-white fur, long backward-curving horns, a heavy four-legged body and vast feathered wings folded along its back lies asleep across a wide flight of stone steps, its sides rising and falling slowly, one ear flicking. Keep the camera low with a gentle forward drift toward it. The first sunlight slides down the building fronts; steam rises from a grate nearby; the stone is damp and detailed. No people, no signs or readable text. Realistic anatomy, heavy grounded movement, cool muted colors. Single continuous take, no cuts, no establishing shot. Sound: slow deep breathing, a low purr, distant city hum, one pigeon taking off; no speech or narration."
+  video_look: ""
+  review_note: "Hook: \"He only eats honest people. Wall Street's fine.\" Caption fact: Qiongqi devours the righteous and brings gifts to the wicked."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+# removed in Studio 2026-11-22T00:51:14
+- id: S07
+  sequence: seq-01
+  time: [0, 9]
+  beat: "The carp becomes a dragon"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "transformation"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The carp becomes a dragon"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical animated Chinese ink-wash painting on cream rice paper. A black ink carp circles in a pool at the foot of a tall painted waterfall, flicks its tail and swims hard up the falling water; near the top it leaps clear, and in mid-air its body stretches into a long ink dragon with gold eyes and gold whiskers that coils once and flies up out of the frame. Make one slow, continuous upward tilt following the fish. Ink bleeds softly at the edges, brush strokes stay visible, and a drift of ink mist is left on the empty paper. Fluid, graceful movement, black ink with a few touches of gold, generous empty space. Sound: flowing water, a splash, soft paper rustle, a deep distant rumble; no speech or narration."
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"the carp that climbs the waterfall becomes a dragon 鲤鱼跃龙门\" | Tests: a culture fact carried by one satisfying change, in ink"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null

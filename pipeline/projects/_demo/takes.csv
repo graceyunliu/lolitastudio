@@ -1,0 +1,4 @@
+date,shot,type,tool,model,prompt_ref,cost_usd,credits,keeper,failure_reasons,file,version
+2026-11-13,nuba_portrait,still,chatgpt-desktop,chatgpt image (Plus),ingested from inbox (ChatGPT Image Nov 13.png),0,,candidate,,nuba_portrait_gpt1.png,
+2026-11-13,nuba_portrait,still,chatgpt-desktop,chatgpt image (Plus),ingested from inbox (IMG_2231.jpg),0,,candidate,,nuba_portrait_gpt2.jpg,
+2026-11-13,S01,still,chatgpt-desktop,chatgpt image (Plus),ingested from inbox (chatgpt_test.png),0,,yes,,S01_gpt1.png,

@@ -1,0 +1,231 @@
+shots:
+- id: D05
+  sequence: focus2
+  time:
+  - 0
+  - 14
+  beat: D05 耽美 东方美学 · 梨花 petal in his hair, photoreal 仙侠 (别动。)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Chinese xianxia fantasy costume drama cinematography with an ethereal classical Chinese aesthetic: 85mm lens, very shallow depth of field, soft diffusion, slow motion, pale moonlight and drifting mist, a palette of white, ink black and pale jade green. A wide shot of a pear tree in full white blossom beside a still pond at night, petals falling slowly. A slender, strikingly beautiful man of twenty-five with fine delicate features, fair jade-like skin, a clean-shaven face and waist-length loose black hair half tied with a white silk ribbon, wearing layered flowing white robes with wide sleeves stands under the tree looking at the moon. A tall, elegant man of twenty-six with refined handsome features, a clean-shaven face and long black hair in a high ponytail tied with a red ribbon, wearing flowing black robes with dark red lining walks up quietly behind him. [Shot 2] At 00:05.000, the camera cuts to a close two-shot in profile. The same elegant man in black robes with the red hair ribbon raises one hand toward the other man''s hair, where a white petal has landed. The same elegant man in black robes with the red hair ribbon (S1) says in a low, soft voice: <d>[Chinese] 别动。</d> He lifts the petal away very slowly, his fingers not quite touching the hair. [Shot 3] At 00:10.000, the camera cuts to an extreme close-up of the same beautiful man in white robes with the white hair ribbon, eyes lowered, long lashes, the tips of his ears turning faintly pink; a petal drifts past his cheek. He does not look up.
+
+
+    overall_soundscape: A night breeze, petals and silk sleeves rustling, a single drop of water on the pond, one held breath.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test round 2 (Grace: the first 耽美 was too masculine, not 东方美学; time travel had modern objects; try the TikTok demand signals). Seed 101, sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: D06
+  sequence: focus2
+  time:
+  - 0
+  - 14
+  beat: D06 耽美 东方美学 · 国漫 2D donghua look (师兄，你耳朵红了。)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, pale celadon and white palette, delicate glowing highlights. A medium shot of a bamboo pavilion in morning mist. A slender, strikingly beautiful man of twenty-five with fine delicate features, fair jade-like skin, a clean-shaven face and waist-length loose black hair half tied with a white silk ribbon, wearing layered flowing white robes with wide sleeves sits upright reading a bamboo scroll. A tall, elegant man of twenty-six with refined handsome features, a clean-shaven face and long black hair in a high ponytail tied with a red ribbon, wearing flowing black robes with dark red lining leans on the railing beside him, chin in hand, watching him with a lazy smile. [Shot 2] At 00:05.000, the camera cuts to a close-up of the same elegant man in black robes with the red hair ribbon leaning in closer, eyes bright with mischief. He (S1) says in a light, teasing young man''s voice: <d>[Chinese] 师兄，你耳朵红了。</d> [Shot 3] At 00:10.000, the camera cuts to a close-up of the same beautiful man in white robes with the white hair ribbon, face perfectly calm, ears bright red, slowly raising the scroll to hide his face. Bamboo leaves drift down.
+
+
+    overall_soundscape: Bamboo rustling, a distant bird, a scroll creaking as it is raised.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test round 2 (Grace: the first 耽美 was too masculine, not 东方美学; time travel had modern objects; try the TikTok demand signals). Seed 101, sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: D07
+  sequence: focus2
+  time:
+  - 0
+  - 14
+  beat: D07 耽美 东方美学 · one umbrella in the rain (你淋湿了 / 无妨)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Chinese xianxia fantasy costume drama cinematography with an ethereal classical Chinese aesthetic: 85mm lens, very shallow depth of field, soft diffusion, slow motion, pale moonlight and drifting mist, a palette of white, ink black and pale jade green. Night rain on a long stone bridge with misty willows. A wide shot of a slender, strikingly beautiful man of twenty-five with fine delicate features, fair jade-like skin, a clean-shaven face and waist-length loose black hair half tied with a white silk ribbon, wearing layered flowing white robes with wide sleeves walking alone in the rain without an umbrella, robes wet. A tall, elegant man of twenty-six with refined handsome features, a clean-shaven face and long black hair in a high ponytail tied with a red ribbon, wearing flowing black robes with dark red lining hurries up behind him holding a pale oil-paper umbrella. [Shot 2] At 00:05.000, the camera cuts to a medium two-shot from the front. The same elegant man in black robes with the red hair ribbon holds the umbrella entirely over the man in white, so that his own shoulder and black sleeve are in the rain. They walk slowly side by side without looking at each other. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same beautiful man in white robes with the white hair ribbon glancing sideways at the other man''s soaked shoulder. He (S1) says in a soft, clear, quiet voice: <d>[Chinese] 你淋湿了。</d> The same elegant man in black robes with the red hair ribbon (S2) answers in a low warm voice, eyes forward, smiling slightly: <d>[Chinese] 无妨。</d>
+
+
+    overall_soundscape: Steady rain on stone and on oiled paper, slow footsteps in shallow water.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test round 2 (Grace: the first 耽美 was too masculine, not 东方美学; time travel had modern objects; try the TikTok demand signals). Seed 101, sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: D08
+  sequence: focus2
+  time:
+  - 0
+  - 14
+  beat: D08 耽美 东方美学 · 工笔 ink illustration, asleep at the desk (又不好好睡。)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Animated Chinese gongbi ink painting on silk: fine brush linework, flat soft mineral colours, pale ochre silk texture, very gentle motion. A medium shot of a quiet study at night with a round moon window. A slender, strikingly beautiful man of twenty-five with fine delicate features, fair jade-like skin, a clean-shaven face and waist-length loose black hair half tied with a white silk ribbon, wearing layered flowing white robes with wide sleeves has fallen asleep at a low desk over an open book, his cheek on his sleeve, loose hair spilling over the desk. An oil lamp glows. [Shot 2] At 00:05.000, the camera cuts to a medium shot as a tall, elegant man of twenty-six with refined handsome features, a clean-shaven face and long black hair in a high ponytail tied with a red ribbon, wearing flowing black robes with dark red lining steps in silently, takes off his own black outer robe and lays it over the sleeping man''s shoulders with great care. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same elegant man in black robes with the red hair ribbon crouched beside the desk, looking at the sleeping face, his expression unguarded and tender. He (S1) whispers very quietly: <d>[Chinese] 又不好好睡。</d> He lowers the lamp wick and the light dims.
+
+
+    overall_soundscape: Night insects, cloth settling softly, slow sleeping breaths.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test round 2 (Grace: the first 耽美 was too masculine, not 东方美学; time travel had modern objects; try the TikTok demand signals). Seed 101, sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: X05
+  sequence: focus2
+  time:
+  - 0
+  - 14
+  beat: X05 时间旅行 v2 · Song night market, strict period (no modern objects)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Photorealistic historical reconstruction filmed as a handheld first-person walk, 24mm lens, warm paper-lantern and oil-lamp light at night. Walking into a night market street in the Northern Song capital. Everything is handmade and period-correct: wood, bamboo, ceramic, paper, cloth and oil lamps only. Bare-faced men in round-collared robes and black cloth head wraps and women with high buns walk past wooden stalls under cloth awnings; steam rises from bamboo steamers. A woman narrator (S1) with a dry, friendly American voice says in an off-screen voiceover: <d>[English] Fifteen seconds in a Song dynasty night market.</d> [Shot 2] At 00:05.000, the camera cuts to a close-up of a wooden stall counter: a stack of bamboo steamers with white buns, lamb skewers on a clay charcoal brazier, celadon bowls of sweet soup with crushed ice. The narrator (S1) says: <d>[English] Lamb, buns, iced sweets. Open past midnight.</d> [Shot 3] At 00:10.000, the camera cuts to a close-up of a pale celadon bowl of noodles in clear broth with green scallions, wooden chopsticks beside it. The narrator (S1) says: <d>[English] No chili yet. That''s five hundred years away.</d>
+
+
+    overall_soundscape: Crowd murmur, vendors calling in Chinese, sizzling, wooden clappers, bowls clinking.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test round 2 (Grace: the first 耽美 was too masculine, not 东方美学; time travel had modern objects; try the TikTok demand signals). Seed 101, sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: X06
+  sequence: focus2
+  time:
+  - 0
+  - 14
+  beat: X06 时间旅行 · 15 seconds in a Tang dynasty makeup routine (花钿, 斜红, 面靥)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Photorealistic historical reconstruction, macro beauty cinematography, soft window daylight, shallow depth of field. Everything is handmade and period-correct: wood, bamboo, ceramic, paper, cloth and oil lamps only. A close-up of a round polished bronze mirror on a lacquer stand, reflecting the face of a Tang dynasty court lady in her twenties with a full round face, her hair in a tall looped bun. A woman narrator (S1) with a dry, friendly American voice says in an off-screen voiceover: <d>[English] Fifteen seconds in a Tang dynasty makeup routine.</d> [Shot 2] At 00:04.000, the camera cuts to an extreme close-up of her forehead as her fingertip presses a small red flower-shaped decal between her short, wide, dark green-black eyebrows. The narrator (S1) says: <d>[English] The forehead flower is called a huadian.</d> [Shot 3] At 00:08.000, the camera cuts to an extreme close-up of a fine brush painting a red crescent mark beside her eye at the temple, over heavy white face powder and round rosy cheeks. The narrator (S1) says: <d>[English] The red crescents by the eyes started as a bruise that became a trend.</d> [Shot 4] At 00:12.000, the camera cuts to a close-up of her finished face: tiny red dots at the corners of her small red lips. She smiles at the mirror.
+
+
+    overall_soundscape: A quiet chamber, small ceramic lids clinking, a brush on skin, silk rustling, birds outside.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test round 2 (Grace: the first 耽美 was too masculine, not 东方美学; time travel had modern objects; try the TikTok demand signals). Seed 101, sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: X07
+  sequence: focus2
+  time:
+  - 0
+  - 14
+  beat: 'X07 时间旅行 · 15 seconds in a Song scholar''s teahouse: whisked tea (点茶)'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Photorealistic historical reconstruction, macro food cinematography, soft daylight through a paper lattice window, shallow depth of field. Everything is handmade and period-correct: wood, bamboo, ceramic, paper, cloth and oil lamps only. A close-up of a dark glazed tea bowl on a wooden table as a hand in a Song dynasty sleeve pours hot water from a slender ewer onto fine green tea powder. A woman narrator (S1) with a dry, friendly American voice says in an off-screen voiceover: <d>[English] Fifteen seconds in a Song dynasty teahouse.</d> [Shot 2] At 00:05.000, the camera cuts to an extreme close-up of a bamboo whisk beating the tea fast into thick pale green foam that climbs the dark bowl. The narrator (S1) says: <d>[English] They whisked powdered tea into foam. Sound familiar?</d> [Shot 3] At 00:10.000, the camera cuts to a close-up of two bowls of white foam side by side as two scholars lean in to compare them. The narrator (S1) says: <d>[English] Then they competed over whose foam lasted longer. Matcha is the cover version.</d>
+
+
+    overall_soundscape: Water pouring, a fast soft bamboo whisking, a quiet teahouse murmur.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test round 2 (Grace: the first 耽美 was too masculine, not 东方美学; time travel had modern objects; try the TikTok demand signals). Seed 101, sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: S01
+  sequence: focus2
+  time:
+  - 0
+  - 14
+  beat: 'S01 需求信号 · besties reincarnated: fake rivalry, English as the secret code, ML says 有意思'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Photorealistic, shot like a glossy Chinese palace drama: 50mm lens, bright banquet hall, warm gold light. A medium shot of two young court ladies in their twenties facing each other across a banquet table, one in crimson robes with a gold phoenix hairpin, one in pale blue robes with a jade hairpin, glaring at each other. The lady in crimson (S1) says loudly in a cold, haughty voice: <d>[Chinese] 妹妹今日这身，真是别致。</d> [Shot 2] At 00:05.000, the camera cuts to a tight two-shot as both ladies turn away and hide their faces behind one round silk fan, heads together, shaking with silent laughter. The lady in pale blue (S2) whispers in a casual young American voice: <d>[English] Girl, I cannot keep a straight face.</d> The lady in crimson (S1) whispers back in a casual young American voice: <d>[English] Hold it together. He''s watching.</d> [Shot 3] At 00:10.000, the camera cuts to a close-up of a handsome young prince in black and gold robes at the high table, watching them over his wine cup with narrowed eyes. He (S3) says slowly in a deep voice: <d>[Chinese] 有意思。</d>
+
+
+    overall_soundscape: Banquet murmur, silk rustling, a muffled snort of laughter, a wine cup set down.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test round 2 (Grace: the first 耽美 was too masculine, not 东方美学; time travel had modern objects; try the TikTok demand signals). Seed 101, sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: S02
+  sequence: focus2
+  time:
+  - 0
+  - 14
+  beat: 'S02 需求信号 · cold palace: the emperor pardons her, she has chickens now'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Photorealistic, shot like a Chinese palace drama crossed with a mockumentary: handheld camera, natural daylight. A wide shot of a run-down palace courtyard turned into a thriving vegetable garden with bean trellises and a few hens. A young woman in her twenties in plain faded robes with a simple wooden hairpin lies in a bamboo chair shelling peas, completely at ease. A young emperor in a bright yellow dragon robe stands stiffly at the gate with two eunuchs. The emperor (S1) announces in a grand voice: <d>[Chinese] 朕准你回宫。</d> [Shot 2] At 00:06.000, the camera cuts with a quick zoom to a close-up of the same woman in faded robes. She does not get up. She looks straight into the camera, deadpan. She (S2) says in a dry, casual young American voice: <d>[English] He''s letting me come back.</d> She pops a pea into her mouth. [Shot 3] At 00:10.000, the camera cuts to a medium shot as she turns to the emperor with a polite smile and pats a fat brown hen on her lap. She (S2) says: <d>[English] I''m good. I have chickens now.</d> The emperor''s mouth falls open.
+
+
+    overall_soundscape: Hens clucking, peas dropping into a bowl, a breeze, an awkward silence.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test round 2 (Grace: the first 耽美 was too masculine, not 东方美学; time travel had modern objects; try the TikTok demand signals). Seed 101, sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: S03
+  sequence: focus2
+  time:
+  - 0
+  - 14
+  beat: 'S03 需求信号 · besties pick roles: nobody wants to be the female lead'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Photorealistic, shot like a Chinese palace drama: 50mm lens, soft morning light in a palace bedchamber with silk curtains. A medium two-shot of two young women in their twenties in white sleeping robes with long loose hair, sitting up in one bed, staring at their own embroidered sleeves in shock. The woman on the left (S1) says in a fast, panicked young American voice: <d>[English] Okay. We''re in the drama. You be the heroine.</d> [Shot 2] At 00:05.000, the camera cuts to a close-up of the woman on the right, horrified. She (S2) says in a fast young American voice: <d>[English] No. She gets poisoned in episode three.</d> [Shot 3] At 00:09.000, the camera cuts to a close-up of the woman on the left thinking hard. She (S1) says: <d>[English] The villainess only gets exiled to a farm.</d> [Shot 4] At 00:12.000, the camera cuts back to the two-shot as both women point at themselves at the same instant and say together: <d>[English] Dibs.</d>
+
+
+    overall_soundscape: Morning birds, silk rustling, a distant palace bell.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Focus test round 2 (Grace: the first 耽美 was too masculine, not 东方美学; time travel had modern objects; try the TikTok demand signals). Seed 101, sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []

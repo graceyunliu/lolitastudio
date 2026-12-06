@@ -1,0 +1,47 @@
+# lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
+project:
+  id: eigen-ed
+  title: "Eigen tests ED: everyday and fantasy (40)"
+  shelf: inventory   # production | inventory | parked (Projects menu; Done is worked out from the files)
+  format: narrative_short            # music_video | narrative_short | pov_short | explainer
+  modules: [music_video, historical, character_continuity]
+  platform: tiktok
+  aspect_ratio: "16:9"
+  resolution: [1920, 1080]
+  target_seconds: 10
+  budget_cap_usd: 0.0
+  allow_text_to_video: true      # text-to-video project: no start frames; Eigen by default
+  style: null                    # a folder in kb/craft/styles/, e.g. stylized-cinematic-mythic-realism
+  universe: null                 # shared world across projects, e.g. shanhaijing (九尾狐, 九万字)
+  media_root: media          # where stills, clips and renders live (absolute or relative to this file)
+  created: 2026-11-23
+
+# Eight phases (spec section 3.1). Each gate: open | done | waived (add a reason).
+gates:
+  intent: open        # audience, duration, budget, rights route
+  source: open        # song brief, lyric map, history vs legend, references
+  structure: open     # treatment chosen, beat map, hook, ending
+  continuity: open    # character, set and prop masters approved
+  plan: open          # shot ledger locked, joins planned, budget estimated
+  produce: open       # all keeper stills and clips logged
+  edit: open          # picture lock from edit.yaml, QC passed
+  release: open       # exported, posted, caption, disclosure
+  learn: open         # results logged, lessons promoted
+
+open_questions: []     # anything Grace must decide; blocks the next phase while not empty
+
+masters: []            # - {id: yuji, kind: character|set|prop, file: masters/yuji.png, approved: false}
+
+sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
+  - id: seq-01         # batch 1: run these first
+    shots: [ED01, ED02, ED03, ED04, ED07, ED10, ED13, ED14, ED22, ED24, ED26, ED28, ED30, ED31, ED32, ED34, ED35, ED37]
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+  - id: seq-02         # batch 2
+    shots: [ED05, ED06, ED08, ED09, ED11, ED12, ED15, ED16, ED17, ED18, ED19, ED20, ED21, ED23, ED25, ED27, ED29, ED33, ED36, ED38, ED39, ED40]
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+
+notes: "Prompt test batch from the Hangzhou team, Nov 23, 2026. Most prompts are 16:9 and 10 s; shots marked 9:16 in their review note should be run vertical, and time [0, 15] means a 15 s clip. Scoring and run order are in source/test-method.md and the tracker Sheet https://claude.ai/artifact/3sFjJCSoZ8Ltt3AjgAyoLC"

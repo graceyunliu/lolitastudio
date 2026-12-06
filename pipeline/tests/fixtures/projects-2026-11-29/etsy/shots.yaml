@@ -1,0 +1,188 @@
+# Shot ledger: the single source of truth for prompts, file names, QC and the edit.
+# One entry per shot. Fields marked (req) must be filled before the plan gate closes.
+# Copy the example and delete it.
+shots:
+- id: F03L
+  sequence: seq-01
+  time: [0, 10]
+  beat: "白狐 · 寒夜茶寮 (landscape loop)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Etsy loops"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "寒夜茶寮 · landscape loop"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，横版 16:9：柔和水彩质感，温柔线条，暖橙炉火与灯笼光映深蓝月色。雪后的冬夜，雪已经停了，四下安静。一间中式古风茶寮，青砖地面，一张深色的方形矮木桌，桌上两只青瓷茶盏。后墙中间偏左有一扇圆形花格窗，窗外是月光下铺满厚厚积雪的庭院和一株覆雪的梅树，一切静止。桌旁一只小铁炉，炉里炭火正红，炉上坐着一把铁壶，一缕细细的白色水汽从壶嘴升起。梁下挂着一盏红纸灯笼。画面右侧三分之一是一扇深色的旧木门，门关着。 一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它团成一团睡在炉边一块草编蒲团上，位于画面左侧三分之一，离镜头很近，尾巴盖着鼻尖，从头到尾保持同一个睡姿。 画面里只有一直持续、没有开始也没有结束的动作：狐的身体随呼吸缓缓起伏，壶嘴的水汽不停上升，炉火忽明忽暗，灯笼的光微微摇曳。没有新的东西出现，没有人或动物进出，没有东西掉落或堆积。 音效：水将沸的细响，炭火轻轻噼啪。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 直接从下方镜头开始。不要建立镜头。 一个连续的固定机位镜头，0 至 12 秒，无剪辑，无运镜，无推拉：最后一帧与第一帧完全吻合，形成无缝循环。"   # edited in Studio 2026-11-22
+  video_look: ""
+  review_note: "Landscape version of linu F03 for the Etsy loops. Changes from F03: 16:9, no one-time ear twitch, snow through a window with no trees, fox about a third of the frame and left of center so the right side stays free for stream overlays. Run with expansion off. (2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: L01
+  sequence: seq-01
+  time: [0, 12]
+  beat: "除夕 · 白狐守岁 (Lunar New Year loop)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Etsy loops"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "除夕 · Year of the Goat landscape loop"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，横版 16:9，柔和水彩质感，温柔线条，满眼中国红与暖金灯光。除夕之夜，四合院的回廊下。画面左侧三分之一：一只小小的幼年白狐蜷睡在红色锦缎坐垫上，银白色的毛又厚又蓬松，耳朵、四只爪子和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴，尾巴盖着鼻尖；坐垫旁一张小矮桌，桌上一盘冒着热气的饺子和几只青花小碗。画面中间：廊檐下挂着一排红灯笼，垂着金色流苏，远处是覆盖白雪的灰瓦屋顶。画面右侧三分之一：两扇关着的红漆木门，门面平整干净，上面只挂着一盏红灯笼，门前空无一物。画面里没有任何文字。 一个连续的固定机位镜头，0 至 12 秒，镜头完全不动，无剪辑，无运镜，无推拉，无缩放。 画面里只有一直持续的轻微动作：白狐的身体随呼吸缓缓起伏，红灯笼在微风里轻轻摇摆，金色流苏轻轻晃动，灯笼的光微微闪烁，饺子的热气不停上升。 音效：远处隐约的热闹人声，灯笼轻轻的摇晃声。无配乐，没有旁白，没有对白。 直接从下方镜头开始。不要建立镜头。最后一帧与第一帧完全吻合，形成无缝循环。"   # edited in Studio 2026-11-23
+  video_look: ""
+  review_note: "Lunar New Year (Feb 6, 2027, Year of the Goat) loop for Etsy. From the demand scan: Chinese New Year backgrounds are thin. Watch the lanterns and window paper-cuts for generated characters. Run with expansion off and a new seed. (2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: W01
+  sequence: seq-01
+  time: [0, 12]
+  beat: "江湖客栈 · 白狐守剑 (wuxia loop)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Etsy loops"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "江湖客栈 · wuxia landscape loop"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，横版 16:9：柔和水彩质感，温柔线条，竹青与墨色为主，暖黄油灯光映冷青山色。深夜，山中一座竹木搭建的江湖小客栈，二楼一间敞开的小屋，木栏外是层层叠叠的青色山峦，月光照着远处山崖间一道细长的瀑布，瀑布一直在落。屋里一张旧木桌，桌上横放一柄带鞘的长剑，剑柄缠着深色编绳，旁边一只酒葫芦、两只粗陶酒碗和一盏小油灯。一根木柱上挂着一顶竹编斗笠。画面右侧三分之一是一面安静的竹编墙。画面里没有任何文字和汉字。\n一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它团成一团睡在桌边一块草编蒲团上，位于画面左侧三分之一，离镜头很近，尾巴盖着鼻尖，从头到尾保持同一个睡姿。\n画面里只有一直持续、没有开始也没有结束的动作：狐的身体随呼吸缓缓起伏，油灯的火苗轻轻摇曳，远处的瀑布一直在流。没有新的东西出现，没有人或动物进出，没有东西掉落或堆积。\n音效：远处瀑布的流水声，夜里轻轻的虫鸣，油灯轻微的噼啪。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 12 秒，无剪辑，无运镜，无推拉：最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Wuxia stream background for Etsy. From the demand scan: page 1 for wuxia background has no animated scenes. Watch for drifting mist or swaying bamboo, which can show at the loop seam. Run with expansion off and a new seed. (2026-11-22) Listed (2026-11-24): v1 camera tilts about 20 px in the first 8 s; stabilized from frame 48 to the last frame, loop 240 frames (10 s) from stabilized frame 62, joins invisible. Files in release/listing-04, Etsy draft 4625113927."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: keeper
+  keeper_still: null
+  keeper_clip: null
+- id: H01
+  sequence: seq-01
+  time: [0, 12]
+  beat: "圣诞夜 · 白狐 (Christmas comparison loop)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Etsy loops"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Christmas cabin · Western landscape loop"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，横版 16:9：柔和水彩质感，温柔线条，暖金色小灯光与暖橙炉火映深蓝夜色。冬夜，雪已经停了，四下安静。一间木屋小客厅，镜头正面平视，后墙与画面平行，房间很浅。后墙是暖棕色木板墙。画面中间偏左是一座石砌壁炉，炉火正旺，壁炉架上挂着两只素面红色毛线长袜，架上放着几枝松枝和一支白蜡烛。壁炉右边一棵不高的圣诞树，挂着暖黄色小灯串和红色、金色的圆球，树顶一颗金色星星。后墙上一扇小方窗，窗外是月光下积满厚雪的松林，一切静止。画面右侧三分之一是一面素净的暖棕色木板墙，墙上挂着一个松枝花环。\n一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它团成一团睡在壁炉前一块圆形深红色毛线地毯上，位于画面左侧三分之一，离镜头很近，尾巴盖着鼻尖，从头到尾保持同一个睡姿。\n画面里只有一直持续、没有开始也没有结束的动作：狐的身体随呼吸缓缓起伏，炉火轻轻跳动，圣诞树上的小灯慢慢明暗闪烁，蜡烛的火苗轻轻摇曳。画面里的一切都留在原处，从头到尾只有这只狐。\n音效：炉火轻轻噼啪。全程只有环境声。\n直接从下方镜头开始。不要建立镜头。\n摄像机固定在三脚架上，0 至 12 秒一个连续镜头，从头到尾保持同一个画面和同一个景别：最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Christmas loop, the Western comparison against the Chinese loops: same watercolor style and fox, only the setting changes. List by about Dec 1. Seed 20261225 (new seed, not a shared one). Expansion off. Watch the stockings and wreath for painted text. (2026-11-23) Review v1 (2026-11-23): listable. Camera locked, fox holds pose, no painted text. Loop start 69, 237 frames (9.9 s), join 1.57 vs p95 1.82."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H02
+  sequence: seq-01
+  time: [0, 12]
+  beat: "跨年夜 · 白狐 (New Year's Eve comparison loop)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Etsy loops"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "New Year's Eve city apartment · Western landscape loop"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，横版 16:9：柔和水彩质感，温柔线条，暖金色小灯光映深蓝夜色。冬夜，四下安静。一间城市公寓的小客厅，中景，镜头正面平视，后墙与画面平行，房间很浅。后墙中间偏左是一扇宽大的窗，窗下一张窗台座，铺着干净的深酒红色丝绒软垫，屋里的一切都干燥温暖。窗框上挂着一串暖金色小灯。窗外是月光下覆着白雪的城市屋顶，远处天边一直有金色和银色的烟花轻轻绽开、慢慢消散，此起彼伏，一直持续。窗台座旁一张小圆边桌，桌上两只盛着香槟的高脚杯，杯里细细的气泡不停上升，旁边一小碗金色包装的糖果。画面右侧三分之一是一整面连续的深蓝灰色墙，从地板一直到天花板。\n一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它团成一团睡在窗台座的深酒红色软垫上，位于画面左侧三分之一，离镜头很近，尾巴盖着鼻尖，从头到尾保持同一个睡姿。\n画面里只有一直持续、没有开始也没有结束的动作：狐的身体随呼吸缓缓起伏，窗框上的小灯慢慢明暗闪烁，香槟杯里的气泡不停上升，窗外的烟花一直轻轻绽开又消散。画面里的一切都留在原处，从头到尾只有这只狐。\n音效：远处隐约的烟花声。全程只有环境声。\n直接从下方镜头开始。不要建立镜头。\n摄像机固定在三脚架上，0 至 12 秒一个连续镜头，从头到尾保持同一个画面和同一个景别：最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "New Year's Eve loop, Western comparison. List by about Dec 15. Seed 20261231. Expansion off. Risk: the fireworks; if they come out big or a camera move appears, rerun without them and keep the string lights. (2026-11-23) Review v1 (2026-11-23): listable after fixing. Slow push-in the whole clip (about 25%); stabilized frames 168 to end to the last frame, loop 168 frames (7 s), join 1.15 vs p95 1.91. Fireworks came out big but crossfade cleanly. Small snow lumps on the cushion indoors. v2 prompt (2026-11-23): mid shot stated, cushion clean and dry, room dry and warm, right wall continuous, fireworks no longer asked to be small. Optional rerun: the v1 loop is already listable."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H03
+  sequence: seq-01
+  time: [0, 12]
+  beat: "元旦清晨 · 白狐 (New Year's Day comparison loop)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Etsy loops"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "New Year's Day morning cabin · Western landscape loop"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，横版 16:9：柔和水彩质感，温柔线条，淡粉与浅金色的晨光映暖棕木色。冬日清晨，四下安静。一间木屋小客厅，镜头正面平视，后墙与画面平行，房间很浅。后墙中间偏左一扇大窗，窗外远处的山坡和松树上覆着厚厚的白雪，天边是淡粉色和浅金色的晨光，一切静止。一道柔和的晨光斜斜照进屋里，落在木地板上。窗前一张旧木扶手椅，椅背上搭着几条金色纸彩带和一条米白色毛毯。旁边一张小木凳，凳上一只陶杯盛着热可可，一缕细细的白色热气从杯口升起。画面右侧三分之一是一整面连续的暖棕色原木墙，从地板一直到天花板。屋里的地板、地毯和家具都干燥温暖。\n一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它团成一团睡在扶手椅前一块圆形深红色毛线地毯上，位于画面左侧三分之一，离镜头很近，尾巴盖着鼻尖，从头到尾保持同一个睡姿。\n画面里只有一直持续、没有开始也没有结束的动作：狐的身体随呼吸缓缓起伏，杯口的热气不停上升。画面里的一切都留在原处，从头到尾只有这只狐。\n音效：屋里安静的环境声。全程只有环境声。\n直接从下方镜头开始。不要建立镜头。\n摄像机固定在三脚架上，0 至 12 秒一个连续镜头，从头到尾保持同一个画面和同一个景别：最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "New Year's Day morning-after loop, Western comparison; also works as a general winter morning background. List by about Dec 15. Seed 20270101. Expansion off. Watch that the dawn light stays fixed (a brightening sky breaks the loop). (2026-11-23) Review v1 (2026-11-23): not listable. The 'dust motes in morning light' became snow falling indoors, with snow piles on the rug, floor and door; the right third is a door, not a wall. Rerun without the dust line and with a continuous wall. v2 prompt (2026-11-23): dust line removed (it became indoor snow), 雪白 out of the palette, snow only outside the window, right wall continuous floor to ceiling, room dry and warm."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+
+# Field reference:
+# shots:
+#   - id: S01                      # (req) also the file-name prefix: S01_start.png, S01_v1.mp4
+#     sequence: seq-01
+#     time: [0.0, 3.0]             # (req) in/out on the music timeline, seconds
+#     beat: ""                     # (req) story beat in a few words
+#     lyric: ""                    # line under this shot (music_video)
+#     tier: B                      # (req) A = code only | B = still + parallax/effects | C = generated video
+#     framing: ""                  # (req) e.g. "MCU, 85mm"
+#     composition: ""              # (req) thirds L/R | center by intent (say why) | OTS | lead room L/R | horizon high/low
+#     camera: ""                   # (req) one move from kb/craft/camera-moves.md, or static
+#     subject_action: ""           # (req) one action only
+#     emotion: {}                  # (req) {character: emotion} for everyone visible
+#     set: ""                      # (req) room/set setup: location, light, weather, props in frame
+#     sfx: ""                      # sound effects or ambience (music-only projects: "none")
+#     start_frame: ""              # (req for C) description or file of the first frame
+#     end_frame: ""                # (req for C moving shots) last frame; chain to next shot's start when cutting on action
+#     motion_prompt: ""            # what moves, how, and what the camera does (one action)
+#     model: ""                    # tier C motion model: wan3 (wides, weather, camera moves, big magic) | kling4 (faces, quiet, locked composition)
+#     transition_out: hard_cut     # (req) hard_cut | cut_on_action | dissolve | wipe(object) | match_cut
+#     locks: []                    # what must not change: identity, costume, prop geometry, hand
+#     risk_tags: []                # contact_pose | far_pullback | slow_speed | still_over_1s | reverse_needed | recurring_prop | crowd | dialogue | over_5s
+#     status: planned              # planned | stills_ready | stills_approved | motion_ready | keeper | cut
+#     keeper_still: null
+#     keeper_clip: null
+#     usable: null                 # [in, out] seconds inside the keeper clip
+#     notes: ""

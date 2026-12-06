@@ -1,0 +1,5 @@
+# 20261206_yunwu-wuqingdao-faxiang-wolf: 22.4 s, 4 shots (detector), median 6.76 s. Cuts: [0.13, 7.04, 13.65]
+# Sound: loudness per second (dB) [-45.2, -18.3, -17.9, -17.1, -15.3, -14.2, -15.1, -13.1, -9.4, -8.2, -9.0, -10.9, -14.3, -14.0, -12.1, -11.6, -10.1, -9.5, -10.1, -9.2, -9.1, -9.7]; harmonic/percussive 8.4 dB; 9% of energy below 120 Hz; cuts on beat 2/3 (chance 37%).
+# On-screen text (OCR every 0.5 s):
+
+# Speech recognition (en): []

@@ -1,0 +1,394 @@
+# Shot ledger for 天宫 一镜到底: four one-take camera moves from one start frame, each on Wan 3 (W) and Kling 4 (K).
+shots:
+- id: T01W
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 坠入云海 Dive (Wan 3)
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: 坠入云海 Dive
+  subject_action: 坠入云海 Dive
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 top-down aerial (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'Camera move: a vertical dive. 0 to 3 s: from the high top-down view the camera tips forward and starts falling straight down through the dark gap of open sky between the floating islands, accelerating. 3 to 7 s: it plunges past the hanging cliffs and the long white waterfalls, rock faces and roots rushing by close on both sides, mist streaming upward. 7 to 10 s: it bursts down through the cloud layer, then slowly tilts up to look back: the whole city now hangs overhead, the undersides of the islands enormous and dark against the bright sky, waterfalls falling past the lens. The first frame is the given image: a top-down aerial view of a floating celestial city above a sea of clouds, green copper roofs, white concrete terraces, glass halls, grass roofs, thin white bridges, waterfalls pouring off the islands, a tiny figure in white robes on the lower bridge. Keep the architecture, colors and golden morning light exactly as in the image. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T01W_start_a.png
+  keeper_clip: null
+- id: T01K
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 坠入云海 Dive (Kling 4)
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: 坠入云海 Dive
+  subject_action: 坠入云海 Dive
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 top-down aerial (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'Camera move: a vertical dive. 0 to 3 s: from the high top-down view the camera tips forward and starts falling straight down through the dark gap of open sky between the floating islands, accelerating. 3 to 7 s: it plunges past the hanging cliffs and the long white waterfalls, rock faces and roots rushing by close on both sides, mist streaming upward. 7 to 10 s: it bursts down through the cloud layer, then slowly tilts up to look back: the whole city now hangs overhead, the undersides of the islands enormous and dark against the bright sky, waterfalls falling past the lens. The first frame is the given image: a top-down aerial view of a floating celestial city above a sea of clouds, green copper roofs, white concrete terraces, glass halls, grass roofs, thin white bridges, waterfalls pouring off the islands, a tiny figure in white robes on the lower bridge. Keep the architecture, colors and golden morning light exactly as in the image. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T01K_start_a.png
+  keeper_clip: null
+- id: T02W
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 过桥跟随 Follow (Wan 3)
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: 过桥跟随 Follow
+  subject_action: 过桥跟随 Follow
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 top-down aerial (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'Camera move: a descending follow into the building. 0 to 3 s: from the high view the camera swoops down in a long curve toward the tiny figure in white robes on the lower bridge. 3 to 7 s: it levels out low behind the figure at walking height and glides after them along the thin bridge, the cloud sea and the drop on both sides, the figure''s robes moving in the wind. 7 to 10 s: the figure and camera pass through the tall glass wall into the round hall with the green copper roof, warm light inside, rows of bookshelves, and the camera keeps drifting forward through the quiet interior. The first frame is the given image: a top-down aerial view of a floating celestial city above a sea of clouds, green copper roofs, white concrete terraces, glass halls, grass roofs, thin white bridges, waterfalls pouring off the islands, a tiny figure in white robes on the lower bridge. Keep the architecture, colors and golden morning light exactly as in the image. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T02W_start_a.png
+  keeper_clip: null
+- id: T02K
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 过桥跟随 Follow (Kling 4)
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: 过桥跟随 Follow
+  subject_action: 过桥跟随 Follow
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 top-down aerial (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'Camera move: a descending follow into the building. 0 to 3 s: from the high view the camera swoops down in a long curve toward the tiny figure in white robes on the lower bridge. 3 to 7 s: it levels out low behind the figure at walking height and glides after them along the thin bridge, the cloud sea and the drop on both sides, the figure''s robes moving in the wind. 7 to 10 s: the figure and camera pass through the tall glass wall into the round hall with the green copper roof, warm light inside, rows of bookshelves, and the camera keeps drifting forward through the quiet interior. The first frame is the given image: a top-down aerial view of a floating celestial city above a sea of clouds, green copper roofs, white concrete terraces, glass halls, grass roofs, thin white bridges, waterfalls pouring off the islands, a tiny figure in white robes on the lower bridge. Keep the architecture, colors and golden morning light exactly as in the image. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T02K_start_a.png
+  keeper_clip: null
+- id: T03W
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 鹤之视角 Crane flight (Wan 3)
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: 鹤之视角 Crane flight
+  subject_action: 鹤之视角 Crane flight
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 top-down aerial (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'Camera move: first-person flight behind a bird. 0 to 2 s: a white red-crowned crane sweeps into frame from below and the camera locks in close behind it. 2 to 7 s: the camera follows the crane in a fast banking flight low between the floating islands, under a white bridge, skimming past the green copper spires, and straight through the curtain of a waterfall in a burst of spray. 7 to 10 s: the crane climbs steeply and the camera rises with it above the rooftops until the entire city spreads out below in the golden light, more islands fading toward the horizon. The first frame is the given image: a top-down aerial view of a floating celestial city above a sea of clouds, green copper roofs, white concrete terraces, glass halls, grass roofs, thin white bridges, waterfalls pouring off the islands, a tiny figure in white robes on the lower bridge. Keep the architecture, colors and golden morning light exactly as in the image. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T03W_start_a.png
+  keeper_clip: null
+- id: T03K
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 鹤之视角 Crane flight (Kling 4)
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: 鹤之视角 Crane flight
+  subject_action: 鹤之视角 Crane flight
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 top-down aerial (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'Camera move: first-person flight behind a bird. 0 to 2 s: a white red-crowned crane sweeps into frame from below and the camera locks in close behind it. 2 to 7 s: the camera follows the crane in a fast banking flight low between the floating islands, under a white bridge, skimming past the green copper spires, and straight through the curtain of a waterfall in a burst of spray. 7 to 10 s: the crane climbs steeply and the camera rises with it above the rooftops until the entire city spreads out below in the golden light, more islands fading toward the horizon. The first frame is the given image: a top-down aerial view of a floating celestial city above a sea of clouds, green copper roofs, white concrete terraces, glass halls, grass roofs, thin white bridges, waterfalls pouring off the islands, a tiny figure in white robes on the lower bridge. Keep the architecture, colors and golden morning light exactly as in the image. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T03K_start_a.png
+  keeper_clip: null
+- id: T04W
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 升天拉远 Rise and reveal (Wan 3)
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: 升天拉远 Rise and reveal
+  subject_action: 升天拉远 Rise and reveal
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 top-down aerial (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'Camera move: a slow vertical pull-up and reveal. 0 to 3 s: the camera starts lower and closer over the central terrace with the two reflecting pools, then begins rising straight up, slowly. 3 to 7 s: it keeps rising and slowly rotating clockwise, the city shrinking below as more and more floating islands appear around it, birds circling beneath the lens. 7 to 10 s: it rises through a thin layer of cloud and holds above everything: the city is now a small cluster of green roofs in a vast sea of white clouds, the sun flaring at the edge of frame. Calm, majestic, unhurried. The first frame is the given image: a top-down aerial view of a floating celestial city above a sea of clouds, green copper roofs, white concrete terraces, glass halls, grass roofs, thin white bridges, waterfalls pouring off the islands, a tiny figure in white robes on the lower bridge. Keep the architecture, colors and golden morning light exactly as in the image. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T04W_start_a.png
+  keeper_clip: null
+- id: T04K
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 升天拉远 Rise and reveal (Kling 4)
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: 升天拉远 Rise and reveal
+  subject_action: 升天拉远 Rise and reveal
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 top-down aerial (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'Camera move: a slow vertical pull-up and reveal. 0 to 3 s: the camera starts lower and closer over the central terrace with the two reflecting pools, then begins rising straight up, slowly. 3 to 7 s: it keeps rising and slowly rotating clockwise, the city shrinking below as more and more floating islands appear around it, birds circling beneath the lens. 7 to 10 s: it rises through a thin layer of cloud and holds above everything: the city is now a small cluster of green roofs in a vast sea of white clouds, the sun flaring at the edge of frame. Calm, majestic, unhurried. The first frame is the given image: a top-down aerial view of a floating celestial city above a sea of clouds, green copper roofs, white concrete terraces, glass halls, grass roofs, thin white bridges, waterfalls pouring off the islands, a tiny figure in white robes on the lower bridge. Keep the architecture, colors and golden morning light exactly as in the image. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T04K_start_a.png
+  keeper_clip: null
+- id: T05W
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: S 形长桥跟随 Follow the long bridge (Wan 3)
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: S 形长桥跟随 Follow the long bridge
+  subject_action: S 形长桥跟随 Follow the long bridge
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 v4 courtyards and bridges (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'The first frame is the given image: a top-down aerial view of a floating celestial island city above a sea of clouds, a white stone terrace with two reflecting pools, a sweeping green copper roof over a glass hall, pine trees, waterfalls pouring off the cliffs, and one long white bridge curving in an S shape across the open sky, with a tiny figure in white robes walking on it. Keep the architecture, colors and golden morning light exactly as in the image. Camera move: 0 to 3 s: the camera swoops down from the high view toward the tiny figure on the S-shaped bridge. 3 to 8 s: it levels out low behind the figure and follows them along the whole curve of the bridge, banking left and right with each bend, the open drop and the clouds far below on both sides, waterfalls roaring past. 8 to 10 s: the bridge reaches the terrace and the camera rises over the reflecting pools toward the great green copper roof, the glass hall glowing ahead. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T05W_start_a.png
+  keeper_clip: null
+- id: T05K
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: S 形长桥跟随 Follow the long bridge (Kling 4)
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: S 形长桥跟随 Follow the long bridge
+  subject_action: S 形长桥跟随 Follow the long bridge
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 v4 courtyards and bridges (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'The first frame is the given image: a top-down aerial view of a floating celestial island city above a sea of clouds, a white stone terrace with two reflecting pools, a sweeping green copper roof over a glass hall, pine trees, waterfalls pouring off the cliffs, and one long white bridge curving in an S shape across the open sky, with a tiny figure in white robes walking on it. Keep the architecture, colors and golden morning light exactly as in the image. Camera move: 0 to 3 s: the camera swoops down from the high view toward the tiny figure on the S-shaped bridge. 3 to 8 s: it levels out low behind the figure and follows them along the whole curve of the bridge, banking left and right with each bend, the open drop and the clouds far below on both sides, waterfalls roaring past. 8 to 10 s: the bridge reaches the terrace and the camera rises over the reflecting pools toward the great green copper roof, the glass hall glowing ahead. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T05K_start_a.png
+  keeper_clip: null
+- id: T06W
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 塔间穿行 Weave between the spires (Wan 3)
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: 塔间穿行 Weave between the spires
+  subject_action: 塔间穿行 Weave between the spires
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 v3 towers and bays (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'The first frame is the given image: a top-down aerial view of a floating celestial city above a sea of clouds, long glass halls under green copper roofs, many tall slender green copper spires rising from the islands, a white terrace with two reflecting pools, thin white bridges, waterfalls, a tiny figure in white robes on the lower bridge. Keep the architecture, colors and golden morning light exactly as in the image. Camera move: 0 to 3 s: the camera tips forward and descends fast to spire height. 3 to 8 s: it flies a weaving slalom between the tall green copper spires, banking close past each one, so near that the copper tiles and glass lanterns rush by, the cloud sea flashing below. 8 to 10 s: it pulls up sharply over the tallest central spire and holds, the whole city and dozens of distant floating islands spread out to the horizon. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T06W_start_a.png
+  keeper_clip: null
+- id: T06K
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 塔间穿行 Weave between the spires (Kling 4)
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: 塔间穿行 Weave between the spires
+  subject_action: 塔间穿行 Weave between the spires
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 v3 towers and bays (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'The first frame is the given image: a top-down aerial view of a floating celestial city above a sea of clouds, long glass halls under green copper roofs, many tall slender green copper spires rising from the islands, a white terrace with two reflecting pools, thin white bridges, waterfalls, a tiny figure in white robes on the lower bridge. Keep the architecture, colors and golden morning light exactly as in the image. Camera move: 0 to 3 s: the camera tips forward and descends fast to spire height. 3 to 8 s: it flies a weaving slalom between the tall green copper spires, banking close past each one, so near that the copper tiles and glass lanterns rush by, the cloud sea flashing below. 8 to 10 s: it pulls up sharply over the tallest central spire and holds, the whole city and dozens of distant floating islands spread out to the horizon. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T06K_start_a.png
+  keeper_clip: null
+- id: T07W
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 掠过屋面 Skim the roofs (Wan 3)
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: 掠过屋面 Skim the roofs
+  subject_action: 掠过屋面 Skim the roofs
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 v2 continuous roofs (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'The first frame is the given image: a top-down aerial view of a floating celestial city above a sea of clouds, long continuous wave-shaped green copper roofs over glass halls with pale timber columns, grass on the roofs, a white terrace with two reflecting pools, waterfalls, thin white bridges, a tiny figure in white robes on the lower bridge. Keep the architecture, colors and golden morning light exactly as in the image. Camera move: 0 to 3 s: the camera drops down onto the great wave-shaped copper roof. 3 to 8 s: it skims low and fast along the flowing roofline, rising and dipping with each curve like riding a wave, then shoots off the end of the roof out over the open drop, the clouds far below. 8 to 10 s: it glides slowly over the empty sky between islands, waterfalls falling into the clouds, and gently tilts down into the abyss. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T07W_start_a.png
+  keeper_clip: null
+- id: T07K
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 掠过屋面 Skim the roofs (Kling 4)
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: 天宫
+  framing: ''
+  composition: ''
+  camera: 掠过屋面 Skim the roofs
+  subject_action: 掠过屋面 Skim the roofs
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: T00 天宫 v2 continuous roofs (ChatGPT image)
+  end_frame: none
+  motion_prompt: 'The first frame is the given image: a top-down aerial view of a floating celestial city above a sea of clouds, long continuous wave-shaped green copper roofs over glass halls with pale timber columns, grass on the roofs, a white terrace with two reflecting pools, waterfalls, thin white bridges, a tiny figure in white robes on the lower bridge. Keep the architecture, colors and golden morning light exactly as in the image. Camera move: 0 to 3 s: the camera drops down onto the great wave-shaped copper roof. 3 to 8 s: it skims low and fast along the flowing roofline, rising and dipping with each curve like riding a wave, then shoots off the end of the roof out over the open drop, the clouds far below. 8 to 10 s: it glides slowly over the empty sky between islands, waterfalls falling into the clouds, and gently tilts down into the abyss. One continuous take from start to end, no cuts, no fades, smooth motion with real camera weight, no warping of the buildings. Sound: high wind, distant waterfalls, soft wind chimes. No music, no voices, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/T07K_start_a.png
+  keeper_clip: null

@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic macro food cinematography, shallow depth of field, warm tungsten light, steam. An extreme close-up of a cook's hands slapping and stretching a thick belt of biang biang noodle dough against a floured steel counter. [Shot 2] At 00:04.000, the camera cuts to a close-up of smoking hot oil being poured over a bowl of wide noodles topped with chili flakes and garlic, the chili sizzling and blooming red. [Shot 3] At 00:08.000, the camera cuts to a close-up of a knife chopping braised pork on a round wooden block and stuffing it into a split crisp flatbread, juice running. [Shot 4] At 00:12.000, the camera cuts to a close-up of chopsticks lifting one wide glossy noodle from the bowl toward the lens. There is no on-screen text, no subtitles and no speech.\n\noverall_soundscape: Loud rhythmic dough slaps on steel, a violent sizzle as hot oil hits chili, a cleaver thudding on wood, a busy kitchen behind.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

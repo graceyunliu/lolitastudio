@@ -1,0 +1,119 @@
+# Fight rhythm (武打节奏): when and in what order
+
+Status: **seed, two studies done** (Nov 30, 2026). The phases come from Peking opera percussion (锣鼓经: flurry, stop, pose) and the `wuxia` style lean in `techniques.yaml` (sources gravestock, bordwell, cn_slowmo). The first five reference clips Grace likes (all 燕云十六声 Where Winds Meet, R1 to R5) confirmed some rules, changed two and added the "two modes" below. The second set (R6 to R9) is AI video made with Seedance 2 and 2.5, with the prompts: see "Writing a fight prompt" and `fight-prompts.md`. A rule a reference supports says which ones in brackets, as [R1, R2]; "seed" means no reference has tested it yet.
+
+## This file and the deck
+
+- `techniques.yaml` is the vocabulary: one card per move, how to do it, and the `wuxia` style lean (prefer, allow, avoid).
+- This file is the grammar: which phase a beat is, how long it runs, where it sits against the music, and which cards fit each phase.
+- No move is described here. Each phase names deck card ids. A new move found in a reference clip becomes a deck card (with `styles: {wuxia: tried}` once used), never a line here.
+- If this file and the wuxia lean disagree (for example on slow motion), raise it with Grace; don't pick one silently.
+
+## When it is used
+
+- A project with `fight` in `project.yaml` modules shows the fight lessons (L070 to L073) in `lgc.py status`.
+- **Structure gate:** Claude writes `structure/beat-map.md`, one row per beat with its phase, from `shots.yaml` and the song map, and says which mode the fight is in (below). Editable copy: the "Wuxia Fight Beat Map" sheet (one tab per project).
+- **Plan gate:** the Cinematographer picks each fight shot's camera from the cards listed for its phase below.
+- **Produce gate:** the Seedance engineer writes fight motion prompts by `fight-prompts.md` (timed beats; L073) and reads the cards for each phase.
+- **Edit gate:** the Editor's edit plan reads `structure/beat-map.md` and this file; cuts, speed and holds follow the phases.
+- **New clips in `sources/fight-refs/`:** studied before the next fight project passes its structure gate (L070).
+
+The rules behind good action (camera anchor, force at both ends, the world answering every hit, readable space, escalation by place, stillness with a job, named moves, one colour per force, storyboard first) are in `action-principles.md`, with which seat uses which.
+
+## Two modes of fight (from the first study)
+
+The five references split cleanly into two ways of filming a fight. Pick one per section; mixing them inside one phrase reads as a mistake.
+
+| | Cut montage | Scale take |
+|---|---|---|
+| Seen in | R1 official trailer, R4 cosplay film | R2 beach duel, R3 and R5 cloud-sea fights |
+| Shots | many: median 0.53 s (R1) and 0.82 s (R4); flurries of 0.13 to 0.6 s | almost no cuts: one camera follows the whole exchange for 15 to 20 s |
+| Frame | medium and close, the hit fills the frame | wide: small figures in a huge landscape (sea, golden cloud sea, stone pillars); the place is the spectacle |
+| Impact | a burst on every hit: sparks, fire, light, a shatter (R1: about one every 0.45 s from 9.8 to 12.1 s) | one or two big bursts per clip (R2 at 4.3 and 17.3 s; R5 ring burst at 19.5 s and explosion at 22.5 s) |
+| Camera | changes every shot; ultra-wide low lens and tilted frames in R4 | swings, orbits and rises with the fighters, never stops |
+| Deck cards | `cut_on_action`, `jump_cut`, `whip`, `punch_zoom`, `speed_ramp` | `long_take`, `arc`, `crane_up`, `aerial`, `tracking` |
+| Made with | game cinematics and live action, edited | game engine, live capture |
+| For AI video | the safer mode: each shot is short, so drift has no time to show, and the cut or a burst hides the contact | harder: small figures hide faces and hand contact, but a video model loses coherence over a long fight take (长风谣 S04's 15 s merged take froze at the clash and lost both fighters in the trees, Nov 28). Keep AI scale takes to 3 to 5 s of simple motion and build the length by cutting between them |
+
+## Phases
+
+| Phase | Job | Timing | Edit | Deck cards |
+|---|---|---|---|---|
+| 定场 Establish | the space and the stillness before anything moves | 2 to 4 s as one held shot (R2: a 3.7 s still standoff); 5 to 7 s as a short scenery run before the fight (R3, R5: cliffs, mist, then the cloud sea) | hold; straight cut out | `static`, `dolly_in`, `aerial` |
+| 起势 Wind-up | tension in the moment before motion | 1 to 2 s, tight inserts (hands, feet, eyes) (seed); in a video prompt under 1 s, or the model poses: "1秒内直接进入冲刺，不要长时间摆姿势", "只进行极短蓄力" [R8] | let the sound drop out; cut on a small sound | `static`, `breathing_push` |
+| 攻 Attack | motion starts | 0.13 to 0.6 s per shot inside a flurry [R1, R4]; prompts written in 0.5 s beats [R10] | cut mid-motion, before contact | `cut_on_action`, `whip`, `handheld`, `fight_weave`, `orbit_360`, `momentum_follow`, `body_parallel_truck`, `pair_center_track`, `attack_path_follow` |
+| 挡 Block | the answer to an attack | as short as the attack | cut on the clash sound | `cut_on_action`, `jump_cut` |
+| 击中 Impact | the peak of a phrase | the burst lasts 0.2 to 0.5 s; under 1 s of slow motion (seed) | a burst in the picture marks the hit [R1, R2, R4, R5]; one freeze per film at most | `impact_burst`, `collision_lock`, `reaction_follow`, `hit_stop`, `speed_ramp`, `punch_zoom`, `crash_push`, `zoom_blur_burst`, `time_freeze` |
+| 亮相 Pose | the pose after a peak | 1.5 to 3 s (R2 ends on the two standing apart for about 3 s) | hold; something keeps moving inside it (water, wind, a push) | `static`, `breathing_push` |
+| 收势 Release | resets the energy, closes a phrase or the film | free | end on a small sound, or a title card (R1 ends on the logo) | `ink_bleed`, `title_card` |
+
+## Phrase rules
+
+1. A phrase is fast, fast, fast, STOP: a flurry of 攻 and 挡 ends on 击中, then 亮相. [R1, R2, R8]
+2. Each phrase peaks bigger than the one before. [R1: bursts grow to the white shatter at 13.5 s, then the logo]
+3. **Changed:** cuts and hits follow the action, not the beat grid. In R1 and R4 the cuts land on the beat no more often than chance (24% and 34% within 0.08 s of a beat, chance about 35%), and in the gameplay clips the bursts are not on the beat at all. Put the one main 击中 on the song's peak or right after its drop; don't force every hit onto the music.
+4. Show the hit, don't stretch it: under 1 s of slow motion per impact, one freeze per film (wuxia lean; seed, slow motion was not measured).
+5. A 亮相 longer than about 3 s on the loudest stretch of the music needs movement inside it, or a trim (长风谣 S05, unconfirmed).
+6. Blade contact is hidden by a spark or a cut (长风谣 plan). R1 hides almost every contact inside a burst. [R1]
+7. **New:** a still bookend works. R2 opens on 3.7 s of two figures standing still and ends on them standing apart: stillness, fight, stillness. R8 writes it into the prompt: the last beat returns to the first frame so the clip loops. [R2, R8]
+8. **New:** naming the move is part of the hit. R4 puts each move's name on screen in calligraphy as it lands (斩月, 破空裂, 百炼成锋, 秋风扫落叶, 阴阳逆转, 燎原百斩). Deck card `calligraphy_text`, made with `lgc.py card`, never in a generation prompt. [R4]
+
+9. **New:** give each energy one job and one colour (R7: ice-blue sword light = the attack trails, ink black = shadow and vortex, warm gold dragon = the climax). The viewer reads the escalation by colour. [R7, R8]
+10. **New: match the weight of the move to the weight of the music.** A heavy accent (the drop, the full bass, a hard kick return) takes a heavy, downward action: a landing, a strike down, a body pressed into the ground. A light, upward move (a jump, a rise) on a heavy accent cancels both. Put lifts and jumps on the build or the lighter beats. (Sky-palace combo test, Dec 4: in cut A she flips and lands on the full bass and Grace preferred it; in cut B the kick return fell on her jump upward and "没有那个效果". Seen once.)
+
+## Writing a fight prompt (from R7 and R8)
+
+Seedance 2.5 followed a 10-beat timed prompt inside one 15 s generation (R8: the side pose before the moon, the curtain cut through, the rings in the air, the dive, the landing wave, the shockwave, back to the first frame). So one generation can hold a whole phrase, if the prompt is written this way. The full anatomy and the prompts word for word are in `fight-prompts.md`:
+
+- identity lock first, then one look paragraph where each colour has a job;
+- timed beats of 1 to 2 s, each written as camera, then three to five named moves, then the effect and its direction, then a guard (the character stays visible, feet land, no jump in position);
+- transitions written in as occlusions (ink, cloth or light sweeping the lens);
+- the first second moves, wind-ups are short, the last beat returns to the first frame;
+- the whole move chain once more at the end, joined by arrows.
+
+Test 1 (Nov 30): the 舞剑篇 prompt with 长风谣's swordswoman on Dreamina Seedance 2.0, 15 s, came out with her identity intact and about 9 of 11 beats in order, looping back to the first frame. 长风谣 S04's 15 s merged take (Nov 28) broke, but its prompt was not written this way. The weak spot was the last impact (the shockwave went soft), so a phrase's main 击中 may still need its own short shot. The test log in `fight-prompts.md` records each try.
+
+## Beat map format
+
+`structure/beat-map.md`: the mode (cut montage, scale take, or which sections use which), then a table with Beat, Shot, In (s, film time), Dur (s), Phase, Action, Speed (edit), Song cue, Note. Split a shot into two beats when one take holds both the attack and the impact. Under the table: the impact count and times, and what the map shows (the phrase shape, the longest still beat, gaps with no hit).
+
+## Reference clips studied
+
+All five are TikTok screen recordings of 燕云十六声 (Where Winds Meet), saved by Grace on Nov 30, 2026, cropped to the video. **None is AI video.** R1 is the studio's own trailer (in-engine cinematics and gameplay, edited). R2, R3 and R5 are gameplay captures: the game's own UI shows in the frame (the dashed arc at the bottom of R3 and R5, a bar at the top right of R2 around 2 s). R4 is live action, shot on a camera in a real park and street, with effects and calligraphy added in the edit. So take the timing and the phrasing from them, not the method: a game engine renders perfect contact and a coherent 20 s take, which a video model cannot yet do. Frame sheets every 0.5 s are next to each clip (`_sheet.jpg`; red times are near a detected cut); `20261130_wwm-refs_tiktok-context.png` shows each post with its likes. Method: frame-difference and colour cut detection, brightness jumps for bursts, librosa for tempo, beats and onsets; everything checked by eye on the sheets. Gameplay clips have camera swings the detector cannot tell from cuts, so their cut counts are "few", not exact.
+
+| # | Date | File | What it is | Made with | What Grace likes | Findings (rule numbers) |
+|---|---|---|---|---|---|---|
+| R1 | 2026-11-30 | `20261130_wwm-official-trailer.mp4` | official trailer, 17 s, 39.5K likes: world montage 0 to 5.5 s, boss fight 6 to 15.5 s, logo | game cinematics and gameplay, edited | not said yet | cut montage; 22 shots, median 0.53 s, none over 1.8 s; a burst on nearly every hit; cuts not on the beat (1, 2, 3, 6) |
+| R2 | 2026-11-30 | `20261130_wwm-beach-duel.mp4` | two swordsmen in white on a beach, 21 s, 21.6K likes (paid partnership) | gameplay capture | not said yet | scale take; still standoff 0.3 to 4.1 s, big slashes at 4.3 and 17.3 s, ends standing apart (1, 7) |
+| R3 | 2026-11-30 | `20261130_wwm-cloudsea-fight-a.mp4` | ROK: cliffs and mist, then a fight on a golden cloud sea, 24 s of video, 4,546 likes | gameplay capture | not said yet | scale take; 5 s scenery 定场, then one wide take (定场 timing) |
+| R4 | 2026-11-30 | `20261130_wwm-cosplay-film.mp4` | live-action cosplay film, 29 s, posted 1 h before: street hook in a tracksuit, then the fight in costume | live action, effects and text in the edit | not said yet | cut montage; 30 shots, median 0.82 s; move names in calligraphy; ultra-wide low lens (3, 8) |
+| R5 | 2026-11-30 | `20261130_wwm-cloudsea-fight-b.mp4` | ROK: cliffs and a pavilion, then a fight against a flying enemy over the cloud sea, 28 s of video, 4,140 likes | gameplay capture | not said yet | scale take; 7 s scenery 定场, one 15 s take, ring burst 19.5 s and explosion 22.5 s (定场 timing, impact) |
+| R6 | 2026-11-30 | `20261130_xiaowang-bamboo-fight-part1.mp4`, `_part2.mp4` | @小王不AI干正事 第2集 "AI超写实武侠打斗", black and white, realistic, straw hats in a bamboo forest; recorded in two parts, 63 s; 1,826 likes, 991 saves | AI: Seedance 2 | Grace: "even better" than R1 to R5 (the AI set), no detail per clip | cut montage but slower: median shot 2.2 s (part 1) and 1.2 s (part 2); sparks on the clashes; prompt in the caption, not recorded |
+| R7 | 2026-11-30 | `20261130_aigczyb-moon-battle.mp4` | @AIGC 作业本 第420集 月下无限连招 战斗篇: one swordswoman against a crowd of shadow assassins on mirror water under a full moon, 30 s; 3,861 likes | AI: Seedance 2.5, reference images and a reference video | Grace: "even better" than R1 to R5 (the AI set), no detail per clip | cut montage inside the generation: median shot 0.77 s; ice-blue attack, black-gold vortex, gold dragon climax (9); prompt in `fight-prompts.md`  Deep breakdown Dec 4: `sources/fight-refs/20261204_aigczyb-moon-breakdown.md`. |
+| R8 | 2026-11-30 | `20261130_aigczyb-moon-sworddance.mp4` | @AIGC 作业本 第419集 月下无限连招 舞剑篇: one swordswoman, 15 s prompt (the post adds more clips after it); 317 likes | AI: Seedance 2.5, first frame | Grace: "even better" than R1 to R5 (the AI set), no detail per clip | followed a 10-beat timed prompt in one generation; median shot 0.70 s; short wind-up, two impacts, back to the first frame (1, 7, 起势 timing); prompt in `fight-prompts.md`  Deep breakdown Dec 4: `sources/fight-refs/20261204_aigczyb-moon-breakdown.md`. |
+| R9 | 2026-11-30 | `20261130_aigczyb-416-chase-longtake-prompt.png` | @AIGC 作业本 第416集, move 1 of 5: 高速追踪长镜头, a flying-sword chase (screenshot of the prompt only) | AI (prompt only) | not said yet | not a fight; prompt kept for chases and 轻功 (cards `fpv`, `dive`) |
+| R10 | 2026-11-30 | `20261130_alasai-30s-fight-cameras.mp4` | @阿拉赛博警 Seedance 2.5 30s持续打戏 运镜分解: two youths on neon palace roofs, each 0.5 s beat labelled with its camera move | AI: Seedance 2.5 | | 0.5 s beats each opening with a named camera move; red against blue energy; tiles answer every hit (action rules 1, 3, 8); prompt in `fight-prompts.md` 4 |
+| R11 | 2026-11-30 | `20261130_alasai-bamboo-fight-cameras.mp4` | @阿拉赛博警 竹林侠影 breakdown: segment labels (camera type, chain, action) | AI | | one arc of mini-phrases, each in a new place: road, bamboo tops, clouds, fall, final blow and 定格 (rules 5, 6); `fight-prompts.md` 5 |
+| R12 | 2026-11-30 | `20261130_alasai-horseback-fight-cameras.mp4` | @阿拉赛博警 骑马篇: horseback fight, camera chain per segment | AI: Seedance 2.5 | | the set used as weapons (flagpole, broken wall, narrow pass); cuts on the beat above chance (47% vs 29%); `fight-prompts.md` 5 |
+| R13 | 2026-11-30 | `20261130_yangyang-guoman-running-tracking.mp4` | @羊羊Vincent 3D国漫奔跑: one continuous backward tracking shot over Chang'an roofs | AI (3D 国漫) | | timed 3 s acts inside one take; the world collapses behind her (rules 3, 5); `fight-prompts.md` 6 |
+| R14 | 2026-11-30 | `20261130_baolaoshi-follow-person-vs-weapon.mp4` | @AI研究院-爆老师 机位跟人 vs 机位跟兵器 | AI, breakdown | | the camera anchor rule; wide 2 s no cut; blades meet mid-frame; wrist and blade in one frame; hold the empty field after (rules 1, 2, 4, 6) |
+| R15 | 2026-11-30 | `20261130_liudajian-wuxia-9-moves.mp4` | @我是刘大健 武侠戏常用运镜: nine moves, each with its purpose and a one-line prompt | AI | | each camera move is chosen for what the viewer should feel (the purpose line); `fight-prompts.md` 7 |
+| R16 | 2026-11-30 | `20261130_ciweixingqiu-ai-fight-method.mp4` | @刺猬星球super-i AI打戏秘籍 (102 s, voiceover) | AI: Seedance 2.0 | | name the moves; ACT view; follow the hero's momentum or the one hit; storyboard image plus prompt is most stable (rules 1, 2, 7, 9); `fight-prompts.md` 8 |
+| R17 | 2026-11-30 | `20261130_xiaogui-hailuo-time-freeze.mp4` | @小鬼当家_第五帧 Hailuo time-freeze cat fight | AI: Hailuo | | freeze at the zero point of contact, the look inside the freeze, sound drops in the freeze (rule 6); `fight-prompts.md` 9 |
+| R18 | 2026-11-30 | `20261130_hulijing-spear-red-energy.mp4` | Douyin @狐礼京-AICG 长枪 #AI打斗 #AI仙侠 (3.8万 likes, 1.2万 saves), 22 s loop, 16:9, about 17 shots | AI (model not stated) | Grace: Claude's remake far better than ChatGPT's | median shot about 1.2 s; cuts on the beat at chance (129 BPM bed, flat loudness); one accent colour; escalation by scale to a planet; ends on the opening face (rules 5, 8). Remade on Seedance 2.5 with the 九尾狐 girl from a timed-beat prompt: about 15 of 17 beats landed; `fight-prompts.md` 11 |
+| R19 | 2026-12-03 | `20261203_xingluo-wuxue-ink-effects.mp4` | @星罗科技-妮妮子 (小红书) 武学特效提示词拆解: four named ink effects (7.7万 likes, 5.2万 saves) | AI (model not stated) | | the effect turns the world into the style (dust into ink mountains, mist into far hills); effects build in named layers; quiet before the move; a speed ramp written as numbers with mist moving on by inertia (rules 6, 10); packaged as `特效skill.md`; `fight-prompts.md` 15 |
+| R20 | 2026-12-03 | `20261203_alasai-snow-wedding-dragon.mp4` | @阿拉赛博警 仿真人仙侠打戏 3 雪夜婚礼, 30 s, 14 labelled shots | AI: Seedance 2.5 | | the fight has a reason: a betrayal at the wedding before the first blow; the turn is shown as a transformation (the red wedding dress burns to red-gold particles, dark makeup grows); escalation by scale to an array and a dragon (rules 5, 11); camera name plus one action line per shot; `fight-prompts.md` 16 |
+| R21 | 2026-12-03 | `20261203_yitao-fan-vs-sword-24s.mp4` | @AI灵感捕手易陶 高燃仙侠打斗: sword against folding fan, rain, roofs, a hall, a cliff | AI: one 24 s generation from two character images (全能参考) | | a rhythm line on top (蓄力短、出招快、碰撞顿、恢复疾) and three impact tiers (light, heavy, final); four acts by time; one colour per fighter; the ending is a sheathe, dead silence, then the cut arrives late and the hall falls along its line (rules 6, 8, 12); `fight-prompts.md` 12 |
+| R22 | 2026-12-03 | `20261203_jishiyanyu-shuirenxiuluo-flova.mp4` | @几时烟雨AIGC 《水刃修罗》 制作思路 (4,318 likes, 6,583 saves): Flova agent writes and binds, Seedance 2.5 renders | AI: Seedance 2.5, one 30 s 11-shot generation | | effects that cling to clothes and blade read as expensive; the motion line 惯性追尾机位+强动态模糊+TimeRamp fixes soft slow action; lines inside the prompt with their delivery; silence (wind stops, only water) before the decisive 居合; a leaf cut in two proves the cut; the last wide mirrors the first (rules 6, 10, 11, 12); `fight-prompts.md` 13 |
+| R23 | 2026-12-03 | `20261203_xiaolu-four-effect-templates.mp4` | @小鹿会点AIGC 4种高燃打戏提示词 (8,061 likes): 万剑归宗, 法相召唤, 漫天剑星, 能量冲击 | AI (3D 国漫) | | effects as fill-in templates with slots; each beat header says where the camera move ends; real martial-arts move names for the fists; energy in three layers; blur only the background, keep bodies and weapons sharp; stillness then burst (rules 6, 7, 10, 12); `fight-prompts.md` 14 |
+| R24 | 2026-12-06 | `20261206_leifai-wolf-shadow-army.mp4` | @iam.leif.ai (reposted on TikTok by saya afri; 22.4K likes, 9.3K saves): a lone dark hero against an army in the snow; his shadow rises as a giant black wolf | AI (model not stated); no dialogue | The scale of the images; the pace and the score (Grace, Dec 6) | 29 shots in 35.7 s (median 0.97 s, mean 1.2 s, 15 under 1 s). One giant shape per big beat that reads at a glance: the black wave rising over the army (7.5 to 10 s), the wolf-shaped wake carving a V through the snow (17 to 18.5 s), claws from the sky (15.5 to 16.5 s); a tiny army against the shape gives the scale. Face close-ups between the big shapes. The biggest images hold 2 to 2.5 s while the cuts around them run about 1 s (rule 14 confirmed). Sound: one continuous tonal score with heavy sub bass (20 to 30% of the energy below 120 Hz), loudness flat near -11 dB, no dialogue; cuts follow the action, not the beat (8 of 28 within 0.1 s of a beat, 34% by chance). |
+| R25 | 2026-12-06 | `20261206_moonlitdiary-school-bike-chase.mp4` | "Moonlit Diary", AI K-drama (TikTok; 219K likes, 20.9K saves, 5.6K shares): a school girl chased by a biker gang through rainy night alleys vaults the railings and takes a motorbike | AI (model not stated); Korean lines, Burmese subtitles (a re-upload) | Pace and detail inserts; cast styling (Grace, Dec 6) | 54 shots in 55.8 s (median 0.82 s, 36 under 1 s). The action is told through inserts between wides, 0.5 to 1 s each: throttle, brake lever, a boot on wet ground, keys held up, a wheel. A character's entrance gets a slow push-in close-up and a name card (hanja over the hangul reading, 27.5 s). Cast: idol-styled faces, a red-haired boy in a brown leather jacket, the girl in a navy school blazer; for modern series see `../shenmei/templates.md` 动物系脸型. Night blue with red and amber tail-light accents. Sound: wall-to-wall percussive score, loudness flat near -10 dB with only two dips (the first second, and 23 to 24 s before the boy's entrance); cuts not beat-locked (24 of 53, 47% by chance); a few Korean lines over the action ("위에서 지시내려왔어", "야 가자!"). Lines and cuts: `sources/fight-refs/20261206_moonlitdiary-*`. |
+| R26 | 2026-12-06 | `20261206_banzhanyue-foot-bow-scale.mp4` | @半盏月 《我有一剑》 ep 5 用脚开弓 (Douyin, Sep 25; 1.1万 likes, 3,527 saves, 2,920 shares): she draws a burning bow with her foot against a demon army | AI 3D 国漫; music only | Scale escalation; riding the arrow (Grace, Dec 6) | 21 shots in 30.4 s (median 1.4 s). Each beat bigger than the last: the shot leaves the bow (2 to 5 s) · the camera rides the arrow (5.5 to 7 s) · the hit on the army (7 to 10.5 s) · a golden phoenix rises behind her (11.5 to 14.5 s) · white flash, the arrow crosses outer space past galaxies (15 to 17.5 s) · a giant burning sword falls from a red sky onto the field (20 to 23 s) · white flash, black, impact (23.5 to 25.5 s) · she stands alone on the wall under the burning sky (26 to 30 s). A villain name card (六城魔王) opens it. Each new scale is entered through a white flash or by riding the projectile. Sound: one continuous score, flat near -11 dB; cuts not beat-locked (8 of 20, 40% by chance). |
+| R27 | 2026-12-06 | `20261206_yuzhou-flirt-fight-kiss.mp4` | @渔舟不唱晚 (Douyin, Nov 13; 2.5万 likes, 7,199 saves, 4,481 shares; "完美搭子"): in a rainy garden pavilion she spars with a sword, he answers with a bamboo stick, and it ends in a kiss | AI 3D 国漫; music only | Fighting as flirting; the choreography (Grace, Dec 6) | 12 shots in 39 s (median 1.6 s; the kiss holds about 7 s). The moves are play, not threat: she flips over the rail and lands in a crouch, he dodges by inches, blades pass a hand's width from faces and both smile (19.5 to 22.5 s, a two-shot over the crossed blade); she lunges with a back-arched flip (7 to 8 s, 15.5 to 18.5 s); splashes on the wet floor mark the footwork (1 s, 11 s). The turn: he knocks the sword out of her hand (25 s, the sword on the floor as an insert), catches her wrist and pulls her in (26 to 31 s), the kiss (32 to 39 s). Sword against bamboo keeps him the one holding back. Concept card `../story/concepts/flirt-fight.md`. Sound: soft continuous score near -13 dB. |
+
+## Open questions
+
+- What Grace likes about each clip (one line each, in chat; Claude fills the column).
+- Slow motion: how much do they use, against the "show the hit" lean? Not measured yet.
+- R1 to R5 are one game, R6 to R9 are AI. A live-action film fight would test whether the two modes hold outside games and AI.
+- R6's prompt is in its caption, not recorded.

@@ -1,0 +1,461 @@
+shots:
+- id: S01
+  sequence: seq-01
+  time:
+  - 0
+  - 3
+  beat: tails wagging down the steps
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: path
+  framing: MS low angle, 35mm
+  composition: fox center by intent, coming toward lens, steps lead in from top
+  camera: static
+  subject_action: the fox trots down the stone steps toward camera, all nine tails swaying high
+  emotion:
+    fox: high-spirited
+  set: 'mountain path: stone steps winding down through olive pines, sea of clouds behind, gold-peach sunrise, silver mist, tiny white wildflowers on the steps (world)'
+  refs:
+  - world
+  sfx: soft paw-steps on stone, wind in the pines, tails rustling
+  start_frame: 'S01 start: fox mid-step on the stone steps, tails up'
+  end_frame: 'S01 end: fox two steps lower, nearer the lens'
+  motion_prompt: ''
+  transition_out: cut_on_action
+  locks:
+  - identity
+  - tail_count_9
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S02
+  sequence: seq-01
+  time:
+  - 3
+  - 6
+  beat: walking down together
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: path
+  framing: WS, 28mm
+  composition: 'thirds: the pair on the left third walking right, sea of clouds fills the right'
+  camera: slow lateral track right
+  subject_action: the man and the fox walk down the path side by side
+  emotion:
+    man: content
+    fox: playful
+  set: 'mountain path: stone steps winding down through olive pines, sea of clouds behind, gold-peach sunrise, silver mist, tiny white wildflowers on the steps (world)'
+  refs:
+  - world
+  - man_fox_walk
+  sfx: footsteps on stone steps, soft wind, robes rustling
+  start_frame: 'S02 start: the pair side by side on the path, as in man_fox_walk'
+  end_frame: 'S02 end: the pair a few steps further down'
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks:
+  - identity
+  - costume
+  - tail_count_9
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S03
+  sequence: seq-01
+  time:
+  - 6
+  - 8.5
+  beat: she looks up at him
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: path
+  framing: CU, 85mm, low
+  composition: fox head on the right third, looking up and left, lead room left
+  camera: static
+  subject_action: the fox looks up at him and flicks her tails
+  emotion:
+    fox: playful
+  set: 'mountain path: stone steps winding down through olive pines, sea of clouds behind, gold-peach sunrise, silver mist, tiny white wildflowers on the steps (world)'
+  refs:
+  - world
+  sfx: soft wind, a small playful fox chirp
+  start_frame: 'S03 start: fox face, ears up, looking up out of frame left'
+  end_frame: 'none: holds on the start frame'
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks:
+  - identity
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S04
+  sequence: seq-01
+  time:
+  - 8.5
+  - 11
+  beat: he smiles down
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: path
+  framing: MCU, 85mm, high angle
+  composition: man on the left third looking down and right
+  camera: static
+  subject_action: the man looks down at her and smiles
+  emotion:
+    man: warm
+  set: 'mountain path: stone steps winding down through olive pines, sea of clouds behind, gold-peach sunrise, silver mist, tiny white wildflowers on the steps (world)'
+  refs:
+  - world
+  sfx: soft wind in the pines
+  start_frame: 'S04 start: the man looking down, soft smile beginning'
+  end_frame: 'none: holds on the start frame'
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks:
+  - identity
+  - costume
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S05
+  sequence: seq-01
+  time:
+  - 11
+  - 14
+  beat: the river below
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: river
+  framing: EWS, 24mm
+  composition: horizon high, river runs diagonal from lower left; the pair tiny on the right third
+  camera: static
+  subject_action: the pair step out onto the riverbank as mist drifts over the water
+  emotion:
+    man: content
+    fox: eager
+  set: 'riverbank at the foot of the mountain: warm grey stones, shallow gold river catching the sunrise, silver mist on the water, pines on the far bank'
+  sfx: river flowing over stones, distant birds, soft wind
+  start_frame: 'S05 start: wide riverbank, the pair arriving small on the right'
+  end_frame: 'S05 end: the pair at the water''s edge'
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks:
+  - identity
+  risk_tags:
+  - far_pullback
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S06
+  sequence: seq-01
+  time:
+  - 14
+  - 17
+  beat: she drinks
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: river
+  framing: MS, 50mm, low near the water
+  composition: fox on the left third head down to the water, man soft in the background right
+  camera: static
+  subject_action: the fox lowers her head and laps at the river, rings spreading
+  emotion:
+    fox: content
+    man: fond
+  set: 'riverbank at the foot of the mountain: warm grey stones, shallow gold river catching the sunrise, silver mist on the water, pines on the far bank'
+  sfx: gentle lapping of water, the river flowing
+  start_frame: 'S06 start: fox at the edge, head lowering'
+  end_frame: 'S06 end: fox muzzle at the water, ripples'
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks:
+  - identity
+  - tail_count_9
+  risk_tags:
+  - slow_speed
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S07
+  sequence: seq-01
+  time:
+  - 17
+  - 19
+  beat: he watches her
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: river
+  framing: MCU, 85mm
+  composition: man on the right third looking down-left
+  camera: static
+  subject_action: the man watches her drink and smiles
+  emotion:
+    man: tender
+  set: 'riverbank at the foot of the mountain: warm grey stones, shallow gold river catching the sunrise, silver mist on the water, pines on the far bank'
+  sfx: the river flowing, soft wind
+  start_frame: 'S07 start: the man watching, smiling'
+  end_frame: 'none: holds on the start frame'
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks:
+  - identity
+  - costume
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S08
+  sequence: seq-01
+  time:
+  - 19
+  - 22
+  beat: 仙气 rises from the water
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: river
+  framing: CU, 50mm, at water level
+  composition: fox muzzle mid-drink on the left third, the light rising right of her
+  camera: slow push-in
+  subject_action: mid-drink, soft light and silver mist begin to rise from the water around her
+  emotion:
+    fox: calm
+  set: 'riverbank at the foot of the mountain: warm grey stones, shallow gold river catching the sunrise, silver mist on the water, pines on the far bank'
+  sfx: water lapping, a faint shimmering chime as the light rises
+  start_frame: 'S08 start: fox mid-drink, ripples, sunrise on the water'
+  end_frame: 'S08 end: mist and light motes rising around her head'
+  motion_prompt: ''
+  intent: 仙侠灵气的感觉
+  transition_out: hard_cut
+  locks:
+  - identity
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S09
+  sequence: seq-01
+  time:
+  - 22
+  - 25
+  beat: the change
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: river
+  framing: MS, 50mm, low
+  composition: 'center by intent: the figure at the water''s edge is the axis'
+  camera: static
+  subject_action: a veil of mist and light swirls around her and settles, and the fox at the water is now a young woman kneeling in the same pose
+  emotion:
+    girl: serene
+  set: 'riverbank at the foot of the mountain: warm grey stones, shallow gold river catching the sunrise, silver mist on the water, pines on the far bank'
+  sfx: a soft whoosh of swirling mist, a faint airy shimmer
+  start_frame: 'S09 start: the fox drinking, wrapped in rising mist (same pose as the end of S08)'
+  end_frame: 'S09 end: the girl kneeling at the water in the same place, hands at the edge, red robe and 月白 披帛, mist thinning'
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks:
+  - pose_matches_S08
+  - costume
+  risk_tags:
+  - contact_pose
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S09b
+  sequence: seq-01
+  time:
+  - 25
+  - 31
+  beat: 'bridge: she sits up and opens her eyes (still kneeling)'
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: river
+  framing: MS, 50mm, low
+  composition: 'center by intent: the figure at the water''s edge is the axis'
+  camera: static
+  subject_action: she slowly draws both hands out of the water and straightens her back, still kneeling at the river's edge, her face lifting toward the light with her eyes closed; she does not stand up
+  emotion:
+    girl: serene
+  set: 'riverbank at the foot of the mountain: warm grey stones, shallow gold river catching the sunrise, silver mist on the water, pines on the far bank'
+  sfx: water dripping from her fingers, soft breeze in gauze
+  start_frame: the real last frame of the kept G6 take (kneeling, head down, hands in the river)
+  end_frame: none
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks:
+  - pose_matches_G6_last_frame
+  - costume
+  risk_tags: []
+  status: stills_approved
+  keeper_still: media/stills/S09b_start_a.png
+  review_note: 'Bridge between G6 and G7, added Nov 23 at Grace''s request: continuation join, start = G6''s real last frame.'
+- id: S10
+  sequence: seq-01
+  time:
+  - 25
+  - 28
+  beat: she lifts her head
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: river
+  framing: CU, 85mm
+  composition: her face on the right third, lead room left toward him
+  camera: static
+  subject_action: she lifts her head from the water, drops on her lips, and opens her eyes
+  emotion:
+    girl: wondering
+  set: 'riverbank at the foot of the mountain: warm grey stones, shallow gold river catching the sunrise, silver mist on the water, pines on the far bank'
+  sfx: water drops falling from her lips, the river flowing, wind in her hair
+  start_frame: 'S10 start: her face low over the water, eyes closed, hair and ribbons lifting in the wind'
+  end_frame: 'S10 end: head raised, eyes open, looking toward him'
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks:
+  - identity
+  - costume
+  - hair_ribbons
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S11
+  sequence: seq-01
+  time:
+  - 28
+  - 30.5
+  beat: he is mesmerized
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: river
+  framing: CU, 85mm
+  composition: man on the left third looking right toward her
+  camera: static
+  subject_action: he stares at her, breath caught, and his smile falls away
+  emotion:
+    man: mesmerized
+  set: 'riverbank at the foot of the mountain: warm grey stones, shallow gold river catching the sunrise, silver mist on the water, pines on the far bank'
+  sfx: the river flowing, his breath catching
+  start_frame: 'S11 start: the man frozen mid-step, looking at her'
+  end_frame: 'none: holds on the start frame'
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks:
+  - identity
+  - costume
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S12
+  sequence: seq-01
+  time:
+  - 30.5
+  - 34
+  beat: she rises and turns
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: river
+  framing: MS two-shot, 35mm
+  composition: her on the left third, him on the right, eyelines meet; she is about a head shorter
+  camera: static
+  subject_action: she rises and turns to him, robe and 披帛 lifting in the wind
+  emotion:
+    girl: shy
+    man: mesmerized
+  set: 'riverbank at the foot of the mountain: warm grey stones, shallow gold river catching the sunrise, silver mist on the water, pines on the far bank'
+  sfx: silk rustling in the wind, the river flowing
+  start_frame: 'S12 start: she kneels at the water''s edge, him standing behind on the right'
+  end_frame: 'S12 end: she stands facing him, robe settling'
+  motion_prompt: ''
+  transition_out: cut_on_action
+  locks:
+  - identity
+  - costume
+  - hair_ribbons
+  - height_difference
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S13
+  sequence: seq-01
+  time:
+  - 34
+  - 37.5
+  beat: he pats her head
+  lyric: ''
+  tier: C
+  model: kling4
+  scene: river
+  framing: MCU two-shot, 50mm
+  composition: profile two-shot, her left and lower, him right
+  camera: static
+  subject_action: they smile at each other and he pats her head, as he did when she was a fox
+  emotion:
+    girl: happy
+    man: tender
+  set: 'riverbank at the foot of the mountain: warm grey stones, shallow gold river catching the sunrise, silver mist on the water, pines on the far bank'
+  sfx: soft wind, the river flowing, fabric rustling
+  start_frame: 'S13 start: facing each other close, both smiling, his hand beginning to rise'
+  end_frame: 'S13 end: his hand resting on her head, both smiling'
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks:
+  - identity
+  - costume
+  - hair_ribbons
+  - height_difference
+  risk_tags:
+  - contact_pose
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S14
+  sequence: seq-01
+  time:
+  - 37.5
+  - 40
+  beat: together by the river
+  lyric: ''
+  tier: C
+  model: wan3
+  scene: river
+  framing: EWS, 24mm
+  composition: horizon high, the pair small on the lower third by the gold river
+  camera: slow pull back
+  subject_action: the two stand together by the river as the mist drifts; hold on the last frame
+  emotion:
+    girl: happy
+    man: content
+  set: 'riverbank at the foot of the mountain: warm grey stones, shallow gold river catching the sunrise, silver mist on the water, pines on the far bank'
+  sfx: the river flowing, soft wind, distant birds
+  start_frame: 'S14 start: the pair close by the water, small in the frame'
+  end_frame: 'S14 end: wider, the pair tiny by the gold river at sunrise'
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks:
+  - identity
+  - costume
+  risk_tags:
+  - far_pullback
+  - still_over_1s
+  status: planned
+  keeper_still: null
+  keeper_clip: null

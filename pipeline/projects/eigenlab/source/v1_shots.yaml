@@ -1,0 +1,277 @@
+shots:
+- id: V01
+  sequence: V1
+  time:
+  - 0
+  - 6
+  beat: 'V01 [voice] baseline: no voice description'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat (S1) says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.
+
+
+    overall_soundscape: Quiet dusk air, a faint wind.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Voice direction test: baseline: no voice description. Same seed (101) and scene as C01 where possible; only the voice description changes. Listen: younger? less AI?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: V02
+  sequence: V1
+  time:
+  - 0
+  - 6
+  beat: V02 [voice] young woman, bright, quick, conversational
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a 20-year-old woman''s bright, clear, natural conversational voice at medium-high pitch and a quick rate (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.
+
+
+    overall_soundscape: Quiet dusk air, a faint wind.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Voice direction test: young woman, bright, quick, conversational. Same seed (101) and scene as C01 where possible; only the voice description changes. Listen: younger? less AI?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: V03
+  sequence: V1
+  time:
+  - 0
+  - 6
+  beat: V03 [voice] little girl, playful
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a playful little girl''s voice, about six years old, high pitch, a bit cheeky (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.
+
+
+    overall_soundscape: Quiet dusk air, a faint wind.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Voice direction test: little girl, playful. Same seed (101) and scene as C01 where possible; only the voice description changes. Listen: younger? less AI?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: V04
+  sequence: V1
+  time:
+  - 0
+  - 6
+  beat: V04 [voice] teenage girl, deadpan sarcastic
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a teenage girl''s flat, deadpan, slightly sarcastic voice, casual, like complaining to a friend, not an announcer (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.
+
+
+    overall_soundscape: Quiet dusk air, a faint wind.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Voice direction test: teenage girl, deadpan sarcastic. Same seed (101) and scene as C01 where possible; only the voice description changes. Listen: younger? less AI?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: V05
+  sequence: V1
+  time:
+  - 0
+  - 6
+  beat: V05 [voice] young man, soft and warm
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a young man''s soft, warm, relaxed voice in his early twenties, medium pitch (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.
+
+
+    overall_soundscape: Quiet dusk air, a faint wind.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Voice direction test: young man, soft and warm. Same seed (101) and scene as C01 where possible; only the voice description changes. Listen: younger? less AI?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: V06
+  sequence: V1
+  time:
+  - 0
+  - 6
+  beat: V06 [voice] whisper, close to the mic
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, whispering in a young woman''s breathy voice very close to the microphone (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.
+
+
+    overall_soundscape: Quiet dusk air, a faint wind.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Voice direction test: whisper, close to the mic. Same seed (101) and scene as C01 where possible; only the voice description changes. Listen: younger? less AI?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: V07
+  sequence: V1
+  time:
+  - 0
+  - 6
+  beat: V07 [voice] sigh + tired natural tone with a pause
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a young woman''s tired, natural, everyday voice, sighing first and pausing briefly in the middle of the sentence (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.
+
+
+    overall_soundscape: Quiet dusk air, a faint wind.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Voice direction test: sigh + tired natural tone with a pause. Same seed (101) and scene as C01 where possible; only the voice description changes. Listen: younger? less AI?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: V08
+  sequence: V1
+  time:
+  - 0
+  - 6
+  beat: V08 [voice] casual Beijing accent, lazy
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a young woman''s lazy, casual voice with a light Beijing accent, drawling, amused (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.
+
+
+    overall_soundscape: Quiet dusk air, a faint wind.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Voice direction test: casual Beijing accent, lazy. Same seed (101) and scene as C01 where possible; only the voice description changes. Listen: younger? less AI?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: V09
+  sequence: V1
+  time:
+  - 0
+  - 6
+  beat: V09 [voice] English, young vlogger, not an announcer
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a young American woman''s casual vlogger voice, mid-twenties, fast and natural, like talking to a friend, not an announcer (S1), says: <d>[English] Nobody has come to greet me today. Rude.</d> After the line it blinks slowly and looks away; its tail flicks once.
+
+
+    overall_soundscape: Quiet dusk air, a faint wind.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Voice direction test: English, young vlogger, not an announcer. Same seed (101) and scene as C01 where possible; only the voice description changes. Listen: younger? less AI?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: V10
+  sequence: V1
+  time:
+  - 0
+  - 6
+  beat: V10 [voice] photoreal 古装 young woman, natural with a laugh
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Cinematic, photorealistic. A static medium close-up of a young woman in a pale blue Song dynasty dress standing in a courtyard under a plum tree, looking into the camera. She (S1), with the natural, unpolished, conversational voice of a 20-year-old woman, a small laugh in her voice, not a narrator, says: <d>[Chinese] 你来得正好，梅花刚开。</d> She smiles and a petal falls past her shoulder.
+
+
+    overall_soundscape: A light breeze through branches, quiet courtyard air.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Voice direction test: photoreal 古装 young woman, natural with a laugh. Same seed (101) and scene as C01 where possible; only the voice description changes. Listen: younger? less AI?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: V11
+  sequence: V1
+  time:
+  - 0
+  - 6
+  beat: V11 [voice] photoreal young scholar (man), quiet and hesitant
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Cinematic, photorealistic. A static medium close-up of a young scholar in a white Song dynasty robe sitting at a desk by a rainy window, looking up into the camera. He (S1), with the quiet, natural, slightly hesitant voice of a 22-year-old man, says: <d>[Chinese] 这场雨，下了三天了。</d> He glances at the window.
+
+
+    overall_soundscape: Steady rain outside, a quiet room.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Voice direction test: photoreal young scholar (man), quiet and hesitant. Same seed (101) and scene as C01 where possible; only the voice description changes. Listen: younger? less AI?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: V12
+  sequence: V1
+  time:
+  - 0
+  - 6
+  beat: 'V12 [voice] voice-over: young woman, intimate, unhurried'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A slow truck right along a misty river at dawn; a lone fisherman in a straw cape sits in a small boat, his mouth closed, not speaking. A young woman''s gentle, intimate voice, close to the microphone and unhurried (S1), says in an off-screen voiceover: <d>[Chinese] 孤舟蓑笠翁，独钓寒江雪。</d>
+
+
+    overall_soundscape: Soft falling snow, water lapping against the boat.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Voice direction test: voice-over: young woman, intimate, unhurried. Same seed (101) and scene as C01 where possible; only the voice description changes. Listen: younger? less AI?'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []

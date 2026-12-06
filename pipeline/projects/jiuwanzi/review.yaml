@@ -1,0 +1,114 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+landscape:
+  S06:
+    status: keeper
+    review_note: approved scene image used as is (already 16:9)
+    reviewed: '2026-11-13T06:51:40'
+    keeper_still: S06_start.png
+    keeper_clip: S06_v3.mp4
+    cut:
+      speed: 1.25
+      trim_out: 1.7
+  S01:
+    keeper_still: S01_start.png
+    status: keeper
+    reviewed: '2026-11-13T06:53:34'
+    keeper_clip: S01_v2.mp4
+    cut:
+      speed: 2.0
+  S02:
+    reviewed: '2026-11-13T06:53:56'
+    status: keeper
+    keeper_still: S02_end.png
+    keeper_clip: S02_v1.mp4
+    cut:
+      speed: 1.25
+  S05:
+    keeper_still: S05_start.png
+    status: keeper
+    reviewed: '2026-11-13T06:51:20'
+    keeper_clip: S05_v1.mp4
+    cut:
+      speed: 1.5
+  S08:
+    keeper_still: S08_start.png
+    status: motion_ready
+    reviewed: '2026-11-13T06:26:39'
+  S03:
+    keeper_still: S03_start.png
+    status: keeper
+    reviewed: '2026-11-13T05:06:58'
+    keeper_clip: S03_v1.mp4
+  S04:
+    keeper_still: S04_start.png
+    status: keeper
+    reviewed: '2026-11-13T06:50:59'
+    keeper_clip: S04_v1.mp4
+    cut:
+      speed: 2.0
+  S07:
+    keeper_still: S07_start.png
+    status: motion_ready
+    reviewed: '2026-11-13T05:18:39'
+  S18:
+    keeper_still: S18_end.png
+    status: keeper
+    reviewed: '2026-11-13T21:55:27'
+    keeper_clip: S18_v2.mp4
+    cut:
+      speed: 0.33
+      trim_out: 2.0
+  S16:
+    status: keeper
+    reviewed: '2026-11-13T06:31:31'
+    keeper_still: S16_end.png
+    keeper_clip: S16_v1.mp4
+    cut:
+      trim_out: 2.8
+  S09:
+    keeper_still: S09_start.png
+    status: keeper
+    reviewed: '2026-11-13T06:51:55'
+    end_frame_file: S09_end.png
+    keeper_clip: S09_v1.mp4
+    cut:
+      speed: 2.0
+  S10:
+    keeper_still: S10_start.png
+    status: keeper
+    reviewed: '2026-11-13T06:43:02'
+    end_frame_file: S10_end.png
+    keeper_clip: S10_v1.mp4
+    cut:
+      speed: 2.0
+  S15:
+    keeper_still: S15_start.png
+    status: keeper
+    reviewed: '2026-11-13T06:21:37'
+    keeper_clip: S15_v2.mp4
+  S11:
+    keeper_still: S11_start.png
+    status: keeper
+    reviewed: '2026-11-13T06:52:19'
+    keeper_clip: S11_v3.mp4
+    cut:
+      speed: 2.0
+  S12:
+    status: keeper
+    reviewed: '2026-11-13T06:43:38'
+    keeper_still: S12_start.png
+    end_frame_file: S12_end.png
+    keeper_clip: S12_v1.mp4
+    cut:
+      speed: 1.5
+  S14:
+    keeper_still: S14_start.png
+    status: motion_ready
+    reviewed: '2026-11-13T06:09:09'
+  S13:
+    keeper_still: S13_start.png
+    status: keeper
+    reviewed: '2026-11-13T06:52:34'
+    keeper_clip: S13_v2.mp4
+    cut:
+      speed: 1.25

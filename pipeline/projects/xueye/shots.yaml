@@ -1,0 +1,523 @@
+# 雪夜报恩: one 20-shot film for Eigen (text-to-video), prequel to 白狐与他. Hard cuts, no dialogue. Plan: source/eigen-fox-repays-20-shots.md
+
+shots:
+- id: X01
+  sequence: seq-01
+  time: [0, 11]
+  beat: "雪夜报恩 · 秋暮山路"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "远景 · 推"
+  subject_action: "秋暮山路"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，琥珀色秋暮映深绿松色。深秋黄昏，层层叠叠的山林和老松，远山顶上有一线初雪，一条山路蜿蜒在林间，山路上一个小小的人影背着竹编背篓，从画面右边向左边走。先是夕阳的光铺满山林，接着一群归鸦从左向右飞过天空，最后那个小小的人影在一棵老松下停住。远景，镜头缓慢向前推近，停稳在老松，一个连续镜头。松枝在风里轻轻摇。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有松枝还在轻轻动。声音：风过松林，远处的鸦鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 01 of 20. 起 Opening · 远景 · 推. Join to the next shot: Hard cut; the crows trail into 02. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X02
+  sequence: seq-01
+  time: [0, 9]
+  beat: "雪夜报恩 · 松根下的幼狐"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "中景 · 固定"
+  subject_action: "松根下的幼狐"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，琥珀色暮光映深褐树根。老松粗大的深褐色树根下，枯草和落叶间缠着一团藤蔓，旁边的地上放着一盏亮着的风灯。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。一只小小的白狐幼崽，通身雪白，毛又厚又蓬松，琥珀色的眼睛。小狐缩在树根间，后腿被藤蔓缠住。男子背对镜头蹲在画面右侧。先是小狐缩紧了身体，接着男子把竹编背篓放在地上，最后他慢慢俯下身，靠近小狐。中景，镜头固定不动，一个连续镜头。风灯的暖光照在小狐的白毛上。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有灯光还在轻轻动。声音：落叶轻响，小狐细细的叫声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 02 of 20. 起 Opening · 中景 · 固定. Join to the next shot: Hard cut that skips the untying. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X03
+  sequence: seq-01
+  time: [0, 6]
+  beat: "雪夜报恩 · 腿上的薄纱"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "特写 · 推"
+  subject_action: "腿上的薄纱"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖黄灯光映深褐树根。深色的树根前，藤蔓已经解开，散落在地上。一只小小的白狐幼崽，通身雪白，毛又厚又蓬松，琥珀色的眼睛。小狐的一条后腿上缠着一截米白色的薄纱。先是它低头舔了舔腿上的薄纱，接着抬起头，最后望向画面右边。特写，镜头缓慢向前推近，停稳在小狐的脸，一个连续镜头。灯光在它琥珀色的眼睛里闪着。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有灯光还在轻轻动。声音：风声，落叶。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 03 of 20. 起 Opening · 特写 · 推. Join to the next shot: Hard cut. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X04
+  sequence: seq-01
+  time: [0, 11]
+  beat: "雪夜报恩 · 放归山林"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "全景 · 拉"
+  subject_action: "放归山林"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，琥珀色暮光映深绿松林。松林边缘，深色的树干一根根立着，地上放着一盏亮着的风灯。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。一只小小的白狐幼崽，通身雪白，毛又厚又蓬松，琥珀色的眼睛。男子背对镜头站在画面右侧，小狐在画面左侧，腿上缠着米白色的薄纱。先是小狐一瘸一拐地向左走去，接着停下来回头望了他一眼，最后走进左边深色的树影里，看不见了，林边只剩风灯亮着。镜头从中景缓慢向后拉远，停稳在全景，一个连续镜头。暮色一点点变暗。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有灯光还在轻轻动。声音：爪子踩过落叶，风声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 04 of 20. 起 Opening · 全景 · 拉. Join to the next shot: Hard cut, full shot to extreme close-up. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X05
+  sequence: seq-01
+  time: [0, 6]
+  beat: "雪夜报恩 · 风灯"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "特写 · 固定"
+  subject_action: "风灯"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，栀子黄火光映深色暮色。地上一盏旧风灯，灯罩里一团栀子黄的火苗，背后是深色的树影。先是火苗被风吹得向右一偏，接着一片雪花落在灯罩上慢慢化开，最后火苗重新稳住。特写，镜头固定不动，一个连续镜头。灯罩上的水珠闪着光。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有火苗还在轻轻动。声音：风声，火苗轻响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 05 of 20. 起 Opening · 特写 · 固定. Join to the next shot: Cross dissolve 2.0 s; wind and snow lead by 1.5 s; reposition V06 so its point of light sits where the flame was. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X06
+  sequence: seq-01
+  time: [0, 11]
+  beat: "雪夜报恩 · 多年后的雪夜"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "远景 · 固定"
+  subject_action: "多年后的雪夜"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，鸦青雪夜映一点暖黄灯光。多年后的一个雪夜，鸦青色的天空下，远山都盖着雪，一条山路在黑色的松林间盘旋。山路上只有一点暖黄的灯光，是一个提着风灯的小小人影，正从画面右边向左边走。先是大雪从左向右斜斜地飘，接着那点灯光沿着山路慢慢向左移动，最后停在山路的拐弯处。远景，镜头固定不动，一个连续镜头。雪落在黑松上，松枝微微下垂。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有雪还在轻轻动。声音：呼啸的风雪声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 06 of 20. 承 Journey · 远景 · 固定. Join to the next shot: Hard cut on a gust. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X07
+  sequence: seq-01
+  time: [0, 9]
+  beat: "雪夜报恩 · 顶风前行"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "中景 · 跟拍"
+  subject_action: "顶风前行"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，鸦青雪夜映暖黄灯光。黑松林间的山路，地上积着薄雪，两旁是深色的松树干。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。外披一件鸦青色带兜帽的斗篷，戴一顶竹编斗笠。他背对镜头，一手提着风灯，竹编背篓里装着一捆草药，腰间挂着一只葫芦。先是他低着头顶风向画面左边走，接着斗篷被风吹得向右扬起，最后他抬手压住斗笠，继续向左走，直到结束都没有停步，也没有走出画面。中景，镜头在他的侧后方，跟着他向左匀速平稳地移动，一个连续镜头。雪从左向右扑在斗篷上。声音：踩雪的脚步声，呼啸的风。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 07 of 20. 承 Journey · 中景 · 跟拍. Join to the next shot: Hard cut on movement; footsteps stop at the cut. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X08
+  sequence: seq-01
+  time: [0, 6]
+  beat: "雪夜报恩 · 灯灭"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "近景 · 固定"
+  subject_action: "灯灭"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，栀子黄火光映黑松。他刚刚停下脚步，一盏风灯提在他垂下的手里，还在前后晃荡，宽大的斗篷袖子遮住了手，画面里只看到风灯和一截鸦青色的斗篷下摆，背后是黑松和飞雪。先是一阵猛风扑来，风灯猛地一晃，接着火苗被吹得贴向右边，最后火苗熄灭了，只剩一缕白烟。近景，镜头固定不动，一个连续镜头。火灭之后画面暗成一片鸦青。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有白烟和雪还在轻轻动。声音：一阵猛烈的风，火苗熄灭的轻响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 08 of 20. 承 Journey · 近景 · 固定. Join to the next shot: Hard cut out of the dark. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X09
+  sequence: seq-01
+  time: [0, 11]
+  beat: "雪夜报恩 · 迷路"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "全景 · 拉"
+  subject_action: "迷路"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，一片鸦青的雪夜。漆黑的松林里，四周只剩鸦青色的夜和飞雪，看不见路。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。外披一件鸦青色带兜帽的斗篷，戴一顶竹编斗笠。他背对镜头站在画面中央，手里提着熄灭的风灯。先是他向右看，接着向左看，最后停在原地，望着画面左前方的黑松林。镜头从他背后的中景缓慢向后拉远，他在画面里显得很小，最后停稳，一个连续镜头。风雪从左向右扑过他的身体，斗篷和斗笠上积着雪。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有风雪还在轻轻动。声音：呼啸的风雪，松枝断裂的一声轻响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 09 of 20. 承 Journey · 全景 · 拉. Join to the next shot: Hard cut to his point of view; the wind trails into 10 and fades. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X10
+  sequence: seq-01
+  time: [0, 9]
+  beat: "雪夜报恩 · 黑林里的眼睛"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "远景 · 主观推"
+  subject_action: "黑林里的眼睛"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，鸦青雪夜里一对琥珀色的光。他的视角：左前方黑色的松林深处，树影重重，有一块黑色的大岩石。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。先是风雪稍稍停歇，接着树影深处亮起一对琥珀色的光，最后白狐从黑影里走出来，站上那块黑岩。以他的视角，镜头缓慢向前推进，停稳，一个连续镜头。白狐身后是黑松，画面里只有它是亮的。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有雪还在轻轻动。声音：风声变小，一声轻轻的爪子落地声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 10 of 20. 承 Journey · 远景 · 主观推. Join to the next shot: Hard cut in on the same axis, same rock; the wind eases. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X11
+  sequence: seq-01
+  time: [0, 9]
+  beat: "雪夜报恩 · 回头的白狐"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "中景 · 固定"
+  subject_action: "回头的白狐"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，鸦青夜色映雪白狐影。黑岩上，身后是一片黑色的松林。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。白狐侧身站在黑岩上，头朝画面左边。先是它朝画面右边竖起耳朵，接着大尾巴轻轻一摆，最后向左走了几步，停下来回头望向右边。中景，镜头固定不动，一个连续镜头。细雪落在它的毛上。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有雪还在轻轻动。声音：风声，爪子踩雪的轻响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 11 of 20. 转 Turn · 中景 · 固定. Join to the next shot: Hard cut, reverse shot. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X12
+  sequence: seq-01
+  time: [0, 6]
+  beat: "雪夜报恩 · 抬头"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "近景 · 推"
+  subject_action: "抬头"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，鸦青夜色映斗笠上的白雪。黑松林里飞着细雪。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。外披一件鸦青色带兜帽的斗篷，戴一顶竹编斗笠。他侧身站着，斗笠的檐遮住了脸。先是他抬起头，接着向左迈出一步，最后停住，望着左前方。近景，镜头缓慢向前推近，停稳，一个连续镜头。斗笠边缘挂着冰凌，雪落在肩上。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有雪还在轻轻动。声音：风声，踩雪的一步。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 12 of 20. 转 Turn · 近景 · 推. Join to the next shot: Hard cut; the music lifts. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X13
+  sequence: seq-01
+  time: [0, 14]
+  beat: "雪夜报恩 · 领路穿谷"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "远景 · 航拍 ★"
+  subject_action: "领路穿谷"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，鸦青雪夜映一白一黑两个小点。从高空俯看雪夜的山谷，黑色的松林之间有一条细细的小路。小路上一个白色的小点在左前方，一个深色的小身影跟在后面，两个从画面右边向左边穿过山谷。先是白点向左走，接着深色的身影跟上，最后两个保持同样的距离一直向左走，直到结束都没有停下，也没有走出画面。远景，镜头在山谷上方的高空，跟着他们向左缓慢平稳地飞行，一个连续镜头。雪从左向右斜飘，松林在下方缓缓移动。声音：高处的风声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 13 of 20. 转 Turn · 远景 · 航拍 ★. Join to the next shot: Hard cut on the sound of the boot in the snow. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X14
+  sequence: seq-01
+  time: [0, 6]
+  beat: "雪夜报恩 · 爪印"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "特写 · 固定"
+  subject_action: "爪印"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，冷蓝雪光映深色冻土。深色的冻土和石块上覆着一层薄雪。先是一串小小的爪印向左延伸，接着一只白色的软靴踩在爪印旁边，最后靴子停住。特写，镜头固定不动，一个连续镜头。细雪落进爪印里。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有细雪还在轻轻动。声音：踩雪的一声轻响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 14 of 20. 转 Turn · 特写 · 固定. Join to the next shot: Hard cut. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X15
+  sequence: seq-01
+  time: [0, 11]
+  beat: "雪夜报恩 · 坡顶望屋"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "全景 · 拉"
+  subject_action: "坡顶望屋"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，鸦青雪夜映山下一点暖黄。坡顶一块黑色的大岩石，身后是黑松，山下远处有一扇亮着的纸窗。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。外披一件鸦青色带兜帽的斗篷，戴一顶竹编斗笠。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。白狐已经站在画面左边，他已经站在白狐的右后方，两个都背对镜头。先是两个一起望着山下那扇亮着的纸窗，接着雪慢慢小了，最后他的斗篷被风轻轻吹向右边。镜头从他们背后的中景缓慢向后拉远，最后停稳在全景，一个连续镜头。雪小了，风也轻了。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有细雪还在轻轻动。声音：风声渐弱。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 15 of 20. 转 Turn · 全景 · 拉. Join to the next shot: Hard cut. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X16
+  sequence: seq-01
+  time: [0, 9]
+  beat: "雪夜报恩 · 山脚小屋"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "远景 · 固定"
+  subject_action: "山脚小屋"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，栀子黄窗光映鸦青雪夜。山脚下一座小木屋，纸窗透出栀子黄的光，屋檐下挂着冰凌，四周是黑色的松树。先是窗里的光微微跳动，接着屋顶的烟囱冒出一缕白烟，最后一个深色的身影从画面右边走到门前。远景，镜头固定不动，一个连续镜头。细雪落在屋顶上。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有炊烟还在轻轻动。声音：风声变轻，远处松枝上的雪落下。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 16 of 20. 合 Return · 远景 · 固定. Join to the next shot: Hard cut, wide to medium. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X17
+  sequence: seq-01
+  time: [0, 9]
+  beat: "雪夜报恩 · 门口回望"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "中景 · 推"
+  subject_action: "门口回望"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，栀子黄门光映鸦青雪夜。小木屋的门开着，暖黄的光洒在门前深色的石阶上。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。外披一件鸦青色带兜帽的斗篷，戴一顶竹编斗笠。他背对镜头站在门口的光里。先是他把背上的竹编背篓放在石阶上，接着侧过头，望向画面左边的松林，最后停住不动。中景，镜头缓慢向前推近，停稳在他的背影，一个连续镜头。斗篷上的雪在暖光里闪着光。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有暖光和细雪还在轻轻动。声音：门轴轻响，屋里炭火的噼啪声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 17 of 20. 合 Return · 中景 · 推. Join to the next shot: Hard cut, reverse shot. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X18
+  sequence: seq-01
+  time: [0, 9]
+  beat: "雪夜报恩 · 隐入松影"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "近景 · 固定"
+  subject_action: "隐入松影"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，鸦青夜色映远处暖窗。林边一块黑色的岩石，身后是黑松。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。白狐蹲坐在黑岩上，望向画面右边的暖窗。先是它眨了眨眼，接着把尾巴绕到身前，最后转身走进身后的松影里，看不见了，只剩黑岩。近景，镜头固定不动，一个连续镜头。暖窗的光在它的眼睛里闪了一下。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有细雪还在轻轻动。声音：风声，爪子踩雪的轻响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 18 of 20. 合 Return · 近景 · 固定. Join to the next shot: Hard cut indoors; the wind trails 1 s into the crackle of the fire. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X19
+  sequence: seq-01
+  time: [0, 9]
+  beat: "雪夜报恩 · 灯重新点亮"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "特写 · 推"
+  subject_action: "灯重新点亮"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，栀子黄灯光映纸窗。小屋里，纸窗下的木案上，那盏风灯重新点亮了，旁边放着一捆草药和一只葫芦。先是灯里的火苗稳稳地亮着，接着纸窗外映出一个毛茸茸的狐狸影子，从右向左缓缓走过，最后窗纸上只剩淡淡的雪光。特写，镜头缓慢向前推近，停稳，一个连续镜头。窗纸上有细细的雪影。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有火苗还在轻轻动。声音：火苗轻响，窗外很轻的爪子声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 19 of 20. 合 Return · 特写 · 推. Join to the next shot: Cross dissolve 1.5 s; birdsong leads by 1 s. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: X20
+  sequence: seq-01
+  time: [0, 14]
+  beat: "雪夜报恩 · 石阶上的旧纱"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "雪夜报恩"
+  framing: ""
+  composition: ""
+  camera: "特写到中景 · 拉"
+  subject_action: "石阶上的旧纱"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，金色晨光映雪后山林。雪停后的清晨，金色的阳光照在小木屋的屋檐上，门前深色的石阶上放着一截褪了色的米白色薄纱和一枝挂着红果的树枝，一串小小的爪印通向左边的松林。小屋的门在画面右边，松林在左边。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。外披一件鸦青色带兜帽的斗篷，戴一顶竹编斗笠。先是晨光照到石阶上的薄纱，接着他从画面右边的门里走出来，背对镜头走到石阶前，最后蹲下身，望向左边的松林。镜头贴着石阶，从褪色的薄纱和红果枝的特写开始，缓慢向后拉到中景，停稳，一个连续镜头。屋檐的冰凌滴着水。动作做完后画面停住两秒，人物和动物都不再动，镜头停稳，只有冰凌的水滴还在轻轻动。声音：清晨的鸟鸣，冰凌滴水。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Shot 20 of 20. 合 Return · 特写到中景 · 拉. Join to the next shot: Fade out 2 s. Check: the actions finish, the last two seconds hold still, direction and positions match the plan."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null

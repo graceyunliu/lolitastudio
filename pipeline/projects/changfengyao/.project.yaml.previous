@@ -1,0 +1,80 @@
+# lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
+project:
+  id: changfengyao
+  title: "长风谣: snow on the bamboo road"     # quoted: the colon broke YAML parsing (fixed 2026-11-26)
+  shelf: production   # production | inventory | parked (Projects menu; Done is worked out from the files)
+  format: music_video            # music_video | narrative_short | pov_short | explainer
+  modules: [music_video, historical, character_continuity, fight]
+  platform: tiktok
+  aspect_ratio: "16:9"            # switched from 9:16 by Grace, Nov 27 01:41 (posting outside TikTok)
+  resolution: [1920, 1080]
+  target_seconds: 40                # Nov 28: the 15 s S04 take split into S04 (8 s) and S05 (6 s); total about 39.5 s
+  budget_cap_usd: 10.0
+  style: null                    # a folder in kb/craft/styles/; none fits, so the 画质 block is the style suffix in prompts.yaml
+  universe: null
+  media_root: media
+  created: 2026-11-26
+  video_model: seedance_dreamina # Seedance 2.0 Pro on Dreamina (Studio provider: dreamina). See notes.
+
+song:                            # music_video module only
+  title: 长风谣
+  artist: ""                     # opening theme of a drama; fill from the TikTok sound page
+  recording: "36.8 s excerpt in changfengyao_liuyuning.mp3 (Grace, Nov 30); opens mid-song at full band"
+  rights_route: tiktok_official_sound   # tiktok_official_sound | licensed | cover | original
+  section_in: 0.0               # seconds into the recording (open question)
+  section_out: 36.8
+  peak_time: 17.0                # seconds into the chosen section where the music peaks (open question); S04 and S09 land on beats near it
+  guide_audio: changfengyao_liuyuning.mp3              # local temp guide track for editing only; never published
+
+release:
+  platforms: [小红书, Instagram]
+
+# Eight phases (spec section 3.1). Each gate: open | done | waived (add a reason).
+gates:
+  intent: open        # audience, duration, budget, rights route
+  source: open        # song brief, lyric map, history vs legend, references
+  structure: open     # treatment chosen, beat map, hook, ending
+  continuity: open    # character, set and prop masters approved
+  plan: done      # set in Studio 2026-12-01 | was: shot ledger locked, joins planned, budget estimated
+  produce: done      # set in Studio 2026-12-01 | was: all keeper stills and clips logged
+  edit: done      # set in Studio 2026-12-01 | was: set in Studio 2026-12-01 | was: picture lock from edit.yaml, QC passed
+  release: open       # exported, posted, caption, disclosure
+  learn: open         # results logged, lessons promoted
+
+open_questions: []    # anything Grace must decide; blocks the next phase while not empty
+answered_questions:    # moved here by the chair, Nov 26 19:40, from Grace's answers in the Room
+  - "Ending length (Grace, Nov 30): generate the full 40.5 s plan; the song (36.8 s) ends before S10 does, and where to trim, if at all, is decided in the edit."
+  - "Cold open (Grace, Nov 27 03:51): yes. Open on a 1 s flash of the S09 sweep (slow motion, ring of snow), hard cut to S01. Edit only, from the kept S09 clip."
+  - "Song section (Grace, Nov 27 03:49): not picked yet; plan the movements first and she matches the song in the edit. Shot times stay a placeholder grid."
+  - "Sabre fix: not needed. Zoomed check of masters/swordswoman-turnaround.png (Nov 26 23:55): the sabre already hangs on her LEFT hip with steel/iron fittings and her left hand rests on it; hair matches the face master. The fix was based on a misread. Turnaround to approve as is (Grace's click)."
+  - "Song section / peak: Grace (Room 19:07): 'we don't need to pick the song, 长风谣 is the song.' She adds the official TikTok sound at posting and places it there, so shots stay on the 30 s placeholder grid with the hero sweep (S09) around 20 s."
+  - "Her hair: Grace (Room 19:05): 'keep her hair the same as the reference photo' (masters/swordswoman-face.png). Not a bun, not 朝天髻."
+masters:               # - {id, kind: character|set|prop, file, approved}
+  - {id: swordsman-face, kind: character, file: masters/swordsman-face.png, approved: true}
+  - {id: swordsman-turnaround, kind: character, file: masters/swordsman-turnaround.png, approved: true}
+  - {id: swordswoman-face, kind: character, file: masters/swordswoman-face.png, approved: true}
+  - {id: swordswoman-turnaround, kind: character, file: masters/swordswoman-turnaround.png, approved: true, note: "approved as is by Grace Nov 27 01:42; sabre already on her LEFT hip with iron fittings, no edit needed"}
+  - {id: location-bamboo-road-A, kind: set, file: masters/location-bamboo-road-A.png, approved: true, note: "9:16 original (941x1672); superseded for shots by location-bamboo-road-A-16x9 (Nov 27); kept as the source the blocking map was measured from"}
+  - {id: location-bamboo-road-A-16x9, kind: set, file: masters/location-bamboo-road-A-16x9.png, approved: true, note: "Grace Nov 27 03:08: road A widened to 16:9 with an open, walkable grove (most open on the east, right side) for the grove fight"}
+  - {id: location-set-sheet-2x2, kind: set, file: masters/location-set-sheet-2x2.png, approved: true, note: "four views of the same set: road view, overhead, side view into the east grove, high angle; for stills and checks, not sent to Seedance"}
+  - {id: killer-turnaround, kind: character, file: masters/killer-turnaround.png, approved: true, note: "v2 (Chinese edit) Nov 27 13:45: round-toe 布鞋, straight single-edged 刀 with ring pommel, close hood, round-collar jacket; v1 (ninja read) kept as killer-turnaround-candidate-v1.png"}
+  - {id: location-set-road, kind: set, file: masters/location-set-road.png, approved: true, note: "road view; cut from location-set-sheet-2x2 Nov 28 so Seedance gets single views"}
+  - {id: location-set-overhead, kind: set, file: masters/location-set-overhead.png, approved: true, note: "overhead view; cut from location-set-sheet-2x2 Nov 28 so Seedance gets single views"}
+  - {id: location-set-side-grove, kind: set, file: masters/location-set-side-grove.png, approved: true, note: "side view into the east grove with the clearing; cut from location-set-sheet-2x2 Nov 28 so Seedance gets single views"}
+  - {id: location-set-high, kind: set, file: masters/location-set-high.png, approved: true, note: "high angle across the road; cut from location-set-sheet-2x2 Nov 28 so Seedance gets single views"}
+  - {id: location-aerial-map-16x9, kind: set, file: masters/location-aerial-map-16x9.png, approved: true, note: "straight-down map, north up; scale from the 4 m road is about 25 px per m, so the frame is about 66 m across and 37 m of road; base for movement paths and re-measuring scenes.yaml; not sent to Seedance"}   # road straight up the frame into the dusk glow, bends left near the glow; scenes.yaml bamboo_road is built from it
+
+sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
+  - id: seq-01
+    shots: [S01, S02, S03, S04, S05, S06, S06b, S07, S08, S08b, S09, S10]
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+
+notes: >-
+  Video model: Seedance 2.0 Pro on Dreamina (provider dreamina in Studio, model key seedance_dreamina, paid in Dreamina credits).
+  The Dreamina CLI uses its default model unless DREAMINA_MODEL_VERSION is set in .env, so confirm it is 2.0 Pro before the first take.
+  Seedance minimum clip is 4 s: S03 and S06 (2 s each) are made at 4 s and trimmed.
+  Style: the 画质 block from source/changfengyao-casting-kit.md is the prompts.yaml suffix for every still and frame.
+  Blocking: scenes.yaml bamboo_road, all cameras on the west side of the road axis (up the road = frame left or deep, her side = frame right or near).
+  Camera moves: merged Nov 26 from source/changfengyao-camera-blocking-v1.md, mirrored to the west side; shots.yaml `camera` is the source of truth. Key light: the dusk glow up the road (scenes.yaml sun, bearing 98), always frame left or deep.

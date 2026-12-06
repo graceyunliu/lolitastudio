@@ -1,0 +1,130 @@
+# Set geography for 长风谣. Marks are metres on a top-down plan (x east, y north).
+# Built from masters/location-bamboo-road-A.png: from the master's camera the road runs straight up the frame
+# (north, +y) into the dusk glow, then bends LEFT (west) near the glow. Road is about 4 m wide (x -2 to +2),
+# dense bamboo walls on both verges.
+#
+# THE LINE is the road axis (her_block to him_stop). EVERY camera stays on the WEST side (x < 0), so:
+#   - up the road (north: the glow, the bend, where he comes from, the far killers) is always frame LEFT or deep in frame;
+#   - down the road (south: her side, the near killers) is always frame RIGHT or near camera;
+#   - he is always left of her on screen, she is always right of him.
+# Her sabre scabbard is on her LEFT hip: when she faces north (S01 to S05) that hip is on the camera side;
+# when she faces south (S07 to S10) it is her far hip, away from camera, and the drawn sabre is in her right hand, camera side.
+#
+# Merged Nov 26 with source/changfengyao-camera-blocking-v1.md (v1 was drawn from the EAST bank; mirrored onto this map).
+# v1 mark names on this map: C = clash, KG = drop_n (glow end), KN = drop_s (near end). Killers land on the EAST half (x > 0),
+# never on the camera's half. Wind blows from the glow end down the road: left to right in side-on shots, toward camera on axis.
+# Camera moves live in each shot's `camera` field in shots.yaml; the setups below are where each move STARTS.
+aspect: "16:9"
+scenes:
+  - id: bamboo_road
+    cast: {swordsman: the swordsman, swordswoman: the swordswoman, killers_n: masked killers (glow end), killers_s: masked killers (near end)}
+    line: [her_block, him_stop]          # the road axis; cameras stay west (x < 0)
+    # Key light (L066, added 2026-11-26 by the script supervisor): one fixed world position for every shot. The key is the
+    # dusk glow at the far bend, up the road: bearing 98 deg from the clash mark (same angle convention as the cameras:
+    # 0 east, 90 north), very low (at the horizon, the sun is down behind the bend). Every camera is west of the road, so the
+    # key is always frame LEFT or deep in frame: in frame, deep and just left of centre in S01, S02, S08, S10; off frame left
+    # in S03 to S07 and S09 (side or back light from the left). Shadows fall down the road: toward camera and frame right.
+    # The near foreground is in cool blue shadow (location A). Informational: blocking.py does not read this key yet.
+    sun: {bearing: 98, elevation: low, source: dusk glow at the bend}
+    marks:
+      glow_bend: [-3, 30]                # the road bends left (west) into the dusk glow; top of frame in location A
+      him_enter: [-0.6, 22]              # S01: he walks out of the glow, just past the bend
+      him_walk: [0, 18.5]                # S01 end: three seconds of walking later
+      him_stop: [0, 10]                  # S02: he stops on the road, about 6 m from her (a readable medium in S02)
+      her_block: [0, 4]                  # S01 to S03: she blocks the road on the near side
+      her_lunge: [0, 6.8]                # S04 start: mid-charge, one step from contact (the charge runs across the S03 cut)
+      him_lunge: [0, 9.2]
+      clash: [0, 8]                      # where the blades meet (v1's contact mark C); centre of the S09 orbit
+      her_clash: [0, 7.4]                # S04 end to S07 start: locked at the cross
+      him_clash: [0, 8.6]
+      her_b2b: [0, 7.7]                  # S07 end to S10: back to back, she faces south (down the road, toward camera side)
+      him_b2b: [0, 8.3]                  #                   he faces north (up the road, toward the glow)
+      drop_n: [0.6, 12]                  # killers drop from the canopy at the glow end (north) and land here (v1's KG); east half
+      drop_s: [0.6, 4]                   # killers drop from the canopy at the near end (south) and land here (v1's KN); east half
+      close_n: [0.3, 9.8]                # S08 end: closed in on him
+      close_s: [0.3, 6.2]                # S08 end: closed in on her
+      thrown_n: [1.6, 12]                # S09 end: thrown back off the road into the east bamboo
+      thrown_s: [1.6, 4]
+    # Set shapes for the scene sheet (lgc.py scenesheet), added 2026-11-26 by the script supervisor from this file's header:
+    # "Road is about 4 m wide (x -2 to +2), dense bamboo walls on both verges". The bend into the glow is not drawn (its
+    # shape is not given). rect = [x0, y0, x1, y1] in metres; kind: ground, wall, street, water. blocking.py ignores this key.
+    shapes:
+      - {kind: wall, label: west bamboo, rect: [-12, -8, -2, 29]}
+      - {kind: wall, label: east bamboo, rect: [2, -8, 12, 29]}
+      - {kind: ground, label: "the road, about 4 m wide", rect: [-2, -8, 2, 29]}
+    props:
+      bend_glow: {at: [-3, 30], r: 1.5}  # the bright gap in the grove where the road turns away
+    cameras:
+      hook:    {at: [-0.4, 2.7], facing: 90, lens: 24, height: 0.5}                 # S01 knee-height wide down the road, her back near frame right; slow push in past her left shoulder
+      ots:     {at: [-0.3, 2.4], facing: 90, lens: 50, height: 1.5}                # S02 over her left shoulder (camera side) to him; breathing push
+      draw:    {at: [-1.0, 4.3], facing: 343, lens: 85, height: 1.0}                # S03 close on her left hip and the draw (her camera-side hip)
+      clash:   {at: [-3.2, 5.6], facing: 37, lens: 28, height: 0.6}                 # S04 low three-quarter two-shot: her nearer frame right, him frame left; short slide north along the west verge toward the clash
+      lock:    {at: [-2.0, 6.6], facing: 35, lens: 35, height: 1.4}                 # S05 close two-shot; breathing push-pull
+      canopy:  {at: [-5.2, 8], facing: 0, lens: 12, height: 6, tilt: 10}            # S06 START at canopy height in the west bamboo (was height 0.3, tilt 40 before the v1 merge); the camera drops with the killers to road level: glow-end killers frame left, near-end frame right
+      b2b:     {at: [-2.4, 6.4], facing: 34, lens: 35, height: 1.3}                 # S07 three-quarter from the south-west so he is not hidden behind her
+      high:    {at: [-7, 1], facing: 45, lens: 24, height: 9, tilt: -35}            # S08 high wide (16:9, Nov 27; was [-0.6,-3] facing 90): looks north-east across the road so it runs diagonally, glow end UPPER LEFT, near end LOWER RIGHT; tracks left (north-west), stays west
+      sweep:   {at: [-5.64, 8.0], facing: 0, lens: 18, height: 0.5}                 # S09 START side-on from the west, 5.64 m from the clash mark (was [-3.4, 4.6] facing 45, height 0.6); arcs about 62 deg toward the near end at the same radius and ends exactly on `end`; both killer groups start in frame
+      end:     {at: [-2.6, 3.0], facing: 73, lens: 18, height: 0.5}                 # S10 knee-height wide like S01, swung west so he shows beside her; where S09's arc ends (lens 18 to match S09 for the chain; was 24, facing 70); slow pull back and rise
+
+  # ---- Version B2 (Nov 27): the chase and the clearing. Same plan coordinates as bamboo_road (x east, y north, road centre x = 0),
+  # measured from masters/location-aerial-map-16x9.png (scale from the 4 m road, about 24 px per m). Map: structure/paths-map-B2.png.
+  # Chase rule: the camera always runs on the runners' LEFT, so they always move right to left; him ahead (left), her behind (right).
+  - id: grove_chase_1                       # S04b: east along the open snow band just off the road
+    cast: {swordsman: the swordsman, swordswoman: the swordswoman}
+    line: [her_c1, him_c1]                  # direction of travel (east); camera stays north (their left)
+    sun: {bearing: 98, elevation: low, source: dusk glow at the bend}
+    marks:
+      him_break: [2.5, 7.6]                 # S04b opens a beat after the break (cut on action from S04): he is already off the road, ahead
+      her_break: [0.8, 7.6]
+      him_c1: [14, 5.3]
+      her_c1: [11.3, 5.4]
+    cameras:
+      chase1: {at: [2.0, 11.0], facing: 264, lens: 35, height: 1.0}   # tracks east to about [13, 8.8] at their speed, panning left to face about 300 as it leads them; glow behind camera (exception)
+  - id: grove_chase_2                       # S04c: north-east then north through the gaps, about 20 m
+    cast: {swordsman: the swordsman, swordswoman: the swordswoman}
+    line: [her_c1, him_c2]
+    sun: {bearing: 98, elevation: low, source: dusk glow at the bend}
+    marks:
+      him_c1: [14, 5.3]
+      her_c1: [11.3, 5.4]
+      him_c2: [26, 18]
+      her_c2: [25.2, 15.6]
+    cameras:
+      chase2: {at: [12.0, 9.0], facing: 290, lens: 28, height: 0.8}   # fast side track north-west of them via [16.5, 10.8], [19.5, 13.5] to [22.2, 17], panning left with them to face about 0
+  - id: grove_chase_3                       # S04d: west over the top of the loop, then south-west down into the clearing
+    cast: {swordsman: the swordsman, swordswoman: the swordswoman}
+    line: [her_c2, him_lock]
+    sun: {bearing: 98, elevation: low, source: dusk glow at the bend}
+    marks:
+      him_c2: [26, 18]
+      her_c2: [25.2, 15.6]
+      him_lock: [12.8, 14.0]
+      her_lock: [14.0, 15.2]
+    cameras:
+      catch: {at: [21.5, 15.2], facing: 21, lens: 24, height: 8, tilt: -35}   # follows from inside the curve, panning left with them about 115 deg while descending to [16.4, 12.8] at chest height, ending facing about 135 (on the midpoint between them)
+  - id: bamboo_clearing                     # S05 to S10
+    cast: {swordsman: the swordsman, swordswoman: the swordswoman, killers_sw: masked killers (behind him), killers_ne: masked killers (behind her)}
+    line: [him_lock, her_lock]              # runs south-west (him) to north-east (her); every camera stays SOUTH-EAST of it
+    # Key light: the glow at the bend is north-west of the clearing (bearing about 135 from c2), so from every camera here it is deep in frame, left of centre.
+    sun: {bearing: 135, elevation: low, source: dusk glow at the bend}
+    marks:
+      c2: [13.4, 14.6]                      # centre of the clearing (open snow about 7 m across)
+      him_lock: [12.8, 14.0]
+      her_lock: [14.0, 15.2]
+      him_b2b2: [13.1, 14.3]                # back to back: he faces south-west (225), she faces north-east (45)
+      her_b2b2: [13.7, 14.9]
+      drop_sw: [10.8, 12.0]                 # killers drop behind him
+      drop_ne: [16.4, 17.6]                 # killers drop behind her
+      close_sw: [11.9, 13.1]
+      close_ne: [15.1, 16.3]
+      thrown_sw: [9.8, 11.0]
+      thrown_ne: [17.4, 18.6]
+    shapes:
+      - {kind: ground, label: "the clearing, open snow", rect: [10, 11, 17, 18]}
+    cameras:
+      lock2:   {at: [16.2, 11.2], facing: 130, lens: 35, height: 1.4}               # S05 close two-shot; breathing push-pull
+      canopy2: {at: [18.0, 10.0], facing: 125, lens: 14, height: 6, tilt: 10}      # S06 START in the canopy south-east of the clearing; drops with the killers
+      b2b2:    {at: [16.4, 11.6], facing: 135, lens: 35, height: 1.3}               # S07 three-quarter from the south-east
+      high2:   {at: [20.2, 8.0], facing: 136, lens: 24, height: 10, tilt: -38}      # S08 high wide over the clearing; rises slowly
+      sweep2:  {at: [17.3, 12.35], facing: 150, lens: 18, height: 0.5}             # S09 START side-on, 4.5 m from c2; arcs about 50 deg to end2 at the same radius
+      end2:    {at: [17.3, 12.35], facing: 150, lens: 18, height: 0.5}             # S10 starts where S09's static camera is (arc dropped Nov 27); slow pull back and rise to the south-east

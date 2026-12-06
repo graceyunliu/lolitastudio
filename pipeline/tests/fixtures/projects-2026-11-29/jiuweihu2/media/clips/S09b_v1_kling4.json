@@ -1,0 +1,28 @@
+{
+ "shot": "S09b",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "55fe314797284bbeb1ddc027e1742025",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S09b_start_a.png",
+ "end": null,
+ "prompt": "MS, 50mm, low, same framing held, camera static: she slowly draws both hands out of the water and straightens her back, still kneeling at the river's edge, her face lifting toward the light with her eyes closed; water drips from her fingers, her ribbons and gauze sleeves stir in the breeze. She does not stand up.",
+ "duration": 3,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.429,
+ "sig": "|S09b|kling4|atlas|S09b_start_a.png||3|720p|1|a566d396d6",
+ "submitted": "2026-11-23T22:51:44",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "MS, 50mm, low, same framing held, camera static: she slowly draws both hands out of the water and straightens her back, still kneeling at the river's edge, her face lifting toward the light with her eyes closed; water drips from her fingers, her ribbons and gauze sleeves stir in the breeze. She does not stand up.",
+  "duration": 3,
+  "resolution": "720p"
+ },
+ "file": "S09b_v1_kling4.mp4",
+ "last_frame": "S09b_v1_kling4_last.png",
+ "finished": "2026-11-23T22:55:40"
+}

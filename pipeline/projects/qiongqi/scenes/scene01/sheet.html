@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QIONGQI Scene Sheet 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a working call sheet. Narrow reading column, sketch first, wide table, prompt block last. */
+:root {
+  --paper: #f4f2f7;
+  --card: #ffffff;
+  --ink: #1d1a26;
+  --muted: #5e5a6d;
+  --line: #d6d2e0;
+  --ivy: #6b3fa0;
+  --men: #a04a2a;
+  --cam: #0b7a86;
+  --warm: #c98a1b;
+  --floor: #e7e3ef;
+  --wall: #c9c3d6;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14121b; --card: #1c1927; --ink: #ece9f4; --muted: #a29db4; --line: #38334a;
+    --ivy: #b48cf0; --men: #e08b62; --cam: #4cc3d1; --warm: #e8b04a; --floor: #211e2e; --wall: #2f2a40;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14121b; --card: #1c1927; --ink: #ece9f4; --muted: #a29db4; --line: #38334a;
+  --ivy: #b48cf0; --men: #e08b62; --cam: #4cc3d1; --warm: #e8b04a; --floor: #211e2e; --wall: #2f2a40;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 36px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+h1 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: 24px; margin: 0 0 4px; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); max-width: 68ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.decide { border-left: 4px solid var(--warm); }
+.decide ol { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.decide li { max-width: 72ch; }
+.sketchwrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .sketchwrap { grid-template-columns: 1fr; } }
+.sketch { padding: 10px; }
+.sketch svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.legend h3 { font-family: var(--font-display); font-size: 17px; margin: 0; }
+.legend ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+/* svg styling through tokens */
+.floor { fill: var(--floor); }
+.wall { fill: var(--wall); }
+.street { fill: var(--warm); opacity: .35; }
+.lbl { font: 600 12px var(--font-body); fill: var(--muted); letter-spacing: .05em; }
+.small { font: 500 12px var(--font-body); fill: var(--muted); }
+.prop { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.lamp { fill: var(--warm); }
+.lampglow { fill: var(--warm); opacity: .16; }
+.scale { stroke: var(--muted); stroke-width: 2; }
+.ink { fill: var(--muted); }
+.axis { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; opacity: .55; }
+.axis2 { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 6; opacity: .35; }
+.fov { fill: var(--cam); opacity: .10; stroke: var(--cam); stroke-width: 1; stroke-opacity: .55; }
+.fov.dashed { stroke-dasharray: 5 4; opacity: .07; }
+.cam { fill: var(--card); stroke: var(--cam); stroke-width: 2.5; }
+.camhi { stroke-dasharray: 4 3; }
+.camt { font: 700 15px var(--font-mono); fill: var(--cam); }
+.ivy { fill: var(--ivy); }
+.man { fill: var(--men); }
+.face { opacity: .95; }
+.ivyf { fill: var(--ivy); }
+.manf { fill: var(--men); }
+.pt { font: 700 15px var(--font-mono); fill: #fff; }
+.ghost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ghostt { font: 600 12px var(--font-mono); fill: var(--muted); }
+.push { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.fov.pov { fill: var(--warm); stroke: var(--warm); opacity: .12; stroke-dasharray: 2 3; }
+.povt { font: 700 12px var(--font-mono); fill: var(--warm); }
+.girl { fill: var(--warm); }
+.girlarrow { stroke: var(--warm); stroke-width: 2; }
+.path { fill: none; stroke: var(--men); stroke-width: 2; stroke-dasharray: 5 4; }
+/* table */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 1000px; font-size: 14.5px; }
+td:nth-child(3), td:nth-child(5), td:nth-child(6) { min-width: 190px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: color-mix(in srgb, var(--card) 85%, var(--line)); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+td.shot { font-family: var(--font-mono); font-weight: 500; font-size: 16px; white-space: nowrap; }
+td.spot { font-family: var(--font-mono); font-weight: 500; color: var(--cam); min-width: 150px; max-width: 170px; }
+td.spot small { font-family: var(--font-body); font-weight: 400; }
+td small { display: block; color: var(--muted); margin-top: 4px; font-size: 13px; }
+td.feel { min-width: 130px; background-image: repeating-linear-gradient(transparent 0 25px, var(--line) 25px 26px); }
+.note { color: var(--muted); font-size: 14.5px; max-width: 80ch; }
+/* prompt */
+.refs { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.promptbox { position: relative; }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.6; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 18px; }
+button { font: 600 14px var(--font-body); color: var(--paper); background: var(--ink); border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; align-self: flex-start; }
+button:hover { background: var(--cam); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; }
+.check { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+#status { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">QIONGQI by Ivy Yu · scene sheet 01 · shots 01 to 08 · 16:9</div>
+  <h1>The alley confrontation</h1>
+  <p class="lede">The scene opens on the punch, then Man 1 and Man 2 corner Ivy, she answers back, and Man 3 grabs her by the hair. It is one alley and one layout, so everything is locked here before any video is generated.</p>
+</header>
+
+<section class="card decide" aria-labelledby="decide-h">
+  <h2 id="decide-h">Decisions</h2>
+  <ol>
+    <li><strong>Man 1 speaks first.</strong> Settled. This follows the script and Ivy's file names, not the draft.</li>
+    <li><strong>Photoreal.</strong> Settled. The master frame prompt asks for a photoreal, live-action look.</li>
+    <li><strong>Who throws the first punch.</strong> Settled: Man 1, shown only as a taped fist (his knuckles are taped in his reference), so continuity holds without showing his face.</li>
+    <li><strong>The shard.</strong> Settled. Her left hand holds it and she slices her right palm, which leaves her left hand clean to stroke Qiongqi. It fits shot 08, where Man 3 holds her hair from the north and her free hand is the left one, nearest the camera.</li>
+    <li><strong>Feelings.</strong> Still open. The last column of the shot table is empty on purpose, for you to fill in later.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="sk-h">
+  <h2 id="sk-h">1. Top-down sketch</h2>
+  <div class="sketchwrap">
+    <div class="card sketch">
+<svg viewBox="0 0 760 690" role="img" aria-labelledby="sk-t sk-d" xmlns="http://www.w3.org/2000/svg">
+<title id="sk-t">Top-down sketch of the alley for scene 01</title>
+<desc id="sk-d">Ivy sits against the east wall. Man 1 stands closest to her, Man 3 north of him, Man 2 south. Dashed circles show where Ivy and Man 1 start in shot 01. P is the view from Ivy in shot 02-2. Cameras A to D are all on the south side of the line between Ivy and Man 1.</desc>
+<rect x="150" y="40" width="400" height="610" class="floor"/>
+<rect x="100" y="40" width="50" height="610" class="wall"/>
+<rect x="550" y="40" width="50" height="610" class="wall"/>
+<rect x="150" y="10" width="400" height="30" class="street"/>
+<text x="350" y="30" class="lbl" text-anchor="middle">STREET END, neon bar, carnival crowd (north)</text>
+<text x="350" y="672" class="lbl" text-anchor="middle">SOUTH END, camera side</text>
+<text transform="translate(128 345) rotate(-90)" class="lbl" text-anchor="middle">WEST WALL</text>
+<text transform="translate(578 345) rotate(-90)" class="lbl" text-anchor="middle">EAST WALL</text>
+<rect x="152" y="130" width="46" height="70" rx="3" class="prop"/>
+<text x="175" y="120" class="small" text-anchor="middle">dumpster</text>
+<circle cx="550" cy="255" r="9" class="lamp"/>
+<circle cx="550" cy="255" r="46" class="lampglow"/>
+<text x="535" y="236" class="small" text-anchor="end">lantern</text>
+<rect x="505" y="150" width="34" height="14" rx="2" class="prop"/>
+<text x="522" y="142" class="small" text-anchor="middle">steam grate</text>
+<line x1="170" y1="560" x2="270" y2="560" class="scale"/>
+<text x="220" y="552" class="small" text-anchor="middle">1 m</text>
+<g transform="translate(650 90)"><line x1="0" y1="30" x2="0" y2="-20" class="scale"/><polygon points="0,-30 -6,-16 6,-16" class="ink"/><text x="0" y="52" class="small" text-anchor="middle">N</text></g>
+<line x1="205" y1="219" x2="550" y2="349" class="axis"/>
+<text x="208" y="212" class="small">line of action</text>
+<polygon points="500,330 251,308 435,89" class="fov pov"/>
+<text x="300" y="150" class="povt" text-anchor="middle">P, Ivy's view (02-2)</text>
+<circle cx="335" cy="82" r="6" class="girl"/>
+<line x1="335" y1="74" x2="342" y2="52" class="girlarrow"/>
+<text x="262" y="86" class="small" text-anchor="middle">girl runs to street</text>
+<circle cx="445" cy="350" r="15" class="ghost"/>
+<text x="445" y="354" class="ghostt" text-anchor="middle">I</text>
+<circle cx="370" cy="335" r="15" class="ghost"/>
+<text x="370" y="339" class="ghostt" text-anchor="middle">1</text>
+<path d="M 462 348 L 480 342" class="push"/>
+<path d="M 380 321 Q 390 312 402 306" class="push"/>
+<text x="258" y="318" class="small" text-anchor="middle">dashed circles: shot 01 start</text>
+<polygon points="290,610 332,283 533,386" class="fov dashed"/>
+<polygon points="510,485 362,302 457,256" class="fov"/>
+<polygon points="235,490 472,260 549,387" class="fov"/>
+<polygon points="410,595 269,199 584,213" class="fov"/>
+<g><rect x="275" y="595" width="30" height="30" rx="6" class="cam camhi"/><text x="290" y="616" class="camt" text-anchor="middle">A</text></g>
+<g><rect x="495" y="470" width="30" height="30" rx="6" class="cam"/><text x="510" y="491" class="camt" text-anchor="middle">B</text></g>
+<g><rect x="220" y="475" width="30" height="30" rx="6" class="cam"/><text x="235" y="496" class="camt" text-anchor="middle">C</text></g>
+<g><rect x="395" y="580" width="30" height="30" rx="6" class="cam"/><text x="410" y="601" class="camt" text-anchor="middle">D</text></g>
+<text x="290" y="645" class="small" text-anchor="middle">A is high above the south end</text>
+<path d="M 395 239 Q 450 232 492 294" class="path"/>
+<text x="478" y="196" class="small" text-anchor="middle">Man 3 steps in, shot 08</text>
+<polygon points="472,319 486,320 483,328" class="face ivyf"/>
+<circle cx="500" cy="330" r="17" class="ivy"/>
+<text x="500" y="335" class="pt" text-anchor="middle">I</text>
+<polygon points="448,311 434,310 437,302" class="face manf"/>
+<circle cx="420" cy="300" r="17" class="man"/>
+<text x="420" y="305" class="pt" text-anchor="middle">1</text>
+<polygon points="374,367 362,374 360,366" class="face manf"/>
+<circle cx="345" cy="375" r="17" class="man"/>
+<text x="345" y="380" class="pt" text-anchor="middle">2</text>
+<polygon points="399,253 386,248 391,242" class="face manf"/>
+<circle cx="375" cy="235" r="17" class="man"/>
+<text x="375" y="240" class="pt" text-anchor="middle">3</text>
+<text x="514" y="306" class="small" text-anchor="middle">Ivy</text>
+<text x="416" y="274" class="small" text-anchor="middle">Man 1</text>
+<text x="339" y="409" class="small" text-anchor="middle">Man 2</text>
+<text x="375" y="209" class="small" text-anchor="middle">Man 3</text>
+</svg>
+    </div>
+    <div class="card legend">
+      <h3>How to read it</h3>
+      <ul>
+        <li><span class="sw" style="background:var(--ivy)"></span>Ivy sits against the <strong>east wall</strong> (right side of the alley as you look north), under the lantern. She faces west. In shot 01 she is still standing about 1 m from the wall and the punch drives her into it.</li>
+        <li><span class="sw" style="background:var(--men)"></span>Man 1 stands over her, about 1 m away. Man 3 is north of him, toward the street, and is the one who grabs her hair, stepping in on her north side in shot 08. Man 2 is south of him. Man 2 never moves. Man 1 steps forward after the punch. The small triangle on each circle shows where they face.</li>
+        <li><span class="sw" style="background:var(--cam)"></span>Cameras A to D are all south of the line from Ivy to Man 1. That keeps Ivy on the right of the screen and the men on the left in every shot.</li>
+      </ul>
+      <h3>Camera spots</h3>
+      <ul>
+        <li><strong>P</strong> Ivy's own view from the wall, low, looking up the alley. Shot 02-2.</li>
+        <li><strong>A</strong> Overhead, high above the south end, from the watcher's side. Shots 03 and 09.</li>
+        <li><strong>B</strong> Low, south-east, looking at the men. Shots 04, 05, 06.</li>
+        <li><strong>C</strong> Low, south-west, looking at Ivy. Shots 01, 02, 07, 08.</li>
+        <li><strong>D</strong> Low, south end, looking north down the alley. The master frame.</li>
+      </ul>
+      <p class="note">The layout matches your alley reference: dumpster on the left wall, caged lantern and steam grate on the right wall, neon bar at the far end. Shot 02-2 uses it: Ivy looks up the alley past Man 1 and Man 2 and the girl runs to the lit street.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="st-h">
+  <h2 id="st-h">2. Shot table</h2>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Shot table, scrolls sideways on small screens">
+  <table>
+    <thead>
+      <tr><th>Shot</th><th>Spot</th><th>In frame, and which side</th><th>Looking at</th><th>Starts with</th><th>Ends with</th><th>Feeling (you)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="shot">01</td>
+        <td class="spot">C<small>extreme close-up, fast, 1 to 2 s</small></td>
+        <td>Ivy's face, right of center. A taped fist enters from the left edge. No other face or body.</td>
+        <td>Ivy looks left at the incoming fist.</td>
+        <td>Ivy standing about 1 m from the east wall, facing west, hands at her sides. Fist at the left edge.</td>
+        <td>Fist lands. Her head snaps to the right, toward the wall.</td>
+        <td class="feel"></td>
+      </tr>
+      <tr>
+        <td class="shot">02</td>
+        <td class="spot">C<small>medium close-up, handheld, follows her to the right, 3 s</small></td>
+        <td>Ivy right of center, brick wall right behind her.</td>
+        <td>Starts looking right and down, ends looking left and up at the men.</td>
+        <td>Mid-fall, shoulders meeting the wall, head turned right from the hit.</td>
+        <td>Sliding down the wall, head lifting back to the left, blood at the corner of her mouth, visible eye on the men.<small>Her left eye is the visible one.</small></td>
+        <td class="feel"></td>
+      </tr>
+      <tr>
+        <td class="shot">02-2</td>
+        <td class="spot">P<small>Ivy's view from the wall, low, slightly handheld, 2 s</small></td>
+        <td>Man 1 at the left edge and Man 3 at the center, both dark and out of focus. The girl is small and far away, right of Man 3.</td>
+        <td>Ivy's view, up the alley. The men face the camera, backlit by the street.</td>
+        <td>Girl partway up the alley, already running.</td>
+        <td>Girl reaches the lit street and disappears into the crowd. The men have not moved.</td>
+        <td class="feel"></td>
+      </tr>
+      <tr>
+        <td class="shot">03</td>
+        <td class="spot">A<small>overhead, static or very slow push-in, 3 s</small></td>
+        <td>All four. Ivy at the right edge against the wall. Man 1 nearest her. Man 3 upper left, Man 2 lower left.</td>
+        <td>The men look right at Ivy. Ivy looks left at Man 1.</td>
+        <td>Ivy half seated, back to the wall, blood at her mouth. Men standing, fists clenched.</td>
+        <td>Same positions. Nobody moves much. Man 1's line plays off screen: "That girl was ours..."</td>
+        <td class="feel"></td>
+      </tr>
+      <tr>
+        <td class="shot">04</td>
+        <td class="spot">B<small>medium shot, slightly low, slow push-in, 2 to 3 s</small></td>
+        <td>Man 1 alone, center left.</td>
+        <td>Right and down, at Ivy.</td>
+        <td>Standing over her, fists clenched, weight forward.</td>
+        <td>Head tips down as he finishes: "...You just had to play hero."</td>
+        <td class="feel"></td>
+      </tr>
+      <tr>
+        <td class="shot">05</td>
+        <td class="spot">B<small>medium shot, static, 2 to 3 s</small></td>
+        <td>Man 2 alone, center.</td>
+        <td>Right and down, at Ivy.</td>
+        <td>Hands loose at his sides, crooked grin already on.</td>
+        <td>Grin held after the line: "Guess you'll have to take her place."</td>
+        <td class="feel"></td>
+      </tr>
+      <tr>
+        <td class="shot">06</td>
+        <td class="spot">B<small>medium two-shot, static, 1 to 2 s</small></td>
+        <td>Man 3 on the right, Man 2 on the left.</td>
+        <td>At each other, then right toward Ivy.</td>
+        <td>Both facing Ivy, faces still.</td>
+        <td>Both laughing, eyes on Ivy. Laughter is the only sound over the jazz.</td>
+        <td class="feel"></td>
+      </tr>
+      <tr>
+        <td class="shot">07</td>
+        <td class="spot">C<small>close-up, static, 2 to 3 s</small></td>
+        <td>Ivy alone, right of center.</td>
+        <td>Left and up, at Man 1.</td>
+        <td>Her right hand is at the corner of her mouth, thumb wiping the blood.</td>
+        <td>Hand drops. Eye still on Man 1: "You guys really need a hobby."<small>Her left eye is the visible one and it is nearest the camera. The eyepatch covers her right eye, on the far side.</small></td>
+        <td class="feel"></td>
+      </tr>
+      <tr>
+        <td class="shot">08</td>
+        <td class="spot">C<small>medium close-up, handheld, 2 s</small></td>
+        <td>Ivy on the right. Man 3 enters from the left, behind her, his arm reaching down to her hair.</td>
+        <td>Ivy looks left at Man 1, then up as her head is pulled.</td>
+        <td>Ivy facing left, both hands low near the ground.</td>
+        <td>Head yanked up and back, Man 3's fist in her hair. Her left hand (near side) slides down toward the pavement, low in the frame.</td>
+        <td class="feel"></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><strong>Start frames:</strong> the master frame below shows the scene at shot 03, with Ivy already on the ground. Shots 01 and 02 start with her standing and Man 1 farther back, so they need their own start frame. Make it from the master with an image edit, moving only those two figures, not from a fresh text prompt.</p>
+  <p class="note"><strong>After shot 08:</strong> Man 3 stands on Ivy's north side holding her hair. Man 1 steps toward her. Man 2 stays at the south. Shot 09 goes back to spot A with the same framing as shot 03, so it should reuse the approved shot 03 frame as its start image.</p>
+  <p class="note"><strong>Risks to watch:</strong> in shot 08 Man 3 is behind Ivy from camera C and has to reach over her head, so the model may drop the hair grip. If that fails, the repair is a performance reference, not more prompt words. Shot 02-2 puts Man 1 and Man 3 in the foreground as silhouettes, so they will lose their faces and clothes unless the start frame carries them. In shot 06 Man 2 and Man 3 laugh side by side, so check that they keep their own clothes and faces.</p>
+</section>
+
+<section aria-labelledby="mf-h">
+  <h2 id="mf-h">3. Master frame prompt</h2>
+  <p>One wide still from spot D, showing the whole scene as it stands at shot 03. Attach these five references with the prompt.</p>
+  <div class="refs" aria-label="References to attach">
+    <span class="chip">alleyway.jpeg</span><span class="chip">Ivy.png</span><span class="chip">man1.jpeg</span><span class="chip">man2.jpeg</span><span class="chip">man3.jpeg</span>
+  </div>
+  <div class="promptbox">
+<pre id="prompt">Photoreal live-action cinematic wide shot, 16:9. Camera at the south end of a narrow New Orleans back alley, about 1.2 m above the ground, looking north along the alley toward a neon-lit bar entrance and carnival street at the far end. Night, light rain, wet cobblestones with purple, magenta and blue neon reflections. Brick walls on both sides with wrought-iron balconies overhead. A dumpster against the left wall. A caged lantern on the right wall casts a small pool of warm light. Steam rises from a grate near the right wall. Match the alley in the alleyway reference.
+
+Four people stand in the middle of the alley, lit by the neon and the lantern. Nobody else is in the alley.
+
+IVY (Ivy reference): a petite Chinese woman, 27, visibly smaller than all three men. Shoulder-length purple hair, black eyepatch over her right eye, dark eyeliner, small piercings, black varsity jacket with cream stripes and pink floral embroidery, taupe cargo pants, black lace-up boots. She is half collapsed on the wet ground against the RIGHT brick wall, legs out in front, facing left, face in three-quarter view so the eyepatch and her other eye can be read. Blood at the corner of her mouth. Her head is lifted and she looks left at the men.
+
+THREE MEN stand to her left, all facing right toward Ivy, in profile or three-quarter view, fists loosely clenched, none of them looking at the camera.
+
+MAN 1 (man1 reference), closest to Ivy, about 1 m from her, standing over her: bald, short beard, small scar over one eyebrow, brown distressed leather jacket over a black hoodie, silver chain, taped knuckles, dark jeans, work boots.
+
+MAN 2 (man2 reference), left of Man 1 and nearer the camera: thin, messy blond hair, stubble, red flannel shirt over a stained white tank top, ripped grey jeans, dirty white sneakers, crooked grin.
+
+MAN 3 (man3 reference), slightly left of Man 1 and further from the camera, toward the far end of the alley: heavy-set, black beard, black beanie with a short ponytail, black puffer vest over a grey sweater, black cargo pants, black boots, laughing.
+
+Keep the mood grounded. No glow, no creature, no symbols, no smoke except the steam grate. No text, no watermark.</pre>
+  </div>
+  <div class="row">
+    <button type="button" id="copy">Copy prompt</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </div>
+  <h3 style="font-family:var(--font-display);font-size:18px;margin:8px 0 0">Approve the frame when</h3>
+  <ul class="check">
+    <li>Ivy is on the right, against the wall, facing left, and clearly the smallest person.</li>
+    <li>The eyepatch is over her right eye.</li>
+    <li>Exactly three men, all on her left, all facing her. The bald man in leather is the closest to her.</li>
+    <li>The heavy-set man in the beanie is further away than the blond man.</li>
+    <li>Dumpster on the left, lantern on the right, neon bar at the far end.</li>
+  </ul>
+  <p class="note">Only an approved frame becomes the reference for the later shots. Review each shot next to its neighbors, not alone.</p>
+</section>
+
+<section class="card" aria-labelledby="gen-h">
+  <h2 id="gen-h">Keeping the shots from drifting apart</h2>
+  <ul class="check">
+    <li>Every start frame comes from the approved master still, by image edit to a new angle or position. A new text-only still is where faces, clothes and the alley start to change.</li>
+    <li>Generate in three groups, one setup each: the beating (01, 02, 02-2), the men's lines (03 to 06), and Ivy's answer with the hair grab (07, 08). If your model has a multi-shot mode, use it per group.</li>
+    <li>Judge each shot next to the one before and after it, never on its own.</li>
+  </ul>
+</section>
+
+</div>
+<script>
+(function () {
+  var btn = document.getElementById("copy");
+  var status = document.getElementById("status");
+  btn.addEventListener("click", function () {
+    var text = document.getElementById("prompt").innerText;
+    function done(msg) { status.textContent = msg; setTimeout(function () { status.textContent = ""; }, 3000); }
+    try {
+      navigator.clipboard.writeText(text).then(function () { done("Copied."); }, function () { done("Copy was blocked. Select the text and copy it by hand."); });
+    } catch (e) { done("Copy was blocked. Select the text and copy it by hand."); }
+  });
+})();
+</script>
+</body>
+</html>

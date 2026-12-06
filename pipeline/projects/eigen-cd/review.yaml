@@ -1,0 +1,272 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  CD09:
+    status: keeper
+    reviewed: '2026-11-23T02:11:05'
+    keeper_clip: CD09_v1_eigen_h3.mp4
+    review_note: 'this came out really good, more realistic. '
+  CD25:
+    status: keeper
+    reviewed: '2026-11-23T02:13:16'
+    keeper_clip: CD25_v1_eigen_h3.mp4
+  CD36:
+    status: keeper
+    reviewed: '2026-11-23T02:13:54'
+    keeper_clip: CD36_v1_eigen_h3.mp4
+  CD28:
+    status: keeper
+    reviewed: '2026-11-23T02:36:28'
+    keeper_clip: CD28_v1_eigen_h3.mp4
+  CD22:
+    status: motion_ready
+    reviewed: '2026-11-23T02:38:13'
+  CD11:
+    status: keeper
+    reviewed: '2026-11-23T02:44:40'
+    keeper_clip: CD11_v1_eigen_h3.mp4
+  CD12:
+    status: motion_ready
+    reviewed: '2026-11-23T02:39:28'
+  CD14:
+    status: keeper
+    reviewed: '2026-11-23T02:42:29'
+    keeper_clip: CD14_v1_eigen_h3.mp4
+  CD10:
+    status: keeper
+    reviewed: '2026-11-23T02:42:17'
+    keeper_clip: CD10_v1_eigen_h3.mp4
+  CD13:
+    status: keeper
+    reviewed: '2026-11-23T02:46:55'
+    keeper_clip: CD13_v2_eigen_h3_pro.mp4
+  CD24:
+    status: keeper
+    reviewed: '2026-11-23T02:45:05'
+    keeper_clip: CD24_v1_eigen_h3.mp4
+  CD35:
+    status: keeper
+    reviewed: '2026-11-23T02:45:28'
+    keeper_clip: CD35_v1_eigen_h3.mp4
+  CD40:
+    status: motion_ready
+    reviewed: '2026-11-23T02:44:54'
+  CD03:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD16:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD18:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD31:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD33:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD38a:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD38b:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD38c:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD38d:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD38e:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD38f:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD38g:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD38h:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD38i:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD39a:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD39b:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD39c:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD39d:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD39e:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD39f:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD39g:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD39h:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD39i:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD39j:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD01:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD02:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD04:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD05:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD06:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD07:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD08:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD15:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD17:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD19:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD20:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD21:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD23:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD26:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD27:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD29:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD30:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD32:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD34:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  CD37:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'

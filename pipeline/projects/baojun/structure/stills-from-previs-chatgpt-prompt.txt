@@ -1,0 +1,71 @@
+Make twelve film stills, one at a time, in this order. They are the twelve shots of one 30-second film, so the people, the dragon and the place must stay the same across all of them. Save each into this folder (it already exists, do not create new folders):
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/
+
+Read these five reference sheets first. Every person and the creature must match them exactly (face, hair, costume, colors, weapon):
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/luna_master_sheet_v9_correct_hair_tie_cape.png   (the woman, full figure: lapis blue top with pale gold embroidery, lapis-to-moon-white sheer skirt over trousers, a long sheer moon-white cape, gold-stitched boots, curved single-edged blade)
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/luna_face_angles.png   (the woman, face from six angles: high ponytail with a few gold streaks, tied with a long pale ribbon and a silver crescent at its base)
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/libai_master_sheet.png  (the man, full figure: faded grey-green gauze robes, straight sword, wine gourd)
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/libai_face_angles.png  (the man, face from six angles: half-up hair with a jade pin and a pale ribbon, light stubble)
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/baojun_master_sheet.png (the guardian dragon)
+And this still, for what the place looks like when it is real:
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/S12_start.png
+
+Each still has a layout file. It is a grey 3D blockout. Use it ONLY as a layout and camera reference. Keep exactly: the camera position and height, the lens, the vertical 9:16 frame, the horizon height, and where every element sits and how big it is. The grey figures are placeholders: replace them with the people from the sheets, in the same positions and sizes. Replace every flat blocky shape with a real, photographic place. Do not copy the blockout's flat colors, labels, rings or arrows on the ground.
+
+The place: the mouth of a desert canyon. Towering ochre sandstone cliffs on the north and south sides, carved with Dunhuang-style cave shrines and faded, half-flaked murals of flying apsaras in lapis blue and malachite green, dark arched cave niches at the base. Pale sand floor. The canyon opens east onto a desert plain with the ruins of a dead walled city on the horizon.
+Rules for every still: the woman is always on the LEFT side of the frame, the man always on the RIGHT. Nobody looks at the camera. No red on her anywhere. Photorealistic cinematic film still, 35mm film, fine grain. Not CGI, not a game render, not an illustration. No text, no watermark, no extra people.
+
+Three kinds of light. Each still says which one it uses:
+DUSK: a low warm sun behind the camera, long shadows pointing toward the canyon mouth, peach sky turning blue.
+MOONLIT: early night. Cold blue moonlight coming from the canyon mouth, deep blue sky with the first stars, a faint warm amber glow from the cracks in the dragon low in the frame.
+NIGHT: a huge full moon dead center on the horizon beyond the canyon mouth, everything backlit by it, stars.
+
+1. Layout: /Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/frames/S01_layout.png
+Save as S01_start.png
+Ground level, 18mm ultra-wide: the camera lies on the sand directly under the dragon's chin, looking up. DUSK. The dragon's head and neck tower over the lens as it rears out of the sand, jaws open in a roar, sand pouring off its plates in streams, the amber light in the cracks of its throat and chest flaring bright. A translucent amber dome of light, its shield, is spreading outward from its body. No people in this frame.
+
+2. Layout: /Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/frames/S02_layout.png
+Save as S02_start.png
+Over-the-shoulder, 40mm, DUSK. Foreground left: the woman seen from behind and slightly out of focus (ponytail, lapis top, sheer cape). Middle right: the man, full figure, turned toward her, sword in hand, looking at her, about to speak. Behind him the south mural cliff. Around him a few sand soldiers are rising out of the ground: faceless man-sized figures of packed sand and broken plaster.
+
+3. Layout: /Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/frames/S03_layout.png
+Save as S03_start.png
+Low, 24mm, about knee height, a few meters behind the man. DUSK. He stands center-left with his back to the camera, full figure, feet planted, straight sword drawn back for a wide horizontal cut, looking at the shield. Ahead of him the translucent amber dome fills the upper frame, with the dragon's head inside it at upper center-right. A few faceless sand soldiers stand in the middle distance at the right. The woman is not in this frame.
+
+4. Layout: /Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/frames/S04_layout.png
+Save as S04_start.png
+Side-on, 35mm, DUSK. The woman, full figure, mid-stride running from left to right, curved blade swept back, cape and skirt panels streaming behind her, looking ahead at her target. Behind her the north mural cliff with its cave niches. One sand soldier stands ahead of her at the right edge. The man is not in this frame.
+
+5. Layout: /Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/frames/S05_layout.png
+Save as S05_start.png
+High angle looking down toward the canyon mouth, 28mm. DUSK, with a pale moon just rising beyond the canyon mouth. The dragon lies coiled in the center with its head low on the sand toward the camera, wounded, the amber glow in its cracks dim and flickering. The woman stands small at the left, the man small at the right, flanking its snout, weapons drawn, both looking at the dragon.
+
+6. Layout: /Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/frames/S06_layout.png
+Save as S06_start.png
+Close, 85mm. MOONLIT. The woman from the hips up fills the left-center of the frame, turned three-quarters toward frame right, her curved blade raised by her shoulder as she gathers to strike, eyes on the dragon off frame right. Her left forearm crosses the lower right of the frame: the sheer wrap has slipped loose from it, and on the inside of her wrist a small crimson crescent mark glows. That mark is the only red in the image. The mural cliff and the dragon's flank are blurred behind her at upper right.
+
+7. Layout: /Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/frames/S07_layout.png
+Save as S07_start.png
+Extreme close-up, 135mm. MOONLIT. The man's eyes and brow fill the frame, his face turned slightly toward frame left, looking off frame left at her wrist. The look has just gone cold: brows low, pupils tight. Moonlight on one half of his face, the other half in shadow. Dark cave niches of the cliff blurred behind him.
+
+8. Layout: /Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/frames/S08_layout.png
+Save as S08_start.png
+Ground level, 18mm ultra-wide: the camera sits on the sand just in front of the dragon's snout, looking steeply up. MOONLIT. The dragon's snout and jaw fill the bottom center foreground, dark, lying on the sand. High above it and small in the frame, against the night sky: the woman in mid-leap at upper left and the man in mid-leap at upper right, coming toward each other over the dragon's head. Her curved blade is raised; his straight sword is swinging away from the dragon and toward her. They look at each other.
+
+9. Layout: /Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/frames/S09_layout.png
+Save as S09_start.png
+Close, 85mm, over the man's right shoulder. MOONLIT. Right edge: his shoulder and hair, out of focus. Left of center: the woman's face and shoulders, turned toward him, eyes locked on him, calm and unyielding. Their blades are crossed between them at the lower center of the frame, her curved blade stopping his straight sword, a burst of white sparks where they meet. Cold blue moonlight from behind her, a faint warm amber glow from below. Mural cliff blurred behind.
+
+10. Layout: /Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/frames/S10_layout.png
+Save as S10_start.png
+Ground level, 18mm wide, facing the canyon mouth. NIGHT. At the center, in the canyon mouth, a dome of white-gold light is bursting out of the dragon's body; the dragon is a dark shape inside the glare, and a ring of sand rolls outward from it. The woman, tiny, at the far left and the man, tiny, at the far right have been thrown back and are sliding low on the sand, both facing the blast. A glowing amber crack has opened in the sand, running from the blast toward the bottom of the frame. Embers rising.
+
+11. Layout: /Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/frames/S11_layout.png
+Save as S11_start.png
+Low, 24mm, the camera almost on the sand. NIGHT. A glowing amber crack opens at the bottom of the frame right under the lens and runs straight away to the canyon mouth, embers rising from it in a thin column. The huge full moon sits dead center over the ruined city. No people in this frame. The dragon is gone: only sand and broken painted plaster lie where it was.
+
+12. Layout: /Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/frames/S12_layout.png
+Save as S12_start_b.png
+The same shot as S12_start.png, with the two people now in costume from the sheets. NIGHT. 24mm, low eye level. A glowing amber crack runs from the bottom of the frame straight to the horizon, embers rising. An enormous full moon dead center over the ruined city. The woman stands small at the left of the crack, the man small at the right, about 30 meters from camera, facing each other, weapons held low, looking at each other. Both are mostly silhouettes, rim-lit by the moon; her sheer pale cape and skirt glow where the moonlight passes through them.
+
+When all twelve are saved, list the file names you wrote.

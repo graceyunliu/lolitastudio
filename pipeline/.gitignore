@@ -1,0 +1,13 @@
+.env
+media/
+**/media/
+.tiktok_token.json
+
+# personal Studio settings (look, per install)
+studio.yaml
+
+# Local research studies, samples, and reports
+/demand_research/
+
+# Frozen tests are source: keep their tiny stand-in media even though live project media is local.
+!tests/fixtures/**

@@ -1,0 +1,28 @@
+{
+ "shot": "S08",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "e8d44bc1e8fc406d9eda5998bee68b1b",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S08_start_gpt1.png",
+ "end": "S09_start_gpt1.png",
+ "prompt": "Static medium shot, the camera does not move. He turns from frame left and lunges toward frame right with both arms opening wide to catch, his sleeves, cream gauze streamers and long hair flaring back toward frame left. A soft white blur of falling fur drops in from the top right corner. Only he and the falling fox move. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: a sharp step on stone, robes snapping. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 3,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.429,
+ "sig": "|S08|kling4|atlas|S08_start_gpt1.png|S09_start_gpt1.png|3|720p|1|25603612fa",
+ "submitted": "2026-11-26T22:23:20",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "Static medium shot, the camera does not move. He turns from frame left and lunges toward frame right with both arms opening wide to catch, his sleeves, cream gauze streamers and long hair flaring back toward frame left. A soft white blur of falling fur drops in from the top right corner. Only he and the falling fox move. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: a sharp step on stone, robes snapping. No background music, no score, no instruments: only the sounds of what is on screen.",
+  "duration": 3,
+  "resolution": "720p"
+ },
+ "file": "S08_v1_kling4.mp4",
+ "last_frame": "S08_v1_kling4_last.png",
+ "finished": "2026-11-26T22:26:19"
+}

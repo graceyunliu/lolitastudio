@@ -1,0 +1,41 @@
+# Studio's edit file (auto-edit, Nov 30 2026). The Cut tab, compile, lgc.py render and tools/montage.py render from it
+# (bin/edit_engine.py). Hand-editable; keys in bin/edit_engine.py. source says where this cut came from.
+base: cut
+source: {kind: lgc, version: 1}
+size: [1080, 1920]
+fps: 30
+grade: {contrast: 1.04, saturation: 0.97, vignette: 0.4, grain: 4}
+fade_out_s: 1.2
+captions: []
+encode: {preset: veryfast, crf: 18, pix_fmt: yuv420p}
+segments:
+- clip: S01_v1_seedance_dreamina.mp4
+  pieces:
+  - [0.0, 5.5, 1.0]
+  note: 'the wonder: ripples bloom into a path while the camera rises. Pale dawn mist to warm dusk is a place jump, both bright, so it dips through
+    white'
+- clip: S03_v1_seedance_dreamina.mp4
+  pieces:
+  - [0.2, 3.6, 1.0]
+  note: 'quiet travel on the stone path; a breath before the scale. Ends bright, next shot is dark night: a straight cut'
+  xfade_in: 0.6
+  xfade_type: fadewhite
+- clip: S05_v2_seedance_dreamina.mp4
+  pieces:
+  - [1.5, 9.5, 1.0]
+  note: high wide over the cloud sea and moon, then the camera settles to them from behind at the cliff edge; its last frame matches S06's first
+    (from behind, moon upper left), so the cut is a match cut
+- clip: S06_v1_seedance_dreamina.mp4
+  pieces:
+  - [1.5, 10.5, 1.0]
+  note: the gold ring opens, time holds, the phoenix rises; cut on the bird at full wing into the flight
+- clip: S07_v1_seedance_dreamina.mp4
+  pieces:
+  - [0.2, 10.5, 1.0]
+  note: 'the ride east: glide, dive through the cloud hole, climb to the sunrise line; cloud whiteout carries it into the sunrise tree'
+- clip: S09_v1_seedance_dreamina.mp4
+  pieces:
+  - [0.5, 9.5, 1.0]
+  note: crane down the tree to the two standing under it; ends held on them, fade to black from fade_out_s
+  xfade_in: 0.7
+  xfade_type: fadewhite

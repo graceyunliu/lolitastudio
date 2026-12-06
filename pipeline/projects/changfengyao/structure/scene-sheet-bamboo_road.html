@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长风谣: snow on the bamboo road · scene sheet · Bamboo road</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a working call sheet. Narrow reading column, sketch first, wide table, prompt block last. */
+:root {
+  --paper: #f4f2f7;
+  --card: #ffffff;
+  --ink: #1d1a26;
+  --muted: #5e5a6d;
+  --line: #d6d2e0;
+  --ivy: #6b3fa0;
+  --men: #a04a2a;
+  --cam: #0b7a86;
+  --warm: #c98a1b;
+  --floor: #e7e3ef;
+  --wall: #c9c3d6;
+  --him: #4a5b73;
+  --water: #9fc3d6;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, "PingFang SC", "Noto Sans CJK SC", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14121b; --card: #1c1927; --ink: #ece9f4; --muted: #a29db4; --line: #38334a;
+    --ivy: #b48cf0; --men: #e08b62; --cam: #4cc3d1; --warm: #e8b04a; --floor: #211e2e; --wall: #2f2a40;
+    --him: #a7b6cc; --water: #2c4656;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14121b; --card: #1c1927; --ink: #ece9f4; --muted: #a29db4; --line: #38334a;
+  --ivy: #b48cf0; --men: #e08b62; --cam: #4cc3d1; --warm: #e8b04a; --floor: #211e2e; --wall: #2f2a40;
+  --him: #a7b6cc; --water: #2c4656;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 36px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+h1 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: 24px; margin: 0 0 4px; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); max-width: 68ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.decide { border-left: 4px solid var(--warm); }
+.decide ol { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.decide li { max-width: 72ch; }
+.sketchwrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .sketchwrap { grid-template-columns: 1fr; } }
+.sketch { padding: 10px; }
+.sketch svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.legend h3 { font-family: var(--font-display); font-size: 17px; margin: 0; }
+.legend ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+/* svg styling through tokens */
+.floor { fill: var(--floor); }
+.wall { fill: var(--wall); }
+.street { fill: var(--warm); opacity: .35; }
+.lbl { font: 600 12px var(--font-body); fill: var(--muted); letter-spacing: .05em; }
+.small { font: 500 12px var(--font-body); fill: var(--muted); }
+.prop { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.lamp { fill: var(--warm); }
+.lampglow { fill: var(--warm); opacity: .16; }
+.scale { stroke: var(--muted); stroke-width: 2; }
+.ink { fill: var(--muted); }
+.axis { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; opacity: .55; }
+.axis2 { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 6; opacity: .35; }
+.fov { fill: var(--cam); opacity: .10; stroke: var(--cam); stroke-width: 1; stroke-opacity: .55; }
+.fov.dashed { stroke-dasharray: 5 4; opacity: .07; }
+.cam { fill: var(--card); stroke: var(--cam); stroke-width: 2.5; }
+.camhi { stroke-dasharray: 4 3; }
+.camt { font: 700 15px var(--font-mono); fill: var(--cam); }
+.ivy { fill: var(--ivy); }
+.man { fill: var(--men); }
+.face { opacity: .95; }
+.ivyf { fill: var(--ivy); }
+.manf { fill: var(--men); }
+.pt { font: 700 15px var(--font-mono); fill: #fff; }
+.ghost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ghostt { font: 600 12px var(--font-mono); fill: var(--muted); }
+.push { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.fov.pov { fill: var(--warm); stroke: var(--warm); opacity: .12; stroke-dasharray: 2 3; }
+.povt { font: 700 12px var(--font-mono); fill: var(--warm); }
+.girl { fill: var(--warm); }
+.girlarrow { stroke: var(--warm); stroke-width: 2; }
+.path { fill: none; stroke: var(--men); stroke-width: 2; stroke-dasharray: 5 4; }
+/* table */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 1000px; font-size: 14.5px; }
+td:nth-child(3), td:nth-child(5), td:nth-child(6) { min-width: 190px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: color-mix(in srgb, var(--card) 85%, var(--line)); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+td.shot { font-family: var(--font-mono); font-weight: 500; font-size: 16px; white-space: nowrap; }
+td.spot { font-family: var(--font-mono); font-weight: 500; color: var(--cam); min-width: 150px; max-width: 170px; }
+td.spot small { font-family: var(--font-body); font-weight: 400; }
+td:nth-child(4) { min-width: 170px; }
+td small { display: block; color: var(--muted); margin-top: 4px; font-size: 13px; }
+td.feel { min-width: 130px; background-image: repeating-linear-gradient(transparent 0 25px, var(--line) 25px 26px); }
+.note { color: var(--muted); font-size: 14.5px; max-width: 80ch; }
+/* prompt */
+.refs { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.promptbox { position: relative; }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.6; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 18px; }
+button { font: 600 14px var(--font-body); color: var(--paper); background: var(--ink); border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; align-self: flex-start; }
+button:hover { background: var(--cam); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; }
+.check { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+#status { font-size: 14px; color: var(--muted); }
+/* ---- additions for Studio's generated sheets (lgc.py scenesheet): per-person colours, highlight on click ---- */
+.her { fill: var(--ivy); } .herf { fill: var(--ivy); }
+.him { fill: var(--him); } .himf { fill: var(--him); }
+.foe { fill: var(--men); } .foef { fill: var(--men); }
+.oth { fill: var(--warm); } .othf { fill: var(--warm); }
+.ghost.g-her { stroke: var(--ivy); } .ghost.g-him { stroke: var(--him); } .ghost.g-foe { stroke: var(--men); } .ghost.g-oth { stroke: var(--warm); }
+.ghostt.t-her { fill: var(--ivy); } .ghostt.t-him { fill: var(--him); } .ghostt.t-foe { fill: var(--men); } .ghostt.t-oth { fill: var(--warm); }
+.path.p-her { stroke: var(--ivy); } .path.p-him { stroke: var(--him); } .path.p-foe { stroke: var(--men); } .path.p-oth { stroke: var(--warm); }
+.pt.pts { font-size: 12px; }
+.water { fill: var(--water); opacity: .6; }
+.small.who { fill: var(--ink); font-weight: 600; }
+.camoff { stroke-dasharray: 2 2; }
+.camg.box { cursor: pointer; }
+.camlead { stroke: var(--cam); stroke-width: 1.2; opacity: .8; }
+.camdot { fill: var(--cam); }
+svg.many .fov { opacity: 1; fill-opacity: .045; }
+svg.many .fov.dashed { fill-opacity: .03; }
+.fov.nostroke { stroke: none; }
+.fovedge { fill: none; stroke: var(--cam); stroke-width: 1; stroke-opacity: .55; }
+.fovedge.dashed { stroke-dasharray: 5 4; }
+svg.many .fovedge { stroke-opacity: .35; }
+svg.focus .camg.cone:not(.hi) .fovedge { stroke-opacity: .08; }
+.camg.cone.hi .fovedge { stroke-opacity: .9; stroke-width: 2; }
+.camg.box:focus-visible rect { outline: none; stroke: var(--warm); }
+svg.focus .camg.cone:not(.hi) .fov { opacity: 1; fill-opacity: .012; stroke-opacity: .10; }
+.camg.cone.hi .fov { opacity: 1; fill-opacity: .28; stroke-width: 2; stroke-opacity: .9; }
+.camg.box.hi .cam { fill: var(--cam); }
+.camg.box.hi .camt { fill: var(--card); }
+tr[data-cam] { cursor: pointer; }
+tr[data-cam].hi td { background-color: color-mix(in srgb, var(--cam) 12%, var(--card)); }
+tr[data-cam]:focus-visible { outline: 3px solid var(--warm); outline-offset: -3px; }
+.legend code, .note code, .decide code { font-family: var(--font-mono); font-size: .9em; }
+.pblock { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.pblock h3 { font-family: var(--font-display); font-size: 18px; margin: 8px 0 0; }
+.pblock h4 { font-family: var(--font-display); font-size: 15px; margin: 4px 0 0; }
+.cstatus, #camstatus { font-size: 14px; color: var(--muted); }
+.err { color: var(--men); font-weight: 600; }
+/* one shot at a time (Nov 26): the sketch shows one L-shot layer; "Show all cameras" shows the L-all layer instead */
+.sketch svg .L-shot { display: none; }
+.sketch svg.mode-shot .L-all { display: none; }
+.sketch svg.mode-shot .L-shot.on { display: inline; }
+.outframe { opacity: .45; }
+.shotcap { fill: var(--cam); font-size: 13px; }
+.stepper { margin: 0 0 12px; }
+.shnow { font: 600 15px var(--font-body); color: var(--ink); min-width: 15ch; }
+button.ghostbtn { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+button.ghostbtn[aria-pressed="true"] { background: var(--cam); color: var(--paper); box-shadow: none; }
+tr[data-shot].cur td { background-color: color-mix(in srgb, var(--cam) 16%, var(--card)); }
+tr[data-shot].cur td.shot { box-shadow: inset 4px 0 0 var(--cam); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="eyebrow">长风谣: snow on the bamboo road · scene sheet · bamboo_road · shots S01 to S04 · 16:9</div><h1>Bamboo road</h1><p class="lede">4 shots in one place, 4 camera spots, 2 people or groups. Drawn from scenes.yaml and shots.yaml by <code>lgc.py scenesheet</code> on 2026-12-03. Who is in frame and their left-to-right order come from the camera projection in blocking.py, not typed by hand: change the blocking, then run it again.</p></header>
+<section class="card decide" aria-labelledby="decide-h"><h2 id="decide-h">Decisions</h2><ol><li><strong>The line.</strong> Settled. It runs from the swordswoman (her block) to the swordsman (him stop), and all 10 cameras stay on the west side. So from every camera the swordswoman (her block) is screen right of the swordsman (him stop).</li><li><strong>Key light.</strong> Settled. Bearing 98, low, one fixed position for every shot (scenes.yaml).</li><li><strong>Blocking flags.</strong> Settled. None open (1 accepted or marked fine if intended, listed at the end).</li><li><strong>Feelings.</strong> Still open. The last column of the shot table is empty on purpose, for you to fill in (Studio's feeling line on each shot).</li><li><strong>Geography.</strong> Ground and walls drawn from <code>shapes</code>.</li></ol></section>
+<section aria-labelledby="sk-h"><h2 id="sk-h">1. Top-down sketch</h2><div class="stepper row" role="group" aria-label="Step through the shots"><button type="button" id="shprev" aria-label="Previous shot">&#8592; Previous</button><span id="shnow" class="shnow" role="status" aria-live="polite"></span><button type="button" id="shnext" aria-label="Next shot">Next &#8594;</button><button type="button" id="shall" class="ghostbtn" aria-pressed="false">Show all cameras</button><span class="note">Arrow keys step through the shots.</span></div><div class="sketchwrap"><div class="card sketch"><svg viewBox="0 0 760 996" role="img" aria-labelledby="sk-t sk-d" xmlns="http://www.w3.org/2000/svg" class="many">
+<title id="sk-t">Top-down sketch of Bamboo road</title><desc id="sk-d">Top-down sketch of Bamboo road, north up. 10 camera spots lettered in shot order, 2 people.</desc>
+<defs><clipPath id="vclip"><rect x="34.0" y="46.0" width="692.0" height="880.0"/></clipPath>
+<marker id="ah-her" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="herf"/></marker>
+<marker id="ah-him" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="himf"/></marker>
+<marker id="ah-foe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="foef"/></marker>
+<marker id="ah-oth" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="othf"/></marker>
+</defs>
+<rect x="34.0" y="46.0" width="692.0" height="880.0" class="floor"/>
+<g clip-path="url(#vclip)">
+<rect x="-389.4" y="-1412.3" width="838.1" height="3101.0" class="wall"/>
+<rect x="784.0" y="-1412.3" width="838.1" height="3101.0" class="wall"/>
+<rect x="448.7" y="-1412.3" width="335.2" height="3101.0" class="floor groundshape"/>
+<circle cx="364.9" cy="-1496.1" r="125.7" class="prop"/>
+<line x1="616.3" y1="926.0" x2="616.3" y2="46.0" class="axis"/>
+</g>
+<g clip-path="url(#vclip)" class="L-all">
+<g class="camg cone" data-cam="hook"><polygon points="582.8,791.9 1628.8,-602.7 -463.1,-602.7" class="fov nostroke"/><path d="M 1628.8 -602.7 L 582.8 791.9 L -463.1 -602.7" class="fovedge"/></g>
+<g class="camg cone" data-cam="ots"><polygon points="591.2,817.0 858.0,75.8 324.4,75.8" class="fov nostroke"/><path d="M 858.0 75.8 L 591.2 817.0 L 324.4 75.8" class="fovedge"/></g>
+<g class="camg cone" data-cam="draw"><polygon points="532.5,657.8 752.5,779.5 783.0,679.9" class="fov nostroke"/><path d="M 752.5 779.5 L 532.5 657.8 L 783.0 679.9" class="fovedge"/></g>
+<g class="camg cone" data-cam="clash"><polygon points="348.2,548.9 868.2,510.1 528.8,59.7" class="fov nostroke"/><path d="M 868.2 510.1 L 348.2 548.9 L 528.8 59.7" class="fovedge"/></g>
+<g class="camg cone" data-cam="lock"><polygon points="448.7,465.0 697.8,431.0 565.9,242.6" class="fov nostroke"/><path d="M 697.8 431.0 L 448.7 465.0 L 565.9 242.6" class="fovedge"/></g>
+<g class="camg cone" data-cam="canopy"><polygon points="180.5,347.7 320.0,556.9 320.0,138.5" class="fov nostroke dashed"/><path d="M 320.0 556.9 L 180.5 347.7 L 320.0 138.5" class="fovedge dashed"/></g>
+<g class="camg cone" data-cam="b2b"><polygon points="415.2,481.8 664.9,452.1 536.3,261.4" class="fov nostroke"/><path d="M 664.9 452.1 L 415.2 481.8 L 536.3 261.4" class="fovedge"/></g>
+<g class="camg cone" data-cam="high"><polygon points="29.7,934.4 278.6,898.8 65.2,685.5" class="fov nostroke dashed"/><path d="M 278.6 898.8 L 29.7 934.4 L 65.2 685.5" class="fovedge dashed"/></g>
+<g class="camg cone" data-cam="sweep"><polygon points="143.7,347.7 321.4,525.5 321.4,169.9" class="fov nostroke"/><path d="M 321.4 525.5 L 143.7 347.7 L 321.4 169.9" class="fovedge"/></g>
+<g class="camg cone" data-cam="end"><polygon points="398.4,766.8 620.4,648.7 280.4,544.8" class="fov nostroke"/><path d="M 620.4 648.7 L 398.4 766.8 L 280.4 544.8" class="fovedge"/></g>
+</g>
+<circle cx="321.3" cy="68.0" r="34" class="lampglow"/><circle cx="321.3" cy="68.0" r="9" class="lamp"/>
+<g clip-path="url(#vclip)" class="L-all">
+<path d="M 568.1 -813.8 L 614.1 -545.1" class="path p-him" marker-end="url(#ah-him)"/>
+<path d="M 616.3 172.0 L 616.3 167.1" class="path p-him" marker-end="url(#ah-him)"/>
+<path d="M 616.3 259.1 L 616.3 284.4" class="path p-him" marker-end="url(#ah-him)"/>
+<path d="M 616.3 436.3 L 616.3 411.0" class="path p-her" marker-end="url(#ah-her)"/>
+</g>
+<g class="L-all">
+<g class="camg box" data-cam="hook" tabindex="0" role="button" aria-label="Camera A, hook"><rect x="568.9" y="776.3" width="26" height="26" rx="6" class="cam"/><text x="581.9" y="794.8" class="camt" text-anchor="middle">A</text></g>
+<g class="camg box" data-cam="ots" tabindex="0" role="button" aria-label="Camera B, ots"><rect x="579.1" y="806.7" width="26" height="26" rx="6" class="cam"/><text x="592.1" y="825.2" class="camt" text-anchor="middle">B</text></g>
+<g class="camg box" data-cam="draw" tabindex="0" role="button" aria-label="Camera C, draw"><rect x="519.5" y="644.8" width="26" height="26" rx="6" class="cam"/><text x="532.5" y="663.3" class="camt" text-anchor="middle">C</text></g>
+<g class="camg box" data-cam="clash" tabindex="0" role="button" aria-label="Camera D, clash"><rect x="335.2" y="535.9" width="26" height="26" rx="6" class="cam"/><text x="348.2" y="554.4" class="camt" text-anchor="middle">D</text></g>
+<g class="camg box" data-cam="lock" tabindex="0" role="button" aria-label="Camera E, lock"><rect x="435.7" y="452.0" width="26" height="26" rx="6" class="cam"/><text x="448.7" y="470.5" class="camt" text-anchor="middle">E</text></g>
+<g class="camg box" data-cam="canopy" tabindex="0" role="button" aria-label="Camera F, canopy"><rect x="167.5" y="334.7" width="26" height="26" rx="6" class="cam camhi"/><text x="180.5" y="353.2" class="camt" text-anchor="middle">F</text></g>
+<g class="camg box" data-cam="b2b" tabindex="0" role="button" aria-label="Camera G, b2b"><rect x="402.2" y="468.8" width="26" height="26" rx="6" class="cam"/><text x="415.2" y="487.3" class="camt" text-anchor="middle">G</text></g>
+<g class="camg box" data-cam="high" tabindex="0" role="button" aria-label="Camera H, high"><rect x="38.0" y="894.1" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="51.0" y="912.6" class="camt" text-anchor="middle">H</text></g>
+<g class="camg box" data-cam="sweep" tabindex="0" role="button" aria-label="Camera I, sweep"><rect x="130.7" y="334.7" width="26" height="26" rx="6" class="cam"/><text x="143.7" y="353.2" class="camt" text-anchor="middle">I</text></g>
+<g class="camg box" data-cam="end" tabindex="0" role="button" aria-label="Camera J, end"><rect x="385.4" y="753.8" width="26" height="26" rx="6" class="cam"/><text x="398.4" y="772.3" class="camt" text-anchor="middle">J</text></g>
+<circle cx="616.3" cy="180.1" r="11" class="ghost g-him"/><text x="616.3" y="184.1" class="ghostt" text-anchor="middle">1</text>
+<polygon points="616.3,265.1 613.0,257.1 619.6,257.1" class="face himf"/>
+<circle cx="616.3" cy="247.1" r="11" class="ghost g-him"/><text x="616.3" y="251.1" class="ghostt" text-anchor="middle">1</text>
+<circle cx="616.3" cy="297.4" r="11" class="ghost g-him"/><text x="616.3" y="301.4" class="ghostt" text-anchor="middle">1</text>
+<polygon points="616.3,430.3 619.6,438.3 613.0,438.3" class="face herf"/>
+<circle cx="616.3" cy="448.3" r="11" class="ghost g-her"/><text x="616.3" y="452.3" class="ghostt" text-anchor="middle">2</text>
+<circle cx="616.3" cy="398.0" r="11" class="ghost g-her"/><text x="616.3" y="402.0" class="ghostt" text-anchor="middle">2</text>
+<polygon points="616.3,182.0 610.8,170.0 621.8,170.0" class="face himf"/>
+<circle cx="616.3" cy="155.0" r="16" class="him"/><text x="616.3" y="160.0" class="pt" text-anchor="middle">1</text>
+<polygon points="616.3,656.0 621.8,668.0 610.8,668.0" class="face herf"/>
+<circle cx="616.3" cy="683.0" r="16" class="her"/><text x="616.3" y="688.0" class="pt" text-anchor="middle">2</text>
+<circle cx="459.3" cy="62.0" r="11" class="him"/><text x="459.3" y="66.0" class="pt pts" text-anchor="middle">1</text>
+<text x="198.5" y="351.7" class="small" text-anchor="start">F: 6 m up</text>
+<text x="69.0" y="911.1" class="small" text-anchor="start">H: 0 m off</text>
+<text x="459.3" y="44.0" class="small" text-anchor="middle">the swordsman, 7 to 11 m beyond this edge (S01, S01 end)</text>
+<text x="595.3" y="159.0" class="small who" text-anchor="end">the swordsman · S02</text>
+<text x="595.3" y="687.0" class="small who" text-anchor="end">the swordswoman · S01</text>
+<text x="632.3" y="184.1" class="ghostt t-him" text-anchor="start">S02 end</text>
+<text x="632.3" y="251.1" class="ghostt t-him" text-anchor="start">S04</text>
+<text x="632.3" y="301.4" class="ghostt t-him" text-anchor="start">S04 end</text>
+<text x="632.3" y="452.3" class="ghostt t-her" text-anchor="start">S04</text>
+<text x="632.3" y="402.0" class="ghostt t-her" text-anchor="start">S04 end</text>
+<text x="616.3" y="202.7" class="ghostt t-him" text-anchor="middle">S02</text>
+<text x="624.3" y="276.3" class="ghostt t-him" text-anchor="start">S04</text>
+<text x="624.3" y="427.1" class="ghostt t-her" text-anchor="start">S04</text>
+</g>
+<g class="L-shot" data-shot="S01"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="hook"><polygon points="582.8,791.9 1628.8,-602.7 -463.1,-602.7" class="fov nostroke"/><path d="M 1628.8 -602.7 L 582.8 791.9 L -463.1 -602.7" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="616.3,656.0 621.8,668.0 610.8,668.0" class="face herf"/><circle cx="616.3" cy="683.0" r="16" class="her"/><text x="616.3" y="688.0" class="pt" text-anchor="middle">2</text><circle cx="440.1" cy="62.0" r="11" class="him"/><text x="440.1" y="66.0" class="pt pts" text-anchor="middle">1</text><g class="camg box hi" data-cam="hook"><rect x="568.9" y="776.3" width="26" height="26" rx="6" class="cam"/><text x="581.9" y="794.8" class="camt" text-anchor="middle">A</text></g><text x="637.3" y="687.0" class="small who" text-anchor="start">the swordswoman</text><text x="440.1" y="44.0" class="small who" text-anchor="middle">the swordsman, about 11 m beyond this edge</text><text x="42.0" y="916.0" class="lbl shotcap">S01 · camera A · hook · WS</text></g>
+<g class="L-shot" data-shot="S02"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="ots"><polygon points="591.2,817.0 858.0,75.8 324.4,75.8" class="fov nostroke"/><path d="M 858.0 75.8 L 591.2 817.0 L 324.4 75.8" class="fovedge"/></g></g><g clip-path="url(#vclip)"><path d="M 616.3 172.0 L 616.3 167.1" class="path p-him" marker-end="url(#ah-him)"/></g><circle cx="616.3" cy="180.1" r="11" class="ghost g-him"/><text x="616.3" y="184.1" class="ghostt" text-anchor="middle">1</text><polygon points="616.3,182.0 610.8,170.0 621.8,170.0" class="face himf"/><circle cx="616.3" cy="155.0" r="16" class="him"/><text x="616.3" y="160.0" class="pt" text-anchor="middle">1</text><polygon points="616.3,656.0 621.8,668.0 610.8,668.0" class="face herf"/><circle cx="616.3" cy="683.0" r="16" class="her"/><text x="616.3" y="688.0" class="pt" text-anchor="middle">2</text><g class="camg box hi" data-cam="ots"><rect x="579.1" y="806.7" width="26" height="26" rx="6" class="cam"/><text x="592.1" y="825.2" class="camt" text-anchor="middle">B</text></g><text x="637.3" y="687.0" class="small who" text-anchor="start">the swordswoman</text><text x="637.3" y="159.0" class="small who" text-anchor="start">the swordsman</text><text x="632.3" y="184.1" class="small who" text-anchor="start">ends here</text><text x="42.0" y="916.0" class="lbl shotcap">S02 · camera B · ots · MS on him over her left shoulder</text></g>
+<g class="L-shot" data-shot="S03"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="draw"><polygon points="532.5,657.8 752.5,779.5 783.0,679.9" class="fov nostroke"/><path d="M 752.5 779.5 L 532.5 657.8 L 783.0 679.9" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="616.3,656.0 621.8,668.0 610.8,668.0" class="face herf"/><circle cx="616.3" cy="683.0" r="16" class="her"/><text x="616.3" y="688.0" class="pt" text-anchor="middle">2</text><g class="camg box hi" data-cam="draw"><rect x="519.5" y="644.8" width="26" height="26" rx="6" class="cam"/><text x="532.5" y="663.3" class="camt" text-anchor="middle">C</text></g><text x="637.3" y="687.0" class="small who" text-anchor="start">the swordswoman</text><text x="42.0" y="916.0" class="lbl shotcap">S03 · camera C · draw · CU</text></g>
+<g class="L-shot" data-shot="S04"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="clash"><polygon points="348.2,548.9 868.2,510.1 528.8,59.7" class="fov nostroke"/><path d="M 868.2 510.1 L 348.2 548.9 L 528.8 59.7" class="fovedge"/></g></g><g clip-path="url(#vclip)"><path d="M 616.3 264.1 L 616.3 284.4" class="path p-him" marker-end="url(#ah-him)"/><path d="M 616.3 431.3 L 616.3 411.0" class="path p-her" marker-end="url(#ah-her)"/></g><circle cx="616.3" cy="297.4" r="11" class="ghost g-him"/><text x="616.3" y="301.4" class="ghostt" text-anchor="middle">1</text><polygon points="616.3,274.1 610.8,262.1 621.8,262.1" class="face himf"/><circle cx="616.3" cy="247.1" r="16" class="him"/><text x="616.3" y="252.1" class="pt" text-anchor="middle">1</text><circle cx="616.3" cy="398.0" r="11" class="ghost g-her"/><text x="616.3" y="402.0" class="ghostt" text-anchor="middle">2</text><polygon points="616.3,421.3 621.8,433.3 610.8,433.3" class="face herf"/><circle cx="616.3" cy="448.3" r="16" class="her"/><text x="616.3" y="453.3" class="pt" text-anchor="middle">2</text><g class="camg box hi" data-cam="clash"><rect x="335.2" y="535.9" width="26" height="26" rx="6" class="cam"/><text x="348.2" y="554.4" class="camt" text-anchor="middle">D</text></g><text x="637.3" y="452.3" class="small who" text-anchor="start">the swordswoman</text><text x="637.3" y="251.1" class="small who" text-anchor="start">the swordsman</text><text x="632.3" y="301.4" class="small who" text-anchor="start">ends here</text><text x="632.3" y="402.0" class="small who" text-anchor="start">ends here</text><text x="42.0" y="916.0" class="lbl shotcap">S04 · camera D · clash · MS two-shot</text></g>
+<text transform="translate(28.0 486.0) rotate(-90)" class="lbl" text-anchor="middle">WEST SIDE, camera side</text>
+<text transform="translate(736.0 486.0) rotate(-90)" class="lbl" text-anchor="middle">EAST</text>
+<text x="321.3" y="95.0" class="small" text-anchor="middle">key light: dusk glow at the bend, low, bearing 98</text>
+<text x="433.4" y="859.6" class="small" text-anchor="start">line of action: the swordswoman to the swordsman</text>
+<text x="560.3" y="859.6" class="lbl" text-anchor="end">cameras stay on this side</text>
+<text x="241.4" y="486.0" class="lbl" text-anchor="middle">west bamboo</text>
+<text x="719.0" y="64.0" class="lbl" text-anchor="middle">east bamboo</text>
+<text x="587.4" y="486.0" class="lbl" text-anchor="middle">the road, about 4 m wide</text>
+<text x="390.4" y="79.2" class="small" text-anchor="start">bend glow, centre about 24 m north</text>
+<line x1="38.0" y1="970.0" x2="121.8" y2="970.0" class="scale"/>
+<text x="79.9" y="962.0" class="small" text-anchor="middle">1 m</text>
+<g transform="translate(712.0 958.0)"><line x1="0" y1="14" x2="0" y2="-12" class="scale"/><polygon points="0,-20 -6,-6 6,-6" class="ink"/><text x="0" y="30" class="small" text-anchor="middle">N</text></g>
+</svg></div><div class="card legend"><h3>How to read it</h3><ul><li><span class="sw" style="background:var(--him)"></span><strong>1 the swordsman</strong>. First at the <code>him_enter</code> mark in S01. Moves in S01 (him enter to him walk); S02 (a point to him stop); S04 (him lunge to him clash). Some marks are beyond the sketch: the chip on the edge says how far.</li><li><span class="sw" style="background:var(--ivy)"></span><strong>2 the swordswoman</strong>. First at the <code>her_block</code> mark in S01. Moves in S04 (her lunge to her clash).</li><li><span class="sw" style="background:transparent;border:1.5px dashed var(--muted)"></span>The solid dot is where each person is first; dashed circles with the same number are their later marks, labelled with the shots. The small triangle shows where they face. Dashed arrows are moves inside a shot.</li><li><span class="sw" style="background:var(--cam)"></span>The dashed line is the line of action, from <code>her_block</code> to <code>him_stop</code>. All 10 cameras are on the west side. So from every camera the swordswoman (her block) is screen right of the swordsman (him stop).</li></ul><h3>Camera spots</h3><ul><li><strong>A</strong> <code>hook</code> · 24mm, 0.5 m high, facing north. Shot S01.</li><li><strong>B</strong> <code>ots</code> · 50mm, 1.5 m high, facing north. Shot S02.</li><li><strong>C</strong> <code>draw</code> · 85mm, 1 m high, facing east. Shot S03.</li><li><strong>D</strong> <code>clash</code> · 28mm, 0.6 m high, facing north-east. Shot S04.</li><li><strong>E</strong> <code>lock</code> · 35mm, 1.4 m high, facing north-east. No shot uses it.</li><li><strong>F</strong> <code>canopy</code> · 12mm, 6 m high, tilted up 10, facing east. No shot uses it.</li><li><strong>G</strong> <code>b2b</code> · 35mm, 1.3 m high, facing north-east. No shot uses it.</li><li><strong>H</strong> <code>high</code> · 24mm, 9 m high, tilted down 35, facing north-east, beyond the sketch. No shot uses it.</li><li><strong>I</strong> <code>sweep</code> · 18mm, 0.5 m high, facing east. No shot uses it.</li><li><strong>J</strong> <code>end</code> · 18mm, 0.5 m high, facing north. No shot uses it.</li></ul><p class="note">The ground and walls come from the scene's <code>shapes</code> in scenes.yaml. Props are a centre and a radius only, so they are dashed circles. Cones show the lens width for 16:9; their length stops just past the farthest person that camera sees.</p><p class="note">The sketch shows one shot at a time: its camera and cone, and where each person stands in that shot. Use the arrow keys or click a shot row to step through the shots; "Show all cameras" puts every spot and mark on one view.</p></div></div></section>
+<section aria-labelledby="st-h"><h2 id="st-h">2. Shot table</h2><p class="note">Click a row to show that shot on the sketch. <span id="camstatus" role="status" aria-live="polite"></span></p><div class="tablewrap" tabindex="0" role="region" aria-label="Shot table, scrolls sideways on small screens"><table><thead><tr><th>Shot</th><th>Spot</th><th>In frame, and which side</th><th>Looking at</th><th>Starts with</th><th>Ends with</th><th>Feeling (you)</th></tr></thead><tbody><tr data-cam="hook" data-shot="S01" tabindex="0"><td class="shot">S01</td><td class="spot">A<small>hook · WS, 24mm, knee height · camera slow push in from behind her along the road, past her left shoulder toward him · 1 s</small></td><td>Left to right: the swordsman at center, far, about 19 m away, moves, still at center at the end; the swordswoman on the right third, close to camera.<small>Shot list says: her back large and near on the right third, low in frame; him small at frame centre in the glow where the road bends left; road leads straight away from camera into depth at centre, bamboo walls filling both sides of the wide frame</small></td><td>the swordsman: toward the swordswoman; facing camera.<br>the swordswoman: faces north; back to camera.<small>Emotion: the swordswoman still resolve; the swordsman weary calm</small></td><td>as location A from the same low angle; her back fills the near right of frame (sabre scabbard on her left hip, toward frame left of her body), he is a small dark figure stepping out of the glow at the bend<small>Marks: the swordswoman at her_block; the swordsman at him_enter.</small></td><td>he walks down the road out of the dusk glow toward her<small>No end still (start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)).</small><small>Ends on: the swordsman at him_walk.</small></td><td class="feel"></td></tr>
+<tr data-cam="ots" data-shot="S02" tabindex="0"><td class="shot">S02</td><td class="spot">B<small>ots · MS on him over her left shoulder, 50mm · camera breathing push over her left shoulder (slight push in, settle, ease back) · 2 s</small></td><td>Left to right: the swordsman at center, mid-ground, moves, still at center at the end; the swordswoman on the right third, close to camera.<small>Shot list says: OTS, him at centre; her soft left shoulder, cloak and sabre hilt on the right edge; road and glow behind him</small></td><td>the swordsman: toward the swordswoman; facing camera.<br>the swordswoman: faces north; back to camera.<small>Emotion: the swordsman guarded calm; the swordswoman still resolve</small></td><td>over her left shoulder (soft, frame right edge, sabre hilt at her left hip just visible) to him a step before his mark, glow behind him, snow blowing across<small>Marks: the swordsman at a point (0, 10.3); the swordswoman at her_block.</small></td><td>he takes his last step and stops, facing her<small>No end still (first frame only).</small><small>Ends on: the swordsman at him_stop.</small></td><td class="feel"></td></tr>
+<tr data-cam="draw" data-shot="S03" tabindex="0"><td class="shot">S03</td><td class="spot">C<small>draw · CU, 85mm, hip height · camera static · 1.5 s</small></td><td>the swordswoman at center, close to camera.<small>Shot list says: CU centre on her left hip; her right hand crosses to the grip; the blade comes out toward frame left (up the road) against bright snow</small></td><td>the swordswoman: faces north; three-quarter, looking toward frame left.<small>Emotion: the swordswoman cold focus</small></td><td>close on her LEFT hip, black leather scabbard with plain iron fittings and round iron guard, moss-grey grip with short indigo pommel ribbon, her right hand closing on the grip across her body<small>Marks: the swordswoman at her_block.</small></td><td>her right hand draws the sabre from the scabbard on her left hip<small>No end still (first frame only).</small></td><td class="feel"></td></tr>
+<tr data-cam="clash" data-shot="S04" tabindex="0"><td class="shot">S04</td><td class="spot">D<small>clash · MS two-shot, low, then a low side track into the grove · camera starts low three-quarter from the left roadside (S04 start still), then follows them low alongside, on their left, into the bamboo · 6 s</small></td><td>Left to right: the swordsman at center, mid-ground, moves, still at center at the end; the swordswoman on the right third, mid-ground, moves to center by the end.<small>Shot list says: him on the left, her on the right; during the chase they run toward frame left, him ahead</small></td><td>the swordsman: toward the swordswoman; three-quarter, looking toward frame right.<br>the swordswoman: toward the swordsman; profile, looking toward frame left.<small>Emotion: the swordsman fierce, then hunted; the swordswoman fierce resolve, then relentless</small></td><td>S04_start_gpt1<small>Marks: the swordsman at him_lunge; the swordswoman at her_lunge.</small></td><td>their blades meet; he shoves free and sprints off the road into the bamboo; she chases right behind him<small>No end still (start only (Grace, Nov 28)).</small><small>Ends on: the swordsman at him_clash; the swordswoman at her_clash.</small></td><td class="feel"></td></tr></tbody></table></div></section>
+<section aria-labelledby="pr-h"><h2 id="pr-h">3. Prompt blocks</h2><p>The layout line for each still comes from the same projection as the table. Paste it into the still prompt with the references shown.</p><div class="pblock"><h3>S01 · spot A · he walks out of the dusk glow</h3><div class="refs" aria-label="References to attach"><span class="chip">swordsman-face: 男剑客的脸</span><span class="chip">swordsman-turnaround: 男剑客全身三视图（服装、发型、背上剑鞘）</span><span class="chip">swordswoman-face: 女刀客的脸</span><span class="chip">swordswoman-turnaround: 女刀客全身三视图（服装、发型、左胯刀鞘）</span><span class="chip">location-bamboo-road-A-16x9: 竹林雪路场景</span></div><div class="promptbox"><pre id="lay-S01">Layout: the swordsman on the center, in the far background, facing camera, moving to the center by the end; the swordswoman on the right third, close to camera, back to camera. Camera low angle, 24mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S01">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S01">开场构图同图片1，场景参照图片6。严格保持同一位男剑客和同一位女刀客，全程不变脸、不换装、不改变身体比例。男剑客（图片2、图片3）：黑发高髻，深褐皮条束发，一根素铁簪横穿发髻，其余长发披到背中；灰褐粗麻交领外袍，内衬黛蓝；陶砂灰橙厚毡披风，米色衬里，木褐窄边；砖红织带缠腰两道，旧铜镂空扣片；左胯挂蜜色小葫芦；深褐编绳从右肩斜过胸前；素铁直剑插在背上的木鞘里，剑柄从右肩后露出，没有拔剑。女刀客（图片4、图片5）：朝天髻，深靛青丝带束发，两条长飘带垂到肩胛，一根素银簪；燕麦白圆领长袍，下摆有淡墨竹叶绣；鼠尾草绿兜帽斗篷，兜帽落在肩后，木扣系颈；宽黑皮腰带；单刃微弯长刀插在左胯的黑皮铁装刀鞘里，刀柄末端系一小段靛青短带，还没有拔刀。画质：写实次世代实时游戏渲染，皮肤有毛孔和自然瑕疵，布料看得见织纹和磨损，画面干净锐利，无颗粒无雾化，雪地亮部保留细节不过曝；低饱和冷色，暮光在路远处的拐弯处，从人物背后照来，近处在冷蓝的阴影里；不要金色轮廓光，不要光柱，不要发光特效。色彩分工：他的陶砂灰橙和她的鼠尾草绿各占一边，全身只有她发带的深靛青是亮色。镜头：膝盖高度的低机位，从女刀客身后沿着雪路缓慢推近，经过她的左肩，朝远处的他推去；镜头锚点是远处的男剑客。【0-1秒】女刀客背对镜头站在近处画右，斗篷和发带被风吹动，她没有回头。远处路的拐弯处，暮光里出现男剑客的身影。【1-3秒】他从暮光里沿着雪路一步步朝她走来，靴子陷进积雪，竹叶上的雪被风吹落成雾。【3-4秒】镜头推到她左肩后停住，他仍在远处画面中央，还在往前走。守则：他始终远而小，是逆光里的剪影；她始终背对镜头；画面里只有这两个人；无字幕，无文字，无水印。</pre></div><div class="row"><button type="button" data-copy="mo-S01">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>the swordsman is at center, far, about 19 m away, facing camera.</li><li>the swordswoman is on the right third, close to camera, back to camera.</li></ul></div>
+<div class="pblock"><h3>S02 · spot B · he stops; wind drives snow between them</h3><div class="refs" aria-label="References to attach"><span class="chip">swordsman-face: 男剑客的脸</span><span class="chip">swordsman-turnaround: 男剑客全身三视图（服装、发型、背上剑鞘）</span><span class="chip">swordswoman-face: 女刀客的脸</span><span class="chip">swordswoman-turnaround: 女刀客全身三视图（服装、发型、左胯刀鞘）</span><span class="chip">location-bamboo-road-A-16x9: 竹林雪路场景</span></div><div class="promptbox"><pre id="lay-S02">Layout: the swordsman on the center, mid-ground, facing camera, moving to the center by the end; the swordswoman on the right third, close to camera, back to camera. Camera eye level, 50mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S02">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S02">开场构图同图片1，场景参照图片6。严格保持同一位男剑客和同一位女刀客，全程不变脸、不换装、不改变身体比例。男剑客（图片2、图片3）：黑发高髻，深褐皮条束发，一根素铁簪横穿发髻，其余长发披到背中；灰褐粗麻交领外袍，内衬黛蓝；陶砂灰橙厚毡披风，米色衬里，木褐窄边；砖红织带缠腰两道，旧铜镂空扣片；左胯挂蜜色小葫芦；深褐编绳从右肩斜过胸前；素铁直剑插在背上的木鞘里，剑柄从右肩后露出，没有拔剑。女刀客（图片4、图片5）：朝天髻，深靛青丝带束发，两条长飘带垂到肩胛，一根素银簪；燕麦白圆领长袍，下摆有淡墨竹叶绣；鼠尾草绿兜帽斗篷，兜帽落在肩后，木扣系颈；宽黑皮腰带；单刃微弯长刀插在左胯的黑皮铁装刀鞘里，刀柄末端系一小段靛青短带，还没有拔刀。画质：写实次世代实时游戏渲染，皮肤有毛孔和自然瑕疵，布料看得见织纹和磨损，画面干净锐利，无颗粒无雾化，雪地亮部保留细节不过曝；低饱和冷色，暮光在他身后画左三分之一处，勾出他披风和头发的轮廓，近处她的肩膀在暗处；不要金色轮廓光，不要光柱，不要发光特效。色彩分工：他的陶砂灰橙和她的鼠尾草绿各占一边，全身只有她发带的深靛青是亮色。镜头：越过女刀客的左肩拍男剑客，轻微的呼吸感推近、停住、再缓缓退回，幅度很小；镜头锚点是男剑客。【0-1秒】他迈出最后一步，在她面前几步外停下，抬眼看她。【1-3秒】一阵风把雪横着吹过两人之间，他的披风和砖红腰带末端被风扯起；他的手垂在身侧，没有去碰剑。【3-4秒】风停一瞬，他仍看着她，眼神戒备而平静。守则：她只露出左肩、斗篷和刀柄，在画面右边缘虚化；他看着她，不看镜头；无字幕，无文字，无水印。</pre></div><div class="row"><button type="button" data-copy="mo-S02">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>the swordsman is at center, mid-ground, facing camera.</li><li>the swordswoman is on the right third, close to camera, back to camera.</li></ul></div>
+<div class="pblock"><h3>S03 · spot C · she draws the iron sabre</h3><div class="refs" aria-label="References to attach"><span class="chip">swordswoman-turnaround: 女刀客全身三视图（服装、发型、左胯刀鞘）</span><span class="chip">location-bamboo-road-A-16x9: 竹林雪路场景</span></div><div class="promptbox"><pre id="lay-S03">Layout: the swordswoman on the center, close to camera, three-quarter, looking toward frame left. Camera eye level, 85mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S03">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S03">开场构图同图片1，场景参照图片3。女刀客（图片2）：朝天髻，深靛青丝带束发，两条长飘带垂到肩胛，一根素银簪；燕麦白圆领长袍，下摆有淡墨竹叶绣；鼠尾草绿兜帽斗篷，兜帽落在肩后，木扣系颈；宽黑皮腰带；单刃微弯长刀插在左胯的黑皮铁装刀鞘里，刀柄末端系一小段靛青短带，还没有拔刀。画质：写实次世代实时游戏渲染，皮肤有毛孔和自然瑕疵，布料看得见织纹和磨损，画面干净锐利，无颗粒无雾化，雪地亮部保留细节不过曝；低饱和冷色，左侧稍后方来的暮光，暖光落在她的右手、铁刀镡和刀柄上，刀鞘远端在阴影里；不要金色轮廓光，不要光柱，不要发光特效。镜头：静止特写，镜头不动，锚点是左胯的刀柄与刀鞘。【0-1秒】她的右手越过身体握住左胯的刀柄，手指一紧。【1-2秒】一次干脆的拔刀：带弧度的刀身从黑皮刀鞘里抽出，朝画左划出，刃口在雪光里一闪。【2-4秒】刀完全出鞘，刀尖指向画左，风把雪吹过刀身；刀鞘留在左胯。守则：刀是单刃微弯的长刀，不是直剑；圆形铁刀镡，铁件不是铜；只拍腰胯和手，不出现脸；无字幕，无文字，无水印。</pre></div><div class="row"><button type="button" data-copy="mo-S03">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>the swordswoman is at center, close to camera, three-quarter, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S04 · spot D · first clash on the road; he breaks away into the bamboo and she chases him [CLASH-FX]</h3><div class="refs" aria-label="References to attach"><span class="chip">swordsman-face</span><span class="chip">swordsman-turnaround</span><span class="chip">swordswoman-face</span><span class="chip">swordswoman-turnaround</span><span class="chip">location-bamboo-road-A-16x9</span><span class="chip">location-set-side-grove</span></div><div class="promptbox"><pre id="lay-S04">Layout: the swordsman on the center, mid-ground, three-quarter, looking toward frame right, moving to the center by the end; the swordswoman on the right third, mid-ground, profile, looking toward frame left, moving to the center by the end. Camera low angle, 28mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S04">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S04">The two lunge the last step and their blades meet in the centre of frame with a burst of sparks and snow; snow drops off the bamboo above. He shoves free, turns and sprints off the road into the bamboo toward frame left; she chases right behind him. The camera follows low alongside them, keeping both in frame, him ahead on the left, her behind on the right, bamboo trunks sweeping past close to the lens. Her curved sabre stays in her right hand, his straight jian in his right hand.</pre></div><div class="row"><button type="button" data-copy="mo-S04">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>the swordsman is at center, mid-ground, three-quarter, looking toward frame right.</li><li>the swordswoman is on the right third, mid-ground, profile, looking toward frame left.</li></ul></div></section>
+<section class="card" aria-labelledby="cc-h"><h2 id="cc-h">Continuity checks</h2><p class="note">From <code>blocking.py</code>, the same check as <code>lgc.py blocking</code>: mark jumps, crossing the line, screen-side flips, people out of frame, first appearances too far away.</p><ul class="check"><li><strong>S01</strong> first appearance of the swordsman is 19 m away; make it a readable medium or close shot (L011) <small>(accepted (flags_ok))</small></li></ul></section>
+</div>
+<script>
+(function () {
+  var svg = document.querySelector(".sketch svg");
+  var status = document.getElementById("camstatus");
+  var on = "";
+  function pick(cam, letter) {
+    on = (on === cam) ? "" : cam;
+    if (svg) {
+      svg.classList.toggle("focus", !!on);
+      svg.querySelectorAll(".camg").forEach(function (g) { g.classList.toggle("hi", g.getAttribute("data-cam") === on); });
+    }
+    document.querySelectorAll("tr[data-cam]").forEach(function (r) { r.classList.toggle("hi", r.getAttribute("data-cam") === on); });
+    if (status) status.textContent = on ? ("Camera " + letter + " (" + on + ") is lit on the sketch.") : "";
+  }
+  function letterOf(cam) {
+    var t = svg && svg.querySelector('.camg.box[data-cam="' + cam + '"] text');
+    return t ? t.textContent : "";
+  }
+  // one shot at a time: arrow keys, the buttons and the table rows step through the shots; #S03 opens at S03
+  var rows = Array.prototype.slice.call(document.querySelectorAll("tr[data-shot]"));
+  var ids = rows.map(function (r) { return r.getAttribute("data-shot"); });
+  var cur = -1, all = false;
+  var now = document.getElementById("shnow"), allb = document.getElementById("shall");
+  function show(i, fromHash) {
+    if (!ids.length || !svg) return;
+    cur = (i + ids.length) % ids.length; all = false;
+    svg.classList.add("mode-shot");
+    svg.querySelectorAll(".L-shot").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-shot") === ids[cur]); });
+    rows.forEach(function (r, j) { r.classList.toggle("cur", j === cur); });
+    var cam = rows[cur].getAttribute("data-cam");
+    if (now) now.textContent = ids[cur] + " · camera " + letterOf(cam) + " · " + (cur + 1) + " of " + ids.length;
+    if (allb) allb.setAttribute("aria-pressed", "false");
+    if (!fromHash && history.replaceState) history.replaceState(null, "", "#" + ids[cur]);
+  }
+  function showAll() {
+    if (!svg) return;
+    all = !all;
+    if (!all) { show(cur < 0 ? 0 : cur); return; }
+    svg.classList.remove("mode-shot");
+    rows.forEach(function (r) { r.classList.remove("cur"); });
+    if (now) now.textContent = "All " + ids.length + " shots, every camera";
+    if (allb) allb.setAttribute("aria-pressed", "true");
+  }
+  function fromHash() {
+    var h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+    var j = ids.indexOf(h);
+    if (j < 0) j = ids.map(function (x) { return x.toUpperCase(); }).indexOf(h.toUpperCase());
+    show(j < 0 ? (cur < 0 ? 0 : cur) : j, true);
+  }
+  window.addEventListener("hashchange", fromHash);
+  document.addEventListener("keydown", function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); show(all ? cur : cur + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); show(all ? cur : cur - 1); }
+  });
+  var pv = document.getElementById("shprev"), nx = document.getElementById("shnext");
+  if (pv) pv.addEventListener("click", function () { show(cur - 1); });
+  if (nx) nx.addEventListener("click", function () { show(cur + 1); });
+  if (allb) allb.addEventListener("click", showAll);
+  rows.forEach(function (r, j) {
+    var cam = r.getAttribute("data-cam");
+    r.addEventListener("click", function () { if (all) pick(cam, letterOf(cam)); else show(j); });
+    r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (all) pick(cam, letterOf(cam)); else show(j); } });
+  });
+  fromHash();
+  if (svg) svg.querySelectorAll(".camg.box").forEach(function (g) {
+    var cam = g.getAttribute("data-cam");
+    g.addEventListener("click", function () { pick(cam, letterOf(cam)); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(cam, letterOf(cam)); } });
+  });
+  document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+    var st = btn.parentNode.querySelector(".cstatus");
+    btn.addEventListener("click", function () {
+      var text = document.getElementById(btn.getAttribute("data-copy")).innerText;
+      function done(msg) { if (st) { st.textContent = msg; setTimeout(function () { st.textContent = ""; }, 3000); } }
+      try {
+        navigator.clipboard.writeText(text).then(function () { done("Copied."); }, function () { done("Copy was blocked. Select the text and copy it by hand."); });
+      } catch (e) { done("Copy was blocked. Select the text and copy it by hand."); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

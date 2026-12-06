@@ -1,0 +1,77 @@
+# lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
+project:
+  id: jiuweihu2
+  title: 九尾狐 II
+  format: music_video            # music_video | narrative_short | pov_short | explainer
+  modules: [music_video, character_continuity]
+  platform: tiktok
+  aspect_ratio: "9:16"
+  resolution: [1080, 1920]
+  target_seconds: 40
+  budget_cap_usd: 15.0
+  style: stylized-cinematic-mythic-realism
+  universe: shanhaijing
+  media_root: media          # where stills, clips and renders live (absolute or relative to this file)
+  seed: "九尾狐 (first video: scene-fox-meets-man)"   # where the idea came from
+  created: 2026-11-14
+  bible: https://claude.ai/artifact/KB7YxtKYff9fWnBNKJkQDW   # Claude Doc: 九尾狐 II · Project bible
+
+song:                            # music_video module only
+  title: "为你而来"               # same TikTok sound as the first video; Grace adds it in TikTok when posting, no local file (2026-11-23)
+  artist: ""
+  recording: ""                  # exact version used on the platform
+  rights_route: tiktok_official_sound   # tiktok_official_sound | licensed | cover | original
+  section_in: null               # seconds into the recording
+  section_out: null
+  guide_audio: null              # local temp guide track for editing only; never published
+
+# Eight phases (spec section 3.1). Each gate: open | done | waived (add a reason).
+development:   # brief, options, story, check: a date when done, open to reopen (Studio's Story tab)
+  options: 2026-11-15
+  check: 2026-11-15
+  story: 2026-11-15
+
+answered_questions:
+  - {"q": "Approve her 人形 look (proposal in the bible and source/brief.md), or ask for a swap", "a": "Approved: girl.png", "date": "2026-11-17"}
+  - {"q": "Pick her face: one of 6 options in the casting panel (bible, source/brief.md)", "a": "The face in girl.png", "date": "2026-11-17"}
+  - {"q": "Song timing: shot times are placeholders. Send the 美丽的神话 clip (its 40 s window on TikTok) so the beats can be measured and each shot snapped to whole beats, with the transformation (S09) on the music's big lift.", "a": "Not now, placeholder times are fine", "date": "2026-11-17"}
+  - {"q": "Riverbank reference: there is no approved image of the river at the foot of the mountain (S05 to S14 all happen there). Make or pick one before frames, or say which video 1 frame shows it.", "a": "Done, the approved river frames set it", "date": "2026-11-17"}
+  - {"q": "Beat G6 (the change, S08 to S09) asks one take to start on the fox and land on the girl: the riskiest take in the video. Alternative: make S08 and S09 as two shots with the swap hidden in the mist at the cut. Try the one take first?", "a": "Yes, one take first", "date": "2026-11-17"}
+
+gates:
+  intent: open        # audience, duration, budget, rights route
+  source: open        # song brief, lyric map, history vs legend, references
+  structure: open     # treatment chosen, beat map, hook, ending
+  continuity: open    # character, set and prop masters approved
+  plan: open          # shot ledger locked, joins planned, budget estimated
+  produce: open       # all keeper stills and clips logged
+  edit: open          # picture lock from edit.yaml, QC passed
+  release: done      # set in Studio 2026-11-25 | was: exported, posted, caption, disclosure
+  learn: open         # results logged, lessons promoted
+
+open_questions: []
+
+decisions:          # Grace, 2026-11-15
+  - "The fox does not grow its tails (nine already, from video 1). The sequel is the walk, the drink and the transformation."
+  - "She takes a drink from the river; the transformation happens midway through the drink."
+  - "Human form is fully human: no ears, no tails. Long hair flowing in the wind, ribbons tied in the hair."
+  - "Look inspired by the female lead of 折腰 (小乔): red clothing, young, beautiful; clever and scheming but kind underneath, will risk herself for the people she loves."
+  - "His reaction: mesmerized, like 魏劭 the first time he sees 小乔."
+  - "The transformation must read as 仙气."
+  - "Ending: they smile at each other and he pats her head, as he did when she was a fox. She is slender and petite, about a head shorter than him."
+
+masters:
+  - {"id": "fox", "kind": "character", "file": "masters/from-first-video/fox-on-cliff.png", "approved": true}
+  - {"id": "man", "kind": "character", "file": "masters/from-first-video/man-and-fox-meet.png", "approved": true}
+  - {"id": "man_fox_walk", "kind": "reference", "file": "masters/from-first-video/man-and-fox-walk.png", "approved": true}
+  - {"id": "world", "kind": "set", "file": "masters/from-first-video/world-cliffs-sea-of-clouds.png", "approved": true}
+  - {"id": "girl", "kind": "character", "file": "masters/girl.png", "approved": true}
+
+sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
+  - id: seq-01
+    shots: []
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+
+notes: "Sequel to the first 九尾狐 video: walk down to the river, she drinks, she turns into a woman in red. 9:16 for TikTok. Song not picked yet (a trending 古风/仙侠 TikTok sound)."

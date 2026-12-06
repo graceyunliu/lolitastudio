@@ -1,0 +1,782 @@
+# 白狐与他: 15-second story scenes for Eigen (text-to-video). One scene and one camera move per clip.
+shots:
+- id: M01
+  sequence: seq-01
+  time: [0, 14]
+  beat: "石阶相迎 · 背后跟拍"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Fox and man"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "石阶相迎 · 背后跟拍"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，柔和水彩质感，温柔线条，暖金晨光映青灰山色。清晨，一座高山的山腰，一道古老的石阶沿着悬崖蜿蜒向下，崖边斜伸着一棵苍劲的老松，石缝里开着白色的小野花，远处是翻涌的云海和层层叠叠的山峰，太阳刚从云海上升起。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在石阶下方，背对镜头，望着云海。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。先是白狐从石阶上方轻快地跑下来，接着男子听见声音，转过身来，露出微笑，然后白狐跑到他脚边停下，仰头看着他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下移动，白狐停下时镜头也停下，一个连续镜头。风吹起他的长发和飘带，晨光给两个身影镶上金边。声音：轻快的爪子踩在石阶上的声音，山风，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera: 背后跟拍. Check the camera move, the order of the actions, the man (robe, hair, face from the side) and the fox (white, tail cluster)."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: M02
+  sequence: seq-01
+  time: [0, 14]
+  beat: "云海日出 · 拉镜"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Fox and man"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "云海日出 · 拉镜"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，柔和水彩质感，温柔线条，暖橙日出映深蓝山影。拂晓，一座悬崖的最高处，一棵巨大的老松从崖顶斜伸出去，脚下是无边的云海，远处一座座山峰像岛一样露出云面，天边一线橙红。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在崖边，背对镜头。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。它蹲坐在他的左脚边，也背对镜头。先是两个身影安静地望着天边，接着太阳从云海上慢慢升起，金光铺满云面，然后白狐抬头看了看男子，男子低头对它笑了一下，最后他们一起转回去望着日出。镜头从两人背后的近景开始，非常缓慢地向后拉远，全程匀速，逐渐露出整棵老松、整座悬崖和辽阔的云海，两个身影在画面里变得很小，一个连续镜头。云在脚下缓缓流动，他的长发和飘带被风吹起。声音：山风，远处一声鹤鸣，松枝轻响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera: 拉镜. Check the camera move, the order of the actions, the man (robe, hair, face from the side) and the fox (white, tail cluster)."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: M03
+  sequence: seq-01
+  time: [0, 14]
+  beat: "并肩下山 · 侧面跟拍"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Fox and man"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "并肩下山 · 侧面跟拍"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，柔和水彩质感，温柔线条，暖金阳光映青绿山色。上午，一道石阶沿着山脊向下延伸，一侧是长着松树的岩壁，另一侧是开阔的山谷，谷里云雾缭绕，远处有瀑布从山上垂下来。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。男子和白狐并肩沿石阶往下走，白狐在靠近镜头的一侧。先是他们一起慢慢往下走，接着白狐小跑两步，走到他前面一点，然后它回头仰起脸看他，他低头看着它笑了，最后白狐放慢脚步，重新和他并肩往下走。镜头在他们的侧面，与他们同高，跟着他们向右平稳移动，速度和他们的脚步一样，身后的山谷和瀑布缓缓掠过，一个连续镜头。他的衣袖和飘带随风飘动，白狐的尾巴轻轻摇摆。声音：石阶上的脚步声，山风，远处的瀑布声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera: 侧面跟拍. Check the camera move, the order of the actions, the man (robe, hair, face from the side) and the fox (white, tail cluster)."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: M04
+  sequence: seq-01
+  time: [0, 14]
+  beat: "松下避雨 · 推镜"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Fox and man"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "松下避雨 · 推镜"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，柔和水彩质感，温柔线条，暖色的天光映青灰雨色。午后，山间忽然下起了雨，一棵枝叶浓密的巨大老松长在山路旁，树下是一块干燥的大石头，身后是被雨雾笼罩的层层远山。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他坐在树下的石头上，侧身对着镜头。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。它蹲在他身边。先是白狐抖了抖身上的雨水，接着男子抬起一只宽大的衣袖，遮在白狐的头顶上，然后白狐往他身边靠了靠，把头搁在他的膝上，最后他低头看着它，嘴角带着微笑，两个一起望着雨。镜头从能看到整棵老松和远山的全景开始，非常缓慢地向前推近，全程匀速，最后停在男子和白狐的中近景，一个连续镜头。雨丝斜斜地落，松针上滴下水珠。声音：雨打松叶，远处隐隐的雷声，水珠滴在石头上。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera: 推镜. Check the camera move, the order of the actions, the man (robe, hair, face from the side) and the fox (white, tail cluster)."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: M05
+  sequence: seq-01
+  time: [0, 14]
+  beat: "溪边饮水 · 上摇"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Fox and man"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "溪边饮水 · 上摇"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，柔和水彩质感，温柔线条，暖金夕阳映青蓝水色。傍晚，高山脚下一条清澈的浅河，河底是圆圆的卵石，河水映着金色的天光，水面浮着一层薄薄的雾，对岸是一片松林，松林后面是一座高耸入云的山峰。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他蹲在水边，侧身对着镜头。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。它站在他旁边的水边。先是白狐低头喝水，水面漾开一圈圈波纹，接着男子用双手捧起一捧水，然后白狐抬起头，下巴上滴着水珠，看着他，他笑了，最后他们一起抬头望向对岸的高山。镜头从水面上两个身影的倒影开始，缓慢向上摇，经过水边的男子和白狐，一直摇到对岸的松林和那座高耸入云的山峰才停下，一个连续镜头。夕阳把山顶染成金色，雾在水面上慢慢飘。声音：潺潺的流水，水滴落回河里，几声晚归的鸟叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera: 上摇. Check the camera move, the order of the actions, the man (robe, hair, face from the side) and the fox (white, tail cluster)."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: M06
+  sequence: seq-01
+  time: [0, 14]
+  beat: "藤桥 · 降镜"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Fox and man"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "藤桥 · 降镜"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，柔和水彩质感，温柔线条，暖色晨光映青蓝雾色。清晨，两座陡峭的山峰之间横着一道长长的藤编吊桥，桥下是深不见底的峡谷，谷里云雾翻涌，两侧的岩壁上长着松树，远处有一条细长的瀑布。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。白狐走在桥的前面，男子跟在它后面几步远。先是白狐轻快地沿着桥面往前走，接着它停下来，回头等他，然后男子扶着藤索稳稳地走上来，走到它身边，最后他们一前一后继续往桥的另一头走去。镜头从峡谷上方很高的地方开始，俯看整座吊桥和两座山峰，然后缓慢平稳地向下降，一直降到与桥面同高的侧面才停下，一个连续镜头。吊桥在风里轻轻晃动，云雾从桥下流过。声音：藤桥吱呀的轻响，峡谷里的风，远处的瀑布声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera: 降镜. Check the camera move, the order of the actions, the man (robe, hair, face from the side) and the fox (white, tail cluster)."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: M07
+  sequence: seq-01
+  time: [0, 14]
+  beat: "花海 · 后退跟拍"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Fox and man"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "花海 · 后退跟拍"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，柔和水彩质感，温柔线条，暖金阳光映青紫山色。春天的午后，高山上一片开阔的草甸，开满了白色和淡黄色的野花，草甸的尽头是连绵的雪山和大片的白云。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。白狐在前面，男子在它身后不远处。先是白狐在花丛里朝镜头的方向一跳一跳地跑来，花瓣被它带得飞起来，接着男子笑着大步跟在后面，然后白狐停下，回头看他，等他走近，最后他走到它身边，白狐绕着他的腿转了一圈。镜头在他们前方，与白狐同高，面对着他们平稳向后退，速度和白狐一样，白狐停下时镜头也停下，一个连续镜头。花瓣在空中慢慢飘落，他的长袍和飘带在风里展开。声音：风吹过草甸，爪子踩过花丛的沙沙声，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera: 后退跟拍. Check the camera move, the order of the actions, the man (robe, hair, face from the side) and the fox (white, tail cluster)."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: M08
+  sequence: seq-01
+  time: [0, 14]
+  beat: "夜宿 · 环绕"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Fox and man"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "夜宿 · 环绕"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，柔和水彩质感，温柔线条，暖橙篝火映深蓝星空。深夜，高山上一块平坦的大岩石，岩石中间燃着一小堆篝火，身后是一棵老松的暗影，头顶是满天的繁星和一条明亮的银河，远处是云海上露出的黑色山影。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他盘腿坐在火边。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。它卧在他的身旁。先是男子往火里添了一根树枝，火星升起来，接着白狐打了个哈欠，把头搁在他的腿上，然后他脱下薄纱外衣，轻轻盖在白狐身上，最后他抬头望着银河，一只手搭在白狐的背上。镜头从他们的正侧面开始，以篝火为中心，保持同样的距离缓慢向右环绕大约四分之一圈，全程匀速，最后停在能同时看到他们和整条银河的位置，一个连续镜头。火光在两个身影上跳动，火星缓缓飘向夜空。声音：柴火噼啪，山风，远处的虫鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera: 环绕. Check the camera move, the order of the actions, the man (robe, hair, face from the side) and the fox (white, tail cluster)."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: M09
+  sequence: seq-01
+  time: [0, 14]
+  beat: "大瀑布 · 升镜"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Fox and man"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "大瀑布 · 升镜"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，柔和水彩质感，温柔线条，暖金阳光映青蓝水雾。正午，一道极高的大瀑布从悬崖顶上垂直落下，落进一个碧绿的深潭，水雾升起，雾里挂着一道淡淡的彩虹，潭边是深色的大岩石和几棵松树。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在潭边的一块大岩石上，侧身对着镜头。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。它站在他旁边的岩石上。先是白狐仰头望着瀑布，被水雾打湿，接着它用力抖了抖身上的水，然后男子笑着朝它伸出一只手，白狐把头凑过去蹭了蹭他的手心，最后他们一起抬头望向瀑布的顶端。镜头从与他们同高的近景开始，缓慢平稳地向上升起，沿着瀑布越升越高，他们在画面下方变得很小，最后露出瀑布的顶端和远处的群山，一个连续镜头。水雾在阳光里闪着光，他的飘带被水汽带起的风吹动。声音：瀑布轰隆的水声，水雾的沙沙声，一声清亮的鸟叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera: 升镜. Check the camera move, the order of the actions, the man (robe, hair, face from the side) and the fox (white, tail cluster)."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: M10
+  sequence: seq-01
+  time: [0, 14]
+  beat: "山门等候 · 固定机位"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Fox and man"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "山门等候 · 固定机位"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，柔和水彩质感，温柔线条，暖橙晚霞映深紫山色。黄昏，一条山路的尽头立着一座古老的石头山门，两根石柱上爬满青苔，山门外是一条通向远方的小路，路的尽头是层层叠叠的远山和一大片橙红的晚霞。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。白狐蹲坐在山门里面，男子已经走到了山门外面几步远。先是男子背对着白狐往前走，接着他停下脚步，回过身来，然后他朝白狐笑着招了招手，白狐站起来，跑过山门，跑到他身边，最后他们一起沿着小路朝晚霞走去，身影越来越小。镜头固定不动，正对着山门的远景，山门像画框一样把远山和晚霞框在里面，一个连续镜头。晚霞慢慢变深，他的飘带在风里飘。声音：晚风，轻快的爪子声，远处归鸟的叫声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera: 固定机位. Check the camera move, the order of the actions, the man (robe, hair, face from the side) and the fox (white, tail cluster)."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V01
+  sequence: seq-01
+  time: [0, 9]
+  beat: "MV · 云海拂晓"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "云海拂晓"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金晨光映青蓝山色。拂晓，一座高耸的悬崖顶上长着一棵巨大的老松，崖下是无边的云海，远处一座座山峰像岛一样露出云面，天边一线金光。画面里没有人，也没有动物。先是云海在青蓝的晨色里缓缓流动，接着太阳从云海尽头升起，金光一点点铺满云面，最后金光照亮崖顶的老松，镜头停住，老松立在画面右侧，只有云海还在慢慢流动。镜头在高空，朝着老松和悬崖缓慢平稳地向前飞，最后停稳，一个连续镜头。云从画面左边向右边流动，松枝在风里轻轻摇。声音：高处的风声，远处一声鹤鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 01 of 20, version 2. 起 Opening · 远景 · 航拍. Cut out: Wide to close-up"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V02
+  sequence: seq-01
+  time: [0, 9]
+  beat: "MV · 白狐醒来"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "白狐醒来"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金晨光映深灰石色。清晨，崖顶老松下的一块深色大石台，石台上铺着松针。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。它蜷睡在石台上。先是它闭着眼睛，身体随呼吸起伏，接着晨光照到它的脸上，它睁开眼睛，然后张嘴打了一个大大的哈欠，最后它抬起头，望向画面左上方，停住不动。特写，镜头固定不动，一个连续镜头。晨光给白毛镶上一圈金边，几根松针从左向右飘过。声音：松枝轻响，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 02 of 20, version 2. 起 Opening · 特写 · 固定. Cut out: Eyeline: the fox looks up toward him"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V03
+  sequence: seq-01
+  time: [0, 11]
+  beat: "MV · 系上飘带"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "系上飘带"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金晨光映青蓝云色。清晨，崖顶的石台边，身后是老松深色的树干和远处的云海。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。男子背对镜头站在画面左侧的石台边，白狐蹲坐在他右边的石台上。先是他抬手整理肩后的两条薄纱飘带，接着一阵风从左边吹来，飘带和长发一起向右扬起，最后白狐抬头望着飘动的飘带，两个都停住不动，只有飘带还在飘。镜头从中景开始，缓慢向前推近，停稳在他的背影和白狐的近景，一个连续镜头。薄纱飘带在晨光里半透明，随风起伏。声音：山风，衣料飘动的轻响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 03 of 20, version 2. 起 Opening · 中景 · 推. Cut out: Time jump, close to full shot"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V04
+  sequence: seq-01
+  time: [0, 11]
+  beat: "MV · 栈道出发"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "栈道出发"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金阳光映青灰岩色。上午，一道木栈道贴着陡峭的崖壁向前延伸，崖壁是深青灰色的岩石，栈道外侧是翻涌的云海和远山，崖缝里长着一棵老松。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。先是男子沿着栈道从左向右往前走，接着白狐从画面左边小跑着追上来，最后它在他身旁放慢脚步，两个并排一直向右走，直到结束都没有停步，也没有走出画面。全景，镜头在栈道外侧的空中，跟着他们从左向右匀速平稳地平移，一个连续镜头。他的长袍和飘带向右飘，云在栈道下流动。声音：木板上的脚步声，轻快的爪子声，山风。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 04 of 20, version 2. 起 Opening · 全景 · 平移. Cut out: Cut on movement, full shot to close-up"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V05
+  sequence: seq-01
+  time: [0, 9]
+  beat: "MV · 手与狐"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "手与狐"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金阳光映深绿竹色。上午，一片幽深的竹林，深绿的竹竿密密地立着，阳光从竹叶间漏下来。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。男子站着不动，画面左侧只看到他垂在身侧的一只手，从米白色的宽袖里露出来，白狐蹲坐在这只手的右边。先是白狐仰头用鼻尖碰了碰他的手，接着用头蹭了蹭手心，最后那只手轻轻落在白狐的两耳之间，白狐眯起眼睛，都停住不动。特写，镜头固定在白狐的高度，一个连续镜头。竹影在白毛和衣袖上晃动，几片竹叶缓缓飘落。声音：风吹竹叶的沙沙声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 05 of 20, version 2. 起 Opening · 特写 · 固定. Cut out: Close-up to full shot"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V06
+  sequence: seq-01
+  time: [0, 9]
+  beat: "MV · 扑蝶"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "扑蝶"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金正午阳光映浓绿草色。晴朗的正午，山腰一条开着野花的小径，两旁是浓绿的草坡，远处是青色的山。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。先是白狐沿着小径从左向右小跑，接着一只黄色的蝴蝶从它面前飞过，它轻轻跳起来扑了一下，没有扑到，最后它落地站稳，回头望向画面左边，停住不动。全景，镜头在白狐的侧面跟着它向右平稳移动，白狐停下时镜头也停稳，一个连续镜头。蝴蝶忽高忽低地飞，野花在风里摇。声音：爪子踩在草上的沙沙声，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 06 of 20, version 2. 承 Journey · 全景 · 跟拍. Cut out: Eyeline: the fox looks back, cut to him"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V07
+  sequence: seq-01
+  time: [0, 11]
+  beat: "MV · 竹筏离岸"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "竹筏离岸"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金午后阳光映青绿水色。午后，高山脚下一条宽阔的青绿色大河，岸边一个小小的石头渡口，对岸是陡峭的山崖和老松，远处的山谷里有淡淡的云。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。男子已经站在渡口边的竹筏上，背对镜头，在画面左侧，手握一根竹篙，白狐已经蹲坐在他右边的筏头。先是他用竹篙在岸上一点，接着竹筏缓缓离开渡口，向画面右前方的河心漂去，最后竹筏在大河中央变得很小，镜头停住，只有河水在流。镜头从他们背后的近景开始，缓慢向后拉远，逐渐露出整条大河和两岸的高山，最后停稳在远景，一个连续镜头。河面的波纹向两边荡开，他的飘带向右飘。声音：竹篙点水的声音，河水轻轻拍着竹筏，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 07 of 20, version 2. 承 Journey · 近景 · 拉到远景. Cut out: Wide to close-up"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V08
+  sequence: seq-01
+  time: [0, 9]
+  beat: "MV · 筏头看鱼"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "筏头看鱼"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金阳光映深绿水色。午后，竹筏的前端，深色的竹子贴着深绿清澈的河水，水里能看到卵石。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。它趴在竹筏的前端，头朝画面右边，低头看着水面。先是一条红色的鱼的影子从水下游过，接着白狐歪了一下头，然后伸出一只前爪轻轻点了一下水面，最后它收回爪子，低头看着一圈圈散开的水纹，停住不动。特写，镜头固定在筏头，一个连续镜头。水面漾开一圈圈波纹，阳光在水里闪动。声音：潺潺的水声，一声轻轻的水响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 08 of 20, version 2. 承 Journey · 特写 · 固定. Cut out: Close-up to aerial wide"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V09
+  sequence: seq-01
+  time: [0, 11]
+  beat: "MV · 入峡雾起"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "入峡雾起"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖色天光映青灰雾色。午后，一道幽深的大峡谷，两侧是高耸的青灰色崖壁，崖上长着老松，谷底一条青绿的大河，河上一只小小的竹筏，筏上能看到小小的两个身影，这两个身影分别是一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。还有一只优雅的白狐，通身雪白，毛又厚又蓬松。先是竹筏沿着河向画面右上方缓缓漂进峡谷，接着白色的雾从两侧的山间涌下来，贴着水面铺开，最后竹筏漂进雾里看不见了，镜头停住，画面里只剩白雾和崖壁。远景，镜头在峡谷上方的高空，跟着竹筏缓慢向前飞，最后停稳，一个连续镜头。雾从画面左边向右边流动，崖壁上的松树时隐时现。声音：峡谷里空旷的风声，远处的流水声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"   # edited in Studio 2026-11-22
+  video_look: ""
+  review_note: "Music video shot 09 of 20, version 2. 承 Journey · 远景 · 航拍. Cut out: Fog-out: ends on white fog"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V10
+  sequence: seq-01
+  time: [0, 11]
+  beat: "MV · 上岸走散"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "上岸走散"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖色天光映深绿林色。午后，河岸边一片古老的森林，深绿的大树长满青苔，林间飘着薄雾。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。竹筏已经停在岸边，男子和白狐已经站在岸上，都背对镜头，男子在画面左侧，白狐在他右边。先是林子深处传来一声鸟叫，白狐转头望向画面右边的林子，接着它朝那个方向跑去，最后白色的身影跑进雾里看不见了，镜头停在空荡荡的林子上，没有人也没有动物，只有薄雾在动。中景，镜头位置固定，从左边的河岸跟着白狐缓慢向右摇到林子深处，最后停稳，一个连续镜头。雾在树干之间慢慢流动。声音：林中的鸟叫，爪子踩过落叶的声音。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 10 of 20, version 2. 承 Journey · 中景 · 摇. Cut out: Ends on an empty forest, cut to him alone"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V11
+  sequence: seq-01
+  time: [0, 11]
+  beat: "MV · 飘带被风卷走"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "飘带被风卷走"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，冷白雾色里透着一点暖光。傍晚前，雾很浓的古老森林，深色的树干一根根立在白雾里。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他独自背对镜头站在雾林里，在画面左侧，身边没有白狐。先是他望向画面右边的林子深处，接着一阵大风从左边吹来，他肩后的一条飘带被风扯下，向右上方飞起，另一条还留在肩上，最后飘带越飞越高，消失在树梢的雾里，镜头停在雾中的树梢，画面里没有人。镜头从他背影的近景开始，跟着飞起的飘带缓慢向上摇，停稳在雾中的树梢，一个连续镜头。雾被风吹得翻动，落叶被卷起。声音：一阵大风，树叶哗哗作响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 11 of 20, version 2. 转 Turn · 近景 · 上摇. Cut out: Ends on empty treetops, cut to the fox"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V12
+  sequence: seq-01
+  time: [0, 9]
+  beat: "MV · 回头无人"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "回头无人"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖橙暮色映深青林影。暮色里的森林深处，深青色的树影，地上是深色的落叶，雾气淡淡的。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。白狐面朝画面右边站着。先是它回过头，望向画面左边，身后没有人，接着它的耳朵慢慢垂下来，最后一阵风从左边吹过，它抬起头，望向画面右上方，停住不动。镜头从白狐脸部的近景开始，缓慢向后拉远，露出它周围空荡荡的树林，白狐在画面里显得很小，最后停稳，一个连续镜头。暮色从树缝里斜照进来，雾慢慢飘过。声音：树林里空旷的风声，远处一声孤单的鸟叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 12 of 20, version 2. 转 Turn · 近景 · 拉到远景. Cut out: Eyeline: the fox looks up, cut to the streamer"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V13
+  sequence: seq-01
+  time: [0, 9]
+  beat: "MV · 松枝上的飘带"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "松枝上的飘带"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖橙夕阳映深褐松色。黄昏，一棵老松低垂的深褐色树枝，枝上挂着一条长长的薄纱飘带，树下有一块深色的大石头。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。白狐已经站在树下的石头上，仰头看着枝上的飘带，飘带被风吹着向右飘。先是它伸长脖子，轻轻叼住飘带的一端，接着把飘带从树枝上扯了下来，最后它叼着飘带转头望向画面左边，停住不动，飘带垂在嘴边轻轻飘。特写，镜头固定不动，一个连续镜头。夕阳照透薄纱飘带，松针轻轻晃动。声音：松枝轻响，薄纱被扯下的窸窣声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 13 of 20, version 2. 转 Turn · 特写 · 固定. Cut out: Action to action: streamer in its mouth"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V14
+  sequence: seq-01
+  time: [0, 6]
+  beat: "MV · 山脊奔跑"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "山脊奔跑"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，橙红落日映深紫山影。落日时分，一道长长的山脊，山脊是深色的剪影，身后是巨大的橙红色落日和层层远山。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。它嘴里叼着一条长长的薄纱飘带，画面一开始它已经在山脊上奔跑。白狐沿着山脊从画面右边向左边一直奔跑，飘带在它身后向右长长地飘起，直到结束它都没有停步，也没有跑出画面。远景，镜头在山脊的侧面跟着白狐向左匀速平稳地移动，一个连续镜头。落日的光给白狐和飘带镶上金边，草在风里伏倒。声音：急促的爪子声，山脊上的风。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 14 of 20, version 2. 转 Turn · 远景 · 跟拍. Cut out: Cut on movement: it never stops"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V15
+  sequence: seq-01
+  time: [0, 14]
+  beat: "MV · 孤亭重逢"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "孤亭重逢"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，橙红夕阳映深青山色。夕阳西下，悬崖顶上一座孤零零的古老小亭，深色的木柱和飞檐，亭边一棵老松，亭外是染成橙红的云海。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后只剩一条长长的薄纱飘带，脚穿白色软靴。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。男子背对镜头站在亭前，在画面左侧，望着云海。先是白狐叼着飘带从画面右边跑进来，接着它跑到他右边的脚旁停下，仰起头，最后他侧身蹲下，长发垂在脸旁，伸出双手捧住白狐的头，两个都停住不动。镜头从他们背后的中景开始，以他们为中心，保持同样的距离缓慢向右环绕大约四分之一圈，最后停稳在他侧身蹲在左边、白狐在右边、落日在两者之间的位置，一个连续镜头。夕阳把两个身影和飘带染成金红色，云海在崖下流动。声音：轻快的爪子声渐渐停下，晚风，远处的归鸟。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 15 of 20, version 2. 转 Turn · 中景 · 环绕. Cut out: Action to action, into a close-up"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V16
+  sequence: seq-01
+  time: [0, 11]
+  beat: "MV · 飘带易主"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "飘带易主"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，橙红夕阳映深灰石色。夕阳下，小亭前深色的石板地，远处是染成橙红的云海。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开。白狐蹲坐在画面右侧，嘴里叼着一条长长的薄纱飘带，男子的一双手从画面左侧伸进来，从米白色的宽袖里露出来，画面里看不到他的脸。先是白狐松开嘴，把飘带放进摊开的手心，接着那双手把飘带在白狐的脖子上松松地绕了一圈，最后一只手停在白狐的头顶，飘带的两端垂在它胸前，都停住不动。特写，镜头固定不动，一个连续镜头。夕阳照透半透明的薄纱，给白毛镶上一圈金边。声音：衣料的窸窣声，晚风。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 16 of 20, version 2. 合 Return · 特写 · 固定. Cut out: Time jump: sunset close-up to night full shot"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V17
+  sequence: seq-01
+  time: [0, 9]
+  beat: "MV · 亭中点灯"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "亭中点灯"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖黄灯光映深蓝夜色。夜晚，崖顶的小亭里，深色的木柱和栏杆，亭外是深蓝的夜空和几颗星。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后只剩一条长长的薄纱飘带，脚穿白色软靴。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开，脖子上系着一条长长的薄纱飘带。男子背对镜头坐在亭中，在画面左侧，白狐已经蜷在他右边的长袍旁，他面前的一盏纸灯笼还没有亮。先是他点亮灯笼，暖光亮起来，接着白狐把头搁在他的衣摆上，闭上眼睛，最后镜头停在他的背影和白狐的近景，都不动，只有灯火轻轻晃。镜头从能看到整座亭子的全景开始，缓慢向前推近，停稳在他的背影和白狐的近景，一个连续镜头。灯笼的光轻轻晃动，他的长发和飘带垂在身后。声音：灯芯轻爆，夜风，虫鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 17 of 20, version 2. 合 Return · 全景 · 推. Cut out: Point of light: lantern to the lamp far away"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V18
+  sequence: seq-01
+  time: [0, 11]
+  beat: "MV · 萤火漫谷"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "萤火漫谷"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "电影化国风幻想写实风格，山水意境的数字绘景，写实但带诗意，色调克制，层次分明的空气透视，受控的体积光，柔和克制的辉光，不要光滑的手游CG感。 深夜，一道幽深的山谷，两侧是层层叠叠的深蓝色山影，越远越淡，没入薄雾。远处崖顶上有一座小亭，亭中亮着一点暖黄的灯，灯光在雾里晕开一小圈。谷底是黑色的树林和一条河，河面反着星光的微光。画面里没有人，也没有动物。天上是满天星星。 远景，一个连续镜头：镜头从谷底缓慢平稳地向上升起，一直升到能看到整个山谷、远处的小亭和满天星星，最后停稳。星星轻轻闪烁，薄雾在山谷间缓慢流动。 声音：夜里的虫鸣，谷底的流水声，轻轻的风。全程只有环境声，没有旁白，没有画外音，没有对白。"   # edited in Studio 2026-11-22
+  video_look: ""
+  review_note: "Music video shot 18 of 20, version 2. 合 Return · 远景 · 升. Cut out: Empty shot bridges night to morning"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V19
+  sequence: seq-01
+  time: [0, 9]
+  beat: "MV · 次晨睁眼"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "次晨睁眼"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金晨光映深褐木色。第二天清晨，小亭的飞檐和深色的木梁，檐外是拂晓的天空，亭里是深色的木地板。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开，脖子上系着一条长长的薄纱飘带。它蜷睡在一片米白色的衣摆旁。先是金色的晨光照在亭檐上，接着光慢慢往下移，照到白狐的身上，最后白狐睁开眼睛，抬起头，耳朵竖起，望向画面右边，停住不动。镜头从亭檐开始，跟着晨光缓慢向下摇，停稳在白狐脸部的特写，一个连续镜头。晨光里有细小的浮尘，飘带的一端在风里轻轻动。声音：清晨的鸟鸣，木头轻微的吱呀声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 19 of 20, version 2. 合 Return · 空镜起 · 下摇到特写. Cut out: Eyeline: the fox looks right, toward the road"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: V20
+  sequence: seq-01
+  time: [0, 14]
+  beat: "MV · 再上路"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Music video"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "再上路"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金日出映青蓝山色。日出时分，一道长长的山脊通向远方，前面是层层叠叠的青蓝色群山和金色的云海，山脊上长着一棵老松。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后只剩一条长长的薄纱飘带，脚穿白色软靴。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，身后一大簇蓬松的白尾巴像羽扇一样展开，脖子上系着一条长长的薄纱飘带。男子在左，白狐在右，都背对镜头，并肩沿着山脊走向画面右前方。先是他们一起往前走，接着白狐抬头看了他一眼，他低头看了看它，最后他们继续走向群山，两个身影在山脊上变得很小，没有走出画面，镜头停住，只有云海慢慢流动。镜头从他们背后的中景开始，缓慢向后拉远并微微升高，露出整道山脊、群山和初升的太阳，最后停稳，一个连续镜头。白狐脖子上的飘带和他的飘带一起向右飘动，金光铺满云海。声音：山风，远处一声鹤鸣，轻轻的脚步声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Music video shot 20 of 20, version 2. 合 Return · 中景 · 拉到远景. Cut out: Ends like shot 1, so the video can loop"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null

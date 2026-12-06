@@ -1,0 +1,98 @@
+# macOS and editor state
+.DS_Store
+**/.DS_Store
+*.swp
+*.swo
+*~
+
+# Secrets and machine-local configuration
+.env
+.env.*
+**/.env
+**/.env.*
+*.pem
+*.p12
+*.pfx
+pipeline/demand_research/.anthropic.key
+
+# Python, Node and build caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+
+# Bundled runtimes and downloaded tools
+pipeline/tools/python312/
+pipeline/tools/ffmpeg
+pipeline/tools/ffmpeg-skill/bin/ffprobe
+
+# Recoverable archives, scratch work and installed application bundles
+_to_delete/
+pipeline/_to_delete/
+kb/_to_delete/
+_review-scratch/
+_dreamina_upload/
+Studio.app/
+testing /
+studio demo /
+
+# Production media and binary references stay local. Canonical text and indexes remain tracked.
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.webm
+*.gif
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.tif
+*.tiff
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.zip
+*.tgz
+*.tar
+*.gz
+*.7z
+*.pdf
+*.doc
+*.docx
+*.key
+
+# Generated production runtime state
+pipeline/projects/*/media/
+pipeline/projects/*/tasks/
+pipeline/projects/*/room/
+pipeline/projects/*/jobs.jsonl
+pipeline/projects/*/tasks.jsonl
+pipeline/projects/*/*.lock
+pipeline/team/.run/
+pipeline/audience/jobs/
+pipeline/audience/readings/
+pipeline/audience/*.lock
+pipeline/audience/pulls.jsonl
+pipeline/demand_research/collections/
+
+# Temporary render/edit products that can appear outside media folders
+pipeline/projects/**/_work*/
+pipeline/projects/**/_montage_tmp*/
+pipeline/projects/**/recut_tmp*/
+
+# Alternate source copies are historical debris, not canonical source.
+*.bak
+*.bak-*
+*.new
+*.orig
+
+# Keep the frozen test corpus, including its deliberately tiny image/video stand-ins.
+!pipeline/tests/fixtures/**

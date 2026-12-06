@@ -1,0 +1,28 @@
+{
+ "shot": "G8",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "6b6ce913326e41dc9a69cd8fa106745b",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S11_start_a.png",
+ "end": null,
+ "prompt": "Keep every person, costume, prop, the light and the weather exactly as in the first frame; no one appears who is not already visible in the first frame.\nShot 1 (0.0-2.5 s), CU, 85mm: he stares at her, breath caught, and his smile falls away.\nStylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic.\nEffect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white.\nSound effects: the river flowing, his breath catching. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 3,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.429,
+ "sig": "|G8|kling4|atlas|S11_start_a.png||3|720p|1|885aa17d36",
+ "submitted": "2026-11-23T19:18:53",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "Keep every person, costume, prop, the light and the weather exactly as in the first frame; no one appears who is not already visible in the first frame.\nShot 1 (0.0-2.5 s), CU, 85mm: he stares at her, breath caught, and his smile falls away.\nStylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic.\nEffect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white.\nSound effects: the river flowing, his breath catching. No background music, no score, no instruments: only the sounds of what is on screen.",
+  "duration": 3,
+  "resolution": "720p"
+ },
+ "file": "G8_v1_kling4.mp4",
+ "last_frame": "G8_v1_kling4_last.png",
+ "finished": "2026-11-23T19:23:57"
+}

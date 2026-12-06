@@ -1,0 +1,959 @@
+{
+ "status": "draft",
+ "made": "2026-12-03T00:21",
+ "approved": null,
+ "changes": [],
+ "project": "changfengyao",
+ "title": "长风谣: snow on the bamboo road",
+ "story": "he walks out of the dusk glow → still, back to back; the shaken bamboo drops its snow all around",
+ "direction": "output feels too slow and not enough action",
+ "style": "wuxia",
+ "style_words": "武侠",
+ "mode": "music",
+ "mode_line": "Music video: cuts follow your plan and snap to the song's beats.",
+ "direction_echo": "Your direction: \"output feels too slow and not enough action\", so joins are soft dissolves, there is no flash, punch or burst, and the signature stays off the first shot.",
+ "review": [],
+ "offers": [
+  {
+   "shot": "S02",
+   "spare": 2.0,
+   "text": "S02 has 2.0 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S03",
+   "spare": 1.8,
+   "text": "S03 has 1.8 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S04",
+   "spare": 8.3,
+   "text": "S04 has 8.3 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S05",
+   "spare": 3.1,
+   "text": "S05 has 3.1 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S06",
+   "spare": 1.1,
+   "text": "S06 has 1.1 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S06b",
+   "spare": 2.5,
+   "text": "S06b has 2.5 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S07",
+   "spare": 2.5,
+   "text": "S07 has 2.5 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S08",
+   "spare": 2.6,
+   "text": "S08 has 2.6 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S08b",
+   "spare": 3.4,
+   "text": "S08b has 3.4 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S10",
+   "spare": 1.6,
+   "text": "S10 has 1.6 s more clean picture than planned. Use Change to ask for the extra time."
+  }
+ ],
+ "song": {
+  "file": "changfengyao_liuyuning.mp3",
+  "tempo": 80.7,
+  "beats": 49,
+  "duration": 36.78,
+  "loudest": [
+   15.1,
+   21.1
+  ]
+ },
+ "song_length": 36.8,
+ "placeholder": false,
+ "hook": false,
+ "opening": "Opens on the story: S02, he stops; wind drives snow between them (no hook; your direction does not ask for one)",
+ "peak": {
+  "shot": "S09",
+  "words": "shared hero move, one sweeping arc, killers thrown back [CLASH-FX]",
+  "start": 28.463,
+  "end": 31.115,
+  "loudest": [
+   15.1,
+   21.1
+  ]
+ },
+ "sections": [
+  {
+   "scene": "bamboo_road",
+   "name": "he stops; wind drives snow between them",
+   "feeling": "swordsman: guarded calm; swordswoman: still resolve",
+   "start": 0.0,
+   "end": 9.5,
+   "shots": [
+    {
+     "shot": "S02",
+     "label": "S02",
+     "clip": "S02_v1_seedance_dreamina.mp4",
+     "words": "he stops; wind drives snow between them",
+     "feeling": "swordsman: guarded calm; swordswoman: still resolve",
+     "bucket": "quiet",
+     "start": 0.0,
+     "land": 0.0,
+     "end": 2.0,
+     "land_beat": null,
+     "beats": 3,
+     "length": 2.0,
+     "pieces": [
+      [
+       1.1,
+       3.1,
+       1.0
+      ]
+     ],
+     "transition_in": null,
+     "transition_beats": 0,
+     "moves": [
+      {
+       "card": "breathing_push",
+       "zh": "呼吸推拉镜",
+       "en": "Breathing push",
+       "label": "unsure",
+       "by": "rule",
+       "why": "swordsman: guarded calm: a slow push, no hit",
+       "tried": false
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S03",
+     "label": "S03",
+     "clip": "S03_v1_seedance_dreamina.mp4",
+     "words": "she draws the iron sabre",
+     "feeling": "swordswoman: cold focus",
+     "bucket": "steady",
+     "start": 1.325,
+     "land": 2.0,
+     "end": 3.5,
+     "land_beat": null,
+     "beats": 2,
+     "length": 1.5,
+     "pieces": [
+      [
+       1.225,
+       3.4,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "shape_dissolve",
+      "zh": "形变叠化",
+      "en": "Shape dissolve (beat-locked)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, calm: a soft dissolve instead of a hard cut",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S04",
+     "label": "S04",
+     "clip": "S04_v2_seedance_dreamina.mp4",
+     "words": "first clash on the road; he breaks away into the bamboo and she chases him [CLASH-FX]",
+     "feeling": "swordsman: fierce, then hunted; swordswoman: fierce resolve, then relentless",
+     "bucket": "steady",
+     "start": 2.825,
+     "land": 3.5,
+     "end": 9.5,
+     "land_beat": null,
+     "beats": 8,
+     "length": 6.0,
+     "pieces": [
+      [
+       2.7,
+       9.375,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "shape_dissolve",
+      "zh": "形变叠化",
+      "en": "Shape dissolve (beat-locked)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, calm: a soft dissolve instead of a hard cut",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    }
+   ],
+   "peak": false
+  },
+  {
+   "scene": "bamboo_clearing",
+   "name": "in the clearing: they close the last step and lock blades; n",
+   "feeling": "swordsman: strained respect; swordswoman: unyielding",
+   "start": 8.6,
+   "end": 28.463,
+   "shots": [
+    {
+     "shot": "S05",
+     "label": "S05",
+     "clip": "S05_v1_seedance_dreamina.mp4",
+     "words": "in the clearing: they close the last step and lock blades; neither gives",
+     "feeling": "swordsman: strained respect; swordswoman: unyielding",
+     "bucket": "steady",
+     "start": 8.6,
+     "land": 9.5,
+     "end": 11.5,
+     "land_beat": null,
+     "beats": 3,
+     "length": 2.0,
+     "pieces": [
+      [
+       2.5,
+       5.4,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "shape_dissolve",
+      "zh": "形变叠化",
+      "en": "Shape dissolve (beat-locked)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "a change of place: the shapes dissolve into each other over 2 beats, starting on a beat",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S06",
+     "label": "S06",
+     "clip": "S06_v1_seedance_dreamina.mp4",
+     "words": "masked killers drop from the bamboo on both sides of the clearing",
+     "feeling": "killers_sw: menace; killers_ne: menace",
+     "bucket": "steady",
+     "start": 10.614,
+     "land": 11.5,
+     "end": 13.468,
+     "land_beat": null,
+     "beats": 3,
+     "length": 1.968,
+     "pieces": [
+      [
+       0.446,
+       3.3,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "shape_dissolve",
+      "zh": "形变叠化",
+      "en": "Shape dissolve (beat-locked)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, calm: a soft dissolve instead of a hard cut",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S06b",
+     "label": "S06b",
+     "clip": "S06b_v1_seedance_dreamina.mp4",
+     "words": "over the locked blades they look at each other; one small nod",
+     "feeling": "swordsman: decision; swordswoman: decision",
+     "bucket": "steady",
+     "start": 13.018,
+     "land": 13.468,
+     "end": 14.468,
+     "land_beat": null,
+     "beats": 1,
+     "length": 1.0,
+     "pieces": [
+      [
+       0.45,
+       1.9,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "shape_dissolve",
+      "zh": "形变叠化",
+      "en": "Shape dissolve (beat-locked)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, calm: a soft dissolve instead of a hard cut",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S07",
+     "label": "S07",
+     "clip": "S07_v1_seedance_dreamina.mp4",
+     "words": "they break the lock and step back to back",
+     "feeling": "swordsman: alert; swordswoman: alert",
+     "bucket": "steady",
+     "start": 14.018,
+     "land": 14.468,
+     "end": 15.468,
+     "land_beat": null,
+     "beats": 1,
+     "length": 1.0,
+     "pieces": [
+      [
+       0.35,
+       1.8,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "shape_dissolve",
+      "zh": "形变叠化",
+      "en": "Shape dissolve (beat-locked)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, calm: a soft dissolve instead of a hard cut",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S08",
+     "label": "S08",
+     "clip": "S08_v1_seedance_dreamina.mp4",
+     "words": "killers close in from both sides of the clearing",
+     "feeling": "swordsman: ready; swordswoman: ready; killers_sw: menace; killers_ne: menace",
+     "bucket": "steady",
+     "start": 15.02,
+     "land": 15.468,
+     "end": 16.463,
+     "land_beat": null,
+     "beats": 1,
+     "length": 0.995,
+     "pieces": [
+      [
+       2.457,
+       3.9,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "shape_dissolve",
+      "zh": "形变叠化",
+      "en": "Shape dissolve (beat-locked)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, calm: a soft dissolve instead of a hard cut",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S08b",
+     "label": "S08b",
+     "clip": "S08b_v1_seedance_dreamina.mp4",
+     "words": "the crowd fight in the clearing: back to back, they cut through wave after wave of killers [CLASH-FX]",
+     "feeling": "swordsman: fierce focus; swordswoman: fierce focus; killers_sw: menace; killers_ne: menace",
+     "bucket": "steady",
+     "start": 16.015,
+     "land": 16.463,
+     "end": 28.463,
+     "land_beat": null,
+     "beats": 16,
+     "length": 12.0,
+     "pieces": [
+      [
+       0.996,
+       12.7,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "shape_dissolve",
+      "zh": "形变叠化",
+      "en": "Shape dissolve (beat-locked)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, calm: a soft dissolve instead of a hard cut",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [
+      {
+       "card": "time_freeze",
+       "zh": "时间凝滞镜",
+       "en": "Impact freeze",
+       "label": "lean yes",
+       "by": "signature",
+       "why": "the film's signature, once: the marked moment on her power",
+       "tried": false
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    }
+   ],
+   "peak": false
+  },
+  {
+   "scene": "bamboo_clearing",
+   "name": "shared hero move, one sweeping arc, killers thrown back [CLA",
+   "feeling": "swordsman: fierce focus; swordswoman: fierce focus; killers_sw: shock; killers_ne: shock",
+   "start": 26.204,
+   "end": 31.115,
+   "shots": [
+    {
+     "shot": "S09",
+     "label": "S09",
+     "clip": "S09_v2_seedance_dreamina.mp4",
+     "words": "shared hero move, one sweeping arc, killers thrown back [CLASH-FX]",
+     "feeling": "swordsman: fierce focus; swordswoman: fierce focus; killers_sw: shock; killers_ne: shock",
+     "bucket": "steady",
+     "start": 26.204,
+     "land": 28.463,
+     "end": 31.115,
+     "land_beat": null,
+     "beats": 4,
+     "length": 2.652,
+     "pieces": [
+      [
+       0.0,
+       4.911,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "shape_dissolve",
+      "zh": "形变叠化",
+      "en": "Shape dissolve (beat-locked)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "calm: the peak comes in on a slow dissolve, no flash",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [
+      {
+       "card": "breathing_push",
+       "zh": "呼吸推拉镜",
+       "en": "Breathing push",
+       "label": "unsure",
+       "by": "rule",
+       "why": "calm: the peak is held with a slow push, no hit",
+       "tried": false
+      }
+     ],
+     "repairs": [],
+     "peak": true
+    }
+   ],
+   "peak": true
+  },
+  {
+   "scene": "bamboo_clearing",
+   "name": "still, back to back; the shaken bamboo drops its snow all ar",
+   "feeling": "swordswoman: spent calm; swordsman: spent calm",
+   "start": 30.049,
+   "end": 33.483,
+   "shots": [
+    {
+     "shot": "S10",
+     "label": "S10",
+     "clip": "S10_v1_seedance_dreamina.mp4",
+     "words": "still, back to back; the shaken bamboo drops its snow all around",
+     "feeling": "swordswoman: spent calm; swordsman: spent calm",
+     "bucket": "quiet",
+     "start": 30.049,
+     "land": 31.115,
+     "end": 33.483,
+     "land_beat": null,
+     "beats": 3,
+     "length": 2.368,
+     "pieces": [
+      [
+       0.566,
+       4.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "light_leak",
+      "zh": "漏光转场",
+      "en": "Light leak dissolve",
+      "label": "unsure",
+      "by": "exploration",
+      "why": "the arrival: light carries the ride into the last place, over 2 beats",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [
+      {
+       "card": "breathing_push",
+       "zh": "呼吸推拉镜",
+       "en": "Breathing push",
+       "label": "unsure",
+       "by": "rule",
+       "why": "swordswoman: spent calm: a slow push, no hit",
+       "tried": false
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    }
+   ],
+   "peak": false
+  }
+ ],
+ "signature": {
+  "card": "time_freeze",
+  "zh": "时间凝滞镜",
+  "en": "Impact freeze",
+  "shot": "S08b",
+  "words": "the crowd fight in the clearing: back to back, they cut through wave after wave of killers [CLASH-FX]",
+  "why": "one marked moment per film"
+ },
+ "exploration": {
+  "card": "light_leak",
+  "zh": "漏光转场",
+  "en": "Light leak dissolve",
+  "shot": "S10",
+  "why": "never tried in 武侠; it fits the arrival"
+ },
+ "repairs": [],
+ "gaps": [
+  "S01 (he walks out of the dusk glow) has no clip"
+ ],
+ "notes": [
+  "The cut after S02 is 0.2 s off the beat; the plan's time is kept.",
+  "The cut after S03 is 0.3 s off the beat; the plan's time is kept.",
+  "The cut after S04 is 0.2 s off the beat; the plan's time is kept.",
+  "The cut after S05 is 0.3 s off the beat; the plan's time is kept.",
+  "The cut after S06b is 0.3 s off the beat; the plan's time is kept.",
+  "The cut after S07 is 0.3 s off the beat; the plan's time is kept.",
+  "The cut after S08b is 0.3 s off the beat; the plan's time is kept.",
+  "S09 has 5.0 s of picture, the plan wanted 5.0 s plus 2.3 s under the dissolve, so it is shortened to 2.7 s. Make a longer S09 to restore it.",
+  "S05 · 亮相: let the pose read.",
+  "S06b · 亮相: let the pose read.",
+  "The fight map timing differs from this cut on S04, S09. Review their speed and freeze cues before applying them."
+ ],
+ "length": 33.48,
+ "draft_edit": {
+  "base": "montage",
+  "source": {
+   "kind": "plan",
+   "style": "wuxia"
+  },
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": 30,
+  "grade": {
+   "contrast": 1.05,
+   "saturation": 1.0,
+   "grain": 4
+  },
+  "fade_out_s": 1.0,
+  "end_t": 33.483,
+  "segments": [
+   {
+    "clip": "S02_v1_seedance_dreamina.mp4",
+    "shot": "S02",
+    "pieces": [
+     [
+      1.1,
+      3.1,
+      1.0
+     ]
+    ],
+    "note": "he stops; wind drives snow between them · Fight beat: 起势",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "moves": [
+     "breathing_push"
+    ]
+   },
+   {
+    "clip": "S03_v1_seedance_dreamina.mp4",
+    "shot": "S03",
+    "pieces": [
+     [
+      1.225,
+      3.4,
+      1.0
+     ]
+    ],
+    "note": "she draws the iron sabre · Fight beat: 起势",
+    "land_t": 2.0,
+    "xfade_in": 0.675,
+    "xfade_type": "fade",
+    "moves": [
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "S04_v2_seedance_dreamina.mp4",
+    "shot": "S04",
+    "pieces": [
+     [
+      2.7,
+      9.375,
+      1.0
+     ]
+    ],
+    "note": "first clash on the road; he breaks away into the bamboo and she chases him [CLAS · Fight beat: 攻, 击中",
+    "land_t": 3.5,
+    "xfade_in": 0.675,
+    "xfade_type": "fade",
+    "moves": [
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "S05_v1_seedance_dreamina.mp4",
+    "shot": "S05",
+    "pieces": [
+     [
+      2.5,
+      5.4,
+      1.0
+     ]
+    ],
+    "note": "in the clearing: they close the last step and lock blades; neither gives · Fight beat: 击中, 亮相",
+    "land_t": 9.5,
+    "xfade_in": 0.9,
+    "xfade_type": "fade",
+    "moves": [
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "S06_v1_seedance_dreamina.mp4",
+    "shot": "S06",
+    "pieces": [
+     [
+      0.446,
+      3.3,
+      1.0
+     ]
+    ],
+    "note": "masked killers drop from the bamboo on both sides of the clearing · Fight beat: 攻",
+    "land_t": 11.5,
+    "xfade_in": 0.886,
+    "xfade_type": "fade",
+    "moves": [
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "S06b_v1_seedance_dreamina.mp4",
+    "shot": "S06b",
+    "pieces": [
+     [
+      0.45,
+      1.9,
+      1.0
+     ]
+    ],
+    "note": "over the locked blades they look at each other; one small nod · Fight beat: 亮相",
+    "land_t": 13.468,
+    "xfade_in": 0.45,
+    "xfade_type": "fade",
+    "moves": [
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "S07_v1_seedance_dreamina.mp4",
+    "shot": "S07",
+    "pieces": [
+     [
+      0.35,
+      1.8,
+      1.0
+     ]
+    ],
+    "note": "they break the lock and step back to back · Fight beat: 起势",
+    "land_t": 14.468,
+    "xfade_in": 0.45,
+    "xfade_type": "fade",
+    "moves": [
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "S08_v1_seedance_dreamina.mp4",
+    "shot": "S08",
+    "pieces": [
+     [
+      2.457,
+      3.9,
+      1.0
+     ]
+    ],
+    "note": "killers close in from both sides of the clearing · Fight beat: 起势",
+    "land_t": 15.468,
+    "xfade_in": 0.448,
+    "xfade_type": "fade",
+    "moves": [
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "S08b_v1_seedance_dreamina.mp4",
+    "shot": "S08b",
+    "pieces": [
+     [
+      0.996,
+      12.7,
+      1.0
+     ]
+    ],
+    "note": "the crowd fight in the clearing: back to back, they cut through wave after wave  · Fight beat: 攻, 击中, 挡",
+    "land_t": 16.463,
+    "xfade_in": 0.448,
+    "xfade_type": "fade",
+    "freeze": {
+     "at": 7.47,
+     "dur": 0.744
+    },
+    "moves": [
+     "time_freeze",
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "S09_v2_seedance_dreamina.mp4",
+    "shot": "S09",
+    "pieces": [
+     [
+      0.0,
+      4.911,
+      1.0
+     ]
+    ],
+    "note": "shared hero move, one sweeping arc, killers thrown back [CLASH-FX] · Fight beat: 攻, 击中",
+    "land_t": 28.463,
+    "xfade_in": 2.259,
+    "xfade_type": "fade",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "moves": [
+     "breathing_push",
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "S10_v1_seedance_dreamina.mp4",
+    "shot": "S10",
+    "pieces": [
+     [
+      0.566,
+      4.0,
+      1.0
+     ]
+    ],
+    "note": "still, back to back; the shaken bamboo drops its snow all around · Fight beat: 收势",
+    "land_t": 31.115,
+    "xfade_in": 1.066,
+    "xfade_type": "fade",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "light_wipe_in": 0.8,
+    "moves": [
+     "breathing_push",
+     "light_leak"
+    ]
+   }
+  ],
+  "song": {
+   "beats": [
+    0.116,
+    0.836,
+    1.533,
+    2.229,
+    2.972,
+    3.762,
+    4.481,
+    5.248,
+    5.968,
+    6.711,
+    7.477,
+    8.22,
+    8.963,
+    9.729,
+    10.495,
+    11.215,
+    11.958,
+    12.701,
+    13.468,
+    14.211,
+    14.977,
+    15.72,
+    16.463,
+    17.229,
+    17.972,
+    18.715,
+    19.482,
+    20.225,
+    20.968,
+    21.618,
+    22.245,
+    22.965,
+    23.731,
+    24.474,
+    25.217,
+    25.96,
+    26.726,
+    27.469,
+    28.212,
+    28.955,
+    29.675,
+    30.465,
+    31.115,
+    31.881,
+    32.67,
+    33.483,
+    34.226,
+    34.992,
+    35.852
+   ],
+   "duration": 36.78
+  }
+ },
+ "direction_from": "you",
+ "style_from": "you",
+ "measured": {
+  "ran": 0,
+  "reused": 11
+ },
+ "fight_reference": "structure/beat-map.md",
+ "sheets": [
+  {
+   "kind": "join",
+   "between": [
+    "S02",
+    "S03"
+   ],
+   "file": "sheets/join-S02-S03_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S03",
+    "S04"
+   ],
+   "file": "sheets/join-S03-S04_v2.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S05",
+    "S06"
+   ],
+   "file": "sheets/join-S05-S06_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S06",
+    "S06b"
+   ],
+   "file": "sheets/join-S06-S06b_v.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S06b",
+    "S07"
+   ],
+   "file": "sheets/join-S06b-S07_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S07",
+    "S08"
+   ],
+   "file": "sheets/join-S07-S08_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S08",
+    "S08b"
+   ],
+   "file": "sheets/join-S08-S08b_v.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S08b",
+    "S09"
+   ],
+   "file": "sheets/join-S08b-S09_v2.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S09",
+    "S10"
+   ],
+   "file": "sheets/join-S09-S10_v1.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S04",
+   "file": "sheets/end-S04_v2.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S08b",
+   "file": "sheets/end-S08b_v.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S09",
+   "file": "sheets/end-S09_v2.jpg"
+  }
+ ]
+}

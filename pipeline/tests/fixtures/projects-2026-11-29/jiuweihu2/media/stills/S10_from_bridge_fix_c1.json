@@ -1,0 +1,11 @@
+{
+ "prompt": "Move the camera much closer so this becomes a 9:16 close-up of the same woman from the chest up, filling most of the frame, seen from the same side angle. Keep her exactly as she is: kneeling upright on the stone bank, face lifted slightly toward the light, eyes closed, lips closed, the same hair, pearl-flower hairpiece, red ribbons, red embroidered robe and gauze sleeves. Behind her, softly out of focus, keep the same river, stone edge, pine tree, misty mountains and sunrise. Only the camera distance changes. Change nothing else: same people, positions, framing, light and style.",
+ "refs": [
+  "S10_from_bridge.png"
+ ],
+ "model": "openai/gpt-image-2.5-flare/edit",
+ "size": "1152x2048",
+ "quality": "high",
+ "prediction": "6658feafd08d474e81e05f7b91cf244f",
+ "est_cost": 0.044
+}

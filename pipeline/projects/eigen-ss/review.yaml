@@ -1,0 +1,202 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  SS01:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS02:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS03:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS07:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS08:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS12:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS14:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS17:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS23:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS27:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS33:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS36:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS37:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS39:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS40:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS04:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS05:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS06:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS09:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS10:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS11:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS13:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS15:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS16:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS18:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS19:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS20:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS21:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS22:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS24:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS25:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS26:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS28:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS29:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS30:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS31:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS32:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS34:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS35:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'
+  SS38:
+    status: cut
+    reviewed: '2026-12-04T01:20:27'
+    review_note: 'Hidden 2026-12-03: Eigen is down for good and this was never generated
+      (Grace).'

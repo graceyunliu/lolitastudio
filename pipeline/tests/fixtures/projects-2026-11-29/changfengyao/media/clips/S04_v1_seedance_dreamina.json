@@ -1,0 +1,64 @@
+{
+ "shot": "S04",
+ "model": "seedance_dreamina",
+ "provider": "dreamina",
+ "model_id": "dreamina-default",
+ "pid": "d22f7a48-29d5-42cb-8925-7910e7ecb6a3|112327a7-80ed-411a-b688-18383324b955",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "credits": 68.0,
+ "sent": [
+  {
+   "file": "S04_start_gpt1.png",
+   "label": "Start frame"
+  },
+  {
+   "file": "swordsman-face.png",
+   "label": "swordsman-face, keep this person's face, hair and costume exactly"
+  },
+  {
+   "file": "swordsman-turnaround.png",
+   "label": "swordsman-turnaround, keep this person's face, hair and costume exactly"
+  },
+  {
+   "file": "swordswoman-face.png",
+   "label": "swordswoman-face, keep this person's face, hair and costume exactly"
+  },
+  {
+   "file": "swordswoman-turnaround.png",
+   "label": "swordswoman-turnaround, keep this person's face, hair and costume exactly"
+  },
+  {
+   "file": "location-bamboo-road-A-16x9.png",
+   "label": "location-bamboo-road-A-16x9, keep this place's look and layout"
+  }
+ ],
+ "start": "S04_start_gpt1.png",
+ "end": null,
+ "prompt": "The low camera slides a short way to the left along the verge, toward the clash. The swordsman and the swordswoman lunge the last step toward each other and their blades meet between them; a burst of sparks and snow at the contact. The impact shakes snow off the bamboo overhead in heavy sheets. Sound effects: steel clash, snow thump from the leaves. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 4.0,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.2267,
+ "sig": "|S04|seedance_dreamina|dreamina|S04_start_gpt1.png||4|720p|1|4915cb9a5b",
+ "submitted": "2026-11-28T02:25:02",
+ "request": {
+  "mode": "m2v",
+  "model": "seedance_2.0",
+  "display_name": "Dreamina Seedance 2.0",
+  "duration": 4.0,
+  "resolution": "720p",
+  "aspect_ratio": "from start frame",
+  "canvas": "https://dreamina.capcut.com/ai-tool/ai-canvas/112327a7-80ed-411a-b688-18383324b955",
+  "project_id": "112327a7-80ed-411a-b688-18383324b955",
+  "node_id": "node_xvqwt0ex1r",
+  "credits_quoted": 68,
+  "credit_ceiling": 400
+ },
+ "file": "S04_v1_seedance_dreamina.mp4",
+ "last_frame": "S04_v1_seedance_dreamina_last.png",
+ "finished": "2026-11-28T02:27:12",
+ "billed": true,
+ "est_before_bill": 0.2267
+}

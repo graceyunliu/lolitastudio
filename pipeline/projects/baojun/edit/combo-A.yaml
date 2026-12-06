@@ -1,0 +1,21 @@
+# Sky-palace combo test A (one take), Dec 4 2026. From structure/edit-plan-combo-A.md (Grace approved 20:36). Own file (L083).
+# Same treatment as combo-B.yaml; only the material differs. Landing contact on the song's full bass (37.1 s).
+base: montage
+provenance: {edit_plan: structure/edit-plan-combo-A.md}
+source: {kind: hand, file: edit/combo-A.yaml, version: 1}
+version: 1
+bpm: 112
+size: [1080, 1920]
+fps: 30
+grade: {contrast: 1.0, saturation: 0.95, gamma: 1.08, look: teal_gold, grain: 4}
+fade_out_s: 0.3
+audio: luz_roja_slowed.mp3
+audio_offset: 30.46
+segments:
+- {clip: ../tests/combo_A_onetake.mp4, pieces: [[0.00, 1.60, 1.25]], keep_sound: true, note: '起势: 燕子抄水 skim, in the dropout'}
+- {clip: ../tests/combo_A_onetake.mp4, pieces: [[1.60, 2.50, 2.5]], keep_sound: true, note: 'eave: dead standing, 2.5x'}
+- {clip: ../tests/combo_A_onetake.mp4, pieces: [[2.50, 3.50, 1.25]], keep_sound: true, note: 'air spin, green ring passes fast'}
+- {clip: ../tests/combo_A_onetake.mp4, pieces: [[3.50, 4.40, 1.25]], keep_sound: true, note: 'drop to the roof'}
+- {clip: ../tests/combo_A_onetake.mp4, pieces: [[4.40, 7.30, 1.0]], keep_sound: true, hits: [{at: 0.10, strength: 2}, {at: 0.60, strength: 2}, {at: 0.97, strength: 1}, {at: 1.85, strength: 2}, {at: 2.35, strength: 1}], skip_hit_effects: [impact_frame], note: '攻: 月下无限连 flurry'}
+- {clip: ../tests/combo_A_onetake.mp4, pieces: [[7.30, 7.42, 0.25], [7.42, 7.75, 1.0]], smooth: true, keep_sound: true, freeze: {at: 0.48, dur: 0.13, keep_sound: true}, hits: [{at: 0.48, strength: 3}], skip_hit_effects: [hit_stop, impact_frame], punch: {at: 0.48, amount: 0.15, tau: 0.15}, shake: {amp: 50, start: 0.61, end: 0.9}, note: '击中 signature: slow-in, snap, landing on the full bass'}
+- {clip: ../tests/combo_A_onetake.mp4, pieces: [[8.00, 9.20, 1.0]], keep_sound: true, note: '亮相 1.2 s, end once'}

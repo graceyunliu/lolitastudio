@@ -1,0 +1,32 @@
+# Studio edit file for sky-palace duel take G04 (30 s, Seedance 2.5). Dec 5 2026.
+# From structure/edit-plan-duel-g04.md (Grace approved 01:56). Its own file (L083). No music: Grace picks it on TikTok.
+# v3 (Grace 02:18 'still looks dark, compare with the original colour'; '720 is enough'): no look (teal_gold pulled the moonlit blue to grey-green and cut saturation), saturation 1.0, light grain only, 720x1280 like the source.
+# v2 (Grace 02:09): rendered with the engine fix, no automatic vignette; nothing else changed.
+base: montage
+provenance: {edit_plan: structure/edit-plan-duel-g04.md}
+source: {kind: hand, file: edit/duel-g04.yaml, version: 3}
+version: 3
+bpm: 112
+size: [720, 1280]
+fps: 30
+grade: {contrast: 1.0, saturation: 1.0, grain: 2}
+fade_out_s: 0.5
+segments:
+- {clip: G04_take1.mp4, pieces: [[0.90, 1.50, 1.25]], keep_sound: true, note: '定场: standoff on the ridge, short (first second must move; stall check)'}
+- {clip: G04_take1.mp4, pieces: [[1.60, 2.20, 1.0]], keep_sound: true, note: '起势: her eyes and blade'}
+- {clip: G04_take1.mp4, pieces: [[3.00, 3.25, 1.25]], keep_sound: true, note: 'built-in wipe'}
+- {clip: G04_take1.mp4, pieces: [[3.30, 4.35, 1.0], [4.35, 4.85, 1.25]], keep_sound: true, hits: [{at: 0.70, strength: 2}], skip_hit_effects: [impact_frame], note: '攻: 燕子抄水, 直刺, first mark'}
+- {clip: G04_take1.mp4, pieces: [[4.95, 5.80, 1.25], [5.80, 6.40, 2.5]], keep_sound: true, note: '踏空连跃 up to his left'}
+- {clip: G04_take1.mp4, pieces: [[6.40, 7.30, 1.0]], keep_sound: true, hits: [{at: 0.60, strength: 2}], skip_hit_effects: [impact_frame], note: '击中: down-slash, he blocks overhead, second mark'}
+- {clip: G04_take1.mp4, pieces: [[8.30, 9.30, 1.0]], keep_sound: true, note: 'his face, the marks, eyes lift'}
+- {clip: G04_take1.mp4, pieces: [[9.40, 12.80, 1.25]], keep_sound: true, hits: [{at: 0.48, strength: 1}, {at: 1.36, strength: 1}, {at: 2.12, strength: 1}], skip_hit_effects: [impact_frame], note: '青莲剑歌, she gives ground'}
+- {clip: G04_take1.mp4, pieces: [[12.85, 13.90, 1.0]], keep_sound: true, hits: [{at: 0.07, strength: 2}], skip_hit_effects: [impact_frame], note: 'thrust throws her off the ridge'}
+- {clip: G04_take1.mp4, pieces: [[14.00, 14.45, 1.25]], keep_sound: true, note: 'ink wipe, act break'}
+- {clip: G04_take1.mp4, pieces: [[14.47, 15.85, 1.25]], keep_sound: true, note: 'she lands below and slides'}
+- {clip: G04_take1.mp4, pieces: [[16.00, 17.90, 1.0]], keep_sound: true, note: 'top-down lotus array, held longest'}
+- {clip: G04_take1.mp4, pieces: [[18.70, 19.20, 1.25]], keep_sound: true, note: 'the blade lights'}
+- {clip: G04_take1.mp4, pieces: [[19.40, 22.60, 1.25]], keep_sound: true, hits: [{at: 1.28, strength: 1}, {at: 2.20, strength: 1}], skip_hit_effects: [impact_frame], note: '月下无限连, third and fourth marks'}
+- {clip: G04_take1.mp4, pieces: [[22.95, 23.55, 1.25]], keep_sound: true, note: 'moon disc and four marks, short (stacked pose)'}
+- {clip: G04_take1.mp4, pieces: [[24.36, 25.47, 2.5]], keep_sound: true, note: 'dive from behind her'}
+- {clip: G04_take1.mp4, pieces: [[25.50, 25.62, 1.0], [25.62, 25.76, 0.5], [25.76, 26.32, 1.0]], smooth: true, keep_sound: true, freeze: {at: 0.43, dur: 0.13, keep_sound: true}, hits: [{at: 0.43, strength: 3}], skip_hit_effects: [hit_stop, impact_frame], punch: {at: 0.43, amount: 0.15, tau: 0.15}, shake: {amp: 50, start: 0.56, end: 0.95}, note: '击中 signature: blade travels down slow, snap, freeze on the impact frame, marks explode'}
+- {clip: G04_take1.mp4, pieces: [[26.36, 29.00, 1.0]], keep_sound: true, note: '亮相: standoff across the broken roof, moon fading, end once'}

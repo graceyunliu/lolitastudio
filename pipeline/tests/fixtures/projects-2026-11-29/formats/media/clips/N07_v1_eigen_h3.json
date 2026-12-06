@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] Hand-painted Chinese ink wash animation on rice paper: wet black ink blooming into soft grey washes, large areas of empty white paper, bleeding edges, one small red accent. A wide shot of blank white mist. A few brushstrokes appear and become a tiny fisherman in a straw hat poling a narrow bamboo raft across the paper, a black cormorant perched on the bow. [Shot 2] At 00:05.000, the camera cuts to a closer shot as the cormorant dives; the water is only rings of grey ink spreading on white. It surfaces with a small silver fish. [Shot 3] At 00:10.000, the camera cuts to a very wide shot as the mist thins and tall karst mountains bloom out of the white paper in layered grey washes behind the tiny raft. A small red sun appears like a seal stamp above the peaks.\n\noverall_soundscape: Quiet water, a bamboo pole dipping, one splash, a bird call, a bamboo flute played softly from the raft.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

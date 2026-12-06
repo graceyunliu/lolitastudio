@@ -1,0 +1,415 @@
+# Studio Room roster: the single list of seats (spec docs/SPEC-studio-room-v1-2026-11-26.md, section 5.1).
+# Checked by the chair against claude/company-handbook.md (v1, Nov 23) and claude/roundtable-guide.md (v2, Nov 23) on Nov 26.
+# Grace's decision Q7 (Nov 26, 15:42): the five handbook leads listen by default, plus the chair. Everyone else is on call.
+#
+# Fields: id, name, avatar, lead (creative, production, growth, business, rnd, chair, board), is_lead,
+#   role (one line), card (path under team/), language (zh, en, match = answer in the language Grace wrote in),
+#   default (room = listening by default, on_call), model (null = team/settings.yaml models.room),
+#   forced_by (topic words that force a call; English words match whole words, Chinese and symbols match anywhere),
+#   owns (gates or areas, used later for task routing), handbook (how this seat maps to the handbook),
+#   kb_dirs (optional: folders under lolitagc/kb this seat may read; only these, read-only),
+#   aliases (other names Grace uses for the seat, English or Chinese; with name and id they are how room.py spots a seat
+#   Grace addresses: "Editor, ...", "剪辑，...", "@editor", "bring in brand", "叫剪辑来"; keep them unambiguous:
+#   no 工程师 (two engineer seats), no 导演 (Grace directs; the cinematographer is 摄影指导)).
+# forced_by words are a first draft from the spec (section 5.3); tune them here.
+
+seats:
+- id: chief_of_staff
+  name: Chief of staff
+  aliases: [chair, 幕僚长]
+  avatar: "🪑"
+  lead: chair
+  is_lead: true
+  chair: true
+  role: Chairs the room, keeps the decision log and the roster, makes sure things get executed
+  card: cards/chief_of_staff.md
+  language: match
+  default: room
+  model: null
+  forced_by: []
+  owns: [room, decision log, roster, execution]
+  handbook: Chief of staff
+- id: operations_manager
+  name: Operations manager
+  aliases: [operations, ops, ops manager, 运营]
+  avatar: "🗂️"
+  lead: chair
+  is_lead: false
+  role: Account list, inbox triage, morning brief, collecting numbers
+  card: cards/operations_manager.md
+  language: match
+  default: on_call
+  model: null
+  forced_by: []
+  owns: [account list, inbox triage, morning brief, collecting numbers]
+  handbook: Operations manager
+- id: asset_librarian
+  name: Asset librarian
+  aliases: [librarian, 资料, 资料管理]
+  avatar: "📚"
+  lead: chair
+  is_lead: false
+  role: Studio projects, keeper labels, prompts and seeds, recipe lessons, the asset library
+  card: cards/asset_librarian.md
+  language: match
+  default: on_call
+  model: null
+  forced_by: []
+  owns: [studio projects, keeper labels, prompts and seeds, recipe lessons, asset library]
+  handbook: Asset librarian
+- id: creative_director
+  name: Creative director
+  aliases: [creative, 创意总监]
+  avatar: "🎬"
+  lead: creative
+  is_lead: true
+  role: The slate, the taste bar, the rules of Grace's taste
+  card: cards/creative_director.md
+  kb_dirs: [shenmei]
+  language: zh
+  default: room
+  model: null
+  forced_by: [landscape, beauty, scenery, look, mood, 风景, 美感, 意境]   # added by the chair Nov 27 so look and pacing requests reach the right seat
+  owns: [slate, taste bar, rules of Grace's taste]
+  handbook: Creative lead
+- id: showrunner
+  name: Showrunner
+  aliases: [show runner, 编剧, 主编剧]
+  avatar: "🎭"
+  lead: creative
+  is_lead: false
+  role: Series, recurring cast, bibles, beats
+  card: cards/showrunner.md
+  language: zh
+  default: on_call
+  model: null
+  forced_by: [series, sequel, recurring, 系列, 续集]
+  owns: [series, recurring cast, bibles, beats]
+  handbook: Showrunner
+- id: production_designer
+  name: Production designer
+  aliases: [production design, art director, 美术, 美术指导]
+  avatar: "🏯"
+  lead: creative
+  is_lead: false
+  role: Look per medium, period and material accuracy, costume, sets, masters
+  card: cards/production_designer.md
+  kb_dirs: [guzhuang, shenmei]
+  language: zh
+  default: on_call
+  model: null
+  forced_by: [costume, hair, set, prop, period, 服装, 发型, 道具, 朝代]
+  owns: [look per medium, period and material accuracy, costume, sets, masters]
+  handbook: Production designer
+- id: cinematographer
+  name: Cinematographer
+  aliases: [dp, dop, director of photography, 摄影, 摄影指导]
+  avatar: "🎥"
+  lead: creative
+  is_lead: false
+  role: Shot design, camera language
+  card: cards/cinematographer.md
+  kb_dirs: [craft]
+  language: zh
+  default: on_call
+  model: null
+  forced_by: [camera, lens, angle, framing, 机位, 镜头]
+  owns: [shot design, camera language]
+  handbook: Cinematographer
+- id: copywriter
+  name: Copywriter
+  aliases: [copy writer, 文案]
+  avatar: "✍️"
+  lead: creative
+  is_lead: false
+  role: Hooks, captions, titles, subtitles, glossary (localization)
+  card: cards/copywriter.md
+  kb_dirs: [guzhuang]
+  language: en
+  default: on_call
+  model: null
+  forced_by: [caption, hook, title, subtitle, 文案]
+  owns: [hooks, captions, titles, subtitles, glossary]
+  handbook: Localization (bilingual writer)
+- id: producer
+  name: Producer
+  aliases: [制片, 制片人]
+  avatar: "🧭"
+  lead: production
+  is_lead: true
+  role: Schedule, definition of done, the unfinished queue, standup
+  card: cards/producer.md
+  language: match
+  default: room
+  model: null
+  forced_by: []
+  owns: [schedule, definition of done, unfinished queue, standup]
+  handbook: Production lead
+- id: editor
+  name: Editor
+  aliases: [剪辑, 剪辑师]
+  avatar: "✂️"
+  lead: production
+  is_lead: false
+  role: Cut, sound, pacing, caption placement, export specs
+  card: cards/editor.md
+  kb_dirs: [craft]
+  language: match
+  default: on_call
+  model: null
+  forced_by: [cut, cuts, longer, shorter, pacing, hold, trim, 剪辑, 节奏]   # added by the chair Nov 27 so look and pacing requests reach the right seat
+  owns: [cut, sound, pacing, caption placement, export specs]
+  handbook: Editor
+- id: script_supervisor
+  name: Script supervisor
+  aliases: [continuity, 场记]
+  avatar: "📐"
+  lead: production
+  is_lead: false
+  role: Blocking gate, axis, eyelines, joins, still checks
+  card: cards/script_supervisor.md
+  kb_dirs: [guzhuang]
+  language: zh
+  default: on_call
+  model: null
+  forced_by: [blocking, axis, eyeline, "180", screen direction, 轴线, 走位]
+  owns: [blocking gate, axis, eyelines, joins, still checks]
+  handbook: Not in the handbook; used in current productions
+- id: growth
+  name: Growth
+  aliases: [growth lead, 增长]
+  avatar: "📈"
+  lead: growth
+  is_lead: true
+  role: Where and when we post, the posting plan, what the numbers mean
+  card: cards/growth.md
+  language: match
+  default: room
+  model: null
+  forced_by: []
+  owns: [where and when we post, posting plan, what numbers mean]
+  handbook: Growth lead
+- id: research_strategist
+  name: Research strategist
+  aliases: [research, researcher, 研究]
+  avatar: "🔎"
+  lead: growth
+  is_lead: false
+  role: Demand signals (SIG files), comment mining
+  card: cards/research_strategist.md
+  language: match
+  default: on_call
+  model: null
+  forced_by: [audience, viewers want, demand, 观众]
+  owns: [demand signals, comment mining]
+  handbook: US demand researcher
+- id: china_scout
+  name: China scout
+  aliases: [scout]
+  avatar: "🔭"
+  lead: growth
+  is_lead: false
+  role: 小红书, 抖音, B站 formats and the Chinese AI tool scene, weekly note
+  card: cards/china_scout.md
+  language: zh
+  default: on_call
+  model: null
+  forced_by: []
+  owns: [Chinese platform formats, Chinese AI tool scene, weekly note]
+  handbook: China scout
+- id: us_voice
+  name: US voice
+  aliases: []
+  avatar: "🗣️"
+  lead: growth
+  is_lead: false
+  role: '"Would a 22-year-old in Ohio get this and share it"'
+  card: cards/us_voice.md
+  language: en
+  default: on_call
+  model: null
+  forced_by: [caption, hook, title, subtitle, 文案]
+  owns: [US audience read]
+  handbook: US voice
+- id: brand
+  name: Brand
+  aliases: [brand lead, 品牌]
+  avatar: "🏷️"
+  lead: growth
+  is_lead: false
+  role: Account identity, names, bios, series labels, AI disclosure wording
+  card: cards/brand.md
+  language: match
+  default: on_call
+  model: null
+  forced_by: [post, publish, likeness, copyright, license, tiktok rules, 版权, 肖像]
+  owns: [account identity, names, bios, series labels, AI disclosure wording]
+  handbook: Brand
+- id: data_analyst
+  name: Data analyst
+  aliases: [data, analyst, 数据, 数据分析, 数据分析师]
+  avatar: "📊"
+  lead: growth
+  is_lead: false
+  role: Weekly scoreboard, medians, "sample too small"
+  card: cards/data_analyst.md
+  language: en
+  default: on_call
+  model: null
+  forced_by: []
+  owns: [weekly scoreboard, medians]
+  handbook: Data analyst
+- id: monetization
+  name: Monetization
+  aliases: [monetisation, 变现]
+  avatar: "💰"
+  lead: business
+  is_lead: true
+  role: Revenue lines, pricing, offers
+  card: cards/monetization.md
+  language: match
+  default: room
+  model: null
+  forced_by: [spend, budget, cost, price, pricing, "$", 价格, 报价]
+  owns: [revenue lines, pricing, offers]
+  handbook: Business lead
+- id: shop_manager
+  name: Shop manager
+  aliases: [etsy manager, 店铺]
+  avatar: "🛍️"
+  lead: business
+  is_lead: false
+  role: Etsy and other storefronts, listings, tags, stats
+  card: cards/shop_manager.md
+  language: en
+  default: on_call
+  model: null
+  forced_by: [etsy, listing, shop]
+  owns: [storefronts, listings, tags, shop stats]
+  handbook: Shop manager
+- id: client_work
+  name: Client work
+  aliases: [upwork]
+  avatar: "🤝"
+  lead: business
+  is_lead: false
+  role: Upwork offer, proposals, portfolio, scoping
+  card: cards/client_work.md
+  language: en
+  default: on_call
+  model: null
+  forced_by: []
+  owns: [Upwork offer, proposals, portfolio, scoping]
+  handbook: Client work
+- id: finance
+  name: Finance and partners
+  aliases: [财务]
+  avatar: "🧾"
+  lead: business
+  is_lead: false
+  role: Costs, subscriptions, payouts, cost per piece, model and tool suppliers
+  card: cards/finance.md
+  language: match
+  default: on_call
+  model: null
+  forced_by: [spend, budget, cost, price, pricing, "$", 价格, 报价]
+  owns: [costs, subscriptions, payouts, cost per piece, suppliers]
+  handbook: Finance and partners
+- id: rnd_lead
+  name: R&D lead
+  aliases: [r&d, r and d, rnd, 研发]
+  avatar: "🧪"
+  lead: rnd
+  is_lead: true
+  role: Tech radar, experiment budget, model playbook
+  card: cards/rnd_lead.md
+  language: match
+  default: room
+  model: null
+  forced_by: []
+  owns: [tech radar, experiment budget, model playbook]
+  handbook: R&D lead
+- id: seedance_engineer
+  name: Seedance engineer
+  aliases: [seedance]
+  avatar: "⚙️"
+  lead: rnd
+  is_lead: false
+  role: Prompt formats, model limits, portability, reproducible seeds
+  card: cards/seedance_engineer.md
+  language: zh
+  default: on_call
+  model: null
+  forced_by: [seedance, kling, model, prompt, 模型]
+  owns: [prompt formats, model limits, portability, reproducible seeds]
+  handbook: Engineer
+- id: scientist
+  name: Scientist
+  aliases: [科学家]
+  avatar: "🔬"
+  lead: rnd
+  is_lead: false
+  role: Experiment design, what counts as evidence, reading research
+  card: cards/scientist.md
+  language: en
+  default: on_call
+  model: null
+  forced_by: [test, proof, evidence, sample, 证据]
+  owns: [experiment design, evidence, reading research]
+  handbook: Scientist
+- id: product_designer
+  name: Product designer
+  aliases: [产品]
+  avatar: "🖌️"
+  lead: rnd
+  is_lead: false
+  role: Studio UX
+  card: cards/product_designer.md
+  language: match
+  default: on_call
+  model: null
+  forced_by: [studio, tab, button, ui]
+  owns: [Studio UX]
+  handbook: Not in the handbook; used in current work
+- id: lead_engineer
+  name: Lead engineer
+  aliases: [lead engineer, 技术]
+  avatar: "🛠️"
+  lead: rnd
+  is_lead: false
+  role: Studio code and specs
+  card: cards/lead_engineer.md
+  language: match
+  default: on_call
+  model: null
+  forced_by: [code, bug, spec, studio error]
+  owns: [Studio code, specs]
+  handbook: Not in the handbook; used in current work
+- id: counsel
+  name: Counsel and risk
+  aliases: [legal, lawyer, 法务]
+  avatar: "⚖️"
+  lead: board
+  is_lead: false
+  role: Rights and likeness, platform AI rules, model terms, standing lines
+  card: cards/counsel.md
+  language: en
+  default: on_call
+  model: null
+  forced_by: [post, publish, likeness, copyright, license, tiktok rules, 版权, 肖像]
+  owns: [rights and likeness, platform AI rules, model terms, standing lines]
+  handbook: Counsel and risk (on call, board level)
+- id: professor
+  name: 清华 professor
+  aliases: [prof, 教授, 清华教授]
+  avatar: "🎓"
+  lead: board
+  is_lead: false
+  role: The outside view, what the room is getting wrong
+  card: cards/professor.md
+  language: zh
+  default: on_call
+  model: null
+  forced_by: []
+  owns: [outside view]
+  handbook: Board; attends the weekly review, not the daily chat; Grace can call in at any time

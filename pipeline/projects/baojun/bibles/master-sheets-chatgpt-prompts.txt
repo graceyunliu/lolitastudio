@@ -1,0 +1,47 @@
+Make four images, one at a time, in this order. Save each into this folder (it already exists, do not create new folders):
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/
+
+Shared for all four: photorealistic, like a costume and creature reference photo for a live-action film. Plain warm grey studio backdrop, soft even diffused light with a gentle key from one side, 35mm film look. Not CGI, not a game render, not an illustration. No text, no labels, no logos, no watermark.
+
+=== IMAGE 1. Save as luna_J_final.png (vertical 2:3, 1024 x 1536) ===
+Read these two files:
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/luna_H2_sha.png
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/luna_H3_ling.png
+Make one final version of this woman's costume. Keep her face, body, pose, camera, colors, belt, bracer, hair and blade exactly as in luna_H2_sha.png.
+- Skirt and long scarf: from luna_H2_sha.png (sheer translucent silk, 纱 and 轻绡), but slimmer. Only two layers of sheer silk, not many. The skirt is eight separate long panels split to the hip, so each panel reads on its own and the line of her legs in the blue trousers shows clearly between them. It hangs close to the body and lifts in the wind; it must not puff out like a ball gown.
+- Top: from luna_H3_ling.png (绫, silk twill with a subtle tone-on-tone woven pattern).
+- Left wrist: the narrow sheer silk band from luna_H2_sha.png, wound three times, skin visible through it.
+- Still no red anywhere on her.
+
+=== IMAGE 2. Save as luna_master_sheet.png (horizontal 16:9) ===
+Read the file you just saved: /Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/luna_J_final.png
+Character design sheet, turnaround reference sheet, four views of the same woman in the same costume.
+Layout: the left 43% of the image is one large close-up of her face and upper body, front view. The right 57% holds three full-body views side by side at the same height, head to boots fully in frame, not overlapping: front view, side view turned 90 degrees to her right, back view. Face, hair, hair ornament, costume, colors and proportions are identical in all four views.
+- Face: exactly the face in luna_J_final.png. East Asian woman, late 20s. Straight strong brows lifting slightly at the tail, long calm eyes, no forehead mark. Neutral, composed expression, mouth closed. Natural skin with subtle subsurface scattering at the ears and nose under side light, uneven micro-roughness, faint dryness on the cheeks, no airbrushed smoothness.
+- Body: tall, long legs, lean athletic build, defined shoulders and arms, strong flat core.
+- Hair: high ponytail tied with a pale silk ribbon, the length hanging straight down her back to the waist (no wind on this sheet), a few loose strands at the temples, one small silver crescent hairpin with no dangles.
+- Costume, top to bottom: fitted sleeveless crossed-collar top (交领右衽) in lapis blue silk twill with a tone-on-tone pattern; one narrow leather belt (蹀躞带) with short hanging straps and small silver crescent plaques; eight-panel split skirt of sheer silk, lapis blue at the waist fading to moon white at the hem, small moon phases embroidered down the front panel and a band of curling clouds along the hem; fitted lapis blue trousers; dark grey-brown suede boots. One long sheer moon-white silk scarf (披帛) hanging from behind her shoulders, one end wound three times around her left wrist. One plain dark leather bracer on her right forearm only.
+- Poses: close-up shows the face, collar and hairpin. Front view standing naturally, arms slightly away from the body, hands empty. Side view shows the ponytail, the scarf and the skirt panels in profile. Back view shows the ponytail, how the scarf hangs and the back of the belt.
+- Weapon: her long single-edged slightly curved blade is shown once, on its own, lying vertically at the far right edge, with a worn grip. She does not hold it.
+No wind. Fabric falls by its own weight. No red anywhere.
+
+=== IMAGE 3. Save as libai_master_sheet.png (horizontal 16:9) ===
+Read this file: /Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/libai_A.png
+Character design sheet, turnaround reference sheet, four views of the same man in the same costume. Same layout as image 2: left 43% a large close-up of his face and upper body, front view; right 57% three full-body views at the same height, head to shoes, not overlapping: front, side turned 90 degrees to his right, back. Everything identical in all four views.
+- Keep everything in libai_A.png exactly: his face, build, hair, costume, colors and the worn, washed, hand-dyed fabric. Do not redesign anything.
+- Face: East Asian man, late 20s, slim and tall, a little unshaven, tired eyes. Neutral relaxed expression with only a trace of ease, mouth closed. Natural skin with subtle subsurface scattering at the ears and nose, uneven micro-roughness, sun-weathered, no airbrushed smoothness.
+- Hair: long black hair half up in a small topknot with a plain jade pin and a long pale ribbon, the rest loose down his back.
+- Costume, top to bottom: layered crossed-collar robes once white, now sun-faded ash grey-green; a sheer grey-green gauze wide-sleeve outer robe (大袖衫); a knotted silk cord sash (绦带) with a small dark wine gourd and a jade pendant with a tassel; faded blue lotus painted like ink at the hem; worn cloth shoes.
+- Poses: front view standing naturally, hands empty. Side view shows the sleeve depth and the gourd. Back view shows the hair, the ribbon and how the outer robe hangs.
+- Weapon: his long straight sword is shown once, on its own, lying vertically at the far right edge. He does not hold it.
+No wind. Fabric falls by its own weight.
+
+=== IMAGE 4. Save as baojun_master_sheet.png (horizontal 16:9) ===
+Creature design sheet, turnaround reference sheet, for an original creature. Do not copy any dragon from an existing game, film or series.
+What it is: an ancient guardian dragon that has slept buried under desert sand at the mouth of a canyon of Buddhist cave murals (Dunhuang). It is a 蛟, a huge serpent-bodied Chinese dragon with no wings and no legs, built like a living piece of the ruined cliff.
+- Size: body about 40 metres long and as thick as a temple pillar; head about 3 metres long. Show one small plain grey human silhouette, 1.8 metres tall, beside the front view for scale.
+- Head: a Tang-style dragon head, long and lithe with an upturned snout, heavy brow ridges, a short mane of stiff bristles, two long pale bone horns swept back, a jaw of worn uneven teeth. Amber eyes.
+- Body: thick overlapping plates like weathered stone and cracked mural plaster in soot black and deep mineral green (石绿), with chipped flakes of faded mineral blue (石青) and iron red (土红) along the plate edges, as if old paint still clings to it. A ridge of pale bone spines runs along the back. Ochre sand and dust lie in every seam and spill from between the plates.
+- Inner light: a molten amber glow shows through the cracks between the plates at the throat and chest. It is the only warm, bright color on the creature. No other glow, no magic effects, no shield.
+- Surface: matte, dry, chalky, scarred and ancient. Never glossy, never wet, no neon.
+Layout: the left 40% is a large three-quarter close-up of the head with the mouth slightly open. The right 60% holds three full views at the same scale, not overlapping: side view with the neck raised and the lower body in one loose coil; front view facing the camera with the neck raised; back view. Neutral pose, not attacking.

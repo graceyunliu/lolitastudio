@@ -1,0 +1,4 @@
+# Prompts for `lgc.py gen etsy <key>`. The suffix is added to every prompt unless no_suffix: true.
+size: [1360, 768]
+suffix: ""
+prompts: {}

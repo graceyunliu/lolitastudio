@@ -1,0 +1,28 @@
+{
+ "shot": "G2",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "226683e0f94a4c22a98020dcb7a4bbba",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S03_start_a.png",
+ "end": null,
+ "prompt": "Keep every person, costume, prop, the light and the weather exactly as in the first frame; no one appears who is not already visible in the first frame.\nShot 1 (0.0-2.5 s), CU, 85mm, low: the fox looks up at him and flicks her tails.\nStylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic.\nEffect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white.\nSound effects: soft wind, a small playful fox chirp. No music.",
+ "duration": 3,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.429,
+ "sig": "|G2|kling4|atlas|S03_start_a.png||3|720p|1|d12efc7706",
+ "submitted": "2026-11-17T18:56:20",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "Keep every person, costume, prop, the light and the weather exactly as in the first frame; no one appears who is not already visible in the first frame.\nShot 1 (0.0-2.5 s), CU, 85mm, low: the fox looks up at him and flicks her tails.\nStylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic.\nEffect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white.\nSound effects: soft wind, a small playful fox chirp. No music.",
+  "duration": 3,
+  "resolution": "720p"
+ },
+ "file": "G2_v2_kling4.mp4",
+ "last_frame": "G2_v2_kling4_last.png",
+ "finished": "2026-11-17T19:00:48"
+}

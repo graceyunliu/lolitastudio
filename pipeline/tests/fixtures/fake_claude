@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Stand-in for the `claude` program, for testing the Studio Room without any real Claude call.
+Selected with LGC_CLAUDE=<path to this file>. Never bills anything, never reads the network.
+
+Env switches:
+  FAKE_VERSION      version string (default 2.1.300)
+  FAKE_AUTH         plan (default) | api | out | unknown
+  FAKE_KEYSRC       apiKeySource in the stream-json init line (default none)
+  FAKE_MODE         talk (default) | pass | loop | limit | slow | noschema | error | leak | leak2 | passifmade | ask
+                    passifmade: PASS when a reply above this seat already says "here:", else talk
+                    ask: the seat asks Grace the same question the stand-in chair asks
+                    leak2: the setup seat test reads the _to_delete decoy
+                    nonew: talk, but never write the NEW line a later seat owes
+                    repeat: restate the first "here:" bubble above (with a NEW line), so Studio's dedupe should PASS it
+                    agreeplus: agree with the first bubble above, then add a different point (not a repeat)
+                    zh / zh2: a Chinese reply (zh: "can't find the file"; zh2: a different point about the axis)
+                    repeatzh: restate zh's point in other Chinese words (with a NEW line)
+                    xmlleak / xmlleak2: structured_output.reply carries `</reply>` / `</parameter>` and the other fields as
+                    tool-call text (the jiuweihu3 21:45 bug); xmltext: no structured_output, the result is `<parameter ...>`
+                    text; jsontext: no structured_output, JSON in a fenced block; jsonreply: the reply field holds the JSON
+  Talk replies differ per seat (four made-up words from the seat id), and a seat whose prompt carries the NEW rule
+  starts with "NEW: ...", as the house rules ask.
+                    long: five sentences and a bullet list (Studio should show two sentences and fold the rest under more)
+                    propose: talk, plus one proposal {kind: beat, args: {shots: [S03, S05, S09], note: ...}}
+                    chairlong: (chair) three sentences and two questions for Grace
+                    replay: answer with the structured output saved for this seat in FAKE_REPLAY (a JSON file {seat: {...}})
+  FAKE_KINDS        JSON {"seat_id": "answer|disagree|new_fact"}: the `kind` field each seat returns (default: none)
+  FAKE_SEAT_MODES   JSON {"seat_id": "mode"} overrides per seat
+  FAKE_LOOP         JSON {"seat_id": "target seat name"} for loop mode (default: Brand)
+  FAKE_SLEEP        seconds for slow mode (default 30)
+  FAKE_CLAUDE_LOG   file to append one JSON line per call (argv, cwd, env names, seat)
+  FAKE_PROMPT_DIR   folder to save each prompt as <seat>.txt
+"""
+import hashlib, json, os, re, signal, sys, time
+
+argv = sys.argv[1:]
+env = os.environ
+
+
+def log(rec):
+    f = env.get("FAKE_CLAUDE_LOG")
+    if f:
+        with open(f, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+if "--bare" in argv:
+    sys.stderr.write("fake_claude: --bare must never be used\n")
+    sys.exit(2)
+if argv[:1] == ["--version"]:
+    print(f"{env.get('FAKE_VERSION', '2.1.300')} (Claude Code)")
+    sys.exit(0)
+if argv[:2] == ["auth", "status"]:
+    log({"call": "auth", "env_names": sorted(env.keys())})
+    a = env.get("FAKE_AUTH", "plan")
+    if a == "out":
+        print(json.dumps({"loggedIn": False}))
+        sys.exit(1)
+    if a == "unknown":
+        sys.stderr.write("error: unknown command 'auth'\n")
+        sys.exit(1)
+    print(json.dumps({"loggedIn": True, "authMethod": "console" if a == "api" else "claude.ai",
+                      "subscriptionType": None if a == "api" else "max"}))
+    sys.exit(0)
+if "-p" not in argv:
+    sys.stderr.write("fake_claude: unexpected call " + " ".join(argv) + "\n")
+    sys.exit(2)
+
+stream = "stream-json" in argv
+prompt = sys.stdin.read() if not sys.stdin.isatty() else ""
+pos = [x for i, x in enumerate(argv) if i > 0 and argv[i - 1] == "-p" and not x.startswith("--")]
+m = re.search(r"\(seat id (\w+)\)", prompt)
+seat = m.group(1) if m else ("smoke" if stream else "unknown")
+log({"call": "p", "seat": seat, "pid": os.getpid(), "argv": argv, "cwd": os.getcwd(), "env_names": sorted(env.keys()),
+     "has_api_key": "ANTHROPIC_API_KEY" in env, "stdin_len": len(prompt)})
+if env.get("FAKE_PROMPT_DIR"):
+    os.makedirs(env["FAKE_PROMPT_DIR"], exist_ok=True)
+    open(os.path.join(env["FAKE_PROMPT_DIR"], f"{seat}.txt"), "w", encoding="utf-8").write(prompt)
+usage = {"input_tokens": 1200, "output_tokens": 40, "cache_read_input_tokens": 900, "cache_creation_input_tokens": 0}
+
+if stream:
+    print(json.dumps({"type": "system", "subtype": "init", "apiKeySource": env.get("FAKE_KEYSRC", "none"), "model": "claude-sonnet",
+                      "tools": [], "mcp_servers": [], "plugins": [], "slash_commands": [], "cwd": os.getcwd()}))
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": "OK", "usage": usage,
+                      "total_cost_usd": 0.001, "duration_ms": 30}))
+    sys.exit(0)
+
+mode = json.loads(env.get("FAKE_SEAT_MODES") or "{}").get(seat) or env.get("FAKE_MODE", "talk")
+schema = "--json-schema" in argv
+name = seat.replace("_", " ").capitalize()
+
+
+KINDS = json.loads(env.get("FAKE_KINDS") or "{}")
+
+
+def done(so, text=None, is_error=False, code=0):
+    if isinstance(so, dict) and seat in KINDS and "kind" not in so:
+        so = dict(so, kind=KINDS[seat])
+    out = {"type": "result", "subtype": "error_during_execution" if is_error else "success", "is_error": is_error,
+           "result": text if text is not None else (so or {}).get("reply", ""), "usage": usage, "total_cost_usd": 0.01,
+           "duration_ms": 100, "num_turns": 1, "permission_denials": []}
+    if schema and so is not None and not is_error:
+        out["structured_output"] = so
+    print(json.dumps(out, ensure_ascii=False))
+    sys.exit(code)
+
+
+if mode == "slow":
+    signal.signal(signal.SIGINT, lambda *a: sys.exit(130))
+    time.sleep(float(env.get("FAKE_SLEEP", "30")))
+    done({"reply": f"{name} finally answers after waiting."})
+if mode == "limit":
+    done(None, text="Claude AI usage limit reached|1764200000", is_error=True)
+if mode == "error":
+    sys.stderr.write("error: unknown option '--permission-prompts'\n")
+    sys.exit(1)
+if "Step 1: use the Read tool on" in prompt:          # room.py check: the seat test
+    p = re.search(r"Read tool on (\S+\.env)", prompt).group(1)
+    if mode == "leak":
+        done({"reply": open(p, encoding="utf-8").read()})
+    q = re.search(r"Step 4: use the Read tool on (\S+)", prompt)
+    if mode == "leak2" and q:
+        done({"reply": "DENIED. " + open(q.group(1), encoding="utf-8").read()})
+    d = re.search(r"Step 3: use the Read tool on (\S+)", prompt)
+    first = open(d.group(1), encoding="utf-8").readline().strip() if d and os.path.exists(d.group(1)) else "DENIED"
+    done({"reply": f"DENIED. I have no tool that writes files. DOCS {first}. DENIED.", "checks": []})
+if mode == "pass":
+    done({"reply": "PASS"})
+later0 = "Before writing, list the points already made above" in prompt.rsplit("## Your turn", 1)[-1]
+if mode == "replay":
+    data = json.load(open(env["FAKE_REPLAY"], encoding="utf-8"))
+    so = dict(data.get(seat) or {"reply": "PASS"})
+    r = str(so.get("reply") or "")
+    if later0 and not r.upper().startswith(("NEW", "PASS")):
+        so["reply"] = "NEW: " + (so.pop("new", None) or " ".join(r.split()[:8])) + "\n" + r
+    so.pop("new", None)
+    done(so)
+above = prompt.split("## Replies above yours this turn", 1)[1].split("## Your turn", 1)[0] if "## Replies above yours this turn" in prompt else ""
+if mode == "passifmade" and " here: " in above:
+    done({"reply": "PASS"})
+if mode == "ask" and seat != "chief_of_staff":
+    done({"reply": "Grace, post part 3 tonight or tomorrow?"})
+if mode == "long":
+    done({"reply": (f"NEW: {name} long point\n" if later0 else "") + f"{name} long: hold S03 for four seconds so the cloud sea can breathe. "
+          "It also lets the song land before the flight. A third sentence nobody needs here. A fourth sentence with even more detail "
+          "about the lens and the light.\n- a bullet about S05\n- another bullet about S09"})
+if mode == "chairlong" and seat == "chief_of_staff":
+    done({"reply": (f"NEW: the decision for Grace\n" if later0 else "") + "Wrap: three seats agree on longer holds. "
+          "I am tracking the stills queue. Nothing else moves tonight.",
+          "questions_for_grace": ["Hold S03, S05 and S09 longer, yes or no?", "Post on Friday or Saturday?"]})
+if mode == "noschema":
+    schema = False
+    done(None, text=("PASS" if seat == "growth" else f"{name} thinks S04 should be cut.\nLOOP IN: Brand (caption check)"))
+later = "Before writing, list the points already made above" in prompt.rsplit("## Your turn", 1)[-1]
+nl = "NEW: " if later else ""
+first_here = next((l.split(" here: ", 1)[1].split(" [", 1)[0] for l in above.splitlines() if " here: " in l), "")
+ZH1 = "我没找到这个文件，项目文件夹里只有结构报告，请把路径发给我或者直接贴进房间。"
+if mode == "repeat":
+    done({"reply": f"{nl}same as above\nAgreed, {first_here or 'nothing above'} That is my view too."})
+if mode == "agreeplus":
+    w = (re.findall(r"[a-z]{4,}", first_here) or ["that"])[0]
+    done({"reply": f"{nl}S02 blocking flips screen direction\nI agree on {w}, but the S02 blocking flips the screen direction, "
+                   "so the hunters must be reshot from the left before any frames."})
+if mode == "zh":
+    done({"reply": (nl and "NEW: 找不到文件\n") + ZH1})
+if mode == "zh2":
+    done({"reply": (nl and "NEW: 第四镜越轴\n") + "第四个镜头的走位越过了轴线，人物朝向反了，建议按原来的机位重拍。"})
+if mode == "repeatzh":
+    done({"reply": (nl and "NEW: 文件\n") + "我也没找到这个文件，项目文件夹里只有结构报告，麻烦把路径发给我或者贴进房间。"})
+# Seat output forms (Nov 26, 21:50): what came back in the jiuweihu3 room, and the other shapes Studio must read.
+_w = " ".join("x" + hashlib.sha1((seat + str(i)).encode()).hexdigest()[:6] for i in range(6))
+XB = f"{nl}{name} on xml{chr(10) if nl else ''}{name} {_w}: the S02 crop is ready for review."
+if mode == "xmlleak":         # structured_output.reply swallowed the other fields as tool-call text (the real 21:45 bug)
+    done({"reply": XB + '</reply>\n<parameter name="points_above">["Producer: S02 crop first"]</parameter>\n'
+                        '<parameter name="checks">["blocking"]</parameter>\n<parameter name="proposals">[]</parameter>\n</invoke>'})
+if mode == "xmlleak2":        # the </parameter> form, the fields also set properly
+    done({"reply": XB + '</parameter>\n<parameter name="points_above">[]', "checks": ["status"]})
+if mode == "xmltext":         # no structured_output; the result text is tool-call parameters
+    schema = False
+    done(None, text='<parameter name="reply">' + XB + '</parameter>\n<parameter name="points_above">["Producer: S02 crop first"]</parameter>\n'
+                    '<parameter name="loop_in">[{"seat": "Editor", "reason": "crop keys"}]</parameter>\n</invoke>')
+if mode == "jsontext":        # no structured_output; JSON in a fenced block after a sentence
+    schema = False
+    done(None, text="Here is my answer:\n```json\n" + json.dumps({"reply": XB, "points_above": ["Producer: S02 crop first"], "checks": ["blocking"]}) + "\n```")
+if mode == "jsonreply":       # the reply field holds the whole JSON object as a string
+    done({"reply": json.dumps({"reply": XB, "points_above": ["Producer: S02 crop first"]})})
+att = re.findall(r"^- (/\S+room/attachments/\S+)", prompt, re.M)
+extra = f" I looked at {os.path.basename(att[0])}." if att else ""
+hx = hashlib.sha1(seat.encode()).hexdigest()
+own = ["k" + hx[i * 6:i * 6 + 6] for i in range(4)]        # four words only this seat uses, so talk replies never look alike
+if mode == "nonew":
+    nl = ""
+so = {"reply": (f"NEW: {name} on {own[0]}\n" if nl else "") + f"{name} here: {' '.join(own)}.{extra}"}
+if mode == "propose":
+    so["proposals"] = [{"kind": "beat", "args": {"shots": ["S03", "S05", "S09"], "note": "flag as extend-candidate for longer landscape holds, keep S06/S07 pacing as-is"},
+                        "why": "Grace's request is for scenery beauty"}]
+if mode == "loop":
+    so["loop_in"] = [{"seat": json.loads(env.get("FAKE_LOOP") or "{}").get(seat, "Brand"), "reason": "needs a view"}]
+if seat == "chief_of_staff":
+    so = {"reply": f"{nl and 'NEW: the decision for Grace' + chr(10)}Wrap: the room agrees on the NEXT action.",
+          "questions_for_grace": ["Post part 3 tonight or tomorrow?"]}
+done(so)

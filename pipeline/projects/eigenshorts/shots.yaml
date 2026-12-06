@@ -1,0 +1,1458 @@
+# Shot ledger for the Eigen shorts tests. One entry per clip: each prompt is one generation (cuts inside a prompt happen inside the clip).
+shots:
+- id: S01
+  sequence: seq-01
+  time: [0, 9]
+  beat: "The nine-tailed fox finds you"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "bestiary POV"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The nine-tailed fox finds you"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical naturalistic wildlife film in a snowy pine forest at dawn. A white fox with thick silvery fur, amber eyes and nine long fluffy tails steps cautiously through the snow toward the camera, stops, sniffs the air and tilts her head, then her nine tails slowly fan open behind her. Keep the camera low at the animal's eye level with a gentle forward drift. Pale gold light passes through the mist; snow crystals on her fur and her breath in the cold air are clearly visible. Realistic anatomy, grounded movement, soft muted whites and golds. Sound: wind in the pines, soft steps in snow, a quiet chuff. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"POV: you wake up on 青丘 mountain\" | Tests: the POV setup hook with your own fox"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S04
+  sequence: seq-01
+  time: [0, 9]
+  beat: "The tea dragon"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "cozy and ASMR"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The tea dragon"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical macro film on a dark wooden tea tray in warm lamplight. A tiny pearl-white Chinese dragon no longer than a thumb, with a jade-green mane, fine whiskers and small gold horns, climbs onto the rim of a white porcelain cup of pale tea, coils its body once around the cup and breathes a small orange flame against the porcelain. The tea begins to steam and the dragon rests its chin on the rim with its eyes half closed. Slowly push closer, keeping the focus transition controlled and the background softly blurred. Steam curls around its whiskers; the glaze, the wood grain and a few loose tea leaves stay rich in detail. Believable small-scale movement, warm amber and white palette. Sound: a delicate porcelain clink, tiny claws on wood, a small puff of breath, a soft hiss of steam. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"he only warms oolong\" | Tests: the miniature, satisfying-sound format, in a clay look"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S05
+  sequence: seq-01
+  time: [0, 14]
+  beat: "The ghost groom in the mirror"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "micro-drama hook for the romance lane"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The ghost groom in the mirror"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "2D anime film, vertical 9:16: clean cel shading, bold line art, dramatic lighting and deep shadows, painted backgrounds. Night, rain on the window, a small old apartment in New York's Chinatown: a tall mirror on the wall, two candles, a carved red wooden box on a table.\nTHE WOMAN: Chinese, late twenties, shoulder-length black hair, an oversized cream sweater.\nTHE GHOST GROOM: a tall pale handsome young man with long black hair tied in a high topknot, wearing dark red embroidered Chinese wedding robes, calm and cold.\nSound: rain, a wooden lid creaking, the candles hissing, his low voice. No background score.\nOpen directly on Shot 1. No establishing shot.\nShot 1, 0 to 4 s, close-up, static: her hands lift the lid of the red box; a red silk veil lies inside; both candle flames turn green.\nShot 2, 4 to 9 s, cut to a medium shot from behind her, static: she looks up at the mirror. In the mirror the ghost groom stands directly behind her. She spins around: the room behind her is empty.\nShot 3, 9 to 15 s, cut to a close-up of the mirror, slow push-in: he is still there in the glass, looking at her. He says quietly: \"You opened it. Now you are my wife.\""
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"she should not have opened the box\" | Tests: a 15-second cliffhanger with one spoken line"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S06
+  sequence: seq-01
+  time: [0, 11]
+  beat: "POV: you're the villain, but he lowers his sword"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "bestiary POV meets romance lane"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "POV: you're the villain, but he lowers his sword"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "Chinese donghua 3D animated film, vertical 9:16: polished stylized 3D, soft shading, elegant faces, cinematic lighting. A vast dark throne hall in a mountain palace: black stone pillars, red silk banners, drifting embers, pale daylight from a broken doorway far behind.\nThe camera is the viewer's own eyes, seated high on the throne, looking down the steps. No hands or body visible.\nTHE SWORDSMAN: a tall young man with long black hair in a high ponytail with a silver crown, white and pale blue layered robes torn at one sleeve, a thin cut on his cheek, a straight silver sword in his right hand.\nSound: wind through the hall, embers crackling, slow footsteps on stone, a sword set down on stone, his voice. No background score.\nOpen directly on the shot below. No establishing shot.\nOne continuous first-person shot, 0 to 12 s, no cut, a very slow push-in. 0 to 5 s: the swordsman walks up the steps toward the throne, sword raised, breathing hard. 5 to 12 s: he stops one step below, lowers the sword, lays it on the stone and kneels on one knee. He looks up into the lens and says: \"I was sent to kill you. I can't.\""
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"POV: you're the villain but the sect's best swordsman just won't do it\" | Tests: this week's villain POV format"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S08
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Crosswalk to Chang'an"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "transformation"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Crosswalk to Chang'an"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical cinematic street scene at dusk in light rain. A young Chinese woman with long black hair in a low ponytail, wearing a beige trench coat, walks toward the camera across a Manhattan crosswalk, then spins once. As the coat flares it becomes layered Tang dynasty robes in vermilion and gold with long flowing sleeves and a high bun with gold hairpins, and in the same sweep the street behind her becomes a lantern-lit avenue of ancient Chang'an with red wooden gates. She finishes the spin and looks into the lens with a slight smile. Keep one steady continuous shot, the camera moving backward in front of her. Rain ripples the puddles; amber light reflects on the wet ground; the fabric moves with believable weight. Sound: rain and traffic, a swish of silk, then wooden cart wheels and a distant bell. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"one spin and it's the Tang dynasty\" | Tests: the outfit-transition format with a hanfu reveal; also a first look at the PRINCESS idea"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S09
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Taotie at the buffet"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "comedy"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Taotie at the buffet"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "Stylized 3D animated comedy, vertical 9:16: bright colours, slightly exaggerated proportions, expressive faces, warm restaurant lighting. A busy all-you-can-eat hotpot restaurant in Flushing, Queens: red lanterns, steaming pots, round tables.\nTAOTIE: a round beast the size of a small car, bronze-green skin covered in patterns like an ancient Chinese bronze vessel, curling ram horns, tiny eyes and an enormous wide mouth. It sits politely at a table for one with a napkin tucked under its chin.\nTHE WAITER: a nervous young man in a black apron holding a single plate of sliced beef.\nSound: bubbling broth, restaurant chatter, plates clattering, one huge gulp, the waiter's shaky voice. No background score.\nOpen directly on Shot 1. No establishing shot.\nShot 1, 0 to 5 s, wide shot, static: Taotie sits surrounded by tall towers of empty plates. It lifts a whole tray and tips everything into its mouth in one gulp, then dabs its lips with the napkin.\nShot 2, 5 to 10 s, cut to a medium shot of the waiter, static: he holds out the one plate with trembling hands and says: \"Sir, that was our last plate.\" Behind him Taotie's tiny eyes slowly turn toward the plate."
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"all you can eat. they did not mean it\" | Tests: whether a funny beast travels further than a beautiful one"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S10
+  sequence: seq-01
+  time: [0, 14]
+  beat: "Rain, a candle and a sleeping fox"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "cozy and ASMR"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Rain, a candle and a sleeping fox"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical hand-painted animated scene of an old Chinese scholar's study on a rainy night. A small white fox with silvery fur and nine fluffy tails sleeps curled on an open book on a low wooden desk, its side rising and falling slowly, beside one candle, an inkstone and a holder of brushes. Hold one completely static shot. Rain runs down a round lattice window and bamboo moves outside; the candle flame sways, one tail flicks once, one ear twitches at far-off thunder, and a page corner lifts and settles. Soft watercolour textures, warm candlelight against cool blue rain light, very calm, with the last moment matching the first so the clip loops. Sound: steady rain, bamboo leaves in the wind, a soft candle crackle, slow sleepy breathing. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook text (add in the edit): none; caption \"study with her\" | Tests: saves on Reels and Shorts for an ambient loop"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: Z01
+  sequence: seq-01
+  time: [0, 9]
+  beat: "中文 · 第一人称：九尾狐找到了你"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Chinese version of S01"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "第一人称：九尾狐找到了你"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "中国仙侠国漫 3D 动画电影，竖版 9:16：精致风格化 3D，柔和渲染，水墨写意山峦背景，电影级光影。青丘山侧一片雪松林中的黎明，淡金光透过薄雾，雪花缓落。\n镜头即观者自己的双眼，仰卧在雪地上，直视上方。画面中不出现手或身体。\n九尾狐：一只体型硕大、姿态优雅的白狐，银白浓密毛发，琥珀色眼瞳，黑色鼻头，九条蓬松长尾。\n音效：松林风声、雪地里的轻步声、狐狸嗅闻声、一声低沉温柔的呢响。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的第一人称镜头，0 至 10 秒，无剪辑。0 至 3 秒：头顶雪枝与落雪，先模糊，随后画面如苏醒般对焦清晰。3 至 10 秒：白狐的脸从画面顶部凑近，极近距离，琥珀色眼中带着好奇。她嗅了嗅镜头，歪头，随后卧在观者身侧，九尾展开铺满画面，一片银白。"
+  video_look: ""
+  review_note: "Chinese version of S01, for the Chinese vs English comparison. 分组：山海经神兽 POV。钩子文字：\"POV：你在青丘山上醒来\"。测试点：用你自己的狐测试 POV 钩子。"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: Z04
+  sequence: seq-01
+  time: [0, 9]
+  beat: "中文 · 茶龙"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Chinese version of S04"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "茶龙"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "定格黏土动画，竖版 9:16：柔软手工黏土，可见指纹，动作略带顿挫，微距镜头，浅景深，暖色灯光。一张深木色茶席上：一只白瓷小盏盛着浅色茶汤，一把紫砂壶，几片散落的茶叶。\n茶龙：一条拇指长的中国龙，通体珠白，细小玉绿鬃毛与龙须，金色小角，无翼。\n音效：贴近而安静——瓷器相碰的轻响、小爪踩木的哒哒声、一小口吐息、一声温柔的嘶嘶沸水声。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的微距镜头，0 至 10 秒，固定机位，无剪辑：小龙爬上茶盏边沿，将身体绕盏一圈，对着瓷壁吐出一小簇橙色火焰。茶汤开始冒起白雾。龙将下巴搁在盏沿，眼半阖，白雾在龙须间缭绕。"
+  video_look: ""
+  review_note: "Chinese version of S04, for the Chinese vs English comparison. 分组：治愈系与 ASMR。钩子文字：\"它只为乌龙茶加温\"。测试点：微缩 satisfying-sound 形式，黏土质感。"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: Z05
+  sequence: seq-01
+  time: [0, 14]
+  beat: "中文 · 镜中新郎"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Chinese version of S05"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "镜中新郎"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "2D 国风动画电影，竖版 9:16：干净赛璐珞渲染，利落线稿，戏剧化光影与浓重阴影，手绘背景。深夜，雨打窗，纽约唐人街一间旧公寓：墙上立着一面高镜，两支蜡烛，桌上放着一只雕花红木盒。\n女子：华人，二十八九岁，齐肩黑发，穿过大的奶白色毛衣。\n鬼新郎：一位高挑、面色苍白、俊秀的青年男子，长发束于头顶高冠，身着暗红绣花喜袍，神色冷静而清冷。\n音效：雨声、木盒盖吱呀声、蜡烛嘶嘶声、他低沉的人声。无配乐。\n直接从镜头一开始。不要建立镜头。\n镜头一，0 至 4 秒，特写，固定机位：她的双手揭开红盒盖；盒中铺着一方红丝盖头；两支烛火同时转绿。\n镜头二，4 至 9 秒，切至过肩中景，固定机位：她抬头看向镜子。镜中，鬼新郎就立在她身后。她猛地转身——身后的房间空无一人。\n镜头三，9 至 15 秒，切至镜面特写，缓慢推进：他仍在镜中，望着她。他轻声开口：\"你既开了此盒，便是我妻。\""
+  video_look: ""
+  review_note: "Chinese version of S05, for the Chinese vs English comparison. 分组：微短剧钩子，志怪言情路线。钩子文字：\"她不该开那只盒子\"。测试点：15 秒悬念，一句台词。"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: Z06
+  sequence: seq-01
+  time: [0, 11]
+  beat: "中文 · 第一人称：你是魔尊，他却收了剑"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Chinese version of S06"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "第一人称：你是魔尊，他却收了剑"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "中国仙侠国漫 3D 动画电影，竖版 9:16：精致风格化 3D，柔和渲染，清隽人物面容，电影级光影。一座山巅宫殿中的幽深大殿：黑石立柱，赤红丝幔，余烬飘散，殿后远处一道破损门扉透进淡白日光。\n镜头即观者自己的双眼，高坐于王座之上，俯视阶下。画面中不出现手或身体。\n剑修：一位高挑青年男子，长发束高马尾，戴银冠，白衣与淡蓝法袍层叠，一袖破裂，脸颊上一道细伤，右手持一柄银色长剑。\n音效：穿过大殿的风声、余烬的噼啪、石阶上的缓步声、长剑搁上石面的轻响、他的人声。无配乐。\n直接从下方镜头开始。不要建立镜头。\n一个连续的第一人称镜头，0 至 12 秒，无剪辑，极缓慢推进。0 至 5 秒：剑修提剑沿阶而上，朝王座走来，呼吸急促。5 至 12 秒：他在王座下一阶停步，垂剑，将剑置于石面，单膝跪地。他抬眼直视镜头，开口：\"师门命我除你。我做不到。\""
+  video_look: ""
+  review_note: "Chinese version of S06, for the Chinese vs English comparison. 分组：山海经神兽 POV 与言情路线交叉。钩子文字：\"POV：你是魔尊，而仙门第一剑修竟下不去手\"。测试点：本周流行的反派 POV 形式。"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: Z07
+  sequence: seq-01
+  time: [0, 9]
+  beat: "中文 · 鲤鱼化龙"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Chinese version of S07"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "鲤鱼化龙"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "2D 中国水墨动画，竖版 9:16：墨色落於米色宣纸，边缘柔和晕染，可见笔锋，几处点金，大量留白。一道绘出的高瀑自画面中央倾泻而下，落入底部一池墨色涟漪。 音效：流水声、一声水花、纸面轻响、一声远方滚雷般的低鸣。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 直接从下方镜头开始。不要建立镜头。 一个连续镜头，，镜头缓慢上摇，无剪辑。一条墨色鲤鱼在池底盘旋，甩尾，奋力逆着绘出的瀑布向上游去，墨花四溅。将至瀑顶，它跃出水面；半空中，它的身形拉伸、延长，化作一条长墨龙，金眼金须。龙身盘旋一周，从画面顶部飞出，留下一缕墨雾在空白的宣纸上散去。"
+  video_look: ""
+  review_note: "Chinese version of S07, for the Chinese vs English comparison. 分组：变形。钩子文字：\"跃过龙门，便是龙——鲤鱼跃龙门\"。测试点：用一次满足感十足的变形承载一个文化典故，水墨风。"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: Z08
+  sequence: seq-01
+  time: [0, 9]
+  beat: "中文 · 斑马线尽头是长安"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Chinese version of S08"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "斑马线尽头是长安"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "风格化电影级 3D 动画，竖版 9:16：手绘质感，柔和写实光影，清隽面容。黄昏，细雨，曼哈顿一处人行横道：黄色出租车，湿沥青路面映着倒影，店铺灯光闪烁。\n女子：华人，二十五六岁，身形纤细，黑色长发束低马尾，米色风衣，白色运动鞋。\n转身后：同一女子身着唐制汉服，朱红与金色多层襦裙，长袖飘垂，高髻金钗，额心一点红色花钿。\n音效：雨声、车流、衣料摩挲的窸窣声，随后转为木轮车声、远处钟声与人声。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续镜头，0 至 10 秒，平视，镜头在女子身前倒退移动，无剪辑。0 至 4 秒：她朝镜头走过人行横道。4 至 7 秒：她原地一转；风衣扬起的一瞬，化作朱红与金色的唐制襦裙，她身后的街景也在同一转中变作灯火通明的长安古街——朱红木门、纸灯高悬。7 至 10 秒：她转完一圈，望向镜头，微微笑了一下。"
+  video_look: ""
+  review_note: "Chinese version of S08, for the Chinese vs English comparison. 分组：变形。钩子文字：\"一转身，便是大唐\"。测试点：换装转场形式加汉服揭示；同时是 PRINCESS 创意的首次试水。"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: Z09
+  sequence: seq-01
+  time: [0, 9]
+  beat: "中文 · 饕餮吃自助"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Chinese version of S09"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "饕餮吃自助"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "风格化 3D 动画喜剧，竖版 9:16：明亮色彩，比例略夸张，表情丰富，餐厅暖光。法拉盛（皇后区）一间热闹的自助火锅店：红灯笼、热气腾腾的锅、圆桌。\n饕餮（山海经四凶之一）：一只小汽车大小的圆兽，青铜绿皮肤，满身如商周青铜器上的饕餮纹，卷曲羊角，小眼，一张巨大的阔嘴。它规规矩矩坐在一人桌前，下巴下塞着餐巾。\n服务员：一位紧张的青年男子，黑围裙，端着一盘牛肉片。\n音效：翻滚的汤底、餐厅人声、盘子相撞、一声巨大的吞咽、服务员发颤的人声。无配乐。\n直接从镜头一开始。不要建立镜头。\n镜头一，0 至 5 秒，全景，固定机位：饕餮被一摞高高的空盘塔围在中间。它端起一整只托盘，把所有东西一把倒进嘴里，然后用餐巾轻按嘴角。\n镜头二，5 至 10 秒，切至服务员中景，固定机位：他双手发颤，把那一只盘子递出去，开口：\"先生，那是我们最后一份了。\"他身后，饕餮的小眼缓缓转向那只盘子。"
+  video_look: ""
+  review_note: "Chinese version of S09, for the Chinese vs English comparison. 分组：喜剧。钩子文字：\"无限量供应。店家并未当真\"。测试点：一只搞笑的神兽是否比一只美的神兽跑得更远。"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: Z10
+  sequence: seq-01
+  time: [0, 14]
+  beat: "中文 · 雨、烛、眠狐"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Chinese version of S10"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "雨、烛、眠狐"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖烛光映冷蓝雨色。深夜，一间中式旧书房：一扇圆形花格窗，雨水顺窗而下，窗外竹影摇动；一张低矮木案，摊开一本书、一方砚台、笔筒里几支毛笔，一支蜡烛。\n狐：一只小小的白狐，银色毛发，九条蓬松尾巴，蜷睡在摊开的书上，尾巴裹住身体。\n音效：稳定的雨声、风中竹叶、蜡烛轻爆、缓慢沉睡的呼吸。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：狐睡着，身体缓缓起伏。烛火微微摇曳。一条尾巴轻甩一下。一只耳朝远方一声闷雷的方向一抖。一页纸角被风吹起又落下。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Chinese version of S10, for the Chinese vs English comparison. 分组：治愈系与 ASMR。钩子文字：无；字幕\"陪她一起读书\"。测试点：环境循环在 Reels 与 Shorts 上的收藏数。"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: N01
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Wildlife of the 山海经: Qiongqi drinks at a stream"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "New idea: beast documentary"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Wildlife of the 山海经: Qiongqi drinks at a stream"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical naturalistic wildlife film in a misty mountain valley at dawn. A huge mythical beast with a tiger's face, pale grey-white fur, long backward-curving horns, a bull's heavy body and vast feathered wings folded along its back walks slowly to a shallow stream, lowers its head and drinks, then lifts its head with water dripping from its jaw as a bird calls nearby. Keep the camera low at the animal's eye level with a gentle forward drift, preserving a respectful distance. Soft shafts of light pass through the pines; wet stones, moss and ripples are clearly visible. Realistic anatomy, heavy grounded movement, muted greens and greys. Sound: water over stones, slow heavy breathing, quiet birds. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"the creatures your grandmother warned you about, filmed like a nature documentary\" | Tests: the documentary series idea, in the shape of Eigen's deer example"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: N02
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Follow her down the lantern street"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "New idea: faceless 古装 follow shot"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Follow her down the lantern street"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical cinematic street scene on a rainy evening in an ancient Chinese town. A slender woman in layered pale blue and white hanfu with long flowing sleeves, her black hair in a high bun with a silver hairpin and long ribbons, walks slowly beneath an oiled-paper umbrella past softly glowing red lanterns and wooden shopfronts. Follow from a three-quarter rear angle in one steady tracking shot; her face is never shown. Rain ripples the shallow puddles on the stone street; lantern light reflects warm on the wet ground; her sleeves and ribbons move with the breeze. She pauses briefly at a small stone bridge. Restrained colors and believable human motion. Sound: soft rainfall, footsteps on wet stone, a distant wind chime. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"would you follow her?\" | Tests: a 古装 human shot that avoids Eigen's weak side (faces)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: N03
+  sequence: seq-01
+  time: [0, 9]
+  beat: "The bronze vessel blinks"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "New idea: museum object wakes"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The bronze vessel blinks"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical studio film of an ancient Chinese bronze ritual vessel with green patina on a dark stone pedestal in a dim museum gallery. The front of the vessel carries a symmetrical beast-face pattern with two round raised eyes. The camera makes a slow, controlled arc around the vessel while a broad soft light sweeps across the metal, revealing the cast patterns, pitted texture and worn edges. As the light passes, the two bronze eyes blink once and slowly turn to follow the camera. Carefully composed negative space, soft shadows, premium editorial still-life photography, no text or labels. Sound: quiet gallery ambience, a faint metallic creak. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"3,000 years old. it just looked at me\" | Tests: a product-film arc with one small impossible moment"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: N04
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Through the moon gate"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "New idea: dolly reveal"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Through the moon gate"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical architectural film inside a classical Chinese garden at dawn. Make one unbroken slow forward dolly move along a shaded white-walled corridor and through a round moon gate into a sunlit courtyard. In the courtyard a tall crane-like bird with dark teal feathers sleeps standing on its single leg beside a still pond, small blue-green flames flickering quietly along the edges of its folded wings. A slender maple casts moving leaf shadows across the stone floor. The composition evolves from a compressed frame to an open symmetrical view; retain precise lines, believable depth and warm reflected light. No people or text. Sound: a light breeze, faint leaves, a soft crackle of flame, subtle reverberation in the corridor. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"the garden was supposed to be empty\" | Tests: the compressed-to-open reveal from Eigen's gallery example"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: N05
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Ink drop, dragon"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "New idea: macro"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Ink drop, dragon"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical macro film of a single drop of black ink hanging from the tip of a bamboo calligraphy brush above a clear glass bowl of still water. Slowly push closer as the drop swells, quivers and finally releases. It enters the water and unfurls in slow curling ribbons that gather for a moment into the shape of a long Chinese dragon with a curved body and trailing whiskers, before drifting apart. Keep the focus transition controlled, the background softly blurred and the fluid motion physically believable. Rich tactile detail, a restrained palette of black ink, clear water and warm paper white. Sound: a delicate water drop and soft room ambience. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook text (add in the edit): \"watch the ink\" | Tests: the droplet example with a 国风 payoff"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H02
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Hangzhou · Celadon crackle (青瓷开片)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "手上非遗"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Celadon crackle (青瓷开片)"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A macro still-life film of a Longquan celadon tea bowl, fresh from the kiln, with a soft pale blue-green glaze. The bowl sits alone on a dark wooden table in a quiet room. First one fine crackle line appears at the rim; then it slowly branches and spreads toward the center; finally the whole glaze is covered in ice-like lines and the cracking stops. The camera stays close to the surface of the bowl in one slow, continuous push-in. A warm side light sweeps across the glassy glaze and shows the depth of each line. Each new crack makes a tiny clear \"tink\", like a wind chime, over quiet room tone. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: craft moments. Source: Longquan celadon, Zhejiang. Hook: \"This cup is singing. Listen.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H03
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Hangzhou · Batik out of the vat (蜡染出缸)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "手上非遗"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Batik out of the vat (蜡染出缸)"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A natural-light documentary film of a length of cotton cloth with white wax-resist patterns being lifted on a bamboo pole from a large wooden vat of dark indigo dye, under the eaves of a wooden house in a Guizhou mountain village. First the cloth rises out of the dye, yellow-green and dripping; then, as the air reaches it, it slowly turns deep blue from the top down; finally the white patterns stand out sharp against the blue. The camera holds steady in front of the cloth with a very slight push-in. Morning light passes through the wet fabric and shows the weave. A rush of water as the cloth leaves the vat, then single drops falling back into the dye, with distant birdsong. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: craft moments. Source: Miao batik, Danzhai, Guizhou. Hook: \"It comes out green. Wait for it.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H04
+  sequence: seq-01
+  time: [0, 11]
+  beat: "Hangzhou · Incense seal (香篆)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "手上非遗"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Incense seal (香篆)"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A macro still-life film of a small grey-green Song dynasty style incense burner. Inside it, on a bed of smooth white ash, a continuous angular meander pattern is laid in light brown incense powder. One orange-red ember creeps very slowly along the line of powder, leaving a pale grey trail of ash, while a thin thread of blue-grey smoke rises straight up and spreads out only high above. The camera makes one slow, continuous arc around the burner. Soft window light shows the fine grain of the ash and the layers of the smoke against a dark wooden table. A very faint burning crackle runs throughout, with one distant wind chime late in the shot. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: craft moments. Source: Song-style incense seal. Hook: \"A clock you can smell.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H05
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Hangzhou · Alone on the cold river (独钓寒江雪)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "一句诗一个镜头"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Alone on the cold river (独钓寒江雪)"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A two-dimensional hand-painted Chinese ink-wash animation, flat and not photoreal, not 3D. On a cream rice-paper ground, pale washes of ink form a cold river and distant mountains under heavy snow, and the large empty areas of bare paper are the snow. In the lower third, in dark ink with dry-brush strokes, floats one small boat carrying an old man in a straw cape and a wide bamboo hat, seen from behind, fishing. Flecks of snow drift down, and the fishing line makes one tiny ink ripple on the water that slowly bleeds outward. The camera pushes in very slowly toward the boat in one continuous move. Ink only, black and grey on cream, no color, with visible brush strokes and soft bleeding edges. Very soft falling snow throughout, one small water sound as the ripple appears, a distant gust of wind. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: one poem line per shot. Source: Liu Zongyuan, \"River Snow\" (柳宗元《江雪》). Hook: \"The loneliest 20 words ever written.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H06
+  sequence: seq-01
+  time: [0, 6]
+  beat: "Hangzhou · The moon in a bowl (碗里的月亮)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "一句诗一个镜头"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The moon in a bowl (碗里的月亮)"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A cinematic night scene, seen from directly above, of a white porcelain bowl full of clear water on the iron fire escape of an old New York apartment building. The water holds the reflection of a complete full moon. A light breeze passes; the reflection trembles and breaks into pieces of silver light, then slowly gathers back into one round moon. The camera is fixed and still. Beyond the rim of the bowl are soft out-of-focus iron bars and the warm yellow lights of the distant city; the moonlight is a cool silver-white. One soft sigh of wind through the bars as the reflection trembles, with low distant traffic. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: one poem line per shot. Source: Li Bai, \"Quiet Night Thought\" (李白《静夜思》). Hook: \"Same moon. Wrong side of the planet.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H07
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Hangzhou · One cup? (能饮一杯无)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "一句诗一个镜头"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "One cup? (能饮一杯无)"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A cinematic indoor still life by a window on a winter evening. Charcoal glows red inside a small red clay stove; a rough pottery wine jug warms on top of it, and two small empty wine cups stand beside it. A thread of white steam rises from the mouth of the jug. The camera moves slowly, in one continuous shot, from the stove toward the window glass, where the sky outside is grey-blue and the first snowflake drifts down, then more and more. Orange light from the charcoal glows on the jug and the rims of the cups, and a thin mist covers the inside of the glass. A soft charcoal crackle and the faint simmer of wine, then a deeper hush as the snow begins. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: one poem line per shot. Source: Bai Juyi, \"An Invitation to Liu Shijiu\" (白居易《问刘十九》). Hook: \"The original 'it's snowing, come over' text.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H08
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Hangzhou · A branch of spring (聊赠一枝春)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "一句诗一个镜头"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "A branch of spring (聊赠一枝春)"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A cinematic early-morning scene on the snowy front steps of a Brooklyn brownstone. A plain cardboard box sits on the steps with its flaps half open. The wind lifts one flap a little further, and inside lies a single branch of red plum blossom wet with dew, a few flowers open and two or three still in bud; one petal drops onto the snow. The camera pushes in slowly toward the box and rises slightly, in one continuous move, ending close on the branch. Cold morning light falls on the petals and the snow crystals; the only colors are the white of the snow, the tan of the cardboard and the red of the blossom. A soft scrape of cardboard in the wind, quiet street ambience, one distant bird call. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: one poem line per shot. Source: Lu Kai, \"To Fan Ye\" (陆凯《赠范晔》). Hook: \"He had nothing to send. So he mailed spring.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H09
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Hangzhou · The winged fish flies at night (文鳐鱼夜飞)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "山海笔记"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The winged fish flies at night (文鳐鱼夜飞)"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A two-dimensional hand-painted animation in the style of a Chinese gongbi painting on silk, flat and not photoreal, not 3D. On a deep blue silk ground, rows of waves are drawn in fine even outline, and a pale gold full moon hangs above. A wenyao fish glides along the wave crests: the body of a carp with blue-green patterned scales, a white head, a red mouth, and a pair of bird's wings spreading from its sides, every feather drawn in fine line. It slowly beats its wings once and glides from the left of the frame to the right, its wingtips raising a thin line of white spray. The camera tracks slowly sideways with it in one continuous move. Azurite blue and malachite green mineral colors laid flat with soft gradation, touches of gold, no cast shadows. One soft wingbeat and the rise and fall of the sea. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: field notes from the Classic of Mountains and Seas. Source: Western Mountains chapter (《山海经·西山经》). Hook: \"A fish with wings, described over 2,000 years ago.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H10
+  sequence: seq-01
+  time: [0, 6]
+  beat: "Hangzhou · Jingwei fills the sea (精卫填海)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "山海笔记"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Jingwei fills the sea (精卫填海)"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A two-dimensional animation in the style of an old Chinese woodblock book illustration, flat and not photoreal, not 3D. On a yellowed page, the sea is drawn as rows of carved ink line patterns, thick and thin, with a faint wash of pale color. First the small outline of a bird crosses the top of the page: like a crow, with a patterned head, a white beak and red feet, carrying a pebble in its beak. Then the pebble falls from its beak. Finally it enters the sea and raises a small ring of line-drawn ripples that widen ring by ring until the wave pattern covers them. The camera is fixed and still. The paper shows its fibers and age, and the ink lines have the slightly rough edge of woodblock printing. A single \"plop\" as the pebble hits the water, the sea throughout, one bird call fading away. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: field notes from the Classic of Mountains and Seas. Source: Northern Mountains chapter (《山海经·北山经》). Hook: \"She is filling the sea. One pebble at a time.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H11
+  sequence: seq-01
+  time: [0, 6]
+  beat: "Hangzhou · The seal: 山"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Hangzhou team v2"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The seal: 山"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A macro still-life film, seen from directly above, of a square stone seal on a sheet of cream rice paper that lies flat on a dark wooden desk. First the seal is pressed firmly onto the center of the paper; then it holds still for a moment; finally it lifts straight up and leaves a square vermilion-red impression containing the single Chinese character \"山\" in red lines, its three vertical strokes and one base stroke clear, complete and centered, filling a large part of the frame. The red seal paste is slightly wet and glossy and slowly sinks into the paper fibers. The camera is fixed with a very slight push-in. Side light shows the texture of the paper and the thickness of the paste. The rest of the paper is blank. A faint sticky peel as the seal leaves the paper, over quiet room tone. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: one big character. Source: Chinese seal carving (Xiling Seal Society, Hangzhou). Hook: \"One stamp. 3,000 years of signatures.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H12
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Hangzhou · Water calligraphy: 永"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Hangzhou team v2"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Water calligraphy: 永"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A documentary-style early-morning film, seen from directly above, of one large Chinese character \"永\" freshly written in clear water on the grey stone paving of a city park. It is in regular script, its strokes clear, complete and centered, filling a large part of the frame, dark and shining with water. Sunlight slowly moves across the stone, and the water strokes begin to fade and dry from their thinnest parts, vanishing stroke by stroke until only a faint trace remains. The camera is fixed and still. The grain and joints of the stone are sharp, and soft tree shadows sway at the edge of the frame. The rest of the paving is bare stone. Morning birdsong and the distant footsteps of a runner passing. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: one big character. Source: Chinese calligraphy, the Eight Principles of Yong; ground calligraphy written in water in public parks. Hook: \"Written in water. Gone in ten seconds.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H13
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Hangzhou · Shadow puppet: the nine-tailed fox (皮影九尾狐)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Hangzhou team v2"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Shadow puppet: the nine-tailed fox (皮影九尾狐)"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A traditional Chinese shadow puppet play filmed straight on, flat and two-dimensional. A white cloth screen, lit from behind by warm yellow lamplight, fills the frame. On it is the flat side-on figure of a nine-tailed fox puppet cut from translucent donkey hide, dyed vermilion, dark green and bright yellow, covered in fine pierced patterns, with jointed parts moved by thin bamboo rods. First the fox lifts its head; then its tails open behind it one at a time, from one tail to nine, like a fan unfolding; finally all nine sway gently together. The camera is fixed and frontal. The lamplight flickers slightly, the cloth shows its weave, and the edges of the puppet are softly blurred. One crisp wooden clapper beat each time a tail opens, with a faint rustle of cloth behind the screen. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: stylized craft. Source: Huaxian shadow puppetry, Shaanxi. Hook: \"Before cinema, there was this.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: H14
+  sequence: seq-01
+  time: [0, 9]
+  beat: "Hangzhou · Paper-cut: Bifang (剪纸毕方)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Hangzhou team v2"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Paper-cut: Bifang (剪纸毕方)"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A cinematic winter window scene: a frosted window pane, and beyond it, out of focus, a snowy New York street. A folded red paper-cut rests against the glass. First it slowly unfolds; then it flattens against the pane and becomes the image of a Bifang bird, with the body of a crane, a single leg, and wing edges cut into the shape of flames. Finally the snowy light from outside shines through the cut-out spaces. The camera pushes in slowly in one continuous move. The red paper shows a fine grain and clean knife cuts, its pierced edges glow in the backlight, and snowflakes fall slowly beyond the glass. A soft papery rustle as it unfolds, and the hushed sound of a snowy street outside. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Series: stylized craft. Source: Yuxian paper-cutting, Hebei; Bifang from the Classic of Mountains and Seas, one-legged, seen before strange fires. Hook: \"Some people hang wreaths. We hang this.\" (v3, English, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: B01
+  sequence: seq-01
+  time: [0, 9]
+  beat: "NYC · Pixiu at the register"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Beasts of New York, No. 1"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Pixiu at the register"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical macro film inside a small corner shop late at night. A small jade-green mythical beast the size of a house cat, with a lion's body, short curled horns, a wide mouth and four sturdy legs, sits beside an old brass cash register on a worn wooden counter. It leans down, picks up a single silver coin from a small dish with its mouth, swallows it slowly and settles back with its eyes half closed. Make one slow, continuous push-in from counter height toward its face. Warm overhead light catches its glossy scales and the scratched brass; the shelves behind are a soft blur with no readable text. Believable weight, calm movement, no people. Single continuous take, no cuts, no establishing shot. Sound: the hum of a refrigerator, a coin clinking on porcelain, one small gulp. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook: \"The friend who never Venmos back.\" Caption fact: Pixiu eats gold and, by legend, has no way to let it out. Shops keep one by the till."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: B02
+  sequence: seq-01
+  time: [0, 9]
+  beat: "NYC · Xiezhi on the courthouse steps"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Beasts of New York, No. 2"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Xiezhi on the courthouse steps"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical naturalistic wildlife film on the wide granite steps of a city courthouse at dawn. A mythical beast like a large shaggy goat, with dark coarse fur, four legs, bright steady eyes and a single straight horn on its forehead, stands alone halfway up the steps and slowly turns its head toward the camera, then lowers its horn slightly. Keep the camera low at the animal's eye level with a slow long-lens push-in, preserving a respectful distance. Cold blue light, breath vapor in the air, wet stone and tall plain columns behind it; no signs, no people. Realistic anatomy, grounded movement, muted greys. Single continuous take, no cuts, no establishing shot. Sound: pigeons, a distant bus, one hoof scraping on stone. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook: \"Jury duty just got serious.\" Caption fact: Xiezhi rams whoever is lying. Ancient Chinese judges wore its horn on their caps."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: B03
+  sequence: seq-01
+  time: [0, 9]
+  beat: "NYC · Bai Ze and the paper cup"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Beasts of New York, No. 3"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Bai Ze and the paper cup"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical cinematic scene in an empty coffee shop early in the morning. A calm white mythical beast the size of a large dog, with long snow-white fur, a lion-like body, four legs, a short pair of horns and a wise, gentle face, sits upright on a stool at a pale wooden counter. In front of it stands one plain white paper cup with a lid. The beast slowly lowers its head to look at the cup, then slowly raises its eyes and stares straight ahead. Make one slow, continuous arc around the counter. Soft window light falls across its fur and the steam rising from the cup; the room behind is softly blurred, with no readable text and no people. Believable weight, very still, quietly deadpan. Single continuous take, no cuts, no establishing shot. Sound: a low espresso machine hiss, a spoon somewhere, quiet room tone. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook: \"Knows 11,520 names. Barista wrote 'Brad.'\" Caption fact: Bai Ze named 11,520 kinds of spirits for the Yellow Emperor."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: B04
+  sequence: seq-01
+  time: [0, 9]
+  beat: "NYC · The fox upstairs"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Beasts of New York, No. 4"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The fox upstairs"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical cinematic night scene looking up at the brick wall of an old walk-up apartment building. One window on the third floor is lit warm yellow; all the others are dark. In the lit window sits the silhouette of a fox, facing out, perfectly still. Slowly, nine long fluffy tails fan open behind it, filling the window frame. Make one slow, continuous push-in from the street up toward the window. Light rain falls; the fire escape and wet bricks catch a little amber streetlight. No people, no readable text. Grounded, quiet, slightly eerie. Single continuous take, no cuts, no establishing shot. Sound: soft rain, a distant car, and one thin wail from inside that sounds like a baby crying. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook: \"That wasn't a baby crying upstairs.\" Caption fact: The Classic of Mountains and Seas says the nine-tailed fox sounds like an infant. It also eats people."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: B07
+  sequence: seq-01
+  time: [0, 9]
+  beat: "NYC · Taotie at the fridge"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Beasts of New York, No. 7"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Taotie at the fridge"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical cinematic scene in a dark apartment kitchen in the middle of the night. A refrigerator door stands open, spilling cold white light. Floating in front of it is a huge mythical beast that is only a head, with no body: bronze-green skin covered in patterns like an ancient Chinese bronze vessel, curling ram horns, small round eyes and an enormous wide mouth. It hovers, staring into the fridge, and its jaw slowly drops open wider and wider. Make one slow, continuous push-in from the doorway toward the head. The fridge light rims the patterned skin and throws a long shadow on the floor; the shelves inside are simple shapes with no readable labels. No people. Believable weight, slow and funny. Single continuous take, no cuts, no establishing shot. Sound: the fridge hum, a low hungry rumble, a bottle rattling in the door. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook: \"So hungry he ate his own body.\" Caption fact: Taotie is the face on 3,000-year-old bronzes. Only a face."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: B08
+  sequence: seq-01
+  time: [0, 6]
+  beat: "NYC · The stone lion, 3 a.m."
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Beasts of New York, No. 8"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The stone lion, 3 a.m."
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical security-camera view from high above the entrance of an old stone bank building at night in steady rain. Two carved stone guardian lions sit on pedestals on either side of the closed doors. The lion on the left suddenly shakes the rain off its mane like a wet dog, sending out a spray of drops, then goes completely still again as stone. The lion on the right never moves. Static high-angle wide shot, no camera movement. Dull orange street light, slightly grainy footage, wet pavement with shallow puddles. No people, no on-screen text, no readable signs. Stone texture stays solid and heavy. Single continuous take, no cuts. Sound: rain, an electrical hum, a gritty stone rustle. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook: \"Watch the left one.\" Caption fact: Stone guardian lions stand in pairs outside banks and temples. Add a timestamp overlay in the edit, and label it AI."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: B09
+  sequence: seq-01
+  time: [0, 11]
+  beat: "NYC · Dryer number seven"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Beasts of New York, No. 9"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "Dryer number seven"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical liminal-space film inside an empty 24-hour laundromat late at night. A long row of identical steel dryers lines one blank tiled wall; only one dryer is running. Inside its round glass door a single embroidered silk robe tumbles slowly, deep yellow with a gold dragon stitched across it, the gold thread flashing each time it turns. Make one unbroken slow forward dolly down the aisle toward that glass door, ending close on the tumbling robe. Fluorescent light with a faint green cast, scuffed linoleum, reflections sliding across the steel. No people, no signs or readable text. Precise lines, believable depth. Single continuous take, no cuts, no establishing shot. Sound: the steady thump of the drum, buzzing light tubes, a zipper ticking against the glass. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook: \"Whose robe is in dryer 7?\" Caption fact: The five-clawed dragon robe was reserved for the emperor."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: B10
+  sequence: seq-01
+  time: [0, 9]
+  beat: "NYC · The qilin on the stoop"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Beasts of New York, No. 10"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The qilin on the stoop"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "A vertical doorbell-camera view from beside the front door of a brownstone at night in light rain. At the bottom of the stone stoop stands a qilin: a graceful deer-like mythical beast with dark glossy scales, a flowing mane, a single branched antler, four slender legs and gentle amber eyes. It stands very still, looking up at the door, rain beading on its scales, then slowly lowers its head once, as if bowing. Static wide-angle shot from door height, no camera movement. A single warm porch light, wet steps, a dark empty street behind with no cars. No people, no on-screen text. Realistic anatomy, calm and patient. Single continuous take, no cuts. Sound: soft rain, a slow breath, one hoof shifting on stone. There are no voices at all: no narration, no voice-over, no dialogue."
+  video_look: ""
+  review_note: "Hook: \"POV: he waited up.\" Caption fact: A qilin is so gentle it will not step on living grass. Aimed at fantasy-romance readers."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T01
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test · Photoreal live action (S1)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "真人实拍电影质感，写实摄影，真实演员与实拍服装，自然皮肤质感，暖金晨光映青灰山色。清晨，一座高山的山腰，一道古老的石阶沿着悬崖蜿蜒向下，崖边斜伸着一棵苍劲的老松，石缝里开着白色的小野花，远处是翻涌的云海和层层叠叠的山峰，太阳刚从云海上升起。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在石阶下方，背对镜头，望着云海。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。先是白狐从石阶上方轻快地跑下来，接着男子听见声音，转过身来，露出微笑，然后白狐跑到他脚边停下，仰头看着他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下移动，白狐停下时镜头也停下，一个连续镜头。风吹起他的长发和飘带，晨光给两个身影镶上金边。声音：轻快的爪子踩在石阶上的声音，山风，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Style test S1: only the first sentence differs from the other T shots. Run all with the same seed (e.g. 20261122), 10 s, expansion off. Control = Grace's original watercolor prompt (S7). Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T02
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test · Style B 电影化国风幻想写实 (S2)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "电影化国风幻想写实，人物真实、五官略带理想化，服饰质感真实，山水意境的数字绘景，空气透视层次分明，色调克制，受控的体积光，柔和克制的辉光，不要光滑的手游CG感，暖金晨光映青灰山色。清晨，一座高山的山腰，一道古老的石阶沿着悬崖蜿蜒向下，崖边斜伸着一棵苍劲的老松，石缝里开着白色的小野花，远处是翻涌的云海和层层叠叠的山峰，太阳刚从云海上升起。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在石阶下方，背对镜头，望着云海。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。先是白狐从石阶上方轻快地跑下来，接着男子听见声音，转过身来，露出微笑，然后白狐跑到他脚边停下，仰头看着他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下移动，白狐停下时镜头也停下，一个连续镜头。风吹起他的长发和飘带，晨光给两个身影镶上金边。声音：轻快的爪子踩在石阶上的声音，山风，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Style test S2: only the first sentence differs from the other T shots. Run all with the same seed (e.g. 20261122), 10 s, expansion off. Control = Grace's original watercolor prompt (S7). Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T03
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test · Game-engine realism (S3)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "游戏引擎写实渲染，虚幻引擎式的高精度3D角色与场景，光线追踪，精细材质，暖金晨光映青灰山色。清晨，一座高山的山腰，一道古老的石阶沿着悬崖蜿蜒向下，崖边斜伸着一棵苍劲的老松，石缝里开着白色的小野花，远处是翻涌的云海和层层叠叠的山峰，太阳刚从云海上升起。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在石阶下方，背对镜头，望着云海。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。先是白狐从石阶上方轻快地跑下来，接着男子听见声音，转过身来，露出微笑，然后白狐跑到他脚边停下，仰头看着他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下移动，白狐停下时镜头也停下，一个连续镜头。风吹起他的长发和飘带，晨光给两个身影镶上金边。声音：轻快的爪子踩在石阶上的声音，山风，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Style test S3: only the first sentence differs from the other T shots. Run all with the same seed (e.g. 20261122), 10 s, expansion off. Control = Grace's original watercolor prompt (S7). Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T04
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test · Painterly 3D animation (S4)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "风格化3D动画电影，手绘质感的贴图带可见笔触，人物比例略带夸张，光影浓郁，暖金晨光映青灰山色。清晨，一座高山的山腰，一道古老的石阶沿着悬崖蜿蜒向下，崖边斜伸着一棵苍劲的老松，石缝里开着白色的小野花，远处是翻涌的云海和层层叠叠的山峰，太阳刚从云海上升起。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在石阶下方，背对镜头，望着云海。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。先是白狐从石阶上方轻快地跑下来，接着男子听见声音，转过身来，露出微笑，然后白狐跑到他脚边停下，仰头看着他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下移动，白狐停下时镜头也停下，一个连续镜头。风吹起他的长发和飘带，晨光给两个身影镶上金边。声音：轻快的爪子踩在石阶上的声音，山风，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Style test S4: only the first sentence differs from the other T shots. Run all with the same seed (e.g. 20261122), 10 s, expansion off. Control = Grace's original watercolor prompt (S7). Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T05
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test · 2D anime (S5)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "2D日式动画电影，干净的赛璐璐上色，清晰有力的线条，戏剧化的光影，手绘背景，暖金晨光映青灰山色。清晨，一座高山的山腰，一道古老的石阶沿着悬崖蜿蜒向下，崖边斜伸着一棵苍劲的老松，石缝里开着白色的小野花，远处是翻涌的云海和层层叠叠的山峰，太阳刚从云海上升起。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在石阶下方，背对镜头，望着云海。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。先是白狐从石阶上方轻快地跑下来，接着男子听见声音，转过身来，露出微笑，然后白狐跑到他脚边停下，仰头看着他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下移动，白狐停下时镜头也停下，一个连续镜头。风吹起他的长发和飘带，晨光给两个身影镶上金边。声音：轻快的爪子踩在石阶上的声音，山风，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Style test S5: only the first sentence differs from the other T shots. Run all with the same seed (e.g. 20261122), 10 s, expansion off. Control = Grace's original watercolor prompt (S7). Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T06
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test · Chinese donghua 3D (S6)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "国产3D动画电影，精致的风格化3D，柔和着色，皮肤光滑，五官精致，电影感光影，暖金晨光映青灰山色。清晨，一座高山的山腰，一道古老的石阶沿着悬崖蜿蜒向下，崖边斜伸着一棵苍劲的老松，石缝里开着白色的小野花，远处是翻涌的云海和层层叠叠的山峰，太阳刚从云海上升起。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在石阶下方，背对镜头，望着云海。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。先是白狐从石阶上方轻快地跑下来，接着男子听见声音，转过身来，露出微笑，然后白狐跑到他脚边停下，仰头看着他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下移动，白狐停下时镜头也停下，一个连续镜头。风吹起他的长发和飘带，晨光给两个身影镶上金边。声音：轻快的爪子踩在石阶上的声音，山风，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Style test S6: only the first sentence differs from the other T shots. Run all with the same seed (e.g. 20261122), 10 s, expansion off. Control = Grace's original watercolor prompt (S7). Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T07
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test · Watercolor + ink outlines 墨线勾边 (S8)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，柔和水彩质感，墨线勾边，暖金晨光映青灰山色。清晨，一座高山的山腰，一道古老的石阶沿着悬崖蜿蜒向下，崖边斜伸着一棵苍劲的老松，石缝里开着白色的小野花，远处是翻涌的云海和层层叠叠的山峰，太阳刚从云海上升起。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在石阶下方，背对镜头，望着云海。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。先是白狐从石阶上方轻快地跑下来，接着男子听见声音，转过身来，露出微笑，然后白狐跑到他脚边停下，仰头看着他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下移动，白狐停下时镜头也停下，一个连续镜头。风吹起他的长发和飘带，晨光给两个身影镶上金边。声音：轻快的爪子踩在石阶上的声音，山风，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Style test S8: only the first sentence differs from the other T shots. Run all with the same seed (e.g. 20261122), 10 s, expansion off. Control = Grace's original watercolor prompt (S7). Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T08
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test · 《影》 ink-wash monochrome (S9)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "水墨电影质感，近乎黑白，玄黑、炭灰、石板青灰与雾白，深沉的黑，最亮处在远方雾中，人物肌肤的暖色是画面里唯一的颜色，细腻胶片颗粒。清晨，一座高山的山腰，一道古老的石阶沿着悬崖蜿蜒向下，崖边斜伸着一棵苍劲的老松，石缝里开着白色的小野花，远处是翻涌的云海和层层叠叠的山峰，太阳刚从云海上升起。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在石阶下方，背对镜头，望着云海。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。先是白狐从石阶上方轻快地跑下来，接着男子听见声音，转过身来，露出微笑，然后白狐跑到他脚边停下，仰头看着他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下移动，白狐停下时镜头也停下，一个连续镜头。风吹起他的长发和飘带，晨光给两个身影镶上金边。声音：轻快的爪子踩在石阶上的声音，山风，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Style test S9: only the first sentence differs from the other T shots. Run all with the same seed (e.g. 20261122), 10 s, expansion off. Control = Grace's original watercolor prompt (S7). Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T09
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test · 工笔淡彩 rice paper (S10)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，工笔淡彩，宣纸纹理，留白构图，温柔线条，暖金晨光映青灰山色。清晨，一座高山的山腰，一道古老的石阶沿着悬崖蜿蜒向下，崖边斜伸着一棵苍劲的老松，石缝里开着白色的小野花，远处是翻涌的云海和层层叠叠的山峰，太阳刚从云海上升起。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在石阶下方，背对镜头，望着云海。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。先是白狐从石阶上方轻快地跑下来，接着男子听见声音，转过身来，露出微笑，然后白狐跑到他脚边停下，仰头看着他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下移动，白狐停下时镜头也停下，一个连续镜头。风吹起他的长发和飘带，晨光给两个身影镶上金边。声音：轻快的爪子踩在石阶上的声音，山风，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Style test S10: only the first sentence differs from the other T shots. Run all with the same seed (e.g. 20261122), 10 s, expansion off. Control = Grace's original watercolor prompt (S7). Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T10
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test · Tang 青绿山水 (S11)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画电影，唐代青绿山水画风，石青石绿的山峦，金线勾勒的云边，温柔线条，暖金晨光映青灰山色。清晨，一座高山的山腰，一道古老的石阶沿着悬崖蜿蜒向下，崖边斜伸着一棵苍劲的老松，石缝里开着白色的小野花，远处是翻涌的云海和层层叠叠的山峰，太阳刚从云海上升起。一位高个子的年轻男子，头顶挽着小发髻，插一支金簪，长长的黑发披在背后，穿米白色层叠的宽袖长袍，外罩一层薄纱，系浅绿色腰带，肩后垂着两条长长的薄纱飘带，脚穿白色软靴。他站在石阶下方，背对镜头，望着云海。一只优雅的白狐，通身雪白，毛又厚又蓬松，琥珀色的眼睛，个头到他的膝盖，身后一大簇蓬松的白尾巴像羽扇一样展开。先是白狐从石阶上方轻快地跑下来，接着男子听见声音，转过身来，露出微笑，然后白狐跑到他脚边停下，仰头看着他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下移动，白狐停下时镜头也停下，一个连续镜头。风吹起他的长发和飘带，晨光给两个身影镶上金边。声音：轻快的爪子踩在石阶上的声音，山风，远处的鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Style test S11: only the first sentence differs from the other T shots. Run all with the same seed (e.g. 20261122), 10 s, expansion off. Control = Grace's original watercolor prompt (S7). Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T11
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test v2 · Photoreal live action (S1)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "这是一段用35mm胶片实拍的真人短片，可见胶片颗粒，浅景深，真实演员，不是动画，不是CG。清晨的山腰，一道古老的石阶沿悬崖向下，崖边斜伸着一棵老松，石缝里开着白色小野花，远处是云海和层层山峰，太阳刚升起，晨光柔和偏灰，逆光照亮发丝边缘，山谷里低垂着晨雾。一个高个子年轻男子，头顶挽发髻，黑色长发披在背后，穿米白色宽袖长袍，系浅绿腰带，棉麻长袍有褶皱和起毛，他站在石阶下方，背对镜头望着远处。一只白狐，个头到他膝盖，琥珀色眼睛，身后一大簇蓬松的尾巴，像动物纪录片里拍到的真实白狐，毛被风吹得一绺一绺乱动。先是白狐从石阶上方轻快地跑下来，接着男子听见声音转过身，脸上皮肤有毛孔和细小瑕疵，露出微笑，然后白狐跑到他脚边停下，仰头看他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下，白狐停下时镜头也停下，一个连续镜头，手持跟拍，轻微晃动。风吹动他的长发和衣袖。整段画面始终是胶片实拍的质感：颗粒、浅景深、真实皮肤。声音：爪子踩石阶声，山风，远处鸟鸣；只有环境声，无对白。"   # v2, Hangzhou team review 2026-11-22; v1 in shots.yaml.bak-1122-styletest-v1
+  video_look: ""
+  review_note: "v2: medium stated first as the subject, style words woven into light/clouds/fabric/skin/fur, restated at the end; genre-magnet words cut (金簪, 飘带, 镶金边, 翻涌, 优雅). Run on the same 3 seeds as the other styles, 12 s, expansion off. Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T12
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test v2 · Style B 电影化国风幻想写实 (S2)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "这是一段真人实拍人物置于手绘山水绘景中的短片，人物皮肤和布料真实，远山像水墨淡彩一层层退远，低饱和的赭石与青灰，轻微胶片颗粒。清晨的山腰，一道古老的石阶沿悬崖向下，崖边斜伸着一棵老松，石缝里开着白色小野花，远处是云海和层层山峰，太阳刚升起，光线柔和漫射，晨光只把人物轮廓照亮一点，云海是一层层平涂的灰白雾。一个高个子年轻男子，头顶挽发髻，黑色长发披在背后，穿米白色宽袖长袍，系浅绿腰带，布料是真实的棉麻，有自然褶皱，他站在石阶下方，背对镜头望着远处。一只白狐，个头到他膝盖，琥珀色眼睛，身后一大簇蓬松的尾巴，真实的白狐毛发。先是白狐从石阶上方轻快地跑下来，接着男子听见声音转过身，真实演员的脸，露出微笑，然后白狐跑到他脚边停下，仰头看他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下，白狐停下时镜头也停下，一个连续镜头。风吹动他的长发和衣袖。整段画面始终是实拍人物加绘景山水的质感：真实人物、水墨淡彩的远山。声音：爪子踩石阶声，山风，远处鸟鸣；只有环境声，无对白。"   # v2, Hangzhou team review 2026-11-22; v1 in shots.yaml.bak-1122-styletest-v1
+  video_look: ""
+  review_note: "v2: medium stated first as the subject, style words woven into light/clouds/fabric/skin/fur, restated at the end; genre-magnet words cut (金簪, 飘带, 镶金边, 翻涌, 优雅). Run on the same 3 seeds as the other styles, 12 s, expansion off. Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T13
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test v2 · Game-engine realism (S3)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "这是一段次世代3A游戏的实时过场动画，物理渲染材质，画面极其锐利干净，无颗粒，阴影边缘清晰，略偏冷的高对比。清晨的山腰，一道古老的石阶沿悬崖向下，崖边斜伸着一棵老松，石缝里开着白色小野花，远处是云海和层层山峰，太阳刚升起，晨光在皮肤和石阶上形成锐利的高光，远处是轮廓清晰的云层。一个高个子年轻男子，头顶挽发髻，黑色长发披在背后，穿米白色宽袖长袍，系浅绿腰带，长袍有清晰的布料纹理和硬朗的高光，他站在石阶下方，背对镜头望着远处。一只白狐，个头到他膝盖，琥珀色眼睛，身后一大簇蓬松的尾巴，白狐的毛是一根根梳理过的发丝，尖端锐利。先是白狐从石阶上方轻快地跑下来，接着男子听见声音转过身，皮肤有次表面散射的通透感，露出微笑，然后白狐跑到他脚边停下，仰头看他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下，白狐停下时镜头也停下，一个连续镜头。风吹动他的长发和衣袖。整段画面始终是游戏引擎实时渲染的质感：锐利、干净、硬高光。声音：爪子踩石阶声，山风，远处鸟鸣；只有环境声，无对白。"   # v2, Hangzhou team review 2026-11-22; v1 in shots.yaml.bak-1122-styletest-v1
+  video_look: ""
+  review_note: "v2: medium stated first as the subject, style words woven into light/clouds/fabric/skin/fur, restated at the end; genre-magnet words cut (金簪, 飘带, 镶金边, 翻涌, 优雅). Run on the same 3 seeds as the other styles, 12 s, expansion off. Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T14
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test v2 · Painterly 3D animation (S4)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "这是一部风格化3D动画，像油画在动，天空、岩石和衣袍上都有粗大可见的笔刷笔触，阴影是成块的色块，边缘带手绘线条，动作一拍二，略带顿挫。清晨的山腰，一道古老的石阶沿悬崖向下，崖边斜伸着一棵老松，石缝里开着白色小野花，远处是云海和层层山峰，太阳刚升起，晨光是一笔一笔的暖橙色块，云海是厚涂的笔触团块。一个高个子年轻男子，头顶挽发髻，黑色长发披在背后，穿米白色宽袖长袍，系浅绿腰带，长袍的褶皱用几道笔触画出，他站在石阶下方，背对镜头望着远处。一只白狐，个头到他膝盖，琥珀色眼睛，身后一大簇蓬松的尾巴，白狐的毛画成几大簇笔触色块。先是白狐从石阶上方轻快地跑下来，接着男子听见声音转过身，人物比例略带夸张，露出微笑，然后白狐跑到他脚边停下，仰头看他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下，白狐停下时镜头也停下，一个连续镜头。风吹动他的长发和衣袖。整段画面始终是笔触可见的油画质感，动作一拍二。声音：爪子踩石阶声，山风，远处鸟鸣；只有环境声，无对白。"   # v2, Hangzhou team review 2026-11-22; v1 in shots.yaml.bak-1122-styletest-v1
+  video_look: ""
+  review_note: "v2: medium stated first as the subject, style words woven into light/clouds/fabric/skin/fur, restated at the end; genre-magnet words cut (金簪, 飘带, 镶金边, 翻涌, 优雅). Run on the same 3 seeds as the other styles, 12 s, expansion off. Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: T15
+  sequence: seq-01
+  time: [0, 10]
+  beat: "Style test v2 · 2D anime (S5)"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Style test: the fox runs down the mountain steps"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "The white fox runs down the mountain steps to the man"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "这是一部2D手绘日式动画，赛璐璐平涂，阴影只有一层硬边色阶，没有渐变，深色描边清晰，动作一拍二到一拍三，背景是手绘水彩。清晨的山腰，一道古老的石阶沿悬崖向下，崖边斜伸着一棵老松，石缝里开着白色小野花，远处是云海和层层山峰，太阳刚升起，晨光是一条平涂的亮色描边，云海是平面造型的白色团块。一个高个子年轻男子，头顶挽发髻，黑色长发披在背后，穿米白色宽袖长袍，系浅绿腰带，长袍是平涂的米白色，褶皱用线条画出，他站在石阶下方，背对镜头望着远处。一只白狐，个头到他膝盖，琥珀色眼睛，身后一大簇蓬松的尾巴，白狐的毛简化成几块大造型，轮廓是锯齿状的绒毛。先是白狐从石阶上方轻快地跑下来，接着男子听见声音转过身，露出微笑，然后白狐跑到他脚边停下，仰头看他，他弯下腰，最后他伸手轻轻摸了摸白狐的头。镜头在白狐身后跟着它沿石阶平稳向下，白狐停下时镜头也停下，一个连续镜头，白狐奔跑时有速度线。风吹动他的长发和衣袖。整段画面始终是2D赛璐璐动画：平涂、硬边阴影、深色描边。声音：爪子踩石阶声，山风，远处鸟鸣；只有环境声，无对白。"   # v2, Hangzhou team review 2026-11-22; v1 in shots.yaml.bak-1122-styletest-v1
+  video_look: ""
+  review_note: "v2: medium stated first as the subject, style words woven into light/clouds/fabric/skin/fur, restated at the end; genre-magnet words cut (金簪, 飘带, 镶金边, 翻涌, 优雅). Run on the same 3 seeds as the other styles, 12 s, expansion off. Doc: claude/eigen-fox-and-man-style-test.md"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null

@@ -1,0 +1,26 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  Y01zh:
+    status: motion_ready
+  Y01en:
+    status: motion_ready
+  Y02zh:
+    status: motion_ready
+  Y02en:
+    status: motion_ready
+  Y03zh:
+    status: motion_ready
+  Y03en:
+    status: motion_ready
+  Y04zh:
+    status: motion_ready
+  Y04en:
+    status: motion_ready
+  Y05zh:
+    status: motion_ready
+  Y05en:
+    status: motion_ready
+  Y06zh:
+    status: motion_ready
+  Y06en:
+    status: motion_ready

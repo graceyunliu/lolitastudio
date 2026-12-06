@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] 1990s hand-drawn cel anime style: slightly grainy film, soft pastel night colours, flat cel shading, gentle line wobble, neon reflections on wet ground. A wide shot of a steep stairway street in Chongqing on a rainy night, a small hotpot stall under a red awning, an elevated light-rail train gliding past between apartment blocks above. A young woman of twenty-five with a short black bob and an oversized green jacket sits alone at a little table with a bubbling red hotpot. [Shot 2] At 00:05.000, the camera cuts to a close-up of chopsticks lifting a slice from the boiling red broth, steam and chili floating. [Shot 3] At 00:09.000, the camera cuts to a close-up of the same young woman with the short black bob and green jacket taking a bite, her eyes going wide; she fans her mouth with one hand, cheeks red, then laughs. She turns and calls out (S1) in a bright, happy young woman's voice: <d>[Chinese] 老板，再来一盘毛肚！</d>\n\noverall_soundscape: Rain on an awning, hotpot bubbling, a train passing overhead, distant traffic, a stall owner shouting back.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

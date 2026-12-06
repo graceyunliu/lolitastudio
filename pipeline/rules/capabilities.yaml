@@ -1,0 +1,373 @@
+# Canonical Studio capability inventory. Python remains the executor.
+# Status distinguishes observed behavior from the target architecture.
+version: 2
+status_values: [implemented, partial, external, proposed]
+
+capabilities:
+  set_project_intent:
+    status: partial
+    phase: develop
+    unit: project
+    owner: producer
+    inputs: [idea, target_runtime, format, budget, rights_route]
+    knowledge_pack: project_intent
+    output: approved_project_intent
+    approval: grace
+    runners: [studio_intent_form, capability_task]
+    crossing: Studio stores intent but no seat task produces it
+    bypass: intent_decisions_live_in_chat
+
+  develop_source:
+    status: implemented
+    phase: develop
+    unit: project
+    owner: showrunner
+    inputs: [approved_project_intent, source_material]
+    knowledge_pack: source_development
+    output: source_brief
+    approval: grace
+    runners: [studio_capability_task]
+    crossing: Studio assigns, stages, reviews and applies the canonical source brief
+    bypass: manual_import_is_explicit_fallback
+
+  review_story:
+    status: partial
+    phase: develop
+    unit: project
+    owner: showrunner
+    inputs: [source_brief, story_draft]
+    knowledge_pack: story_review
+    output: story_review
+    approval: grace_resolves_open_questions
+    runners: [lgc_storycheck, capability_task]
+    crossing: Storycheck exists but is a bespoke flow
+    bypass: review_stays_in_chat
+
+  design_structure:
+    status: implemented
+    phase: plan
+    unit: episode
+    owner: showrunner
+    inputs: [approved_source_brief, story_review]
+    knowledge_pack: script_development
+    output: [story_beats, script_spec]
+    approval: grace
+    runners: [studio_capability_task]
+    crossing: Studio assigns and applies a validated structured script
+    bypass: manual_import_is_explicit_fallback
+
+  build_bibles:
+    status: implemented
+    phase: plan
+    unit: project
+    owner: production_designer
+    inputs: [script_spec, source_brief]
+    knowledge_pack: visual_development
+    output: [character_bibles, set_bible, project_look]
+    approval: grace
+    runners: [studio_capability_task, studio_bible_review]
+    crossing: Studio assigns visual development and applies canonical project, character and scene bibles
+    bypass: manual_import_is_explicit_fallback
+
+  plan_shots:
+    status: implemented
+    phase: plan
+    unit: episode
+    owner: [cinematographer, script_supervisor]
+    inputs: [script_spec, bibles, set_geography]
+    knowledge_pack: shot_planning
+    output: [shots_yaml, scenes_yaml, group_plan]
+    approval: grace
+    runners: [studio_capability_task]
+    crossing: Studio assigns, validates and applies shots and generation groups
+    bypass: manual_import_is_explicit_fallback
+
+  validate_blocking:
+    status: implemented
+    phase: plan
+    unit: shot_or_group
+    owner: script_supervisor
+    inputs: [shots_yaml, scenes_yaml, bibles]
+    knowledge_pack: blocking_review
+    output: blocking_report
+    approval: fix_or_waive
+    runners: [lgc_blocking]
+    crossing: Deterministic check exists
+    bypass: manual_flags_ok
+
+  plan_fight:
+    status: partial
+    phase: plan
+    unit: sequence
+    owner: [showrunner, cinematographer]
+    inputs: [story_beats, character_abilities, set_geography]
+    knowledge_pack: fight_planning
+    output: fight_beat_map
+    approval: grace
+    runners: [lgc_beatmap, capability_task]
+    crossing: Beat-map tooling exists but authorship is external
+    bypass: fight_map_written_in_chat
+
+  generate_stills:
+    status: implemented
+    phase: make
+    unit: still_batch
+    owner: production_designer
+    inputs: [shot_plan, bibles, approved_references]
+    knowledge_pack: stills_job
+    output: candidate_stills
+    approval: cost_confirmation
+    runners: [stills_codex_py, stillsjob_py, images_py]
+    crossing: Studio job routes exist
+    bypass: free_form_chatgpt_generation
+
+  generate_video:
+    status: implemented
+    phase: make
+    unit: group_or_shot
+    owner: seedance_engineer
+    inputs: [approved_prompt, approved_references, provider_settings]
+    knowledge_pack: group_prompt
+    output: candidate_take
+    approval: cost_window
+    runners: [videogen_py, lgc_video, lgc_group]
+    crossing: Studio submission and collection exist
+    bypass: provider_website
+
+  review_video:
+    status: implemented
+    phase: make
+    unit: take
+    owner: [script_supervisor, cinematographer]
+    inputs: [candidate_take, group_plan, bibles]
+    knowledge_pack: video_review
+    output: take_verdict
+    approval: grace_keeps_or_rejects
+    runners: [studio_specialist_review, studio_review]
+    crossing: Script Supervisor review is a durable approved artifact before Grace's keep/reject decision
+    bypass: grace_may_still_review_directly
+
+  demand_study:
+    status: implemented
+    phase: develop
+    unit: study
+    owner: research_strategist
+    inputs: [brief, bounded_sample]
+    knowledge_pack: demand_research
+    output: report_with_sample_id
+    approval: grace_approves_paid_collection
+    runners: [demand_workspace, demand_anthropic]
+    crossing: Studio validates saved evidence and report
+    bypass: off_topic_or_incomplete_sample
+
+  import_collector_snapshots:
+    status: proposed
+    phase: develop
+    unit: post
+    owner: research_strategist
+    inputs: [external_post_snapshots]
+    knowledge_pack: demand_research
+    output: anonymised_demand_sample
+    approval: none_free_import
+    runners: [studio_importer]
+    crossing: Not implemented
+    bypass: external_snapshots_retain_creator_identity
+
+  update_idea_slate:
+    status: partial
+    phase: develop
+    unit: idea
+    owner: creative_director
+    inputs: [demand_reports, idea_record]
+    knowledge_pack: idea_evaluation
+    output: idea_record_and_decision_log
+    approval: grace_greenlight
+    runners: [pipeline_ideas_yaml, external_idea_slate_skill]
+    crossing: Two stores exist; canonical store undecided
+    bypass: stores_can_drift
+
+  import_script_spec:
+    status: proposed
+    phase: plan
+    unit: episode
+    owner: showrunner
+    inputs: [locked_script_spec]
+    knowledge_pack: script_development
+    output: [source_brief, character_bibles, scenes, beat_map]
+    approval: grace_g3_lock
+    runners: [studio_importer]
+    crossing: Not implemented
+    bypass: prose_is_copied_between_chats
+
+  import_storyboard:
+    status: proposed
+    phase: plan
+    unit: episode
+    owner: [cinematographer, script_supervisor]
+    inputs: [validated_storyboard, provider_profile, budget]
+    knowledge_pack: storyboard_planning
+    output: [shots_yaml, proposed_groups_yaml]
+    approval: grace_previews_diff
+    runners: [studio_importer]
+    crossing: Not implemented
+    bypass: external_one_action_per_clip_can_override_group_strategy
+
+  write_group_prompt:
+    status: implemented
+    phase: make
+    unit: group
+    owner: seedance_engineer
+    inputs: [group_plan, character_bibles, project_look, model, prior_takes]
+    knowledge_pack_by_model:
+      seedance: group_prompt
+      seedance_fight: group_prompt_fight
+      eigen: eigen_prompt
+    output: authored_prompt_with_provenance_and_pack_hash
+    approval: cost_window_or_browser_import
+    runners: [studio_seat_task]
+    task_mode: durable_artifact
+    authorities: [read_project, read_knowledge_pack, write_staging]
+    artifact: authored_prompt
+    validators: [prompt_schema, knowledge_pack_digest, identity_lines, timing, model_limits]
+    crossing: Studio resolves and fingerprints the model-specific pack, stages one authored prompt, validates it and records approval provenance
+    bypass: legacy_projects_may_retain_external_prompts
+
+  direct_group_prompt:
+    status: implemented
+    phase: make
+    unit: group
+    owner: creative_director
+    inputs: [story_beats, project_look, group_plan]
+    knowledge_pack: prompt_direction
+    output: group_creative_direction
+    approval: grace
+    runners: [studio_seat_task]
+    task_mode: durable_artifact
+    authorities: [read_project, read_knowledge_pack, write_staging]
+    artifact: group_creative_direction
+    validators: [story_purpose_present, viewer_feeling_present]
+    crossing: Runs as a prerequisite when prompt direction is missing
+    bypass: seedance_engineer_infers_creative_direction
+
+  import_browser_take:
+    status: proposed
+    phase: make
+    unit: group_or_shot
+    owner: producer
+    inputs: [downloaded_clip, exact_prompt, references, provider, model, credits_used]
+    knowledge_pack: external_take_receipt
+    output: [job_row, take_row, generation_sidecar]
+    approval: recorded_grace_spend_approval
+    runners: [studio_importer]
+    crossing: Not implemented; current takes.csv import is manual
+    bypass: browser_generation_not_imported
+
+  still_review:
+    status: implemented
+    phase: make
+    unit: still
+    owner: script_supervisor
+    inputs: [stills, layout_guide, character_bibles]
+    knowledge_pack: still_review
+    output: verdict_file
+    approval: keep_required
+    runners: [stillscheck_py]
+    crossing: Studio task validates and saves the check
+    bypass: approval_in_external_chat
+
+  make_stills_chatgpt:
+    status: partial
+    phase: make
+    unit: still_batch
+    owner: production_designer
+    inputs: [stills_job, approved_references]
+    knowledge_pack: stills_job
+    output: inbox_stills
+    approval: grace_confirms_count_and_cost
+    runners: [stills_codex_py, stillsjob_py, paste_route]
+    crossing: Studio job route records output; free-form chat route does not
+    bypass: free_form_chatgpt_generation
+
+  write_edit_plan:
+    status: partial
+    phase: finish
+    unit: take
+    owner: editor
+    inputs: [take_frames, beat_map, project_direction]
+    knowledge_pack: edit_planning
+    output: approved_edit_plan
+    approval: grace_in_edit_plan
+    runners: [claude_chat, edit_plan_py]
+    task_mode: durable_artifact
+    authorities: [read_project, read_knowledge_pack, write_staging, inspect_media]
+    artifact: approved_edit_plan
+    crossing: Render checks plan provenance, named sources and approval
+    bypass: plan_can_be_authored_outside_studio
+
+  render_edit:
+    status: implemented
+    phase: finish
+    unit: cut
+    owner: editor
+    inputs: [edit_spec, approved_edit_plan]
+    knowledge_pack: edit_planning
+    output: render
+    approval: grace_in_edit_plan
+    runners: [lgc_render, montage_py, studio_cut_compile, autoedit_preview]
+    crossing: Shared knowledge gate runs before Studio and CLI renders
+    bypass: [capcut, chat_run_finish_pass]
+
+  edit_review:
+    status: implemented
+    phase: finish
+    unit: cut
+    owner: editor
+    inputs: [render, frame_strips, scorecard, timeline]
+    knowledge_pack: edit_review
+    output: review_round
+    approval: grace_keeps_or_undoes
+    runners: [edit_review_py]
+    crossing: Studio task stores the parsed review
+    bypass: external_finishing_after_review
+
+  finish_and_release:
+    status: implemented
+    phase: release
+    unit: cut
+    owner: [editor, copywriter]
+    inputs: [final_file, caption_pack]
+    knowledge_pack: release
+    output: release_record
+    approval: grace
+    runners: [studio_seat_task, studio_release]
+    crossing: Studio stages and approves the release package; Grace still performs posting and records evidence
+    bypass: external_post_is_unrecorded_until_imported
+
+  study_craft_reference:
+    status: external
+    phase: learn
+    unit: reference_batch
+    owner: creative_director
+    inputs: [post_or_recording]
+    knowledge_pack: craft_reference_study
+    output: [source_evidence, study_notes, learning_proposals]
+    approval: grace_for_canonical_rule_changes
+    runners: [claude_chrome_skill]
+    crossing: Evidence is gathered outside Studio
+    bypass: skill_currently_writes_kb_directly
+
+  promote_learning:
+    status: implemented
+    phase: learn
+    unit: rule
+    owner: asset_librarian
+    inputs: [take_evidence, feedback, reference_study]
+    knowledge_pack: learning_proposal
+    output: [lesson_change, kb_change, card_pointer]
+    approval: grace
+    runners: [studio_seat_task, studio_proposal]
+    task_mode: proposal
+    authorities: [read_project, read_knowledge_pack, write_staging]
+    artifact: learning_proposal
+    crossing: Studio stages evidence-backed learning proposals without silently editing canonical knowledge
+    bypass: canonical_promotion_requires_separate_approval

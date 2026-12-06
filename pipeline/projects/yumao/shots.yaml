@@ -1,0 +1,277 @@
+shots:
+- id: Y01zh
+  sequence: EP01
+  time:
+  - 0
+  - 14
+  beat: 'EP01 早朝 Morning court · 中文: 平身。'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A wide shot of the stone steps of a red-walled palace hall with yellow glazed roof tiles at dawn; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck sits alone at the top of the steps like a ruler. [Shot 2] At 00:05.000, the camera cuts to a medium shot from behind the same small white cat with amber eyes and the red cord with the tiny brass bell as a few small sparrows land on the lower steps in front of it and hop about. [Shot 3] At 00:10.000, the camera cuts to a static close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell, sitting very upright. The cat (S1) looks straight into the camera and says: <d>[Chinese] 平身。</d> Then it blinks slowly.
+
+
+    overall_soundscape: Quiet dawn air, sparrows fluttering and chirping, the small bell jingling once.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Talking palace cat pilot, episode 01. Three shots (cuts at 5 s and 10 s), one line in shot 3, voice as in V01 (no voice description). Seed 101. Check: same cat in all three shots, the line is right, the joke lands, no music.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: Y01en
+  sequence: EP01
+  time:
+  - 0
+  - 14
+  beat: 'EP01 早朝 Morning court · English: You may rise.'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A wide shot of the stone steps of a red-walled palace hall with yellow glazed roof tiles at dawn; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck sits alone at the top of the steps like a ruler. [Shot 2] At 00:05.000, the camera cuts to a medium shot from behind the same small white cat with amber eyes and the red cord with the tiny brass bell as a few small sparrows land on the lower steps in front of it and hop about. [Shot 3] At 00:10.000, the camera cuts to a static close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell, sitting very upright. The cat (S1) looks straight into the camera and says: <d>[English] You may rise.</d> Then it blinks slowly.
+
+
+    overall_soundscape: Quiet dawn air, sparrows fluttering and chirping, the small bell jingling once.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Talking palace cat pilot, episode 01. Three shots (cuts at 5 s and 10 s), one line in shot 3, voice as in V01 (no voice description). Seed 101. Check: same cat in all three shots, the line is right, the joke lands, no music.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: Y02zh
+  sequence: EP02
+  time:
+  - 0
+  - 14
+  beat: 'EP02 批奏折 Paperwork · 中文: 朕已阅。'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A medium shot of a scholar''s wooden desk by a window with an open paper scroll, a brush and a wet black inkstone; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck jumps up onto the desk. [Shot 2] At 00:05.000, the camera cuts to a close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell stepping in the inkstone and walking across the white paper, leaving a line of black paw prints. [Shot 3] At 00:10.000, the camera cuts to a static close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell sitting on the paper beside the paw prints, one paw still black with ink. The cat (S1) looks straight into the camera and says: <d>[Chinese] 朕已阅。</d> Then it blinks slowly.
+
+
+    overall_soundscape: A quiet study, soft paw steps on paper, the small bell jingling, a faint breeze at the window.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Talking palace cat pilot, episode 02. Three shots (cuts at 5 s and 10 s), one line in shot 3, voice as in V01 (no voice description). Seed 101. Check: same cat in all three shots, the line is right, the joke lands, no music.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: Y02en
+  sequence: EP02
+  time:
+  - 0
+  - 14
+  beat: 'EP02 批奏折 Paperwork · English: Reviewed. Approved.'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A medium shot of a scholar''s wooden desk by a window with an open paper scroll, a brush and a wet black inkstone; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck jumps up onto the desk. [Shot 2] At 00:05.000, the camera cuts to a close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell stepping in the inkstone and walking across the white paper, leaving a line of black paw prints. [Shot 3] At 00:10.000, the camera cuts to a static close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell sitting on the paper beside the paw prints, one paw still black with ink. The cat (S1) looks straight into the camera and says: <d>[English] Reviewed. Approved.</d> Then it blinks slowly.
+
+
+    overall_soundscape: A quiet study, soft paw steps on paper, the small bell jingling, a faint breeze at the window.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Talking palace cat pilot, episode 02. Three shots (cuts at 5 s and 10 s), one line in shot 3, voice as in V01 (no voice description). Seed 101. Check: same cat in all three shots, the line is right, the joke lands, no music.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: Y03zh
+  sequence: EP03
+  time:
+  - 0
+  - 14
+  beat: 'EP03 御膳 The fish · 中文: 不是我。'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A medium shot of a palace kitchen windowsill with a steamed fish on a blue-and-white plate; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck peers up over the edge of the sill, only its ears and eyes showing. [Shot 2] At 00:05.000, the camera cuts to a close-up of the white paw of the same small white cat with amber eyes and the red cord with the tiny brass bell slowly reaching toward the fish and hooking it off the plate. [Shot 3] At 00:10.000, the camera cuts to a static close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell sitting beside the empty plate with a few fish bones on it, licking its lips once. The cat (S1) looks straight into the camera and says: <d>[Chinese] 不是我。</d> Then it blinks slowly.
+
+
+    overall_soundscape: A quiet kitchen, a plate scraping softly, the small bell jingling once, distant chopping.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Talking palace cat pilot, episode 03. Three shots (cuts at 5 s and 10 s), one line in shot 3, voice as in V01 (no voice description). Seed 101. Check: same cat in all three shots, the line is right, the joke lands, no music.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: Y03en
+  sequence: EP03
+  time:
+  - 0
+  - 14
+  beat: 'EP03 御膳 The fish · English: It wasn''t me.'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A medium shot of a palace kitchen windowsill with a steamed fish on a blue-and-white plate; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck peers up over the edge of the sill, only its ears and eyes showing. [Shot 2] At 00:05.000, the camera cuts to a close-up of the white paw of the same small white cat with amber eyes and the red cord with the tiny brass bell slowly reaching toward the fish and hooking it off the plate. [Shot 3] At 00:10.000, the camera cuts to a static close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell sitting beside the empty plate with a few fish bones on it, licking its lips once. The cat (S1) looks straight into the camera and says: <d>[English] It wasn''t me.</d> Then it blinks slowly.
+
+
+    overall_soundscape: A quiet kitchen, a plate scraping softly, the small bell jingling once, distant chopping.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Talking palace cat pilot, episode 03. Three shots (cuts at 5 s and 10 s), one line in shot 3, voice as in V01 (no voice description). Seed 101. Check: same cat in all three shots, the line is right, the joke lands, no music.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: Y04zh
+  sequence: EP04
+  time:
+  - 0
+  - 14
+  beat: 'EP04 下雪 Snow day · 中文: 今日不上朝。'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A wide shot of a palace courtyard with red walls under fresh snow, snow still falling; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck steps out of a doorway and puts one front paw into the snow. [Shot 2] At 00:05.000, the camera cuts to a medium shot of the same small white cat with amber eyes and the red cord with the tiny brass bell lifting the paw, shaking the snow off it, and backing into the doorway. [Shot 3] At 00:10.000, the camera cuts to a static close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell curled on a silk cushion indoors beside a glowing paper lamp, snow visible through the lattice window behind. The cat (S1) looks straight into the camera and says: <d>[Chinese] 今日不上朝。</d> Then it blinks slowly.
+
+
+    overall_soundscape: Soft falling snow and wind, the small bell jingling, then a quiet warm room.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Talking palace cat pilot, episode 04. Three shots (cuts at 5 s and 10 s), one line in shot 3, voice as in V01 (no voice description). Seed 101. Check: same cat in all three shots, the line is right, the joke lands, no music.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: Y04en
+  sequence: EP04
+  time:
+  - 0
+  - 14
+  beat: 'EP04 下雪 Snow day · English: Court is cancelled today.'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A wide shot of a palace courtyard with red walls under fresh snow, snow still falling; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck steps out of a doorway and puts one front paw into the snow. [Shot 2] At 00:05.000, the camera cuts to a medium shot of the same small white cat with amber eyes and the red cord with the tiny brass bell lifting the paw, shaking the snow off it, and backing into the doorway. [Shot 3] At 00:10.000, the camera cuts to a static close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell curled on a silk cushion indoors beside a glowing paper lamp, snow visible through the lattice window behind. The cat (S1) looks straight into the camera and says: <d>[English] Court is cancelled today.</d> Then it blinks slowly.
+
+
+    overall_soundscape: Soft falling snow and wind, the small bell jingling, then a quiet warm room.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Talking palace cat pilot, episode 04. Three shots (cuts at 5 s and 10 s), one line in shot 3, voice as in V01 (no voice description). Seed 101. Check: same cat in all three shots, the line is right, the joke lands, no music.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: Y05zh
+  sequence: EP05
+  time:
+  - 0
+  - 14
+  beat: 'EP05 锦鲤 The koi · 中文: 放肆。'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A medium shot of a large blue-and-white porcelain fish bowl in a palace garden with one red koi swimming in it; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck stands with its front paws on the rim, staring down at the fish. [Shot 2] At 00:05.000, the camera cuts to a close-up of the red koi flicking its tail at the surface and splashing water up into the face of the same small white cat with amber eyes and the red cord with the tiny brass bell. [Shot 3] At 00:10.000, the camera cuts to a static close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell with a wet face and flattened ears, water dripping from its whiskers. The cat (S1) looks straight into the camera and says: <d>[Chinese] 放肆。</d> Then it blinks slowly.
+
+
+    overall_soundscape: Garden birds, water lapping in the bowl, one sharp splash, drips.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Talking palace cat pilot, episode 05. Three shots (cuts at 5 s and 10 s), one line in shot 3, voice as in V01 (no voice description). Seed 101. Check: same cat in all three shots, the line is right, the joke lands, no music.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: Y05en
+  sequence: EP05
+  time:
+  - 0
+  - 14
+  beat: 'EP05 锦鲤 The koi · English: How dare you.'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A medium shot of a large blue-and-white porcelain fish bowl in a palace garden with one red koi swimming in it; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck stands with its front paws on the rim, staring down at the fish. [Shot 2] At 00:05.000, the camera cuts to a close-up of the red koi flicking its tail at the surface and splashing water up into the face of the same small white cat with amber eyes and the red cord with the tiny brass bell. [Shot 3] At 00:10.000, the camera cuts to a static close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell with a wet face and flattened ears, water dripping from its whiskers. The cat (S1) looks straight into the camera and says: <d>[English] How dare you.</d> Then it blinks slowly.
+
+
+    overall_soundscape: Garden birds, water lapping in the bowl, one sharp splash, drips.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Talking palace cat pilot, episode 05. Three shots (cuts at 5 s and 10 s), one line in shot 3, voice as in V01 (no voice description). Seed 101. Check: same cat in all three shots, the line is right, the joke lands, no music.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: Y06zh
+  sequence: EP06
+  time:
+  - 0
+  - 14
+  beat: 'EP06 闭宫 Closing time · 中文: 终于清静了。'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A wide shot at dusk of two great red palace gates with brass studs slowly swinging shut, seen from inside the courtyard; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck sits small in the foreground, watching them close. [Shot 2] At 00:05.000, the camera cuts to a medium shot following from behind the same small white cat with amber eyes and the red cord with the tiny brass bell as it walks alone along the wide empty stone path between red walls, tail up. [Shot 3] At 00:10.000, the camera cuts to a static close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell sitting on the warm stone in the last golden light with the empty courtyard behind it. The cat (S1) looks straight into the camera and says: <d>[Chinese] 终于清静了。</d> Then it blinks slowly.
+
+
+    overall_soundscape: A heavy wooden gate closing with a deep thud, then wide evening quiet, soft paw steps, the small bell, one distant crow.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Talking palace cat pilot, episode 06. Three shots (cuts at 5 s and 10 s), one line in shot 3, voice as in V01 (no voice description). Seed 101. Check: same cat in all three shots, the line is right, the joke lands, no music.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: Y06en
+  sequence: EP06
+  time:
+  - 0
+  - 14
+  beat: 'EP06 闭宫 Closing time · English: Finally. Some peace.'
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A wide shot at dusk of two great red palace gates with brass studs slowly swinging shut, seen from inside the courtyard; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck sits small in the foreground, watching them close. [Shot 2] At 00:05.000, the camera cuts to a medium shot following from behind the same small white cat with amber eyes and the red cord with the tiny brass bell as it walks alone along the wide empty stone path between red walls, tail up. [Shot 3] At 00:10.000, the camera cuts to a static close-up of the same small white cat with amber eyes and the red cord with the tiny brass bell sitting on the warm stone in the last golden light with the empty courtyard behind it. The cat (S1) looks straight into the camera and says: <d>[English] Finally. Some peace.</d> Then it blinks slowly.
+
+
+    overall_soundscape: A heavy wooden gate closing with a deep thud, then wide evening quiet, soft paw steps, the small bell, one distant crow.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Talking palace cat pilot, episode 06. Three shots (cuts at 5 s and 10 s), one line in shot 3, voice as in V01 (no voice description). Seed 101. Check: same cat in all three shots, the line is right, the joke lands, no music.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []

@@ -1,0 +1,33 @@
+# Flaws found in this project's clips (auto-edit repair pass). Kept per clip, so every plan starts from them.
+# window: source seconds the viewer must not see. fix: trim | hide | bridge | regenerate. confirmed: false = look here.
+flaws:
+- clip: S04_v2_seedance_dreamina.mp4
+  shot: S04
+  flaw: drift
+  window:
+  - 13.1
+  - 15.1
+  fix: trim
+  words: 'the last 2 s of a long clip, where drift collects: check faces, costumes and positions after 13.1 s'
+  found_by: measure
+  confirmed: false
+- clip: S08b_v1_seedance_dreamina.mp4
+  shot: S08b
+  flaw: hidden_jump
+  window:
+  - 11.0
+  - 11.4
+  fix: hide
+  words: 'a sudden change at 11.2 s: the model may have cut inside the clip'
+  found_by: measure
+  confirmed: false
+- clip: S08b_v1_seedance_dreamina.mp4
+  shot: S08b
+  flaw: drift
+  window:
+  - 13.1
+  - 15.1
+  fix: trim
+  words: 'the last 2 s of a long clip, where drift collects: check faces, costumes and positions after 13.1 s'
+  found_by: measure
+  confirmed: false

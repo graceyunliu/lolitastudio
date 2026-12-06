@@ -1,0 +1,7 @@
+shots:
+  - {id: S01, beat: face-off, scene: courtyard, camera_setup: cam1, emotion: {nuba: calm, fengbo: amused}, transition_out: hard_cut,
+     blocking: {nuba: {start: A, facing: fengbo}, fengbo: {start: B, facing: nuba, elevation: 3}}}
+  - {id: S02, beat: she steps in, scene: courtyard, camera_setup: cam2, emotion: {nuba: focus}, transition_out: hard_cut,
+     blocking: {nuba: {start: A, end: C, facing: B}, fengbo: {start: B, facing: nuba, elevation: 3}}}
+  - {id: S03, beat: he dives, scene: courtyard, camera_setup: cam3, emotion: {fengbo: cruel}, transition_out: hard_cut,
+     blocking: {nuba: {start: C, facing: fengbo}, fengbo: {start: D, end: C, facing: nuba, elevation: 3}}}

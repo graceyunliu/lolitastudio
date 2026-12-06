@@ -1,0 +1,184 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  L01:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L01_v3_eigen_h3.mp4
+    cut:
+      trim_in: 0.0
+      trim_out: 9.5
+      fade_in: 1.5
+      note: 'Opening: 1 s of black, then L01. Wind and snow come in 1 s before the
+        picture; 1.5 s fade in. 01→02: Hard cut; the bell''s toll trails 1 s into
+        02.'
+  L02:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L02_v2_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 9.5
+      note: '02→03: Hard cut into the cat''s POV.'
+  L03:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L03_v1_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 6.5
+      note: '03→04: Hard cut, POV close-up to her back at medium.'
+  L04:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L04_v2_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 11.5
+      note: '04→05: Hard cut on the same axis into the lattice; scale L05 to about
+        105% so the lattices line up.'
+  L05:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L05_v3_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 7.0
+      transition: dissolve
+      transition_dur: 1.0
+      note: '05→06: Cross dissolve 1.0 s; birdsong leads by 1 s.'
+  L06:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L06_v2_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 11.5
+      note: '06→07: Hard cut, match on the falling petal. Out at about 11.5 s: nudge
+        to the frame where a petal falls toward the bottom; L07 in at 0.5 s.'
+  L07:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L07_v2_eigen_h3.mp4
+    cut:
+      trim_in: 0.5
+      trim_out: 7.0
+      transition: dissolve
+      transition_dur: 1.0
+      note: '07→08: Cross dissolve 1.0 s; cicadas lead by 1.5 s.'
+  L08:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L08_v1_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 9.5
+      note: '08→09: Hard cut from the cat to her.'
+  L09:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L09_v2_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 14.5
+      note: '09→10: Hard cut; rain leads by 1.5 s under the yard''s held still.'
+  L10:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L10_v2_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 7.0
+      transition: dissolve
+      transition_dur: 1.5
+      note: '10→11: Cross dissolve 1.5 s; the music begins to lift.'
+  L11:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L11_v2_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 9.5
+      note: '11→12: Hard cut; footsteps trail away into 12.'
+  L12:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L12_v2_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 11.5
+      note: '12→13: Hard cut, outside the gate to inside.'
+  L13:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L13_v2_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 9.5
+      note: '13→14: Hard cut, insert the lantern close-up.'
+  L14:
+    status: motion_ready
+    reviewed: '2026-11-23T06:19:55'
+    cut:
+      trim_in: 1.0
+      trim_out: 6.5
+      note: '14→15: Hard cut into her POV; the drum of the night watch.'
+  L15:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L15_v2_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 11.5
+      note: '15→16: Hard cut; the sound of the gate closing leads by 0.5 s.'
+  L16:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L16_v1_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 9.5
+      note: '16→17: Hard cut onto the rise; music silent 1 s after the thud, then
+        in with the rise.'
+  L17:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L17_v1_eigen_h3.mp4
+    cut:
+      trim_in: 2.5
+      transition: dissolve
+      transition_dur: 1.5
+      note: '17→18: Cross dissolve 1.5 s; scale L18 102–108% so the window lines up.'
+  L18:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L18_v1_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 11.5
+      note: '18→19: Hard cut in on the same axis.'
+  L19:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L19_v1_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 10.0
+      transition: dissolve
+      transition_dur: 1.5
+      note: '19→20: Cross dissolve 1.5 s; birdsong leads by 1 s.'
+  L20:
+    status: keeper
+    reviewed: '2026-11-23T06:19:55'
+    keeper_clip: L20_v2_eigen_h3.mp4
+    cut:
+      trim_in: 1.0
+      trim_out: 15.0
+      fade_out: 2.0
+      note: 'Ending: Start the fade 0.5 s after the bell; fade to black 2 s, the bell
+        rings on into the black.'
+  _cut:
+    final:
+      file: lenggong-main-compile-both-v1.mp4
+      method: both
+      locked: 2026-11-23T01:39
+    reviewed: '2026-11-23T01:39:38'

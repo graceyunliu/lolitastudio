@@ -1,0 +1,16 @@
+scenes:
+  - id: courtyard
+    cast: {nuba: 女魃, fengbo: 风伯}
+    line: [A, B]              # the 180-degree line runs between the two fighters' marks
+    marks:
+      A: [0, 0]               # 女魃 start
+      B: [6, 0]               # 风伯 start
+      C: [3, 1]               # center, where they clash
+      D: [9, 3]
+    props:
+      well: {at: [3, 4], r: 0.8}
+    cameras:
+      cam1: {at: [3, -12], facing: 90, lens: 24, height: 1.6}     # south side, wide two-shot
+      cam2: {at: [-1.2, -1.5], facing: 22, lens: 50, height: 1.6}    # south side, over her shoulder toward him
+      cam3: {at: [4, 6], facing: 250, lens: 50, height: 1.6}     # NORTH side: crosses the line
+shots:

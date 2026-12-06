@@ -1,0 +1,24 @@
+# Edit decision list. `lgc.py render <project>` builds the video from this file,
+# so every version is reproducible. Never edit by hand in an NLE without writing the op here.
+# v2 (Nov 26): first cinematic cut. Rules used: L065 (straight cuts by default, fade through white only at the
+# mist join, fade to black at the end), kb/craft/pov-and-seams.md (hide seams inside something passing the lens,
+# match the action), kb/craft/camera-moves.md (slow pushes and impact settles are done in the edit, not the prompt).
+edit:
+  version: 2
+  fps: 30
+  size: [1080, 1920]
+  guide_audio: null      # no local track; Grace adds the TikTok sound 为你而来 at posting
+  grade: {contrast: 1.04, saturation: 0.97, vignette: 0.45, grain: 5}   # one light grade over the whole cut so ten generations read as one film
+  fade_out_s: 1.0        # fade to black at the very end (L065)
+  captions: []   # caption removed by Grace Nov 26
+  ops:
+    - {clip: S01_v2_kling4.mp4, in: 0.0, out: 3.2, zoom: [1.0, 1.07], transition: cut, reason: "slow breathing push on her listening; she looks right, the pines sit right in S02 (eyeline match)"}
+    - {clip: S02_v1_kling4.mp4, in: 0.0, out: 3.2, zoom: [1.0, 1.12], transition: cut, reason: "slow push toward the hunters; the clip is a hold, the push is done here (plan beat 2)"}
+    - {clip: S03_v1_kling4.mp4, in: 0.0, out: 2.5, zoom: [1.0, 1.04], transition: cut, reason: "Grace trimmed to 2.5 s in Studio; cut on her first stride toward frame right"}
+    - {clip: S04_v1_kling4.mp4, in: 0.0, out: 4.0, transition: cut, reason: "she runs into the mist and becomes the fox; ends mid-stride heading right"}
+    - {clip: S05_v2_kling4.mp4, in: 0.0, out: 1.2, transition: cut, reason: "the arrow leaves frame left and the bow settles; cut as it exits so S06 can take it from the right"}
+    - {clip: S06_v3_kling4.mp4, in: 0.4, out: 2.7, transition: cut, reason: "arrow enters from frame right, she blocks it; hard cut on the flash peak"}
+    - {clip: S07_v1_kling4.mp4, in: 0.15, out: 1.7, zoom: [1.07, 1.0], transition: cut, reason: "lands inside the flash; small impact settle (1.07 to 1.0), the one place something actually hits"}
+    - {clip: S08_v1_kling4.mp4, in: 0.0, out: null, transition: cut, reason: "his lunge right meets her fall left; its last frame is S09's first frame, so the S08 to S09 join is invisible"}
+    - {clip: S09_v1_kling4.mp4, in: 0.1, out: 6.6, zoom: [1.0, 1.06], transition: fadewhite, transition_s: 0.7, reason: "the long hold: mist lifts, she opens her eyes on him; slow push; fade through white into the aerial (both sides misty, size jumps)"}
+    - {clip: S10_v1_kling4.mp4, in: 0.0, out: null, transition: cut, reason: "aerial pull up, the two small; fade to black comes from fade_out_s"}

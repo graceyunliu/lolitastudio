@@ -1,0 +1,8 @@
+date,shot,type,tool,model,prompt_ref,cost_usd,credits,keeper,failure_reasons,file,version
+2026-11-11,clip01,video,?,?,,,,yes,,01.mp4
+2026-11-11,clip02,video,?,?,,,,yes,"too short (1 s); slowed 2x then 4x in edit",02.mp4
+2026-11-11,clip03,video,?,?,,,,yes,"wrong camera direction (pullback); reversed and cropped",03.mp4
+2026-11-11,clip04,video,?,?,,,,yes,,04.mp4
+2026-11-11,clip05,video,?,?,,,,yes,,05.mp4
+2026-11-11,clip06,video,?,?,,,,yes,,06.mp4
+2026-11-11,clip07,video,?,?,,,,yes,"needed motion interpolation",07.mp4

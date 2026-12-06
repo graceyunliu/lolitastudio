@@ -1,0 +1,28 @@
+{
+ "shot": "S04",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "4a22ce09c9994ef8b4ca215a5071b288",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S04_start_gpt1.png",
+ "end": "S04_end_gpt1.png",
+ "prompt": "The camera tracks sideways with her toward frame right, matching her pace. She runs across the stone toward frame right; mid-stride silver-white mist swirls up from her hem and wraps her whole body, and she bursts out of the mist as the white nine-tailed fox, running low toward frame right with her nine tails streaming back toward frame left. The gold river and the far bank stay soft behind her. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: running steps, a whoosh of mist. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 4,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.571,
+ "sig": "|S04|kling4|atlas|S04_start_gpt1.png|S04_end_gpt1.png|4|720p|1|464798798f",
+ "submitted": "2026-11-26T22:06:42",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "The camera tracks sideways with her toward frame right, matching her pace. She runs across the stone toward frame right; mid-stride silver-white mist swirls up from her hem and wraps her whole body, and she bursts out of the mist as the white nine-tailed fox, running low toward frame right with her nine tails streaming back toward frame left. The gold river and the far bank stay soft behind her. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: running steps, a whoosh of mist. No background music, no score, no instruments: only the sounds of what is on screen.",
+  "duration": 4,
+  "resolution": "720p"
+ },
+ "file": "S04_v1_kling4.mp4",
+ "last_frame": "S04_v1_kling4_last.png",
+ "finished": "2026-11-26T22:11:14"
+}

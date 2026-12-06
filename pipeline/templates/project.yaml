@@ -1,0 +1,52 @@
+# lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
+project:
+  id: __ID__
+  title: __TITLE__
+  shelf: production             # production | inventory | parked (Projects menu; Done is worked out from the files)
+  format: music_video            # music_video | narrative_short | pov_short | explainer
+  modules: [music_video, historical, character_continuity]
+  platform: tiktok
+  aspect_ratio: "9:16"
+  resolution: [1080, 1920]
+  target_seconds: __TARGET__
+  budget_cap_usd: __BUDGET__
+  style: null                    # a folder in kb/craft/styles/, e.g. stylized-cinematic-mythic-realism
+  universe: null                 # shared world across projects, e.g. shanhaijing (九尾狐, 九万字)
+  video_model: __VIDEO_MODEL__   # every shot's video model unless a shot sets model (with model_by); from rules/models.yaml current_video at creation
+  still_model: __STILL_MODEL__   # stills via API (rules/models.yaml images): openai_flare is written at creation only when OPENAI_API_KEY is in .env
+  media_root: __MEDIA__          # where stills, clips and renders live (absolute or relative to this file)
+  created: __DATE__
+
+song:                            # music_video module only
+  title: ""
+  artist: ""
+  recording: ""                  # exact version used on the platform
+  rights_route: tiktok_official_sound   # tiktok_official_sound | licensed | cover | original
+  section_in: null               # seconds into the recording
+  section_out: null
+  guide_audio: null              # local temp guide track for editing only; never published
+
+# Eight phases (spec section 3.1). Each gate: open | done | waived (add a reason).
+gates:
+  intent: open        # audience, duration, budget, rights route
+  source: open        # song brief, lyric map, history vs legend, references
+  structure: open     # treatment chosen, beat map, hook, ending
+  continuity: open    # character, set and prop masters approved
+  plan: open          # shot ledger locked, joins planned, budget estimated
+  produce: open       # all keeper stills and clips logged
+  edit: open          # picture lock from edit.yaml, QC passed
+  release: open       # exported, posted, caption, disclosure
+  learn: open         # results logged, lessons promoted
+
+open_questions: []     # anything Grace must decide; blocks the next phase while not empty
+
+masters: []            # - {id: yuji, kind: character|set|prop, file: masters/yuji.png, approved: false}
+
+sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
+  - id: seq-01
+    shots: []
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+
+notes: ""

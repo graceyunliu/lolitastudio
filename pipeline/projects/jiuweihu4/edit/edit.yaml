@@ -1,0 +1,61 @@
+# Studio's edit file (auto-edit, Nov 30 2026). The Cut tab, compile, lgc.py render and tools/montage.py render from it
+# (bin/edit_engine.py). Hand-editable; keys in bin/edit_engine.py. source says where this cut came from.
+base: montage
+source: {kind: montage, file: montage-v12.yaml, version: 12, migrated: '2026-11-30'}
+version: 12
+bpm: 136
+size: [1080, 1920]
+fps: 30
+grade: {contrast: 1.05, saturation: 1.0, vignette: 1, grain: 4}
+fade_out_s: 1.0
+audio: source/song-ref-tiktok-24s.wav
+audio_offset: 0
+segments:
+- clip: S01_v1_seedance_dreamina.mp4
+  pieces:
+  - [1.8, 4.517, 1.0]
+  zoom: [1.0, 1.04]
+  note: 'lotus path: open on the story (no hook), slow push'
+- clip: S02_v1_seedance_dreamina.mp4
+  pieces:
+  - [0.0, 0.5, 1.0]
+  - [3.65, 7.562, 1.0]
+  step_print: {at: 2.81, dur: 0.7, fps: 8, smear: 6}
+  note: 'her dance: lotus, cut into her dancing (repair), step print on the landing, ends on her face'
+- clip: S03_v1_seedance_dreamina.mp4
+  pieces:
+  - [0.4, 2.606, 1.0]
+  xfade_in: 0.86
+  xfade_type: fade
+  note: 'shape dissolve: her red dress into the two walking, 2 beats'
+- clip: S05_v1_seedance_dreamina.mp4
+  pieces:
+  - [1.0, 2.788, 1.0]
+  note: cliff rise, pine across the lens; cut on the beat
+- clip: S05_v2_seedance_dreamina.mp4
+  pieces:
+  - [7.4, 9.165, 1.0]
+  note: cloud sea, approach to the two; match cut into the ring
+- clip: S06_v1_seedance_dreamina.mp4
+  pieces:
+  - [5.0, 5.5, 1.0]
+  - [5.5, 7.1, 1.0]
+  - [7.1, 7.518, 1.0]
+  freeze: {at: 2.1, dur: 0.547}
+  punch: {at: 2.6470000000000002, amount: 0.12, tau: 0.25}
+  shake: {amp: 10, start: 2.6470000000000002, end: 3.1470000000000002}
+  note: 'summon: wings rise, freeze, release on beat 33'
+- clip: S07_v1_seedance_dreamina.mp4
+  pieces:
+  - [0.4, 4.0, 1.0]
+  - [4.0, 7.25, 1.25]
+  flash_in: 0.12
+  light_wipe_out: 1.324
+  note: 'the ride on the loudest stretch (15 to 21 s): glide, roll, dive'
+- clip: S09_v1_seedance_dreamina.mp4
+  pieces:
+  - [1.0, 7.45, 1.6]
+  xfade_in: 1.324
+  xfade_type: fade
+  light_wipe_in: 0.8
+  note: light leak into 扶桑 over 3 beats; crane down to the two; fade

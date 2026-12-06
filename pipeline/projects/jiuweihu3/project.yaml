@@ -1,0 +1,58 @@
+# lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
+project:
+  id: jiuweihu3
+  title: "九尾狐 III: the arrow (为你而来 part 3)"     # quoted: the colon broke YAML parsing (fixed 2026-11-26)
+  format: music_video            # music_video | narrative_short | pov_short | explainer
+  modules: [music_video, historical, character_continuity]
+  platform: tiktok
+  aspect_ratio: "9:16"
+  resolution: [1080, 1920]
+  target_seconds: 30
+  budget_cap_usd: 10.0
+  style: stylized-cinematic-mythic-realism   # same as jiuweihu2; suffix text in prompts.yaml
+  universe: shanhaijing
+  media_root: media          # where stills, clips and renders live (absolute or relative to this file)
+  created: 2026-11-26
+  video_model: kling4   # Grace, Nov 26 22:15: use Kling 4 on Atlas for part 3 while Dreamina is being fixed; production can't stop. Was seedance_dreamina. Kling gets the start frame only (no masters).
+  seed: "九尾狐 II (jiuweihu2), part 3 of 为你而来"
+
+song:                            # music_video module only
+  title: "为你而来"               # same TikTok sound as parts 1 and 2; Grace adds it in TikTok when posting, no local file
+  artist: ""
+  recording: ""                  # exact version used on the platform
+  rights_route: tiktok_official_sound   # tiktok_official_sound | licensed | cover | original
+  section_in: null               # seconds into the recording
+  section_out: null
+  guide_audio: null              # local temp guide track for editing only; never published
+
+# Eight phases (spec section 3.1). Each gate: open | done | waived (add a reason).
+gates:
+  intent: open        # audience, duration, budget, rights route
+  source: open        # song brief, lyric map, history vs legend, references
+  structure: open     # treatment chosen, beat map, hook, ending
+  continuity: open    # character, set and prop masters approved
+  plan: open          # shot ledger locked, joins planned, budget estimated
+  produce: open       # all keeper stills and clips logged
+  edit: open          # picture lock from edit.yaml, QC passed
+  release: done      # set in Studio 2026-11-26 | was: exported, posted, caption, disclosure
+  learn: open         # results logged, lessons promoted
+
+open_questions: []    # anything Grace must decide; blocks the next phase while not empty
+answered_questions:    # moved by the chair, Nov 26 20:30, from Grace's standing answer for this series
+  - "Song section / peak: Grace (Nov 23, for the 九尾狐 series): the music is the TikTok sound 为你而来; she adds it in TikTok at posting and keeps the same song for the series. No section is picked here; shots stay on the 30 s grid and she places the sound when posting."
+masters:               # Grace's official masters (turnarounds); official masters win over older notes
+  - {id: girl, kind: character, file: masters/girl-turnaround-16x9.png, approved: true}
+  - {id: fox, kind: character, file: masters/fox-turnaround-16x9.png, approved: true}
+  - {id: man, kind: character, file: masters/man-upper-body-turnaround-16x9.png, approved: true}
+  - {id: man_full, kind: character, file: masters/man-full-body-turnaround-16x9.png, approved: true}
+  - {id: riverbank, kind: set, file: masters/location-riverbank-ref.png, approved: true}
+  - {id: couple, kind: character, file: masters/couple-scale-master-9x16.png, approved: true}   # Grace approved in ChatGPT Nov 26; relative height when both humans share a frame
+
+sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
+  - id: seq-01
+    shots: [S01, S02, S03, S04, S05, S06, S07, S08, S09, S10]
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+
+notes: "Created 2026-11-26 from jiuweihu2/source/part3; S01_start_gpt1.png is ChatGPT's P3-01. Plan: source/jiuweihu3-arrow-plan.md (locked 10-beat sheet, joins, 13 stills); ChatGPT kit: source/jiuweihu3-chatgpt-kit-v3.md (2026-11-26, rebuilt from the blocking; old kit superseded, in _to_delete/jiuweihu3-cardfix-2026-11-26/; check: structure/card-check-2026-11-26.md; sun fixed at bearing 95 in scenes.yaml). Pending Grace (from the plan): Seedance 2.0 Pro as the test model for action beats S04 to S08, and the $10 cap with a review at $5. Blocking: one scene (river_bend) holds locations A, B and C so the 180-degree line him-hunters is checked across every shot. S02 is wide by design, so the hunters' first appearance is about 19 m away (L011 flag): they are faceless silhouettes with no identity to read."

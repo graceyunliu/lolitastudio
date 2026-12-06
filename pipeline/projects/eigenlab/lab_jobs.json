@@ -1,0 +1,722 @@
+[
+ {
+  "shot": "E1a1",
+  "id": "470a8ab9258b2e97231bc3a6",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "手绘 2D 动画，柔和水彩质感，温柔线条，暮色青蓝映暖黄灯光。黄昏，宋代的平江城。城墙上开着一道黑洞洞的水城门，运河从门洞穿进城里，在前方向左弯过去。河边有的人家是白墙，有的是木板门面的小店，石阶伸进水里，有人蹲着洗菜，竹竿上晾着蓝印花布，茶楼的木头水阁探到河面上，暖黄的灯光从门板缝里透出来。河道尽头水面变宽，一座细高的砖木佛塔立在晚霞里。一只黑色的燕子贴着水面飞在镜头前方，除了燕子，画面里没有别的动物。先是镜头贴着水面追着燕子向前冲，钻过黑洞洞的水城门，门洞的阴影从头顶一闪而过，接着顺着河道向左侧身转弯，晾着的蓝布和水阁的栏杆擦着镜头向后飞走，最后燕子向上飞起，镜头跟着拉起，越过屋檐。背后跟拍燕子，从贴近水面的低处开始，和燕子一样快，最后减速停稳在屋檐上方，佛塔在画面右边三分之一，河道从左下方弯向远处，一个连续镜头，中间没有剪辑。停稳后只有水面的灯影还在轻轻动。声音：掠过的风声，流水声，燕子的一声鸣叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 全程没有背景音乐，没有配乐，没有任何乐器声，只有画面里发生的声音。",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 1744881140
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1a2",
+  "id": "a2cc41fe704a538440d427a6",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "手绘 2D 动画，柔和水彩质感，温柔线条，暮色青蓝映暖黄灯光。黄昏，宋代的平江城。城墙上开着一道黑洞洞的水城门，运河从门洞穿进城里，在前方向左弯过去。河边有的人家是白墙，有的是木板门面的小店，石阶伸进水里，有人蹲着洗菜，竹竿上晾着蓝印花布，茶楼的木头水阁探到河面上，暖黄的灯光从门板缝里透出来。河道尽头水面变宽，一座细高的砖木佛塔立在晚霞里。一只黑色的燕子贴着水面飞在镜头前方，除了燕子，画面里没有别的动物。先是镜头贴着水面追着燕子向前冲，钻过黑洞洞的水城门，门洞的阴影从头顶一闪而过，接着顺着河道向左侧身转弯，晾着的蓝布和水阁的栏杆擦着镜头向后飞走，最后燕子向上飞起，镜头跟着拉起，越过屋檐。背后跟拍燕子，从贴近水面的低处开始，和燕子一样快，最后减速停稳在屋檐上方，佛塔在画面右边三分之一，河道从左下方弯向远处，一个连续镜头，中间没有剪辑。停稳后只有水面的灯影还在轻轻动。声音：掠过的风声，流水声，燕子的一声鸣叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 全程没有背景音乐，没有配乐，没有任何乐器声，只有画面里发生的声音。",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 11
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1a3",
+  "id": "0291481323f37fa553ec427f",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "手绘 2D 动画，柔和水彩质感，温柔线条，暮色青蓝映暖黄灯光。黄昏，宋代的平江城。城墙上开着一道黑洞洞的水城门，运河从门洞穿进城里，在前方向左弯过去。河边有的人家是白墙，有的是木板门面的小店，石阶伸进水里，有人蹲着洗菜，竹竿上晾着蓝印花布，茶楼的木头水阁探到河面上，暖黄的灯光从门板缝里透出来。河道尽头水面变宽，一座细高的砖木佛塔立在晚霞里。一只黑色的燕子贴着水面飞在镜头前方，除了燕子，画面里没有别的动物。先是镜头贴着水面追着燕子向前冲，钻过黑洞洞的水城门，门洞的阴影从头顶一闪而过，接着顺着河道向左侧身转弯，晾着的蓝布和水阁的栏杆擦着镜头向后飞走，最后燕子向上飞起，镜头跟着拉起，越过屋檐。背后跟拍燕子，从贴近水面的低处开始，和燕子一样快，最后减速停稳在屋檐上方，佛塔在画面右边三分之一，河道从左下方弯向远处，一个连续镜头，中间没有剪辑。停稳后只有水面的灯影还在轻轻动。声音：掠过的风声，流水声，燕子的一声鸣叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 全程没有背景音乐，没有配乐，没有任何乐器声，只有画面里发生的声音。",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 2026
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1a4",
+  "id": "6b6caa8480c97ebfc9e04639",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "手绘 2D 动画，柔和水彩质感，温柔线条，暮色青蓝映暖黄灯光。黄昏，宋代的平江城。城墙上开着一道黑洞洞的水城门，运河从门洞穿进城里，在前方向左弯过去。河边有的人家是白墙，有的是木板门面的小店，石阶伸进水里，有人蹲着洗菜，竹竿上晾着蓝印花布，茶楼的木头水阁探到河面上，暖黄的灯光从门板缝里透出来。河道尽头水面变宽，一座细高的砖木佛塔立在晚霞里。一只黑色的燕子贴着水面飞在镜头前方，除了燕子，画面里没有别的动物。先是镜头贴着水面追着燕子向前冲，钻过黑洞洞的水城门，门洞的阴影从头顶一闪而过，接着顺着河道向左侧身转弯，晾着的蓝布和水阁的栏杆擦着镜头向后飞走，最后燕子向上飞起，镜头跟着拉起，越过屋檐。背后跟拍燕子，从贴近水面的低处开始，和燕子一样快，最后减速停稳在屋檐上方，佛塔在画面右边三分之一，河道从左下方弯向远处，一个连续镜头，中间没有剪辑。停稳后只有水面的灯影还在轻轻动。声音：掠过的风声，流水声，燕子的一声鸣叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 全程没有背景音乐，没有配乐，没有任何乐器声，只有画面里发生的声音。",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 777777
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1b1",
+  "id": "c5c92a004c862226e90d5d26",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines; dusk blue light with warm yellow lamplight. One continuous low tracking shot at water level in a Southern Song canal town. A tiny black swallow skims the water in the lower third of the frame, just ahead of the camera. The camera tracks the swallow at fast speed straight into a dark stone water gate in the city wall; the shadow of the arch flashes overhead and the frame goes briefly dark. The camera emerges into the canal as it bends left. One whitewashed house stands beside one timber shopfront with board shutters, and stone steps lead down into the water. A strip of indigo-dyed cloth on a bamboo pole and the wooden railing of a teahouse water pavilion sweep past very close to the lens. Everything farther away fades into thin mist. Toward the end the swallow rises out of frame and the camera pedestals up with large amplitude at slow speed over the grey tiled eaves, then holds a static shot from high above: a slender brick-and-timber pagoda stands in the right third against the sunset, and the canal curves from the lower left into the distance. Only the lamplight reflections on the water keep moving. No other animals appear.\n\noverall_soundscape: Rushing air and lapping water, a hollow echo inside the water gate, a single chirp from the swallow, then quiet evening water.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 1744881140
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1b2",
+  "id": "6784a7200873b8b91c758581",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines; dusk blue light with warm yellow lamplight. One continuous low tracking shot at water level in a Southern Song canal town. A tiny black swallow skims the water in the lower third of the frame, just ahead of the camera. The camera tracks the swallow at fast speed straight into a dark stone water gate in the city wall; the shadow of the arch flashes overhead and the frame goes briefly dark. The camera emerges into the canal as it bends left. One whitewashed house stands beside one timber shopfront with board shutters, and stone steps lead down into the water. A strip of indigo-dyed cloth on a bamboo pole and the wooden railing of a teahouse water pavilion sweep past very close to the lens. Everything farther away fades into thin mist. Toward the end the swallow rises out of frame and the camera pedestals up with large amplitude at slow speed over the grey tiled eaves, then holds a static shot from high above: a slender brick-and-timber pagoda stands in the right third against the sunset, and the canal curves from the lower left into the distance. Only the lamplight reflections on the water keep moving. No other animals appear.\n\noverall_soundscape: Rushing air and lapping water, a hollow echo inside the water gate, a single chirp from the swallow, then quiet evening water.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 11
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1b3",
+  "id": "629caa4df95e4a0bb335825d",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines; dusk blue light with warm yellow lamplight. One continuous low tracking shot at water level in a Southern Song canal town. A tiny black swallow skims the water in the lower third of the frame, just ahead of the camera. The camera tracks the swallow at fast speed straight into a dark stone water gate in the city wall; the shadow of the arch flashes overhead and the frame goes briefly dark. The camera emerges into the canal as it bends left. One whitewashed house stands beside one timber shopfront with board shutters, and stone steps lead down into the water. A strip of indigo-dyed cloth on a bamboo pole and the wooden railing of a teahouse water pavilion sweep past very close to the lens. Everything farther away fades into thin mist. Toward the end the swallow rises out of frame and the camera pedestals up with large amplitude at slow speed over the grey tiled eaves, then holds a static shot from high above: a slender brick-and-timber pagoda stands in the right third against the sunset, and the canal curves from the lower left into the distance. Only the lamplight reflections on the water keep moving. No other animals appear.\n\noverall_soundscape: Rushing air and lapping water, a hollow echo inside the water gate, a single chirp from the swallow, then quiet evening water.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 2026
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1b4",
+  "id": "b91bb44158bc329ec690c0c5",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines; dusk blue light with warm yellow lamplight. One continuous low tracking shot at water level in a Southern Song canal town. A tiny black swallow skims the water in the lower third of the frame, just ahead of the camera. The camera tracks the swallow at fast speed straight into a dark stone water gate in the city wall; the shadow of the arch flashes overhead and the frame goes briefly dark. The camera emerges into the canal as it bends left. One whitewashed house stands beside one timber shopfront with board shutters, and stone steps lead down into the water. A strip of indigo-dyed cloth on a bamboo pole and the wooden railing of a teahouse water pavilion sweep past very close to the lens. Everything farther away fades into thin mist. Toward the end the swallow rises out of frame and the camera pedestals up with large amplitude at slow speed over the grey tiled eaves, then holds a static shot from high above: a slender brick-and-timber pagoda stands in the right third against the sunset, and the canal curves from the lower left into the distance. Only the lamplight reflections on the water keep moving. No other animals appear.\n\noverall_soundscape: Rushing air and lapping water, a hollow echo inside the water gate, a single chirp from the swallow, then quiet evening water.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 777777
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1c1",
+  "id": "b1f812bb4bfaffad342f72eb",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 手绘 2D 动画，柔和水彩质感，温柔的墨线；暮色青蓝映暖黄灯光。南宋江南水城里，一个贴着水面的连续低机位跟拍镜头。一只小小的黑色燕子贴着水面，飞在画面下三分之一、镜头前方不远处。镜头快速跟着燕子冲进城墙上一道黑暗的石砌水城门，拱洞的阴影从头顶一闪而过，画面短暂变暗。镜头冲出门洞，河道在前方向左弯去。一栋白墙人家挨着一间装着木板门的木头店面，石阶伸进水里。竹竿上晾着的一条蓝印花布和茶楼水阁的木栏杆从镜头近处飞快掠过。更远的一切都隐在薄雾里。接近结尾时燕子向上飞出画面，镜头大幅度、慢速地垂直升起，越过灰瓦屋檐，然后在高处保持静止：一座细高的砖木佛塔立在画面右边三分之一的晚霞里，河道从左下方弯向远处。只有水面上的灯影还在轻轻动。画面里没有其他动物。\n\noverall_soundscape: Rushing air and lapping water, a hollow echo inside the water gate, a single chirp from the swallow, then quiet evening water.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 1744881140
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1c2",
+  "id": "c8be926c7a4387bbbd4963f5",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 手绘 2D 动画，柔和水彩质感，温柔的墨线；暮色青蓝映暖黄灯光。南宋江南水城里，一个贴着水面的连续低机位跟拍镜头。一只小小的黑色燕子贴着水面，飞在画面下三分之一、镜头前方不远处。镜头快速跟着燕子冲进城墙上一道黑暗的石砌水城门，拱洞的阴影从头顶一闪而过，画面短暂变暗。镜头冲出门洞，河道在前方向左弯去。一栋白墙人家挨着一间装着木板门的木头店面，石阶伸进水里。竹竿上晾着的一条蓝印花布和茶楼水阁的木栏杆从镜头近处飞快掠过。更远的一切都隐在薄雾里。接近结尾时燕子向上飞出画面，镜头大幅度、慢速地垂直升起，越过灰瓦屋檐，然后在高处保持静止：一座细高的砖木佛塔立在画面右边三分之一的晚霞里，河道从左下方弯向远处。只有水面上的灯影还在轻轻动。画面里没有其他动物。\n\noverall_soundscape: Rushing air and lapping water, a hollow echo inside the water gate, a single chirp from the swallow, then quiet evening water.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 11
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1c3",
+  "id": "54ba92bb48af9fff99e2d934",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 手绘 2D 动画，柔和水彩质感，温柔的墨线；暮色青蓝映暖黄灯光。南宋江南水城里，一个贴着水面的连续低机位跟拍镜头。一只小小的黑色燕子贴着水面，飞在画面下三分之一、镜头前方不远处。镜头快速跟着燕子冲进城墙上一道黑暗的石砌水城门，拱洞的阴影从头顶一闪而过，画面短暂变暗。镜头冲出门洞，河道在前方向左弯去。一栋白墙人家挨着一间装着木板门的木头店面，石阶伸进水里。竹竿上晾着的一条蓝印花布和茶楼水阁的木栏杆从镜头近处飞快掠过。更远的一切都隐在薄雾里。接近结尾时燕子向上飞出画面，镜头大幅度、慢速地垂直升起，越过灰瓦屋檐，然后在高处保持静止：一座细高的砖木佛塔立在画面右边三分之一的晚霞里，河道从左下方弯向远处。只有水面上的灯影还在轻轻动。画面里没有其他动物。\n\noverall_soundscape: Rushing air and lapping water, a hollow echo inside the water gate, a single chirp from the swallow, then quiet evening water.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 2026
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1c4",
+  "id": "e8529054ce7b8feefe5fd4f2",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 手绘 2D 动画，柔和水彩质感，温柔的墨线；暮色青蓝映暖黄灯光。南宋江南水城里，一个贴着水面的连续低机位跟拍镜头。一只小小的黑色燕子贴着水面，飞在画面下三分之一、镜头前方不远处。镜头快速跟着燕子冲进城墙上一道黑暗的石砌水城门，拱洞的阴影从头顶一闪而过，画面短暂变暗。镜头冲出门洞，河道在前方向左弯去。一栋白墙人家挨着一间装着木板门的木头店面，石阶伸进水里。竹竿上晾着的一条蓝印花布和茶楼水阁的木栏杆从镜头近处飞快掠过。更远的一切都隐在薄雾里。接近结尾时燕子向上飞出画面，镜头大幅度、慢速地垂直升起，越过灰瓦屋檐，然后在高处保持静止：一座细高的砖木佛塔立在画面右边三分之一的晚霞里，河道从左下方弯向远处。只有水面上的灯影还在轻轻动。画面里没有其他动物。\n\noverall_soundscape: Rushing air and lapping water, a hollow echo inside the water gate, a single chirp from the swallow, then quiet evening water.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 777777
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1d1",
+  "id": "e0fbb9a7ad6cc4a32daabcb3",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": true,
+   "prompt": "手绘 2D 动画，柔和水彩质感，温柔线条，暮色青蓝映暖黄灯光。黄昏，宋代的平江城。城墙上开着一道黑洞洞的水城门，运河从门洞穿进城里，在前方向左弯过去。河边有的人家是白墙，有的是木板门面的小店，石阶伸进水里，有人蹲着洗菜，竹竿上晾着蓝印花布，茶楼的木头水阁探到河面上，暖黄的灯光从门板缝里透出来。河道尽头水面变宽，一座细高的砖木佛塔立在晚霞里。一只黑色的燕子贴着水面飞在镜头前方，除了燕子，画面里没有别的动物。先是镜头贴着水面追着燕子向前冲，钻过黑洞洞的水城门，门洞的阴影从头顶一闪而过，接着顺着河道向左侧身转弯，晾着的蓝布和水阁的栏杆擦着镜头向后飞走，最后燕子向上飞起，镜头跟着拉起，越过屋檐。背后跟拍燕子，从贴近水面的低处开始，和燕子一样快，最后减速停稳在屋檐上方，佛塔在画面右边三分之一，河道从左下方弯向远处，一个连续镜头，中间没有剪辑。停稳后只有水面的灯影还在轻轻动。声音：掠过的风声，流水声，燕子的一声鸣叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 全程没有背景音乐，没有配乐，没有任何乐器声，只有画面里发生的声音。",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 1744881140
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1d2",
+  "id": "62d95daa816656c3d1a3fdc9",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": true,
+   "prompt": "手绘 2D 动画，柔和水彩质感，温柔线条，暮色青蓝映暖黄灯光。黄昏，宋代的平江城。城墙上开着一道黑洞洞的水城门，运河从门洞穿进城里，在前方向左弯过去。河边有的人家是白墙，有的是木板门面的小店，石阶伸进水里，有人蹲着洗菜，竹竿上晾着蓝印花布，茶楼的木头水阁探到河面上，暖黄的灯光从门板缝里透出来。河道尽头水面变宽，一座细高的砖木佛塔立在晚霞里。一只黑色的燕子贴着水面飞在镜头前方，除了燕子，画面里没有别的动物。先是镜头贴着水面追着燕子向前冲，钻过黑洞洞的水城门，门洞的阴影从头顶一闪而过，接着顺着河道向左侧身转弯，晾着的蓝布和水阁的栏杆擦着镜头向后飞走，最后燕子向上飞起，镜头跟着拉起，越过屋檐。背后跟拍燕子，从贴近水面的低处开始，和燕子一样快，最后减速停稳在屋檐上方，佛塔在画面右边三分之一，河道从左下方弯向远处，一个连续镜头，中间没有剪辑。停稳后只有水面的灯影还在轻轻动。声音：掠过的风声，流水声，燕子的一声鸣叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 全程没有背景音乐，没有配乐，没有任何乐器声，只有画面里发生的声音。",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 11
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1d3",
+  "id": "fdc851deed5b4d6fd2dc0969",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": true,
+   "prompt": "手绘 2D 动画，柔和水彩质感，温柔线条，暮色青蓝映暖黄灯光。黄昏，宋代的平江城。城墙上开着一道黑洞洞的水城门，运河从门洞穿进城里，在前方向左弯过去。河边有的人家是白墙，有的是木板门面的小店，石阶伸进水里，有人蹲着洗菜，竹竿上晾着蓝印花布，茶楼的木头水阁探到河面上，暖黄的灯光从门板缝里透出来。河道尽头水面变宽，一座细高的砖木佛塔立在晚霞里。一只黑色的燕子贴着水面飞在镜头前方，除了燕子，画面里没有别的动物。先是镜头贴着水面追着燕子向前冲，钻过黑洞洞的水城门，门洞的阴影从头顶一闪而过，接着顺着河道向左侧身转弯，晾着的蓝布和水阁的栏杆擦着镜头向后飞走，最后燕子向上飞起，镜头跟着拉起，越过屋檐。背后跟拍燕子，从贴近水面的低处开始，和燕子一样快，最后减速停稳在屋檐上方，佛塔在画面右边三分之一，河道从左下方弯向远处，一个连续镜头，中间没有剪辑。停稳后只有水面的灯影还在轻轻动。声音：掠过的风声，流水声，燕子的一声鸣叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 全程没有背景音乐，没有配乐，没有任何乐器声，只有画面里发生的声音。",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 2026
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "E1d4",
+  "id": "17e59dacbbd5ecdbbc702722",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": true,
+   "prompt": "手绘 2D 动画，柔和水彩质感，温柔线条，暮色青蓝映暖黄灯光。黄昏，宋代的平江城。城墙上开着一道黑洞洞的水城门，运河从门洞穿进城里，在前方向左弯过去。河边有的人家是白墙，有的是木板门面的小店，石阶伸进水里，有人蹲着洗菜，竹竿上晾着蓝印花布，茶楼的木头水阁探到河面上，暖黄的灯光从门板缝里透出来。河道尽头水面变宽，一座细高的砖木佛塔立在晚霞里。一只黑色的燕子贴着水面飞在镜头前方，除了燕子，画面里没有别的动物。先是镜头贴着水面追着燕子向前冲，钻过黑洞洞的水城门，门洞的阴影从头顶一闪而过，接着顺着河道向左侧身转弯，晾着的蓝布和水阁的栏杆擦着镜头向后飞走，最后燕子向上飞起，镜头跟着拉起，越过屋檐。背后跟拍燕子，从贴近水面的低处开始，和燕子一样快，最后减速停稳在屋檐上方，佛塔在画面右边三分之一，河道从左下方弯向远处，一个连续镜头，中间没有剪辑。停稳后只有水面的灯影还在轻轻动。声音：掠过的风声，流水声，燕子的一声鸣叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 全程没有背景音乐，没有配乐，没有任何乐器声，只有画面里发生的声音。",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 777777
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C01",
+  "id": "34e0595dcfac5f41d0d6c158",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a dry, unhurried middle-aged woman's voice at low pitch (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind, one distant bell after the line.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 10,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C02",
+  "id": "5304d37b340529fb21b12e07",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a dry, unhurried middle-aged woman's voice at low pitch (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind, one distant bell after the line.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 10,
+   "seed": 202
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C03",
+  "id": "602efa9937d09f516f17159d",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a dry, unhurried middle-aged woman's voice at low pitch (S1), says: <d>[English] Nobody has come to greet me today.</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind, one distant bell after the line.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 10,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C04",
+  "id": "f9623265df82ee8fb6da4505",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. Warm lamplight. Medium shot of an old tea master with a grey beard (S1) pouring tea into a small cup. He says in a calm, low voice: <d>[Chinese] 欲速则不达。</d> [Shot 2] At 00:07.000, the camera cuts to a close-up of the cup overflowing onto the wooden tray. He (S1) says: <d>[English] More haste, less speed.</d>\n\noverall_soundscape: Tea pouring, a soft room tone, the trickle of tea spilling onto wood.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C05",
+  "id": "dd3b3aa455f7071536cb3e6a",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A slow truck right along a misty river at dawn; a lone fisherman in a straw cape sits in a small boat, his mouth closed, not speaking. A calm elderly man's voice (S1) says in an off-screen voiceover: <d>[Chinese] 孤舟蓑笠翁，独钓寒江雪。</d>\n\noverall_soundscape: Soft falling snow, water lapping against the boat.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 12,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C06",
+  "id": "31479c97ddc1d3a9b31059f0",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, photorealistic. A static medium close-up of a young woman in a pale blue Song dynasty dress standing in a courtyard under a plum tree, looking into the camera. She (S1), with a bright, warm young woman's voice, says: <d>[Chinese] 你来得正好，梅花刚开。</d> She smiles and a petal falls past her shoulder.\n\noverall_soundscape: A light breeze through branches, a sparrow, quiet courtyard air.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 10,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C07",
+  "id": "f3fbb3ef6e1fbdcf3bf99c82",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, photorealistic macro. A static extreme close-up of a hand slowly grinding a black ink stick in circles on a wet inkstone; glossy black ink pools and ripples.\n\noverall_soundscape: Close, crisp, dry-wet grinding of the ink stick on stone in a slow steady rhythm, tiny water sounds, a silent room.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C08",
+  "id": "4d63426aa686fdd61b020683",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static close-up of broad banana leaves outside a round lattice window as heavy raindrops strike them and roll off.\n\noverall_soundscape: Fat raindrops drumming on broad leaves, steady rain behind, water dripping from the eaves, no thunder.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C09",
+  "id": "98984e09de13bb7236cd7760",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, photorealistic. A static close-up of an old wooden abacus on a shop counter; a merchant's fingers flick the beads quickly, row by row.\n\noverall_soundscape: Sharp wooden clicks of abacus beads in quick bursts, a quiet shop interior.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C10",
+  "id": "f5486ca4d84bb9f59e9c406c",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, photorealistic macro. A static close-up of a knife slowly slicing through a persimmon made of translucent orange glass on a dark wooden board; the glass parts cleanly and the two halves rock apart.\n\noverall_soundscape: A crisp glassy crunch as the knife cuts, a bright ring, the halves clinking on wood, a silent studio.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C11",
+  "id": "954c044e4e0e24a2613dd2db",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium shot of a scholar's hands plucking a guqin on a low table by an open window, bamboo outside.\n\noverall_soundscape: A solo guqin played slowly, each plucked note ringing and fading, faint wind in bamboo.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 10,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C12",
+  "id": "dc345def09d0e6390eb021b6",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A wide shot of a snowy palace courtyard at dusk; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck walks across the snow toward a lit window. [Shot 2] At 00:05.000, the camera cuts to a medium shot of the same white cat with the red cord and brass bell jumping onto the windowsill and looking in. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same white cat with the red cord and brass bell curled asleep beside a lamp inside, its side rising and falling.\n\noverall_soundscape: Wind and soft snow, the small bell jingling as the cat moves, then a quiet warm room and slow breathing.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C13",
+  "id": "387e535d56e5480c0ee527eb",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A wide shot of a snowy palace courtyard at dusk; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck walks across the snow toward a lit window. [Shot 2] At 00:05.000, the camera cuts to a medium shot of the same white cat with the red cord and brass bell jumping onto the windowsill and looking in. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same white cat with the red cord and brass bell curled asleep beside a lamp inside, its side rising and falling.\n\noverall_soundscape: Wind and soft snow, the small bell jingling as the cat moves, then a quiet warm room and slow breathing.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 15,
+   "seed": 202
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C14",
+  "id": "92ed726a77d40b94b0045a29",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium shot of a small white goat with a red ribbon standing beside a hanging red scroll with the gold characters \"刘府新春大吉\" written on it; red lanterns glow behind. The goat, with a cheerful child's voice (S1), says: <d>[Chinese] 刘府，新春大吉！</d> It bows its head once.\n\noverall_soundscape: Distant firecrackers, a soft festive murmur.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 10,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C15",
+  "id": "ebb48e0fb078552125a84f4a",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated papercraft style, layered cut paper with soft shadows. A static shot of a red paper lantern swinging gently; below it a paper banner with the words \"HAPPY NEW YEAR\" in gold letters.\n\noverall_soundscape: A light breeze, paper rustling.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "1:1",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C16",
+  "id": "59ea39c9744a484a69265a1f",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated papercraft style, layered cut paper with soft shadows, red and gold palette. A slow truck right past a paper night market: a paper lantern stall, a paper candied-fruit seller, a paper bridge, tiny paper figures walking.\n\noverall_soundscape: Festive crowd murmur, a vendor's wooden clapper, lanterns creaking.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 10,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C17",
+  "id": "a5dcabf4eadbf544516628bc",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 3D-animated, soft stylized CG with warm rim light. A medium tracking shot of a small white fox trotting along a mossy stone path in a bamboo forest, ears twitching; it stops and looks back at the camera.\n\noverall_soundscape: Soft paw steps on stone, bamboo leaves rustling, a bird call.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 10,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C18",
+  "id": "9594dcd791e644bfdf5fd0a5",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, photorealistic product shot. A slow arc shot around a round pressed tea cake wrapped in white paper on a dark stone slab; steam drifts from a small cup beside it; soft side light.\n\noverall_soundscape: A quiet room, a soft pour of tea, a cup set down.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "1:1",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C19",
+  "id": "bd6aa16a44ea325faa1ef6ab",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, photorealistic, handheld selfie-style vlog framing. A Tang dynasty court lady in a red and gold dress holds the camera at arm's length while walking through a busy market. She (S1), with a lively, fast young woman's voice, says: <d>[English] Okay so, day three at the palace, and somebody stole my lychees.</d> She rolls her eyes and keeps walking.\n\noverall_soundscape: Busy market chatter, footsteps, a vendor calling in the distance.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 12,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "C20",
+  "id": "5ad981db50ef683c332fc676",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static shot of a small white goat sleeping beside a red lantern under a plum branch as snow falls slowly; only the snow, the lantern tassel and the goat's breathing move.\n\noverall_soundscape: Soft snowfall, a faint wind.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "1:1",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "V01",
+  "id": "7261d1aca624a1b76f6155e0",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat (S1) says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "V02",
+  "id": "d4e95496460e488dab4bc168",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a 20-year-old woman's bright, clear, natural conversational voice at medium-high pitch and a quick rate (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "V03",
+  "id": "3f0a0254948c6e1b6ba5f75a",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a playful little girl's voice, about six years old, high pitch, a bit cheeky (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "V04",
+  "id": "fcd3d8b8e652fee8dafe7809",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a teenage girl's flat, deadpan, slightly sarcastic voice, casual, like complaining to a friend, not an announcer (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "V05",
+  "id": "992a249edd1a46c23c6c5a96",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a young man's soft, warm, relaxed voice in his early twenties, medium pitch (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "V06",
+  "id": "a8322c5e39e39908994143d2",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, whispering in a young woman's breathy voice very close to the microphone (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "V07",
+  "id": "9c9ce848b2305cd26f67eeb0",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a young woman's tired, natural, everyday voice, sighing first and pausing briefly in the middle of the sentence (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "V08",
+  "id": "1f318d9c15ffd9c0f791ae30",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a young woman's lazy, casual voice with a light Beijing accent, drawling, amused (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "V09",
+  "id": "160e1b625a9bac36f44bbbb8",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a young American woman's casual vlogger voice, mid-twenties, fast and natural, like talking to a friend, not an announcer (S1), says: <d>[English] Nobody has come to greet me today. Rude.</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "V10",
+  "id": "cfaddaf887ae315a22d234e9",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, photorealistic. A static medium close-up of a young woman in a pale blue Song dynasty dress standing in a courtyard under a plum tree, looking into the camera. She (S1), with the natural, unpolished, conversational voice of a 20-year-old woman, a small laugh in her voice, not a narrator, says: <d>[Chinese] 你来得正好，梅花刚开。</d> She smiles and a petal falls past her shoulder.\n\noverall_soundscape: A light breeze through branches, quiet courtyard air.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "V11",
+  "id": "5e829ef9e95a412d31c92b66",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, photorealistic. A static medium close-up of a young scholar in a white Song dynasty robe sitting at a desk by a rainy window, looking up into the camera. He (S1), with the quiet, natural, slightly hesitant voice of a 22-year-old man, says: <d>[Chinese] 这场雨，下了三天了。</d> He glances at the window.\n\noverall_soundscape: Steady rain outside, a quiet room.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 7,
+   "seed": 101
+  },
+  "state": "downloaded"
+ },
+ {
+  "shot": "V12",
+  "id": "ff71590a29aa6db9e45edcd9",
+  "body": {
+   "model": "eigen_h3",
+   "hardware": "rtx5090",
+   "use_pe": false,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A slow truck right along a misty river at dawn; a lone fisherman in a straw cape sits in a small boat, his mouth closed, not speaking. A young woman's gentle, intimate voice, close to the microphone and unhurried (S1), says in an off-screen voiceover: <d>[Chinese] 孤舟蓑笠翁，独钓寒江雪。</d>\n\noverall_soundscape: Soft falling snow, water lapping against the boat.\n\nnon_diegetic_music: N/A",
+   "resolution": "768p",
+   "aspect_ratio": "9:16",
+   "duration": 10,
+   "seed": 101
+  },
+  "state": "downloaded"
+ }
+]

@@ -1,0 +1,196 @@
+"""Review still strips taken from the composed preview, in output time."""
+import os
+import subprocess
+import tempfile
+
+REMOVABLE_EFFECTS = {
+    "burst": ("zoom_blur_burst", ("burst", "punch")),
+    "punch": ("punch_zoom", ("punch",)),
+    "flash_in": ("white_flash", ("flash_in",)),
+    "light_wipe_in": ("light_leak", ("light_wipe_in",)),
+    "step_print": ("step_print", ("step_print",)),
+}
+
+
+def frame_strips(file, timeline, plan, ffmpeg, earlier=None):
+    segments = timeline["segments"]
+    scenes = [section.get("scene") for section in plan.get("sections", []) for _ in section.get("shots", [])]
+    moments = []
+    old_segments = (earlier or {}).get("segments") or []
+    for i, segment in enumerate(segments):
+        if i < len(old_segments):
+            old = old_segments[i]
+            added = (segment["end"] - segment["land"]) - (old["end"] - old["land"])
+            if old["clip"] == segment["clip"] and added > 1 / timeline["fps"]:
+                moments.append((segment["end"] - added / 2, f"Added movement in segment {i + 1}", i, "lengthened"))
+        if i and (len(scenes) != len(segments) or not scenes[i] or scenes[i] == scenes[i - 1]):
+            moments.append((segment["land"], f"Join into segment {i + 1}", i, "join"))
+        for effect in segment.get("effects", []):
+            moments.append((effect["t"], effect["key"].replace("_", " "), i, effect["key"]))
+    if not moments:
+        return []
+    qc = os.path.join(os.path.dirname(os.path.dirname(file)), "qc", os.path.splitext(os.path.basename(file))[0])
+    os.makedirs(qc, exist_ok=True)
+    strips = []
+    for i, (t, label, segment, effect) in enumerate(sorted(moments), 1):
+        if not 0 <= t < timeline["length"]:
+            continue
+        start = max(0, min(t - 0.2, timeline["length"] - 0.5))
+        output = os.path.join(qc, f"strip-{i:02}.jpg")
+        if not os.path.isfile(output):
+            part = output + ".part.jpg"
+            try:
+                result = subprocess.run([ffmpeg, "-v", "error", "-nostdin", "-y", "-ss", f"{start:.3f}", "-i", file,
+                                         "-vf", "fps=10,scale=220:-2,setsar=1,tile=5x1", "-frames:v", "1", part],
+                                        capture_output=True, timeout=30)
+                if result.returncode or not os.path.isfile(part):
+                    continue
+                os.replace(part, output)
+            finally:
+                if os.path.exists(part):
+                    os.unlink(part)
+        strips.append({"strip": i, "time": t, "start": round(start, 3), "label": label, "file": output,
+                       "segment": segment, "effect": effect})
+    return strips
+
+
+EDITOR_CHECKS = ("pacing", "story_order", "music_fit", "continuity")
+
+
+def render_identity(path):
+    try:
+        stat = os.stat(path)
+        return [stat.st_size, stat.st_mtime_ns]
+    except OSError:
+        return None
+
+
+def cut_gates(round_):
+    identity = round_.get("identity")
+    if identity and identity != render_identity(round_["file"]):
+        return {"technical": "Not run", "editor": "Not run", "approval": "Not run", "passed": False}
+    check = round_.get("check") or {}
+    review = round_.get("review") or {}
+    editor_rows = review.get("checks") or {}
+    technical = "Not run"
+    if check.get("rows") and not check.get("error"):
+        technical = "Fail" if check.get("fails") else "Pass"
+    editor = "Not run"
+    if review.get("status") == "done":
+        proposal = review.get("proposal") or {}
+        if proposal.get("blocker", bool(proposal)) or round_.get("open_notes") or any(
+                editor_rows.get(key) == "fail" for key in EDITOR_CHECKS):
+            editor = "Fail"
+        elif all(editor_rows.get(key) in ("pass", "not_applicable") for key in EDITOR_CHECKS):
+            editor = "Pass"
+    approval = "Pass" if round_.get("approved") else "Not run"
+    return {"technical": technical, "editor": editor, "approval": approval,
+            "passed": technical == editor == approval == "Pass"}
+
+
+def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, notes=None, fight_cues=None):
+    import room
+
+    roots = [os.path.realpath(directory), *room.read_dirs()]
+    visible = [s for s in strips if any(os.path.realpath(s["file"]).startswith(root + os.sep) for root in roots)]
+    if strips and not visible:
+        return {"status": "error", "reply": "The Room cannot read this project's preview strips."}
+    if room.paused():
+        return {"status": "error", "reply": "Room calls are paused. Resume the Room before requesting a review."}
+    editor = room.seat_map().get("editor")
+    if not editor or not room.setup_status().get("ok"):
+        return {"status": "error", "reply": "Set up the Editor in the Room before requesting a review."}
+    usage = room.usage_today()
+    if usage["cap"] is not None and usage["used"] >= usage["cap"]:
+        return {"status": "error", "reply": "The Room has reached its daily call limit."}
+    selected = sorted(visible, key=lambda strip: strip.get("effect") != "lengthened")[:16]
+    manifest = "\n".join(f'{s["strip"]}. {s["label"]} at {s["time"]:.2f} s, frames from {s["start"]:.2f} s at 0.1 s intervals: {s["file"]}'
+                         + (" [supports remove_effect]" if s.get("effect") in REMOVABLE_EFFECTS else "")
+                         for s in selected)
+    failures = "\n".join(f'{r["name"]}: {r["detail"]}' for r in score)
+    cuts = "\n".join(
+        f'{s["land"]:.2f}–{s["end"]:.2f}s {os.path.basename(s["clip"])}: {str(s.get("note") or "")[:160]}'
+        for s in (timeline or {}).get("segments", []))
+    pin_text = "\n".join(
+        f'{n["time"]:.2f}' + (f'–{n["end"]:.2f}s' if "end" in n else 's')
+        + f' {n["shot"]}: {n["text"] or n.get("answer", {}).get("detail", "")}' for n in (notes or []))
+    beat_text = "\n".join(
+        f"{row['start']:.2f} to {row['start'] + row['duration']:.2f} s: {row['shot']} {row['phase']} {row['speed']}".rstrip()
+        for row in (fight_cues or [])[:100])
+    fight_reference = ""
+    if fight_cues is not None:
+        guide = os.path.join(room.LGC_HOME, "kb", "craft", "fight-rhythm.md")
+        fight_reference = (f"\n\nRead the fight timing guide at {guide}. Say if you could not read it. "
+                           "Compare the intended beat-map timings to the exact cut timing above. "
+                           "Use the frame strips and timing as evidence for what actually appears in the cut.\n"
+                           + (beat_text or "No usable rows were found in the project's fight beat map."))
+    has_music = bool(edit.get("audio") or edit.get("song")) if edit else None
+    has_grid = bool(edit and (edit.get("song") or {}).get("beats"))
+    music_status = "unknown" if has_music is None else "present" if has_music else "none"
+    prompt = ("Review this exact cut using its sampled frames, edit timing and scorecard. "
+              "Assess pacing, story order, music fit, and continuity. Say what the evidence supports. "
+              'Return an edit_gate proposal with args containing "pacing", "story_order", "music_fit", and "continuity". '
+              'Each value must be "pass", "fail" or "not_run". Use not_run where the evidence is insufficient. '
+              "You cannot hear audio or watch continuous motion from frame strips. "
+              "Beat timing can support a music-fit finding when a grid is present. "
+              "Cite a numbered strip or a time in your reply. For a blocker, return one proposal "
+              'with kind "edit_review" and args {"strip": <number>, "change": "<specific edit>", '
+              '"action": "remove_effect" or "review_only", "blocker": true or false}. Use remove_effect only for the effect marked removable. '
+              "Grace chooses when to make another version. Treat pinned notes as feedback for this cut.\n\n"
+              f"Frame strips:\n{manifest or 'None.'}\n\nEdit timing:\n{cuts or 'Unavailable.'}\n\n"
+              f"Music: {music_status}\nScorecard:\n{failures or 'No failures recorded.'}\n\n"
+              f"Pinned notes:\n{pin_text or 'None.'}\n\n"
+              + fight_reference)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".md") as system:
+        system.write(room.system_prompt(pid, edit_gate=True) + "\n" + room.card_text(editor))
+        system.flush()
+        result = room.call_seat(editor, "task", prompt, system.name, directory, room=pid)
+    if result["status"] not in ("ok", "pass"):
+        return {"status": "error", "reply": "The Editor review did not finish. Try again from the scorecard."}
+    review = {"status": "done", "reply": str(result.get("reply") or "No issue raised.")[:600],
+              "strips_offered": len(selected), "strips_available": len(strips)}
+    review["checks"] = {key: "not_run" for key in EDITOR_CHECKS}
+    if has_music is False:
+        review["checks"]["music_fit"] = "not_applicable"
+    by_number = {s["strip"]: s for s in selected}
+    for proposal in result.get("proposals") or []:
+        args = proposal.get("args")
+        if not isinstance(args, dict):
+            continue
+        if proposal.get("kind") == "edit_gate":
+            for key in EDITOR_CHECKS:
+                if key == "music_fit" and not has_grid and args.get(key) == "pass":
+                    continue
+                if args.get(key) in ("pass", "fail", "not_run") and review["checks"][key] != "not_applicable":
+                    review["checks"][key] = args[key]
+            continue
+        if proposal.get("kind") != "edit_review" or review.get("proposal"):
+            continue
+        strip = args.get("strip")
+        change = args.get("change")
+        if type(strip) is int and strip in by_number and isinstance(change, str) and change.strip():
+            review["proposal"] = {"strip": strip, "time": by_number[strip]["time"], "change": " ".join(change.split())[:500],
+                                  "action": "remove_effect" if args.get("action") == "remove_effect" else "review_only"}
+            if type(args.get("blocker")) is bool:
+                review["proposal"]["blocker"] = args["blocker"]
+    return review
+
+
+def revised_edit(edit, strips, proposal):
+    """Apply only a removable effect tied to the selected round's sampled frame."""
+    if proposal.get("action") != "remove_effect":
+        return None
+    strip = next((s for s in strips if s["strip"] == proposal["strip"]), {})
+    index, effect = strip.get("segment"), strip.get("effect")
+    segments = edit["segments"]
+    if type(index) is not int or not 0 <= index < len(segments) or effect not in REMOVABLE_EFFECTS:
+        return None
+    original = segments[index]
+    if not original.get(effect):
+        return None
+    card, keys = REMOVABLE_EFFECTS[effect]
+    if effect == "punch" and original.get("burst"):
+        card, keys = REMOVABLE_EFFECTS["burst"]
+    changed = {k: v for k, v in original.items() if k not in keys}
+    changed["moves"] = [move for move in original.get("moves", []) if move != card]
+    return {**edit, "segments": [*segments[:index], changed, *segments[index + 1:]]}

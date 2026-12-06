@@ -1,0 +1,756 @@
+# 《狸奴不出门》 The Cat Who Stays In. One fixed cat (white, black tail), hand-painted watercolor look, fixed camera, 15 s loops.
+shots:
+- id: C01A
+  sequence: seq-01
+  time: [0, 14]
+  beat: "书房雨夜 · the original with only the animal changed"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "The Cat Who Stays In"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "书房雨夜 · the original with only the animal changed"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖烛光映冷蓝雨色。深夜，一间中式旧书房：一扇圆形花格窗，雨水顺窗而下，窗外竹影摇动；一张低矮木案，摊开一本书、一方砚台、笔筒里几支毛笔，一支蜡烛。\n猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，蜷睡在摊开的书上，爪子收在身下，那条黑尾巴绕在身前。\n音效：稳定的雨声、风中竹叶、蜡烛轻爆、缓慢沉睡的呼吸。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫睡着，身体缓缓起伏。烛火微微摇曳。黑色的尾尖轻甩一下。一只耳朝远方一声闷雷的方向一抖。一页纸角被风吹起又落下。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Source: Lu You, 《赠猫》 \"尽护山房万卷书\" (the cat that guards ten thousand books). Comparison: run C01A and C01B on the same seed."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: C02
+  sequence: seq-01
+  time: [0, 14]
+  beat: "风雨夜，火盆边"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "The Cat Who Stays In"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "风雨夜，火盆边"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖橙火光映冷蓝夜色。风雨交加的冬夜，一间山村小屋：纸糊的木格窗被风吹得微微鼓动，一只陶火盆里柴火正红，火盆边铺着一块厚厚的毛毡，旁边放着一把茶壶。\n猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，侧卧在毛毡上睡着，爪子收在身下，那条黑尾巴绕在身前。\n音效：屋外的风雨声、柴火噼啪、窗纸轻响、缓慢沉睡的呼吸。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫睡着，身体缓缓起伏。火盆里迸出一点火星，慢慢熄灭。窗纸随风鼓动一下。一只耳朵朝风声的方向一抖。茶壶口冒着细细的白气。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Source: Lu You, 《十一月四日风雨大作》 \"溪柴火软蛮毡暖，我与狸奴不出门\". This line gives the series its name."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: C04
+  sequence: seq-01
+  time: [0, 14]
+  beat: "春日石阶，一只蝴蝶"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "The Cat Who Stays In"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "春日石阶，一只蝴蝶"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖黄春日阳光映浅绿草色。春日午后，一段长着青苔的旧石阶，石缝里开着几朵小黄花，阶旁一丛兰草。\n猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，趴在石阶上，下巴贴着前爪，眼睛盯着面前的一只白色蝴蝶，那条黑尾巴平放在身后。\n音效：轻柔的风声、草叶沙沙、远处的鸟叫。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：蝴蝶停在一朵小黄花上，翅膀缓缓开合。猫的眼睛跟着它，黑色的尾尖左右慢慢摆动。蝴蝶飞起，绕了一小圈，又落回同一朵花上。兰草在风里轻轻晃动。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Source: the folk motif 猫蝶 (cat and butterfly), a pun on 耄耋, a wish for long life."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: C05
+  sequence: seq-01
+  time: [0, 14]
+  beat: "初夏小池，蜻蜓"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "The Cat Who Stays In"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "初夏小池，蜻蜓"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖晨光映清凉水绿色。初夏的清晨，一方小小的池塘：水面上几片圆圆的荷叶，一支还没展开的尖尖小荷，池边一块平整的青石。\n猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，趴在池边的青石上，看着那支小荷，那条黑尾巴垂在石头边。\n音效：几声蛙鸣、细小的流水声、蜻蜓翅膀的轻响。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：一只红蜻蜓落在小荷的尖上，翅膀轻轻颤动。水面漾开一圈细细的波纹。猫歪了一下头，黑色的尾尖轻轻一甩。蜻蜓飞起一点，又落回尖上。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Source: Yang Wanli, 《小池》 \"小荷才露尖尖角，早有蜻蜓立上头\"."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: C06
+  sequence: seq-01
+  time: [0, 14]
+  beat: "梅雨夜，棋盘旁"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "The Cat Who Stays In"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "梅雨夜，棋盘旁"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖油灯光映冷蓝雨色。梅雨时节的深夜，一间临窗的小屋：窗外雨帘不断，窗内一张木桌，桌上一盏油灯，一副围棋盘，盘上散着几颗黑白棋子，旁边两只没动过的茶杯。\n猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，蹲坐在棋盘旁边，那条黑尾巴绕在脚边。\n音效：连绵的雨声、远处的蛙声、棋子轻碰棋盘的一声脆响、灯芯轻爆。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫看着棋盘，伸出一只前爪，轻轻碰了一下一颗黑棋子，棋子挪了一格，它把爪子收回去。油灯的灯花轻轻落下一点。窗外的雨一直在下。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Source: Zhao Shixiu, 《约客》 \"有约不来过夜半，闲敲棋子落灯花\"."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: C07
+  sequence: seq-01
+  time: [0, 14]
+  beat: "七夕，晒书"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "The Cat Who Stays In"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "七夕，晒书"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖白盛夏阳光映浓绿树荫。盛夏的晴日，一个安静的小院：一张竹席铺在地上，席上摊着一排排线装旧书，一棵大树的影子落在书上。\n猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，团成一团睡在一摞晒暖的书上，爪子收在身下，那条黑尾巴绕在身前。\n音效：远处的蝉鸣、书页被风翻动的轻响、树叶沙沙。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫睡着，身体缓缓起伏。风把旁边一本书的书页翻过去一页，又翻回来。树影在书上轻轻晃动。猫的一只耳朵抖了一下。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Source: the old custom of airing books in the sun on the seventh day of the seventh month."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: C08
+  sequence: seq-01
+  time: [0, 14]
+  beat: "中秋，檐下望月"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "The Cat Who Stays In"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "中秋，檐下望月"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖黄灯笼光映清冷银白月色。中秋的夜晚，一座老屋的屋檐下：木廊上挂着一盏纸灯笼，廊边一棵开满小黄花的桂花树，天上一轮又大又圆的满月。\n猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，背对镜头端坐在木廊边上，仰头望着月亮，那条黑尾巴垂在廊沿外。\n音效：秋夜的虫鸣、微风、桂花落在木板上的细响。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫安静地望着月亮。一小片薄云慢慢从月亮前飘过。几朵桂花飘落下来。垂着的黑色尾尖轻轻摆动。灯笼在风里微微摇晃。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Source: the Mid-Autumn custom of watching the moon."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: C09
+  sequence: seq-01
+  time: [0, 14]
+  beat: "雪晨，墙角梅花"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "The Cat Who Stays In"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "雪晨，墙角梅花"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖粉晨光映冷白雪色。下雪的清晨，一处白墙黛瓦的墙角：几枝红梅从墙边斜伸出来，枝上积着薄雪，地上一层新雪，没有脚印。\n猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，蹲坐在梅枝下的雪地里，那条黑尾巴卷在身边，在雪地上格外显眼。\n音效：雪落的细微声响、枝头积雪滑落的一声轻响、远处一声鸟叫。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：雪花缓缓飘落。猫呼出一小团白气。一小团雪从梅枝上滑落，掉在它身旁，它转头看了一眼，又转回来。一片红色的花瓣落在雪上。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Source: Wang Anshi, 《梅花》 \"墙角数枝梅，凌寒独自开\"."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: C11
+  sequence: seq-01
+  time: [0, 14]
+  beat: "冬至，窗边的阳光"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "The Cat Who Stays In"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "冬至，窗边的阳光"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖金冬日阳光映淡蓝阴影。冬日的午后，一间中式旧屋的窗边：一扇木格窗，一道斜斜的阳光照在窗下的木榻上，榻上一只蒲团，旁边的小几上一盆水仙开着白花。\n猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，团成一团睡在蒲团上的那一小块阳光里，爪子收在身下，那条黑尾巴绕在身前。\n音效：安静的屋内底噪、远处隐约的人声市井、木头轻微的吱呀声、缓慢沉睡的呼吸。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫睡着，身体缓缓起伏。阳光里的细小浮尘慢慢飘动。水仙的叶子轻轻晃了一下。猫在睡梦里伸了一下前爪，又收回去。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Source: the winter solstice, the shortest day of the year. (Added to bring the set to ten new scenes; the creative director's list had nine beyond the study.)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: F00
+  sequence: seq-01
+  time: [0, 9]
+  beat: "白狐 · 雨夜书房（原版改一条尾巴，对照）"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "A White Fox, Long Ago"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "雨夜书房"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖烛光映冷蓝雨色。深夜，一间中式旧书房：一扇圆形花格窗，雨水顺窗而下，窗外竹影摇动；一张低矮木案，摊开一本书、一方砚台、笔筒里几支毛笔，一支蜡烛。\n狐：一只小小的白狐，银色毛发，一条又大又蓬松的白尾巴，蜷睡在摊开的书上，尾巴裹住身体。\n音效：稳定的雨声、风中竹叶、蜡烛轻爆、缓慢沉睡的呼吸。无配乐。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。\n直接从下方镜头开始。不要建立镜头。\n一个连续的固定机位镜头，0 至 10 秒，无剪辑，无运镜：狐睡着，身体缓缓起伏。烛火微微摇曳。尾尖轻甩一下。一只耳朝远方一声闷雷的方向一抖。最后一帧与第一帧完全吻合，形成无缝循环。"
+  video_look: ""
+  review_note: "Control: the original fox prompt with one tail and no page line. Run with seed 2009763550, once with expansion on and once off."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: F01
+  sequence: seq-01
+  time: [0, 9]
+  beat: "白狐 · 淇水石梁"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "A White Fox, Long Ago"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "淇水石梁"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金夕阳映深绿水色。黄昏，一条安静的河，河上横着一道深色的旧石梁，身后是一片浓密的暗绿芦苇，水面映着最后一点金光。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它趴卧在石梁上，离镜头很近，四肢收在身下，尾巴裹在身边。先是它闭着眼睛，身体随呼吸缓缓起伏，接着抬起头，朝水面看了一眼，最后把下巴搁回前爪上。镜头固定不动，一个连续镜头。芦苇在风里轻轻摇动，石梁下的河水缓缓流过，夕阳给白毛镶上一圈暖光。声音：潺潺的流水，芦苇沙沙，远处一声水鸟。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Source: 《诗经·卫风·有狐》 \"有狐绥绥，在彼淇梁\". Now at dusk, lying down, with dark reeds behind. (v2, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: F02
+  sequence: seq-01
+  time: [0, 9]
+  beat: "白狐 · 风雪柴门"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "A White Fox, Long Ago"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "风雪柴门"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖黄灯光映深蓝雪夜。下雪的夜晚，山里一间茅屋的门口，深色的旧木门半开着，屋里的灯光暖暖地照出来，门槛是一块深色的厚木头，屋檐挡住了雪，远处的夜色里雪花静静地落。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它面朝镜头蜷卧在门槛上，离镜头很近，四肢收在身下，尾巴绕在身前。先是它闭着眼睛，身体随呼吸缓缓起伏，接着一只耳朵朝门外的风声轻轻一抖，最后把鼻尖埋进尾巴里。镜头固定不动，一个连续镜头。屋里的灯影微微晃动，远处的雪不停地落，暖光照在白毛上。声音：屋外的风声，落雪的细响，远处一声犬吠。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Source: 刘长卿《逢雪宿芙蓉山主人》 \"柴门闻犬吠，风雪夜归人\". Now facing the camera on a dark doorsill, with the snow kept in the distance. (v2, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: F03
+  sequence: seq-01
+  time: [0, 9]
+  beat: "白狐 · 寒夜茶寮"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "A White Fox, Long Ago"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "寒夜茶寮"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖红炉火映深蓝夜色。寒冷的夜晚，一间简朴的茶寮，深色的木地板上放着一只竹编外壳的小茶炉，炉里炭火正红，炉上坐着一把陶壶，壶口冒着白汽，旁边的矮几上摆着两只茶盏。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它团成一团睡在离茶炉一步远的深色草席上，离镜头很近，尾巴盖着鼻尖。先是它的身体随呼吸缓缓起伏，接着一只耳朵朝水壶的方向轻轻一抖，最后又安静下来。镜头固定不动，一个连续镜头。壶口的白汽一直在升，炉火忽明忽暗，火光映在白毛上。声音：水将沸的细响，炭火轻轻噼啪。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Source: 杜耒《寒夜》 \"寒夜客来茶当酒，竹炉汤沸火初红\". (v2, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: F04
+  sequence: seq-01
+  time: [0, 9]
+  beat: "白狐 · 板桥霜晨"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "A White Fox, Long Ago"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "板桥霜晨"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖黄窗灯映深蓝拂晓天色。天还没亮的深秋拂晓，山路边一家茅草顶的小客店，一扇小窗透出暖黄的灯光，店前一道深色的旧木板桥，远处的桥头结着一点白霜，深蓝的天上挂着一弯残月。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它趴卧在桥板上，离镜头很近，四肢收在身下，尾巴裹在身边。先是它闭着眼睛，身体随呼吸缓缓起伏，接着远处传来一声鸡鸣，它抬起头，耳朵转向声音的方向，最后又慢慢趴下。镜头固定不动，一个连续镜头。窗里的灯影微微晃动，店门口的布幌在风里轻轻摆。声音：远处一声鸡鸣，微风，木板轻轻的吱呀。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Source: 温庭筠《商山早行》 \"鸡声茅店月，人迹板桥霜\". Now before dawn under a deep blue sky, lying on dark planks, with the frost kept in the distance. (v2, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: F05
+  sequence: seq-01
+  time: [0, 9]
+  beat: "白狐 · 首丘"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "A White Fox, Long Ago"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "首丘"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，橙红晚霞映深绿草色。黄昏，一面长满深绿长草的山坡，远处是一座圆圆的小山丘，丘后是一大片橙红的晚霞，几只归巢的鸟慢慢飞过。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它卧在近处的深绿草丛里，离镜头很近，身体朝着那座山丘，四肢收在身下，尾巴裹在身边。先是它抬着头望向山丘，接着慢慢把头搁在前爪上，最后闭上眼睛。镜头固定不动，一个连续镜头。长草像波浪一样在风里起伏，晚霞给白毛镶上一圈暖光。声音：风吹过草坡，远处几声鸟叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Source: 屈原《九章·哀郢》 \"鸟飞反故乡兮，狐死必首丘\". The caption should speak only of homesickness. (v2, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: F06
+  sequence: seq-01
+  time: [0, 9]
+  beat: "白狐 · 古寺晨钟"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "A White Fox, Long Ago"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "古寺晨钟"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金晨光映深棕木色。春天的清晨，一座山中古寺的木廊下，深色的旧木地板和廊柱，廊外一树开着的花，廊边立着一只小石香炉，炉里升起一缕青烟。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它趴卧在廊下的木地板上，离镜头很近，离香炉几步远，四肢收在身下，尾巴裹在身边。先是它张嘴打了一个小小的哈欠，接着远处传来钟声，它把一只耳朵转向钟声的方向，最后眯起眼睛。镜头固定不动，一个连续镜头。一道晨光斜照在木地板和白毛上，香炉的青烟慢慢升起，偶尔落下一片花瓣。声音：悠长的寺钟，几声鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Source: 常建《题破山寺后禅院》. (v2, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: F07
+  sequence: seq-01
+  time: [0, 9]
+  beat: "白狐 · 夜泊"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "A White Fox, Long Ago"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "夜泊"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖橙渔灯映深蓝夜色。深秋的半夜，一条安静的河，岸边泊着一只带深色竹篷的小木船，船头挂着一盏小小的渔灯，远处的水面上有另一点渔火，岸上是枫树的暗影。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它团成一团睡在船篷顶上，就在渔灯旁边，离镜头很近，尾巴盖着鼻尖。先是它的身体随呼吸缓缓起伏，接着远处传来一声钟响，它的耳朵动了一下，最后继续沉睡。镜头固定不动，一个连续镜头。渔灯的光在水里轻轻摇晃，水面的波纹一圈圈荡开，暖光照在白毛上。声音：水轻轻拍着船身，远处一声悠长的钟。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Source: 张继《枫桥夜泊》 \"姑苏城外寒山寺，夜半钟声到客船\". (v2, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: F08
+  sequence: seq-01
+  time: [0, 9]
+  beat: "白狐 · 雨夜书斋"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "A White Fox, Long Ago"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "雨夜书斋"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖烛光映冷蓝雨色。深夜的中式旧书斋，一扇圆形花格窗，雨水顺窗而下，窗外竹影摇动；窗下一张深色的低矮木案，案上摊着一本书、一方砚台、一筒毛笔和一支点着的蜡烛。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它团成一团睡在木案上、蜡烛旁边的一块深色软垫上，离镜头很近，尾巴裹住身体。先是它的身体随呼吸缓缓起伏，接着远处一声闷雷，它的一只耳朵抖了一下，最后尾尖轻轻一动，又安静下来。镜头固定不动，一个连续镜头。烛火微微摇曳，雨一直顺着窗格往下流，烛光照在白毛上。声音：稳定的雨声，风中的竹叶，蜡烛轻爆，缓慢的呼吸。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Source: the scholar's-study foxes of 《聊斋志异》. The same room as F00, with the fox on a cushion beside the desk. (v2, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: F10
+  sequence: seq-01
+  time: [0, 9]
+  beat: "白狐 · 青丘望月"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "A White Fox, Long Ago"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "青丘望月"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖黄月光映深蓝夜空。月夜，一座高山的山顶，一块深色的大岩石，岩边斜伸出一棵老松的暗影，深蓝的夜空里一轮又大又圆的暖黄满月，几缕薄云慢慢飘过。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它蜷卧在岩石上，离镜头很近，四肢收在身下，尾巴裹在身边。先是它闭着眼睛，身体随呼吸缓缓起伏，接着抬起头望向月亮，最后把尾巴往身前拢了拢。镜头固定不动，一个连续镜头。云从月亮前缓缓飘过，松枝在风里轻轻摇动，月光把白毛的边缘照得发亮。声音：松林里的风声，远处夜鸟的一声叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Source: 《山海经·南山经》, the mountain of Qingqiu, home of the fox. (v2, 2026-11-22)"
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: K01
+  sequence: seq-01
+  time: [0, 14]
+  beat: "运镜 · 侧面跟拍 · 廊下散步"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Camera tests"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "侧面跟拍 · 廊下散步"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖黄灯笼光映深蓝夜色。夜晚，一条长长的中式木廊，深色的木地板和廊柱，廊檐下每隔几步挂着一盏纸灯笼，廊外是暗绿的竹丛。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛。中景，镜头在猫的侧面，与猫同高。先是猫从画面左侧沿着木廊向右慢慢走，接着它停下来，抬头看了一眼头顶的灯笼，然后继续往前走，经过第二盏灯笼时尾巴高高竖起，最后它在一根廊柱旁坐下，舔了舔前爪。镜头从侧面跟着猫向右平稳移动，速度和猫的步子一样，猫始终在画面中间，猫停下时镜头也停下，一个连续镜头。灯笼在风里轻轻摇，暖光一段一段扫过白毛。声音：猫爪踩在木板上的轻响，风吹竹叶，灯笼轻轻的吱呀声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera test: 侧面跟拍. Check: did the camera do this move, did the cat do every step in order, did the picture hold while the camera moved."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: K02
+  sequence: seq-01
+  time: [0, 14]
+  beat: "运镜 · 背后跟拍 · 穿过月洞门"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Camera tests"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "背后跟拍 · 穿过月洞门"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金夕阳映深绿园色。黄昏，一座中式园林，一道白墙上开着圆形的月洞门，门内是一条青石小路，两旁是深绿的芭蕉和太湖石，尽头有一座小亭子。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛。镜头在猫的身后，略高于猫，能看到它的背和竖起的尾巴。先是猫沿着石路朝月洞门走去，接着它跨过门槛，穿过月洞门，然后在门内停了一下，左右看了看，再沿着小路继续走，最后在一块太湖石前停下，回头望了一眼镜头。镜头从背后跟着猫平稳向前移动，保持同样的距离，跟着它一起穿过月洞门，猫停下时镜头也停下，一个连续镜头。夕阳从门里照出来，芭蕉叶在风里轻轻晃。声音：猫爪踩在石板上的细响，风吹芭蕉，远处几声鸟叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera test: 背后跟拍. Check: did the camera do this move, did the cat do every step in order, did the picture hold while the camera moved."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: K03
+  sequence: seq-01
+  time: [0, 14]
+  beat: "运镜 · 推镜 · 窗边洗脸"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Camera tests"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "推镜 · 窗边洗脸"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖金晨光映深棕木色。清晨，一间中式旧屋，一扇木格窗，窗下一张深色的木榻，榻上一只蒲团，旁边的小几上一只青瓷茶杯冒着热气。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，坐在蒲团上。先是猫打了一个大大的哈欠，接着它抬起一只前爪舔了舔，然后用这只爪子从耳后往前慢慢洗脸，洗了两下，再放下爪子抖了抖耳朵，最后它眯起眼睛，面朝着窗外的晨光。镜头从能看到整张木榻和窗户的中景开始，非常缓慢地向前推近，全程匀速，到最后停在猫的脸部特写，一个连续镜头。晨光斜照在白毛上，茶杯的热气慢慢升起，光里有细小的浮尘。声音：远处的鸟叫，猫舔毛的细响，木头轻微的吱呀。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera test: 推镜. Check: did the camera do this move, did the cat do every step in order, did the picture hold while the camera moved."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: K04
+  sequence: seq-01
+  time: [0, 14]
+  beat: "运镜 · 拉镜 · 雪夜的窗"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Camera tests"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "拉镜 · 雪夜的窗"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖橙炉火映深蓝雪夜。下雪的夜晚，一间中式旧屋的里面，深色的木地板，一只陶火盆里炭火正红，火盆旁一块厚毛毡，身后一扇大大的木格窗，窗外深蓝的夜里雪花静静地落，远处有几点人家的灯火。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，团在毛毡上。先是猫闭着眼睛睡着，身体缓缓起伏，接着它的耳朵动了一下，然后它睁开眼睛，抬起头看了看火盆，再慢慢伸了一个长长的懒腰，最后重新团成一团，把尾巴盖在鼻子上。镜头从猫的脸部特写开始，非常缓慢地向后拉远，全程匀速，逐渐露出火盆、毛毡和整扇落雪的窗，最后停在能看到整个房间的全景，一个连续镜头。炉火忽明忽暗，窗外的雪一直在落。声音：炭火轻轻噼啪，屋外的风，猫细细的呼噜声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera test: 拉镜. Check: did the camera do this move, did the cat do every step in order, did the picture hold while the camera moved."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: K05
+  sequence: seq-01
+  time: [0, 14]
+  beat: "运镜 · 摇镜 · 走过书案"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Camera tests"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "摇镜 · 走过书案"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖烛光映冷蓝雨色。雨夜，一间中式书房，一张很长的深色木案从画面左边一直伸到右边，案上从左到右依次摆着一摞线装书、一方砚台、一只笔筒、一卷摊开的画和一支点着的蜡烛，身后是一扇雨水顺流而下的花格窗。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛。先是猫从木案的最左端跳上案面，接着它沿着案边向右慢慢走，绕过那摞书，然后在砚台前停下，低头闻了闻，再继续往前走，从笔筒旁边经过，最后在蜡烛旁边坐下，望着烛火。镜头的位置固定不动，只是从左向右缓慢转动，一直把猫留在画面里，一个连续镜头。烛火微微摇曳，雨一直在窗上流，烛光照在白毛上。声音：稳定的雨声，猫爪落在木案上的轻响，蜡烛轻爆。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera test: 摇镜. Check: did the camera do this move, did the cat do every step in order, did the picture hold while the camera moved."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: K06
+  sequence: seq-01
+  time: [0, 14]
+  beat: "运镜 · 上摇 · 柿子树下"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Camera tests"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "上摇 · 柿子树下"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖橙柿子色映深蓝秋空。深秋的傍晚，一座老院子的一角，一棵叶子落尽的老柿子树，深色的树干和枝条上挂满了橙红的柿子，树顶的枝头停着一只喜鹊，身后是深蓝的天和一面深灰的瓦墙。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，坐在树根旁边。先是猫坐在树下舔了舔前爪，接着树上传来一声喜鹊叫，猫停下来，耳朵竖起，然后它慢慢抬起头，一直往树顶看，尾尖左右摆动，最后树顶的喜鹊歪着头往下看，一片枯叶缓缓飘落。镜头从树根旁的猫开始，在猫抬头的时候跟着它的视线沿树干缓慢向上摇，经过挂满柿子的枝条，最后停在树顶的喜鹊上，一个连续镜头。柿子在风里轻轻晃，晚霞给枝条镶上一圈暖光。声音：喜鹊的叫声，风吹枯枝，一片叶子落地的轻响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera test: 上摇. Check: did the camera do this move, did the cat do every step in order, did the picture hold while the camera moved."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: K07
+  sequence: seq-01
+  time: [0, 14]
+  beat: "运镜 · 升镜 · 屋脊上的黄昏"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Camera tests"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "升镜 · 屋脊上的黄昏"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖橙晚霞映深青瓦色。黄昏，一座江南小镇，一片连着一片的深青色瓦屋顶，白墙黛瓦，一条小河从镇子中间穿过，河上一座石拱桥，家家窗里亮起暖黄的灯，天边是橙红的晚霞。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，蹲坐在近处一道深青色的屋脊上，背对镜头。先是猫坐在屋脊上望着远处，接着它的尾巴慢慢从左摆到右，然后它转头看了一眼旁边烟囱里升起的炊烟，再转回去，最后几只归巢的鸟从它头顶飞过，它抬头看着鸟飞远。镜头从猫身后的近景开始，缓慢平稳地向上升起，越升越高，逐渐露出整片屋顶、小河、石桥和万家灯火，猫在画面下方变得很小，一个连续镜头。炊烟缓缓升起，河面映着晚霞。声音：远处的晚钟，几声鸟叫，晚风。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera test: 升镜. Check: did the camera do this move, did the cat do every step in order, did the picture hold while the camera moved."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: K08
+  sequence: seq-01
+  time: [0, 14]
+  beat: "运镜 · 降镜 · 灯笼下的门口"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Camera tests"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "降镜 · 灯笼下的门口"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖红灯笼光映深蓝夜色。元宵节的夜晚，一座老宅的大门口，深色的木门和门楣，门楣上高高挂着一排红灯笼，灯下垂着流苏，门前几级深色的石阶，夜空里有几点远处的灯火。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，坐在最上面一级石阶上。先是高处的红灯笼在风里轻轻摇晃，流苏摆动，接着镜头降下来看到猫坐在石阶上仰头望着灯笼，然后猫站起来伸了个懒腰，往下走了一级台阶，再坐下，最后它把尾巴绕到脚边，抬头又看了一眼灯笼。镜头从门楣上那排红灯笼的特写开始，缓慢平稳地向下降，经过门楣和木门，最后停在与猫同高的位置，一个连续镜头。灯笼的红光落在白毛和石阶上。声音：远处零星的爆竹声，风吹流苏，猫爪落在石阶上的轻响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera test: 降镜. Check: did the camera do this move, did the cat do every step in order, did the picture hold while the camera moved."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: K09
+  sequence: seq-01
+  time: [0, 14]
+  beat: "运镜 · 环绕 · 棋盘旁"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Camera tests"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "环绕 · 棋盘旁"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖油灯光映深棕木色。夜晚，一间安静的中式茶室，深色的木地板和木墙，屋子中间一张矮木桌，桌上一盏油灯、一副围棋盘和两只茶杯，墙上挂着一幅山水画。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，端坐在矮桌旁边的蒲团上，面朝棋盘。先是猫安静地看着棋盘，接着它歪了一下头，然后伸出一只前爪，轻轻碰了一下棋盘边上的一颗黑棋子，再把爪子收回去，最后它舔了舔那只爪子，继续看着棋盘。镜头从猫的正侧面开始，以猫为中心，贴着同样的距离缓慢向右环绕大约四分之一圈，最后停在猫的正面偏侧的位置，全程匀速，一个连续镜头。油灯的火苗轻轻跳动，灯光在白毛和棋子上移动。声音：油灯灯芯轻爆，棋子在木盘上的一声轻响，屋外隐约的虫鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera test: 环绕. Check: did the camera do this move, did the cat do every step in order, did the picture hold while the camera moved."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: K10
+  sequence: seq-01
+  time: [0, 14]
+  beat: "运镜 · 主观视角 · 猫眼里的池塘"
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: "Camera tests"
+  framing: ""
+  composition: ""
+  camera: ""
+  subject_action: "主观视角 · 猫眼里的池塘"
+  emotion: {}
+  set: ""
+  sfx: ""
+  start_frame: "none (text-to-video)"
+  end_frame: "none"
+  motion_prompt: "手绘 2D 动画，柔和水彩质感，温柔线条，暖晨光映清凉水绿色。初夏的清晨，一座园子里，一片深绿的草丛通向一方小池塘，池里有圆圆的荷叶和一支尖尖的小荷，池边一块深色的青石。这是一只小白猫自己眼睛看到的画面，镜头贴近地面，和猫的眼睛一样高，画面最下方偶尔能看到两只雪白的前爪。先是镜头在高高的草叶之间慢慢向前走，草叶从两边擦过，接着走出草丛，池塘出现在眼前，然后镜头停在池边的青石上，低头看了一眼水里自己的倒影，一张圆圆的白猫脸，再抬起来，最后一只红蜻蜓飞来，落在小荷的尖上，镜头跟着蜻蜓轻轻转过去。全程是猫的第一视角，移动的速度像猫在走路，带着一点点轻微的起伏，一个连续镜头。水面漾着细细的波纹，晨光照在荷叶上。声音：草叶沙沙，几声蛙鸣，细小的水声，蜻蜓翅膀的轻响。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。"
+  video_look: ""
+  review_note: "Camera test: 主观视角. Check: did the camera do this move, did the cat do every step in order, did the picture hold while the camera moved."
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null

@@ -1,0 +1,98 @@
+[
+ {
+  "shot": "V01",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat (S1) says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 7,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "V02",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a 20-year-old woman's bright, clear, natural conversational voice at medium-high pitch and a quick rate (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 7,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "V03",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a playful little girl's voice, about six years old, high pitch, a bit cheeky (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 7,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "V04",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a teenage girl's flat, deadpan, slightly sarcastic voice, casual, like complaining to a friend, not an announcer (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 7,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "V05",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a young man's soft, warm, relaxed voice in his early twenties, medium pitch (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 7,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "V06",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, whispering in a young woman's breathy voice very close to the microphone (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 7,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "V07",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a young woman's tired, natural, everyday voice, sighing first and pausing briefly in the middle of the sentence (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 7,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "V08",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a young woman's lazy, casual voice with a light Beijing accent, drawling, amused (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 7,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "V09",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a young American woman's casual vlogger voice, mid-twenties, fast and natural, like talking to a friend, not an announcer (S1), says: <d>[English] Nobody has come to greet me today. Rude.</d> After the line it blinks slowly and looks away; its tail flicks once.\n\noverall_soundscape: Quiet dusk air, a faint wind.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 7,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "V10",
+  "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, photorealistic. A static medium close-up of a young woman in a pale blue Song dynasty dress standing in a courtyard under a plum tree, looking into the camera. She (S1), with the natural, unpolished, conversational voice of a 20-year-old woman, a small laugh in her voice, not a narrator, says: <d>[Chinese] 你来得正好，梅花刚开。</d> She smiles and a petal falls past her shoulder.\n\noverall_soundscape: A light breeze through branches, quiet courtyard air.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 7,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "V11",
+  "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, photorealistic. A static medium close-up of a young scholar in a white Song dynasty robe sitting at a desk by a rainy window, looking up into the camera. He (S1), with the quiet, natural, slightly hesitant voice of a 22-year-old man, says: <d>[Chinese] 这场雨，下了三天了。</d> He glances at the window.\n\noverall_soundscape: Steady rain outside, a quiet room.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 7,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "V12",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A slow truck right along a misty river at dawn; a lone fisherman in a straw cape sits in a small boat, his mouth closed, not speaking. A young woman's gentle, intimate voice, close to the microphone and unhurried (S1), says in an off-screen voiceover: <d>[Chinese] 孤舟蓑笠翁，独钓寒江雪。</d>\n\noverall_soundscape: Soft falling snow, water lapping against the boat.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 10,
+  "aspect": "9:16",
+  "use_pe": false
+ }
+]

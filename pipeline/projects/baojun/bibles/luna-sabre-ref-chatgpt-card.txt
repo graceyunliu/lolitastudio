@@ -1,0 +1,9 @@
+ChatGPT card: 露娜's sabre reference (baojun, for duel prompt v2 as 图片5)
+Reference file to attach in ChatGPT: /Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/luna_master_sheet_v9_correct_hair_tie_cape.png (for the hilt and metal only)
+Save the result into /Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/ as luna_sabre_ref.png (do not create folders).
+
+Prompt:
+A weapon reference sheet, vertical 9:16, plain warm grey studio background, photoreal product photography, soft even light, no hands, no people, no text.
+One single-edged Chinese sabre (弯刀) shown three ways, large in frame: full side view lying diagonally, a close view of the blade's curve, and the hilt.
+The blade is clearly and strongly curved like a crescent moon (about 15 degrees of curve over its length), the back of the blade on the outer arc, the cutting edge on the inner arc, tip sweeping upward. Polished pale silver steel with a faint frosted moon-phase etching near the spine.
+Hilt and guard from the attached sheet: dark wrapped grip, small round bronze guard, bronze pommel cap. Overall length about 95 cm. Not a straight sword, not a katana with a slight curve: the curve must read at a glance.

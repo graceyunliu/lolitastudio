@@ -1,0 +1,20 @@
+# Edit decision list. `lgc.py render <project>` builds the video from this file,
+# so every version is reproducible. Never edit by hand in an NLE without writing the op here.
+edit:
+  version: 1
+  fps: 30
+  size: [1920, 1080]
+  guide_audio: null      # temp guide track; export also writes a silent master
+  ops:
+    - clip: S01_v1.mp4   # file under media_root/clips
+      in: 0.0
+      out: 3.0
+      speed: 1.0         # below 0.9 triggers an interpolation/jitter check
+      reverse: false
+      crop: null         # {top: 0.0, height: 1.0} as fractions, to reframe
+      hold_last: 0.0     # freeze the last frame this many seconds
+      transition: cut    # cut | fade (into the next op)
+      transition_s: 0.0
+      reason: ""         # why this op exists, e.g. "reversed to turn a pullback into a push-in"
+# Planned (Grace, Nov 27): cold open = 1 s flash of the S09 sweep (slow motion, ring of snow), then a hard cut to S01.
+# Add it as the first op once S09 has a kept clip.

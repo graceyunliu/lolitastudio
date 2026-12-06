@@ -1,0 +1,104 @@
+date,shot,type,tool,model,prompt_ref,cost_usd,credits,keeper,failure_reasons,file,version
+2026-11-12,nuba_portrait,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#nuba_portrait seed=965418207,0,,,,nuba_portrait_c1.jpg,
+2026-11-12,nuba_portrait,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#nuba_portrait seed=408614638,0,,,,nuba_portrait_c2.jpg,
+2026-11-12,nuba_fullbody,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#nuba_fullbody seed=689063741,0,,,,nuba_fullbody_c1.jpg,
+2026-11-12,nuba_fullbody,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#nuba_fullbody seed=1135310311,0,,,,nuba_fullbody_c2.jpg,
+2026-11-12,fengbo,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#fengbo seed=718887638,0,,,,fengbo_c1.jpg,
+2026-11-12,fengbo,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#fengbo seed=2105944107,0,,,,fengbo_c2.jpg,
+2026-11-12,yushi,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#yushi seed=1647320402,0,,,,yushi_c1.jpg,
+2026-11-12,yushi,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#yushi seed=208879742,0,,,,yushi_c2.jpg,
+2026-11-12,chiyou_warrior,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#chiyou_warrior seed=1966537465,0,,,,chiyou_warrior_c1.jpg,
+2026-11-12,chiyou_warrior,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#chiyou_warrior seed=628326256,0,,,,chiyou_warrior_c2.jpg,
+2026-11-12,storm_valley,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#storm_valley seed=1816499413,0,,,,storm_valley_c1.jpg,
+2026-11-12,storm_valley,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#storm_valley seed=1765037126,0,,,,storm_valley_c2.jpg,
+2026-11-12,village_road_north,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#village_road_north seed=2075613709,0,,,,village_road_north_c1.jpg,
+2026-11-12,village_road_north,still,cloudflare-workers-ai,flux-2-dev,prompts.yaml#village_road_north seed=377243088,0,,,,village_road_north_c2.jpg,
+2026-11-12,nuba_portrait,still,chatgpt-desktop,chatgpt-image (Plus),prompt 1 (fixed) from chat,0,,candidate,,nuba_portrait_gpt1.png,
+2026-11-12,style_test_A,test,fal.ai,wan-3.0 720p-class 5s,style A photoreal,0.50,,no,photoreal invited naturalistic motion: she walked although told to stay still,短剧/山海经/video-model-tests,
+2026-11-12,style_test_A,test,fal.ai,kling-v4 720p 5s,style A photoreal,0.785,,no,style not chosen,短剧/山海经/video-model-tests,
+2026-11-12,style_test_B,test,fal.ai,wan-3.0 1080p-class 5s,style B,1.00,,reference,,短剧/山海经/video-model-tests,
+2026-11-12,style_test_B,test,fal.ai,wan-3.0 720p-class 5s rerun,style B,0.50,,reference,,短剧/山海经/video-model-tests,
+2026-11-12,style_test_B,test,fal.ai,kling-v4 720p 5s,style B,0.785,,reference,,短剧/山海经/video-model-tests,
+2026-11-12,style_test_B,test,fal.ai,flux-3-max 720p 5s (promo),style B,0.425,,no,weaker than Wan/Kling for this project,短剧/山海经/video-model-tests,
+2026-11-12,style_test_B,test,fal.ai,minimax-h3-max 768p 5s (promo),style B,0.28,,no,weaker than Wan/Kling for this project,短剧/山海经/video-model-tests,
+2026-11-12,style_test_B,test,fal.ai,seedance-2.5 720p 4s,style B,1.87,,no,weaker than Wan/Kling for this project; most expensive per second,短剧/山海经/video-model-tests,
+2026-11-12,style_test_C,test,fal.ai,wan-3.0 720p-class 5s,style C game CG,0.50,,no,"hard, over-polished, game-asset look",短剧/山海经/video-model-tests,
+2026-11-12,style_test_C,test,fal.ai,kling-v4 720p 5s,style C game CG,0.785,,no,"hard, over-polished, game-asset look",短剧/山海经/video-model-tests,
+2026-11-12,nuba,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/01-goddess-turnaround.png,
+2026-11-12,fengbo,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/02-wind-earl-turnaround.png,
+2026-11-12,yushi,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/03-rain-master-turnaround.png,
+2026-11-12,scale_lineup,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/04-three-character-scale-lineup.png,
+2026-11-12,storm_valley,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/01-goddess-reveal.png,
+2026-11-12,fengbo_reveal,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/02-wind-earl-reveal.png,
+2026-11-12,yushi_reveal,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/03-rain-master-reveal.png,
+2026-11-12,confrontation,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/04-three-character-confrontation.png,
+2026-11-12,first_clash,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/05-first-elemental-clash.png,
+2026-11-13,PIPELINE_TEST,test,atlas,wan3 720p 3s,jobs.jsonl 1760ecee2f1545e7 (billed 0.24 vs est 0.12),0.24,,,,PIPELINE_TEST_v1.mp4,
+2026-11-13,nuba_portrait,test,atlas,gpt-image-2.5-flare/edit high 1152x2048 (ref nuba_portrait_gpt1.png),c01a685cc213494d billed,0.044,,candidate,,nuba_styleB_gpt25_c1.png,
+2026-11-13,chiyou,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/05-chiyou-turnaround.png,
+2026-11-13,village_road_north,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/01-village-road-north-master.png,
+2026-11-13,north_road_mid,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/02-north-road-mid-journey.png,
+2026-11-13,mountain_pass_storm,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/03-mountain-pass-storm-approach.png,
+2026-11-13,battlefield_edge,still,external,grace-approved,APPROVED-PHOTOREAL,0,,yes,,approved-photoreal/04-battlefield-edge-arrival.png,
+2026-11-13,S01,video,atlas,wan3 720p 4s,jobs.jsonl 35fa6f21c9784a95,0.32,,no,supercell looks like a ball of fumes and too cgi,S01_v1.mp4,landscape
+2026-11-13,S01,video,atlas,wan3 720p 4s,jobs.jsonl 52b31983eb2e4673,0.32,,yes,,S01_v2.mp4,landscape
+2026-11-13,S05,still,unlogged,,logged by Studio at review,,,yes,,S05_start.png,landscape
+2026-11-13,S06,still,unlogged,,logged by Studio at review,,,yes,,S06_start.png,landscape
+2026-11-13,S05,video,atlas,wan3 720p 3s,jobs.jsonl d518a00e0ba34d5c,0.24,,yes,,S05_v1.mp4,landscape
+2026-11-13,S08,still,unlogged,,logged by Studio at review,,,yes,,S08_start.png,landscape
+2026-11-13,S06,video,atlas,wan3 720p 3s,jobs.jsonl 93f372e93c7a4041,0.24,,no,the rain affect looks too fake and cgi. it doesn't match the style of everything else,S06_v1.mp4,landscape
+2026-11-13,S06,video,atlas,kling4 720p 3s,jobs.jsonl c882c31898cc41e1,0.4286,,no,the mand arm doesnt make movement even though prompt says lift one arm,S06_v2.mp4,landscape
+2026-11-13,S02,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,candidate,,landscape/stills/S02_start.png,
+2026-11-13,S03,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,yes,,landscape/stills/S03_start.png,
+2026-11-13,S04,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,yes,,landscape/stills/S04_start.png,
+2026-11-13,S07,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,yes,,landscape/stills/S07_start.png,
+2026-11-13,S09,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,yes,,landscape/stills/S09_end.png,
+2026-11-13,S09,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,yes,,landscape/stills/S09_start.png,
+2026-11-13,S10,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,yes,,landscape/stills/S10_end.png,
+2026-11-13,S10,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,yes,,landscape/stills/S10_start.png,
+2026-11-13,S11,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,,,landscape/stills/S11_start.png,
+2026-11-13,S12,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,,,landscape/stills/S12_end.png,
+2026-11-13,S12,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,,,landscape/stills/S12_start.png,
+2026-11-13,S13,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,yes,,landscape/stills/S13_start.png,
+2026-11-13,S14,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,candidate,,landscape/stills/S14_end.png,
+2026-11-13,S14,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,,,landscape/stills/S14_start.png,
+2026-11-13,S16,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,yes,,landscape/stills/S16_end.png,
+2026-11-13,S16,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,candidate,,landscape/stills/S16_start.png,
+2026-11-13,S17,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,,,landscape/stills/S17_start.png,
+2026-11-13,S18,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,yes,,landscape/stills/S18_end.png,
+2026-11-13,S18,still,chatgpt,gpt-image,structure/still-prompts-landscape.md,0,,yes,,landscape/stills/S18_start.png,
+2026-11-13,S02,video,atlas,wan3 720p 3s,jobs.jsonl 2c332c3ca4624de2,0.24,,yes,the end frame was inconsistent with start frame ,S02_v1.mp4,landscape
+2026-11-13,S02,video,atlas,kling4 720p 3s,jobs.jsonl 9e5e473cd8c842b9,0.4286,,no,the start and end frame did not place her and video affects in the same place,S02_v2.mp4,landscape
+2026-11-13,S04,video,atlas,wan3 720p 3s,jobs.jsonl 7d3ee88f2ec14d63,0.24,,yes,,S04_v1.mp4,landscape
+2026-11-13,S03,video,atlas,wan3 720p 3s,jobs.jsonl 7d6fdd8b58c648e2,0.24,,yes,,S03_v1.mp4,landscape
+2026-11-13,S02,still,unlogged,,logged by Studio at review,,,yes,,S02_end.png,
+2026-11-13,S02,video,atlas,wan3 720p 3s,jobs.jsonl 0cbc633703a447e1,0.24,,,,S02_v3.mp4,landscape
+2026-11-13,S07,video,atlas,wan3 720p 4s,jobs.jsonl a55d2f52e88b4d8d,0.32,,no,the motion is awkward,S07_v1.mp4,landscape
+2026-11-13,S06,video,atlas,kling4 720p 3s,jobs.jsonl c8f03008899a4d3f,0.4286,,yes,,S06_v3.mp4,landscape
+2026-11-13,S15,still,unlogged,,logged by Studio at review,,,yes,,S15_start.png,landscape
+2026-11-13,S11,still,unlogged,,logged by Studio at review,,,yes,,S11_start.png,landscape
+2026-11-13,S12,still,unlogged,,logged by Studio at review,,,yes,,S12_start.png,landscape
+2026-11-13,S12,still,unlogged,,logged by Studio at review,,,yes,,S12_end.png,landscape
+2026-11-13,S18,still,unlogged,,logged by Studio at review,,,yes,,S18_end.png,landscape
+2026-11-13,S11,video,atlas,wan3 720p 3s,jobs.jsonl 8107cb9c5f3049aa,0.24,,no,"her movements look like a photo and not fluid, the affects are weird too",S11_v1.mp4,landscape
+2026-11-13,S10,video,atlas,wan3 720p 3s,jobs.jsonl 369f1c83009947de,0.24,,yes,,S10_v1.mp4,landscape
+2026-11-13,S09,video,atlas,wan3 720p 3s,jobs.jsonl 4597bce274084078,0.24,,yes,,S09_v1.mp4,landscape
+2026-11-13,S11,video,atlas,kling4 720p 3s,jobs.jsonl cbdf2787dd5f425b,0.4286,,no,the hold made the person look like stick figure,S11_v2.mp4,landscape
+2026-11-13,S12,video,atlas,kling4 720p 3s,jobs.jsonl 2e6420df2ab04b83,0.4286,,yes,,S12_v1.mp4,landscape
+2026-11-13,S14,still,unlogged,,logged by Studio at review,,,yes,,S14_start.png,landscape
+2026-11-13,S14,still,unlogged,,logged by Studio at review,,,candidate,,S14_end.png,landscape
+2026-11-13,S18,video,atlas,kling4 720p 4s,jobs.jsonl 3821da53180641ca,0.5715,,yes,,S18_v2.mp4,landscape
+2026-11-13,S11,video,atlas,kling4 720p 3s,jobs.jsonl 20b3104d465342d5,0.4286,,yes,,S11_v3.mp4,landscape
+2026-11-13,S15,video,atlas,kling4 720p 3s,jobs.jsonl 06f7838a41ce4e11,0.4286,,yes,,S15_v2.mp4,landscape
+2026-11-13,S13,video,atlas,wan3 720p 3s,jobs.jsonl 0a8c41b715fc4799,0.24,,yes,,S13_v2.mp4,landscape
+2026-11-13,S18,video,atlas,wan3 720p 4s,jobs.jsonl b09dd21c64fb4ffd,0.32,,,,S18_v1.mp4,landscape
+2026-11-13,S16,video,atlas,wan3 720p 3s,jobs.jsonl 72b423fedb7a4f95,0.24,,yes,,S16_v1.mp4,landscape
+2026-11-13,S15,video,atlas,kling4 720p 3s,jobs.jsonl 917d6be1333440f2,0.4286,,,,S15_v1.mp4,landscape
+2026-11-13,S08,video,atlas,kling4 720p 3s,jobs.jsonl 23d9ca9e7d944a7b,0.4286,,,,S08_v1.mp4,landscape
+2026-11-13,S14,video,atlas,wan3 720p 3s,jobs.jsonl 16eff82e1687418c,0.24,,,,S14_v1.mp4,landscape
+2026-11-13,S13,video,atlas,kling4 720p 3s,jobs.jsonl 47042ac5a2c44ec8,0.4286,,,,S13_v1.mp4,landscape
+2026-11-13,S14,video,atlas,kling4 720p 3s,jobs.jsonl e7e1c696e9c345d3,0.4286,,,,S14_v2.mp4,landscape
+2026-11-13,S16,video,atlas,kling4 720p 3s,jobs.jsonl 87b18865c6ff4275,0.4286,,,,S16_v2.mp4,landscape
+2026-11-13,S08,video,atlas,kling4 720p 3s,jobs.jsonl a264054a23614b69,0.4286,,,,S08_v2.mp4,landscape
+2026-11-13,S16,video,atlas,wan3 720p 3s,jobs.jsonl 813e9cff9ef04346,0.24,,,,S16_v3.mp4,landscape
+2026-11-13,S16,video,atlas,wan3 720p 3s,jobs.jsonl b08baa12d8a64337,0.24,,,,S16_v4.mp4,landscape

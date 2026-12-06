@@ -1,0 +1,48 @@
+# Set geography for 九尾狐 III: the arrow. Marks are metres on a top-down plan (x east, y north).
+# One scene holds all three locations of the ChatGPT kit, because the blocking engine checks the
+# 180-degree line only between shots of the same scene:
+#   A. the stone shelf at the river bend (him, her, the hit, the catch)   -> beats 1, 3, 4, 6, 7, 8, 9
+#   B. the dark pine grove on the far bank (the hunters' firing point)    -> beats 2, 5 (cameras c02, c05)
+#   C. the shoal below the bend, from above                               -> beat 10 (camera c10)
+# The line runs from him (shelf) to the hunters (grove), west to east. Every camera stays SOUTH of it
+# (y < 0, the near-bank / downstream side), so in every shot he is frame left, the hunters frame right
+# and the arrow travels right to left.
+aspect: "9:16"
+scenes:
+  - id: river_bend
+    cast: {her: "she (the woman in red, or the white fox)", man: the man, hunters: "the two hunters (faceless silhouettes)"}
+    line: [him, hunters]          # him on the shelf to the hunters in the grove; cameras stay on the south side
+    # Sun (added 2026-11-26, script supervisor card check). One fixed world position for every shot: bearing 95 deg
+    # (same angle convention as the cameras: 0 east, 90 north), low (about 5 to 8 deg above the ridge line), over the
+    # upstream bend. Every camera faces 42 to 90 deg, so the sun is always ahead of the camera at frame LEFT:
+    # in frame at the left edge in S01 only, off frame left in S02 to S09, beyond the top edge in S10 (tilted down).
+    # Shadows fall toward frame right and toward the camera. Informational: blocking.py does not read this key yet.
+    sun: {bearing: 95, elevation: low}
+    marks:
+      him: [0, 0]                 # the man at the water's edge on the shelf, gazing downstream, back to the far bank
+      her_kneel: [1.0, 1.4]       # she kneels at the water's edge behind him and to his right (beats 1, 3, start of 4)
+      run_end: [1.7, 1.1]         # end of her first strides toward the river (beat 4); she is the fox here
+      leap: [1.8, 0.6]            # the fox springs up beside him, heading right (beat 6 start)
+      hit: [2.6, 0.0]             # impact, ON the line toward the hunters: to his right, at about his head height
+      fall_mid: [2.0, -0.3]       # she falls back toward frame left, toward him (beats 7, 8)
+      catch: [1.3, -0.5]          # where he catches her, at chest height (beat 8 end)
+      her_land: [1.3, -0.5]       # where she lands after the hit: in his arms, across his knee (beats 9, 10)
+      him_kneel: [1.0, -0.3]      # where his lunge to the right ends and he sinks to one knee (beats 8 end, 9, 10)
+      hunters: [22, 0]            # the archer's firing point at the edge of the grove on the far bank, on a low rise
+      hunter_crouch: [22.6, 0.6]  # the second hunter, crouching beside the archer
+      arrow_drift: [4, -9]        # the spent arrow drifting downstream in the shoal (beat 10)
+    props:
+      old_pine: {at: [-3.5, 2.0], r: 0.8}     # old twisted pine leaning over the shelf: frame left in shelf shots
+      river: {at: [11, 0], r: 6.5}            # gold river between the shelf (west) and the grove (east); flows south into the shoal
+      grove: {at: [24, 1.5], r: 3}            # dark pines on the far bank: frame right
+    cameras:
+      c01_close:  {at: [1.1, -0.5],  facing: 89, lens: 85,  height: 1.0}              # beat 1: her close, left third, looking right
+      c02_grove:  {at: [7.0, -13.0], facing: 49, lens: 35,  height: 1.6}              # beat 2: from the near bank below the bend, the archer three-quarter aiming frame left
+      c03_medium: {at: [-0.8, -3.4], facing: 71, lens: 50,  height: 1.6}              # beat 3: him foreground left, her behind just right of center
+      c04_track:  {at: [0.0, -2.9],  facing: 77, lens: 50,  height: 1.4}              # beat 4: tracking with her first strides, left to right (he is just off frame left)
+      c05_insert: {at: [19.0, -8.0], facing: 73, lens: 135, height: 1.8}             # beat 5: long lens insert on the bow hand, hand frame right, arrow pointing left
+      c06_side:   {at: [-0.6, -5.0], facing: 70, lens: 28,  height: 1.6}              # beat 6: wide side view, him left, the hit to his right
+      c07_impact: {at: [-3.1, -4.0], facing: 42, lens: 50,  height: 1.6}              # beat 7: fox right third at impact, his shoulder at the left edge
+      c08_lunge:  {at: [-0.9, -5.5], facing: 71, lens: 50,  height: 1.6}              # beat 8: him left lunging right, falling fur top right
+      c09_catch:  {at: [0.8, -3.3],  facing: 81, lens: 50,  height: 2.2, tilt: -15}   # beat 9: slightly high medium close on the catch
+      c10_aerial: {at: [1.2, -16.0], facing: 90, lens: 35,  height: 20, tilt: -55}    # beat 10: aerial over the shoal, the pair small in the middle

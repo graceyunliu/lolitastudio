@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] Traditional Chinese shadow puppet theatre filmed from the audience: flat translucent painted leather puppets with jointed limbs moved on thin rods behind a glowing backlit white cloth screen, warm lamp light, visible cloth weave, puppets in red, green and black with fine cut-out patterns. A wide shot of the screen: a warrior puppet with a wooden staff staggers drunkenly along a mountain path past a cut-out pine tree. [Shot 2] At 00:04.000, the camera cuts to a closer shot of the screen as a big striped tiger puppet springs out from behind a rock and the warrior puppet jumps back, staff raised. [Shot 3] At 00:08.000, the camera cuts to a wide shot of the screen as the two puppets fight: the tiger pounces three times, the warrior flips over it, the staff snaps in two. [Shot 4] At 00:12.000, the camera cuts to a closer shot as the warrior puppet sits astride the tiger puppet and raises one fist high. The lamp flickers.\n\noverall_soundscape: Live percussion from behind the screen: fast wooden clappers, a small gong, a drum roll, leather puppets tapping on cloth, an audience cheering at the end.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

@@ -1,0 +1,38 @@
+# Listening presets for rooms (spec section 5.2). Grace edits this file.
+# The chair (chief_of_staff) is always added and always speaks last; do not list it here.
+# A project room uses `default` unless its room/room.yaml sets `listening:` or `preset:`.
+presets:
+  default:            # Grace, Nov 28: production rooms listen with the Creative director and Producer (+ the chair); Growth, Monetization and R&D lead moved to on call (called in by their topic words). Was the five handbook leads (Q7, Nov 26).
+    - creative_director
+    - producer
+  business:           # the five handbook leads, for business or strategy rooms (Q7, Nov 26)
+    - creative_director
+    - producer
+    - growth
+    - monetization
+    - rnd_lead
+  roundtable:         # the roundtable guide v2 set
+    - creative_director
+    - editor
+    - growth
+    - showrunner
+    - research_strategist
+    - professor
+  music_video:        # default plus blocking and camera
+    - creative_director
+    - producer
+    - growth
+    - monetization
+    - rnd_lead
+    - script_supervisor
+    - cinematographer
+  etsy:
+    - shop_manager
+    - copywriter
+    - monetization
+    - growth
+  wordless_film:      # core seats of the eigen-wordless-film skill (its Stylist is covered by Production designer here)
+    - creative_director
+    - cinematographer
+    - editor
+    - script_supervisor

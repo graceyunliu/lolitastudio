@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic documentary footage, natural light, slow steady camera. An aerial shot descending toward a huge round earthen tulou building with a dark tiled ring roof among green tea terraces in Fujian. A woman narrator (S1) with a dry, friendly American voice says in an off-screen voiceover: <d>[English] Fifteen seconds in a tulou. One round house. One whole clan.</d> [Shot 2] At 00:05.000, the camera cuts to a point-of-view shot walking through the single thick wooden gate into the open circular courtyard, wooden balconies stacked in rings above, red lanterns, laundry, an old woman sorting tea leaves on a bamboo tray. The narrator (S1) says: <d>[English] The walls are rammed earth, as thick as a car is wide.</d> [Shot 3] At 00:10.000, the camera cuts to a shot looking straight up from the centre of the courtyard at the ring of roof and a circle of sky. The narrator (S1) says: <d>[English] Eight hundred years of family group chat.</d> There is no on-screen text.\n\noverall_soundscape: Mountain wind, chickens, wooden floorboards creaking, voices echoing in the courtyard.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

@@ -1,0 +1,348 @@
+# Shot ledger for 九尾狐 IV: journey (为你而来 part 4). Built 2026-11-27 from source/jiuweihu4-journey-treatment.md, structure/beat-map.md and structure/story-check.md.
+# Video model: project.yaml video_model (Seedance in Dreamina). Screen rule: they travel east toward frame right; he is frame left, she frame right of him.
+# Opening changed to the wonder (Grace Nov 27). No seal mark on his hand (Grace Nov 27).
+# 2026-11-27: longer-cut plan. S02 and S10 dropped (spare stills kept); 9 shots, about 34 s, cuts 2 to 6 s. Trim to the song section in the edit.
+shots:
+- id: S01
+  sequence: seq-01
+  time: [0, 6]
+  beat: she lays a path of light across the still water (the wonder open)
+  lyric: ''
+  tier: C
+  scene: yaoshui
+  camera_setup: c01_pull
+  framing: MWS at waist height, pulling back and rising to a high wide, 35mm, deep focus
+  composition: the pair on the left third (he left, she right of him), still pale water filling the frame to the right, low dawn mist
+  camera: '拉远并上升: pull back and rise, smooth, slow to steady'
+  subject_action: she lifts one hand palm down toward the water; lotus-shaped ripples of pale light spread from it into a path across the water
+  emotion: 'her: quiet certainty; him: watching, soft wonder'
+  set: '弱水 at dawn: a wide, very still pale water, thin low mist, far shore a faint line of dark hills at frame right; low gold sun beyond the far shore at frame right, cool grey-blue sky'
+  refs: [girl, man, man_full, couple]
+  sfx: water hush, a soft chime as each ripple blooms
+  blocking:
+    man: {start: him, facing: 0}
+    her: {start: her, facing: 0}
+  start_frame: 'S01_start.png: medium-wide at waist height, he left and she right of him at the water''s edge, her hand just lowering toward the water, first ripples forming'
+  end_frame: 'S01_end.png: same two small on the left, now from high above, a long path of lotus-shaped light ripples crossing the water toward the far shore at frame right'
+  motion_prompt: Medium-wide shot at the edge of still pale water at dawn, 35mm, camera at waist height. The camera pulls slowly straight back and rises, smooth and steady, until it looks down from high above the shore over a wide field of water. He stands on the left third; she stands beside him at frame right, lifts one hand palm down toward the water, and from her palm rings of pale silver-white light spread across the surface and bloom into lotus-shaped ripples that form a thin glowing path stretching away toward the far shore at frame right. The light is soft and thin, never a beam. He stays still, watching. Low mist drifts over the water. His cream and sage outfit and her red robe stay unchanged; no other people.
+  transition_out: cut_on_action
+  join: 'CUT  # lands on the path; S02 starts on their first step onto it'
+  locks: &id001 [identity, costume, height_difference, vermilion_is_the_only_saturated_red]
+  risk_tags: [effect, end_frame]
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  notes: 'The hook: wonder in the first 3 s (story check flag 1). Her power: pale silver-white ripples, not a beam. The red robe is the only saturated red.'
+  seconds: 6
+- id: S02
+  flags_ok: [composition says, flips screen side]   # Nov 28: solo leap shot, she starts left of centre and travels right; he is off frame, so her side relative to him does not apply
+  sequence: seq-01
+  time: [6, 14]
+  seconds: 8
+  beat: she leaps across the water on the lotus path (Grace, Nov 28; replaces the walk on the water)
+  lyric: ''
+  tier: C
+  scene: yaoshui
+  camera_setup: c02_follow
+  framing: medium-wide side follow, full figure, 35mm, camera at waist height, deep focus
+  composition: her full figure mid-leap just left of centre, moving toward frame right; the glowing lotus ripples of S01's path on the water below and ahead of her, leading to the far shore at frame right; low gold sun at frame right, thin mist on the water; he is not in frame (he stays on the shore behind, off frame left)
+  camera: "低空掠镜 → 横移并上升 → 缓停 (kb camera-moves: AIGC advanced, 100 moves #20); untested on Seedance"
+  subject_action: she leaps lightly from one glowing lotus ripple to the next across the still water, toward the far shore; each landing makes the lotus glow brighter and spread a ring of pale light
+  emotion: 'joy, lightness, freedom'
+  set: '弱水 at dawn as in S01: wide, very still pale water, thin low mist, far shore a faint line of dark hills at frame right, low gold sun beyond it at frame right, cool grey-blue sky'
+  refs: [girl, yaoshui_dawn]
+  sfx: soft chime on each landing, water hush, cloth rustle
+  blocking:
+    her: {start: her_leap_a, end: her_leap_b, facing: 0}
+  start_frame: "S02_start.png: low over the still water at dawn, glowing lotus ripples close in the foreground; she in the mid-ground left of centre, full figure, just pushing off a glowing lotus into a light leap toward frame right, robe, gauze and vermilion ribbons streaming back toward frame left; the lotus path glowing ahead to the far shore; low gold sun at frame right rimming her hair (matches the 低空掠镜 opening, Nov 28)"
+  end_frame: 'none: first frame only'
+  motion_prompt: "Medium-wide, low angle, 35mm, deep focus, 8 seconds. 0 to 2 s: the camera skims fast and low across the still water toward her, glowing lotus ripples rushing past just under the lens. 2 to 6 s: it swings into a smooth side track at her pace toward frame right, rising slowly as she leaps lightly from lotus to lotus, each landing blooming into a ring of silver-white light with no splash; her red robe, blush gauze and vermilion ribbons stream back toward frame left. 6 to 8 s: the camera eases to a stop at her height as she lands on a wide lotus and looks back over her shoulder toward the shore at frame left with a soft smile. Low gold dawn sun at frame right rims her hair and the edges of the gauze; thin mist drifts between camera and water. Cinematic look: anamorphic feel, gentle film grain, atmospheric haze between layers, soft highlight roll-off. Only she moves; her face, hair ornaments and red robe stay unchanged; no other people in frame."
+  transition_out: hard_cut
+  join: 'CUT  # from the high wide of S01 to the follow; S03 is a new place'
+  locks: *id001
+  risk_tags: [effect, body_motion]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Grace, Nov 28 01:11 in the Room: \"can we add a shot with the camera following her jumping on the water after the lotus marks appear\"; at 01:22: replaces the old S02 (walk on the water, cut Nov 27). Light, floating leaps, never a splash (L026: a full-body leap invites drift; check the clip for body and face). Nov 28: 8 s phased prompt; added a small beat at the end (she looks back toward the shore and smiles), Grace may cut it. Nov 28 kb pass: Untested on Seedance: the fast low skim into a rising side track. Watch: the skim stays low over water without splash, and her face stays on model while leaping."
+- id: S03
+  sequence: seq-01
+  time: [14, 20]
+  beat: dusk on the hill
+  lyric: ''
+  tier: C
+  scene: qingqiu
+  camera_setup: c03_follow
+  framing: medium-wide follow from behind, 35mm, camera at chest height
+  composition: the pair on a stone path climbing toward frame right, he on the left, she on the right, pines close on both edges, warm dusk light ahead
+  camera: "背后跟拍 → 前景遮挡 → 越顶上升 reveal (kb: 100 moves #26, #18; lens-and-light: foreground drift); untested on Seedance"
+  subject_action: they climb a hill path walking east
+  emotion: quiet, travelling together
+  set: '青丘 foothills at dusk: stone path, dark pines, red-gold leaves, valley mist, warm light ahead and low'
+  refs: [girl, man_full]
+  sfx: wind in pines, footsteps on stone
+  blocking:
+    man: {start: him_h, end: him_h2, facing: 0}
+    her: {start: her_h, end: her_h2, facing: 0}
+  start_frame: 'S03_start.png: from behind, the pair on the path, he left, she right, pines at the edges'
+  end_frame: 'none: first frame only'
+  motion_prompt: "Medium-wide follow from behind, eye level, 35mm, 6 seconds. 0 to 2 s: the camera glides forward behind them at their walking pace, slowly; he walks on the left and she on the right up a stone path east through dark pines toward warm dusk light. 2 to 4 s: a branch of red maple leaves sweeps soft and close across the foreground as she turns her head toward him and he looks down at her. 4 to 6 s: the camera pushes forward and rises slowly over their heads to reveal the path winding up ahead toward the glowing dusk sky and the misty valley below. Warm backlight from the dusk ahead outlines their hair and his gauze streamers; leaves drift down through the light. Cinematic look: anamorphic feel, gentle film grain, atmospheric haze between layers, soft highlight roll-off. Their outfits unchanged; no other people."
+  transition_out: hard_cut
+  join: 'CUT  # day to night; dusk to moonlit lanterns'
+  locks: *id001
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  notes: "Pines near the lens give speed; keep both people in frame. Nov 28: 6 s phased prompt; added a look between them and a rising reveal of the path. Nov 28 kb pass: Untested on Seedance: foreground occlusion plus the over-the-top rise. Watch: the rise reveals the path rather than cutting their heads off awkwardly."
+  seconds: 6
+- id: S04
+  sequence: seq-01
+  time: [20, 28]
+  beat: 'two lights: her fox-fire, his ember'
+  lyric: ''
+  tier: C
+  scene: qingqiu
+  camera_setup: c04_arc
+  framing: medium, arc under 90 degrees from behind his shoulder to his lit three-quarter face, 50mm
+  composition: he on the left third, she on the right third, blue-white lanterns opening along the path; a gold ember above his palm lighting his face
+  camera: "轨道弧形推镜 ≤90° + 虚实焦切换 (kb: 24 漫剧 moves); untested on Seedance"
+  subject_action: her blue-white fox-fire lanterns open one by one; he opens his palm and a gold ember kindles above it like a lamp
+  emotion: tender, power shown
+  set: '青丘 at night on the hill path: dark pines, deep blue night, blue-white fox-fire lanterns opening along the path'
+  refs: [girl, man]
+  sfx: soft ignitions, a low warm hum from the ember
+  blocking:
+    man: {start: him_l, facing: 0}
+    her: {start: her_l, facing: 0}
+  start_frame: 'S04_start.png: behind his shoulder, dark path, the lanterns still unlit, his palm just opening'
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: "Medium shot, eye level, 50mm, very shallow depth of field, 8 seconds. The camera arcs slowly around and in, less than ninety degrees, from behind his shoulder toward his face; he stays on the left third and she on the right. 0 to 3 s: focus is on the dark path beyond them, where her blue-white fox-fire lanterns open one by one and bloom into soft round bokeh. 3 to 5 s: he opens his palm and a single gold ember kindles above it; the focus pulls smoothly from the lanterns to his face, now lit warm gold from below. 5 to 8 s: the arc settles slowly on a three-quarter view of his face as he lifts his eyes from the ember to her, cool blue lantern light on one side of his face and warm gold on the other. The ember is small, white-gold core, dark ember edge, flowing like painted ribbon. Pine needles pass soft in the foreground. Cinematic look: anamorphic feel, gentle film grain, atmospheric haze between layers, soft highlight roll-off. Their outfits unchanged."
+  transition_out: hard_cut
+  join: 'CUT  # new place, new scale'
+  locks: *id001
+  risk_tags: [effect, end_frame]
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  notes: "Tier C camera (arc): if the arc fails, fall back to a slow push on his face. Nov 28 kb pass: Untested on Seedance: arc while pushing in plus rack focus. Watch: the focus really travels from the lanterns to his face, and the two-colour light (blue and gold) holds. Old end frame plan (before start only, Nov 28): S04 end still: three-quarter on his face lit warm gold, the ember above his open palm, blue-white lanterns open behind"
+  time_jump: true
+  cross_line: true
+  seconds: 8
+- id: S05
+  sequence: seq-01
+  time: [28, 38]
+  beat: above the cloud sea
+  lyric: ''
+  tier: C
+  scene: kunlun
+  camera_setup: c05_rise
+  framing: wide, rising along the cliff and tilting down, 28mm
+  composition: the two small at the cliff edge, a vast sea of cloud below lit by a rising moon, he left, she right
+  camera: "降镜 + 推近: from the high wide behind them, crane down and push in to their backs (start from the approved end still, no end frame; Grace, Nov 28)"
+  subject_action: they stand still at the cliff edge, ribbons and streamers in the wind
+  emotion: awe, scale
+  set: '昆仑 cliff at moonrise: grey stone, a few dwarf pines, a vast sea of cloud, a large pale moon rising at frame left'
+  refs: [girl, man_full]
+  sfx: high wind, a deep low tone
+  blocking:
+    man: {start: him_c, facing: 90}
+    her: {start: her_c, facing: 90}
+  start_frame: "S05_end_gpt1.png used as the START (Grace, Nov 28): high wide behind the two small figures on the cliff promontory, cloud sea, moon at upper left"
+  end_frame: "none: first frame only (Grace, Nov 28: v1 meshed between start and end stills that did not match, so this shot starts from the end still and runs free)"
+  motion_prompt: "Wide shot to medium-wide, high angle descending to eye level, 28mm, deep focus, 10 seconds. The camera starts high behind the two small figures standing at the edge of a pine-topped cliff promontory above a vast sea of cloud, a pale full moon at upper left. 0 to 4 s: it cranes down slowly and steadily toward them, pine branches and cloud wisps drifting past close in the foreground. 4 to 8 s: it keeps descending while pushing in behind them, the cloud sea sliding past beyond the rock with strong parallax. 8 to 10 s: it settles close behind them at their eye height, his gauze streamers and her red ribbons streaming in the wind, the moonlit cloud sea filling the frame beyond them. The moon stays at upper left; the cliff and the sea of cloud keep their shape. Cinematic look: anamorphic feel, gentle film grain, atmospheric haze between layers, soft highlight roll-off. Their outfits unchanged; no other people."
+  transition_out: hard_cut
+  join: 'CUT  # gold fire flare carries into S06'
+  locks: *id001
+  risk_tags: [end_frame]
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  notes: "Cover-worthy scale frame. Their size: tiny. Overlap in the centre is intended (one behind the other). Nov 28 kb pass: Untested on Seedance: rising orbit. Watch: parallax between rock and cloud, and that it lands on the approved end still (high behind them). Nov 28: v1 (start gpt2 to end gpt1) morphed the cliff and jumped the moon right and back while meshing two stills that did not match; v2 starts from the end still with no end frame and lands close behind them, leading into S06 (wide from behind, low)."
+  seconds: 10
+- id: S06
+  sequence: seq-01
+  time: [38, 48]
+  beat: he calls the phoenix
+  lyric: ''
+  tier: C
+  scene: kunlun
+  camera_setup: c06_back
+  framing: wide from behind, 35mm, camera at his eye height, pulling back
+  composition: he on the left third with his arm raised, she on the right, both facing the cloud sea; a ring of gold fire opening on the cloud sea ahead
+  camera: "低角度 → 时间凝滞 → 拉远并上升 (kb: AI 漫剧 #6 时间凝滞镜; 100 moves #19); untested on Seedance"
+  subject_action: he lifts his right hand and opens his palm to the sky; a ring of gold fire opens on the cloud sea and the phoenix unfolds upward from it
+  emotion: awe, the cover frame
+  set: 昆仑 cliff edge at moonrise, cloud sea below, the gold ring lighting the clouds from below
+  refs: [man_full, girl, phoenix]
+  sfx: a rising low tone, then a wingbeat
+  blocking:
+    man: {start: him_c, facing: 90}
+    her: {start: her_c, facing: 90}
+  start_frame: 'S06_start.png: from behind, his arm lifting, palm opening, the gold ring just forming on the cloud sea'
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: "Wide shot from behind, low angle, 35mm, deep focus, 10 seconds. 0 to 3 s: from low behind them, he stands at frame left and lifts his right hand, opening his palm to the sky; she stands beside him at frame right; a thin ring of gold fire, drawn like flowing painted ribbon with spiral curls, opens on the cloud sea ahead and spreads wide, its gold light sweeping up their backs. 3 to 4 s: time stops: ember sparks, cloud and her ribbons hang frozen in the air, everything sharp. 4 to 8 s: time restarts and the great phoenix from the reference rises out of the ring, wings opening, white-gold chest, ember-edged feathers, five long tail ribbons trailing, while the camera pulls back and rises slowly. 8 to 10 s: the phoenix hangs above the cloud sea with its wings fully open, the two small at the lower edge of the frame. Cold moonlight from the moon at upper left, warmed by gold from below. Cinematic look: anamorphic feel, gentle film grain, atmospheric haze between layers, soft highlight roll-off. No other creatures."
+  transition_out: hard_cut
+  join: 'CUT  # gold fire flare into the flight'
+  locks: [identity, costume, height_difference, vermilion_is_the_only_saturated_red, phoenix_per_master]
+  risk_tags: [effect, creature, end_frame]
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  notes: "Cover frame. Phoenix only from the approved master (masters/phoenix-turnaround-16x9.png). Nov 28 kb pass: Untested on Seedance: the 1 s time freeze and the rising pull-back. Watch: the freeze reads as a freeze (not a stall), and the phoenix stays on its master. Old end frame plan (before start only, Nov 28): S06 end still: the phoenix risen with its wings opening above the cloud sea, the two small at the lower edge"
+  seconds: 10
+- id: S07
+  sequence: seq-01
+  time: [48, 60]
+  beat: they ride east into the dawn
+  lyric: ''
+  tier: C
+  scene: sky
+  camera_setup: c07_chase
+  framing: wide chase from behind and above, 28mm, speed curve slow then burst then ease
+  composition: the phoenix large in the lower middle with the two riders tiny between its wing roots (he left, she right), clouds sweeping past, a thin gold sunrise line ahead at frame right
+  camera: "背后跟拍 → 飞跃俯冲 through the cloud hole → 压倾转弯 → 逐渐被甩开 (kb: AI 漫剧 #2; 100 moves #35, #50; test log: cloud-hole dive worked on Eigen, bank did not); the film's peak move; untested on Seedance"
+  subject_action: the phoenix flies east; they sit seated low between its wing roots
+  emotion: exhilaration, the peak
+  set: the sky above a sea of cloud flying east, a thin gold line on the horizon at frame right, deep blue above, moonlit cloud
+  refs: [phoenix, couple]
+  sfx: heavy slow wingbeats, wind rushing
+  blocking:
+    man: {start: him_r, facing: 0}
+    her: {start: her_r, facing: 0}
+  start_frame: 'S07_start.png: high behind the phoenix, the riders tiny between its wing roots, cloud sea below, a hole in the cloud ahead'
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: "Wide chase shot from behind and above, 28mm, deep focus, 12 seconds; the peak camera move of the film. The camera follows the great phoenix from the reference flying east; two tiny riders sit low between its wing roots, he at frame left and she at frame right, seated and still. 0 to 3 s: a slow glide over the sea of cloud close behind its tail ribbons. 3 to 6 s: a burst of speed as the phoenix and the camera plunge headfirst together through a hole in the cloud, cloud banks tearing past the lens at both edges. 6 to 9 s: they level out and the camera banks into a wide sweeping turn around the phoenix's side, the horizon tilting, cloud layers below sliding at different speeds. 9 to 12 s: the phoenix surges ahead and slowly pulls away from the camera toward a thin gold sunrise line at frame right, ending small, left of centre. Wingbeats slow and heavy; ember glints only at the feather tips and tail ribbons; first sunlight catches the cloud edges. Cinematic look: anamorphic feel, gentle film grain, atmospheric haze between layers, soft highlight roll-off. No other creatures."
+  transition_out: hard_cut
+  join: 'CUT  # medium close of her face'
+  locks: [identity, costume, height_difference, vermilion_is_the_only_saturated_red, phoenix_per_master]
+  risk_tags: [effect, creature, end_frame, speed]
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  notes: "Peak. Riders sit between the wing roots, not on the open back. A speed ramp can be added in the edit. Overlap in the centre is intended (one behind the other). Nov 28 kb pass: Untested on Seedance: dive, banked turn, and the subject pulling away. The bank failed on Eigen (L050); if it fails here, keep the dive and the pull-away. Watch: riders stay on the bird. Old end frame plan (before start only, Nov 28): S07 end still: level over the cloud, the phoenix small at frame left of center, the gold sunrise line ahead"
+  seconds: 12
+- id: S08
+  sequence: seq-01
+  time: [60, 65]
+  beat: her face in the wind
+  lyric: ''
+  tier: C
+  scene: sky
+  camera_setup: c08_face
+  framing: medium close beside the bird, 85mm, shallow depth of field
+  composition: she in profile facing frame right, hair and ribbons in the wind; he soft at the left edge; golden dawn light on her face
+  camera: "呼吸推拉镜 + 前景遮挡 (kb: AI 漫剧 #15; lens-and-light); untested on Seedance"
+  subject_action: she turns her head toward him and smiles
+  emotion: joy, being carried
+  set: in the sky at the first gold light, cloud streaming behind her
+  refs: [girl, man, phoenix]
+  sfx: wind, a soft held breath of music space
+  blocking:
+    her: {start: her_r2, facing: 0}
+    man: {start: him_r2, facing: 0}
+  start_frame: 'S08_start.png: medium close in profile, gold dawn on her face, his shoulder soft at the left edge'
+  end_frame: 'none: first frame only'
+  motion_prompt: "Medium close shot beside the bird, eye level, 85mm, shallow depth of field, 5 seconds. She starts in profile facing frame right, hair and vermilion ribbons streaming back in the wind, golden dawn light on her face; he sits soft at the left edge of the frame; soft gold phoenix feathers drift through the foreground. 0 to 1.5 s: the camera eases in slowly as she draws a breath. 1.5 to 2 s: a short hold. 2 to 4 s: the camera eases back out as she exhales, turns her head toward him and smiles, the sun flaring softly behind her. 4 to 5 s: she keeps the smile, wind in her hair, cloud streaming past behind. Cinematic look: anamorphic feel, gentle film grain, atmospheric haze between layers, soft highlight roll-off. Her face, red crescent mark and costume unchanged; no other people."
+  transition_out: hard_cut
+  join: 'CUT  # landing'
+  locks: *id001
+  risk_tags: [face]
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  notes: "The emotional face beat (story check flag 2). Nov 28 kb pass: Untested on Seedance: breathing push-pull, longer than the slot, trim in the edit. Watch: it reads as breath, not a zoom wobble; her face stays on model."
+  cross_line: true
+  seconds: 5
+- id: S09
+  sequence: seq-01
+  time: [65, 75]
+  beat: they land at the sunrise tree
+  lyric: ''
+  tier: C
+  scene: fusang
+  camera_setup: c09_crane
+  framing: crane down through cloud to a medium wide, 35mm
+  composition: a huge ancient tree at sunrise, bare on one side, gold leaf on the other; the two standing under it, he left, she right
+  camera: "下降环绕 ≤90° (spiral down) → 降镜 → 定格 (kb: 100 moves #24; test log: 降镜 kept on Eigen); untested on Seedance"
+  subject_action: the camera descends along the tree; they stand under it; the phoenix lifts away as a gold shape above
+  emotion: breath
+  set: '扶桑 at sunrise: an enormous ancient tree on a low rise, mist at the roots, the sun rising at frame right'
+  refs: [girl, man_full, phoenix]
+  sfx: wind in leaves, a distant wingbeat
+  blocking:
+    man: {start: him_f, facing: 0}
+    her: {start: her_f, facing: 0}
+  start_frame: 'S09_start.png: from above the tree crown through cloud, the sun at frame right'
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: "Crane-down shot, high angle to eye level, 35mm, deep focus, 10 seconds. 0 to 3 s: the camera starts above the crown of an enormous ancient tree at sunrise, passing through thin cloud while circling slowly around the crown; the phoenix circles once above it as a gold shape. 3 to 7 s: it descends slowly along the trunk, past the bare side and the golden-leaved side, gold leaves drifting down through shafts of low sunlight. 7 to 10 s: it settles on a medium wide of the two standing under the tree, he at frame left and she at frame right, mist at the roots, and holds still as the phoenix lifts away high above and she turns her head toward him. The sun rises at frame right. Cinematic look: anamorphic feel, gentle film grain, atmospheric haze between layers, soft highlight roll-off. Their outfits unchanged."
+  transition_out: hard_cut
+  join: 'CHAIN  # S11 starts from the last frame of the kept S09 take (Grace, Nov 28)'
+  locks: *id001
+  risk_tags: [end_frame]
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  notes: "Cloud whiteout seam from S07 can open here. Nov 28: 10 s phased prompt; added the phoenix circling the crown and her turning to him at the end. Nov 28 kb pass: Untested on Seedance: spiral descent. Watch: the circling stays under ninety degrees and lands on the approved end still (he left, she right). Old end frame plan (before start only, Nov 28): S09 end still: medium wide under the tree, he left and she right, mist at the roots"
+  seconds: 10
+- id: S10
+  sequence: seq-01
+  time: [25, 28]
+  beat: her bloom meets his fire
+  lyric: ''
+  tier: C
+  scene: fusang
+  camera_setup: c10_truck
+  framing: medium, 50mm, shallow depth of field, sliding along a branch
+  composition: he left, she right under the tree; blossoms opening in a wave along a branch ahead of the camera
+  camera: '横移并反摇: slide sideways along the branch while panning gently back to keep them in frame'
+  subject_action: blossoms open along the branch; he lifts a hand and gold embers rise; the petals lift gold-edged; she smiles at him
+  emotion: release, the cover frame
+  set: under the 扶桑 tree at sunrise, pale pink-white blossoms opening, golden light
+  refs: [girl, man, couple]
+  sfx: soft blooming chimes, a warm hum
+  blocking:
+    man: {start: him_f, facing: 0}
+    her: {start: her_f, facing: 0}
+  start_frame: 'S10_start.png: medium, the branch in the foreground with unopened buds, the two soft behind it'
+  end_frame: 'none: first frame only'
+  motion_prompt: Medium shot, 50mm, shallow depth of field. The camera slides slowly sideways toward frame right along a low branch while panning gently left to keep the two in frame, he at frame left and she at frame right. Along the branch pale pink-white blossoms open in a travelling wave from the trunk outward. As the wave reaches them he lifts one hand and a few gold embers rise from his palm; the petals lift, edged in gold, rising as golden ember petals. She looks at him and smiles. Fire stays small and soft; her red robe is the one saturated red. Outfits unchanged.
+  transition_out: hard_cut
+  join: 'CUT  # petals fill the lens into the ending'
+  locks: *id001
+  risk_tags: [effect]
+  status: cut
+  keeper_still: null
+  keeper_clip: null
+  notes: 'Tier C camera (counter-pan): fall back to a slow push if it fails. Dropped 2026-11-27: longer-cut plan (Grace wants time to enjoy the landscapes and aerials).'
+- id: S11
+  sequence: seq-01
+  time: [75, 85]
+  beat: the end
+  lyric: ''
+  tier: C
+  scene: fusang
+  camera_setup: c11_pull
+  framing: pull up through falling petals to a high wide, 35mm
+  composition: the two small under the great tree in dawn mist, petals and embers drifting up
+  camera: "穿透拉升 → vertical rise to a wide reveal (kb: AIGC advanced 无人机拉升远景, written without 无人机 per L047; 24 漫剧 暗角收缩 in the edit); untested on Seedance"
+  subject_action: the camera rises through petals and leaves until the two are small under the tree
+  emotion: peace, ending
+  set: 扶桑 at sunrise, dawn mist, gold light
+  refs: [couple]
+  sfx: a long exhale, wind, then quiet
+  blocking:
+    man: {start: him_f, facing: 0}
+    her: {start: her_f, facing: 0}
+  start_frame: 'chain: the real last frame of the kept S09 take (L062 CHAIN; Grace, Nov 28: fixes the tree and the S09 to S11 jump cut)'
+  end_frame: "none: start only (Grace, Nov 28: Dreamina gets the start frame plus the masters as reference images; no end frame, because mismatched end stills made Seedance morph the scene)"
+  motion_prompt: "Pull-up shot, eye level rising to high, 35mm, deep focus, 10 seconds, starting from the end of the previous shot under the great tree. 0 to 2 s: they stand close under the tree, he at frame left and she at frame right, as golden leaves and embers begin to drift upward around them. 2 to 8 s: the camera rises slowly and steadily straight up and back, passing through the drifting gold leaves and the golden canopy, branches sweeping soft across the lens. 8 to 10 s: high and wide, the two are small under the great tree in dawn mist, the low sun at frame right; leaves and embers drift up past the lens and the frame holds. Cinematic look: anamorphic feel, gentle film grain, atmospheric haze between layers, soft highlight roll-off. Their outfits unchanged; no other people."
+  transition_out: fade_to_black
+  join: 'none  # last shot'
+  locks: *id001
+  risk_tags: [end_frame]
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  notes: "Finale. Fade to black comes from the edit (fade_out_s). Overlap in the centre is intended (one behind the other). Nov 28 kb pass: Untested on Seedance: rise through the canopy. Finish with a slow vignette close (暗角收缩) and fade to black in the edit. Old end frame plan (before start only, Nov 28): S11 end still: made from the S09 end still (Grace, Nov 28): much higher and wider, the two tiny under the same tree (bare branches left, gold leaves right), low sun at frame right, dawn mist"
+  seconds: 10

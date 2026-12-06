@@ -1,0 +1,49 @@
+_:
+  S05:
+    flags_ok: true
+    status: motion_ready
+    reviewed: '2026-11-28T02:19:46'
+    keeper_still: S05_end_gpt1.png
+  S07:
+    flags_ok: true
+    status: motion_ready
+    keeper_still: S07_start_gpt1.png
+    reviewed: '2026-11-28T02:11:21'
+  S08:
+    flags_ok: true
+    status: stills_approved
+    keeper_still: S08_start_gpt2.png
+    reviewed: '2026-11-28T01:03:54'
+  S11:
+    flags_ok: true
+    status: stills_ready
+    reviewed: '2026-11-28T01:03:54'
+  S01:
+    status: keeper
+    keeper_still: S01_start_gpt1.png
+    reviewed: '2026-11-28T01:10:43'
+    end_frame_file: S01_end_gpt1.png
+    keeper_clip: S01_v1_seedance_dreamina.mp4
+  S02:
+    review_note: 'Unhidden 2026-11-29: Grace''s Dreamina clip S02_v1 used in montage
+      v6.'
+  S03:
+    status: motion_ready
+    keeper_still: S03_start_gpt1.png
+    reviewed: '2026-11-28T01:58:58'
+    keeper_clip: S03_v1_seedance_dreamina.mp4
+  S04:
+    status: stills_approved
+    reviewed: '2026-11-28T02:19:50'
+    keeper_still: S04_start_gpt2.png
+  S06:
+    status: motion_ready
+    keeper_still: S06_start_gpt2.png
+    reviewed: '2026-11-28T02:04:58'
+  S09:
+    status: motion_ready
+    keeper_still: S09_start_gpt1.png
+    reviewed: '2026-11-28T19:44:14'
+  S10:
+    status: cut
+    review_note: 'Cut 2026-11-27: longer-cut plan. Still kept as a spare.'

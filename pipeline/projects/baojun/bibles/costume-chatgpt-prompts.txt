@@ -1,0 +1,25 @@
+Make six separate costume concept images, one at a time. Save each into this folder (it already exists, do not create new folders):
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/
+
+Shared for all six: photorealistic costume concept photo, one person standing full length, front three-quarter view, arms slightly away from the body so the clothes read, wind lifting the fabric, plain warm grey studio backdrop, soft key light from one side, real fabric texture, 35mm film look, vertical 2:3. Not CGI, not a game render, not an illustration. No text, no logos, no weapon effects.
+
+Woman (images 1 to 3): East Asian woman, late 20s, tall, long legs, lean athletic build with defined shoulders and arms and a strong flat core, like a fit martial artist, not curvy, calm fierce expression, no pin-up pose.
+Man (images 4 to 6): East Asian man, late 20s, slim and tall, relaxed shoulders, a little unshaven, tired eyes with a faint smile.
+
+1. luna_A.png
+A fitted dark violet sleeveless crossed-collar top, brown leather bracers on bare forearms, crimson and violet split panel skirt over fitted dark trousers and soft boots, a leather belt with short hanging straps and small silver crescent moon plaques, one very long crimson silk scarf over the arms streaming behind her, hair in a tall upswept knot with a silver crescent pin and a few loose strands, holding a long single-edged curved blade low.
+
+2. luna_B.png
+A black and crimson lamellar armor vest over a fitted violet underlayer, an open sheer dark violet wide-sleeve robe on top with the sleeves lifting in the wind, a floor-length layered crimson skirt, two long crimson silk scarves, a silver crescent moon chain belt, long black hair half down with a silver crescent forehead piece, holding a long single-edged curved blade low.
+
+3. luna_C.png
+A cropped fitted black jacket with wrapped forearms, a long coat that splits into tails from the waist with crimson lining flashing as it moves, fitted black trousers and tall boots, a plain dark sash, long loose black hair with one thin braid, holding a long single-edged curved blade low.
+
+4. libai_A.png
+Layered crossed-collar robes that were once white and are now sun-faded ash grey-green, a sheer grey-green gauze wide-sleeve outer robe lifting in the wind, faded blue lotus embroidery at the hem, a knotted silk cord sash with a small dark wine gourd and a jade pendant, long black hair half up with a plain jade pin and a long pale ribbon, a long straight sword held loosely at his side.
+
+5. libai_B.png
+A round-collar robe in ash bamboo green with the sleeves tied back by a cord, a worn leather belt with short hanging straps and old bronze fittings, a wine gourd and a small knife on the belt, a sand-colored cloak slipping off one shoulder, hair in a high ponytail with a long faded blue ribbon, a long straight sword held loosely at his side.
+
+6. libai_C.png
+An ink-dark blue-black robe over a white inner collar, a sheer long cloak with a blue lotus brushed on it like ink painting, a wine gourd on a cord at the waist, long loose black hair tied only with a ribbon, a long straight sword held loosely at his side.

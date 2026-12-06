@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>露娜 vs 李白：暴君之争 · scene sheet · Dunhuang canyon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a working call sheet. Narrow reading column, sketch first, wide table, prompt block last. */
+:root {
+  --paper: #f4f2f7;
+  --card: #ffffff;
+  --ink: #1d1a26;
+  --muted: #5e5a6d;
+  --line: #d6d2e0;
+  --ivy: #6b3fa0;
+  --men: #a04a2a;
+  --cam: #0b7a86;
+  --warm: #c98a1b;
+  --floor: #e7e3ef;
+  --wall: #c9c3d6;
+  --him: #4a5b73;
+  --water: #9fc3d6;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, "PingFang SC", "Noto Sans CJK SC", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14121b; --card: #1c1927; --ink: #ece9f4; --muted: #a29db4; --line: #38334a;
+    --ivy: #b48cf0; --men: #e08b62; --cam: #4cc3d1; --warm: #e8b04a; --floor: #211e2e; --wall: #2f2a40;
+    --him: #a7b6cc; --water: #2c4656;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14121b; --card: #1c1927; --ink: #ece9f4; --muted: #a29db4; --line: #38334a;
+  --ivy: #b48cf0; --men: #e08b62; --cam: #4cc3d1; --warm: #e8b04a; --floor: #211e2e; --wall: #2f2a40;
+  --him: #a7b6cc; --water: #2c4656;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 36px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+h1 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: 24px; margin: 0 0 4px; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); max-width: 68ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.decide { border-left: 4px solid var(--warm); }
+.decide ol { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.decide li { max-width: 72ch; }
+.sketchwrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .sketchwrap { grid-template-columns: 1fr; } }
+.sketch { padding: 10px; }
+.sketch svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.legend h3 { font-family: var(--font-display); font-size: 17px; margin: 0; }
+.legend ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+/* svg styling through tokens */
+.floor { fill: var(--floor); }
+.wall { fill: var(--wall); }
+.street { fill: var(--warm); opacity: .35; }
+.lbl { font: 600 12px var(--font-body); fill: var(--muted); letter-spacing: .05em; }
+.small { font: 500 12px var(--font-body); fill: var(--muted); }
+.prop { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.lamp { fill: var(--warm); }
+.lampglow { fill: var(--warm); opacity: .16; }
+.scale { stroke: var(--muted); stroke-width: 2; }
+.ink { fill: var(--muted); }
+.axis { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; opacity: .55; }
+.axis2 { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 6; opacity: .35; }
+.fov { fill: var(--cam); opacity: .10; stroke: var(--cam); stroke-width: 1; stroke-opacity: .55; }
+.fov.dashed { stroke-dasharray: 5 4; opacity: .07; }
+.cam { fill: var(--card); stroke: var(--cam); stroke-width: 2.5; }
+.camhi { stroke-dasharray: 4 3; }
+.camt { font: 700 15px var(--font-mono); fill: var(--cam); }
+.ivy { fill: var(--ivy); }
+.man { fill: var(--men); }
+.face { opacity: .95; }
+.ivyf { fill: var(--ivy); }
+.manf { fill: var(--men); }
+.pt { font: 700 15px var(--font-mono); fill: #fff; }
+.ghost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ghostt { font: 600 12px var(--font-mono); fill: var(--muted); }
+.push { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.fov.pov { fill: var(--warm); stroke: var(--warm); opacity: .12; stroke-dasharray: 2 3; }
+.povt { font: 700 12px var(--font-mono); fill: var(--warm); }
+.girl { fill: var(--warm); }
+.girlarrow { stroke: var(--warm); stroke-width: 2; }
+.path { fill: none; stroke: var(--men); stroke-width: 2; stroke-dasharray: 5 4; }
+/* table */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 1000px; font-size: 14.5px; }
+td:nth-child(3), td:nth-child(5), td:nth-child(6) { min-width: 190px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: color-mix(in srgb, var(--card) 85%, var(--line)); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+td.shot { font-family: var(--font-mono); font-weight: 500; font-size: 16px; white-space: nowrap; }
+td.spot { font-family: var(--font-mono); font-weight: 500; color: var(--cam); min-width: 150px; max-width: 170px; }
+td.spot small { font-family: var(--font-body); font-weight: 400; }
+td:nth-child(4) { min-width: 170px; }
+td small { display: block; color: var(--muted); margin-top: 4px; font-size: 13px; }
+td.feel { min-width: 130px; background-image: repeating-linear-gradient(transparent 0 25px, var(--line) 25px 26px); }
+.note { color: var(--muted); font-size: 14.5px; max-width: 80ch; }
+/* prompt */
+.refs { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.promptbox { position: relative; }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.6; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 18px; }
+button { font: 600 14px var(--font-body); color: var(--paper); background: var(--ink); border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; align-self: flex-start; }
+button:hover { background: var(--cam); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; }
+.check { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+#status { font-size: 14px; color: var(--muted); }
+/* ---- additions for Studio's generated sheets (lgc.py scenesheet): per-person colours, highlight on click ---- */
+.her { fill: var(--ivy); } .herf { fill: var(--ivy); }
+.him { fill: var(--him); } .himf { fill: var(--him); }
+.foe { fill: var(--men); } .foef { fill: var(--men); }
+.oth { fill: var(--warm); } .othf { fill: var(--warm); }
+.ghost.g-her { stroke: var(--ivy); } .ghost.g-him { stroke: var(--him); } .ghost.g-foe { stroke: var(--men); } .ghost.g-oth { stroke: var(--warm); }
+.ghostt.t-her { fill: var(--ivy); } .ghostt.t-him { fill: var(--him); } .ghostt.t-foe { fill: var(--men); } .ghostt.t-oth { fill: var(--warm); }
+.path.p-her { stroke: var(--ivy); } .path.p-him { stroke: var(--him); } .path.p-foe { stroke: var(--men); } .path.p-oth { stroke: var(--warm); }
+.pt.pts { font-size: 12px; }
+.water { fill: var(--water); opacity: .6; }
+.small.who { fill: var(--ink); font-weight: 600; }
+.camoff { stroke-dasharray: 2 2; }
+.camg.box { cursor: pointer; }
+.camlead { stroke: var(--cam); stroke-width: 1.2; opacity: .8; }
+.camdot { fill: var(--cam); }
+svg.many .fov { opacity: 1; fill-opacity: .045; }
+svg.many .fov.dashed { fill-opacity: .03; }
+.fov.nostroke { stroke: none; }
+.fovedge { fill: none; stroke: var(--cam); stroke-width: 1; stroke-opacity: .55; }
+.fovedge.dashed { stroke-dasharray: 5 4; }
+svg.many .fovedge { stroke-opacity: .35; }
+svg.focus .camg.cone:not(.hi) .fovedge { stroke-opacity: .08; }
+.camg.cone.hi .fovedge { stroke-opacity: .9; stroke-width: 2; }
+.camg.box:focus-visible rect { outline: none; stroke: var(--warm); }
+svg.focus .camg.cone:not(.hi) .fov { opacity: 1; fill-opacity: .012; stroke-opacity: .10; }
+.camg.cone.hi .fov { opacity: 1; fill-opacity: .28; stroke-width: 2; stroke-opacity: .9; }
+.camg.box.hi .cam { fill: var(--cam); }
+.camg.box.hi .camt { fill: var(--card); }
+tr[data-cam] { cursor: pointer; }
+tr[data-cam].hi td { background-color: color-mix(in srgb, var(--cam) 12%, var(--card)); }
+tr[data-cam]:focus-visible { outline: 3px solid var(--warm); outline-offset: -3px; }
+.legend code, .note code, .decide code { font-family: var(--font-mono); font-size: .9em; }
+.pblock { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.pblock h3 { font-family: var(--font-display); font-size: 18px; margin: 8px 0 0; }
+.pblock h4 { font-family: var(--font-display); font-size: 15px; margin: 4px 0 0; }
+.cstatus, #camstatus { font-size: 14px; color: var(--muted); }
+.err { color: var(--men); font-weight: 600; }
+/* one shot at a time (Nov 26): the sketch shows one L-shot layer; "Show all cameras" shows the L-all layer instead */
+.sketch svg .L-shot { display: none; }
+.sketch svg.mode-shot .L-all { display: none; }
+.sketch svg.mode-shot .L-shot.on { display: inline; }
+.outframe { opacity: .45; }
+.shotcap { fill: var(--cam); font-size: 13px; }
+.stepper { margin: 0 0 12px; }
+.shnow { font: 600 15px var(--font-body); color: var(--ink); min-width: 15ch; }
+button.ghostbtn { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+button.ghostbtn[aria-pressed="true"] { background: var(--cam); color: var(--paper); box-shadow: none; }
+tr[data-shot].cur td { background-color: color-mix(in srgb, var(--cam) 16%, var(--card)); }
+tr[data-shot].cur td.shot { box-shadow: inset 4px 0 0 var(--cam); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="eyebrow">露娜 vs 李白：暴君之争 · scene sheet · dunhuang_canyon · shots S01 to S12 · 9:16</div><h1>Dunhuang canyon</h1><p class="lede">12 shots in one place, 12 camera spots, 3 people or groups. Drawn from scenes.yaml and shots.yaml by <code>lgc.py scenesheet</code> on 2026-12-05. Who is in frame and their left-to-right order come from the camera projection in blocking.py, not typed by hand: change the blocking, then run it again.</p></header>
+<section class="card decide" aria-labelledby="decide-h"><h2 id="decide-h">Decisions</h2><ol><li><strong>The line.</strong> Settled. It runs from 露娜 (luna ground left) to 李白 (libai ground right), and all 12 cameras stay on the west side. So from every camera 露娜 (luna ground left) is screen right of 李白 (libai ground right).</li><li><strong>Key light.</strong> Settled. Bearing 180, low, one fixed position for every shot (scenes.yaml).</li><li><strong>Blocking flags.</strong> Open: 15 to fix or accept with <code>flags_ok</code>. S01: first appearance of 暴君 is 80 m away; make it a readable medium or close shot (L011). S02: 露娜 is out of frame right at the start. S02: first appearance of 露娜 is 7 m away; make it a readable medium or close shot (L011). S02: 李白 is out of frame right at the start. S02: first appearance of 李白 is 17 m away; make it a readable medium or close shot (L011). S04: 露娜 jumps 8.2 m from where S02 left them; add a movement shot, cut on action, or set time_jump: true. S05: 露娜 is out of frame right at the start. S05: 李白 is out of frame left at the start. S06: 露娜 is out of frame right at the start. S08: 露娜 jumps 8.3 m from where S06 left them; add a movement shot, cut on action, or set time_jump: true. S08: 李白 jumps 8.3 m from where S07 left them; add a movement shot, cut on action, or set time_jump: true. S10: 露娜 jumps 16.0 m from where S09 left them; add a movement shot, cut on action, or set time_jump: true. S10: 李白 jumps 16.0 m from where S09 left them; add a movement shot, cut on action, or set time_jump: true. S12: 露娜 jumps 29.6 m from where S10 left them; add a movement shot, cut on action, or set time_jump: true. S12: 李白 jumps 29.6 m from where S10 left them; add a movement shot, cut on action, or set time_jump: true.</li><li><strong>Feelings.</strong> Still open. The last column of the shot table is empty on purpose, for you to fill in (Studio's feeling line on each shot).</li><li><strong>Geography.</strong> Ground and walls drawn from <code>shapes</code>.</li></ol></section>
+<section aria-labelledby="sk-h"><h2 id="sk-h">1. Top-down sketch</h2><div class="stepper row" role="group" aria-label="Step through the shots"><button type="button" id="shprev" aria-label="Previous shot">&#8592; Previous</button><span id="shnow" class="shnow" role="status" aria-live="polite"></span><button type="button" id="shnext" aria-label="Next shot">Next &#8594;</button><button type="button" id="shall" class="ghostbtn" aria-pressed="false">Show all cameras</button><span class="note">Arrow keys step through the shots.</span></div><div class="sketchwrap"><div class="card sketch"><svg viewBox="0 0 760 996" role="img" aria-labelledby="sk-t sk-d" xmlns="http://www.w3.org/2000/svg" class="many">
+<title id="sk-t">Top-down sketch of Dunhuang canyon</title><desc id="sk-d">Top-down sketch of Dunhuang canyon, north up. 12 camera spots lettered in shot order, 3 people.</desc>
+<defs><clipPath id="vclip"><rect x="34.0" y="46.0" width="692.0" height="880.0"/></clipPath>
+<marker id="ah-her" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="herf"/></marker>
+<marker id="ah-him" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="himf"/></marker>
+<marker id="ah-foe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="foef"/></marker>
+<marker id="ah-oth" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="othf"/></marker>
+</defs>
+<rect x="34.0" y="46.0" width="692.0" height="880.0" class="floor"/>
+<g clip-path="url(#vclip)">
+<rect x="-3610.8" y="1337.6" width="6812.9" height="757.0" class="wall"/>
+<rect x="-3610.8" y="-1122.6" width="6812.9" height="757.0" class="wall"/>
+<rect x="-3610.8" y="-365.6" width="6812.9" height="1703.2" class="floor groundshape"/>
+<circle cx="3202.2" cy="486.0" r="141.9" class="prop"/>
+<circle cx="600.0" cy="486.0" r="378.5" class="prop"/>
+<line x1="316.1" y1="926.0" x2="316.1" y2="46.0" class="axis"/>
+</g>
+<g clip-path="url(#vclip)" class="L-all">
+<g class="camg cone" data-cam="c01"><polygon points="-3326.9,486.0 243.3,1992.2 243.3,-1020.2" class="fov nostroke dashed"/><path d="M 243.3 1992.2 L -3326.9 486.0 L 243.3 -1020.2" class="fovedge dashed"/></g>
+<g class="camg cone" data-cam="c02"><polygon points="-469.2,372.5 -345.1,303.6 -364.8,276.4" class="fov nostroke"/><path d="M -345.1 303.6 L -469.2 372.5 L -364.8 276.4" class="fovedge"/></g>
+<g class="camg cone" data-cam="c03"><polygon points="-1008.6,-81.7 259.8,987.6 634.8,145.3" class="fov nostroke dashed"/><path d="M 259.8 987.6 L -1008.6 -81.7 L 634.8 145.3" class="fovedge dashed"/></g>
+<g class="camg cone" data-cam="c04"><polygon points="-582.8,1077.4 71.3,908.7 -119.8,585.5" class="fov nostroke"/><path d="M 71.3 908.7 L -582.8 1077.4 L -119.8 585.5" class="fovedge"/></g>
+<g class="camg cone" data-cam="c05"><polygon points="-724.7,486.0 472.1,918.8 472.1,53.2" class="fov nostroke dashed"/><path d="M 472.1 918.8 L -724.7 486.0 L 472.1 53.2" class="fovedge dashed"/></g>
+<g class="camg cone" data-cam="c06"><polygon points="254.6,803.0 365.0,892.3 380.6,868.3" class="fov nostroke"/><path d="M 365.0 892.3 L 254.6 803.0 L 380.6 868.3" class="fovedge"/></g>
+<g class="camg cone" data-cam="c07"><polygon points="257.0,183.2 369.4,59.6 349.7,44.3" class="fov nostroke"/><path d="M 369.4 59.6 L 257.0 183.2 L 349.7 44.3" class="fovedge"/></g>
+<g class="camg cone" data-cam="c08"><polygon points="-866.7,391.4 427.8,1041.7 502.4,-82.0" class="fov nostroke"/><path d="M 427.8 1041.7 L -866.7 391.4 L 502.4 -82.0" class="fovedge"/></g>
+<g class="camg cone" data-cam="c09"><polygon points="278.3,504.9 578.1,539.9 568.0,420.5" class="fov nostroke dashed"/><path d="M 578.1 539.9 L 278.3 504.9 L 568.0 420.5" class="fovedge dashed"/></g>
+<g class="camg cone" data-cam="c10"><polygon points="-1529.0,486.0 384.6,1293.3 384.6,-321.3" class="fov nostroke dashed"/><path d="M 384.6 1293.3 L -1529.0 486.0 L 384.6 -321.3" class="fovedge dashed"/></g>
+<g class="camg cone" data-cam="c11"><polygon points="-204.3,486.0 -70.8,534.3 -70.8,437.7" class="fov nostroke dashed"/><path d="M -70.8 534.3 L -204.3 486.0 L -70.8 437.7" class="fovedge dashed"/></g>
+<g class="camg cone" data-cam="c12"><polygon points="-2569.9,486.0 -1283.9,1028.5 -1283.9,-56.5" class="fov nostroke"/><path d="M -1283.9 1028.5 L -2569.9 486.0 L -1283.9 -56.5" class="fovedge"/></g>
+</g>
+<circle cx="75.3" cy="483.8" r="34" class="lampglow"/><circle cx="75.3" cy="483.8" r="9" class="lamp"/>
+<g clip-path="url(#vclip)" class="L-all">
+<path d="M -50.7 772.8 L 303.5 861.3" class="path p-oth" marker-end="url(#ah-oth)"/>
+</g>
+<g class="L-all">
+<g class="camg box" data-cam="c01" tabindex="0" role="button" aria-label="Camera A, c01"><rect x="37.5" y="454.9" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="50.5" y="473.4" class="camt" text-anchor="middle">A</text></g>
+<g class="camg box" data-cam="c02" tabindex="0" role="button" aria-label="Camera B, c02"><rect x="39.4" y="396.3" width="26" height="26" rx="6" class="cam camoff"/><text x="52.4" y="414.8" class="camt" text-anchor="middle">B</text></g>
+<g class="camg box" data-cam="c03" tabindex="0" role="button" aria-label="Camera C, c03"><rect x="38.0" y="338.5" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="51.0" y="357.0" class="camt" text-anchor="middle">C</text></g>
+<g class="camg box" data-cam="c04" tabindex="0" role="button" aria-label="Camera D, c04"><rect x="38.0" y="675.1" width="26" height="26" rx="6" class="cam camoff"/><text x="51.0" y="693.6" class="camt" text-anchor="middle">D</text></g>
+<g class="camg box" data-cam="c05" tabindex="0" role="button" aria-label="Camera E, c05"><rect x="73.6" y="498.1" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="86.6" y="516.6" class="camt" text-anchor="middle">E</text></g>
+<g class="camg box" data-cam="c06" tabindex="0" role="button" aria-label="Camera F, c06"><rect x="241.6" y="790.0" width="26" height="26" rx="6" class="cam"/><text x="254.6" y="808.5" class="camt" text-anchor="middle">F</text></g>
+<g class="camg box" data-cam="c07" tabindex="0" role="button" aria-label="Camera G, c07"><rect x="244.0" y="170.2" width="26" height="26" rx="6" class="cam"/><text x="257.0" y="188.7" class="camt" text-anchor="middle">G</text></g>
+<g class="camg box" data-cam="c08" tabindex="0" role="button" aria-label="Camera H, c08"><rect x="63.2" y="435.8" width="26" height="26" rx="6" class="cam camoff"/><text x="76.2" y="454.3" class="camt" text-anchor="middle">H</text></g>
+<g class="camg box" data-cam="c09" tabindex="0" role="button" aria-label="Camera I, c09"><rect x="265.3" y="491.9" width="26" height="26" rx="6" class="cam camhi"/><text x="278.3" y="510.4" class="camt" text-anchor="middle">I</text></g>
+<g class="camg box" data-cam="c10" tabindex="0" role="button" aria-label="Camera J, c10"><rect x="37.5" y="518.9" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="50.5" y="537.4" class="camt" text-anchor="middle">J</text></g>
+<g class="camg box" data-cam="c11" tabindex="0" role="button" aria-label="Camera K, c11"><rect x="88.8" y="457.8" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="101.8" y="476.3" class="camt" text-anchor="middle">K</text></g>
+<g class="camg box" data-cam="c12" tabindex="0" role="button" aria-label="Camera L, c12"><rect x="37.5" y="486.9" width="26" height="26" rx="6" class="cam camoff"/><text x="50.5" y="505.4" class="camt" text-anchor="middle">L</text></g>
+<polygon points="505.4,503.5 508.7,511.5 502.1,511.5" class="face othf"/>
+<circle cx="505.4" cy="521.5" r="11" class="ghost g-oth"/><text x="505.4" y="525.5" class="ghostt" text-anchor="middle">1</text>
+<polygon points="505.4,468.5 502.1,460.5 508.7,460.5" class="face othf"/>
+<circle cx="505.4" cy="450.5" r="11" class="ghost g-oth"/><text x="505.4" y="454.5" class="ghostt" text-anchor="middle">2</text>
+<polygon points="316.1,837.5 321.6,849.5 310.6,849.5" class="face othf"/>
+<circle cx="316.1" cy="864.5" r="16" class="oth"/><text x="316.1" y="869.5" class="pt" text-anchor="middle">1</text>
+<polygon points="326.7,132.4 316.9,123.5 327.1,119.2" class="face othf"/>
+<circle cx="316.1" cy="107.5" r="16" class="oth"/><text x="316.1" y="112.5" class="pt" text-anchor="middle">2</text>
+<polygon points="450.0,486.0 462.0,480.5 462.0,491.5" class="face othf"/>
+<circle cx="477.0" cy="486.0" r="16" class="oth"/><text x="477.0" y="491.0" class="pt" text-anchor="middle">3</text>
+<circle cx="50.0" cy="613.5" r="11" class="oth"/><text x="50.0" y="617.5" class="pt pts" text-anchor="middle">1</text>
+<circle cx="187.7" cy="910.0" r="11" class="oth"/><text x="187.7" y="914.0" class="pt pts" text-anchor="middle">1</text>
+<circle cx="187.7" cy="62.0" r="11" class="oth"/><text x="187.7" y="66.0" class="pt pts" text-anchor="middle">2</text>
+<circle cx="48.0" cy="438.5" r="11" class="oth"/><text x="48.0" y="442.5" class="pt pts" text-anchor="middle">2</text>
+<text x="92.3" y="431.3" class="small" text-anchor="start">A: 71 m off</text>
+<text x="70.4" y="413.3" class="small" text-anchor="start">B: 11 m off</text>
+<text x="69.0" y="355.5" class="small" text-anchor="start">C: 24 m off</text>
+<text x="69.0" y="692.1" class="small" text-anchor="start">D: 16 m off</text>
+<text x="104.6" y="515.1" class="small" text-anchor="start">E: 16 m off</text>
+<text x="110.4" y="452.8" class="small" text-anchor="start">H: 19 m off</text>
+<text x="296.3" y="508.9" class="small" text-anchor="start">I: 7.7 m up</text>
+<text x="68.5" y="535.9" class="small" text-anchor="start">J: 33 m off</text>
+<text x="119.8" y="474.8" class="small" text-anchor="start">K: 5 m off</text>
+<text x="50.5" y="564.1" class="small" text-anchor="middle">L: 55 m off</text>
+<text x="66.0" y="617.5" class="small" text-anchor="start">露娜, 3 to 28 m beyond this edge (S04, S12)</text>
+<text x="203.7" y="914.0" class="small" text-anchor="start">露娜, about 6 m beyond this edge (S10)</text>
+<text x="203.7" y="66.0" class="small" text-anchor="start">李白, about 6 m beyond this edge (S10)</text>
+<text x="133.6" y="390.1" class="small" text-anchor="middle">李白, about 28 m beyond this edge (S12)</text>
+<text x="337.1" y="868.5" class="small who" text-anchor="start">露娜 · S02</text>
+<text x="337.1" y="111.5" class="small who" text-anchor="start">李白 · S02</text>
+<text x="498.0" y="490.0" class="small who" text-anchor="start">暴君 · S01</text>
+<text x="521.4" y="525.5" class="ghostt t-oth" text-anchor="start">S08, S09</text>
+<text x="521.4" y="454.5" class="ghostt t-oth" text-anchor="start">S08, S09</text>
+<text x="134.9" y="821.2" class="ghostt t-oth" text-anchor="start">S04</text>
+</g>
+<g class="L-shot" data-shot="S01"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="c01"><polygon points="-3326.9,486.0 243.3,1992.2 243.3,-1020.2" class="fov nostroke dashed"/><path d="M 243.3 1992.2 L -3326.9 486.0 L 243.3 -1020.2" class="fovedge dashed"/></g></g><g clip-path="url(#vclip)"></g><polygon points="450.0,486.0 462.0,480.5 462.0,491.5" class="face othf"/><circle cx="477.0" cy="486.0" r="16" class="oth"/><text x="477.0" y="491.0" class="pt" text-anchor="middle">3</text><g class="camg box hi" data-cam="c01"><rect x="37.5" y="454.9" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="50.5" y="473.4" class="camt" text-anchor="middle">A</text></g><text x="498.0" y="490.0" class="small who" text-anchor="start">暴君</text><text x="50.5" y="447.9" class="small who" text-anchor="middle">A: 71 m off</text><text x="42.0" y="916.0" class="lbl shotcap">S01 · camera A · c01 · 18mm贴地仰拍</text></g>
+<g class="L-shot" data-shot="S02"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="c02"><polygon points="-469.2,372.5 -345.1,303.6 -364.8,276.4" class="fov nostroke"/><path d="M -345.1 303.6 L -469.2 372.5 L -364.8 276.4" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="316.1,837.5 321.6,849.5 310.6,849.5" class="face othf"/><circle cx="316.1" cy="864.5" r="16" class="oth outframe"/><text x="316.1" y="869.5" class="pt" text-anchor="middle">1</text><polygon points="326.7,132.4 316.9,123.5 327.1,119.2" class="face othf"/><circle cx="316.1" cy="107.5" r="16" class="oth outframe"/><text x="316.1" y="112.5" class="pt" text-anchor="middle">2</text><g class="camg box hi" data-cam="c02"><rect x="39.4" y="396.3" width="26" height="26" rx="6" class="cam camoff"/><text x="52.4" y="414.8" class="camt" text-anchor="middle">B</text></g><text x="316.1" y="84.5" class="small who" text-anchor="middle">李白 (not in frame)</text><text x="337.1" y="868.5" class="small who" text-anchor="start">露娜 (not in frame)</text><text x="70.4" y="413.3" class="small who" text-anchor="start">B: 11 m off</text><text x="42.0" y="916.0" class="lbl shotcap">S02 · camera B · c02 · 40mm越过露娜肩膀</text></g>
+<g class="L-shot" data-shot="S03"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="c03"><polygon points="-1008.6,-81.7 259.8,987.6 634.8,145.3" class="fov nostroke dashed"/><path d="M 259.8 987.6 L -1008.6 -81.7 L 634.8 145.3" class="fovedge dashed"/></g></g><g clip-path="url(#vclip)"></g><polygon points="326.7,132.4 316.9,123.5 327.1,119.2" class="face othf"/><circle cx="316.1" cy="107.5" r="16" class="oth"/><text x="316.1" y="112.5" class="pt" text-anchor="middle">2</text><polygon points="450.0,486.0 462.0,480.5 462.0,491.5" class="face othf"/><circle cx="477.0" cy="486.0" r="16" class="oth"/><text x="477.0" y="491.0" class="pt" text-anchor="middle">3</text><g class="camg box hi" data-cam="c03"><rect x="38.0" y="338.5" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="51.0" y="357.0" class="camt" text-anchor="middle">C</text></g><text x="498.0" y="490.0" class="small who" text-anchor="start">暴君</text><text x="316.1" y="84.5" class="small who" text-anchor="middle">李白</text><text x="69.0" y="355.5" class="small who" text-anchor="start">C: 24 m off</text><text x="42.0" y="916.0" class="lbl shotcap">S03 · camera C · c03 · 24mm低机位从李白身后</text></g>
+<g class="L-shot" data-shot="S04"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="c04"><polygon points="-582.8,1077.4 71.3,908.7 -119.8,585.5" class="fov nostroke"/><path d="M 71.3 908.7 L -582.8 1077.4 L -119.8 585.5" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><circle cx="50.0" cy="697.8" r="11" class="oth"/><text x="50.0" y="701.8" class="pt pts" text-anchor="middle">1</text><g class="camg box hi" data-cam="c04"><rect x="38.0" y="675.1" width="26" height="26" rx="6" class="cam camoff"/><text x="51.0" y="693.6" class="camt" text-anchor="middle">D</text></g><text x="110.1" y="725.8" class="small who" text-anchor="middle">露娜, about 3 m beyond this edge</text><text x="69.0" y="692.1" class="small who" text-anchor="start">D: 16 m off</text><text x="42.0" y="916.0" class="lbl shotcap">S04 · camera D · c04 · 35mm侧面跟拍</text></g>
+<g class="L-shot" data-shot="S05"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="c05"><polygon points="-724.7,486.0 472.1,918.8 472.1,53.2" class="fov nostroke dashed"/><path d="M 472.1 918.8 L -724.7 486.0 L 472.1 53.2" class="fovedge dashed"/></g></g><g clip-path="url(#vclip)"></g><polygon points="326.7,839.6 327.1,852.8 316.9,848.5" class="face othf"/><circle cx="316.1" cy="864.5" r="16" class="oth outframe"/><text x="316.1" y="869.5" class="pt" text-anchor="middle">1</text><polygon points="326.7,132.4 316.9,123.5 327.1,119.2" class="face othf"/><circle cx="316.1" cy="107.5" r="16" class="oth outframe"/><text x="316.1" y="112.5" class="pt" text-anchor="middle">2</text><polygon points="450.0,486.0 462.0,480.5 462.0,491.5" class="face othf"/><circle cx="477.0" cy="486.0" r="16" class="oth"/><text x="477.0" y="491.0" class="pt" text-anchor="middle">3</text><g class="camg box hi" data-cam="c05"><rect x="73.6" y="498.1" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="86.6" y="516.6" class="camt" text-anchor="middle">E</text></g><text x="498.0" y="490.0" class="small who" text-anchor="start">暴君</text><text x="316.1" y="84.5" class="small who" text-anchor="middle">李白 (not in frame)</text><text x="337.1" y="868.5" class="small who" text-anchor="start">露娜 (not in frame)</text><text x="104.6" y="515.1" class="small who" text-anchor="start">E: 16 m off</text><text x="42.0" y="916.0" class="lbl shotcap">S05 · camera E · c05 · 28mm高位全景</text></g>
+<g class="L-shot" data-shot="S06"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="c06"><polygon points="254.6,803.0 365.0,892.3 380.6,868.3" class="fov nostroke"/><path d="M 365.0 892.3 L 254.6 803.0 L 380.6 868.3" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="326.7,839.6 327.1,852.8 316.9,848.5" class="face othf"/><circle cx="316.1" cy="864.5" r="16" class="oth outframe"/><text x="316.1" y="869.5" class="pt" text-anchor="middle">1</text><g class="camg box hi" data-cam="c06"><rect x="241.6" y="790.0" width="26" height="26" rx="6" class="cam"/><text x="254.6" y="808.5" class="camt" text-anchor="middle">F</text></g><text x="337.1" y="868.5" class="small who" text-anchor="start">露娜 (not in frame)</text><text x="42.0" y="916.0" class="lbl shotcap">S06 · camera F · c06 · 85mm脸与左前臂近景</text></g>
+<g class="L-shot" data-shot="S07"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="c07"><polygon points="257.0,183.2 369.4,59.6 349.7,44.3" class="fov nostroke"/><path d="M 369.4 59.6 L 257.0 183.2 L 349.7 44.3" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="316.1,134.5 310.6,122.5 321.6,122.5" class="face othf"/><circle cx="316.1" cy="107.5" r="16" class="oth"/><text x="316.1" y="112.5" class="pt" text-anchor="middle">2</text><g class="camg box hi" data-cam="c07"><rect x="244.0" y="170.2" width="26" height="26" rx="6" class="cam"/><text x="257.0" y="188.7" class="camt" text-anchor="middle">G</text></g><text x="316.1" y="84.5" class="small who" text-anchor="middle">李白</text><text x="42.0" y="916.0" class="lbl shotcap">S07 · camera G · c07 · 135mm眼部特写</text></g>
+<g class="L-shot" data-shot="S08"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="c08"><polygon points="-866.7,391.4 427.8,1041.7 502.4,-82.0" class="fov nostroke"/><path d="M 427.8 1041.7 L -866.7 391.4 L 502.4 -82.0" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="505.4,494.5 510.9,506.5 499.9,506.5" class="face othf"/><circle cx="505.4" cy="521.5" r="16" class="oth"/><text x="505.4" y="526.5" class="pt" text-anchor="middle">1</text><polygon points="505.4,477.5 499.9,465.5 510.9,465.5" class="face othf"/><circle cx="505.4" cy="450.5" r="16" class="oth"/><text x="505.4" y="455.5" class="pt" text-anchor="middle">2</text><polygon points="450.0,486.0 462.0,480.5 462.0,491.5" class="face othf"/><circle cx="477.0" cy="486.0" r="16" class="oth"/><text x="477.0" y="491.0" class="pt" text-anchor="middle">3</text><g class="camg box hi" data-cam="c08"><rect x="63.2" y="435.8" width="26" height="26" rx="6" class="cam camoff"/><text x="76.2" y="454.3" class="camt" text-anchor="middle">H</text></g><text x="498.0" y="490.0" class="small who" text-anchor="start">暴君</text><text x="526.4" y="454.5" class="small who" text-anchor="start">李白</text><text x="526.4" y="525.5" class="small who" text-anchor="start">露娜</text><text x="76.2" y="428.8" class="small who" text-anchor="middle">H: 19 m off</text><text x="42.0" y="916.0" class="lbl shotcap">S08 · camera H · c08 · 18mm贴地仰拍</text></g>
+<g class="L-shot" data-shot="S09"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="c09"><polygon points="278.3,504.9 578.1,539.9 568.0,420.5" class="fov nostroke dashed"/><path d="M 578.1 539.9 L 278.3 504.9 L 568.0 420.5" class="fovedge dashed"/></g></g><g clip-path="url(#vclip)"></g><polygon points="505.4,494.5 510.9,506.5 499.9,506.5" class="face othf"/><circle cx="505.4" cy="521.5" r="16" class="oth"/><text x="505.4" y="526.5" class="pt" text-anchor="middle">1</text><polygon points="505.4,477.5 499.9,465.5 510.9,465.5" class="face othf"/><circle cx="505.4" cy="450.5" r="16" class="oth"/><text x="505.4" y="455.5" class="pt" text-anchor="middle">2</text><g class="camg box hi" data-cam="c09"><rect x="265.3" y="491.9" width="26" height="26" rx="6" class="cam camhi"/><text x="278.3" y="510.4" class="camt" text-anchor="middle">I</text></g><text x="526.4" y="454.5" class="small who" text-anchor="start">李白</text><text x="526.4" y="525.5" class="small who" text-anchor="start">露娜</text><text x="296.3" y="508.9" class="small who" text-anchor="start">I: 7.7 m up</text><text x="42.0" y="916.0" class="lbl shotcap">S09 · camera I · c09 · 85mm越过李白右肩</text></g>
+<g class="L-shot" data-shot="S10"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="c10"><polygon points="-1529.0,486.0 384.6,1293.3 384.6,-321.3" class="fov nostroke dashed"/><path d="M 384.6 1293.3 L -1529.0 486.0 L 384.6 -321.3" class="fovedge dashed"/></g></g><g clip-path="url(#vclip)"></g><circle cx="187.7" cy="910.0" r="11" class="oth"/><text x="187.7" y="914.0" class="pt pts" text-anchor="middle">1</text><circle cx="187.7" cy="62.0" r="11" class="oth"/><text x="187.7" y="66.0" class="pt pts" text-anchor="middle">2</text><polygon points="450.0,486.0 462.0,480.5 462.0,491.5" class="face othf"/><circle cx="477.0" cy="486.0" r="16" class="oth"/><text x="477.0" y="491.0" class="pt" text-anchor="middle">3</text><g class="camg box hi" data-cam="c10"><rect x="37.5" y="518.9" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="50.5" y="537.4" class="camt" text-anchor="middle">J</text></g><text x="498.0" y="490.0" class="small who" text-anchor="start">暴君</text><text x="203.7" y="914.0" class="small who" text-anchor="start">露娜, about 6 m beyond this edge</text><text x="203.7" y="66.0" class="small who" text-anchor="start">李白, about 6 m beyond this edge</text><text x="68.5" y="535.9" class="small who" text-anchor="start">J: 33 m off</text><text x="42.0" y="916.0" class="lbl shotcap">S10 · camera J · c10 · 18mm贴地广角</text></g>
+<g class="L-shot" data-shot="S11"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="c11"><polygon points="-204.3,486.0 -70.8,534.3 -70.8,437.7" class="fov nostroke dashed"/><path d="M -70.8 534.3 L -204.3 486.0 L -70.8 437.7" class="fovedge dashed"/></g></g><g clip-path="url(#vclip)"></g><g class="camg box hi" data-cam="c11"><rect x="88.8" y="457.8" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="101.8" y="476.3" class="camt" text-anchor="middle">K</text></g><text x="83.8" y="474.8" class="small who" text-anchor="end">K: 5 m off</text><text x="42.0" y="916.0" class="lbl shotcap">S11 · camera K · c11 · 24mm贴地低机位</text></g>
+<g class="L-shot" data-shot="S12"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="c12"><polygon points="-2569.9,486.0 -1283.9,1028.5 -1283.9,-56.5" class="fov nostroke"/><path d="M -1283.9 1028.5 L -2569.9 486.0 L -1283.9 -56.5" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><circle cx="50.0" cy="529.2" r="11" class="oth"/><text x="50.0" y="533.2" class="pt pts" text-anchor="middle">1</text><circle cx="50.0" cy="442.8" r="11" class="oth"/><text x="50.0" y="446.8" class="pt pts" text-anchor="middle">2</text><g class="camg box hi" data-cam="c12"><rect x="37.5" y="486.9" width="26" height="26" rx="6" class="cam camoff"/><text x="50.5" y="505.4" class="camt" text-anchor="middle">L</text></g><text x="66.0" y="533.2" class="small who" text-anchor="start">露娜, about 28 m beyond this edge</text><text x="66.0" y="446.8" class="small who" text-anchor="start">李白, about 28 m beyond this edge</text><text x="68.5" y="503.9" class="small who" text-anchor="start">L: 55 m off</text><text x="42.0" y="916.0" class="lbl shotcap">S12 · camera L · c12 · 24mm贴地大全景</text></g>
+<text transform="translate(28.0 486.0) rotate(-90)" class="lbl" text-anchor="middle">WEST SIDE, camera side</text>
+<text transform="translate(736.0 486.0) rotate(-90)" class="lbl" text-anchor="middle">EAST</text>
+<text x="98.1" y="463.8" class="small" text-anchor="start">key light: 黄昏日光从峡谷西侧、人物身后照来, low, bearing 180</text>
+<text x="358.1" y="120.4" class="small" text-anchor="start">line of action: 露娜 to 李白</text>
+<text x="288.1" y="120.4" class="lbl" text-anchor="end">cameras stay on this side</text>
+<text x="549.0" y="64.0" class="lbl" text-anchor="middle">north mural cliff</text>
+<text x="549.0" y="908.0" class="lbl" text-anchor="middle">south mural cliff</text>
+<text x="380.0" y="486.0" class="lbl" text-anchor="middle">canyon floor</text>
+<text x="635.0" y="507.0" class="small" text-anchor="middle">canyon mouth, centre about 60 m east</text>
+<text x="600.0" y="214.1" class="small" text-anchor="middle">dragon</text>
+<line x1="38.0" y1="970.0" x2="132.6" y2="970.0" class="scale"/>
+<text x="85.3" y="962.0" class="small" text-anchor="middle">2 m</text>
+<g transform="translate(712.0 958.0)"><line x1="0" y1="14" x2="0" y2="-12" class="scale"/><polygon points="0,-20 -6,-6 6,-6" class="ink"/><text x="0" y="30" class="small" text-anchor="middle">N</text></g>
+</svg></div><div class="card legend"><h3>How to read it</h3><ul><li><span class="sw" style="background:var(--warm)"></span><strong>1 露娜</strong>. First at the <code>luna_ground_left</code> mark in S02. Moves in S04 (luna attack to luna ground left). Some marks are beyond the sketch: the chip on the edge says how far.</li><li><span class="sw" style="background:var(--warm)"></span><strong>2 李白</strong>. First at the <code>libai_ground_right</code> mark in S02. Does not move inside a shot. Some marks are beyond the sketch: the chip on the edge says how far.</li><li><span class="sw" style="background:var(--warm)"></span><strong>3 暴君</strong>. First at the <code>boss_head</code> mark in S01. Does not move inside a shot.</li><li><span class="sw" style="background:transparent;border:1.5px dashed var(--muted)"></span>The solid dot is where each person is first; dashed circles with the same number are their later marks, labelled with the shots. The small triangle shows where they face. Dashed arrows are moves inside a shot.</li><li><span class="sw" style="background:var(--cam)"></span>The dashed line is the line of action, from <code>luna_ground_left</code> to <code>libai_ground_right</code>. All 12 cameras are on the west side. So from every camera 露娜 (luna ground left) is screen right of 李白 (libai ground right).</li></ul><h3>Camera spots</h3><ul><li><strong>A</strong> <code>c01</code> · 24mm, 20 m high, facing east, beyond the sketch. Shot S01.</li><li><strong>B</strong> <code>c02</code> · 85mm, 1.8 m high, facing north-east, beyond the sketch. Shot S02.</li><li><strong>C</strong> <code>c03</code> · 35mm, 3.5 m high, facing south-east, beyond the sketch. Shot S03.</li><li><strong>D</strong> <code>c04</code> · 35mm, 1.4 m high, facing north-east, beyond the sketch. Shot S04.</li><li><strong>E</strong> <code>c05</code> · 28mm, 5 m high, facing east, beyond the sketch. Shot S05.</li><li><strong>F</strong> <code>c06</code> · 100mm, 1.3 m high, facing south-east. Shot S06.</li><li><strong>G</strong> <code>c07</code> · 135mm, 1.7 m high, facing north-east. Shot S07.</li><li><strong>H</strong> <code>c08</code> · 24mm, 1.6 m high, facing east, beyond the sketch. Shot S08.</li><li><strong>I</strong> <code>c09</code> · 50mm, 7.7 m high, facing east. Shot S09.</li><li><strong>J</strong> <code>c10</code> · 24mm, 7 m high, facing east, beyond the sketch. Shot S10.</li><li><strong>K</strong> <code>c11</code> · 28mm, 15 m high, facing east, beyond the sketch. Shot S11.</li><li><strong>L</strong> <code>c12</code> · 24mm, 2.4 m high, facing east, beyond the sketch. Shot S12.</li></ul><p class="note">The ground and walls come from the scene's <code>shapes</code> in scenes.yaml. Props are a centre and a radius only, so they are dashed circles. Cones show the lens width for 9:16; their length stops just past the farthest person that camera sees.</p><p class="note">The sketch shows one shot at a time: its camera and cone, and where each person stands in that shot. Use the arrow keys or click a shot row to step through the shots; "Show all cameras" puts every spot and mark on one view.</p></div></div></section>
+<section aria-labelledby="st-h"><h2 id="st-h">2. Shot table</h2><p class="note">Click a row to show that shot on the sketch. <span id="camstatus" role="status" aria-live="polite"></span></p><div class="tablewrap" tabindex="0" role="region" aria-label="Shot table, scrolls sideways on small screens"><table><thead><tr><th>Shot</th><th>Spot</th><th>In frame, and which side</th><th>Looking at</th><th>Starts with</th><th>Ends with</th><th>Feeling (you)</th></tr></thead><tbody><tr data-cam="c01" data-shot="S01" tabindex="0"><td class="shot">S01</td><td class="spot">A<small>c01 · 18mm贴地仰拍 · camera 从巨龙下巴下缓慢上摇 · 1.9 s</small></td><td>暴君 at center, far, about 80 m away.<small>Shot list says: 巨龙居中，峡谷壁夹出出口，画面无人</small></td><td>暴君: toward the canyon west mark; facing camera.<small>Emotion: 暴君 rage</small></td><td>media/inbox/S01_start.png<small>Marks: 暴君 at boss_head.</small></td><td>巨龙从沙中抬头，沙从甲片落下，琥珀护盾向外撑开</td><td class="feel"></td></tr>
+<tr data-cam="c02" data-shot="S02" tabindex="0"><td class="shot">S02</td><td class="spot">B<small>c02 · 40mm越过露娜肩膀 · camera static · 1.6 s</small></td><td>Nobody in frame.<br>Not in frame: 露娜 (out of frame right); 李白 (out of frame right).<small>Shot list says: 露娜画左前景虚焦，李白画右中景</small></td><td>Nobody in frame.<small>Emotion: 露娜 focused; 李白 calm resolve</small></td><td>media/inbox/S02_start.png<small>Marks: 露娜 at luna_ground_left; 李白 at libai_ground_right.</small></td><td>李白看向露娜，抬剑指向护盾后转身</td><td class="feel"></td></tr>
+<tr data-cam="c03" data-shot="S03" tabindex="0"><td class="shot">S03</td><td class="spot">C<small>c03 · 24mm低机位从李白身后 · camera 贴地轻微前推 · 2.1 s</small></td><td>Left to right: 李白 on the left third, far, about 27 m away; 暴君 at center, far, about 34 m away.<small>Shot list says: 李白画左中，巨龙头在右上</small></td><td>李白: toward 暴君; profile, looking toward frame right.<br>暴君: toward the canyon west mark; facing camera.<small>Emotion: 李白 decisive; 暴君 rage</small></td><td>media/inbox/S03_start.png<small>Marks: 李白 at libai_ground_right; 暴君 at boss_head.</small></td><td>李白横斩，灰绿墨痕剑气击碎护盾</td><td class="feel"></td></tr>
+<tr data-cam="c04" data-shot="S04" tabindex="0"><td class="shot">S04</td><td class="spot">D<small>c04 · 35mm侧面跟拍 · camera 与露娜平行向右跟拍 · 1.9 s</small></td><td>露娜 at center, far, about 13 m away, exits frame right by the end.<small>Shot list says: 露娜从画左向右疾奔</small></td><td>露娜: toward 暴君; back to camera.<small>Emotion: 露娜 fierce focus</small></td><td>media/inbox/S04_start.png<small>Marks: 露娜 at luna_attack.</small></td><td>露娜横斩、反手斩、上挑，三个沙兵依次碎裂<small>Ends on: 露娜 at luna_ground_left.</small></td><td class="feel"></td></tr>
+<tr data-cam="c05" data-shot="S05" tabindex="0"><td class="shot">S05</td><td class="spot">E<small>c05 · 28mm高位全景 · camera static · 1.9 s</small></td><td>暴君 at center, far, about 25 m away.<br>Not in frame: 露娜 (out of frame right); 李白 (out of frame left).<small>Shot list says: 巨龙居中，露娜画左李白画右，月亮初升</small></td><td>暴君: toward the canyon west mark; facing camera.<small>Emotion: 露娜 alert; 李白 alert; 暴君 weakened</small></td><td>media/inbox/S05_start.png<small>Marks: 露娜 at luna_ground_left; 李白 at libai_ground_right; 暴君 at boss_head.</small></td><td>巨龙伏地喘息，两人分立左右持兵器</td><td class="feel"></td></tr>
+<tr data-cam="c06" data-shot="S06" tabindex="0"><td class="shot">S06</td><td class="spot">F<small>c06 · 85mm脸与左前臂近景 · camera static · 1.6 s</small></td><td>Nobody in frame.<br>Not in frame: 露娜 (out of frame right).<small>Shot list says: 露娜面向画右，脸手腕刀同框</small></td><td>Nobody in frame.<small>Emotion: 露娜 focused resolve</small></td><td>media/inbox/S06_start.png<small>Marks: 露娜 at luna_ground_left.</small></td><td>薄纱滑落，绯红弯月印记亮起</td><td class="feel"></td></tr>
+<tr data-cam="c07" data-shot="S07" tabindex="0"><td class="shot">S07</td><td class="spot">G<small>c07 · 135mm眼部特写 · camera static · 2.1 s</small></td><td>李白 at center, close to camera.<small>Shot list says: 月光照亮半边脸，目光朝画左</small></td><td>李白: toward 露娜; three-quarter, looking toward frame right.<small>Emotion: 李白 recognition turning cold</small></td><td>media/inbox/S07_start.png<small>Marks: 李白 at libai_ground_right.</small></td><td>李白瞳孔一缩，眼神由专注变冷</td><td class="feel"></td></tr>
+<tr data-cam="c08" data-shot="S08" tabindex="0"><td class="shot">S08</td><td class="spot">H<small>c08 · 18mm贴地仰拍 · camera static · 3.2 s</small></td><td>Left to right: 李白 at center, far, about 29 m away; 暴君 at center, far, about 28 m away; 露娜 at center, far, about 29 m away.<small>Shot list says: 巨龙头在下方，两人从左右跃起</small></td><td>李白: toward 露娜; three-quarter, looking toward frame right.<br>暴君: toward the canyon west mark; facing camera.<br>露娜: toward 李白; three-quarter, looking toward frame left.<small>Emotion: 露娜 alarmed; 李白 cold resolve</small></td><td>media/inbox/S08_start.png<small>Marks: 露娜 at luna_air_left; 李白 at libai_air_right; 暴君 at boss_head.</small></td><td>两人同时跃起；李白的剑从巨龙转向露娜</td><td class="feel"></td></tr>
+<tr data-cam="c09" data-shot="S09" tabindex="0"><td class="shot">S09</td><td class="spot">I<small>c09 · 85mm越过李白右肩 · camera 轻微前推 · 3.2 s</small></td><td>Left to right: 李白 on the left third, mid-ground; 露娜 on the right third, mid-ground.<small>Shot list says: 李白虚焦在右缘，露娜画左中，火星遮住接触点</small></td><td>李白: toward 露娜; three-quarter, looking toward frame right.<br>露娜: toward 李白; three-quarter, looking toward frame left.<small>Emotion: 露娜 defiant; 李白 cold pressure</small></td><td>media/inbox/S09_start.png<small>Marks: 露娜 at luna_air_left; 李白 at libai_air_right.</small></td><td>露娜挡剑，李白压剑，她一寸不退</td><td class="feel"></td></tr>
+<tr data-cam="c10" data-shot="S10" tabindex="0"><td class="shot">S10</td><td class="spot">J<small>c10 · 18mm贴地广角 · camera static · 5 s</small></td><td>Left to right: 李白 on the left third, far, about 34 m away; 暴君 at center, far, about 42 m away; 露娜 on the right third, far, about 34 m away.<small>Shot list says: 巨龙居中，两人在上方，爆发后分落左右</small></td><td>李白: toward 暴君; three-quarter, looking toward frame right.<br>暴君: toward the canyon west mark; facing camera.<br>露娜: toward 暴君; three-quarter, looking toward frame left.<small>Emotion: 露娜 startled resolve; 李白 startled resolve; 暴君 dying rage</small></td><td>media/inbox/S10_start.png<small>Marks: 露娜 at luna_blast_left; 李白 at libai_blast_right; 暴君 at boss_head.</small></td><td>巨龙爆发；冲击波把露娜推左李白推右，巨龙化作沙尘</td><td class="feel"></td></tr>
+<tr data-cam="c11" data-shot="S11" tabindex="0"><td class="shot">S11</td><td class="spot">K<small>c11 · 24mm贴地低机位 · camera static · 1.6 s</small></td><td>Nobody in frame.<small>Shot list says: 地缝从脚下通向峡谷口，画面无人无龙</small></td><td>Nobody in frame.</td><td>media/inbox/S11_start.png</td><td>发光地缝笔直撕向峡谷口，细火星升起</td><td class="feel"></td></tr>
+<tr data-cam="c12" data-shot="S12" tabindex="0"><td class="shot">S12</td><td class="spot">L<small>c12 · 24mm贴地大全景 · camera 缓慢向后拉远 · 3.9 s</small></td><td>Left to right: 李白 on the left third, far, about 28 m away; 露娜 on the right third, far, about 28 m away.<small>Shot list says: 露娜画左李白画右，地缝引向满月</small></td><td>李白: toward 露娜; three-quarter, looking toward frame right.<br>露娜: toward 李白; three-quarter, looking toward frame left.<small>Emotion: 露娜 defiant vigilance; 李白 cold vigilance</small></td><td>media/inbox/S12_start_b.png<small>Marks: 露娜 at luna_standoff_left; 李白 at libai_standoff_right.</small></td><td>两人从两侧走入隔缝对立；最后仅衣袂发丝火星运动</td><td class="feel"></td></tr></tbody></table></div></section>
+<section aria-labelledby="pr-h"><h2 id="pr-h">3. Prompt blocks</h2><p>The layout line for each still comes from the same projection as the table. Paste it into the still prompt with the references shown.</p><div class="pblock"><h3>S01 · spot A · 巨龙抬头怒吼并撑开琥珀护盾</h3><div class="promptbox"><pre id="lay-S01">Layout: 暴君 on the center, in the far background, facing camera. Camera high angle, 24mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S01">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S01">第一秒即动；巨龙猛然抬头怒吼并撑开琥珀护盾</pre></div><div class="row"><button type="button" data-copy="mo-S01">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>暴君 is at center, far, about 80 m away, facing camera.</li></ul></div>
+<div class="pblock"><h3>S02 · spot B · 李白看向露娜并指剑示意破盾</h3><div class="promptbox"><pre id="lay-S02">Layout: 李白 out of frame right, in the far background, three-quarter, looking toward frame right; 露娜 out of frame right, mid-ground, three-quarter, looking toward frame left. Camera eye level, 85mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S02">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S02">李白侧头看露娜，抬剑指向护盾后转身；背景沙兵站起</pre></div><div class="row"><button type="button" data-copy="mo-S02">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>露娜 is not in the frame (out of frame right).</li><li>李白 is not in the frame (out of frame right).</li></ul></div>
+<div class="pblock"><h3>S03 · spot C · 李白横斩击碎护盾</h3><div class="promptbox"><pre id="lay-S03">Layout: 李白 on the left third, in the far background, profile, looking toward frame right; 暴君 on the center, in the far background, facing camera. Camera high angle, 35mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S03">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S03">李白一剑横斩，灰绿剑气贴沙冲出；护盾裂成白光碎片，沙浪倒卷</pre></div><div class="row"><button type="button" data-copy="mo-S03">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>李白 is on the left third, far, about 27 m away, profile, looking toward frame right.</li><li>暴君 is at center, far, about 34 m away, facing camera.</li></ul></div>
+<div class="pblock"><h3>S04 · spot D · 露娜疾奔三连斩击碎沙兵</h3><div class="promptbox"><pre id="lay-S04">Layout: 露娜 on the center, in the far background, back to camera, exiting frame right by the end. Camera eye level, 35mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S04">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S04">露娜低姿疾奔连续三斩；双脚落地，披风裙片延迟摆动，沙兵依次碎成沙尘</pre></div><div class="row"><button type="button" data-copy="mo-S04">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>露娜 is at center, far, about 13 m away, back to camera.</li></ul></div>
+<div class="pblock"><h3>S05 · spot E · 巨龙伏地，两人左右包夹</h3><div class="promptbox"><pre id="lay-S05">Layout: 李白 out of frame left, in the far background, three-quarter, looking toward frame right; 暴君 on the center, in the far background, facing camera; 露娜 out of frame right, in the far background, three-quarter, looking toward frame left. Camera high angle, 28mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S05">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S05">巨龙伏地喘息，琥珀光变弱；两人一左一右包夹</pre></div><div class="row"><button type="button" data-copy="mo-S05">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>暴君 is at center, far, about 25 m away, facing camera.</li><li>露娜 is not in the frame (out of frame right).</li><li>李白 is not in the frame (out of frame left).</li></ul></div>
+<div class="pblock"><h3>S06 · spot F · 露娜手腕薄纱滑落，月印亮起</h3><div class="promptbox"><pre id="lay-S06">Layout: 露娜 out of frame right, close to camera, three-quarter, looking toward frame left. Camera eye level, 100mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S06">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S06">露娜举刀蓄力；左前臂薄纱滑落，绯红月印亮起</pre></div><div class="row"><button type="button" data-copy="mo-S06">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>露娜 is not in the frame (out of frame right).</li></ul></div>
+<div class="pblock"><h3>S07 · spot G · 李白看见月印，眼神变冷</h3><div class="promptbox"><pre id="lay-S07">Layout: 李白 on the center, close to camera, three-quarter, looking toward frame right. Camera eye level, 135mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S07">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S07">李白看向画左月印，瞳孔骤缩，眼神变冷；不看镜头</pre></div><div class="row"><button type="button" data-copy="mo-S07">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>李白 is at center, close to camera, three-quarter, looking toward frame right.</li></ul></div>
+<div class="pblock"><h3>S08 · spot H · 两人跃向巨龙，李白把剑转向露娜</h3><div class="promptbox"><pre id="lay-S08">Layout: 李白 on the center, in the far background, three-quarter, looking toward frame right; 暴君 on the center, in the far background, facing camera; 露娜 on the center, in the far background, three-quarter, looking toward frame left. Camera eye level, 24mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S08">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S08">两人极短蓄力后同时跃起；半空中李白把直剑转向露娜，两人对视</pre></div><div class="row"><button type="button" data-copy="mo-S08">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>李白 is at center, far, about 29 m away, three-quarter, looking toward frame right.</li><li>暴君 is at center, far, about 28 m away, facing camera.</li><li>露娜 is at center, far, about 29 m away, three-quarter, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S09 · spot I · 露娜横刀挡住李白直剑</h3><div class="promptbox"><pre id="lay-S09">Layout: 李白 on the left third, mid-ground, three-quarter, looking toward frame right; 露娜 on the right third, mid-ground, three-quarter, looking toward frame left. Camera high angle, 50mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S09">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S09">露娜横刀架住直剑；白火星遮住接触点，他压剑，她不退并直视他</pre></div><div class="row"><button type="button" data-copy="mo-S09">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>李白 is on the left third, mid-ground, three-quarter, looking toward frame right.</li><li>露娜 is on the right third, mid-ground, three-quarter, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S10 · spot J · 巨龙临死爆发把两人推向两侧</h3><div class="promptbox"><pre id="lay-S10">Layout: 李白 on the left third, in the far background, three-quarter, looking toward frame right; 暴君 on the center, in the far background, facing camera; 露娜 on the right third, in the far background, three-quarter, looking toward frame left. Camera high angle, 24mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S10">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S10">巨龙裂缝光芒增强后炸成白金光穹；两人分向左右落地滑退，巨龙散成沙尘</pre></div><div class="row"><button type="button" data-copy="mo-S10">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>李白 is on the left third, far, about 34 m away, three-quarter, looking toward frame right.</li><li>暴君 is at center, far, about 42 m away, facing camera.</li><li>露娜 is on the right third, far, about 34 m away, three-quarter, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S11 · spot K · 地缝朝峡谷口撕开</h3><div class="promptbox"><pre id="lay-S11">Layout: . Camera high angle, 28mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S11">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S11">琥珀能量渗入地下，地缝由镜头脚下向峡谷口快速撕开；无人无龙</pre></div><div class="row"><button type="button" data-copy="mo-S11">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div></div>
+<div class="pblock"><h3>S12 · spot L · 两人隔缝对峙，满月居中</h3><div class="promptbox"><pre id="lay-S12">Layout: 李白 on the left third, in the far background, three-quarter, looking toward frame right; 露娜 on the right third, in the far background, three-quarter, looking toward frame left. Camera eye level, 24mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S12">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S12">镜头缓慢后拉；露娜从左李白从右走入，隔缝对峙；最后两秒仅衣袂发丝火星在动</pre></div><div class="row"><button type="button" data-copy="mo-S12">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>李白 is on the left third, far, about 28 m away, three-quarter, looking toward frame right.</li><li>露娜 is on the right third, far, about 28 m away, three-quarter, looking toward frame left.</li></ul></div></section>
+<section class="card" aria-labelledby="cc-h"><h2 id="cc-h">Continuity checks</h2><p class="note">From <code>blocking.py</code>, the same check as <code>lgc.py blocking</code>: mark jumps, crossing the line, screen-side flips, people out of frame, first appearances too far away.</p><ul class="check"><li><strong>S01</strong> first appearance of 暴君 is 80 m away; make it a readable medium or close shot (L011) <small>(to fix)</small></li><li><strong>S02</strong> 露娜 is out of frame right at the start <small>(to fix)</small></li><li><strong>S02</strong> first appearance of 露娜 is 7 m away; make it a readable medium or close shot (L011) <small>(to fix)</small></li><li><strong>S02</strong> 李白 is out of frame right at the start <small>(to fix)</small></li><li><strong>S02</strong> first appearance of 李白 is 17 m away; make it a readable medium or close shot (L011) <small>(to fix)</small></li><li><strong>S04</strong> 露娜 jumps 8.2 m from where S02 left them; add a movement shot, cut on action, or set time_jump: true <small>(to fix)</small></li><li><strong>S05</strong> 露娜 is out of frame right at the start <small>(to fix)</small></li><li><strong>S05</strong> 李白 is out of frame left at the start <small>(to fix)</small></li><li><strong>S06</strong> 露娜 is out of frame right at the start <small>(to fix)</small></li><li><strong>S08</strong> 露娜 jumps 8.3 m from where S06 left them; add a movement shot, cut on action, or set time_jump: true <small>(to fix)</small></li><li><strong>S08</strong> 李白 jumps 8.3 m from where S07 left them; add a movement shot, cut on action, or set time_jump: true <small>(to fix)</small></li><li><strong>S10</strong> 露娜 jumps 16.0 m from where S09 left them; add a movement shot, cut on action, or set time_jump: true <small>(to fix)</small></li><li><strong>S10</strong> 李白 jumps 16.0 m from where S09 left them; add a movement shot, cut on action, or set time_jump: true <small>(to fix)</small></li><li><strong>S12</strong> 露娜 jumps 29.6 m from where S10 left them; add a movement shot, cut on action, or set time_jump: true <small>(to fix)</small></li><li><strong>S12</strong> 李白 jumps 29.6 m from where S10 left them; add a movement shot, cut on action, or set time_jump: true <small>(to fix)</small></li></ul></section>
+</div>
+<script>
+(function () {
+  var svg = document.querySelector(".sketch svg");
+  var status = document.getElementById("camstatus");
+  var on = "";
+  function pick(cam, letter) {
+    on = (on === cam) ? "" : cam;
+    if (svg) {
+      svg.classList.toggle("focus", !!on);
+      svg.querySelectorAll(".camg").forEach(function (g) { g.classList.toggle("hi", g.getAttribute("data-cam") === on); });
+    }
+    document.querySelectorAll("tr[data-cam]").forEach(function (r) { r.classList.toggle("hi", r.getAttribute("data-cam") === on); });
+    if (status) status.textContent = on ? ("Camera " + letter + " (" + on + ") is lit on the sketch.") : "";
+  }
+  function letterOf(cam) {
+    var t = svg && svg.querySelector('.camg.box[data-cam="' + cam + '"] text');
+    return t ? t.textContent : "";
+  }
+  // one shot at a time: arrow keys, the buttons and the table rows step through the shots; #S03 opens at S03
+  var rows = Array.prototype.slice.call(document.querySelectorAll("tr[data-shot]"));
+  var ids = rows.map(function (r) { return r.getAttribute("data-shot"); });
+  var cur = -1, all = false;
+  var now = document.getElementById("shnow"), allb = document.getElementById("shall");
+  function show(i, fromHash) {
+    if (!ids.length || !svg) return;
+    cur = (i + ids.length) % ids.length; all = false;
+    svg.classList.add("mode-shot");
+    svg.querySelectorAll(".L-shot").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-shot") === ids[cur]); });
+    rows.forEach(function (r, j) { r.classList.toggle("cur", j === cur); });
+    var cam = rows[cur].getAttribute("data-cam");
+    if (now) now.textContent = ids[cur] + " · camera " + letterOf(cam) + " · " + (cur + 1) + " of " + ids.length;
+    if (allb) allb.setAttribute("aria-pressed", "false");
+    if (!fromHash && history.replaceState) history.replaceState(null, "", "#" + ids[cur]);
+  }
+  function showAll() {
+    if (!svg) return;
+    all = !all;
+    if (!all) { show(cur < 0 ? 0 : cur); return; }
+    svg.classList.remove("mode-shot");
+    rows.forEach(function (r) { r.classList.remove("cur"); });
+    if (now) now.textContent = "All " + ids.length + " shots, every camera";
+    if (allb) allb.setAttribute("aria-pressed", "true");
+  }
+  function fromHash() {
+    var h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+    var j = ids.indexOf(h);
+    if (j < 0) j = ids.map(function (x) { return x.toUpperCase(); }).indexOf(h.toUpperCase());
+    show(j < 0 ? (cur < 0 ? 0 : cur) : j, true);
+  }
+  window.addEventListener("hashchange", fromHash);
+  document.addEventListener("keydown", function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); show(all ? cur : cur + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); show(all ? cur : cur - 1); }
+  });
+  var pv = document.getElementById("shprev"), nx = document.getElementById("shnext");
+  if (pv) pv.addEventListener("click", function () { show(cur - 1); });
+  if (nx) nx.addEventListener("click", function () { show(cur + 1); });
+  if (allb) allb.addEventListener("click", showAll);
+  rows.forEach(function (r, j) {
+    var cam = r.getAttribute("data-cam");
+    r.addEventListener("click", function () { if (all) pick(cam, letterOf(cam)); else show(j); });
+    r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (all) pick(cam, letterOf(cam)); else show(j); } });
+  });
+  fromHash();
+  if (svg) svg.querySelectorAll(".camg.box").forEach(function (g) {
+    var cam = g.getAttribute("data-cam");
+    g.addEventListener("click", function () { pick(cam, letterOf(cam)); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(cam, letterOf(cam)); } });
+  });
+  document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+    var st = btn.parentNode.querySelector(".cstatus");
+    btn.addEventListener("click", function () {
+      var text = document.getElementById(btn.getAttribute("data-copy")).innerText;
+      function done(msg) { if (st) { st.textContent = msg; setTimeout(function () { st.textContent = ""; }, 3000); } }
+      try {
+        navigator.clipboard.writeText(text).then(function () { done("Copied."); }, function () { done("Copy was blocked. Select the text and copy it by hand."); });
+      } catch (e) { done("Copy was blocked. Select the text and copy it by hand."); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,726 @@
+{
+ "status": "approved",
+ "made": "2026-11-30T17:26",
+ "approved": "2026-11-30 17:27",
+ "changes": [],
+ "project": "changfengyao",
+ "title": "长风谣: snow on the bamboo road",
+ "story": "Video model: Seedance 2.0 Pro on Dreamina (provider dreamina in Studio, model key seedance_dreamina, paid in Dreamina credits).",
+ "direction": "故友但立场不同",
+ "style": null,
+ "style_words": "",
+ "mode": "seconds",
+ "mode_line": "No beat grid: shots follow their planned length.",
+ "direction_echo": "I did not recognise a direction word in \"故友但立场不同\"; the style's defaults apply.",
+ "review": [],
+ "offers": [
+  {
+   "shot": "S02",
+   "spare": 1.0,
+   "text": "S02 has 1.0 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S03",
+   "spare": 2.0,
+   "text": "S03 has 2.0 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S04",
+   "spare": 7.1,
+   "text": "S04 has 7.1 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S06b",
+   "spare": 2.5,
+   "text": "S06b has 2.5 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S07",
+   "spare": 1.0,
+   "text": "S07 has 1.0 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S08",
+   "spare": 1.0,
+   "text": "S08 has 1.0 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S09",
+   "spare": 2.0,
+   "text": "S09 has 2.0 s more clean picture than planned. Use Change to ask for the extra time."
+  }
+ ],
+ "song": null,
+ "song_length": null,
+ "placeholder": false,
+ "hook": false,
+ "opening": "Opens on the story: S02, he stops; wind drives snow between them (no hook; your direction does not ask for one)",
+ "peak": {
+  "shot": "S07",
+  "words": "they break the lock and step back to back",
+  "start": 19.7,
+  "end": 22.7,
+  "loudest": null
+ },
+ "sections": [
+  {
+   "scene": "bamboo_road",
+   "name": "he stops; wind drives snow between them",
+   "feeling": "swordsman: guarded calm; swordswoman: still resolve",
+   "start": 0.0,
+   "end": 13.0,
+   "shots": [
+    {
+     "shot": "S02",
+     "label": "S02",
+     "clip": "S02_v1_seedance_dreamina.mp4",
+     "words": "he stops; wind drives snow between them",
+     "feeling": "swordsman: guarded calm; swordswoman: still resolve",
+     "bucket": "quiet",
+     "start": 0.0,
+     "land": 0.0,
+     "end": 3.0,
+     "land_beat": null,
+     "beats": null,
+     "length": 3.0,
+     "pieces": [
+      [
+       0.0,
+       3.0,
+       1.0
+      ]
+     ],
+     "transition_in": null,
+     "transition_beats": 0,
+     "moves": [
+      {
+       "card": "breathing_push",
+       "zh": "呼吸推拉镜",
+       "en": "Breathing push",
+       "label": "unsure",
+       "by": "rule",
+       "why": "swordsman: guarded calm: a slow push, no hit",
+       "tried": false
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S03",
+     "label": "S03",
+     "clip": "S03_v1_seedance_dreamina.mp4",
+     "words": "she draws the iron sabre",
+     "feeling": "swordswoman: cold focus",
+     "bucket": "steady",
+     "start": 3.0,
+     "land": 3.0,
+     "end": 5.0,
+     "land_beat": null,
+     "beats": null,
+     "length": 2.0,
+     "pieces": [
+      [
+       0.9,
+       2.9,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S04",
+     "label": "S04",
+     "clip": "S04_v2_seedance_dreamina.mp4",
+     "words": "first clash on the road; he breaks away into the bamboo and she chases him [CLASH-FX]",
+     "feeling": "swordsman: fierce, then hunted; swordswoman: fierce resolve, then relentless",
+     "bucket": "steady",
+     "start": 5.0,
+     "land": 5.0,
+     "end": 13.0,
+     "land_beat": null,
+     "beats": null,
+     "length": 8.0,
+     "pieces": [
+      [
+       0.0,
+       8.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [
+      {
+       "card": "step_print",
+       "zh": "抽帧",
+       "en": "Step print (Wong Kar-wai)",
+       "label": "unsure",
+       "by": "signature",
+       "why": "the film's signature, once: the marked moment on her power",
+       "tried": false
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    }
+   ],
+   "peak": false
+  },
+  {
+   "scene": "bamboo_clearing",
+   "name": "in the clearing: they close the last step and lock blades; n",
+   "feeling": "swordsman: strained respect; swordswoman: unyielding",
+   "start": 12.2,
+   "end": 19.7,
+   "shots": [
+    {
+     "shot": "S05",
+     "label": "S05",
+     "clip": "S05_v1_seedance_dreamina.mp4",
+     "words": "in the clearing: they close the last step and lock blades; neither gives",
+     "feeling": "swordsman: strained respect; swordswoman: unyielding",
+     "bucket": "steady",
+     "start": 12.2,
+     "land": 13.0,
+     "end": 18.2,
+     "land_beat": null,
+     "beats": null,
+     "length": 5.2,
+     "pieces": [
+      [
+       0.0,
+       6.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "shape_dissolve",
+      "zh": "形变叠化",
+      "en": "Shape dissolve (beat-locked)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "a change of place: the shapes dissolve into each other over 2 beats, starting on a beat",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S06b",
+     "label": "S06b",
+     "clip": "S06b_v1_seedance_dreamina.mp4",
+     "words": "over the locked blades they look at each other; one small nod",
+     "feeling": "swordsman: decision; swordswoman: decision",
+     "bucket": "steady",
+     "start": 18.2,
+     "land": 18.2,
+     "end": 19.7,
+     "land_beat": null,
+     "beats": null,
+     "length": 1.5,
+     "pieces": [
+      [
+       0.0,
+       1.5,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    }
+   ],
+   "peak": false
+  },
+  {
+   "scene": "bamboo_clearing",
+   "name": "they break the lock and step back to back",
+   "feeling": "swordsman: alert; swordswoman: alert",
+   "start": 19.7,
+   "end": 22.7,
+   "shots": [
+    {
+     "shot": "S07",
+     "label": "S07",
+     "clip": "S07_v1_seedance_dreamina.mp4",
+     "words": "they break the lock and step back to back",
+     "feeling": "swordsman: alert; swordswoman: alert",
+     "bucket": "steady",
+     "start": 19.7,
+     "land": 19.7,
+     "end": 22.7,
+     "land_beat": null,
+     "beats": null,
+     "length": 3.0,
+     "pieces": [
+      [
+       0.0,
+       3.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "white_flash",
+      "zh": "闪白",
+      "en": "White flash",
+      "label": "unsure",
+      "by": "rule",
+      "why": "enters the peak section: the one white flash, on the landing beat",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": true
+    }
+   ],
+   "peak": true
+  },
+  {
+   "scene": "bamboo_clearing",
+   "name": "killers close in from both sides of the clearing",
+   "feeling": "swordsman: ready; swordswoman: ready; killers_sw: menace; killers_ne: menace",
+   "start": 22.7,
+   "end": 33.0,
+   "shots": [
+    {
+     "shot": "S08",
+     "label": "S08",
+     "clip": "S08_v1_seedance_dreamina.mp4",
+     "words": "killers close in from both sides of the clearing",
+     "feeling": "swordsman: ready; swordswoman: ready; killers_sw: menace; killers_ne: menace",
+     "bucket": "steady",
+     "start": 22.7,
+     "land": 22.7,
+     "end": 25.7,
+     "land_beat": null,
+     "beats": null,
+     "length": 3.0,
+     "pieces": [
+      [
+       0.35,
+       3.35,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S09",
+     "label": "S09",
+     "clip": "S09_v2_seedance_dreamina.mp4",
+     "words": "shared hero move, one sweeping arc, killers thrown back [CLASH-FX]",
+     "feeling": "swordsman: fierce focus; swordswoman: fierce focus; killers_sw: shock; killers_ne: shock",
+     "bucket": "steady",
+     "start": 25.7,
+     "land": 25.7,
+     "end": 28.7,
+     "land_beat": null,
+     "beats": null,
+     "length": 3.0,
+     "pieces": [
+      [
+       0.0,
+       3.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S10",
+     "label": "S10",
+     "clip": "S10_v1_seedance_dreamina.mp4",
+     "words": "still, back to back; the shaken bamboo drops its snow all around",
+     "feeling": "swordswoman: spent calm; swordsman: spent calm",
+     "bucket": "quiet",
+     "start": 27.9,
+     "land": 28.7,
+     "end": 33.0,
+     "land_beat": null,
+     "beats": null,
+     "length": 4.3,
+     "pieces": [
+      [
+       0.0,
+       5.1,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "light_leak",
+      "zh": "漏光转场",
+      "en": "Light leak dissolve",
+      "label": "unsure",
+      "by": "exploration",
+      "why": "the arrival: light carries the ride into the last place, over 2 beats",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [
+      {
+       "card": "breathing_push",
+       "zh": "呼吸推拉镜",
+       "en": "Breathing push",
+       "label": "unsure",
+       "by": "rule",
+       "why": "swordswoman: spent calm: a slow push, no hit",
+       "tried": false
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    }
+   ],
+   "peak": false
+  }
+ ],
+ "signature": {
+  "card": "step_print",
+  "zh": "抽帧",
+  "en": "Step print (Wong Kar-wai)",
+  "shot": "S04",
+  "words": "first clash on the road; he breaks away into the bamboo and she chases him [CLASH-FX]",
+  "why": "one marked moment per film; the last film's signature was step-print burst on her lotus landing"
+ },
+ "exploration": {
+  "card": "light_leak",
+  "zh": "漏光转场",
+  "en": "Light leak dissolve",
+  "shot": "S10",
+  "why": "never tried in ; it fits the arrival"
+ },
+ "repairs": [],
+ "gaps": [
+  "S01 (he walks out of the dusk glow) has no clip",
+  "S06 (masked killers drop from the bamboo on both sides of the clearing) has no clip"
+ ],
+ "notes": [
+  "There is no song file with beats, so cuts follow your planned shot times and nothing snaps to a beat. Add the song file to snap cuts to its beats.",
+  "I did not recognise a direction word in \"故友但立场不同\"; the style's defaults apply.",
+  "S05 has 6.0 s of picture, the plan wanted 6.0 s plus 0.8 s under the dissolve, so it is shortened to 5.2 s. Make a longer S05 to restore it.",
+  "S10 has 5.1 s of picture, the plan wanted 5.0 s plus 0.8 s under the dissolve, so it is shortened to 4.3 s. Make a longer S10 to restore it."
+ ],
+ "length": 33.0,
+ "draft_edit": {
+  "base": "montage",
+  "source": {
+   "kind": "plan"
+  },
+  "size": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "grade": {
+   "contrast": 1.05,
+   "saturation": 1.0,
+   "grain": 4
+  },
+  "fade_out_s": 1.0,
+  "end_t": 33.0,
+  "segments": [
+   {
+    "clip": "S02_v1_seedance_dreamina.mp4",
+    "shot": "S02",
+    "pieces": [
+     [
+      0.0,
+      3.0,
+      1.0
+     ]
+    ],
+    "note": "he stops; wind drives snow between them",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "moves": [
+     "breathing_push"
+    ]
+   },
+   {
+    "clip": "S03_v1_seedance_dreamina.mp4",
+    "shot": "S03",
+    "pieces": [
+     [
+      0.9,
+      2.9,
+      1.0
+     ]
+    ],
+    "note": "she draws the iron sabre",
+    "land_t": 3.0,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "S04_v2_seedance_dreamina.mp4",
+    "shot": "S04",
+    "pieces": [
+     [
+      0.0,
+      8.0,
+      1.0
+     ]
+    ],
+    "note": "first clash on the road; he breaks away into the bamboo and she chases him [CLAS",
+    "land_t": 5.0,
+    "step_print": {
+     "at": 4.4,
+     "dur": 0.75,
+     "fps": 8,
+     "smear": 6
+    },
+    "moves": [
+     "step_print",
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "S05_v1_seedance_dreamina.mp4",
+    "shot": "S05",
+    "pieces": [
+     [
+      0.0,
+      6.0,
+      1.0
+     ]
+    ],
+    "note": "in the clearing: they close the last step and lock blades; neither gives",
+    "land_t": 13.0,
+    "xfade_in": 0.8,
+    "xfade_type": "fade",
+    "moves": [
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "S06b_v1_seedance_dreamina.mp4",
+    "shot": "S06b",
+    "pieces": [
+     [
+      0.0,
+      1.5,
+      1.0
+     ]
+    ],
+    "note": "over the locked blades they look at each other; one small nod",
+    "land_t": 18.2,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "S07_v1_seedance_dreamina.mp4",
+    "shot": "S07",
+    "pieces": [
+     [
+      0.0,
+      3.0,
+      1.0
+     ]
+    ],
+    "note": "they break the lock and step back to back",
+    "land_t": 19.7,
+    "flash_in": 0.12,
+    "moves": [
+     "white_flash"
+    ]
+   },
+   {
+    "clip": "S08_v1_seedance_dreamina.mp4",
+    "shot": "S08",
+    "pieces": [
+     [
+      0.35,
+      3.35,
+      1.0
+     ]
+    ],
+    "note": "killers close in from both sides of the clearing",
+    "land_t": 22.7,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "S09_v2_seedance_dreamina.mp4",
+    "shot": "S09",
+    "pieces": [
+     [
+      0.0,
+      3.0,
+      1.0
+     ]
+    ],
+    "note": "shared hero move, one sweeping arc, killers thrown back [CLASH-FX]",
+    "land_t": 25.7,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "S10_v1_seedance_dreamina.mp4",
+    "shot": "S10",
+    "pieces": [
+     [
+      0.0,
+      5.1,
+      1.0
+     ]
+    ],
+    "note": "still, back to back; the shaken bamboo drops its snow all around",
+    "land_t": 28.7,
+    "xfade_in": 0.8,
+    "xfade_type": "fade",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "light_wipe_in": 0.8,
+    "moves": [
+     "breathing_push",
+     "light_leak"
+    ]
+   }
+  ]
+ },
+ "direction_from": "you",
+ "style_from": null,
+ "measured": {
+  "ran": 0,
+  "reused": 9
+ },
+ "sheets": [
+  {
+   "kind": "join",
+   "between": [
+    "S02",
+    "S03"
+   ],
+   "file": "sheets/join-S02-S03_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S03",
+    "S04"
+   ],
+   "file": "sheets/join-S03-S04_v2.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S05",
+    "S06b"
+   ],
+   "file": "sheets/join-S05-S06b_v.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S06b",
+    "S07"
+   ],
+   "file": "sheets/join-S06b-S07_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S07",
+    "S08"
+   ],
+   "file": "sheets/join-S07-S08_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S08",
+    "S09"
+   ],
+   "file": "sheets/join-S08-S09_v2.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S09",
+    "S10"
+   ],
+   "file": "sheets/join-S09-S10_v1.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S04",
+   "file": "sheets/end-S04_v2.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S05",
+   "file": "sheets/end-S05_v1.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S10",
+   "file": "sheets/end-S10_v1.jpg"
+  }
+ ]
+}

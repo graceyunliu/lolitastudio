@@ -1,0 +1,140 @@
+# Set geography for 九尾狐 IV (journey). Marks are metres on a top-down plan (x east, y north). One scene per place.
+# Screen rule for the whole film: they travel east, toward FRAME RIGHT. In every two-shot he is frame left, she is frame right of him.
+# Sun: east, low, toward frame right (dawn at the start and in the last three shots; dusk and moonrise in between come from the left/behind).
+# Angle convention as in jiuweihu3: 0 east, 90 north. Sun: dawn shots (yaoshui, sky end, fusang) bearing 0 = east, low, toward frame right when travelling east. Qingqiu is dusk/night (warm light ahead, lanterns). Kunlun: moonrise in the west, bearing 180, so the moon sits frame left.
+aspect: '9:16'
+scenes:
+- id: yaoshui
+  cast: {her: the woman in red, man: the man}
+  line: [him, her]
+  marks:
+    him: [0, 0]
+    her: [1.2, 0]
+    step_a: [6, 0]
+    step_b: [8, 0]
+    her_step_a: [7, 0]
+    her_step_b: [9, 0]
+    her_leap_a: [3, 0.5]
+    her_leap_b: [9, 1]
+  props:
+    water:
+      at: [14, 0]
+      r: 10
+  cameras:
+    c01_pull:
+      at: [0.8, -3.4]
+      facing: 90
+      lens: 35
+      height: 1.2
+    c02_feet:
+      at: [6.5, -2.2]
+      facing: 90
+      lens: 35
+      height: 0.35
+    c02_follow:      # Grace, Nov 28: follow her leaping across the lotus path (replaces the walk on the water)
+      at: [4, -3.2]
+      facing: 90
+      lens: 35
+      height: 1.0
+  sun: {bearing: 0, elevation: low}
+- id: qingqiu
+  cast: {her: the woman in red, man: the man}
+  line: [him_h, her_h]
+  marks:
+    him_h: [0, 0.6]
+    her_h: [0.3, -0.6]
+    him_h2: [7, 0.6]
+    her_h2: [7.3, -0.6]
+    him_l: [14, 0.6]
+    her_l: [14.4, -0.7]
+  props:
+    pines:
+      at: [7, 6]
+      r: 3
+  cameras:
+    c03_follow:
+      at: [-4.5, 0]
+      facing: 0
+      lens: 35
+      height: 1.4
+    c04_arc:
+      at: [10.5, 0]
+      facing: 0
+      lens: 50
+      height: 1.5
+  sun: {bearing: 0, elevation: low}
+- id: kunlun
+  cast: {her: the woman in red, man: the man}
+  line: [him_c, her_c]
+  marks:
+    him_c: [0, 0]
+    her_c: [1.1, 0]
+    cloud: [0, 40]
+  props:
+    cliff:
+      at: [0, -3]
+      r: 4
+  cameras:
+    c05_rise:
+      at: [0.5, -12]
+      facing: 90
+      lens: 28
+      height: 3
+      tilt: 8
+    c06_back:
+      at: [0.55, -4]
+      facing: 90
+      lens: 35
+      height: 1.5
+  sun: {bearing: 180, elevation: low}
+- id: sky
+  cast: {her: the woman in red, man: the man, phoenix: the phoenix}
+  line: [him_r, her_r]
+  marks:
+    him_r: [0, 0.4]
+    her_r: [0.1, -0.4]
+    him_r2: [-0.6, 0.5]
+    her_r2: [0.3, 0]
+  props: {}
+  cameras:
+    c07_chase:
+      at: [-14, 0]
+      facing: 0
+      lens: 28
+      height: 5
+    c08_face:
+      at: [0.3, -2.2]
+      facing: 90
+      lens: 50
+      height: 1.5
+  sun: {bearing: 0, elevation: low}
+- id: fusang
+  cast: {her: the woman in red, man: the man}
+  line: [him_f, her_f]
+  marks:
+    him_f: [8, 0]
+    her_f: [9.2, 0]
+    tree: [12, 3]
+  props:
+    fusang:
+      at: [12, 3]
+      r: 4
+  cameras:
+    c09_crane:
+      at: [6, -13]
+      facing: 75
+      lens: 35
+      height: 14
+      tilt: -28
+    c10_truck:
+      at: [8.6, -3.2]
+      facing: 90
+      lens: 50
+      height: 1.4
+    c11_pull:
+      at: [8.6, -9]
+      facing: 90
+      lens: 35
+      height: 6
+      tilt: -12
+  sun: {bearing: 0, elevation: low}

@@ -1,0 +1,6 @@
+date,shot,type,tool,model,prompt_ref,cost_usd,credits,keeper,failure_reasons,file,version
+2026-11-23,ED03,video,eigen,eigen_h3 720p 11s,jobs.jsonl 878f8c814ee8d5d3,0.0,,yes,,ED03_v1_eigen_h3.mp4,
+2026-11-23,ED04,video,eigen,eigen_h3 720p 11s,jobs.jsonl d2cbee521cfd2f5c,0.0,,yes,,ED04_v1_eigen_h3.mp4,
+2026-11-23,CD09,video,eigen,eigen_h3 720p 15s,jobs.jsonl 0ba3171567929c03,0.0,,yes,,CD09_v1_eigen_h3.mp4,
+2026-11-23,CD25,video,eigen,eigen_h3 720p 11s,jobs.jsonl 8602ecced4811f0e,0.0,,yes,,CD25_v1_eigen_h3.mp4,
+2026-11-23,CD36,video,eigen,eigen_h3 720p 15s,jobs.jsonl cde29b181e859007,0.0,,yes,,CD36_v1_eigen_h3.mp4,

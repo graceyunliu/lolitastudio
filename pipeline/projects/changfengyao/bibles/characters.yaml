@@ -1,0 +1,40 @@
+# Draft character bibles from the casting kit and approved turnaround masters.
+# The Shot drawer shows these for review. Approve an entry before enabling automatic insertion.
+use_in_video_prompt: false
+characters:
+  swordsman:
+    approved: false
+    master: swordsman-turnaround
+    source: source/changfengyao-casting-kit.md#message-4
+    signature: Honey-brown bottle gourd on his left hip
+    palette: ["#B9846A", "#E8DBC9", "#6C594D"]
+    prompt:
+      en: Swordsman in a worn grey-brown linen outer robe over dark indigo, muted terracotta cloak, brick-red woven belt, black leather bracers and scuffed dark boots. High knot with a plain iron pin, dark hair loose down his back, and a small honey-brown gourd at his left hip.
+      zh: 男剑客穿旧灰褐麻料外袍，内衬黛蓝，灰陶橙披风、砖红织带、黑皮护腕、旧深色靴。高髻横插素铁簪，余发披背，左胯挂小棕葫芦。
+    state:
+      en: Plain straight jian in the diagonal back scabbard, hilt over his right shoulder.
+      zh: 素直剑斜背在剑鞘里，剑柄露出右肩。
+  swordswoman:
+    approved: false
+    master: swordswoman-turnaround
+    source: source/changfengyao-casting-kit.md#message-5
+    signature: Two deep-indigo ribbon tails on her high knot
+    palette: ["#EFEADF", "#586153", "#9AA58B", "#A88F7A"]
+    prompt:
+      en: Swordswoman in an oat-white round-collar robe, moss-grey inner layers, sage wool cloak, and matte black belt, bracers and boots. Tall upswept knot with two deep-indigo ribbon tails and a plain dark silver pin.
+      zh: 女刀客穿燕麦白圆领袍、苔灰内衬、灰绿羊毛斗篷，哑黑腰带、护腕与皮靴。朝天髻系两条深靛蓝丝带尾，插一支素暗银簪。
+    state:
+      en: Hood rests down behind the knot. Slightly curved sabre in a black leather scabbard on her left hip.
+      zh: 斗篷兜帽放在髻后肩上，微弯刀收在左胯黑皮刀鞘里。
+  killer:
+    approved: false
+    master: killer-turnaround
+    source: project.yaml
+    aliases: [killers_sw, killers_ne, killer_sw, killer_ne]
+    signature: Close hood and round-toed cloth shoes
+    prompt:
+      en: Masked figure with a close hood, round-collar jacket and round-toed cloth shoes, matching the approved turnaround.
+      zh: 蒙面人戴贴头兜帽，着圆领上衣与圆头布鞋，沿用已核准的三视图。
+    state:
+      en: Plain straight sabre with a ring pommel.
+      zh: 素直刀，环首。

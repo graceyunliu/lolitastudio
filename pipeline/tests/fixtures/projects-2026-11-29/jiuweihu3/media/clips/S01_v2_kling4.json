@@ -1,0 +1,28 @@
+{
+ "shot": "S01",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "aba6528516544188a578a2d2a9b4545e",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S01_start_gpt3.png",
+ "end": null,
+ "prompt": "Static camera, close shot, held. She kneels at the water's edge; her fingertips lift out of the water and her head turns sharply toward frame right, eyes widening, lips parting, listening. A breath of wind stirs a few loose strands and her vermilion ribbon. Only her head, eyes and hair move; her body stays kneeling and the camera does not move. Gold light flickers softly on the river behind her. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: river over stones, a breath of wind. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 4,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.571,
+ "sig": "|S01|kling4|atlas|S01_start_gpt3.png||4|720p|1|29c93fd222",
+ "submitted": "2026-11-26T22:09:37",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "Static camera, close shot, held. She kneels at the water's edge; her fingertips lift out of the water and her head turns sharply toward frame right, eyes widening, lips parting, listening. A breath of wind stirs a few loose strands and her vermilion ribbon. Only her head, eyes and hair move; her body stays kneeling and the camera does not move. Gold light flickers softly on the river behind her. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: river over stones, a breath of wind. No background music, no score, no instruments: only the sounds of what is on screen.",
+  "duration": 4,
+  "resolution": "720p"
+ },
+ "file": "S01_v2_kling4.mp4",
+ "last_frame": "S01_v2_kling4_last.png",
+ "finished": "2026-11-26T22:22:48"
+}

@@ -1,0 +1,2 @@
+date,shot,type,tool,model,prompt_ref,cost_usd,credits,keeper,failure_reasons,file,version
+2026-11-24,T05W,video,atlas,wan3 720p 10s,jobs.jsonl 9a0a3196f61b47be,0.8,,,,T05W_v1_wan3.mp4,

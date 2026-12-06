@@ -1,0 +1,23 @@
+ 0.00- 1.00  S09_v2   1.00-2.00 x1.0  cold open: one impact from the sweep
+ 1.00- 2.60  S02_v1   0.00-1.60 x1.0  he walks in
+ 2.60- 3.60  S03_v1   0.40-1.40 x1.0  her hand finds the grip
+ 3.60- 5.20  S02_v1   2.40-4.00 x1.0  he keeps coming
+ 5.20- 6.60  S03_v1   2.00-3.40 x1.0  the draw
+ 6.60- 9.90  S04_v3   0.60-3.90 x1.0  lunge and clash: contact on the hit at film 8.0 s
+ 9.90-11.31  S04_v3   4.40-6.80 x1.7  he breaks off, she chases
+11.31-12.11  S04_v2   5.60-6.80 x1.5  chase from above
+12.11-13.58  S05_v1   1.20-3.40 x1.5  exchange in the grove
+13.58-14.58  S05_v1   4.50-5.50 x1.0  blades lock
+14.58-16.08  S06_v1   0.00-2.40 x1.6  killers drop on the lift
+16.08-16.98  S06b_v1  1.30-2.20 x1.0  the look
+16.98-17.98  S08_v1   0.50-1.70 x1.2  killers close in; the fight starts on the song peak
+17.98-23.48  S08b_v1  1.00-6.50 x1.0  crowd fight: his chain, her sweep, the diving killer cut down
+23.48-24.48  S08b_v1  8.00-9.00 x1.0  overhead: the ring of killers
+24.48-24.98  S08b_v1  12.00-12.50 x1.0  blades crossed against the mass attack
+24.98-25.58  S09_v3   1.00-1.60 x1.0  killers cut down
+25.58-28.08  S09_v2   0.50-3.50 x1.2  second wave thrown back
+28.08-29.58  S08b_v1  12.50-14.00 x1.0  they regroup back to back (the dip)
+29.58-30.78  S07_v1   2.80-4.00 x1.0  ready
+30.78-34.28  S09_v1   0.00-3.50 x1.0  the sweep on the final hits
+34.28-36.78  S10_v1   2.35-4.85 x1.0  still ending as the music fades
+total 36.78 s, song from 0.0 s

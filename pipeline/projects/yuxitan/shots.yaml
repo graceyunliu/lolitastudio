@@ -1,0 +1,203 @@
+# Stage 5 plan (11 units, 40 s). Status 'cut' = superseded by the actual clips 01-07 (see takes.csv).
+shots:
+- id: S01
+  sequence: seq-01
+  time:
+  - 0
+  - 2.5
+  beat: The blade knows first
+  tier: C
+  framing: Tight two-face insert, 85mm
+  composition: ''
+  camera: Static; rack focus only
+  subject_action: Yu Ji tightens her grip once
+  emotion:
+    Yu Ji: resolve
+    Xiang Yu: concern
+  set: Gaixia camp at night, moonlight, enemy fires on the horizon (see Stage 4B)
+  sfx: none (music only)
+  transition_out: hard_cut
+  status: cut
+  notes: planned in Stage 5; final cut uses clips 01-07 instead, mapping not recorded
+- id: S02
+  sequence: seq-01
+  time:
+  - 2.5
+  - 5.5
+  beat: No road out
+  tier: C
+  framing: Very high oblique wide, 24mm
+  composition: ''
+  camera: Slow crane down
+  subject_action: Camp still inside enemy-fire horizon
+  emotion:
+    all: collective exhaustion
+  set: Gaixia camp at night, moonlight, enemy fires on the horizon (see Stage 4B)
+  sfx: none (music only)
+  transition_out: hard_cut
+  status: cut
+  notes: planned in Stage 5; final cut uses clips 01-07 instead, mapping not recorded
+- id: S03
+  sequence: seq-01
+  time:
+  - 5.5
+  - 9
+  beat: The final cup
+  tier: C
+  framing: Tight two-shot, 50mm
+  composition: ''
+  camera: Very slow 30-40 cm push
+  subject_action: Yu Ji steadies Xiang Yu's wrist
+  emotion:
+    Yu Ji: private warmth
+    Xiang Yu: concern
+  set: Gaixia camp at night, moonlight, enemy fires on the horizon (see Stage 4B)
+  sfx: none (music only)
+  transition_out: cut_on_action
+  status: cut
+  notes: planned in Stage 5; final cut uses clips 01-07 instead, mapping not recorded
+- id: S04
+  sequence: seq-01
+  time:
+  - 9
+  - 12
+  beat: Her decision
+  tier: C
+  framing: Waist profile insert, 65mm
+  composition: ''
+  camera: Short 20-30 cm truck right
+  subject_action: Yu Ji draws the jian once
+  emotion:
+    Yu Ji: resolve
+    Xiang Yu: disbelief beginning
+  set: Gaixia camp at night, moonlight, enemy fires on the horizon (see Stage 4B)
+  sfx: none (music only)
+  transition_out: wipe(blade)
+  status: cut
+  notes: planned in Stage 5; final cut uses clips 01-07 instead, mapping not recorded
+- id: S05
+  sequence: seq-01
+  time:
+  - 12
+  - 17
+  beat: First dance phrase
+  tier: C
+  framing: Full body, 35mm
+  composition: ''
+  camera: Clockwise 90 deg arc
+  subject_action: One slow controlled pivot
+  emotion:
+    Yu Ji: deliberate farewell
+    Xiang Yu: vulnerability
+  set: Gaixia camp at night, moonlight, enemy fires on the horizon (see Stage 4B)
+  sfx: none (music only)
+  transition_out: wipe(sleeve)
+  status: cut
+  notes: planned in Stage 5; final cut uses clips 01-07 instead, mapping not recorded
+- id: S06
+  sequence: seq-01
+  time:
+  - 17
+  - 22
+  beat: Beauty becomes danger
+  tier: C
+  framing: Medium profile, 85mm
+  composition: ''
+  camera: Static
+  subject_action: One horizontal sweep and stop
+  emotion:
+    Yu Ji: resolve / fear
+  set: Gaixia camp at night, moonlight, enemy fires on the horizon (see Stage 4B)
+  sfx: none (music only)
+  transition_out: match_cut
+  status: cut
+  notes: planned in Stage 5; final cut uses clips 01-07 instead, mapping not recorded
+- id: S07
+  sequence: seq-01
+  time:
+  - 22
+  - 26
+  beat: Chu exists in reflection
+  tier: C
+  framing: Extreme macro, 100mm
+  composition: ''
+  camera: Static
+  subject_action: Reflection changes in post
+  emotion:
+    Yu Ji: concealed grief
+  set: Gaixia camp at night, moonlight, enemy fires on the horizon (see Stage 4B)
+  sfx: none (music only)
+  transition_out: hard_cut
+  status: cut
+  notes: planned in Stage 5; final cut uses clips 01-07 instead, mapping not recorded
+- id: S08
+  sequence: seq-01
+  time:
+  - 26
+  - 30
+  beat: Encirclement enters
+  tier: C
+  framing: OTS medium, 85mm to wider
+  composition: ''
+  camera: Dolly zoom
+  subject_action: Xiang Yu still; expression changes
+  emotion:
+    Xiang Yu: disbelief to vulnerability
+  set: Gaixia camp at night, moonlight, enemy fires on the horizon (see Stage 4B)
+  sfx: none (music only)
+  transition_out: cut_on_action
+  status: cut
+  notes: planned in Stage 5; final cut uses clips 01-07 instead, mapping not recorded
+- id: S09A
+  sequence: seq-01
+  time:
+  - 30
+  - 32
+  beat: The cup falls
+  tier: C
+  framing: Overhead macro, 65mm
+  composition: ''
+  camera: Static
+  subject_action: Cup lands; wine spreads
+  emotion: {}
+  set: Gaixia camp at night, moonlight, enemy fires on the horizon (see Stage 4B)
+  sfx: none (music only)
+  transition_out: match_cut
+  status: cut
+  notes: planned in Stage 5; final cut uses clips 01-07 instead, mapping not recorded
+- id: S09B
+  sequence: seq-01
+  time:
+  - 32
+  - 34
+  beat: Moon and crimson silk
+  tier: C
+  framing: Telephoto insert, 135mm
+  composition: ''
+  camera: Static
+  subject_action: One silk strip crosses the moon
+  emotion: {}
+  set: Gaixia camp at night, moonlight, enemy fires on the horizon (see Stage 4B)
+  sfx: none (music only)
+  transition_out: match_cut
+  status: cut
+  notes: planned in Stage 5; final cut uses clips 01-07 instead, mapping not recorded
+- id: S10
+  sequence: seq-01
+  time:
+  - 34
+  - 40
+  beat: Xiang Yu understands
+  tier: C
+  framing: Medium-low to close, 65mm
+  composition: ''
+  camera: Very slow 40 cm push
+  subject_action: He already holds her; gaze settles
+  emotion:
+    Yu Ji: final release
+    Xiang Yu: silent loss
+  set: Gaixia camp at night, moonlight, enemy fires on the horizon (see Stage 4B)
+  sfx: none (music only)
+  transition_out: cut_to_black
+  status: cut
+  notes: planned in Stage 5; final cut uses clips 01-07 instead, mapping not recorded

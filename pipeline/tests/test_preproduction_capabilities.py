@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+import os
+import shutil
+import sys
+import tempfile
+
+import yaml
+
+BIN = os.path.join(os.path.dirname(os.path.dirname(__file__)), "bin")
+sys.path.insert(0, BIN)
+
+import capability_runner as runner
+import capability_tasks as tasks
+
+
+def write(path, value):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        if isinstance(value, str):
+            fh.write(value)
+        else:
+            yaml.safe_dump(value, fh, allow_unicode=True, sort_keys=False)
+
+
+def stage(project, capability, artifact):
+    task = tasks.prepare(project, capability, scope={"project": project}, runner="test")
+    tasks.transition(project, task["id"], "running")
+    tasks.save_artifact(project, task["id"], artifact)
+    tasks.transition(project, task["id"], "needs_approval")
+    return task["id"]
+
+
+def main():
+    root = tempfile.mkdtemp(prefix="studio-preproduction-")
+    try:
+        write(os.path.join(root, "project.yaml"), {"project": {"title": "Fixture", "format": "short", "modules": []}})
+        for directory in ("source", "structure", "bibles"):
+            os.makedirs(os.path.join(root, directory), exist_ok=True)
+        write(os.path.join(root, "source", "seed.md"), "A woman must cross a flooded city.")
+        write(os.path.join(root, "prompts.yaml"), {"prompts": {}})
+        write(os.path.join(root, "shots.yaml"), {"shots": []})
+        write(os.path.join(root, "scenes.yaml"), {"scenes": []})
+
+        source = stage(root, "develop_source", {"title": "Flood", "premise": "Cross before dawn", "source_brief": "A physical journey about trust.", "creative_constraints": ["No exposition"], "open_questions": []})
+        runner.approve(root, source)
+        assert os.path.isfile(os.path.join(root, "source", "source-brief.md"))
+
+        script = stage(root, "design_structure", {"logline": "She crosses.", "beats": [{"id": "B01", "time": "0-5", "story_purpose": "Commit", "visible_action": "She steps into water", "characters": ["hero"], "location": "street"}], "characters": ["hero"], "sets": ["street"], "dialogue_notes": []})
+        runner.approve(root, script)
+        assert yaml.safe_load(open(os.path.join(root, "source", "script-spec.yaml"), encoding="utf-8"))["beats"][0]["id"] == "B01"
+
+        bible = stage(root, "build_bibles", {"project_look": {"palette": "storm blue"}, "characters": {"hero": {"prompt": {"en": "woman in red coat"}}}, "scenes": [{"id": "SC01", "name": "Flooded street", "geography": "east-west"}]})
+        runner.approve(root, bible)
+        assert "hero" in yaml.safe_load(open(os.path.join(root, "bibles", "characters.yaml"), encoding="utf-8"))["characters"]
+
+        plan = stage(root, "plan_shots", {"shots": [{"id": "S01", "time": "0-5", "beat": "B01", "framing": "wide", "composition": "hero left", "camera": "track right", "subject_action": "steps into water", "set": "street", "scene": "SC01"}], "groups": [{"id": "G01", "title": "Crossing", "shots": ["S01"], "anchor": "S01"}]})
+        runner.approve(root, plan)
+        state = runner.preproduction_state(root)
+        assert state["complete"] and state["next"] is None
+        assert yaml.safe_load(open(os.path.join(root, "groups.yaml"), encoding="utf-8"))["groups"][0]["shots"] == ["S01"]
+
+        invalid = stage(root, "plan_shots", {"shots": [{"id": "S02", "time": "5-8"}], "groups": [{"id": "G02", "shots": ["missing"]}]})
+        try:
+            runner.approve(root, invalid)
+            raise AssertionError("invalid shot plan was accepted")
+        except tasks.CapabilityTaskError as exc:
+            assert "unknown shots" in str(exc)
+
+        # UX contract: native preproduction presents one workflow and reviews
+        # human artifacts before exposing their transport representation.
+        ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
+        assert 'function artifactReview(cap,a)' in ui
+        assert 'Technical details' in ui
+        assert 'Nothing changes until you approve.' in ui
+        assert 'review-summary' in ui and 'review-foot' in ui
+        assert '$("#devsteps").hidden=native' in ui
+        assert 'Go to Studio assignment' in ui
+        assert 'Review and apply</button>' not in ui
+        print("PASS: Studio preproduction capability chain")
+    finally:
+        shutil.rmtree(root)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,29 @@
+# Studio's edit file (Dec 3 2026). Rendered by bin/edit_engine.py (tools/montage.py --spec edit/edit.yaml).
+# v3: Grace (21:11) "again it's too slow... cut out more... speed up", (21:12) "can probably be cut into a 15-20s video".
+# Every beat cut to its moving part; dead and frozen stretches dropped; slow push zooms on the held close-ups.
+# Speeds only 1.0 or 1.25 (24 fps clips in a 30 fps edit, editing.md test log). Song re-anchored: the blast on the
+# loudest half second (song 46.0), so the song starts at 35.2 and the full bass lands on the shield break.
+base: montage
+source: {kind: hand, file: edit/edit.yaml, version: 4}
+version: 4
+bpm: 112
+size: [1080, 1920]
+fps: 30
+grade: {contrast: 1.04, saturation: 0.95, look: film_hard, vignette: 1, grain: 6}
+fade_out_s: 0.8
+audio: luz_roja_slowed.mp3
+audio_offset: 24.0   # v4: Grace (21:18) "start the song from where the original cut starts" (0:24)
+segments:
+- {clip: G01_take1.mp4, pieces: [[0.20, 1.60, 1.0]], keep_sound: true, note: 'dragon rears, shield snaps out'}
+- {clip: G01_take1.mp4, pieces: [[2.90, 3.60, 1.0]], keep_sound: true, note: 'he looks at her, points at the shield'}
+- {clip: G01_take1.mp4, pieces: [[3.75, 4.55, 1.0]], keep_sound: true, hits: [{at: 0.35, strength: 2}], skip_hit_effects: [hit_stop], note: 'shield breaks'}
+- {clip: G01_take1.mp4, pieces: [[5.00, 6.90, 1.25]], keep_sound: true, hits: [{at: 0.20, strength: 1}, {at: 0.80, strength: 1}, {at: 1.40, strength: 1}], skip_hit_effects: [hit_stop], note: 'her run, three sand soldiers, 1.25x'}
+- {clip: G01_take1.mp4, pieces: [[7.40, 8.40, 1.0]], keep_sound: true, zoom: [1.0, 1.06], note: 'dragon down, slow push (was 2 s frozen)'}
+- {clip: G01_take1.mp4, pieces: [[9.60, 10.60, 1.0]], keep_sound: true, zoom: [1.0, 1.06], note: 'wrap slips, the mark lights'}
+- {clip: G01_take1.mp4, pieces: [[12.00, 12.90, 1.0]], keep_sound: true, zoom: [1.0, 1.08], note: 'his eyes go cold (only the clear part)'}
+- {clip: G01_take1.mp4, pieces: [[13.10, 14.30, 1.25]], keep_sound: true, note: 'both leap, 1.25x'}
+- {clip: G01_take1.mp4, pieces: [[15.70, 17.10, 1.0]], keep_sound: true, hits: [{at: 0.30, strength: 2}], skip_hit_effects: [hit_stop], note: 'she blocks his sword, sparks'}
+- {clip: G01_take1.mp4, pieces: [[21.00, 22.05, 1.0]], keep_sound: true, zoom: [1.0, 1.05], note: 'the dragon glows (frozen 19 to 21 dropped)'}
+- {clip: G01_take1.mp4, pieces: [[22.05, 23.20, 1.0]], keep_sound: true, hits: [{at: 0.05, strength: 3}], note: 'death blast on the song peak, the one hit-stop'}
+- {clip: G01_take1.mp4, pieces: [[23.90, 24.90, 1.0]], keep_sound: true, hits: [{at: 0.20, strength: 1}], skip_hit_effects: [hit_stop], note: 'the crack tears open'}
+- {clip: G01_take1.mp4, pieces: [[26.60, 29.20, 1.0]], keep_sound: true, hold_end: 0.4, note: 'standoff across the crack, moon centred (side swap removed)'}

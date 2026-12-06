@@ -1,0 +1,4 @@
+date,shot,type,tool,model,prompt_ref,cost_usd,credits,keeper,failure_reasons,file,version
+2026-11-24,X01W,video,atlas,wan3 720p 10s,jobs.jsonl 3444d9cc094c45f9,0.8,,,,X01W_v1_wan3.mp4,
+2026-11-24,X01K,video,atlas,kling4 720p 10s,jobs.jsonl 7a6e95d7045748ae,1.4287,,,,X01K_v1_kling4.mp4,
+2026-11-24,X02W,video,atlas,wan3 720p 10s,jobs.jsonl fc41f9ad6c804191,0.8,,,,X02W_v1_wan3.mp4,

@@ -1,0 +1,247 @@
+{
+ "base": "montage",
+ "size": [
+  720,
+  1280
+ ],
+ "fps": 30,
+ "song": {
+  "beats": [
+   0.093,
+   0.511,
+   0.952,
+   1.37,
+   1.834,
+   2.276,
+   2.717,
+   3.158,
+   3.599,
+   4.017,
+   4.505,
+   4.946,
+   5.387,
+   5.828,
+   6.269,
+   6.711,
+   7.129,
+   7.593,
+   8.011,
+   8.475,
+   8.916,
+   9.381,
+   9.822,
+   10.263,
+   10.704,
+   11.122,
+   11.587,
+   12.028,
+   12.469,
+   12.91,
+   13.351,
+   13.793,
+   14.234,
+   14.675,
+   15.093,
+   15.534,
+   15.999,
+   16.44,
+   16.881,
+   17.322,
+   17.763,
+   18.204,
+   18.646,
+   19.087,
+   19.528,
+   19.969,
+   20.41,
+   20.852,
+   21.293,
+   21.734,
+   22.175,
+   22.57,
+   23.034
+  ],
+  "duration": 24.0
+ },
+ "end_t": 24.0,
+ "segments": [
+  {
+   "clip": "S01_v1_seedance_dreamina.mp4",
+   "land_t": 0.0,
+   "pieces": [
+    [
+     1.8,
+     4.517,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "note": "lotus path, quiet open, slow push"
+  },
+  {
+   "clip": "S02_v1_seedance_dreamina.mp4",
+   "land": 6,
+   "pieces": [
+    [
+     0.0,
+     0.5,
+     1.0
+    ],
+    [
+     3.65,
+     7.562,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "step_print": {
+    "at": 2.81,
+    "dur": 0.7,
+    "fps": 8,
+    "smear": 6
+   },
+   "note": "her dance; step print on the landing; ends on her face"
+  },
+  {
+   "clip": "S03_v1_seedance_dreamina.mp4",
+   "land": 16,
+   "xfade_beats": 2,
+   "xfade_type": "fade",
+   "pieces": [
+    [
+     0.4,
+     2.606,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "note": "INK BLEED in (2 beats)",
+   "xfade_in": 0.86
+  },
+  {
+   "clip": "S05_v1_seedance_dreamina.mp4",
+   "land": 19,
+   "xfade_beats": 1,
+   "xfade_type": "vuwind",
+   "pieces": [
+    [
+     1.0,
+     3.252,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "note": "wind wipe up into the cliff rise",
+   "xfade_in": 0.464
+  },
+  {
+   "clip": "S05_v2_seedance_dreamina.mp4",
+   "land": 23,
+   "pieces": [
+    [
+     7.4,
+     9.165,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "note": "cloud sea, cut on the beat"
+  },
+  {
+   "clip": "S06_v1_seedance_dreamina.mp4",
+   "land": 27,
+   "pieces": [
+    [
+     5.0,
+     5.5,
+     1.0
+    ],
+    [
+     5.5,
+     7.1,
+     1.0
+    ],
+    [
+     7.1,
+     7.518,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "freeze": {
+    "at": 2.1,
+    "dur": 0.547
+   },
+   "punch": {
+    "at": 2.647,
+    "amount": 0.12,
+    "tau": 0.25
+   },
+   "shake": {
+    "amp": 8,
+    "start": 2.647,
+    "end": 3.047
+   },
+   "note": "match cut; wings freeze, release on beat 33"
+  },
+  {
+   "clip": "S07_v1_seedance_dreamina.mp4",
+   "land": 34,
+   "pieces": [
+    [
+     0.4,
+     2.188,
+     1.0
+    ],
+    [
+     3.6,
+     5.365,
+     1.0
+    ],
+    [
+     6.0,
+     7.764,
+     1.0
+    ],
+    [
+     9.4,
+     10.283,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "punch": {
+    "at": 0.0,
+    "amount": 0.08,
+    "tau": 0.25
+   },
+   "light_wipe_out": 1.324,
+   "note": "ride on the loud stretch: ZOOM-BLUR BURST on entry, jump cuts every 4 beats"
+  },
+  {
+   "clip": "S09_v1_seedance_dreamina.mp4",
+   "land": 48,
+   "xfade_beats": 3,
+   "xfade_type": "fade",
+   "light_wipe_in": 0.8,
+   "pieces": [
+    [
+     1.0,
+     7.45,
+     1.6
+    ]
+   ],
+   "fit": "last_piece",
+   "note": "light leak into 扶桑, crane down, fade",
+   "xfade_in": 1.324
+  }
+ ],
+ "grade": {
+  "contrast": 1.0,
+  "saturation": 1.0
+ }
+}

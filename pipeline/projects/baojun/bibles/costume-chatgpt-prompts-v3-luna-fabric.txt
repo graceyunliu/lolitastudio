@@ -1,0 +1,23 @@
+Revise one costume image. Make two new versions, one at a time, and save each into this folder (it already exists, do not create new folders):
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/
+
+Start from this file:
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/luna_H_qingjin.png
+
+Keep everything in it exactly as it is: her face, body, pose, camera and backdrop; the lapis blue (#2C4F8E) fading to moon white (#F3F0E7); the sleeveless crossed-collar top; the split panel skirt over trousers and boots; the moon phases down the front and the cloud band at the hem; the belt with crescent plaques; the bracer on her right arm; the high ponytail, ribbon and crescent pin; the curved blade.
+
+Change ONLY the fabric. The current cloth is wrong: it reads as coarse cotton, linen, muslin or cheesecloth, with a visible grid weave, stiff boxy pleats and a scarf like bandage gauze. She is the heir of a moon clan and wears fine silk. No cotton, linen, hemp, burlap, muslin or cheesecloth anywhere, no visible grid weave, no stiff pleats, no bandage look. The cloth stays matte to softly lustrous, never glossy satin, and the dye stays a hand-dyed ink-wash gradient rising from the hem like mist.
+
+Version 1. Save as luna_H2_sha.png (纱 and 绢, light and floating)
+- Top: 绢, fine plain silk, smooth close weave, matte.
+- Skirt panels: 轻绡 and 纱, sheer translucent silk, very light, falling in long soft folds and lifting in the wind like water, the legs faintly visible through the pale lower half.
+- Long scarf (披帛): 薄纱, silk so fine the weave cannot be seen, fully see-through, floating.
+- Left wrist: the scarf end twisted into one narrow soft silk band wound three times, clearly silk ribbon, not a bandage.
+
+Version 2. Save as luna_H3_ling.png (绫 and 素绸, heavier and more noble)
+- Top: 绫, silk twill with a subtle tone-on-tone woven pattern (暗纹) that shows only where the light catches it.
+- Skirt panels: 素绸, plain silk with a soft low sheen and a heavy liquid drape that swings with the body.
+- Long scarf (披帛): 纱, sheer translucent silk.
+- Left wrist: the same narrow soft silk band wound three times.
+
+No text, no logos, no collage. Vertical 2:3 (1024 x 1536).

@@ -1,0 +1,25 @@
+{
+ "run": {
+  "state": "done",
+  "started": "2026-11-28T02:05:55",
+  "spent": 0.0,
+  "max": 1.0,
+  "model": "atlas_flare",
+  "rounds": 2,
+  "check": "structure/stills-check-2026-11-28-4.md",
+  "checks": [
+   "structure/stills-check-2026-11-28-4.md"
+  ],
+  "msg": "Auto-fix done: 0 stills sent, $0.00; for you: S02. Nothing was approved.",
+  "finished": "2026-11-28T02:05:55"
+ },
+ "shots": {
+  "S02": {
+   "state": "grace",
+   "reason": "the stills check gave no fix line Studio can read; fix it in ChatGPT",
+   "round": 0,
+   "t": 1795849555.628653,
+   "rounds": 2
+  }
+ }
+}

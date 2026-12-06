@@ -1,0 +1,28 @@
+{
+ "shot": "S09",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "32c87ec83c2244bf880dcd80f323ea55",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S09_start_gpt1.png",
+ "end": "S09_end_gpt1.png",
+ "prompt": "Static camera, slightly high medium close shot, held. He kneels on one knee at frame left, holding the limp white fox against his chest. Slowly, silver-white mist rises from her fur and wraps her; through the thinning mist the fox becomes the woman in red, lying across his arms with her head against his chest, and her eyes open to look up at him. He looks down at her, relieved and tender. He stays on his knee, only the mist and her change move, and the camera does not move. No wound and no blood; her robe is whole. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: river, a breath, mist hush. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 7,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 1.0,
+ "sig": "|S09|kling4|atlas|S09_start_gpt1.png|S09_end_gpt1.png|7|720p|1|c347578f61",
+ "submitted": "2026-11-26T22:40:40",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "Static camera, slightly high medium close shot, held. He kneels on one knee at frame left, holding the limp white fox against his chest. Slowly, silver-white mist rises from her fur and wraps her; through the thinning mist the fox becomes the woman in red, lying across his arms with her head against his chest, and her eyes open to look up at him. He looks down at her, relieved and tender. He stays on his knee, only the mist and her change move, and the camera does not move. No wound and no blood; her robe is whole. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: river, a breath, mist hush. No background music, no score, no instruments: only the sounds of what is on screen.",
+  "duration": 7,
+  "resolution": "720p"
+ },
+ "file": "S09_v1_kling4.mp4",
+ "last_frame": "S09_v1_kling4_last.png",
+ "finished": "2026-11-26T22:44:01"
+}

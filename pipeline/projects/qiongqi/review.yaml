@@ -1,0 +1,10 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  S03:
+    keeper_still: S03_rooftop_overhead_v1.png
+    status: motion_ready
+    reviewed: '2026-11-25T16:43:18'
+  S08:
+    keeper_still: S08_ivy_hairpull_start_v1.png
+    status: motion_ready
+    reviewed: '2026-11-25T23:31:28'

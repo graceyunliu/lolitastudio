@@ -1,0 +1,58 @@
+# Video ideas: the slate Studio shows under Projects > Video ideas. One line per idea; Studio and Claude both edit this file.
+# status: idea | ready (material exists) | started (has a project) | archived (hidden)
+ideas:
+- id: V01
+  title: QIONGQI (Ivy's script)
+  note: Ivy Yu's 穷奇 script, with her shot list and visual references. Ready to break into shots.
+  status: ready
+  folder: '/Users/graceliu/Claude/Projects/Digital Arts/短剧/qiongqi '
+  universe: shanhaijing
+  added: '2026-11-14'
+- id: V02
+  title: 'PRINCESS: 上官婉儿 & 安乐公主'
+  note: Two NYC best friends wake up in the Tang dynasty as historical enemies. Revised script and an episode-1 cut exist.
+  status: started
+  folder: /Users/graceliu/Claude/Projects/Digital Arts/短剧/婉儿
+  added: '2026-11-14'
+  project: princess
+- id: V03
+  title: 邽山 sect and 穷奇
+  note: 仙侠 sect on 邽山 guarding the imprisoned 穷奇 (山海经 origins). World images from 即梦; World Labs Atlas test.
+  status: idea
+  folder: /Users/graceliu/Claude/Projects/Digital Arts/短剧/仙侠
+  universe: shanhaijing
+  added: '2026-11-14'
+- id: V04
+  title: Bestie wakes up as 魏娆 & 君黛 (cauldron scene)
+  note: 'EXP-003: the boiled-alive scene, rebuilt in Seedance. Clips from Nov 8 in 短剧/video 2; storyboard in 04-experiments. Check whether it was posted.'
+  status: ready
+  folder: /Users/graceliu/Claude/Projects/Digital Arts/短剧/video 2
+  added: '2026-11-14'
+- id: V05
+  title: 李清照 short
+  note: From the world seeds list. No notes yet.
+  status: idea
+  added: '2026-11-14'
+- id: V06
+  title: Same story, two skins
+  note: 'One public-domain story core cut as a 60-90 s cold open twice: 古装 and Western fantasy, posted with identical captions to compare (from the story-sourcing research).'
+  status: idea
+  added: '2026-11-14'
+- id: V07
+  title: Ink umbrella short (张艺谋《影》style)
+  note: 'Wordless 11-shot story already hidden in the ink-style prompt set: arrival, confrontation, trial, the umbrella left on the river.'
+  status: idea
+  folder: /Users/graceliu/lolitagc/kb/craft/styles/zhang-yimou-ink
+  added: '2026-11-14'
+- id: V08
+  title: 武当 AI 创新大赛 entry (deadline Dec 10)
+  note: 'Contest by 武当山文旅集团, theme 以科技致敬山水 以创意传承武当. Submit by 2026-12-10 23:00 Beijing time on customers.wdszwd.com (computer only). Free entry. No finished-video track; best fit is track 2: a 武当 微短剧 script
+    under 15 min (3000 to 8000 字, PDF, with character bios and outline) plus an optional 30 s+ sample, which could reuse the 长风谣 wuxia world. Other tracks: 张三丰 IP design, healing audio, digital 文创. Rules:
+    prompt screenshots and process files required, no one-click generations, licensed music only (no 长风谣 song), work must not be entered elsewhere. Winners give full copyright to the organizer and must
+    attend the Jan 2027 ceremony in China (or an approved representative). Open questions: can a non-mainland entrant register, and is Grace OK with the rights and travel terms. Rules summary: https://iuben.cn/wcsj/7047.html'
+  status: idea
+  added: '2026-11-30'
+  post_url: https://www.tiktok.com/@trenchantmindslab/video/7713544604624243999
+  post_why: How familiar are international audiences with Wudang Mountain? What do English-speaking audiences know about Taoism, Tai Chi, Chinese martial arts, and Zhang Sanfeng? Which of these topics already
+    attract international interest? Is interest primarily intellectual, cultural, spiritual, fitness-related, entertainment-driven, or travel-related? Are people actively searching for or discussing trips
+    to Wudang Mountain? What evidence exists of international visitors actually traveling there?

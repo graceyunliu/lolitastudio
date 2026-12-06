@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, a pale celadon, indigo and white palette, delicate glowing highlights. A medium shot of a bamboo veranda at dusk. A tall, elegant man of twenty-six with refined handsome features, a clean-shaven face and long black hair in a high ponytail held by a gold cuff, wearing deep indigo robes with gold embroidery at the collar sits on the steps holding out one hand with a shallow cut across the palm, looking sheepish. A slender, strikingly beautiful man of twenty-five with fine delicate features, fair skin, a clean-shaven face and waist-length loose black hair held by a small silver crown and a jade hairpin, wearing layered pale celadon-green robes with wide sleeves kneels in front of him unrolling a strip of white cloth, frowning. [Shot 2] At 00:05.000, the camera cuts to a close-up of slender hands in celadon sleeves winding the white cloth carefully around the other man's palm. The same beautiful man in pale celadon robes with the silver crown (S1) says in a calm, cool, quiet young man's voice, without looking up: <d>[Chinese] 疼就说。</d> [Shot 3] At 00:10.000, the camera cuts to a close-up of the same elegant man in indigo robes with the gold hair cuff, smiling brightly. He (S2) says in a light, cheerful young man's voice: <d>[Chinese] 不疼。</d> The cloth is pulled tight; he winces, eyes watering, still smiling.\n\noverall_soundscape: Evening cicadas, cloth being wound, a sharp little intake of breath.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

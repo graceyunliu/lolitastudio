@@ -1,0 +1,18 @@
+# Studio's edit file (auto-edit, Nov 30 2026). The Cut tab, compile, lgc.py render and tools/montage.py render from it
+# (bin/edit_engine.py). Hand-editable; keys in bin/edit_engine.py. source says where this cut came from.
+base: cut
+source: {kind: cut, mode: both}
+size: [720, 1280]
+fps: 30
+grade: {}
+segments:
+- clip: S01_v1_seedance_dreamina.mp4
+  id: S01
+  kind: clip
+  pieces:
+  - [0.0, null, 1.0]
+- clip: S03_v1_seedance_dreamina.mp4
+  id: S03
+  kind: clip
+  pieces:
+  - [0.0, null, 1.0]

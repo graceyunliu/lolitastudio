@@ -1,0 +1,42 @@
+# lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
+project:
+  id: etsy
+  title: Etsy
+  shelf: production   # production | inventory | parked (Projects menu; Done is worked out from the files)
+  format: narrative_short            # music_video | narrative_short | pov_short | explainer
+  modules: [character_continuity, etsy_listing]   # etsy_listing: listing-copy lessons (L043)
+  platform: tiktok
+  aspect_ratio: "16:9"
+  resolution: [1920, 1080]
+  target_seconds: 10
+  budget_cap_usd: 5.0
+  allow_text_to_video: true      # text-to-video project: no start frames; Eigen by default
+  style: null                    # a folder in kb/craft/styles/, e.g. stylized-cinematic-mythic-realism
+  universe: null                 # shared world across projects, e.g. shanhaijing (九尾狐, 九万字)
+  media_root: media          # where stills, clips and renders live (absolute or relative to this file)
+  created: 2026-11-22
+
+# Eight phases (spec section 3.1). Each gate: open | done | waived (add a reason).
+gates:
+  intent: open        # audience, duration, budget, rights route
+  source: open        # song brief, lyric map, history vs legend, references
+  structure: open     # treatment chosen, beat map, hook, ending
+  continuity: open    # character, set and prop masters approved
+  plan: open          # shot ledger locked, joins planned, budget estimated
+  produce: open       # all keeper stills and clips logged
+  edit: open          # picture lock from edit.yaml, QC passed
+  release: open       # exported, posted, caption, disclosure
+  learn: open         # results logged, lessons promoted
+
+open_questions: []     # anything Grace must decide; blocks the next phase while not empty
+
+masters: []            # - {id: yuji, kind: character|set|prop, file: masters/yuji.png, approved: false}
+
+sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
+  - id: seq-01
+    shots: [F03L, L01, W01, H01, H02, H03]
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+
+notes: "Looping ambient videos for the ArtsyOrigami Etsy shop. Landscape 16:9, fixed camera, wordless, sound effects only. Handoff: claude/etsy-loops-handoff.md in the digital arts project."

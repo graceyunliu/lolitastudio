@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, warm lantern gold against deep night blue, delicate glowing highlights. A wide shot walking into a night market street in the Northern Song capital: wooden stalls under cloth awnings, paper lanterns, steam rising from bamboo steamers, men in round-collared robes and women with high buns strolling. A woman narrator (S1) with a young, relaxed, conversational Mandarin voice, like telling a friend, says in an off-screen voiceover: <d>[Chinese] 十五秒，逛一趟宋朝夜市。</d> [Shot 2] At 00:05.000, the camera cuts to a close-up of a stall counter: bamboo steamers of white buns, lamb skewers on a clay charcoal brazier, celadon bowls of iced sweet soup. The narrator (S1) says: <d>[Chinese] 羊肉、包子、冰饮子，开到后半夜。</d> [Shot 3] At 00:10.000, the camera cuts to a close-up of a celadon bowl of noodles in clear broth with green scallions and wooden chopsticks. The narrator (S1) says: <d>[Chinese] 只是没有辣椒，还得再等五百年。</d>\n\noverall_soundscape: Crowd murmur, vendors calling, sizzling, wooden clappers, bowls clinking.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

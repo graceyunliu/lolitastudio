@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/.tiktok_token.json)",
+      "Read(**/.dreamina.json)",
+      "Read(~/.ssh/**)",
+      "Read(~/.claude/**)",
+      "Read(**/*token*.json)",
+      "Read(**/*secret*)",
+      "Read(**/*credential*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/_to_delete/**)",
+      "Read(~/.codex/**)",
+      "Read(//Users/graceliu/lolitagc/_to_delete/**)",
+      "Read(//Users/graceliu/lolitagc/pipeline/.env)"
+    ]
+  },
+  "disableAllHooks": true
+}

@@ -1,0 +1,30 @@
+{
+ "shot": "S10",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "842a99fa3a874babb2a705f5c6a5bed2",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S10_start_gpt1.png",
+ "end": "S10_end_gpt1.png",
+ "prompt": "Aerial camera tilted steeply down, no horizon in frame. The camera pulls straight up and slowly tilts up as it rises, until the ridges and the low sun slide into the top of the frame and everything grows smaller and wider. Below, the two stay still on the stone shelf, he kneeling with his hand resting on her head, she close against him; her vermilion is the one saturated color. In the braided shoal at the lower right, one tiny arrow drifts slowly downstream; the grove at frame right stands empty, and blue mist thickens over the river. Nothing else moves. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: river, wind, fading. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 4,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.57148,
+ "sig": "|S10|kling4|atlas|S10_start_gpt1.png|S10_end_gpt1.png|4|720p|1|2ce2fd62ef",
+ "submitted": "2026-11-26T22:39:16",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "Aerial camera tilted steeply down, no horizon in frame. The camera pulls straight up and slowly tilts up as it rises, until the ridges and the low sun slide into the top of the frame and everything grows smaller and wider. Below, the two stay still on the stone shelf, he kneeling with his hand resting on her head, she close against him; her vermilion is the one saturated color. In the braided shoal at the lower right, one tiny arrow drifts slowly downstream; the grove at frame right stands empty, and blue mist thickens over the river. Nothing else moves. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: river, wind, fading. No background music, no score, no instruments: only the sounds of what is on screen.",
+  "duration": 4,
+  "resolution": "720p"
+ },
+ "file": "S10_v1_kling4.mp4",
+ "last_frame": "S10_v1_kling4_last.png",
+ "finished": "2026-11-26T22:42:28",
+ "billed": true,
+ "est_before_bill": 0.571
+}

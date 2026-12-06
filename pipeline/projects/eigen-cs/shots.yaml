@@ -1,0 +1,954 @@
+# Shot ledger for Eigen prompt tests, group CS (Chinese style): 34 prompts. seq-01 is batch 1 (run first), seq-02 is batch 2. Tracker Sheet: https://claude.ai/artifact/3sFjJCSoZ8Ltt3AjgAyoLC
+shots:
+- id: CS01
+  sequence: seq-01
+  time:
+  - 0
+  - 15
+  beat: 'Phone-video comedy: Physics, timed beats, one continuous take'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Phone-video comedy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Physics, timed beats, one continuous take
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15 s single take, shaky passerby phone footage, overcast park. 0-3s: a serious man in a dark suit crouches at a pond feeding koi from a paper bag. 3-7s: a huge orange-white koi lunges and bites the whole bag; autofocus hunts. 7-11s: tug of war, his shoes slip on wet stone. 11-15s: the bag tears, he falls in with one heavy splash and comes up with duckweed on his head. Park ambience and splash only. No music, no subtitles, no cuts.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS12
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Hand-drawn hybrid: Mixing live action and animation'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Hand-drawn hybrid
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Mixing live action and animation
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'One-handed phone video of a small kitchen at last sunset light. Small glowing hand-drawn creatures appear: one peeks from a mug, another slides down a tap. Close-focus pulls between them. Room tone, cloth rustle, a mug clink, soft chirps from the creatures. No giant eyes, no fangs, no jump scares.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS14
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Short drama: Chinese dialogue, angry performance'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Short drama
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Chinese dialogue, angry performance
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 竖屏9:16短剧，暖色客厅。母亲指着女儿，声音发抖却很强硬："你要是敢走出这个门，就别回来！" 女儿红着眼，拉起行李箱："好，我走。" 中近景正反打，最后定格在母亲的脸上。只有对白和室内环境声，无音乐，无字幕。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS19
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Pet sports: Animal athletics'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Pet sports
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Animal athletics
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: Side TV-broadcast camera, locked framing, bright indoor arena. A tuxedo cat on a springboard takes two careful steps, jumps, does one forward flip and enters the pool paws first with a small clean splash. Blurred crowd gasps, then applause; a commentator says, "What a dive!" No text or logos.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS20
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'ASMR cutting: Glass physics, cutting sounds'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: ASMR cutting
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Glass physics, cutting sounds
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Macro close-up on a wooden board, soft top light. A chef''s knife slowly slices a translucent glass strawberry; it splits with a crisp crackle, glittering shards scatter, the inside glows ruby. Sound: knife tap, glassy crunch, tiny tinkling shards. No music, no voices.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS22
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Creature vlog: Character voice and accent, selfie camera'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Creature vlog
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Character voice and accent, selfie camera
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Selfie vlog, 10 s: a tired Bigfoot in a red cap reading "YOWIE" holds the camera at arm''s length in a sticky forest ravine, twigs in his fur. In a weary Midwestern accent: "Day three. Somebody keeps leaving trail mix. I''m not complaining." Slight shake, soft light through trees, birds, wind.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS23
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Fake security cam: Low-fi realism, small animals'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Fake security cam
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Low-fi realism, small animals
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Grainy black-and-white night-vision backyard security camera, fixed high wide angle, timestamp in the corner. A group of wild rabbits hop onto a trampoline one by one and bounce happily. Sound: crickets, faint springs creaking. No music.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS24
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Airport absurdity: Hands, background crowd, argument'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Airport absurdity
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Hands, background crowd, argument
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Phone video at a busy airport gate. A woman argues with a gate agent while a kangaroo in a small vest stands calmly beside her, holding a boarding pass in its paws. Agent: "Ma''am, I can''t board the kangaroo." Woman: "He''s my support animal!" Gate announcements, rolling suitcases.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS32
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Lo-fi loop: Ambient motion, rain, loop'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Lo-fi loop
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Ambient motion, rain, loop
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 手绘水彩风，雨夜小书房，暖色台灯。窗外细雨，玻璃上水珠滑落，一只白猫蜷在书堆上轻轻甩尾，茶杯冒着热气。镜头固定，可无缝循环。声音：雨声、远处雷声、翻书声。无音乐，无人声。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS02
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Thriller standoff: Dialogue with off-screen voice, locked framing'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Thriller standoff
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Dialogue with off-screen voice, locked framing
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Single 15 s handheld take, desert dirt road under overcast sky. A man in his fifties with glasses and a green shirt aims a pistol at the lens, sweating, controlled. He says flatly: "Put it down. Slowly." An unseen voice by the camera: "You won''t do it, Ray." He steps forward half a pace: "Don''t say my name again." Wind lifts dust behind him. No gunshot, no music, no subtitles, only one person in frame.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS03
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Period drama: Three shots in one clip, one line'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Period drama
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Three shots in one clip, one line
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Three shots, 15 s. Wide: two women in a frosted glass conservatory, rain on the panes. Long lens: the older woman says quietly, "He never answered, did he." Insert close-up: the younger woman crushes a letter in her fist. Pearl grey and soft green, low contrast. Sound: rain, a distant door. No music.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS04
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '1980s comedy: Crowd reactions, group chant, sound mix'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 1980s comedy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Crowd reactions, group chant, sound mix
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 1980s family-comedy soundstage, 35 mm grain, warm tungsten. A family and clunky practical robots hear something overhead, look up together and erupt in celebration. One man shouts "PIZZA DAY?!" and everyone answers "PIZZA DAY!" A robot tries a victory dance, topples, and the family catches it. Locked group shot, then a handheld push-in. Synth sting, cheering, robot beeps. No CGI look, no extra people.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS05
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'K-noir teaser: Non-English dialogue, mood'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: K-noir teaser
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Non-English dialogue, mood
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10 s, rainy neon nightclub entrance in 1990s Seoul, film grain. A woman in a wet trench coat stops before a scarred older man lighting a cigarette. She says in Korean, "Where is my sister?" He exhales smoke and smiles without answering. Slow push-in on her face. Sound: rain, thunder, a lighter click, muffled jazz from inside.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS06
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Domestic drama: Two-person dialogue, shot/reverse-shot'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Domestic drama
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Two-person dialogue, shot/reverse-shot
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15 s, a living room at night, warm lamp against cold streetlight through blinds. A wife holds out her phone toward her husband. She: "Who is this?" He stares at the screen, then: "It''s not what you think." Slow 35 mm push, then a 50 mm close-up on his face. Tense silence between lines, a fridge hum. No music.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS07
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'FPV city flight: Continuous drone move, music'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: FPV city flight
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Continuous drone move, music
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'One unbroken FPV drone shot, 10 s: skims low over golden-hour rooftops of an old European city, climbs a cathedral spire, orbits it once, then reveals the skyline. Score: cello and strings building to a crescendo with a choir texture. No cuts.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS08
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Wingsuit action: Speed, motion blur, sound'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Wingsuit action
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Speed, motion blur, sound
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10 s behind-the-shoulder chase cam on a wingsuit pilot gliding through a narrow sunrise canyon, rock walls whipping past within meters. Sound: roaring wind, flapping fabric, her breathing, a whoosh as a rock fin passes. No music.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS09
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Product exploded view: Product shot, mechanical assembly'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Product exploded view
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Product shot, mechanical assembly
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 10 s, black studio, shallow focus. Macro glide across matte over-ear headphones, slow rotation, then the parts float apart into an exploded view and click back together. Soft whirs and a satisfying magnetic snap. No text.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS10
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'UGC testimonial: Lip-sync to camera, skin realism'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: UGC testimonial
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Lip-sync to camera, skin realism
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 768x1344 vertical selfie video, morning bathroom light, unretouched skin. A young woman holds a small serum bottle and says casually, "Okay, two weeks in and honestly? My skin's never been this calm." She puts a drop on her cheek. Room tone, a tap dripping.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS11
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Stop-motion craft: Hands, stop-motion frame rate'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Stop-motion craft
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Hands, stop-motion frame rate
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Top-down on a white table, stop-motion with slightly choppy frames: four hands place twigs, bark, moss and leaves until they form a dragon''s head, whose eye opens at the end. Sound of rustling leaves and small wooden clicks.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS13
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Retro anime titles: Text rendering, music timing'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Retro anime titles
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Text rendering, music timing
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15 s retro anime crime-show opening: black screens, bold color blocks, silhouettes, split screens, hard cuts. Credits appear exactly as "NIGHT LEDGER", then "starring KAI MORI". Music: low drone, plucked strings, a sax riff at 10 s. No soft dissolves, no other text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS15
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Wuxia mystery: Mist, shallow focus, back light'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Wuxia mystery
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Mist, shallow focus, back light
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 雪夜竹林，写实古装剧，冷色调。两名身着黑色斗篷的捕快蹲在雪中查看一串脚印，薄雾被背光照亮。浅景深，正反打特写。年轻捕快低声说："脚印到这里就断了。" 风吹竹叶，雪落声。无音乐。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS16
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Claymation action: Slow motion, camera under the subject'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Claymation action
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Slow motion, camera under the subject
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Claymation, 10 s: a clay fox leaps across a lava canyon in slow motion while the camera sweeps underneath its belly; bubbling clay lava below, visible thumbprints. Sound: a squishy push-off, a deep lava rumble, a soft landing.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS17
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: '1960s diner: Crowd chatter, layered sound'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 1960s diner
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Crowd chatter, layered sound
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15 s, 1960s diner at night under greenish fluorescent light. Wide shot, then a slow drift past booths: a waitress refills coffee, teens share a milkshake, an old man reads a paper. Jazz from a jukebox, layered chatter, a waitress: "Refill, hon?"'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS18
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Motorsport: Speed, rain, three shots'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Motorsport
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Speed, rain, three shots
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Three shots, 10 s, a floodlit race track in heavy rain, heavy grain. Side wide: a single-seat race car blasts past throwing spray. Close-up: the driver''s visor streaked with water. Low rear: the car accelerates away, tail light flashing. Sound: engine scream, rain hiss.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS21
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'ASMR eating: Glowing material, mouth movement'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: ASMR eating
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Glowing material, mouth movement
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 微距特写，暗色背景。一只手用银勺舀起一勺缓缓流动、发着橙光的岩浆，像蜂蜜一样拉丝。嘴巴咬下，脸颊内透出微光。声音：勺子轻碰瓷碗、黏稠的流动声、清脆咀嚼声。无音乐，无人声。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS25
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Mock ad: Fast cuts, shouted lines, signs'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Mock ad
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Fast cuts, shouted lines, signs
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10 s, fast-cut chaotic ad. Shot 1: an old farmer sits in a backyard pool full of eggs and yells, "I''m all in!" Shot 2: a bride escapes police on a golf cart, shouting, "Worth it!" Shot 3: a roadside sign reads exactly "FRESH MANATEE". Sunny daylight, handheld.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS26
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Stand-up: Comic timing, laughter'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Stand-up
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Comic timing, laughter
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: Comedy club, brick wall, one spotlight, mic on a stand. A comedian in a denim jacket says, "My girlfriend says we're all just made of prompts. I said, then type me a raise." He pauses; the crowd laughs. Medium shot, slight handheld, audience silhouettes in front.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS27
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Street interview: Mic in frame, two people'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Street interview
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Mic in frame, two people
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Handheld street-interview style, a city sidewalk at night. A reporter holds a fuzzy mic to a woman in a sequin top. Reporter: "Be honest. Do you think you''re real?" Woman, laughing: "Babe, I''m real enough for tonight." Traffic, chatter, a club bass thump.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS28
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Bodycam comedy: Distorted bodycam lens, radio'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Bodycam comedy
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Distorted bodycam lens, radio
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Police bodycam video, wide distorted lens, night highway, red-blue lights flickering. An officer walks up to a tiny car driven by a penguin in sunglasses. Officer: "License and registration." The penguin honks once and drives off. Radio chatter, the engine putting away.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS29
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Cooking show: Restaurant kitchen, dialogue'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Cooking show
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Restaurant kitchen, dialogue
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: TV cooking contest, bright set. A stern chef tastes a glowing blue alien dish, grimaces, and says, "The foam tastes like battery acid." The nervous alien contestant's antennae droop. Medium shots, studio hum, a sizzling pan.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS30
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Anime battle: Fast action, VFX'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Anime battle
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Fast action, VFX
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: Original characters, Japanese TV anime battle in sky ruins during a thunderstorm. Two rival swordsmen clash; each strike makes shockwaves that shatter stone and part clouds. Strong hook in the first 2 seconds, fast cuts, slow-motion impact, lightning flashes. Sword clangs, thunder, energy whooshes.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS31
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Satisfying loop: Loop, liquid'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Satisfying loop
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Loop, liquid
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10 s seamless loop: a crystal flower slowly opens on a dark mirror surface and reveals a gold ring, then closes again, ending in the exact first frame. Slow orbit camera. Soft chimes, a light shimmer sound.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS33
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Talking object: Non-human lip-sync'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Talking object
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Non-human lip-sync
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'Pixar-style 3D kitchen, morning light. A grumpy toaster with big expressive eyes speaks straight to camera: "Every morning. Bread. Nobody ever asks how I feel." A slice pops up; it sighs. Static close-up. Kitchen ambience, a toaster ding.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: CS34
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Benchmark: Basic camera move'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Benchmark
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Basic camera move
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A beautiful coastal beach in spring, waves lapping on sand, pan right
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null

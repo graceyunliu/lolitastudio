@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic handheld travel-vlog footage, wide lens, natural colour, a humid grey evening turning to neon night. A light-rail train bursts straight out of the side of a tall grey apartment block on a hillside in Chongqing. A woman narrator (S1) with a dry, friendly American voice says in an off-screen voiceover: <d>[English] Fifteen seconds in Chongqing. The train goes through the building.</d> [Shot 2] At 00:04.000, the camera cuts to a point-of-view shot climbing steep stone stairs between old apartment blocks with laundry overhead. The narrator (S1) says: <d>[English] The ground floor is also the twelfth floor.</d> [Shot 3] At 00:08.000, the camera cuts to a close-up of a bubbling red hotpot crowded with dried chilies as chopsticks lift a slice of beef. [Shot 4] At 00:11.000, the camera cuts to a wide night shot of neon towers stacked up a hillside above two rivers meeting, mist between the buildings. The narrator (S1) says: <d>[English] Bring knees.</d> There is no on-screen text.\n\noverall_soundscape: Train rumble, street noise, footsteps on stone, hotpot bubbling, a ship horn on the river.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

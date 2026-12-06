@@ -1,0 +1,60 @@
+# lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
+project:
+  id: qiongqi
+  title: QiongQi
+  shelf: production   # production | inventory | parked (Projects menu; Done is worked out from the files)
+  format: narrative_short            # music_video | narrative_short | pov_short | explainer
+  modules: [character_continuity]
+  platform: tiktok
+  aspect_ratio: "16:9"
+  resolution: [1920, 1080]
+  target_seconds: 180
+  budget_cap_usd: 50.0
+  style: null                    # a folder in kb/craft/styles/, e.g. stylized-cinematic-mythic-realism
+  universe: null                 # shared world across projects, e.g. shanhaijing (九尾狐, 九万字)
+  media_root: media          # where stills, clips and renders live (absolute or relative to this file)
+  created: 2026-11-14
+
+# Eight phases (spec section 3.1). Each gate: open | done | waived (add a reason).
+development:   # brief, options, story, check: a date when done, open to reopen (Studio's Story tab)
+  check: 2026-11-15
+
+answered_questions:
+  - {"q": "Qiongqi's fur: the script says dark red; Ivy's shot list (S21, S33) says pale grey-white. Which one? Check that the Qiongqi reference matches.", "a": "pale grey-white", "date": "2026-11-25"}
+
+gates:
+  intent: open        # audience, duration, budget, rights route
+  source: open        # song brief, lyric map, history vs legend, references
+  structure: open     # treatment chosen, beat map, hook, ending
+  continuity: open    # character, set and prop masters approved
+  plan: open          # shot ledger locked, joins planned, budget estimated
+  produce: open       # all keeper stills and clips logged
+  edit: open          # picture lock from edit.yaml, QC passed
+  release: open       # exported, posted, caption, disclosure
+  learn: open         # results logged, lessons promoted
+
+open_questions:
+  - "References: shard and alleyway are typed as characters, and Qiongqi's reference is named dreamina_2026_11_10_9997. Fix the names and types before frames are made."
+  - "No reference yet for the rooftop (S39b to S41) or for the girl who escapes (S02b). Shots S39b, S40, S41 have no set until there is one."
+  - "Length: the project is set to 180 s; Ivy's estimated durations add up to about 112 s."
+  - "Beats redone 2026-11-24 (L062/L063): 23 beats, every join a CUT, continuations kept inside one clip. Three long takes may need splitting if they fail: G13 (S21 to S22, 9.5 s), G22 (S38 to S39b, 10.5 s), G23 (S40 to S41, 8.5 s). Ivy's Frame.io note asks for the hair grab as one continuous handheld shot ending low on the shard: that would merge G5, G6 and G7. Do it, or keep the shot-list order?"
+
+masters:
+  - {"id": "ivy", "kind": "character", "file": "masters/ivy.png", "approved": true}
+  - {"id": "dreamina_2026_11_10_9997", "kind": "character", "file": "masters/dreamina_2026_11_10_9997.jpeg", "approved": true}
+  - {"id": "man1", "kind": "character", "file": "masters/man1.jpeg", "approved": true}
+  - {"id": "man2", "kind": "character", "file": "masters/man2.jpeg", "approved": true}
+  - {"id": "man3", "kind": "character", "file": "masters/man3.jpeg", "approved": true}
+  - {"id": "mysteriousman", "kind": "character", "file": "masters/mysteriousman.jpeg", "approved": true}
+  - {"id": "shard", "kind": "character", "file": "masters/shard.jpeg", "approved": true}
+  - {"id": "bifang2", "kind": "character", "file": "masters/bifang2.jpeg", "approved": true}
+  - {"id": "alleyway", "kind": "character", "file": "masters/alleyway.jpeg", "approved": true}
+
+sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
+  - id: seq-01
+    shots: []
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+
+notes: ""

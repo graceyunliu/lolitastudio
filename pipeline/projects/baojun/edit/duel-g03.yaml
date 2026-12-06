@@ -1,0 +1,43 @@
+# Studio edit file for desert duel take G03 (prompt v2, Seedance 2.5, 20 s). Dec 4 2026.
+# From structure/edit-plan-duel-g03.md (Editor seat; Grace approved 06:32). Its own file (L083).
+# Rendered by: tools/montage.py baojun --spec edit/duel-g03.yaml --out baojun-duel-g03-v1
+# Music (song from 0:24, beat-map.md): the freeze sits in the dropout 7.5-9.37; the chest block lands on the kick's
+# return at 9.37 (the one hit-stop); the lotus array lands on the full bass at 13.1. Other cuts follow the action.
+# v3 bold impact (Grace 07:36 'i don't really feel much difference'; 07:38 music never stops): freezes at contact 4 frames,
+# white frames on the three biggest, punch 15%, shake 50 px, 1 s slow motion into the block; music steady (impact_sfx.py).
+# v2 impact pass (Grace 07:28): held frames on every clash, one slow-then-snap into the block, extra shake, sound layer after.
+# One freeze (time_freeze, Grace's brief). No slow pushes on faces (L084). Speeds 1.0 / 1.25 only (24 fps content).
+base: montage
+provenance: {edit_plan: structure/edit-plan-duel-g03.md}
+source: {kind: hand, file: edit/duel-g03.yaml, version: 3}
+version: 3
+bpm: 112
+size: [1080, 1920]
+fps: 30
+grade: {contrast: 1.04, saturation: 0.95, gamma: 1.0, look: teal_gold, grain: 4}
+fade_out_s: 0.3
+audio: luz_roja_slowed.mp3
+audio_offset: 24.0
+segments:
+- {clip: G03_take1.mp4, pieces: [[0.00, 0.70, 1.0]], keep_sound: true, note: 'P1 起势: her frown, the crescent wipes the lens'}
+- {clip: G03_take1.mp4, pieces: [[1.25, 1.95, 1.0]], keep_sound: true, note: 'P1 定场: overhead, two armies, she streaks in'}
+- {clip: G03_take1.mp4, pieces: [[2.25, 3.07, 1.0]], keep_sound: true, hits: [{at: 0.17, strength: 2}, {at: 0.58, strength: 2}], skip_hit_effects: [impact_frame], shake: {amp: 30, start: 0.17, end: 0.4}, note: 'P1 攻/挡: first strike'}
+- {clip: G03_take1.mp4, pieces: [[3.07, 4.03, 1.25]], keep_sound: true, note: 'P1 攻: afterimage leap, 1.25x'}
+- {clip: G03_take1.mp4, pieces: [[4.03, 4.45, 1.0]], keep_sound: true, note: 'P1 攻: over his shoulder, she swings'}
+- {clip: G03_take1.mp4, pieces: [[5.48, 6.00, 1.0]], keep_sound: true, freeze: {at: 0.05, dur: 0.13, keep_sound: true}, hits: [{at: 0.05, strength: 3}], skip_hit_effects: [hit_stop, impact_frame], punch: {at: 0.05, amount: 0.15, tau: 0.15}, shake: {amp: 50, start: 0.18, end: 0.5}, repair: 'moved before his close-up (story order)', note: 'P1 击中: the ring, 4 held frames, punch, heavy shake'}
+- {clip: G03_take1.mp4, pieces: [[4.62, 5.45, 1.0]], keep_sound: true, note: 'P2 起势: his eyes find the opening'}
+- {clip: G03_take1.mp4, pieces: [[7.15, 7.62, 1.0]], keep_sound: true, hits: [{at: 0.05, strength: 2}], skip_hit_effects: [impact_frame], shake: {amp: 30, start: 0.05, end: 0.3}, note: 'P2 攻: sparks, his twist'}
+- {clip: G03_take1.mp4, pieces: [[8.05, 8.75, 1.0]], keep_sound: true, note: 'P2 攻: sword drags the sand, lifts him'}
+- {clip: G03_take1.mp4, pieces: [[8.85, 9.90, 1.25]], keep_sound: true, note: 'P2 攻: she slashes, he slides under, 1.25x'}
+- {clip: G03_take1.mp4, pieces: [[10.00, 10.48, 1.0]], keep_sound: true, note: 'P3 起势: he rises under her sword arm'}
+- {clip: G03_take1.mp4, pieces: [[10.82, 11.46, 1.0]], freeze: {at: 0.55, dur: 0.3}, note: 'P3 亮相: sword at her chest, her eyes widen; picture freeze, music keeps playing'}
+- {clip: G03_take1.mp4, pieces: [[11.48, 11.72, 0.25], [11.72, 12.07, 1.0]], smooth: true, keep_sound: true, freeze: {at: 0.99, dur: 0.17, keep_sound: true}, hits: [{at: 0.99, strength: 3}], skip_hit_effects: [hit_stop], punch: {at: 0.99, amount: 0.15, tau: 0.15}, shake: {amp: 50, start: 1.16, end: 1.45}, note: 'P3 击中 main: 1 s slow motion into the contact, snap; white frame, 5 held frames, on the kick return (9.37)'}
+- {clip: G03_take1.mp4, pieces: [[12.20, 12.55, 1.0]], keep_sound: true, hits: [{at: 0.05, strength: 2}], skip_hit_effects: [impact_frame], note: 'P4 挡: front, blade across her chest'}
+- {clip: G03_take1.mp4, pieces: [[12.80, 13.50, 1.25]], keep_sound: true, hits: [{at: 0.02, strength: 2}, {at: 0.48, strength: 2}], skip_hit_effects: [impact_frame], note: 'P4 攻/挡: 青莲剑歌 exchanges, 1.25x'}
+- {clip: G03_take1.mp4, pieces: [[13.70, 14.07, 1.0]], keep_sound: true, freeze: {at: 0.20, dur: 0.13, keep_sound: true}, hits: [{at: 0.20, strength: 3}], skip_hit_effects: [hit_stop], punch: {at: 0.20, amount: 0.15, tau: 0.15}, shake: {amp: 50, start: 0.33, end: 0.5}, note: 'P4 击中: his thrust throws her up; white frame, 4 held frames'}
+- {clip: G03_take1.mp4, pieces: [[14.15, 14.78, 1.0]], keep_sound: true, note: 'P5 收势: she launches'}
+- {clip: G03_take1.mp4, pieces: [[14.85, 15.05, 1.0]], keep_sound: true, note: 'P5: the front rank looks up'}
+- {clip: G03_take1.mp4, pieces: [[15.70, 16.51, 1.0]], keep_sound: true, note: 'P5 亮相: silhouette on the moon'}
+- {clip: G03_take1.mp4, pieces: [[16.72, 17.62, 1.0]], keep_sound: true, freeze: {at: 0.05, dur: 0.13, keep_sound: true}, hits: [{at: 0.05, strength: 3}], skip_hit_effects: [hit_stop], punch: {at: 0.05, amount: 0.15, tau: 0.15}, shake: {amp: 50, start: 0.18, end: 0.55}, note: 'P5 击中: lotus array on the full bass (13.1); white frame, 4 held frames'}
+- {clip: G03_take1.mp4, pieces: [[18.05, 18.65, 1.0]], keep_sound: true, punch: {at: 0.12, amount: 0.12, tau: 0.15}, note: 'P5: her eyes snap open, punch on the open'}
+- {clip: G03_take1.mp4, pieces: [[18.75, 20.03, 1.0]], keep_sound: true, hits: [{at: 0.85, strength: 3}], skip_hit_effects: [hit_stop, impact_frame], hold_end: 0.1, note: 'P5 end: moonlight runs up the curved sabre, thud, cut to black'}

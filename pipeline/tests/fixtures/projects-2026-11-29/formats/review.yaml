@@ -1,0 +1,76 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  T01:
+    status: motion_ready
+  T04:
+    status: motion_ready
+  T07:
+    status: motion_ready
+  T08:
+    status: motion_ready
+  T09:
+    status: motion_ready
+  D06:
+    status: keeper
+    reviewed: '2026-11-23T06:52:00'
+    keeper_clip: D06_v1_eigen_h3.mp4
+  D08:
+    status: keeper
+    reviewed: '2026-11-23T06:52:00'
+    keeper_clip: D08_v1_eigen_h3.mp4
+  D09:
+    status: keeper
+    reviewed: '2026-11-23T07:09:00'
+    keeper_clip: D09_v1_eigen_h3.mp4
+  D10:
+    status: keeper
+    reviewed: '2026-11-23T07:09:00'
+    keeper_clip: D10_v1_eigen_h3.mp4
+  D11:
+    status: keeper
+    reviewed: '2026-11-23T07:09:00'
+    keeper_clip: D11_v1_eigen_h3.mp4
+  D12:
+    status: keeper
+    reviewed: '2026-11-23T07:09:00'
+    keeper_clip: D12_v1_eigen_h3.mp4
+  X08:
+    status: motion_ready
+  X10:
+    status: motion_ready
+  N01:
+    status: keeper
+    reviewed: '2026-11-23T07:37:00'
+    keeper_clip: N01_v1_eigen_h3.mp4
+  N06:
+    status: keeper
+    reviewed: '2026-11-23T07:37:00'
+    keeper_clip: N06_v1_eigen_h3.mp4
+  N07:
+    status: keeper
+    reviewed: '2026-11-23T07:37:00'
+    keeper_clip: N07_v1_eigen_h3.mp4
+  N08:
+    status: keeper
+    reviewed: '2026-11-23T07:37:00'
+    keeper_clip: N08_v1_eigen_h3.mp4
+  K01:
+    status: motion_ready
+  K02:
+    status: motion_ready
+  K03:
+    status: motion_ready
+  K04:
+    status: motion_ready
+  K05:
+    status: motion_ready
+  K06:
+    status: motion_ready
+  K07:
+    status: motion_ready
+  K08:
+    status: motion_ready
+  K09:
+    status: motion_ready
+  K10:
+    status: motion_ready

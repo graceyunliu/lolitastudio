@@ -1,0 +1,1122 @@
+# Shot ledger for Eigen prompt tests, group PD (product demo): 40 prompts. seq-01 is batch 1 (run first), seq-02 is batch 2. Tracker Sheet: https://claude.ai/artifact/3sFjJCSoZ8Ltt3AjgAyoLC
+shots:
+- id: PD01
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Seamless loop: Loop, constant camera speed'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Seamless loop
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Loop, constant camera speed
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, 16:9. An endless glass corridor with polished reflective floors, soft white ambient light, 35mm lens. Steady gimbal dolly forward at constant speed the whole clip, no turns, no people. Reflections slide evenly past. Sound: soft air hum, faint footstep-free room tone. No cuts, no text, no speed changes.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD02
+  sequence: seq-01
+  time:
+  - 0
+  - 15
+  beat: 'Ambient loop: Loop sellability, rain on glass, music'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Ambient loop
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Loop sellability, rain on glass, music
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s, 16:9, locked camera. Cozy 2D anime bedroom at night, desk lamp glow, steaming mug, rain streaking down a large window, city lights blurred outside, a cat asleep on the sill breathing slowly. Only rain, steam and breathing move. Sound: soft lofi piano and vinyl crackle with steady rain. No text, no camera move.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD04
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'VFX element: Fire on black, compositing'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: VFX element
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Fire on black, compositing
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, locked close-up, 50mm. Thick dry oak logs burning on a pure black background, roiling orange flames, glowing embers rising on a convective updraft, heat haze distortion above. Steady medium-scale campfire. Sound: crackling wood and soft whoosh. Background stays solid black the whole clip, no ground, no smoke wall, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD06
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'VFX element: Chroma green, keyability'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: VFX element
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Chroma green, keyability
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, locked camera. A single wisp of glowing violet magic smoke spirals upward and curls into a ribbon, small sparkles inside, against a perfectly flat uniform chroma-key green background, evenly lit, no shadows, no gradient, no floor. Sound: soft magical shimmer. Nothing else in frame, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD13
+  sequence: seq-01
+  time:
+  - 0
+  - 15
+  beat: 'Title / teaser: Title text rendering, sub-bass'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Title / teaser
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Title text rendering, sub-bass
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s, 16:9. A giant circular stone gateway stands over wet black ground in fog. Slow constant push forward the whole clip. [11-14s] the title "EIGEN" in condensed all-caps, crimson-rust color, resolves from soft blur to sharp at center. [14-15s] hard cut to black. Sound: sub-bass pulse, metallic resonance, one heavy hit when the title locks. No other text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD16
+  sequence: seq-01
+  time:
+  - 0
+  - 15
+  beat: 'Miniature diorama: Build-up assembly, orbit, layered depth'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Miniature diorama
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Build-up assembly, orbit, layered depth
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s, 1:1 framing in 16:9. Handmade miniature island harbor town, red/blue/white roofs. [0-3s] overhead, the island frame assembles. [3-7s] camera descends as piers and houses click into place. [7-11s] boats, ropes, cranes appear along the waterfront. [11-15s] lighthouse lights up, water sparkles, flags flutter, wide pullback. Sound: light adventurous music, tiny clicks, gulls, water. No people, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD19
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Liminal: Liminal mood, light flicker, hum'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Liminal
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Liminal mood, light flicker, hum
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, wide 18mm. Empty endless office maze, yellow patterned wallpaper, damp worn yellow carpet, stained ceiling tiles, rows of 4100K fluorescent tubes, one flickering. Slow creeping push forward with slight handheld jitter, dust in the light. Sound: constant low electrical hum, faint buzz from the flickering tube. No people, no doors opening, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD28
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Product turntable: Turntable consistency, 90 degree segment'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Product turntable
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Turntable consistency, 90 degree segment
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, locked 50mm camera. A silver designer wristwatch stands on a white marble plinth against a seamless light gray backdrop. The plinth rotates smoothly clockwise exactly a quarter turn at slow constant speed. Soft even studio light. Sound: quiet mechanical ticking. No text, no morphing, no extra parts.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD30
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Character turnaround: Turnaround sheet frames, white bg'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Character turnaround
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Turnaround sheet frames, white bg
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 10s, 9:16, static 50mm, pure white seamless backdrop. A felt-and-clay stop-motion fox girl in a red hooded cape stands centered, full body, soft grounding shadow only. She rotates clockwise one full turn at constant speed and returns to the starting pose; only blinking and breathing. Even three-point light. Animated on twos. No props, no text.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD31
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: 'Map motion: Top-down map, ink line drawing, still frame'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Map motion
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Top-down map, ink line drawing, still frame
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, locked top-down camera. An aged parchment map of an invented coastal kingdom, fills the frame. [0-8s] a red ink route draws itself from a harbor across mountains to a castle; small ink ship and mountain icons fade in along it. [8-10s] hold. Sound: quill scratching, paper rustle. No hands, no readable labels.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD03
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Loop / style: Style transfer, water loop'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Loop / style
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Style transfer, water loop
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: A beautiful coastal beach in spring, waves lapping on sand by Hokusai, in the style of Ukiyo. Locked camera, 10s, gentle ocean and wind sound, no text.
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD05
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'VFX element: Explosion, scale'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: VFX element
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Explosion, scale
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, wide locked shot. [0-2s] pure black frame. [2-4s] a massive fireball erupts from center, roiling outward, thick dark smoke plumes billowing up. [4-10s] flames shrink and smoke drifts and dissipates to black. Sound: deep boom, rumbling tail, debris patter. Solid black background throughout, no ground, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD07
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'VFX element: Lightning, flash, clouds'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: VFX element
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Lightning, flash, clouds
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, low-angle wide. Night sky of dense indigo storm clouds. [0-3s] clouds churn slowly. [3-5s] a giant jagged lightning bolt strikes down, branching tendrils with a purple aura, bright lens flare. [5-10s] two smaller flickers inside the clouds. Sound: rolling thunder, sharp crack at the strike, wind. Concept art look, no ground, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD08
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'VFX macro: Fire on an object, smoke shapes'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: VFX macro
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Fire on an object, smoke shapes
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, macro close-up, shallow depth of field. A dried rose on a thin stem catches fire from the petals down. Flame cores yellow-orange with red-purple edges; the rising smoke curls into ghostly flower shapes. Background a dark gradient from black to warm amber. Sound: soft crackle, faint hiss. Photoreal render, slow motion, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD09
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'VFX element: Overhead magic circle element, still-frame use'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: VFX element
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Overhead magic circle element, still-frame use
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, locked top-down camera. On a pure black background a glowing green magic circle draws itself: outer ring, then inner rings, then floating purple runes rotate slowly around it, small sparks drifting up. Perfect symmetry, centered. Sound: low hum building, chime at completion. Nothing but the circle, no hands, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD10
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'VFX + style: Fire inside a 2D style, dialogue timing'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: VFX + style
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Fire inside a 2D style, dialogue timing
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, locked camera. Hand-painted watercolor comic panel with visible ink outlines: a dog in a hat sits calmly at a table in a small room. [0-4s] painted flames climb the wall behind. [4-7s] embers float, heat warps the air. [7-9s] the dog says flatly, "This is fine." [9-10s] the hat brim smoulders. Sound: crackle growing louder. No new objects, no text, no subtitles.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD11
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Environment VFX: Small fire, flicker, sound design'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Environment VFX
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Small fire, flicker, sound design
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s, locked wide shot. Empty open-plan office at night, fluorescent tubes flickering, printer paper drifting across the floor, every monitor showing a red error glow, a small electrical fire starting in the corner and slowly spreading along a cable. Sound: repeating alarm chirp, buzzing lights, crackle. No people, no readable text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD12
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Fantasy destruction: Fire, steam, collapse, scale'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Fantasy destruction
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Fire, steam, collapse, scale
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s, 16:9. Ruined marble palace hall under a storm sky. [0-4s] slow push in through broken columns. [4-9s] a huge dragon lands on the rubble and breathes a torrent of fire across the hall, steam bursting from wet stone. [9-15s] a column cracks and collapses in slow motion, dust rolling toward camera. Sound: roar, fire blast, deep stone crash, thunder. No text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD14
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Logo reveal: Particles converging, wordmark'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Logo reveal
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Particles converging, wordmark
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, deep navy background. [0-4s] golden particles drift in slow spirals with soft bokeh. [4-7s] they rush to center and form a glowing ring. [7-10s] the ring flashes and the word "MOMO" appears in clean gold serif letters, held steady. Sound: rising shimmer, soft bass hit on reveal. No other text, no warping letters.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD15
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Title sequence: Timed music cues, credits, hard-wipe transitions'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Title sequence
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Timed music cues, credits, hard-wipe transitions
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s, retro 1970s Japanese crime anime title sequence, flat color blocks. Silhouettes run across red and black panels; hard wipes only (vinyl spin wipe, red line slice), no dissolves. Credits slide in: "NIGHT FOX", then "A Hangzhou Studio Film". Music: drums kick in at 3s, brass riff at 10s, frozen final chord at 15s, original tune. No misspellings, no other text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD17
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Tilt-shift: Tilt-shift scale illusion'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Tilt-shift
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Tilt-shift scale illusion
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 10秒，移轴摄影微缩效果。清晨阳光下，一列小火车在城市高架轨道上平稳滑行，两侧高楼夹成峡谷，街道上的小车和行人像玩具一样移动。高角度俯拍约45度，画面上下边缘强烈虚化，只有中间一条清晰。色彩饱和明亮。音效：远处列车声和城市环境声。无文字。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD18
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Isometric world: Isometric, landmarks, still-frame use'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Isometric world
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Isometric, landmarks, still-frame use
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, 9:16. Cute miniature 3D isometric Istanbul on a floating square tile: domed mosque with minarets, Galata tower, Bosphorus water with tiny ferries, tram on a hill. Fixed 45 degree isometric view, very slow clockwise rotation. Soft diffuse light, PBR clay-and-plastic materials. Sound: gulls, distant call of a ferry horn, light breeze. No text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD20
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Dreamcore: Symmetry, fog, stasis'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Dreamcore
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Symmetry, fog, stasis
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, wide 16mm, centered vanishing point. An indoor children''s playground with no exits: red slide, blue ball pit, pale yellow walls, a single harsh fluorescent light, thin volumetric fog. Glacially slow dolly forward. Desaturated pastel, slight yellow tint like old security footage. Sound: distant muffled music box, room hum. No people, no action.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD21
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Architecture FPV: Orbit around real landmark, detail stability'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Architecture FPV
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Orbit around real landmark, detail stability
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s, 16:9. FPV drone flight at low altitude through Barcelona streets at golden hour. [0-5s] fast glide down a tree-lined avenue. [5-12s] the drone rises and orbits La Sagrada Familia, spires sharp, stone carving detailed. [12-15s] pulls back to a city wide. Sound: drone whir, wind, distant city. No text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD22
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Weather / culture: Heavy rain, crowd, ambience'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Weather / culture
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Heavy rain, crowd, ambience
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s, FPV. Monsoon downpour in Mumbai: the camera skims over flooded lanes, yellow-black taxis splashing, umbrellas, a red double-decker bus, rain sheets across a colonial stone facade, ending above Marine Drive with waves crashing. Sound: dense rain, horns, splashing, crowd chatter, waves. No text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD23
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Sci-fi world: Continuous chase, environment reveal'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Sci-fi world
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Continuous chase, environment reveal
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s, one continuous shot. A hover speeder races through a city carved into a sandstone cliff, ducking under arches and rope bridges. [10-15s] it bursts out of the cliff into a vast valley of waterfalls, camera rising to reveal the scale. Sound: engine whine, doppler swooshes, roaring falls. No cuts, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD24
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Fantasy establishing: World-building, narration voice'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Fantasy establishing
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: World-building, narration voice
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s, slow lateral dolly. Twilight over an iridescent moon-dust plain; towering crystal flowers refract violet and gold light. A lone figure in a fur cloak walks small in the distance. Sound: soft wind chimes, crunching dust. [8-14s] a calm female narrator says: "No one has walked here in a thousand years." No subtitles.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD25
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Background plate: Orbit, god rays'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Background plate
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Orbit, god rays
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s. A floating island with a waterfall spilling off its edge, above a sea of clouds at sunrise. Slow orbital camera move halfway around the island, volumetric light rays through mist, pastel palette. Sound: soft wind, distant water, birds. No characters, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD26
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Nature loop: Crane move, mist motion'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Nature loop
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Crane move, mist motion
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s. Misty mountain valley at dawn, soft natural color. Slow drone crane-up from grassland to above the ridges; a herd of horses crosses as silhouettes in the low mist. Calm atmospheric motion only. Sound: wind, distant horse whinny, birdsong. No text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD27
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Product hero: Product on black, vapor, rim light'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Product hero
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Product on black, vapor, rim light
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s. A frosted glass serum bottle slowly rotating on a wet black stone, warm rim light, faint vapor drifting past. Macro push-in from wide to label close-up. Label reads "EIGEN" in small clean caps. Sound: soft low drone, tiny water drip. No other text, no hands.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD29
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Product / exploded: Exploded view, macro materials'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Product / exploded
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Exploded view, macro materials
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s, black studio. [0-4s] macro track across brushed aluminum and leather on over-ear headphones. [4-8s] hero rotation, rim lit. [8-12s] the parts float apart into an exploded view: drivers, cushions, frame, screws, hanging in the air. [12-15s] they reassemble with a click and the camera dollies in. Sound: low synth, metallic clicks. No text, no extra parts.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD32
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Texture plate: Seamless texture, caustics'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Texture plate
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Seamless texture, caustics
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, locked camera straight down. Shallow clear water over pale sand, sunlight caustic patterns rippling evenly across the whole frame, no edges, no objects, uniform brightness. Very gentle steady motion. Sound: soft lapping water. No text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD33
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Transition / eras: Match transitions across cultures and eras'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Transition / eras
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Match transitions across cultures and eras
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '15s, one continuous tracking shot following a man walking left to right. Each step he passes a pillar and the world changes: Egyptian quarry, Roman street, Tang dynasty market, Victorian London fog, 1960s Tokyo neon, a future glass city. His clothes change with each era; his face stays the same. Sound: shifting ambience per era. No text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD34
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Morph transition: Seamless morph, scale jump'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Morph transition
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Seamless morph, scale jump
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, one continuous shot with no visible edit. Macro of fine coffee powder drifting through backlight on a dark surface; the camera pulls back and the grains become wind-blown sand dunes at sunset, a lone camel caravan on the ridge. Sound: soft grain hiss turning into desert wind. No cuts, no text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD35
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Style transformation: Partial stylization, text-only'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Style transformation
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Partial stylization, text-only
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '10s, locked street shot of a sunny European square. [0-3s] normal photoreal. [3-10s] trees, cars and lampposts transform one by one into blocky voxel cubes with a soft popping sound, while buildings and pavement stay photoreal. Sound: street ambience plus pops. No text.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD36
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Architecture blend: Baseline short prompt'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Architecture blend
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Baseline short prompt
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: asian garden and medieval castle
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD37
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'City style: Pixel-art style adherence'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: City style
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Pixel-art style adherence
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: The bund Shanghai, pixel art
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD38
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'Miniature village: Material texture, soft light'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Miniature village
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Material texture, soft light
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 10秒，毛毡手工风格。一座毛毡做的小山村，屋顶、树木、小桥都有绒毛质感，一只毛毡小羊慢慢走过小桥，炊烟缓缓升起。柔和的金色夕阳光，镜头缓慢横移。音效：轻柔木琴旋律，小溪流水声，羊叫一声。无文字。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD39
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: 'VFX transform: Fire and ice element, black-ish bg'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: VFX transform
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Fire and ice element, black-ish bg
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 10秒，固定镜头特写。深蓝夜空背景下，一颗悬浮的冰晶缓缓旋转，[3秒] 冰核中心迸发一簇火苗，裂纹发出橙光，[6秒] 冰壳碎裂成霜尘四散，只剩火球静静燃烧，火星四溅。音效：冰裂声，火焰呼啸声。无文字，无其他物体。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: PD40
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: 'Timelapse / culture: Timelapse, crowd, light change'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: Timelapse / culture
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Timelapse, crowd, light change
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 15秒，延时摄影。阳光照耀的罗马古广场，石柱和喷泉，镜头固定广角。从正午到日落再到夜晚，人群快速流动，影子拉长，天空由蓝变橙再变深蓝，路灯依次亮起。音效：加速的人声和脚步，喷泉水声，结尾钟声一响。无文字。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null

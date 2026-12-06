@@ -1,0 +1,28 @@
+{
+ "shot": "S05",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "f93eca9941f442ee99b2458d4b6a96c3",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S05_start_gpt2.png",
+ "end": null,
+ "prompt": "Static close insert, very shallow focus. The gloved hand stays gripping the bow, steady. The arrow, already free of the string, flies out of frame toward frame left, its bronze tip glinting. No loose cord, ribbon or trailing line appears anywhere. Only the arrow moves; the camera does not move and no face is seen. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: bowstring snap, arrow hiss. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 3,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.429,
+ "sig": "|S05|kling4|atlas|S05_start_gpt2.png||3|720p|1|4d4eceaef9",
+ "submitted": "2026-11-26T22:36:41",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "Static close insert, very shallow focus. The gloved hand stays gripping the bow, steady. The arrow, already free of the string, flies out of frame toward frame left, its bronze tip glinting. No loose cord, ribbon or trailing line appears anywhere. Only the arrow moves; the camera does not move and no face is seen. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: bowstring snap, arrow hiss. No background music, no score, no instruments: only the sounds of what is on screen.",
+  "duration": 3,
+  "resolution": "720p"
+ },
+ "file": "S05_v2_kling4.mp4",
+ "last_frame": "S05_v2_kling4_last.png",
+ "finished": "2026-11-26T22:40:36"
+}

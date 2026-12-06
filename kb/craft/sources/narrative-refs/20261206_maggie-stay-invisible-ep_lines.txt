@@ -1,0 +1,53 @@
+# Subtitle lines (OCR, sampled every 0.5 s; time = first frame seen). English + Chinese on screen.
+   0.0  Don't be late / 不要迟到
+   1.0  Don't get on the teacher's bad side / 不要惹老师
+   2.5  And... / 以及
+   5.5  Stay / away / from the soccer team / 远离足球队
+   7.5  Why? / 为什么
+   8.0  Trouble / 麻烦
+   9.5  I'm Mia Chen, 17 / 我叫陈米娅17岁
+  11.0  I just moved here from China / 刚从中国搬过来
+  12.5  My goals have always / s been pretty simple / 我的目标一直都很简单
+  14.0  Get into a top university / 考入顶尖大学
+  15.5  照顾我那不太聪明的弟弟
+  17.0  and graduate / 顺利毕业
+  18.5  Thanks / 多谢
+  19.5  And stay as invisible as possible / 以及尽可能不引起关注
+  20.5  And / stay as invisible as possible / 以及尽可能不引起关注
+  21.0  And stay as invisible as possible / 以及尽可能不引起关注
+  26.5  16 / It was my first day at Westbridge / 这是我在西桥学院的第一天
+  27.0  It was my first day at Westbridge / 这是我在西桥学院的第一天
+  28.0  Mia / 米娅
+  30.5  Send it back / 踢回来
+  31.5  He wants me to kick it back? / 他想要我把球踢过去
+  33.0  Easy / 放轻松
+  34.0  Wait / 等下
+  40.0  Sorry / 抱歉
+  40.5  Sorry
+  46.0  Mia
+  46.5  Mia / 米娅
+  50.0  Bro / 哥们
+  51.0  That afternoon I did two things / 那天下午我干了两件事
+  53.0  That afternoon I did two things / 那天下午我千了 / 两件事
+  53.5  First, I assaulted the soccer captain /  second / 第一我袭击了校足球队队长
+  54.0  First, I assaulted the soccer captain second / 第一我袭击了校足球队队长
+  56.6  Second, I made an enemy for life / 第二 我成功为自己树了敌
+  57.1  Second, I made an enemy for life / 第二我成功为自己树了敌
+  60.1  Congratulations / s Bennett / 祝贺你 / 尔班内特
+  60.6  Congratulations Bennett / 祝贺你 / 班内特
+  61.1  Congratulations Bennett / 祝贺你班内特
+  62.6  For what? / 为了什么
+  63.6  First defensive save you've made all season / 你整个赛季第一次成功防守
+  69.1  Do you know who that was? / 你知道他是谁吗
+  70.6  A person I hit with a soccer ball / 一个被我用足球踢中的人
+  71.1  A person l hit with a soccer ball / 一个被我用足球踢中的人
+  71.6  A person I hit with a soccer ball / 一个被我用足球踢中的人
+  72.6  Cole Bennett / 科尔·班内特
+  74.1  Everyone knows / him / 每个人都认识他
+  74.6  Everyone knows /  him / 每个人都认识他
+  75.6  don't / 不认识
+  77.1  You will / 你会认识的
+  81.6  That's her / 就是她
+  83.6  I heard she broke his nose / 我听说她把他鼻子都弄断了
+  86.6  My friend said she used to do martial arts in China / 我朋友说她之前在中国练过武术
+  88.6  I heard she kicked it from midfield / 听说她直接从中场踢中的

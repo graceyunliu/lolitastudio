@@ -1,0 +1,20 @@
+# Edit decision list. `lgc.py render <project>` builds the video from this file.
+# v1 (Nov 29): first rough cut from the six clips Studio holds (S04, S08, S11 not yet made).
+# Rules: L065 (straight cuts by default; fade through white only where the place jumps and both sides are bright or misty;
+# fade to black at the end). Longer cuts on purpose (Grace, Nov 27): 3.4 to 10 s per shot so the landscapes and aerials can be enjoyed.
+# The song is added in TikTok; the peak should sit under the phoenix rising and the ride (about 24 s to 38 s on this cut).
+edit:
+  version: 1
+  fps: 30
+  size: [1080, 1920]
+  guide_audio: null
+  grade: {contrast: 1.04, saturation: 0.97, vignette: 0.4, grain: 4}
+  fade_out_s: 1.2
+  captions: []
+  ops:
+    - {clip: S01_v1_seedance_dreamina.mp4, in: 0.0, out: 5.5, transition: fadewhite, transition_s: 0.6, reason: "the wonder: ripples bloom into a path while the camera rises. Pale dawn mist to warm dusk is a place jump, both bright, so it dips through white"}
+    - {clip: S03_v1_seedance_dreamina.mp4, in: 0.2, out: 3.6, transition: cut, reason: "quiet travel on the stone path; a breath before the scale. Ends bright, next shot is dark night: a straight cut"}
+    - {clip: S05_v2_seedance_dreamina.mp4, in: 1.5, out: 9.5, transition: cut, reason: "high wide over the cloud sea and moon, then the camera settles to them from behind at the cliff edge; its last frame matches S06's first (from behind, moon upper left), so the cut is a match cut"}
+    - {clip: S06_v1_seedance_dreamina.mp4, in: 1.5, out: 10.5, transition: cut, reason: "the gold ring opens, time holds, the phoenix rises; cut on the bird at full wing into the flight"}
+    - {clip: S07_v1_seedance_dreamina.mp4, in: 0.2, out: 10.5, transition: fadewhite, transition_s: 0.7, reason: "the ride east: glide, dive through the cloud hole, climb to the sunrise line; cloud whiteout carries it into the sunrise tree"}
+    - {clip: S09_v1_seedance_dreamina.mp4, in: 0.5, out: 9.5, transition: cut, reason: "crane down the tree to the two standing under it; ends held on them, fade to black from fade_out_s"}

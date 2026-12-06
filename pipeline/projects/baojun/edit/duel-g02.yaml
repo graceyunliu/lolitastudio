@@ -1,0 +1,39 @@
+# Studio edit file for the desert duel take (G02, Seedance 2.5, 20 s, 21 shots). Dec 4 2026.
+# Rendered by bin/edit_engine.py via: tools/montage.py baojun --spec edit/duel-g02.yaml --out baojun-duel-v3
+# v3 from structure/edit-plan-duel.md (Editor seat; Grace approved 05:42). Grace 05:36: "her expressions look kind of dull...
+# feels slow every time it's zoomed on her". No slow pushes on her; only the frames where her face changes; freezes in silence
+# (time_freeze is the signature); 震撼 recipe on the fight stretches (punch, shake, sub boom; impact_frame and hit_stop only where
+# planned); ending reordered: her eyes open, the blade lights, cut to black. Speeds 1.0, 1.25, 2.5 only (24 fps content).
+base: montage
+source: {kind: hand, file: edit/duel-g02.yaml, version: 3}
+version: 3
+bpm: 112
+size: [1080, 1920]
+fps: 30
+grade: {contrast: 1.0, saturation: 0.95, gamma: 1.08, look: teal_gold, grain: 4}
+fade_out_s: 0.3
+audio: luz_roja_slowed.mp3
+audio_offset: 24.0
+segments:
+- {clip: G02_take1.mp4, pieces: [[0.00, 0.70, 1.0]], keep_sound: true, note: '1 eyes, crescent wipes the lens (cut before the white-out)'}
+- {clip: G02_take1.mp4, pieces: [[1.20, 1.85, 1.0]], keep_sound: true, note: '2 overhead, two armies'}
+- {clip: G02_take1.mp4, pieces: [[2.00, 3.10, 1.0]], keep_sound: true, hits: [{at: 0.25, strength: 2}], skip_hit_effects: [hit_stop, impact_frame], note: '3 first strike'}
+- {clip: G02_take1.mp4, pieces: [[3.12, 3.98, 1.25]], keep_sound: true, note: '4 afterimage leap, 1.25x'}
+- {clip: G02_take1.mp4, pieces: [[3.98, 4.53, 1.0]], keep_sound: true, hits: [{at: 0.25, strength: 2}], skip_hit_effects: [hit_stop, impact_frame], note: '5 he deflects, sparks'}
+- {clip: G02_take1.mp4, pieces: [[4.53, 5.40, 1.0]], keep_sound: true, hits: [{at: 0.05, strength: 3}], skip_hit_effects: [hit_stop, impact_frame], note: '6 ring wave (C 1 of 2)'}
+- {clip: G02_take1.mp4, pieces: [[6.60, 7.42, 1.0]], freeze: {at: 0.0, dur: 0.0}, note: '7 time-stop 1, short, clip sound out (freeze = silence)'}
+- {clip: G02_take1.mp4, pieces: [[7.45, 8.05, 1.0]], keep_sound: true, hits: [{at: 0.05, strength: 3}], skip_hit_effects: [hit_stop], note: '8 snap back: white frame, punch, boom'}
+- {clip: G02_take1.mp4, pieces: [[8.10, 8.45, 1.0], [8.45, 9.03, 1.25]], keep_sound: true, note: '9 sword drags the sand and lifts him'}
+- {clip: G02_take1.mp4, pieces: [[9.03, 9.73, 1.0]], keep_sound: true, note: '10 he glides under her slash'}
+- {clip: G02_take1.mp4, pieces: [[9.85, 10.45, 1.0]], keep_sound: true, note: '11 he rises, sword on her'}
+- {clip: G02_take1.mp4, pieces: [[11.35, 12.08, 1.0]], freeze: {at: 0.60, dur: 0.35}, note: '12 time-stop 2: only the eyes widening, then a silent freeze on the widened frame'}
+- {clip: G02_take1.mp4, pieces: [[12.10, 12.40, 1.0]], keep_sound: true, hits: [{at: 0.05, strength: 3}], note: '13 she blocks at the chest: the one hit-stop and white frame'}
+- {clip: G02_take1.mp4, pieces: [[12.40, 12.95, 1.0]], keep_sound: true, hits: [{at: 0.40, strength: 1}], skip_hit_effects: [hit_stop, impact_frame], note: '14 front, blade across her chest'}
+- {clip: G02_take1.mp4, pieces: [[13.00, 14.20, 1.25]], keep_sound: true, hits: [{at: 0.15, strength: 1}, {at: 0.62, strength: 1}], skip_hit_effects: [hit_stop, impact_frame], note: '15 青莲剑歌 exchanges, 1.25x'}
+- {clip: G02_take1.mp4, pieces: [[14.20, 14.65, 1.0]], keep_sound: true, hits: [{at: 0.25, strength: 2}], skip_hit_effects: [hit_stop, impact_frame], note: '16 his full thrust pushes her up'}
+- {clip: G02_take1.mp4, pieces: [[14.65, 15.15, 1.0]], keep_sound: true, note: '17 she launches skyward'}
+- {clip: G02_take1.mp4, pieces: [[15.25, 15.70, 1.0]], keep_sound: true, note: '18 the front rank looks up'}
+- {clip: G02_take1.mp4, pieces: [[15.95, 16.70, 1.0]], keep_sound: true, note: '19 silhouette on the moon: the one breath'}
+- {clip: G02_take1.mp4, pieces: [[16.85, 17.75, 1.0]], keep_sound: true, note: '20 lotus array opens (C 2 of 2)'}
+- {clip: G02_take1.mp4, pieces: [[19.72, 20.03, 1.0]], keep_sound: true, punch: {at: 0.0, amount: 0.08, tau: 0.15}, note: '21 her eyes open (crash push in)'}
+- {clip: G02_take1.mp4, pieces: [[18.40, 19.05, 1.0]], keep_sound: true, hits: [{at: 0.25, strength: 3}], skip_hit_effects: [hit_stop, impact_frame], hold_end: 0.15, note: '22 the blade lights against the moon, sub boom, cut to black'}

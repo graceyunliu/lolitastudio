@@ -1,0 +1,82 @@
+[
+ {
+  "shot": "N01",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, a palette of snow white, ink black and silver, delicate glowing highlights. A first-person point-of-view shot standing in falling snow outside a palace gate at night. A tall, strikingly handsome man of twenty-eight with sharp refined features, a clean-shaven face and long black hair half tied up with a silver crown, wearing black and silver robes under a black fur-collared cloak, walks straight toward the camera and stops very close, looking down into the lens. [Shot 2] At 00:05.000, the camera cuts to a first-person close-up as the same man in black and silver robes takes off his fur-collared cloak and wraps it around the viewer, his hands tying the ribbon just below the camera. He frowns slightly. He (S1) says in a low, soft young man's voice: <d>[Chinese] 手这么凉。</d> [Shot 3] At 00:10.000, the camera cuts to a first-person shot as he turns to walk ahead through the snow, then looks back over his shoulder at the camera and holds out one hand. He (S1) says: <d>[Chinese] 跟紧我。</d>\n\noverall_soundscape: Soft snowfall, cloth and fur rustling, footsteps crunching in snow, a distant night bell.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "N02",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, a palette of deep crimson, black and gold, delicate glowing highlights. A wide shot of a palace banquet hall in uproar: ministers shouting, guards running, a cup rolling on the floor. In the centre, perfectly still, a beautiful woman of twenty-six with sharp elegant features and black hair in a high bun with gold hairpins, wearing deep crimson robes with gold embroidery, sits alone at a low table. [Shot 2] At 00:05.000, the camera cuts to a close-up of her slender hands calmly pouring tea from a small pot into a white cup, not spilling a drop, while blurred figures run behind her. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same woman in crimson robes with gold hairpins lifting the cup, eyes lowered, then glancing up at the camera with a small cold smile. She (S1) says in a calm, low, amused young woman's voice: <d>[Chinese] 急什么，好戏才开始。</d>\n\noverall_soundscape: Shouting and running feet in a big hall, a cup clattering, then tea pouring very clearly.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "N03",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, a palette of imperial yellow, vermilion and warm gold, delicate glowing highlights. A wide shot of an empty imperial throne hall in morning light. A fat orange tabby cat with a white chest lies sprawled across the golden dragon throne, tail hanging over the armrest. A young eunuch of twenty in blue robes and a black cap runs in and drops to his knees in front of the throne, horrified. The eunuch (S1) says in a panicked young man's whisper: <d>[Chinese] 祖宗，快下来！</d> [Shot 2] At 00:06.000, the camera cuts to a close-up of the fat orange tabby cat on the throne slowly opening one eye, looking down at him, then giving a huge yawn. [Shot 3] At 00:10.000, the camera cuts to a medium shot as the cat stretches, turns its back and curls up on the throne cushion. The cat (S2) says: <d>[Chinese] 朕乏了，退朝。</d> The eunuch presses his forehead to the floor in despair.\n\noverall_soundscape: A big echoing hall, running cloth shoes, a long cat yawn, a soft thump of a forehead on the floor.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "N04",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, a palette of moon white, deep indigo and pale gold, delicate glowing highlights. A wide shot of a cliff edge above a sea of clouds under a huge full moon. A white fox with nine long flowing tails sits with its back to the camera, tails fanning slowly like smoke. [Shot 2] At 00:05.000, the camera cuts to a close-up of the white fox turning its head, golden eyes glowing, fur rippling in the wind, small sparks of pale gold light rising from its tails. [Shot 3] At 00:09.000, the camera cuts to a wide shot as the fox leaps from the cliff into the air and its body dissolves into a spiral of white light and drifting petals. [Shot 4] At 00:12.000, the camera cuts to a medium shot of a beautiful woman of twenty-five with long white hair, small white fox ears and white robes landing lightly on the cloud tops, nine pale tails of light fading behind her. She looks back over her shoulder at the moon.\n\noverall_soundscape: High wind over a cliff, a soft chime of sparks, a rush of air, silence, one light footstep.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "N05",
+  "prompt": "integrated_multimodal_description: [Shot 1] Stop-motion animation made of needle-felted wool with miniature handmade sets, slightly jerky movement at twelve frames per second, soft macro lighting, shallow depth of field, visible wool fibres. A close-up of a tiny bamboo steamer on a wooden table. The lid lifts by itself with a puff of cotton-wool steam, revealing three round white felt soup dumplings with tiny black bead eyes, asleep. [Shot 2] At 00:04.000, the camera cuts to an extreme close-up as the three felt dumplings blink awake one by one and look around. The smallest one hops to the edge of the steamer and peers over. [Shot 3] At 00:08.000, the camera cuts to a medium close-up as a giant pair of wooden chopsticks descends from above. The three felt dumplings gasp and huddle together, trembling. [Shot 4] At 00:12.000, the camera cuts to a close-up as the chopsticks pick up a red felt chili from a side dish instead and lift it away. The three dumplings sag with relief and the smallest one falls over.\n\noverall_soundscape: Tiny squeaks, a soft puff of steam, wooden chopsticks clicking, three small sighs.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "N06",
+  "prompt": "integrated_multimodal_description: [Shot 1] Traditional Chinese shadow puppet theatre filmed from the audience: flat translucent painted leather puppets with jointed limbs moved on thin rods behind a glowing backlit white cloth screen, warm lamp light, visible cloth weave, puppets in red, green and black with fine cut-out patterns. A wide shot of the screen: a warrior puppet with a wooden staff staggers drunkenly along a mountain path past a cut-out pine tree. [Shot 2] At 00:04.000, the camera cuts to a closer shot of the screen as a big striped tiger puppet springs out from behind a rock and the warrior puppet jumps back, staff raised. [Shot 3] At 00:08.000, the camera cuts to a wide shot of the screen as the two puppets fight: the tiger pounces three times, the warrior flips over it, the staff snaps in two. [Shot 4] At 00:12.000, the camera cuts to a closer shot as the warrior puppet sits astride the tiger puppet and raises one fist high. The lamp flickers.\n\noverall_soundscape: Live percussion from behind the screen: fast wooden clappers, a small gong, a drum roll, leather puppets tapping on cloth, an audience cheering at the end.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "N07",
+  "prompt": "integrated_multimodal_description: [Shot 1] Hand-painted Chinese ink wash animation on rice paper: wet black ink blooming into soft grey washes, large areas of empty white paper, bleeding edges, one small red accent. A wide shot of blank white mist. A few brushstrokes appear and become a tiny fisherman in a straw hat poling a narrow bamboo raft across the paper, a black cormorant perched on the bow. [Shot 2] At 00:05.000, the camera cuts to a closer shot as the cormorant dives; the water is only rings of grey ink spreading on white. It surfaces with a small silver fish. [Shot 3] At 00:10.000, the camera cuts to a very wide shot as the mist thins and tall karst mountains bloom out of the white paper in layered grey washes behind the tiny raft. A small red sun appears like a seal stamp above the peaks.\n\noverall_soundscape: Quiet water, a bamboo pole dipping, one splash, a bird call, a bamboo flute played softly from the raft.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "N08",
+  "prompt": "integrated_multimodal_description: [Shot 1] 1990s hand-drawn cel anime style: slightly grainy film, soft pastel night colours, flat cel shading, gentle line wobble, neon reflections on wet ground. A wide shot of a steep stairway street in Chongqing on a rainy night, a small hotpot stall under a red awning, an elevated light-rail train gliding past between apartment blocks above. A young woman of twenty-five with a short black bob and an oversized green jacket sits alone at a little table with a bubbling red hotpot. [Shot 2] At 00:05.000, the camera cuts to a close-up of chopsticks lifting a slice from the boiling red broth, steam and chili floating. [Shot 3] At 00:09.000, the camera cuts to a close-up of the same young woman with the short black bob and green jacket taking a bite, her eyes going wide; she fans her mouth with one hand, cheeks red, then laughs. She turns and calls out (S1) in a bright, happy young woman's voice: <d>[Chinese] 老板，再来一盘毛肚！</d>\n\noverall_soundscape: Rain on an awning, hotpot bubbling, a train passing overhead, distant traffic, a stall owner shouting back.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "N09",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D animated Chinese picture-book illustration: flat warm colours, simple brush outlines, textured paper background, gentle cut-out style movement. No subtitles, no captions and no written text anywhere on screen. A wide shot of two young men in their twenties in plain ancient robes kneeling on the ground, each drawing a snake in the dirt with a stick, a single jar of wine standing between them. A woman narrator (S1) with a young, relaxed, conversational Mandarin voice, like telling a friend, says in an off-screen voiceover: <d>[Chinese] 两个人比画蛇，谁先画完，酒归谁。</d> [Shot 2] At 00:05.000, the camera cuts to a close-up of the man on the left finishing his snake first, grabbing the wine jar with one hand and, grinning, drawing four little feet on his snake with the other. The narrator (S1) says: <d>[Chinese] 他先画完，偏要给蛇添上脚。</d> [Shot 3] At 00:10.000, the camera cuts to a medium shot as the other man finishes, calmly takes the jar out of his hand and drinks. The first man stares at his snake with feet. The narrator (S1) says: <d>[Chinese] 蛇哪有脚？这就叫画蛇添足。</d>\n\noverall_soundscape: A stick scratching in dirt, a wine jar sloshing, a satisfied gulp, a light breeze.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "N10",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, a palette of dark red, ivory and candle gold, delicate glowing highlights. A medium shot of a candlelit study at night. A handsome man of twenty-seven with refined features, a clean-shaven face and long black hair in a white jade crown, wearing ivory robes with gold trim, sits reading a book. Behind him stands a beautiful woman of twenty-five with a high black ponytail in fitted dark red robes, holding a slim dagger against the side of his neck. He does not look up. [Shot 2] At 00:05.000, the camera cuts to a close-up of the man in ivory robes calmly turning a page, the blade a finger's width from his skin. He (S1) says in a calm, low, amused young man's voice: <d>[Chinese] 刀拿稳些。</d> [Shot 3] At 00:09.000, the camera cuts to a close-up of the woman in dark red robes, her eyes narrowing, her hand trembling very slightly. [Shot 4] At 00:12.000, the camera cuts to a close two-shot as he finally looks up at her with a slight smile and pushes the blade aside with one fingertip. He (S1) says: <d>[Chinese] 舍不得？</d>\n\noverall_soundscape: A candle flame, a page turning, a faint ring of steel, one sharp breath.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ }
+]

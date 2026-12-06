@@ -1,0 +1,221 @@
+{
+ "base": "montage",
+ "size": [
+  720,
+  1280
+ ],
+ "fps": 30,
+ "song": {
+  "beats": [
+   0.093,
+   0.511,
+   0.952,
+   1.37,
+   1.834,
+   2.276,
+   2.717,
+   3.158,
+   3.599,
+   4.017,
+   4.505,
+   4.946,
+   5.387,
+   5.828,
+   6.269,
+   6.711,
+   7.129,
+   7.593,
+   8.011,
+   8.475,
+   8.916,
+   9.381,
+   9.822,
+   10.263,
+   10.704,
+   11.122,
+   11.587,
+   12.028,
+   12.469,
+   12.91,
+   13.351,
+   13.793,
+   14.234,
+   14.675,
+   15.093,
+   15.534,
+   15.999,
+   16.44,
+   16.881,
+   17.322,
+   17.763,
+   18.204,
+   18.646,
+   19.087,
+   19.528,
+   19.969,
+   20.41,
+   20.852,
+   21.293,
+   21.734,
+   22.175,
+   22.57,
+   23.034
+  ],
+  "duration": 24.0
+ },
+ "end_t": 24.0,
+ "segments": [
+  {
+   "clip": "S01_v2_kling4.mp4",
+   "land_t": 0.0,
+   "pieces": [
+    [
+     0.2,
+     3.799,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "note": "she hears them; slow push"
+  },
+  {
+   "clip": "S02_v1_kling4.mp4",
+   "land": 8,
+   "pieces": [
+    [
+     0.0,
+     1.788,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "note": "the hunters draw; push"
+  },
+  {
+   "clip": "S03_v1_kling4.mp4",
+   "land": 12,
+   "pieces": [
+    [
+     1.8,
+     4.006,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "repair": "identity_change: she doubles while rising (1.0 to 1.7 s); start at 1.8",
+   "note": "she rises behind him"
+  },
+  {
+   "clip": "S04_v1_kling4.mp4",
+   "land": 17,
+   "pieces": [
+    [
+     0.5,
+     4.029,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "note": "she runs and becomes the fox; cut on her first stride"
+  },
+  {
+   "clip": "S05_v2_kling4.mp4",
+   "land": 25,
+   "pieces": [
+    [
+     0.0,
+     0.906,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "repair": "dead_stretch: the bow hangs after the arrow leaves; first 0.9 s only",
+   "note": "the bow fires"
+  },
+  {
+   "clip": "S06_v3_kling4.mp4",
+   "land": 27,
+   "pieces": [
+    [
+     1.0,
+     2.2,
+     1.0
+    ],
+    [
+     2.2,
+     3.285,
+     0.75
+    ]
+   ],
+   "fit": "last_piece",
+   "repair": "dead_stretch: still before the leap and after the tails spin",
+   "note": "the fox leaps; slows before the hit"
+  },
+  {
+   "clip": "S07_v1_kling4.mp4",
+   "land": 33,
+   "pieces": [
+    [
+     1.29,
+     2.614,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "punch": {
+    "at": 0.418,
+    "amount": 0.1,
+    "tau": 0.25
+   },
+   "note": "the arrow strikes on the loud entrance; zoom-blur burst on the hit"
+  },
+  {
+   "clip": "S08_v1_kling4.mp4",
+   "land": 36,
+   "pieces": [
+    [
+     0.95,
+     3.155,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "note": "he lunges and catches her; ends on S09's first frame (chain)"
+  },
+  {
+   "clip": "S09_v1_kling4.mp4",
+   "land": 41,
+   "pieces": [
+    [
+     0.0,
+     1.2,
+     1.0
+    ],
+    [
+     1.2,
+     4.6,
+     1.4
+    ],
+    [
+     4.6,
+     6.767,
+     1.0
+    ]
+   ],
+   "fit": "last_piece",
+   "note": "mist; she turns back, opens her eyes; the film ends on her face (round 2: the aerial dropped)"
+  }
+ ],
+ "grade": {
+  "contrast": 1.0,
+  "saturation": 1.0
+ }
+}

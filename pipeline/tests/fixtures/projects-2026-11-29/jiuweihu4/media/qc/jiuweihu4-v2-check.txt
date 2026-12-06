@@ -1,0 +1,12 @@
+jiuweihu4-v2.mp4 for TikTok
+  PASS duration        43.90s  (max 600s; project target 85s)
+  WARN length vs plan  43.9s vs 85s  (more than 15% off the project's target_seconds)
+  PASS aspect          9:16  (expected 9:16/1:1)
+  PASS resolution      1080x1920  (short side >= 1080)
+  PASS fps             30.0  (<= 60)
+  PASS video codec     h264  (h264/hevc)
+  PASS pixel format    yuv420p  (yuv420p plays everywhere)
+  INFO sound           no audio track  (edit.yaml says the sound is added at posting; pick it in the app)
+  INFO black           43.73s to 43.87s  (the planned fade to black at the end)
+  9 checks, 0 failed, 1 warnings
+  look: /sessions/rcw-01buvwxpdyb3k8j8j3xrh19a/mnt/lolitagc/pipeline/projects/jiuweihu4/media/qc/jiuweihu4-v2-safe-tiktok.jpg  (red = covered by TikTok's UI; nothing readable or important goes there)

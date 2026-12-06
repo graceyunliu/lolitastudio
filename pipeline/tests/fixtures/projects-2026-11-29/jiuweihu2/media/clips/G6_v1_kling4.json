@@ -1,0 +1,28 @@
+{
+ "shot": "G6",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "d259276d55da4f29a1d83984ea0114dc",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S08_start_b.png",
+ "end": "S09_end_a.png",
+ "prompt": "2-shot sequence, 6 seconds, one continuous scene in one place. Keep every person, costume, prop, the light and the weather exactly as in the first frame; no one appears who is not already visible in the first frame.\nShot 1 (0.0-3.0 s), CU, 50mm, at water level: mid-drink, soft light and silver mist begin to rise from the water around her. Mood: 仙侠灵气的感觉.\nShot 2 (3.0-6.0 s), cut to MS, 50mm, low: a veil of mist and light swirls around her and settles, and the fox at the water is now a young woman kneeling in the same pose.\nStylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic.\nEffect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white.\nSound effects: water lapping, a faint shimmering chime as the light rises; a soft whoosh of swirling mist, a faint airy shimmer. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 6,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.857,
+ "sig": "|G6|kling4|atlas|S08_start_b.png|S09_end_a.png|6|720p|1|7ed09fb73e",
+ "submitted": "2026-11-23T17:37:29",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "2-shot sequence, 6 seconds, one continuous scene in one place. Keep every person, costume, prop, the light and the weather exactly as in the first frame; no one appears who is not already visible in the first frame.\nShot 1 (0.0-3.0 s), CU, 50mm, at water level: mid-drink, soft light and silver mist begin to rise from the water around her. Mood: 仙侠灵气的感觉.\nShot 2 (3.0-6.0 s), cut to MS, 50mm, low: a veil of mist and light swirls around her and settles, and the fox at the water is now a young woman kneeling in the same pose.\nStylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic.\nEffect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white.\nSound effects: water lapping, a faint shimmering chime as the light rises; a soft whoosh of swirling mist, a faint airy shimmer. No background music, no score, no instruments: only the sounds of what is on screen.",
+  "duration": 6,
+  "resolution": "720p"
+ },
+ "file": "G6_v1_kling4.mp4",
+ "last_frame": "G6_v1_kling4_last.png",
+ "finished": "2026-11-23T17:42:48"
+}

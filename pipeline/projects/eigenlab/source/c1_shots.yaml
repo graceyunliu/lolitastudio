@@ -1,0 +1,461 @@
+shots:
+- id: C01
+  sequence: C1
+  time:
+  - 0
+  - 9
+  beat: C01 [speech] 白猫说中文 (seed A)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a dry, unhurried middle-aged woman''s voice at low pitch (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.
+
+
+    overall_soundscape: Quiet dusk air, a faint wind, one distant bell after the line.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: speech. Seed 101, 10s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C02
+  sequence: C1
+  time:
+  - 0
+  - 9
+  beat: C02 [speech] 白猫说中文 (seed B)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a dry, unhurried middle-aged woman''s voice at low pitch (S1), says: <d>[Chinese] 今天又没人给我请安。</d> After the line it blinks slowly and looks away; its tail flicks once.
+
+
+    overall_soundscape: Quiet dusk air, a faint wind, one distant bell after the line.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: speech. Seed 202, 10s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C03
+  sequence: C1
+  time:
+  - 0
+  - 9
+  beat: C03 [speech] White cat speaks English
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium close-up of a small white cat with amber eyes sitting on a red palace wall at dusk, facing the camera. The cat, with a dry, unhurried middle-aged woman''s voice at low pitch (S1), says: <d>[English] Nobody has come to greet me today.</d> After the line it blinks slowly and looks away; its tail flicks once.
+
+
+    overall_soundscape: Quiet dusk air, a faint wind, one distant bell after the line.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: speech. Seed 101, 10s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C04
+  sequence: C1
+  time:
+  - 0
+  - 14
+  beat: C04 [speech] 茶师 双语两镜头
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. Warm lamplight. Medium shot of an old tea master with a grey beard (S1) pouring tea into a small cup. He says in a calm, low voice: <d>[Chinese] 欲速则不达。</d> [Shot 2] At 00:07.000, the camera cuts to a close-up of the cup overflowing onto the wooden tray. He (S1) says: <d>[English] More haste, less speed.</d>
+
+
+    overall_soundscape: Tea pouring, a soft room tone, the trickle of tea spilling onto wood.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: speech. Seed 101, 15s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C05
+  sequence: C1
+  time:
+  - 0
+  - 11
+  beat: C05 [speech] 旁白念诗 (画外音)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A slow truck right along a misty river at dawn; a lone fisherman in a straw cape sits in a small boat, his mouth closed, not speaking. A calm elderly man''s voice (S1) says in an off-screen voiceover: <d>[Chinese] 孤舟蓑笠翁，独钓寒江雪。</d>
+
+
+    overall_soundscape: Soft falling snow, water lapping against the boat.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: speech. Seed 101, 12s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C06
+  sequence: C1
+  time:
+  - 0
+  - 9
+  beat: C06 [speech] 真人古装 对镜头说话
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Cinematic, photorealistic. A static medium close-up of a young woman in a pale blue Song dynasty dress standing in a courtyard under a plum tree, looking into the camera. She (S1), with a bright, warm young woman''s voice, says: <d>[Chinese] 你来得正好，梅花刚开。</d> She smiles and a petal falls past her shoulder.
+
+
+    overall_soundscape: A light breeze through branches, a sparrow, quiet courtyard air.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: speech. Seed 101, 10s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C07
+  sequence: C1
+  time:
+  - 0
+  - 6
+  beat: C07 [sound] 磨墨 (macro, sound first)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Cinematic, photorealistic macro. A static extreme close-up of a hand slowly grinding a black ink stick in circles on a wet inkstone; glossy black ink pools and ripples.
+
+
+    overall_soundscape: Close, crisp, dry-wet grinding of the ink stick on stone in a slow steady rhythm, tiny water sounds, a silent room.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: sound. Seed 101, 7s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C08
+  sequence: C1
+  time:
+  - 0
+  - 6
+  beat: C08 [sound] 雨打芭蕉
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static close-up of broad banana leaves outside a round lattice window as heavy raindrops strike them and roll off.
+
+
+    overall_soundscape: Fat raindrops drumming on broad leaves, steady rain behind, water dripping from the eaves, no thunder.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: sound. Seed 101, 7s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C09
+  sequence: C1
+  time:
+  - 0
+  - 6
+  beat: C09 [sound] 算盘
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Cinematic, photorealistic. A static close-up of an old wooden abacus on a shop counter; a merchant''s fingers flick the beads quickly, row by row.
+
+
+    overall_soundscape: Sharp wooden clicks of abacus beads in quick bursts, a quiet shop interior.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: sound. Seed 101, 7s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C10
+  sequence: C1
+  time:
+  - 0
+  - 6
+  beat: C10 [sound] 切玻璃柿子 (impossible ASMR)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Cinematic, photorealistic macro. A static close-up of a knife slowly slicing through a persimmon made of translucent orange glass on a dark wooden board; the glass parts cleanly and the two halves rock apart.
+
+
+    overall_soundscape: A crisp glassy crunch as the knife cuts, a bright ring, the halves clinking on wood, a silent studio.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: sound. Seed 101, 7s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C11
+  sequence: C1
+  time:
+  - 0
+  - 9
+  beat: C11 [sound] 古琴 (music as diegetic sound)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium shot of a scholar''s hands plucking a guqin on a low table by an open window, bamboo outside.
+
+
+    overall_soundscape: A solo guqin played slowly, each plucked note ringing and fading, faint wind in bamboo.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: sound. Seed 101, 10s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C12
+  sequence: C1
+  time:
+  - 0
+  - 14
+  beat: C12 [multishot] 白猫三镜头小故事 (seed A)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A wide shot of a snowy palace courtyard at dusk; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck walks across the snow toward a lit window. [Shot 2] At 00:05.000, the camera cuts to a medium shot of the same white cat with the red cord and brass bell jumping onto the windowsill and looking in. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same white cat with the red cord and brass bell curled asleep beside a lamp inside, its side rising and falling.
+
+
+    overall_soundscape: Wind and soft snow, the small bell jingling as the cat moves, then a quiet warm room and slow breathing.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: multishot. Seed 101, 15s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C13
+  sequence: C1
+  time:
+  - 0
+  - 14
+  beat: C13 [multishot] 白猫三镜头小故事 (seed B)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A wide shot of a snowy palace courtyard at dusk; a small white cat with amber eyes and a thin red cord with a tiny brass bell around its neck walks across the snow toward a lit window. [Shot 2] At 00:05.000, the camera cuts to a medium shot of the same white cat with the red cord and brass bell jumping onto the windowsill and looking in. [Shot 3] At 00:10.000, the camera cuts to a close-up of the same white cat with the red cord and brass bell curled asleep beside a lamp inside, its side rising and falling.
+
+
+    overall_soundscape: Wind and soft snow, the small bell jingling as the cat moves, then a quiet warm room and slow breathing.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: multishot. Seed 202, 15s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C14
+  sequence: C1
+  time:
+  - 0
+  - 9
+  beat: C14 [text] 山羊拜年 说姓氏+卷轴写字
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static medium shot of a small white goat with a red ribbon standing beside a hanging red scroll with the gold characters "刘府新春大吉" written on it; red lanterns glow behind. The goat, with a cheerful child''s voice (S1), says: <d>[Chinese] 刘府，新春大吉！</d> It bows its head once.
+
+
+    overall_soundscape: Distant firecrackers, a soft festive murmur.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: text. Seed 101, 10s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C15
+  sequence: C1
+  time:
+  - 0
+  - 6
+  beat: C15 [text] English on-screen text
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated papercraft style, layered cut paper with soft shadows. A static shot of a red paper lantern swinging gently; below it a paper banner with the words "HAPPY NEW YEAR" in gold letters.
+
+
+    overall_soundscape: A light breeze, paper rustling.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: text. Seed 101, 7s, 1:1. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C16
+  sequence: C1
+  time:
+  - 0
+  - 9
+  beat: C16 [style] 剪纸 papercraft 元宵夜市
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated papercraft style, layered cut paper with soft shadows, red and gold palette. A slow truck right past a paper night market: a paper lantern stall, a paper candied-fruit seller, a paper bridge, tiny paper figures walking.
+
+
+    overall_soundscape: Festive crowd murmur, a vendor''s wooden clapper, lanterns creaking.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: style. Seed 101, 10s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C17
+  sequence: C1
+  time:
+  - 0
+  - 9
+  beat: C17 [style] 3D 动画 小狐狸
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 3D-animated, soft stylized CG with warm rim light. A medium tracking shot of a small white fox trotting along a mossy stone path in a bamboo forest, ears twitching; it stops and looks back at the camera.
+
+
+    overall_soundscape: Soft paw steps on stone, bamboo leaves rustling, a bird call.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: style. Seed 101, 10s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C18
+  sequence: C1
+  time:
+  - 0
+  - 6
+  beat: C18 [style] 产品广告 茶饼 (product shot)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Cinematic, photorealistic product shot. A slow arc shot around a round pressed tea cake wrapped in white paper on a dark stone slab; steam drifts from a small cup beside it; soft side light.
+
+
+    overall_soundscape: A quiet room, a soft pour of tea, a cup set down.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: style. Seed 101, 7s, 1:1. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C19
+  sequence: C1
+  time:
+  - 0
+  - 11
+  beat: C19 [genre] 古人 vlog (comedy, handheld)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] Cinematic, photorealistic, handheld selfie-style vlog framing. A Tang dynasty court lady in a red and gold dress holds the camera at arm''s length while walking through a busy market. She (S1), with a lively, fast young woman''s voice, says: <d>[English] Okay so, day three at the palace, and somebody stole my lychees.</d> She rolls her eyes and keeps walking.
+
+
+    overall_soundscape: Busy market chatter, footsteps, a vendor calling in the distance.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: genre. Seed 101, 12s, 9:16. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+- id: C20
+  sequence: C1
+  time:
+  - 0
+  - 6
+  beat: C20 [loop] 年画风 山羊 循环底图 (1:1 loop)
+  tier: C
+  model: eigen_h3
+  camera: ''
+  motion_prompt: 'integrated_multimodal_description: [Shot 1] 2D-animated, hand-painted watercolor with soft washes and gentle ink lines. A static shot of a small white goat sleeping beside a red lantern under a plum branch as snow falls slowly; only the snow, the lantern tassel and the goat''s breathing move.
+
+
+    overall_soundscape: Soft snowfall, a faint wind.
+
+
+    non_diegetic_music: N/A'
+  start_frame: none (text-to-video)
+  end_frame: none
+  status: planned
+  review_note: 'Advisory board census batch 1 (sound on). Category: loop. Seed 101, 7s, 1:1. LISTEN with sound: is the speech correct and natural, is the sound crisp, is there background music? Sent exactly as written.'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []

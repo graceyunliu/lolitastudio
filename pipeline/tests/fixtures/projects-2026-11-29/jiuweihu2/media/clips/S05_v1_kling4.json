@@ -1,0 +1,28 @@
+{
+ "shot": "S05",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "49fa44527fee44a7987b55265728df2d",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S05_start_b.png",
+ "end": "S05_start_a.png",
+ "prompt": "the pair step out onto the riverbank as mist drifts over the water. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Effect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white. Sound effects: river flowing over stones, distant birds, soft wind. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 4,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.571,
+ "sig": "|S05|kling4|atlas|S05_start_b.png|S05_start_a.png|4|720p|1|5d3380b399",
+ "submitted": "2026-11-23T19:12:42",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "the pair step out onto the riverbank as mist drifts over the water. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Effect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white. Sound effects: river flowing over stones, distant birds, soft wind. No background music, no score, no instruments: only the sounds of what is on screen.",
+  "duration": 4,
+  "resolution": "720p"
+ },
+ "file": "S05_v1_kling4.mp4",
+ "last_frame": "S05_v1_kling4_last.png",
+ "finished": "2026-11-24T00:15:19"
+}

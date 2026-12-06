@@ -1,0 +1,23 @@
+Layout reference (open this file, do not ask me to attach it):
+/Users/graceliu/lolitagc/pipeline/projects/baojun/structure/previs/S12_layout.png
+
+It is a grey 3D blockout. Use it ONLY as a layout and camera reference. Keep exactly: the camera position, the low eye-level height, the wide 24mm lens, the vertical 9:16 frame, the horizon height, and where every element sits and how big it is. Replace every flat blocky shape with a real, photographic place.
+
+Scene: the mouth of a desert canyon at night, the last shot of a short film.
+- Left and right edges: towering ochre sandstone cliffs carved with Dunhuang-style cave shrines. Faded, half-flaked murals of flying apsaras with lapis blue and malachite green ribbons. Dark arched cave niches at the base. The cliffs fall into shadow; only their edges catch the moonlight.
+- Center: a fresh glowing crack splits the sand from the bottom of the frame straight toward the horizon, molten amber light inside it, embers rising out of it in a thin column into the sky.
+- Horizon: the canyon opens onto a vast desert plain below. Along the horizon, the black silhouettes of a long-dead walled city: broken towers, collapsed gates, a ruined stupa.
+- An enormous full moon sits dead center, just above the ruins, with a cold halo. Deep blue starry sky.
+- Two small figures stand on either side of the crack, about 30 meters from camera, facing each other, swords drawn and held low:
+  Left: a woman warrior, tall, lean athletic build, long dark hair streaming, flowing crimson and dark violet layered robes and a long sash whipped by the wind.
+  Right: a swordsman with long loose black hair, worn grey-green scholar's robes moving in the wind, sword held low.
+  Both are small in frame, mostly silhouettes, rim-lit by the moon behind them.
+Light: low-key. Cold blue moonlight from behind, warm amber from the crack lighting the sand between them. Fine sand blowing across the ground.
+Style: photorealistic cinematic film still, shot on 35mm film, anamorphic feel, fine grain, deep shadows. Not CGI, not a video game render, not an illustration. No text, no watermark, no extra people.
+
+Save the result as (same folder rules as always, do not create new folders):
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/S12_start.png
+
+---
+If the result copies the blocky shapes, follow up with:
+Too close to the blockout's shapes. Keep only the positions, sizes and camera; make every surface real. Save as S12_start_b.png in the same inbox folder.

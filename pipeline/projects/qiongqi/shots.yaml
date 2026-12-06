@@ -1,0 +1,1082 @@
+# Shot ledger for QIONGQI. Brought in 2026-11-15 from Ivy Yu's shot list (source/shotlist.docx), as written:
+# framing, camera, subject_action, lines, sfx and notes are her words. intent = her stated directorial intent (intent_by: director); empty where she gives none.
+# Added by Claude: time (middle of her estimated durations, running), tier, model, risk_tags, status, sequence, set (reference id).
+shots:
+- id: S01
+  sequence: seq-01
+  time: [0.0, 1.5]
+  beat: "the impact"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Extreme Close-Up (ECU)"
+  composition: ''
+  camera: "Fast, direct impact framing"
+  subject_action: "A man's fist SLAMS into Ivy's face. We enter the scene mid-violence, without showing who throws the punch."
+  lines: []
+  sfx: "A sharp, heavy impact against distant carnival jazz."
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["contact_pose"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+- id: S02
+  sequence: seq-01
+  time: [1.5, 4.5]
+  beat: "against the wall"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Close-Up (MCU), allowing room for the physical impact"
+  composition: ''
+  camera: "Handheld, following the movement"
+  subject_action: "Ivy crashes against a brick wall. Blood trickles from the corner of her mouth. She slowly lifts her head, her visible eye burning with defiance."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Coverage priority: Capture the impact, blood, and Ivy's defiant expression clearly."
+- id: S02b
+  sequence: seq-01
+  time: [4.5, 6.5]
+  beat: "the girl escapes"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Point-of-View Shot (POV) / Wide Shot (WS)"
+  composition: ''
+  camera: "Low angle from Ivy's position against the wall, slightly handheld"
+  subject_action: "From Ivy's POV, two men loom in the foreground, partially obstructing her view down the narrow alley. In the distance, a frightened young woman runs desperately toward the brightly lit street, disappearing into the lively carnival crowd. The warm glow of the street contrasts with the dark, neon-soaked alley where Ivy remains trapped."
+  lines: []
+  sfx: "Distant carnival jazz and crowd noise grow briefly more prominent as the girl reaches the street."
+  emotion: {}
+  intent: "Establish the girl Ivy has just protected and visually reinforce the contrast between her escape to safety and Ivy's entrapment."
+  intent_by: director
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["crowd"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Visual direction: Keep the two men as dark, slightly out-of-focus foreground silhouettes, framing the fleeing girl in the distance. The girl's escape should be immediately readable without drawing attention away from Ivy's vulnerable position. | Directorial intent: Establish the girl Ivy has just protected and visually reinforce the contrast between her escape to safety and Ivy's entrapment."
+- id: S03
+  sequence: seq-01
+  time: [6.5, 9.5]
+  beat: "overhead master / first reveal"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Extreme High Angle / Overhead Extreme Wide Shot (EWS)"
+  composition: ''
+  camera: "Static or extremely subtle push-in"
+  subject_action: "An overhead view reveals the narrow neon-lit alley. Ivy is down against one side of the brick wall, surrounded by three men. Their positions establish that she has no clear escape route."
+  lines: ["Man #1 (O.S.): That girl was ours..."]
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: "The camera moves very slowly and steadily forward and slightly down, a gentle push-in as if someone were watching from a rooftop. Keep the buildings, balconies and lighting exactly as in the first frame. First second: the blond man in the red plaid shirt turns his head and smirks at the bald man in the center, and the man in the black beanie gives a slow, mocking shake of his head. The bald man stays planted, looking down at the woman seated against the left wall. Next second and a half: she braces one hand on the pavement and tries to push herself up off the wall, her arm gives out and she slides back down. The blond man leans forward, spits on the ground near her and straightens up. Last beat: the beanie man's shoulders shake with silent laughter, and the bald man tilts his head down toward her. Everyone ends close to where they started, with the woman seated against the wall. Natural body movement, no teleporting, no camera shake, no text."   # edited in Studio 2026-11-25
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["dialogue"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Visual reference: High-angle cyberpunk alley with strong purple and magenta reflections on wet pavement."
+- id: S04
+  sequence: seq-01
+  time: [9.5, 12.0]
+  beat: "man #1"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Shot (MS), slightly low angle"
+  composition: ''
+  camera: "Subtle push-in"
+  subject_action: "Man #1 stands over Ivy, finishing his accusation with contempt."
+  lines: ["Man #1: ...You just had to play hero."]
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["dialogue"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+- id: S05
+  sequence: seq-01
+  time: [12.0, 14.5]
+  beat: "man #2"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Shot (MS)"
+  composition: ''
+  camera: "Static or slight forward movement"
+  subject_action: "Man #2 looks down at Ivy with a threatening smile."
+  lines: ["Man #2: Guess you'll have to take her place."]
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["dialogue"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+- id: S06
+  sequence: seq-01
+  time: [14.5, 16.0]
+  beat: "the reaction"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Two-Shot"
+  composition: ''
+  camera: "Static"
+  subject_action: "The other two men exchange leering looks and laugh, clearly enjoying Ivy's predicament."
+  lines: []
+  sfx: "Their laughter briefly cuts through the carnival jazz."
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+- id: S07
+  sequence: seq-01
+  time: [16.0, 18.5]
+  beat: "ivy's defiance"
+  tier: C
+  model: kling4
+  set: alleyway
+  framing: "Close-Up (CU)"
+  composition: ''
+  camera: "Static, intimate"
+  subject_action: "Ivy wipes the blood from the corner of her mouth with her thumb. She looks up at the men, unimpressed despite her injuries."
+  lines: ["Ivy: You guys really need a hobby."]
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["dialogue"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+- id: S08
+  sequence: seq-01
+  time: [18.5, 20.5]
+  beat: "grabbed by the hair"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Close-Up (MCU) on Ivy"
+  composition: ''
+  camera: "Handheld, reacting to the sudden movement"
+  subject_action: "Man #1 (bald) grabs Ivy by the hair, yanks her head up, then shoves her down so she lands face down, head toward the south end, his hand pinning her head. Ivy struggles against his grip."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: "Handheld medium close-up on the young woman with purple hair and a black eyepatch, seated on the ground against the brick wall, blood at the corner of her lip. The camera looks at the wall. The bright back of the alley, with the neon lights, is to the RIGHT of the frame. The dark far end of the alley is to the LEFT of the frame. First second: a bald man with a short beard and a small scar over one eyebrow, in a brown distressed leather jacket over a black hoodie, steps in from the right edge of frame. He grabs a fistful of her hair at the crown and yanks her head up and back hard. Her torso lifts off the wall, she cries out, both hands grab at his wrist. Next second: he swings his arm down and shoves her head forward and down, toward the LEFT of the frame. Her body is thrown off the wall and topples to the left, her hands slap flat onto the wet pavement, and she goes down on her stomach. Last second: she lies face down with her head pointing to the LEFT of the frame, toward the dark end of the alley. Her cheek is on the wet stone and her face is turned toward the camera, her eye wide and her lip bloody. One arm is stretched out along the ground to the left. His hand, with taped knuckles, presses flat on the top of her head, pinning her. The camera follows her fall and drops to floor level, ending low on the pavement in front of her face. Natural weight and momentum, her hair moves with the pull, no teleporting, no cuts, no text. Neon pink and blue reflections in the puddles. Sound is only what happens on screen: grunts, her cry and the slap of her body on wet stone."   # edited 2026-11-25 head south, bald man
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["contact_pose"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Blocking: Man #3 controls Ivy from behind or slightly to her side, leaving her hands close enough to the ground for the subsequent action."
+- id: S09
+  sequence: seq-01
+  time: [20.5, 22.5]
+  beat: "overhead master / the approach"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Extreme High Angle / Overhead EWS"
+  composition: ''
+  camera: "Same setup and composition as Shot 03"
+  subject_action: "Return to the overhead master. Man #3 holds Ivy down while Man #1 slowly approaches her. Man #2 remains nearby, blocking any easy escape."
+  lines: []
+  sfx: ""
+  emotion: {}
+  intent: "The repeated overhead composition makes the approaching threat visible through blocking rather than dialogue."
+  intent_by: director
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Directorial intent: The repeated overhead composition makes the approaching threat visible through blocking rather than dialogue."
+- id: S10
+  sequence: seq-01
+  time: [22.5, 24.5]
+  beat: "the belt"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Shot (MS) on Man #1"
+  composition: ''
+  camera: "Slow, controlled push-in"
+  subject_action: "Man #1 approaches with a sinister grin and begins unbuckling his belt."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Direction: Keep the action brief and suggestive. The threat should register without prolonged or explicit imagery."
+- id: S11
+  sequence: seq-01
+  time: [24.5, 27.0]
+  beat: "ivy panics"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Close-Up (MCU)"
+  composition: ''
+  camera: "Handheld, slightly unstable"
+  subject_action: "Ivy's defiance gives way to genuine fear. She struggles against Man #3's grip, trying to pull free. One hand begins searching desperately along the pavement, unnoticed by the men."
+  lines: ["Ivy: Let me go!"]
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["dialogue"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+- id: S12
+  sequence: seq-01
+  time: [27.0, 28.5]
+  beat: "the metal shard"
+  tier: C
+  model: kling4
+  set: alleyway
+  framing: "Extreme Close-Up / Insert"
+  composition: ''
+  camera: "Ground-level, static"
+  subject_action: "Ivy's fingers scrape across the wet pavement until they find a jagged piece of rusted metal. She closes her hand around it."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["recurring_prop"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Continuity: Establish which hand retrieves the shard and maintain the same hand for the subsequent palm-cutting shot."
+- id: S13
+  sequence: seq-01
+  time: [28.5, 31.0]
+  beat: "man #3 mocks her"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Shot (MS)"
+  composition: ''
+  camera: "Static or slight pullback"
+  subject_action: "Man #3 notices the metal shard in Ivy's hand. He releases her hair, shoves her away, and rises to his feet, laughing at her pathetic attempt to defend herself."
+  lines: ["Man #3 (laughing): You think that's gonna scare us?"]
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["dialogue", "contact_pose", "recurring_prop"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+- id: S14
+  sequence: seq-01
+  time: [31.0, 33.5]
+  beat: "it's not for you"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Close-Up (CU) on Ivy"
+  composition: ''
+  camera: "Static, allowing the performance to carry the moment"
+  subject_action: "Ivy looks up at the men. Her fear gives way to a faint, almost knowing smile. She holds the shard just out of frame."
+  lines: ["Ivy: It's not for you."]
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["dialogue", "recurring_prop"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+- id: S15
+  sequence: seq-01
+  time: [33.5, 35.0]
+  beat: "the cut"
+  tier: C
+  model: kling4
+  set: alleyway
+  framing: "Extreme Close-Up (ECU) / Insert"
+  composition: ''
+  camera: "Locked-off or minimal movement"
+  subject_action: "Without hesitation, Ivy draws the jagged metal shard across her palm, opening a cut. Blood begins to gather in her hand."
+  lines: []
+  sfx: "The scraping of metal against skin, beneath the distant carnival jazz."
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["recurring_prop"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+- id: S16
+  sequence: seq-02
+  time: [35.0, 37.0]
+  beat: "the blood drop"
+  tier: C
+  model: kling4
+  set: alleyway
+  framing: "Macro / Extreme Close-Up"
+  composition: ''
+  camera: "Locked-off, close to the pavement"
+  subject_action: "A single drop of blood falls into a shallow puddle. The instant it makes contact, the carnival jazz cuts off completely. Concentric ripples spread across the water, disturbing the neon reflections."
+  lines: []
+  sfx: "An abrupt transition from lively carnival jazz to unnatural silence."
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["slow_speed"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Visual note: slow motion. Keep the supernatural effect subtle. No glowing symbols or energy explosions. The sudden absence of sound is the first indication that something impossible has happened."
+- id: S17
+  sequence: seq-02
+  time: [37.0, 40.0]
+  beat: "the darkness closes in"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Wide Shot (WS), showing all three men"
+  composition: ''
+  camera: "Static, with a subtle push-in"
+  subject_action: "The three men stand in the alley as the neon glow from the street begins to dim. Darkness seems to creep inward from the far end of the alley, gradually enclosing them. They exchange uncertain looks, their earlier confidence giving way to confusion and unease."
+  lines: ["Man #2: What's going on?"]
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["dialogue"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Lighting: The practical neon remains visible, but its illumination weakens. The environment should feel as though the darkness itself is becoming heavier."
+- id: S18
+  sequence: seq-02
+  time: [40.0, 43.0]
+  beat: "ivy rises"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Profile Shot"
+  composition: ''
+  camera: "Static or subtle lateral movement"
+  subject_action: "Ivy slowly struggles to her feet, unsteady from the beating. Her wounded hand hangs at her side. A deep, guttural growl reverberates through the alley. Ivy barely reacts. Behind her, the darkness begins to stir."
+  lines: []
+  sfx: ""
+  emotion: {}
+  intent: "Contrast Ivy's physical fragility with her unsettling calm. The sound of the creature should suggest enormous scale before it becomes visible."
+  intent_by: director
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Directorial intent: Contrast Ivy's physical fragility with her unsettling calm. The sound of the creature should suggest enormous scale before it becomes visible."
+- id: S19
+  sequence: seq-02
+  time: [43.0, 46.0]
+  beat: "the men look up"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Group Shot / Three-Shot"
+  composition: ''
+  camera: "Slight low angle, subtle push-in"
+  subject_action: "The three men stare past Ivy toward something emerging behind her. Their gazes gradually travel upward, higher and higher, as though following an enormous creature rising to its full height. Confusion turns into terror. They instinctively step backward."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Performance: Their reactions must communicate the creature's scale before the audience sees it."
+- id: S20
+  sequence: seq-02
+  time: [46.0, 48.0]
+  beat: "pure terror"
+  tier: C
+  model: kling4
+  set: alleyway
+  framing: "Tight Close-Up (CU) on Man #3"
+  composition: ''
+  camera: "Slow push-in"
+  subject_action: "Man #3 stares upward, frozen in absolute terror. His mouth trembles as he struggles to speak."
+  lines: ["Man #3: What... the... fuck...?"]
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["dialogue"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+- id: S21
+  sequence: seq-02
+  time: [48.0, 52.0]
+  beat: "qiongqi's face reveal"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Close-Up (MCU) / Creature Hero Shot"
+  composition: ''
+  camera: "Slow, controlled reveal"
+  subject_action: "Dense, dark crimson mist rolls through the shadows. Two enormous light crimson eyes open within it. As the smoke slowly shifts, Qiongqi's face emerges from the darkness. Its tiger-like features, massive backward-curving horns, and pale grey-white fur gradually become visible. The creature breathing heavily. Wisps of smoke drift around its muzzle and horns."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "VFX direction: The mist should resemble thick, organic smoke with a subtle Chinese ink-wash quality. Avoid cosmic clouds, glowing particles, or science-fiction energy effects."
+- id: S22
+  sequence: seq-02
+  time: [52.0, 57.5]
+  beat: "the beast unleashed / money shot"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Full Shot / Wide Hero Composition"
+  composition: ''
+  camera: "Low-angle wide shot, with a subtle pullback to accommodate the creature's scale"
+  subject_action: "Ivy stands in the foreground, centered, small and battered. Behind her, Qiongqi emerges from the darkness, towering over her slender figure. The beast steps forward, revealing its immense body and massive wings. With a thunderous roar, it spreads its wings to their full span. The force of the movement sends a powerful gust through the alley. Thick smoke tears apart and rolls outward, loose trash scatters across the wet pavement, and nearby garbage bins topple or slide from the impact. For one overwhelming moment, the tiny human figure and the colossal ancient beast occupy the same frame."
+  lines: []
+  sfx: "A thunderous roar, rushing air, rattling metal, and debris scraping across the pavement. The carnival jazz remains absent."
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["over_5s", "far_pullback"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Directorial priority: This is the sequence's primary money shot. The composition must emphasize the extreme contrast between Ivy's fragile silhouette and Qiongqi's overwhelming size and presence. | VFX priority: Convincing creature scale, physical weight, wing movement, volumetric smoke displacement, and environmental interaction."
+- id: S23
+  sequence: seq-03
+  time: [57.5, 59.0]
+  beat: "panic"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Group Shot (Three-Shot)"
+  composition: ''
+  camera: "Handheld, abrupt backward movement"
+  subject_action: "The three men scream and stumble backward as Qiongqi's thunderous roar fills the alley. One of them turns to flee."
+  lines: []
+  sfx: "Their screams overlap with the fading roar."
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+- id: S24
+  sequence: seq-03
+  time: [59.0, 61.0]
+  beat: "the first victim"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Wide Shot / Whip Pan"
+  composition: ''
+  camera: "Fast whip pan following the fleeing man"
+  subject_action: "The first man sprints toward the end of the alley. Before he can escape, Qiongqi's enormous wing suddenly sweeps across the frame with terrifying speed. The massive wing becomes a moving curtain of darkness, its feathered silhouette swallowing the man completely. Smoke and air are violently displaced by its movement, briefly plunging the frame into near-total blackness. His scream is abruptly cut off."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["slow_speed"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Visual direction: The wing should feel like a sweeping stroke of black ink, with its feathered edges briefly visible against the neon-lit environment. No slow motion or visible physical impact. The disappearance should be sudden and shocking."
+- id: S25
+  sequence: seq-03
+  time: [61.0, 62.5]
+  beat: "the warning"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Close-Up (MCU) on Qiongqi"
+  composition: ''
+  camera: "Low angle, over the second man's shoulder / Approximate POV"
+  subject_action: "From over the second man's shoulder, Qiongqi turns toward him, baring its enormous fangs. Its muzzle curls into a menacing snarl, revealing rows of sharp teeth. A deep growl vibrates through the air."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+- id: S26
+  sequence: seq-03
+  time: [62.5, 63.5]
+  beat: "the claw"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Medium Close-Up / Approximate POV"
+  composition: ''
+  camera: "Low angle, maintaining the second man's eyeline"
+  subject_action: "Qiongqi suddenly lashes out with one massive claw, striking directly toward the camera."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Editing: Cut on the fastest point of the movement."
+- id: S27
+  sequence: seq-03
+  time: [63.5, 65.5]
+  beat: "the impact"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Side-Profile Wide Shot"
+  composition: ''
+  camera: "Locked-off, with a sharp impact shake"
+  subject_action: "The second man is violently hurled across the frame, traveling from one side of the alley to the other before slamming into a brick wall with tremendous force. Dust and loose mortar burst from the impact. The man collapses out of frame as his scream echoes through the narrow alley."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Visual direction: The static side-profile composition emphasizes the extraordinary force of the attack. The man's sudden movement across the frame should feel almost instantaneous, making Qiongqi's strength seem effortless. Focus on the environmental impact rather than bodily injury."
+- id: S28
+  sequence: seq-03
+  time: [65.5, 70.0]
+  beat: "the final plea"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Tight Frontal Close-Up (CU) transitioning into a Profile Medium Two-Shot"
+  composition: ''
+  camera: "Slow 60–90-degree orbit / Dolly arc around Man #3"
+  subject_action: "The third man stands frozen in terror, trembling uncontrollably. Tears stream down his face as he stares upward, barely able to breathe. The camera begins in a tight frontal close-up and slowly arcs around him toward his profile. As the composition gradually widens, Qiongqi's enormous head enters the frame, revealing the terrifying difference in scale between them. The beast slowly lowers its face until it is inches from the man, almost as though examining an insignificant creature. Its hot breath stirs his hair and clothing. The man trembles, struggling to speak. Before he can finish, Qiongqi's jaws suddenly snap forward."
+  lines: ["Man #3: Please—"]
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["dialogue", "contact_pose", "far_pullback"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Camera direction: The continuous orbit transforms an isolated close-up into a terrifying confrontation. Qiongqi should enter the composition naturally as the camera moves, allowing the audience to discover its proximity and overwhelming size. | Performance: Complete psychological collapse. This is the same man who was laughing at Ivy moments earlier. | Editing: Cut at the moment of contact, without showing the bite itself."
+- id: S29
+  sequence: seq-03
+  time: [70.0, 71.5]
+  beat: "the aftermath"
+  tier: C
+  model: kling4
+  set: alleyway
+  framing: "Static Close-Up / Brick Wall Insert"
+  composition: ''
+  camera: "Locked-off"
+  subject_action: "A sudden spray of blood strikes the wet brick wall. The man's scream ends instantly. A sickening crunch and the sound of crushing bone echo briefly through the alley. Then silence."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Visual direction: Keep the violence entirely off-screen. The abrupt sound and blood splatter should allow the audience to imagine something more terrible than what is shown."
+- id: S30
+  sequence: seq-03
+  time: [71.5, 75.0]
+  beat: "the alley falls silent"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Extreme High Angle / Overhead Extreme Wide Shot"
+  composition: ''
+  camera: "Same master composition established in Shots 03 and 09"
+  subject_action: "Return to the overhead view of the alley. The three men are gone. Only Ivy and Qiongqi remain, surrounded by scattered debris and drifting smoke. The beast slowly turns toward Ivy and begins approaching her. Ivy stands motionless, watching it. Cut to the intimate interaction between Ivy and Qiongqi."
+  lines: []
+  sfx: "Near-total silence, broken only by the creature's heavy breathing and faint environmental ambience."
+  emotion: {}
+  intent: "The repeated overhead composition completes the reversal of power. The same alley that once held three men surrounding a helpless girl now contains a colossal beast approaching her. The transition from explosive violence to stillness prepares the audience for the unexpected tenderness of their interaction."
+  intent_by: director
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Directorial intent: The repeated overhead composition completes the reversal of power. The same alley that once held three men surrounding a helpless girl now contains a colossal beast approaching her. The transition from explosive violence to stillness prepares the audience for the unexpected tenderness of their interaction."
+- id: S31
+  sequence: seq-04
+  time: [75.0, 76.5]
+  beat: "the approach"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Close-Up / Tracking Insert"
+  composition: ''
+  camera: "Low-angle tracking, moving alongside Qiongqi's paws"
+  subject_action: "Qiongqi's enormous paws move slowly across the wet pavement. Each heavy step sends subtle ripples through the puddles, its claws scraping lightly against the ground. Its deep, labored breathing fills the silence."
+  lines: []
+  sfx: "Heavy breathing, soft footfalls, and the faint movement of water."
+  emotion: {}
+  intent: "The creature's immense physical presence remains intimidating, but its movement has become noticeably slower and gentler."
+  intent_by: director
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Directorial intent: The creature's immense physical presence remains intimidating, but its movement has become noticeably slower and gentler."
+- id: S32
+  sequence: seq-04
+  time: [76.5, 80.0]
+  beat: "the first touch"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Profile Medium Two-Shot"
+  composition: ''
+  camera: "Static or very subtle push-in"
+  subject_action: "Ivy stands quietly as Qiongqi approaches her. The enormous beast slowly lowers its head until its forehead gently presses against hers. Ivy closes her eyes, accepting the touch. The terrifying creature that moments ago slaughtered three men now behaves with extraordinary tenderness toward this small, battered woman."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["contact_pose"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Performance: Ivy shows no fear. Her expression softens, revealing a vulnerability she has not allowed anyone else to see. | Visual direction: Emphasize the contrast in scale. Qiongqi's enormous head should dwarf Ivy without obscuring the intimacy of their connection."
+- id: S33
+  sequence: seq-04
+  time: [80.0, 82.0]
+  beat: "the affection"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Close-Up / Insert"
+  composition: ''
+  camera: "Static, intimate"
+  subject_action: "Ivy's hand gently reaches beneath Qiongqi's massive jaw, scratching its thick pale fur. The beast leans into her touch, releasing a deep, rumbling purr."
+  lines: []
+  sfx: "A low, resonant purr, almost like an enormous house cat."
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["contact_pose"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Visual direction: Capture the tactile interaction between Ivy's fingers and Qiongqi's fur. The creature's movement should feel instinctive and affectionate."
+- id: S34
+  sequence: seq-04
+  time: [82.0, 85.5]
+  beat: "i missed you too"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Close-Up (CU) on Ivy, beginning in partial profile"
+  composition: ''
+  camera: "Subtle push-in or locked-off"
+  subject_action: "Ivy gently nuzzles her forehead against Qiongqi's, lingering in the embrace. She slowly turns her face slightly toward the camera, her expression soft and vulnerable. For a fleeting moment, the loneliness beneath her tough exterior becomes visible. A quiet beat. The distant carnival jazz gradually returns, faint at first, then slowly growing clearer."
+  lines: ["Ivy: I know. I missed you too."]
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["dialogue", "contact_pose"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Performance: The line should feel private and deeply familiar, as though she is speaking to the only being in the world who truly understands her. Avoid excessive sentimentality."
+- id: S35
+  sequence: seq-04
+  time: [85.5, 88.0]
+  beat: "the world returns"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Full Shot / Wide Two-Shot"
+  composition: ''
+  camera: "Static or subtle pullback"
+  subject_action: "Ivy and Qiongqi remain together in the middle of the alley. The darkness surrounding them begins to recede. Warm light from the street gradually spills back into the alley, illuminating the wet pavement and surrounding brick walls. The distant carnival jazz grows louder. The ordinary world is returning."
+  lines: []
+  sfx: ""
+  emotion: {}
+  intent: "Their brief moment together feels suspended outside the ordinary world. As the lights and music return, the audience senses that their time together is ending."
+  intent_by: director
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Lighting: Transition gradually from the oppressive darkness of Qiongqi's arrival to the familiar purple, magenta, and warm streetlight tones established earlier. | Directorial intent: Their brief moment together feels suspended outside the ordinary world. As the lights and music return, the audience senses that their time together is ending."
+- id: S36
+  sequence: seq-04
+  time: [88.0, 91.0]
+  beat: "the goodbye"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Close-Up (CU) on Ivy, with Qiongqi partially in frame"
+  composition: ''
+  camera: "Static"
+  subject_action: "Ivy slowly lifts her head and looks at Qiongqi, a trace of sadness passing across her face. She gives the beast one last gentle stroke. A quiet beat. Qiongqi begins dissolving into drifting crimson embers. Its enormous form gradually disappears from beside her, leaving Ivy's hand suspended in empty air."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["contact_pose"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "VFX direction: The transformation should feel delicate and organic, like glowing embers carried away by a faint breeze. Avoid explosive particles or science-fiction disintegration effects. | Performance: Ivy is familiar with this goodbye, but that does not make it any less painful."
+- id: S37
+  sequence: seq-04
+  time: [91.0, 93.0]
+  beat: "alone again"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Wide Shot from the alley entrance"
+  composition: ''
+  camera: "Locked-off"
+  subject_action: "From the brightly lit entrance of the alley, Ivy stands alone beneath a streetlight. The enormous creature is gone. The surrounding space suddenly feels empty. Beyond the alley, the carnival continues, its music and distant laughter drifting into the darkness."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Composition: Ivy should appear small within the environment, surrounded by negative space. The contrast between the lively street and the deserted alley emphasizes her isolation."
+- id: S38
+  sequence: seq-04
+  time: [93.0, 95.5]
+  beat: "walking away"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Close-Up (CU) transitioning to Medium Close-Up (MCU)"
+  composition: ''
+  camera: "Subtle follow or slight pullback"
+  subject_action: "Ivy slowly lifts her head, gathering herself. She turns away from the street and begins limping deeper into the deserted alley, her body still aching from the beating."
+  lines: []
+  sfx: ""
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Performance: A quiet return to emotional self-protection. No tears or dramatic breakdown. She simply continues on her own."
+- id: S39
+  sequence: seq-05
+  time: [95.5, 101.0]
+  beat: "disappearing into the darkness / the watcher revealed"
+  tier: C
+  model: wan3
+  set: alleyway
+  framing: "Wide Shot transitioning into an Extreme High Angle / Bird's-Eye EWS, then an Over-the-Shoulder Wide Shot"
+  composition: ''
+  camera: "Continuous crane up and pullback, gradually transitioning into the mysterious man's over-the-shoulder perspective"
+  subject_action: "Ivy walks farther into the darkness, away from the warm lights and distant carnival. The camera slowly pulls back and rises above the alley, gradually returning to the familiar bird's-eye perspective established earlier. As the frame widens, Ivy becomes smaller and smaller, a solitary figure moving through the vast, neon-lit alley. The streetlights stretch her shadow into a long, lonely silhouette across the wet pavement. The camera continues pulling back, rising toward a nearby rooftop. Gradually, the shoulder and silhouette of a mysterious man enter the foreground, revealing that the elevated view of Ivy has been framed from his vantage point all along. Far below, Ivy continues walking into the darkness, unaware that she is being watched."
+  lines: []
+  sfx: "Carnival jazz continues in the distance, accompanied by the faint echo of Ivy's footsteps."
+  emotion: {}
+  intent: "The continuous camera movement transforms a moment of solitude into an unsettling revelation. The recurring bird's-eye perspective takes on a new meaning, suggesting that Ivy has been under observation throughout the scene."
+  intent_by: director
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["over_5s", "far_pullback"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Directorial intent: The continuous camera movement transforms a moment of solitude into an unsettling revelation. The recurring bird's-eye perspective takes on a new meaning, suggesting that Ivy has been under observation throughout the scene. | Camera direction: Maintain one uninterrupted pullback from Ivy's departure to the rooftop reveal. The mysterious man's shoulder should enter the frame only near the end of the movement, preserving the surprise. | Transition: Cut to the extreme close-up of the mysterious man's lower face in Shot 40."
+- id: S39b
+  sequence: seq-05
+  time: [101.0, 103.5]
+  beat: "the watcher revealed (continuation)"
+  tier: C
+  model: wan3
+  set: 
+  framing: "Extreme High Angle / Bird's-Eye EWS transitioning into an Over-the-Shoulder Wide Shot"
+  composition: ''
+  camera: "Continuous crane back / Pullback"
+  subject_action: "Continuing the camera movement from Scene 1D, the camera pulls farther away from Ivy, who is now a tiny figure disappearing into the dark alley below. As the camera retreats, the shoulder and silhouette of a mysterious man gradually enter the foreground. The composition reveals that the elevated view of the alley has been framed from the man's position on a rooftop overlooking the city. He stands motionless, watching Ivy disappear into the darkness."
+  lines: []
+  sfx: ""
+  emotion: {}
+  intent: "Recontextualize the recurring bird's-eye perspective. What initially appeared to be an objective view of Ivy's isolation now suggests that she has been under observation."
+  intent_by: director
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Directorial intent: Recontextualize the recurring bird's-eye perspective. What initially appeared to be an objective view of Ivy's isolation now suggests that she has been under observation. | Camera direction: The transition must feel seamless, as though the camera has been pulling back toward the watcher all along."
+- id: S40
+  sequence: seq-05
+  time: [103.5, 109.5]
+  beat: "found her / bifang reveal"
+  tier: C
+  model: wan3
+  set: 
+  framing: "Extreme Close-Up (ECU) transitioning into a Close-Up (CU), then a Medium / Wide Reveal"
+  composition: ''
+  camera: "Continuous pullback with a controlled pivot around the mysterious man"
+  subject_action: "A tight, slightly angled close-up, approximately 30 degrees off frontal, frames only the mysterious man's jaw and mouth, concealing his identity. He calmly raises a phone to his ear. He lowers the phone. The camera slowly pulls back, revealing his entire face for the first time. His expression remains cold and unreadable. Suddenly, flickering blue-green firelight illuminates one side of his face. The camera pivots toward his profile and continues pulling back, revealing the source of the eerie glow. Behind him, BIFANG, an enormous one-legged mythical bird, stands perched on the rooftop's steel framework. Blue-green flames ripple across its feathers as it slowly unfurls its magnificent wings and raises its head toward the night sky."
+  lines: ["Mysterious Man: Found her."]
+  sfx: "A distinct call-disconnect tone."
+  emotion: {}
+  intent: "Build the reveal in stages: the man's identity, the mysterious firelight, and finally the creature itself. The camera should reveal Bifang through its movement rather than through an abrupt cut."
+  intent_by: director
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["over_5s", "dialogue", "far_pullback"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: "Lighting: The supernatural blue-green firelight contrasts sharply with the purple, magenta, and amber glow of New Orleans below. | Directorial intent: Build the reveal in stages: the man's identity, the mysterious firelight, and finally the creature itself. The camera should reveal Bifang through its movement rather than through an abrupt cut. | VFX priority: Convincing blue-green flame interaction with the man's face, consistent rooftop geography, Bifang's one-legged anatomy, and believable wing movement."
+- id: S41
+  sequence: seq-05
+  time: [109.5, 112.0]
+  beat: "the coming storm"
+  tier: C
+  model: wan3
+  set: 
+  framing: "Extreme Wide Shot / Rooftop Establishing Hero Shot"
+  composition: ''
+  camera: "Slow, continuous pullback"
+  subject_action: "A wide view reveals the mysterious man and Bifang perched high above the city on an exposed steel beam along the rooftop. Far below, New Orleans glows with carnival lights, crowded streets, and vibrant nightlife. Bifang spreads its enormous flaming wings and releases a piercing, otherworldly shriek across the city. The camera continues pulling back, making the man and the creature appear increasingly small against the vast urban landscape. A sudden rumble of thunder rolls across the sky. Lightning flashes through the clouds, briefly illuminating the entire rooftop. The distant carnival jazz swells louder and louder, almost defiantly cheerful against the approaching storm. The contrast between the lively city below and the supernatural threat above suggests that something far greater is about to unfold. Final image: The mysterious man and Bifang silhouetted against the stormy New Orleans skyline. CUT TO BLACK."
+  lines: []
+  sfx: "Bifang's piercing shriek, thunder, a sharp crack of lightning, and carnival jazz rising into the final cut."
+  emotion: {}
+  start_frame: ''
+  end_frame: ''
+  motion_prompt: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: ["crowd"]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: ""
+
+# Field reference:
+# shots:
+#   - id: S01                      # (req) also the file-name prefix: S01_start.png, S01_v1.mp4
+#     sequence: seq-01
+#     time: [0.0, 3.0]             # (req) in/out on the music timeline, seconds
+#     beat: ""                     # (req) story beat in a few words
+#     lyric: ""                    # line under this shot (music_video)
+#     tier: B                      # (req) A = code only | B = still + parallax/effects | C = generated video
+#     framing: ""                  # (req) e.g. "MCU, 85mm"
+#     composition: ""              # (req) thirds L/R | center by intent (say why) | OTS | lead room L/R | horizon high/low
+#     camera: ""                   # (req) one move from kb/craft/camera-moves.md, or static
+#     subject_action: ""           # (req) one action only
+#     emotion: {}                  # (req) {character: emotion} for everyone visible
+#     set: ""                      # (req) room/set setup: location, light, weather, props in frame
+#     sfx: ""                      # sound effects or ambience (music-only projects: "none")
+#     start_frame: ""              # (req for C) description or file of the first frame
+#     end_frame: ""                # (req for C moving shots) last frame; chain to next shot's start when cutting on action
+#     motion_prompt: ""            # what moves, how, and what the camera does (one action)
+#     model: ""                    # tier C motion model: wan3 (wides, weather, camera moves, big magic) | kling4 (faces, quiet, locked composition)
+#     transition_out: hard_cut     # (req) hard_cut | cut_on_action | dissolve | wipe(object) | match_cut
+#     locks: []                    # what must not change: identity, costume, prop geometry, hand
+#     risk_tags: []                # contact_pose | far_pullback | slow_speed | still_over_1s | reverse_needed | recurring_prop | crowd | dialogue | over_5s
+#     status: planned              # planned | stills_ready | stills_approved | motion_ready | keeper | cut
+#     keeper_still: null
+#     keeper_clip: null
+#     usable: null                 # [in, out] seconds inside the keeper clip
+#     notes: ""

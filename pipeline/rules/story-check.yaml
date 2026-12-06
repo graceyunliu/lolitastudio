@@ -1,0 +1,76 @@
+# Story check rubrics, one per video type (project.format). Used by `lgc.py storycheck <id>` and shown in Studio.
+# Draft v1 (2026-11-13). Treat the music_video lens as a hypothesis: revise it after 九万字's results come in.
+# Each question gets pass / flag / n/a. Every flag names the stage that fixes it (structure, continuity, plan, edit).
+
+formats:
+  music_video:
+    label: Music video
+    weigh: "Viewers watch for feeling and rhythm, not plot. Images can be impressionistic; the caption fills gaps."
+    questions:
+      - {id: energy,   q: "Do the images follow the music's energy? Denser cuts as it builds, the drop on a strong image, room in quiet parts."}
+      - {id: hits,     q: "Are there 2-3 exact lyric hits (the image lands on a word)? Not one per line."}
+      - {id: peak,     q: "Does the emotional peak of the video sit on the song's peak?"}
+      - {id: you,      q: "Who is singing to whom (who is the 你)? Do the images carry that relationship?"}
+      - {id: sentence, q: "After one watch, could a viewer repeat one sentence about it? Do images plus caption carry that much?"}
+      - {id: faces,    q: "Is the lead's face on screen at the emotional moments?"}
+      - {id: frames,   q: "Which 2-3 frames are cover / screenshot-worthy? Is the budget weighted toward them?"}
+      - {id: hook,     q: "Does the first second move?"}
+      - {id: loop,     q: "Does the last frame flow back into the first (TikTok loops)?"}
+      - {id: fans,     q: "Would fans of the song, the drama or the myth spot anything off (lore, register, the song's meaning)?"}
+    weigh_less: ["set-up before pay-off", "explaining why things happen", "completing every side character's arc"]
+
+  narrative_short:
+    label: Narrative short
+    weigh: "Viewers follow a story. Cause and effect must read without outside context."
+    questions:
+      - {id: follow,   q: "Can a stranger follow it with no context?"}
+      - {id: hook,     q: "Do the first 2 seconds hook (a question, a threat, a face)?"}
+      - {id: setup,    q: "Is everything that pays off set up first (people, objects, rules)?"}
+      - {id: cause,    q: "Is the cause of each turn on screen, not only in the caption?"}
+      - {id: turn,     q: "Is there a clear turn, and does the ending land?"}
+      - {id: earn,     q: "Does every shot earn its place?"}
+      - {id: faces,    q: "Is the lead's face on screen at the emotional beats?"}
+      - {id: arcs,     q: "Does every named character get an ending?"}
+      - {id: register, q: "Is the period / world register consistent (dress, objects, speech)?"}
+      - {id: english,  q: "Do subtitles read naturally in English and fit their shots?"}
+
+  pov_short:
+    label: POV short
+    weigh: "The viewer is the 'you'. Immersion and a single situation matter more than plot."
+    questions:
+      - {id: who,      q: "Is it clear in the first 2 seconds who 'you' are and where you are?"}
+      - {id: camera,   q: "Does the camera stay in your eyes (no shots of 'you')?"}
+      - {id: address,  q: "Do characters address you directly, at eye level?"}
+      - {id: beat,     q: "Is there one clear situation with one turn?"}
+      - {id: earn,     q: "Does every shot earn its place?"}
+      - {id: register, q: "Is the period / world register consistent?"}
+      - {id: english,  q: "Do subtitles read naturally in English and fit their shots?"}
+
+  explainer:
+    label: Explainer
+    weigh: "The viewer wants to learn one thing. Accuracy and clarity first."
+    questions:
+      - {id: claim,    q: "Is the one takeaway stated in the first 3 seconds?"}
+      - {id: accurate, q: "Is every fact checked against a source, and are interpretations labelled?"}
+      - {id: order,    q: "Does each point build on the last?"}
+      - {id: visual,   q: "Does every image show the thing being said?"}
+      - {id: english,  q: "Do subtitles read naturally in English and fit their shots?"}
+
+common:
+  - "Nothing has been generated yet? Then every fix is free: say so."
+  - "Emotion curve: score each beat from -10 to +10 and show the run of numbers. Healthy is a strong start (7 or more), waves that climb (each peak above the last), real dips, and an ending at 9 or more. A curve that only climbs is predictable; one that stays high is flat. (craft-notes note 18)"
+  - "Vertical checks: does something move or a conflict appear in the first 3 seconds? Is there new information every 3 to 5 seconds? For a series, does the end leave both an immediate hook and a world hook? (notes 7, 18)"
+  - "Does each shot tell the audience something the one before didn't? Where Grace has written a feeling line on a shot (intent), judge the shot against it; never write those lines for her."
+  - "What real human feeling anchors this story? Name it in one line, or flag that it's missing. (note 8)"
+  - "Each flag: problem, proposed fix, which stage fixes it. End with the decisions only Grace can make (max 3)."
+
+modules:
+  fight:
+    - id: fight_readability
+      q: Can the viewer tell who is in frame, where they are, and what changes from one beat to the next?
+    - id: fight_phrasing
+      q: Does each phrase have a clear peak and a pose or pause the viewer can read?
+    - id: fight_music
+      q: If there is music, does the main story impact have a clear place against the track?
+    - id: fight_hold
+      q: Is a held beat over three seconds on loud music deliberate and still readable?

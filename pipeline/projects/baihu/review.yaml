@@ -1,0 +1,121 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  M01:
+    status: keeper
+    reviewed: '2026-11-22T02:34:28'
+    keeper_clip: M01_v1_eigen_h3.mp4
+  M02:
+    status: keeper
+    reviewed: '2026-11-22T02:38:58'
+    keeper_clip: M02_v1_eigen_h3.mp4
+  M03:
+    status: keeper
+    reviewed: '2026-11-22T02:45:32'
+    keeper_clip: M03_v2_eigen_h3.mp4
+  M04:
+    status: keeper
+    reviewed: '2026-11-22T02:40:06'
+    keeper_clip: M04_v1_eigen_h3.mp4
+  M05:
+    status: keeper
+    reviewed: '2026-11-22T02:47:58'
+    keeper_clip: M05_v2_eigen_h3.mp4
+  M06:
+    status: keeper
+    reviewed: '2026-11-22T12:33:51'
+    keeper_clip: M06_v1_eigen_h3.mp4
+  M07:
+    status: keeper
+    reviewed: '2026-11-22T02:48:21'
+    keeper_clip: M07_v1_eigen_h3.mp4
+  M08:
+    status: keeper
+    reviewed: '2026-11-22T02:47:05'
+    keeper_clip: M08_v1_eigen_h3.mp4
+  M09:
+    status: keeper
+    reviewed: '2026-11-22T02:46:38'
+    keeper_clip: M09_v1_eigen_h3.mp4
+  M10:
+    status: keeper
+    reviewed: '2026-11-22T02:46:58'
+    keeper_clip: M10_v1_eigen_h3.mp4
+  V01:
+    status: keeper
+    reviewed: '2026-11-22T03:21:09'
+    keeper_clip: V01_v1_eigen_h3.mp4
+  V02:
+    status: keeper
+    reviewed: '2026-11-22T03:21:21'
+    keeper_clip: V02_v1_eigen_h3.mp4
+  V03:
+    status: keeper
+    reviewed: '2026-11-22T03:21:36'
+    keeper_clip: V03_v1_eigen_h3.mp4
+  V04:
+    status: keeper
+    reviewed: '2026-11-22T03:22:18'
+    keeper_clip: V04_v1_eigen_h3.mp4
+  V05:
+    status: motion_ready
+    reviewed: '2026-11-22T03:21:13'
+  V06:
+    status: keeper
+    reviewed: '2026-11-22T03:22:36'
+    keeper_clip: V06_v1_eigen_h3.mp4
+  V07:
+    status: keeper
+    reviewed: '2026-11-22T03:26:05'
+    keeper_clip: V07_v2_eigen_h3.mp4
+  V08:
+    status: keeper
+    reviewed: '2026-11-22T03:24:02'
+    keeper_clip: V08_v1_eigen_h3.mp4
+  V09:
+    status: keeper
+    reviewed: '2026-11-22T12:52:38'
+    keeper_clip: V09_v4_eigen_h3.mp4
+  V10:
+    status: keeper
+    reviewed: '2026-11-22T03:25:12'
+    keeper_clip: V10_v1_eigen_h3.mp4
+  V11:
+    status: keeper
+    reviewed: '2026-11-22T12:15:43'
+    keeper_clip: V11_v1_eigen_h3.mp4
+  V12:
+    status: keeper
+    reviewed: '2026-11-22T12:35:01'
+    keeper_clip: V12_v2_eigen_h3.mp4
+  V13:
+    status: keeper
+    reviewed: '2026-11-22T12:16:14'
+    keeper_clip: V13_v1_eigen_h3.mp4
+  V14:
+    status: keeper
+    reviewed: '2026-11-22T12:16:42'
+    keeper_clip: V14_v1_eigen_h3.mp4
+  V15:
+    status: keeper
+    reviewed: '2026-11-22T12:34:33'
+    keeper_clip: V15_v2_eigen_h3.mp4
+  V16:
+    status: keeper
+    reviewed: '2026-11-22T12:17:26'
+    keeper_clip: V16_v1_eigen_h3.mp4
+  V17:
+    status: keeper
+    reviewed: '2026-11-22T12:17:50'
+    keeper_clip: V17_v1_eigen_h3.mp4
+  V18:
+    status: keeper
+    reviewed: '2026-11-22T12:42:09'
+    keeper_clip: V18_v3_eigen_h3.mp4
+  V19:
+    status: keeper
+    reviewed: '2026-11-22T12:18:28'
+    keeper_clip: V19_v1_eigen_h3.mp4
+  V20:
+    status: keeper
+    reviewed: '2026-11-22T12:18:56'
+    keeper_clip: V20_v1_eigen_h3.mp4

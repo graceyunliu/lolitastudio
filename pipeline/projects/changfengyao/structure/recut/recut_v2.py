@@ -1,0 +1,48 @@
+# 长风谣 re-cut v2 (Nov 30, Claude): faster wuxia pacing, cut to the guide track.
+# Song starts at 6.0 s into changfengyao_liuyuning.mp3 so the film ends with the music (about 30.8 s).
+import subprocess, os, json
+os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+C = 'media/clips/%s_seedance_dreamina.mp4'
+SONG, SONG_IN = 'changfengyao_liuyuning.mp3', 6.0
+# (clip, in, out, speed, why)
+EDL = [
+ ('S09_v2', 1.0, 2.0, 1.0, 'cold open: one impact from the sweep'),
+ ('S02_v1', 0.6, 1.9, 1.0, 'he walks in'),
+ ('S03_v1', 1.8, 3.2, 1.2, 'the draw'),
+ ('S04_v3', 1.5, 3.9, 1.0, 'clash: contact lands on the hit at film 4.0 s'),
+ ('S04_v3', 4.4, 6.8, 1.4, 'he breaks off, she chases'),
+ ('S04_v2', 5.4, 6.8, 1.4, 'chase from above'),
+ ('S05_v1', 1.0, 3.4, 1.2, 'exchange in the grove, rides the lift'),
+ ('S05_v1', 4.3, 5.5, 1.0, 'blades lock on the peak'),
+ ('S06_v1', 0.0, 2.4, 1.2, 'killers drop'),
+ ('S06b_v1', 1.0, 2.2, 1.0, 'the look'),
+ ('S07_v1', 0.3, 2.8, 1.4, 'break and turn back to back'),
+ ('S08_v1', 0.5, 2.45, 1.3, 'killers close in'),
+ ('S09_v3', 1.0, 1.6, 1.0, 'first killers cut down (trimmed: the pair swap sides after 1.6 s)'),
+ ('S09_v2', 0.5, 3.5, 1.0, 'second wave cut down'),
+ ('S08_v1', 2.45, 4.0, 1.0, 'they regroup, held breath'),
+ ('S07_v1', 2.8, 4.0, 1.0, 'back to back, ready'),
+ ('S09_v1', 0.0, 3.5, 1.0, 'the sweep on the final hits'),
+ ('S10_v1', 2.2, 4.85, 1.0, 'still ending as the music fades'),
+]
+os.makedirs('media/renders/recut_tmp', exist_ok=True)
+parts = []
+for i, (c, a, b, sp, why) in enumerate(EDL):
+    out = f'media/renders/recut_tmp/p{i:02d}.mp4'
+    vf = f'setpts=(PTS-STARTPTS)/{sp},scale=1920:1080:flags=lanczos,fps=30,format=yuv420p'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', C % c, '-an', '-vf', vf, '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', out], check=True)
+    parts.append(out)
+with open('media/renders/recut_tmp/list.txt', 'w') as f:
+    f.writelines(f"file '{os.path.basename(p)}'\n" for p in parts)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'media/renders/recut_tmp/list.txt', '-c', 'copy', 'media/renders/recut_tmp/video.mp4'], check=True)
+dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'media/renders/recut_tmp/video.mp4']).decode())
+fade = 0.8
+out = 'media/renders/changfengyao-recut-v2.mp4'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'media/renders/recut_tmp/video.mp4', '-ss', str(SONG_IN), '-i', SONG,
+  '-filter_complex', f"[0:v]fade=t=out:st={dur-fade}:d={fade}[v];[1:a]atrim=0:{dur},afade=t=out:st={dur-1.2}:d=1.2,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+  '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-c:a', 'aac', '-b:a', '256k', '-shortest', out], check=True)
+t = 0.0; rows = []
+for (c, a, b, sp, why) in EDL:
+    d = (b - a) / sp; rows.append(f'{t:5.2f}-{t+d:5.2f}  {c:8s} {a:.2f}-{b:.2f} x{sp}  {why}'); t += d
+open('structure/recut/recut_v2_timeline.txt', 'w').write('\n'.join(rows) + f'\ntotal {t:.2f} s, song from {SONG_IN} s\n')
+print('\n'.join(rows)); print('total', round(t, 2), 'video', dur)

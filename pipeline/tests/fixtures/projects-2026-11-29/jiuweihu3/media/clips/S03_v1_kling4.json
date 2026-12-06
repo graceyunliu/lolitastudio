@@ -1,0 +1,30 @@
+{
+ "shot": "S03",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "3e924610a04b49aca2ea834c63bfc0e0",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S03_start_gpt2.png",
+ "end": null,
+ "prompt": "Static camera, medium shot from the knees up, locked off. He stands in the foreground on the left third at the water's edge, looking downstream toward frame left, head slightly bowed, calm and unaware; he stays still, only his sleeves, cream gauze streamers and hair stir in the wind. Behind him, smaller and softer in focus, she rises from kneeling to full height, her head turned sharply toward frame right, eyes wide and fixed on the far bank; her red robe and vermilion ribbons swing as she stands, and at the end her weight shifts toward frame right, ready to run. She never looks at him. The camera does not move. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: river, wind, silk rustle as she rises. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 4,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.57148,
+ "sig": "|S03|kling4|atlas|S03_start_gpt2.png||4|720p|1|c28da4403b",
+ "submitted": "2026-11-26T21:48:18",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "Static camera, medium shot from the knees up, locked off. He stands in the foreground on the left third at the water's edge, looking downstream toward frame left, head slightly bowed, calm and unaware; he stays still, only his sleeves, cream gauze streamers and hair stir in the wind. Behind him, smaller and softer in focus, she rises from kneeling to full height, her head turned sharply toward frame right, eyes wide and fixed on the far bank; her red robe and vermilion ribbons swing as she stands, and at the end her weight shifts toward frame right, ready to run. She never looks at him. The camera does not move. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: river, wind, silk rustle as she rises. No background music, no score, no instruments: only the sounds of what is on screen.",
+  "duration": 4,
+  "resolution": "720p"
+ },
+ "file": "S03_v1_kling4.mp4",
+ "last_frame": "S03_v1_kling4_last.png",
+ "finished": "2026-11-26T22:01:29",
+ "billed": true,
+ "est_before_bill": 0.571
+}

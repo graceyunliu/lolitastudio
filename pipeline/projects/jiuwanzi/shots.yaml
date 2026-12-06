@@ -1,0 +1,765 @@
+# Shot ledger: the single source of truth for prompts, file names, QC and the edit.
+# LANDSCAPE (16:9) version. CLAUDE DRAFT 2026-11-12, written on Grace's request: edit freely, it is yours.
+# Times follow project.yaml song.lines (about +-1 s); fight shots inside the instrumental are placeholders until the beat grid is measured.
+shots:
+- id: S01
+  sequence: seq-01
+  time:
+  - 0.0
+  - 3.0
+  beat: the storm
+  lyric: 合於一墳
+  tier: C   # was B (code-made); all shots go through the video model for now (pipeline decision 2026-11-13)
+  model: wan3
+  scene: storm_valley
+  camera_setup: est
+  framing: EWS, 24mm
+  composition: horizon low, sky two thirds, army on ridge right third
+  camera: slow push-in
+  subject_action: supercell rotates over the mountains, lightning walks the ridges
+  motion_prompt: "Slow push-in toward the mountains. The low storm clouds drift slowly across the sky, keeping their shape. Brief lightning flashes inside the clouds. Heavy rain falls across the battlefield."   # tier B effects moved into the video prompt (2026-11-13)
+  emotion: {mood: dread}  # no characters readable
+  blocking: {}
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light; 蚩尤 army as tiny rows on the ridge'
+  sfx: none
+  start_frame: S01_start.png   # re-framed to 16:9 from the APPROVED image; Grace to confirm
+  end_frame: 'none: first frame only'
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: Reuse composition of APPROVED scenes, re-framed 16:9.
+- id: S02
+  sequence: seq-01
+  time:
+  - 3.0
+  - 5.5
+  beat: she comes down
+  lyric: 我愛你蒼涼雙眼
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: land
+  framing: WS low angle, 28mm
+  composition: 'center by intent: the light column is the axis'
+  camera: static
+  subject_action: a column of light breaks the cloud; she lands barefoot in the mud, rain hisses to steam
+  emotion:
+    nuba: resolve
+  blocking:
+    nuba:
+      start: nuba_land
+      facing: enemy_front
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S02_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: S02_end.png   # re-framed to 16:9 from the APPROVED image; Grace to confirm
+  transition_out: cut_on_action
+  locks: &id001
+  - nuba identity
+  - green robe
+  - barefoot
+  - ember mark
+  - jade pendant
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: ''
+- id: S03
+  sequence: seq-01
+  time:
+  - 5.5
+  - 8.0
+  beat: her face
+  lyric: 留有餘溫
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: face
+  framing: MCU, 85mm
+  composition: thirds L, looking frame right toward the enemy
+  camera: static
+  subject_action: she opens her eyes; the ember mark between her brows glows; rain turns to steam on her shoulders
+  emotion:
+    nuba: resolve
+  blocking:
+    nuba:
+      start: nuba_land
+      facing: enemy_front
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S03_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: 'none: first frame only'
+  transition_out: hard_cut
+  locks: *id001
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: ''
+- id: S04
+  sequence: seq-01
+  time:
+  - 8.0
+  - 9.5
+  beat: the enemy
+  lyric: 荒蕪的心
+  tier: C   # was B (code-made); all shots go through the video model for now (pipeline decision 2026-11-13)
+  model: wan3
+  scene: storm_valley
+  camera_setup: mask
+  framing: CU, 50mm
+  composition: thirds R, his face and crown fill the right third, ranks soft behind
+  camera: static
+  subject_action: rain runs off a warrior's horned bronze crown and fur mantle; his eyes lift to her as lightning flashes
+  motion_prompt: "Static camera. Rain runs off his horned bronze crown and fur mantle. His eyes lift toward someone off screen. One lightning flash lights his face."   # tier B effects moved into the video prompt (2026-11-13)
+  emotion:
+    warriors: menace
+  blocking:
+    warriors:
+      start: enemy_front
+      facing: nuba_land
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S04_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: 'none: first frame only'
+  transition_out: hard_cut
+  locks:
+  - warrior look (warriors master)
+  - bronze armor
+  risk_tags:
+  - crowd
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: ''
+- id: S05
+  sequence: seq-01
+  time:
+  - 9.5
+  - 11.0
+  beat: 风伯
+  lyric: 曠野徒奔
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: wind
+  framing: MS low angle, 35mm
+  composition: center, high in frame, sky behind
+  camera: static
+  subject_action: 风伯 rises into frame on the wind, torn robe strips streaming sideways
+  emotion:
+    fengbo: cruel amusement
+  blocking:
+    fengbo:
+      start: wind_sky
+      facing: nuba_land
+      elevation: 4
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S05_start.png   # re-framed to 16:9 from the APPROVED image; Grace to confirm
+  ref_image: masters/approved-photoreal/02-wind-earl-reveal.png   # approved scene to re-frame into this shot's start frame (Grace, 2026-11-13)
+  end_frame: 'none: first frame only'
+  transition_out: hard_cut
+  locks:
+  - fengbo identity
+  - grey torn robes
+  - mask on head
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: ''
+- id: S06
+  sequence: seq-01
+  time:
+  - 11.0
+  - 13.0
+  beat: 雨师
+  lyric: 你會彈落煙塵
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: rain
+  framing: MS low angle, 35mm
+  composition: thirds R, low and wide in frame
+  camera: static
+  subject_action: 雨师 lifts one arm; the rain bends into a whip around his hand
+  emotion:
+    yushi: patient
+  blocking:
+    yushi:
+      start: flood_edge
+      facing: nuba_land
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S06_start.png   # re-framed to 16:9 from the APPROVED image; Grace to confirm
+  ref_image: masters/approved-photoreal/03-rain-master-reveal.png   # approved scene to re-frame into this shot's start frame (Grace, 2026-11-13)
+  end_frame: 'none: first frame only'
+  transition_out: hard_cut
+  locks:
+  - yushi identity
+  - reed cape
+  - beard
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: ''
+- id: S07
+  sequence: seq-01
+  time:
+  - 13.0
+  - 16.0
+  beat: she wipes her fingers
+  lyric: 抹去指上灰痕
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: face
+  framing: MCU, 85mm
+  composition: thirds L, hands low in frame
+  camera: static
+  subject_action: she wipes rain from her fingers; it steams off; she looks up
+  emotion:
+    nuba: focus
+  blocking:
+    nuba:
+      start: nuba_land
+      facing: enemy_front
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S07_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: 'none: first frame only'
+  transition_out: hard_cut
+  locks: *id001
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: ''
+- id: S08
+  sequence: seq-01
+  time:
+  - 16.0
+  - 18.0
+  beat: everyone waits
+  lyric: 抹去指上灰痕 (tail)
+  tier: C   # was B (code-made); all shots go through the video model for now (pipeline decision 2026-11-13)
+  model: wan3
+  scene: storm_valley
+  camera_setup: standoff
+  framing: WS, 35mm
+  composition: '女魃 left third; 风伯 high and 雨师 mid-frame; ranks frame right'
+  camera: static
+  subject_action: three-way standoff, only rain and banners move
+  motion_prompt: "camera rotates towards 风伯, as he flies up, an army from behind him is seen. Heavy rain falls. one distant lightning flash"   # edited in Studio 2026-11-13
+  hold: false   # edited in Studio 2026-11-13
+  emotion:
+    nuba: focus
+    fengbo: cruel amusement
+    yushi: patient
+    warriors: menace
+  blocking:
+    nuba:
+      start: nuba_land
+      facing: enemy_front
+    fengbo:
+      start: wind_sky
+      facing: nuba_land
+      elevation: 4
+    yushi:
+      start: flood_edge
+      facing: nuba_land
+    warriors:
+      start: enemy_front
+      facing: nuba_land
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S08_start.png   # re-framed to 16:9 from the APPROVED image; Grace to confirm
+  ref_image: masters/approved-photoreal/04-three-character-confrontation.png   # approved scene to re-frame into this shot's start frame (Grace, 2026-11-13)
+  end_frame: 'none: first frame only'
+  transition_out: hard_cut
+  locks:
+  - all identities
+  risk_tags:
+  - crowd
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: holds the breath before the drop
+- id: S09
+  sequence: seq-01
+  time:
+  - 18.0
+  - 19.0
+  beat: the charge
+  lyric: 各自紛呈
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: charge
+  framing: OTS medium wide, 35mm
+  composition: her shoulder frame left foreground, ranks running at frame right
+  camera: static
+  subject_action: the ranks break and run at her; she steps forward
+  emotion:
+    nuba: focus
+    warriors: fury
+  blocking:
+    nuba:
+      start: nuba_land
+      end:
+      - 0
+      - 3
+      facing: enemy_front
+    warriors:
+      start: enemy_front
+      end:
+      - 0
+      - 8
+      facing: nuba_land
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S09_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: S09_end.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  transition_out: cut_on_action
+  locks: *id001
+  risk_tags:
+  - crowd
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: ''
+- id: S10
+  sequence: seq-01
+  time:
+  - 19.0
+  - 21.0
+  beat: first strike
+  lyric: (instrumental)
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: hit
+  framing: MWS, 35mm
+  composition: 'thirds: her left, warrior right, lead room into the strike'
+  camera: static
+  subject_action: first warrior swings; she strikes his chest; a burst of steam throws him back
+  emotion:
+    nuba: focus
+    warriors: fury
+  blocking:
+    nuba:
+      start:
+      - 0
+      - 3
+      end:
+      - 0
+      - 5.5
+      facing: enemy_front
+    warriors:
+      start:
+      - 0
+      - 8
+      end:
+      - 0
+      - 7.5
+      facing: nuba_land
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S10_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: S10_end.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  transition_out: cut_on_action
+  locks: *id001
+  risk_tags:
+  - contact_pose
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: contact on the cut (L017)
+- id: S11
+  sequence: seq-01
+  time:
+  - 21.0
+  - 23.0
+  beat: shockwave
+  lyric: (instrumental)
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: blast
+  framing: MWS, 35mm
+  composition: her left third, ranks blown to the right
+  camera: static
+  subject_action: a heat shockwave ring blasts out of her; the front ranks fly back in steam; lightning on the hit
+  motion_prompt: "a heat shockwave ring blasts out of her as she extends her arms out; the front ranks fly back in steam; lightning flashes"   # edited in Studio 2026-11-13
+  hold: false   # edited in Studio 2026-11-13
+  emotion:
+    nuba: focus
+    warriors: fear
+  blocking:
+    nuba:
+      start:
+      - 0
+      - 5.5
+      facing: enemy_front
+    warriors:
+      start:
+      - 0
+      - 7.5
+      end:
+      - 0
+      - 11
+      facing: nuba_land
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S11_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: 'none: first frame only'
+  transition_out: hard_cut
+  locks: *id001
+  risk_tags:
+  - crowd
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: ''
+- id: S12
+  sequence: seq-01
+  time:
+  - 23.0
+  - 25.0
+  beat: 风伯 dives
+  lyric: (instrumental)
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: dive
+  framing: MWS low angle, 28mm
+  composition: 女魃 left third rising; 风伯 diving from above, mid-frame
+  camera: static
+  subject_action: 风伯 dives on wind blades; she leaps to meet him mid-air
+  emotion:
+    nuba: focus
+    fengbo: fury
+  blocking:
+    nuba:
+      start:
+      - 0
+      - 5.5
+      end:
+      - -0.5
+      - 6.5
+      facing: wind_sky
+    fengbo:
+      start: wind_sky
+      end:
+      - -1
+      - 7
+      facing: nuba_land
+      elevation: 4
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S12_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: S12_end.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  transition_out: cut_on_action
+  locks:
+  - nuba identity
+  - green robe
+  - barefoot
+  - ember mark
+  - jade pendant
+  - fengbo identity
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: ''
+- id: S13
+  hold: false   # edited in Studio 2026-11-13
+  sequence: seq-01
+  time:
+  - 25.0
+  - 27.0
+  beat: 雨师's whips
+  lyric: (instrumental)
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: whip
+  framing: WS, 35mm
+  composition: her left, 雨师 right, whips crossing the frame
+  camera: static
+  subject_action: 雨师 swings rain whips at her; they boil away into steam around her
+  motion_prompt: "雨师 swings rain whips at her circling around her and boil away into steam"   # edited in Studio 2026-11-13
+  emotion:
+    nuba: focus
+    yushi: fury
+  blocking:
+    nuba:
+      start:
+      - -0.5
+      - 6.5
+      facing: flood_edge
+    yushi:
+      start: flood_edge
+      facing: clash
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S13_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: 'none: first frame only'
+  transition_out: hard_cut
+  locks:
+  - nuba identity
+  - green robe
+  - barefoot
+  - ember mark
+  - jade pendant
+  - yushi identity
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: ''
+- id: S14
+  hold: false   # edited in Studio 2026-11-13
+  sequence: seq-01
+  time:
+  - 27.0
+  - 29.0
+  beat: the hit
+  lyric: (instrumental)
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: contact
+  framing: MCU, 50mm
+  composition: her center-left, forearm raised into frame right
+  camera: static
+  subject_action: a water whip strikes her raised forearm and explodes into steam
+  emotion:
+    nuba: focus
+  blocking:
+    nuba:
+      start:
+      - -0.5
+      - 6.5
+      facing: flood_edge
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S14_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: S14_end.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  transition_out: hard_cut
+  locks: *id001
+  risk_tags:
+  - contact_pose
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: one of the 3-4 true contact shots; locked start and end frames
+- id: S15
+  hold: false   # edited in Studio 2026-11-13
+  video_look: "Render in stylized cinematic Chinese mythological realism: subtly idealized features, painterly atmospheric depth, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic."   # edited in Studio 2026-11-13
+  sequence: seq-01
+  time:
+  - 29.0
+  - 31.0
+  beat: wind and rain together
+  lyric: (instrumental)
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: clash2
+  framing: WS, 35mm
+  composition: 女魃 left third; 风伯 high mid-frame; 雨师 right; the water wall comes from the right (matches approved 05-first-elemental-clash)
+  camera: static
+  subject_action: 风伯 and 雨师 drive a wall of water at her; it hits her and turns to steam
+  motion_prompt: "风伯 and 雨师 drive a wall of water at her exerts a fire wave; it hits her fire wave and turns to steam"   # edited in Studio 2026-11-13
+  emotion:
+    nuba: resolve
+    fengbo: fury
+    yushi: fury
+  blocking:
+    nuba:
+      start:
+      - -0.5
+      - 6.5
+      facing: enemy_front
+    fengbo:
+      start:
+      - -5
+      - 8
+      end: wind_sky
+      facing: clash
+      elevation: 4
+    yushi:
+      start: flood_edge
+      facing: clash
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light'
+  sfx: none (music only)
+  start_frame: S15_start.png   # re-framed to 16:9 from the APPROVED image; Grace to confirm
+  ref_image: masters/approved-photoreal/05-first-elemental-clash.png   # approved scene to re-frame into this shot's start frame (Grace, 2026-11-13)
+  end_frame: 'none: first frame only'
+  transition_out: hard_cut
+  locks:
+  - all identities
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: 风伯 is back at wind_sky after the dive 风伯 flew back west during S13-S14 (off screen), so he starts at [-5, 8], not beside her.
+  time_jump: true
+- id: S16
+  hold: false   # edited in Studio 2026-11-13
+  sequence: seq-01
+  time:
+  - 31.0
+  - 33.0
+  beat: she stops it
+  lyric: (instrumental)
+  tier: C
+  model: wan3
+  scene: storm_valley
+  camera_setup: turn
+  framing: MWS low angle, 28mm
+  composition: her center by intent, sky above her
+  camera: static
+  subject_action: she raises one hand; the rain boils off into steam all around her; a giant horned silhouette in the clouds, one last lightning flash, then the clouds tear open and pale sun falls on cracking mud
+  motion_prompt: "water on the floor around her boils off into steam; the clouds slowly tear open and pale sun falls on cracking mud"   # edited in Studio 2026-11-13
+  emotion:
+    nuba: command
+  blocking:
+    nuba:
+      start:
+      - -0.5
+      - 6.5
+      facing: enemy_front
+  set: 'storm valley: river plain between jagged mountains, flooding brown river east, broken chariot, horned banners on the ridge, mud, heavy rain, lightning as key light; rain boiling to steam, then first sun'
+  sfx: none (music only)
+  start_frame: S16_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: S16_end.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  transition_out: hard_cut
+  locks: *id001
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: 蚩尤 silhouette only, never fought
+- id: S17
+  sequence: seq-01
+  time:
+  - 33.0
+  - 35.5
+  beat: doors close
+  lyric: (instrumental)
+  tier: C
+  model: wan3
+  scene: village_road
+  camera_setup: doors
+  framing: MS, 50mm
+  composition: door frame left third
+  camera: static
+  subject_action: a villager's hand pulls a wooden door shut; eyes in the gap, then dark
+  emotion:
+    villagers: fear
+  blocking:
+    villagers:
+      start: door1
+      facing: road_start
+  set: 'village: reed-and-timber houses, wet wood drying, clouds breaking, pale low sun, the road starting to crack dry (village_road_north master)'
+  sfx: none (music only)
+  start_frame: S17_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: 'none: first frame only'
+  transition_out: hard_cut
+  locks:
+  - undyed hemp
+  - no full faces
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: ''
+- id: S18
+  sequence: seq-01
+  time:
+  - 35.5
+  - 39.0
+  beat: she walks north
+  lyric: (instrumental, last bars)
+  tier: C
+  model: wan3
+  scene: village_road
+  camera_setup: north
+  framing: WS, 35mm
+  composition: center by intent, she walks away from camera up the road toward the mountains; houses frame left (matches village_road_north master)
+  camera: static
+  subject_action: she walks north alone; the wet road dries and cracks in a ring around each bare footstep
+  emotion:
+    nuba: acceptance
+  blocking:
+    nuba:
+      start:
+      - 0
+      - 4
+      end:
+      - 0
+      - 14
+      facing: road_north
+  set: 'the road north: wet mud road drying and cracking where she walks, closed houses behind her, clouds breaking, pale low sun'
+  sfx: none (music only)
+  start_frame: S18_start.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  end_frame: S18_end.png   # Grace, ChatGPT, studio-ready-keyframes-01 (2026-11-13)
+  transition_out: hard_cut
+  locks: *id001
+  risk_tags: []
+  status: stills_ready
+  keeper_still: null
+  keeper_clip: null
+  usable: null
+  notes: ''
+
+# Field reference:
+# shots:
+#   - id: S01                      # (req) also the file-name prefix: S01_start.png, S01_v1.mp4
+#     sequence: seq-01
+#     time: [0.0, 3.0]             # (req) in/out on the music timeline, seconds
+#     beat: ""                     # (req) story beat in a few words
+#     lyric: ""                    # line under this shot (music_video)
+#     tier: B                      # (req) A = code only | B = still + parallax/effects | C = generated video
+#     framing: ""                  # (req) e.g. "MCU, 85mm"
+#     composition: ""              # (req) thirds L/R | center by intent (say why) | OTS | lead room L/R | horizon high/low
+#     camera: ""                   # (req) one move from kb/craft/camera-moves.md, or static
+#     subject_action: ""           # (req) one action only
+#     emotion: {}                  # (req) {character: emotion} for everyone visible
+#     set: ""                      # (req) room/set setup: location, light, weather, props in frame
+#     sfx: ""                      # sound effects or ambience (music-only projects: "none")
+#     start_frame: ""              # (req for C) description or file of the first frame
+#     end_frame: ""                # (req for C moving shots) last frame; chain to next shot's start when cutting on action
+#     transition_out: hard_cut     # (req) hard_cut | cut_on_action | dissolve | wipe(object) | match_cut
+#     locks: []                    # what must not change: identity, costume, prop geometry, hand
+#     risk_tags: []                # contact_pose | far_pullback | slow_speed | still_over_1s | reverse_needed | recurring_prop | crowd | dialogue | over_5s
+#     status: planned              # planned | stills_ready | stills_approved | motion_ready | keeper | cut
+#     keeper_still: null
+#     keeper_clip: null
+#     usable: null                 # [in, out] seconds inside the keeper clip
+#     notes: ""

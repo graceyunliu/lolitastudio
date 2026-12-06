@@ -1,0 +1,91 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  _cut:
+    mode: beats
+    reviewed: '2026-11-21T23:10:11'
+  G1:
+    keeper_clip: G1_v2_kling4.mp4
+    status: keeper
+    reviewed: '2026-11-23T20:22:24'
+    cut:
+      speed: 1.25
+      trim_in: 3.1
+  G2:
+    keeper_clip: G2_v2_kling4.mp4
+    status: keeper
+    reviewed: '2026-11-23T20:22:36'
+    cut:
+      speed: 1.25
+  G3:
+    keeper_clip: G3_v1_kling4.mp4
+    status: keeper
+    reviewed: '2026-11-23T20:23:20'
+    cut:
+      trim_out: 2.04
+  S08:
+    keeper_still: S08_start_b.png
+    status: stills_approved
+    reviewed: '2026-11-21T23:56:42'
+  S09b:
+    status: motion_ready
+    reviewed: '2026-11-23T22:57:02'
+  G6b:
+    keeper_clip: G6b_v2_kling4.mp4
+    status: keeper
+    reviewed: '2026-11-23T20:21:56'
+    cut:
+      speed: 1.25
+      note: 'Bridge G6 to G7 (continuation: starts on G6''s real last frame). Grace:
+        looks good. Her face tilts far back by the end, so try cutting to G7 mid-rise,
+        around 2.0 s.'
+  S11:
+    keeper_still: S11_start_a.png
+    status: stills_approved
+    reviewed: '2026-11-23T18:58:02'
+  S05:
+    keeper_still: S05_start_b.png
+    status: motion_ready
+    reviewed: '2026-11-24T00:15:19'
+    end_frame_file: S05_start_a.png
+  G11:
+    keeper_clip: G11_v3_kling4.mp4
+    status: keeper
+    reviewed: '2026-11-23T19:14:55'
+    cut:
+      speed: 0.5
+  G6:
+    keeper_clip: G6_v1_kling4.mp4
+    status: keeper
+    reviewed: '2026-11-23T20:24:19'
+    cut:
+      speed: 1.25
+  S12:
+    status: motion_ready
+    reviewed: '2026-11-23T19:27:08'
+    keeper_still: S12_start_b.png
+  G8:
+    keeper_clip: G8_v1_kling4.mp4
+    status: keeper
+    reviewed: '2026-11-23T20:24:10'
+    cut:
+      speed: 1.25
+  G9:
+    keeper_clip: G9_v2_kling4.mp4
+    status: keeper
+    reviewed: '2026-11-23T20:25:32'
+    cut:
+      speed: 1.25
+      trim_out: 3.0
+  G4:
+    keeper_clip: G4_v1_kling4.mp4
+    status: keeper
+    reviewed: '2026-11-23T20:23:50'
+    cut:
+      speed: 0.75
+      trim_out: 1.8
+  G10:
+    keeper_clip: G10_v1_kling4.mp4
+    status: keeper
+    reviewed: '2026-11-23T20:21:49'
+    cut:
+      speed: 1.25

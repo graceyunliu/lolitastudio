@@ -1,0 +1,388 @@
+#!/usr/bin/env python3
+"""Stills check run by Studio (Grace, 2026-11-28): Claude compares each still that no current check covers with the
+shot's blocking, spec, neighbours and the characters' signatures, and gives KEEP, FIX or REDO per still.
+
+    python3 bin/stillscheck.py <project>              what is due (no Claude call)
+    python3 bin/stillscheck.py <project> --brief      print the brief Claude would get (no Claude call)
+    python3 bin/stillscheck.py <project> --run        run it (Claude on Grace's plan)
+    python3 bin/stillscheck.py <project> --run --autofix   run it, then auto-fix FIX and REDO stills on Atlas (Studio's
+                                                      Run button does this; up to $1.00 a run, bin/autofix.py)
+
+How it runs, the same way the Room runs seats (bin/room.py): `claude -p` with ANTHROPIC_API_KEY and the provider keys
+stripped from the environment (Grace's subscription, never the API), --settings team/claude-settings.json (the deny
+rules keep .env, secrets and _to_delete out), tools Read, Grep and Glob only, so Claude can read the stills, masters,
+layout guides and maps but write nothing. Its final reply is the check file; Studio checks the table parses and writes
+it as structure/stills-check-<date>.md (a new name when that file exists, so a check is never overwritten). Studio also
+writes zoomed crops of the approved character masters under media/qc/stills-check-crops/<date>/ for Claude to read.
+Nothing is approved, changed, moved or deleted. The method is team/stills-check-method.md.
+"""
+import datetime, os, re, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import lgc  # noqa: E402
+
+IMG = (".png", ".jpg", ".jpeg", ".webp")
+ROW = re.compile(r"^\|\s*([A-Z]+\d+[a-z]?)\s*\|\s*([^|]*?)\s*\|.*\|\s*\**\s*(KEEP|FIX|REDO)\s*\**\s*\|$")
+RANK = {"KEEP": 0, "FIX": 1, "REDO": 2}
+METHOD = os.path.join(lgc.ROOT, "team", "stills-check-method.md")
+
+
+def _rejected(d):
+    import csv
+    f = os.path.join(d, "takes.csv")
+    if not os.path.exists(f):
+        return set()
+    try:
+        return {os.path.basename(r.get("file") or "") for r in csv.DictReader(open(f, encoding="utf-8"))
+                if (r.get("keeper") or "").strip().lower() == "no"}
+    except Exception:
+        return set()
+
+
+def due(pid):
+    """Shots whose live stills no current stills check covers: in production (not hidden), not text to video, start not
+    approved, with at least one still that is not rejected; a chained shot only for an end still made from another shot's end still. -> (ctx, [{shot, stills: [path], end: bool}])"""
+    d, p, shots, edit, takes, media = lgc.load(pid)
+    pr = p.get("project") or {}
+    ctx = dict(d=d, p=p, shots=shots, media=media)
+    if pr.get("allow_text_to_video"):
+        return ctx, []
+    rej = _rejected(d)
+    sdirs = [p.get("_stills_v"), os.path.join(media, "stills")]
+    V = lgc.stills_verdicts(d, shots, sdirs)
+    out = []
+    for s in shots:
+        if s.get("status") == "cut" or s.get("keeper_still"):
+            continue
+        if lgc.chain_from(s, shots) is not None:
+            # a chained shot gets no start still; only an end still made from another shot's end still is checked
+            files = lgc._shot_files(sdirs, s["id"], lgc.IMGX)
+            st, ends = lgc.chain_end_state(s, shots, files, V.get(s["id"]), rej)
+            if st == "check":
+                out.append({"shot": s["id"], "stills": sorted(set(ends), key=os.path.basename), "end": True})
+            continue
+        need_end = lgc.end_needed(s)
+        files = [f for f in lgc._shot_files(sdirs, s["id"], lgc.IMGX) if os.path.basename(f) not in rej]
+        if not need_end:
+            files = [f for f in files if not re.search(r"_end[_.\-]", os.path.basename(f), re.I)]
+        files = sorted(set(files), key=lambda f: (bool(re.search(r"_end[_.\-]", os.path.basename(f), re.I)), os.path.basename(f)))
+        if files and not lgc.check_covers(V.get(s["id"]), files):
+            out.append({"shot": s["id"], "stills": files, "end": need_end})
+    return ctx, out
+
+
+def minutes(items):
+    """A rough wall-clock guess for the Run window: about a minute a still plus two for reading the plan."""
+    n = sum(len(i["stills"]) for i in items)
+    return max(3, int(round(2 + n * 1.0)))
+
+
+def crops(d, p, out_dir):
+    """Zoomed crops of the approved character masters (a sheet split in overlapping tiles, each about 1400 px wide),
+    so faces, hair ornaments and costume marks are big enough to read. -> [(master id, crop path)]"""
+    try:
+        from PIL import Image
+    except ImportError:
+        return []
+    res = []
+    for m in p.get("masters") or []:
+        if not (isinstance(m, dict) and m.get("approved") is True and m.get("kind") == "character" and m.get("file")):
+            continue
+        f = m["file"] if os.path.isabs(m["file"]) else os.path.join(d, m["file"])
+        if not os.path.isfile(f):
+            continue
+        try:
+            im = Image.open(f).convert("RGB")
+        except Exception:
+            continue
+        W, H = im.size
+        cols = 3 if W >= H else 1
+        rows = 2 if H >= W else 1
+        tw, th = W / cols, H / rows
+        for r in range(rows):
+            for c in range(cols):
+                box = (int(max(0, c * tw - tw * 0.15)), int(max(0, r * th - th * 0.15)),
+                       int(min(W, (c + 1) * tw + tw * 0.15)), int(min(H, (r + 1) * th + th * 0.15)))
+                tile = im.crop(box)
+                k = 1400 / max(1, tile.size[0])
+                if k > 1:
+                    tile = tile.resize((int(tile.size[0] * k), int(tile.size[1] * k)), Image.LANCZOS)
+                os.makedirs(out_dir, exist_ok=True)
+                cp = os.path.join(out_dir, f"{m['id']}-r{r + 1}c{c + 1}.jpg")
+                tile.save(cp, quality=90)
+                res.append((str(m["id"]), cp))
+    return res
+
+
+def target(d, day):
+    """structure/stills-check-<day>.md, or -2, -3 ... when that name is taken: a check is never overwritten."""
+    base = os.path.join(d, "structure", f"stills-check-{day}")
+    path, n = base + ".md", 2
+    while os.path.exists(path):
+        path = f"{base}-{n}.md"
+        n += 1
+    return path
+
+
+def rel(d, f):
+    try:
+        r = os.path.relpath(f, d)
+        return r if not r.startswith("..") else f
+    except ValueError:
+        return f
+
+
+def brief(ctx, items, day, out_path, crop_list):
+    """The run's brief: which shots and stills, the files to read, and the output name. The method comes first."""
+    d, p, shots, media = ctx["d"], ctx["p"], ctx["shots"], ctx["media"]
+    pr = p.get("project") or {}
+    ids = [s["id"] for s in shots if s.get("status") != "cut"]
+    try:
+        import images as I
+    except Exception:
+        I = None
+    qc = os.path.join(p.get("_vroot") or media, "qc", "blocking")
+    L = [f"# Brief for this run ({day})", "",
+         f"Project: {pr.get('title') or pr.get('id')} (`{pr.get('id')}`), folder `{d}` (your working folder).",
+         f"Shape: {p.get('_aspect') or '9:16'}. Output file Studio will save your reply as: `{rel(d, out_path)}`.",
+         "Plan files: `shots.yaml`, `scenes.yaml` (sun, cameras, marks), `project.yaml` (masters)"
+         + (", `bibles/signatures.md`" if os.path.exists(os.path.join(d, "bibles", "signatures.md")) else " (no bibles/signatures.md in this project: use the masters alone)")
+         + ".", "", "## Masters (approved)", ""]
+    for m in p.get("masters") or []:
+        if isinstance(m, dict) and m.get("approved") is True and m.get("file"):
+            L.append(f"- {m.get('id')} ({m.get('kind')}): `{m['file']}`")
+    if crop_list:
+        L += ["", "Zoomed crops of the character masters (read these for faces, hair and costume marks):", ""]
+        L += [f"- {mid}: `{rel(d, cp)}`" for mid, cp in crop_list]
+    L += ["", f"## Shots to check ({len(items)})", ""]
+    for it in items:
+        s = next(x for x in shots if x["id"] == it["shot"])
+        i = ids.index(s["id"]) if s["id"] in ids else -1
+        nb = [x for x in (ids[i - 1] if i > 0 else None, ids[i + 1] if 0 <= i < len(ids) - 1 else None) if x]
+        line = ""
+        if I:
+            try:
+                line, _ = I.layout_for(d, s)
+            except Exception:
+                line = ""
+        L += [f"### {s['id']}", "", "Stills to judge:"]
+        L += [f"- `{rel(d, f)}`" for f in it["stills"]]
+        guides = [g for g in (os.path.join(qc, f"{s['id']}_view.png"), os.path.join(qc, f"{s['id']}_map.png")) if os.path.exists(g)]
+        L += ["Layout guide and map: " + (", ".join(f"`{rel(d, g)}`" for g in guides) if guides else "none on disk (judge from scenes.yaml and the spec)")]
+        if line:
+            L.append(f"Layout line: {line}")
+        L.append("End still in the plan: " + ("yes" if it["end"] else "no (start only)"))
+        if nb:
+            L.append("Neighbours: " + ", ".join(nb))
+        L.append("")
+    L += ["Read every still listed, and each shot's guide and map, before you write its row. Then send the whole check file "
+          "as your final reply, in the method's format."]
+    return "\n".join(L)
+
+
+def tidy(text, items):
+    """The check file from Claude's reply: fences and chatter around it dropped, rows for shots outside the run left
+    out, and each shot's worst verdict put last (Studio reads the last row of a shot as its verdict).
+    -> (markdown, {shot: verdict}) or (None, why)"""
+    t = (text or "").strip()
+    m = re.match(r"^```(?:markdown|md)?\s*\n(.*?)\n```\s*$", t, re.S)
+    if m:
+        t = m.group(1).strip()
+    i = t.find("# Stills check")
+    if i > 0:
+        t = t[i:]
+        t = re.sub(r"\n```\s*$", "", t).rstrip()
+    want = {x["shot"] for x in items}
+    lines = t.splitlines()
+    rows = [(n, ROW.match(l.strip())) for n, l in enumerate(lines)]
+    rows = [(n, mm) for n, mm in rows if mm]
+    if not rows:
+        return None, "the reply has no verdict table Studio can read"
+    keep = [(n, mm) for n, mm in rows if mm.group(1) in want]
+    got = {}
+    for _, mm in keep:
+        got.setdefault(mm.group(1), []).append(mm.group(3))
+    missing = sorted(want - set(got))
+    order = sorted(keep, key=lambda x: x[0])
+    by_shot = {}
+    for n, mm in order:
+        by_shot.setdefault(mm.group(1), []).append((RANK[mm.group(3)], n, lines[n]))
+    first = rows[0][0]
+    last = rows[-1][0]
+    table = []
+    seen = []
+    for n, mm in order:
+        if mm.group(1) not in seen:
+            seen.append(mm.group(1))
+    for sid in seen:
+        rs = by_shot[sid]
+        worst = max(rs, key=lambda r: (r[0], r[1]))
+        table += [r[2] for r in rs if r is not worst] + [worst[2]]
+    out = lines[:first] + table + lines[last + 1:]
+    md = "\n".join(out).replace(chr(0x2014), ", ").rstrip() + "\n"
+    if missing:
+        md += "\n## Not checked in this run\n\n" + "\n".join(f"- {sid}: no row in Claude's reply" for sid in missing) + "\n"
+    verdicts = {sid: max(v, key=lambda x: RANK[x]) for sid, v in got.items()}
+    return md, verdicts
+
+
+def claude_args(timeout_turns=120):
+    """The same switches the Room uses for a seat, minus the JSON schema: read-only tools, Grace's plan, deny rules."""
+    import room
+    st = room.settings()
+    cli = st["cli"]
+    claude, _ = room.find_claude()
+    a = [claude or "claude", "-p", "--output-format", "json",
+         "--model", str((st.get("models") or {}).get("stills_check") or "opus"),
+         "--tools", "Read,Grep,Glob",
+         "--disallowedTools", "Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "WebSearch", "mcp__*",
+         "--permission-mode", "dontAsk"]
+    if cli.get("permission_prompts_none"):
+        a += ["--permission-prompts", "none"]
+    if cli.get("strict_mcp"):
+        a += ["--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
+    if cli.get("settings_file"):
+        a += ["--settings", room.ensure_team_files()]
+    a += ["--max-turns", str(int(timeout_turns))]
+    if cli.get("no_session_persistence"):
+        a += ["--no-session-persistence"]
+    if cli.get("setting_sources"):
+        a += ["--setting-sources", str(cli["setting_sources"])]
+    a += [str(x) for x in (cli.get("extra_args") or [])]
+    dirs = room.read_dirs()
+    if dirs:
+        a += ["--add-dir"] + dirs
+    return a
+
+
+def write_manifest(out_path, items):
+    """structure/<check name>.stills.json next to the check: name, size and sha1 of every still the check was given, so
+    "a newer still came in after the check" is decided by the picture, never by the file date (2026-11-28)."""
+    import hashlib, json
+    man = {}
+    for i in items or []:
+        for f in i.get("stills") or []:
+            try:
+                h = hashlib.sha1()
+                with open(f, "rb") as fh:
+                    for b in iter(lambda: fh.read(1 << 20), b""):
+                        h.update(b)
+                man[os.path.basename(f)] = {"sha1": h.hexdigest(), "size": os.path.getsize(f), "shot": i.get("shot")}
+            except OSError:
+                pass
+    mp = out_path[:-3] + ".stills.json" if out_path.endswith(".md") else out_path + ".stills.json"
+    with open(mp, "w", encoding="utf-8") as fh:
+        json.dump(man, fh, ensure_ascii=False, indent=1, sort_keys=True)
+    return mp
+
+
+def run(pid, log=None, holder=None, items=None):
+    """One stills check for every shot that is due, or for exactly `items` ([{shot, stills, end}], auto-fix's check of
+    the stills it just made). -> (ok, message, path or None)"""
+    import room
+    say = log or (lambda m: None)
+    ctx, due_items = due(pid)
+    if items is None:
+        items = due_items
+    if not items:
+        return True, "Nothing to check: every still is covered by a current stills check.", None
+    if not os.path.exists(METHOD):
+        return False, "team/stills-check-method.md is missing, so Studio has no method to send.", None
+    claude, how = room.find_claude()
+    if not claude:
+        return False, f"Claude Code was not found ({how}). Install it, or set claude_path in team/settings.yaml.", None
+    stt = room.setup_status()
+    if not stt.get("ok"):
+        return False, "Claude is not ready on your plan: " + str(stt.get("msg") or stt.get("why") or "see the Room's setup check"), None
+    d, p = ctx["d"], ctx["p"]
+    day = datetime.date.today().isoformat()
+    out_path = target(d, day)
+    say(f"Cutting zoomed crops of the masters for {len(items)} shot(s)")
+    cl = crops(d, p, os.path.join(p.get("_vroot") or ctx["media"], "qc", "stills-check-crops", day))
+    text = open(METHOD, encoding="utf-8").read().rstrip() + "\n\n" + brief(ctx, items, day, out_path, cl)
+    say(f"Claude is checking {', '.join(i['shot'] for i in items)}")
+    t0 = time.time()
+    n = sum(len(i["stills"]) for i in items)
+    r = room.Proc(claude_args(max(60, 12 * n + 20)), text, d, max(900, 240 * n), holder).run()
+    obj = room.parse_json_out(r.get("out"))
+    res = str((obj or {}).get("result") or "")
+    if r.get("cancelled"):
+        return False, "Stopped. No check file was written.", None
+    if r.get("timed_out"):
+        return False, "Claude took too long; no check file was written. Try again, or check fewer shots.", None
+    if r.get("rc") != 0 or not obj or obj.get("is_error"):
+        err = (res or r.get("err") or r.get("out") or f"exit {r.get('rc')}").strip()[-400:]
+        if room.limit_hit(err):
+            return False, "Your Claude plan's usage limit was reached; no check file was written. Try again when it resets.", None
+        return False, "Claude did not finish; no check file was written. " + err, None
+    md, verdicts = tidy(res, items)
+    if md is None:
+        return False, f"No check file was written: {verdicts}.", None
+    if os.path.exists(out_path):          # another check landed while Claude worked: take the next free name
+        out_path = target(d, day)
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write(md)
+    write_manifest(out_path, items)
+    c = {k: list(verdicts.values()).count(k) for k in ("KEEP", "FIX", "REDO")}
+    mins = (time.time() - t0) / 60
+    return True, (f"Stills check written: {rel(d, out_path)} ({c['KEEP']} KEEP, {c['FIX']} FIX, {c['REDO']} REDO, "
+                  f"{len(verdicts)} of {len(items)} shots, {mins:.0f} min). Nothing was approved."), out_path
+
+
+def run_autofix(pid, log=None, holder=None, cont=False, allowance=None):
+    """Run stills check, then auto-fix (bin/autofix.py): FIX and REDO stills to Atlas, checked again, at most 2 rounds,
+    at most autofix.max_usd a run. cont: carry on a paused run from its last check file (no new first check).
+    -> (ok, message, spent)"""
+    import autofix as A
+    say = log or (lambda m: None)
+    d = lgc.load(pid)[0]
+    if cont:
+        info = A.paused_info(d)
+        if not info or not info.get("check") or not os.path.exists(os.path.join(d, info["check"])):
+            return False, "There is no paused auto-fix to carry on.", 0.0
+        path, msg = os.path.join(d, info["check"]), ""
+    else:
+        ok, msg, path = run(pid, log=say, holder=holder)
+        if not ok or not path:
+            return ok, msg, 0.0
+        md = open(path, encoding="utf-8").read()
+        if not any(v in ("FIX", "REDO") for _, _, v in A.rows(md)):
+            return True, msg, 0.0
+    c = A.config(lgc.load(pid)[1])
+    if not c.get("enabled", True):
+        return True, msg, 0.0
+    ok2, msg2, spent = A.run(pid, path, lambda p_, its: run(p_, log=say, holder=holder, items=its), log=say,
+                             allowance=allowance, cont=cont)
+    return ok2, ((msg + " ") if msg else "") + msg2, spent
+
+
+def main(argv=None):
+    a = list(sys.argv[1:] if argv is None else argv)
+    if not a:
+        print(__doc__)
+        return 2
+    pid = a[0]
+    ctx, items = due(pid)
+    if "--brief" in a:
+        day = datetime.date.today().isoformat()
+        print(open(METHOD, encoding="utf-8").read().rstrip() + "\n\n" + brief(ctx, items, day, target(ctx["d"], day), []))
+        return 0
+    if "--run" in a:
+        if "--autofix" in a:
+            ok, msg, _ = run_autofix(pid, log=print)
+        else:
+            ok, msg, _ = run(pid, log=print)
+        print(msg)
+        return 0 if ok else 1
+    if not items:
+        print("Nothing to check: every still is covered by a current stills check.")
+    for i in items:
+        print(f"{i['shot']}: " + ", ".join(os.path.basename(f) for f in i["stills"]))
+    print(f"about {minutes(items)} minutes on your Claude plan" if items else "")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

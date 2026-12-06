@@ -1,0 +1,6 @@
+date,shot,type,tool,model,prompt_ref,cost_usd,credits,keeper,failure_reasons,file,version
+2026-11-25,S03,video,dreamina,seedance_dreamina 720p 4.0s,jobs.jsonl e88d890b-c641-4e,0.5893,,,,S03_v1_seedance_dreamina.mp4,
+2026-11-25,S08,video,dreamina,seedance_dreamina 720p 4.0s,jobs.jsonl 6b3b3878-4e85-46,0.2267,,,,S08_v1_seedance_dreamina.mp4,
+2026-11-25,S08,video,dreamina,seedance_dreamina 720p 4.0s,jobs.jsonl 4823df94-ae68-48,0.2267,,,,S08_v2_seedance_dreamina.mp4,
+2026-11-25,G5,video,dreamina,seedance_dreamina 720p 10.0s,jobs.jsonl a9120333-2b70-49,0.5667,,,,G5_v1_seedance_dreamina.mp4,
+2026-11-25,S08,video,dreamina,seedance_dreamina 720p 4.0s,jobs.jsonl 3c03f9b6-7ead-4a,0.2267,,,,S08_v3_seedance_dreamina.mp4,

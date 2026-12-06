@@ -1,0 +1,272 @@
+Visual Direction
+The sequence opens directly with physical violence, without a conventional establishing shot. The camera stays close to Ivy, emphasizing her vulnerability and the men's physical dominance. Two overhead wide shots establish the geography of the narrow alley and reinforce the shifting power dynamics.
+The environment is a rain-soaked New Orleans back alley illuminated by purple, magenta, and blue neon. Distant carnival jazz continues throughout this sequence.
+The violence should feel threatening and uncomfortable rather than choreographed or glamorous. Ivy remains defiant until the men close in, when her fear briefly becomes visible.
+
+SHOT 01 — THE IMPACT
+Framing: Extreme Close-Up (ECU)Camera: Fast, direct impact framingEstimated duration: 1–2 seconds
+A man's fist SLAMS into Ivy's face. We enter the scene mid-violence, without showing who throws the punch.
+Sound: A sharp, heavy impact against distant carnival jazz.
+SHOT 02 — AGAINST THE WALL
+Framing: Medium Close-Up (MCU), allowing room for the physical impactCamera: Handheld, following the movementEstimated duration: 3 seconds
+Ivy crashes against a brick wall. Blood trickles from the corner of her mouth. She slowly lifts her head, her visible eye burning with defiance.
+Coverage priority: Capture the impact, blood, and Ivy's defiant expression clearly.
+SHOT 02-2 — THE GIRL ESCAPES
+Framing: Point-of-View Shot (POV) / Wide Shot (WS)Camera: Low angle from Ivy's position against the wall, slightly handheldEstimated duration: 2 seconds
+From Ivy's POV, two men loom in the foreground, partially obstructing her view down the narrow alley.
+In the distance, a frightened young woman runs desperately toward the brightly lit street, disappearing into the lively carnival crowd.
+The warm glow of the street contrasts with the dark, neon-soaked alley where Ivy remains trapped.
+Visual direction: Keep the two men as dark, slightly out-of-focus foreground silhouettes, framing the fleeing girl in the distance. The girl's escape should be immediately readable without drawing attention away from Ivy's vulnerable position.
+Sound: Distant carnival jazz and crowd noise grow briefly more prominent as the girl reaches the street.
+Directorial intent: Establish the girl Ivy has just protected and visually reinforce the contrast between her escape to safety and Ivy's entrapment.
+
+SHOT 03 — OVERHEAD MASTER / FIRST REVEAL
+Framing: Extreme High Angle / Overhead Extreme Wide Shot (EWS)Camera: Static or extremely subtle push-inEstimated duration: 3 seconds
+An overhead view reveals the narrow neon-lit alley. Ivy is down against one side of the brick wall, surrounded by three men. Their positions establish that she has no clear escape route.
+MAN #1 (O.S.)That girl was ours...
+Visual reference: High-angle cyberpunk alley with strong purple and magenta reflections on wet pavement.
+SHOT 04 — MAN #1
+Framing: Medium Shot (MS), slightly low angleCamera: Subtle push-inEstimated duration: 2–3 seconds
+Man #1 stands over Ivy, finishing his accusation with contempt.
+MAN #1...You just had to play hero.
+SHOT 05 — MAN #2
+Framing: Medium Shot (MS)Camera: Static or slight forward movementEstimated duration: 2–3 seconds
+Man #2 looks down at Ivy with a threatening smile.
+MAN #2Guess you'll have to take her place.
+SHOT 06 — THE REACTION
+Framing: Medium Two-ShotCamera: StaticEstimated duration: 1–2 seconds
+The other two men exchange leering looks and laugh, clearly enjoying Ivy's predicament.
+Sound: Their laughter briefly cuts through the carnival jazz.
+SHOT 07 — IVY'S DEFIANCE
+Framing: Close-Up (CU)Camera: Static, intimateEstimated duration: 2–3 seconds
+Ivy wipes the blood from the corner of her mouth with her thumb. She looks up at the men, unimpressed despite her injuries.
+IVYYou guys really need a hobby.
+SHOT 08 — GRABBED BY THE HAIR
+Framing: Medium Close-Up (MCU) on IvyCamera: Handheld, reacting to the sudden movementEstimated duration: 2 seconds
+Man #3 grabs Ivy by the hair and violently yanks her head upward. Ivy struggles against his grip.
+Blocking: Man #3 controls Ivy from behind or slightly to her side, leaving her hands close enough to the ground for the subsequent action.
+SHOT 09 — OVERHEAD MASTER / THE APPROACH
+Framing: Extreme High Angle / Overhead EWSCamera: Same setup and composition as Shot 03Estimated duration: 2 seconds
+Return to the overhead master. Man #3 holds Ivy down while Man #1 slowly approaches her. Man #2 remains nearby, blocking any easy escape.
+Directorial intent: The repeated overhead composition makes the approaching threat visible through blocking rather than dialogue.
+SHOT 10 — THE BELT
+Framing: Medium Shot (MS) on Man #1Camera: Slow, controlled push-inEstimated duration: 2 seconds
+Man #1 approaches with a sinister grin and begins unbuckling his belt.
+Direction: Keep the action brief and suggestive. The threat should register without prolonged or explicit imagery.
+SHOT 11 — IVY PANICS
+Framing: Medium Close-Up (MCU)Camera: Handheld, slightly unstableEstimated duration: 2–3 seconds
+Ivy's defiance gives way to genuine fear. She struggles against Man #3's grip, trying to pull free. One hand begins searching desperately along the pavement, unnoticed by the men.
+IVYLet me go!
+SHOT 12 — THE METAL SHARD
+Framing: Extreme Close-Up / InsertCamera: Ground-level, staticEstimated duration: 1–2 seconds
+Ivy's fingers scrape across the wet pavement until they find a jagged piece of rusted metal. She closes her hand around it.
+Continuity: Establish which hand retrieves the shard and maintain the same hand for the subsequent palm-cutting shot.
+SHOT 13 — MAN #3 MOCKS HER
+Framing: Medium Shot (MS)Camera: Static or slight pullbackEstimated duration: 2–3 seconds
+Man #3 notices the metal shard in Ivy's hand. He releases her hair, shoves her away, and rises to his feet, laughing at her pathetic attempt to defend herself.
+MAN #3(laughing)You think that's gonna scare us?
+SHOT 14 — IT'S NOT FOR YOU
+Framing: Close-Up (CU) on IvyCamera: Static, allowing the performance to carry the momentEstimated duration: 2–3 seconds
+Ivy looks up at the men. Her fear gives way to a faint, almost knowing smile. She holds the shard just out of frame.
+IVYIt's not for you.
+
+SHOT 15 — THE CUT
+Framing: Extreme Close-Up (ECU) / InsertCamera: Locked-off or minimal movementEstimated duration: 1–2 seconds
+Without hesitation, Ivy draws the jagged metal shard across her palm, opening a cut. Blood begins to gather in her hand.
+Sound: The scraping of metal against skin, beneath the distant carnival jazz.
+SHOT 16 — THE BLOOD DROP
+Framing: Macro / Extreme Close-UpCamera: Locked-off, close to the pavementEstimated duration: 2 seconds
+A single drop of blood falls into a shallow puddle. The instant it makes contact, the carnival jazz cuts off completely. Concentric ripples spread across the water, disturbing the neon reflections.
+Sound: An abrupt transition from lively carnival jazz to unnatural silence.
+Visual note: slow motion. Keep the supernatural effect subtle. No glowing symbols or energy explosions. The sudden absence of sound is the first indication that something impossible has happened.
+SHOT 17 — THE DARKNESS CLOSES IN
+Framing: Wide Shot (WS), showing all three menCamera: Static, with a subtle push-inEstimated duration: 3 seconds
+The three men stand in the alley as the neon glow from the street begins to dim. Darkness seems to creep inward from the far end of the alley, gradually enclosing them.
+They exchange uncertain looks, their earlier confidence giving way to confusion and unease.
+MAN #2What's going on?
+Lighting: The practical neon remains visible, but its illumination weakens. The environment should feel as though the darkness itself is becoming heavier.
+SHOT 18 — IVY RISES
+Framing: Medium Profile ShotCamera: Static or subtle lateral movementEstimated duration: 3 seconds
+Ivy slowly struggles to her feet, unsteady from the beating. Her wounded hand hangs at her side.
+A deep, guttural growl reverberates through the alley.
+Ivy barely reacts. Behind her, the darkness begins to stir.
+Directorial intent: Contrast Ivy's physical fragility with her unsettling calm. The sound of the creature should suggest enormous scale before it becomes visible.
+SHOT 19 — THE MEN LOOK UP
+Framing: Medium Group Shot / Three-ShotCamera: Slight low angle, subtle push-inEstimated duration: 3 seconds
+The three men stare past Ivy toward something emerging behind her. Their gazes gradually travel upward, higher and higher, as though following an enormous creature rising to its full height.
+Confusion turns into terror. They instinctively step backward.
+Performance: Their reactions must communicate the creature's scale before the audience sees it.
+SHOT 20 — PURE TERROR
+Framing: Tight Close-Up (CU) on Man #3Camera: Slow push-inEstimated duration: 2 seconds
+Man #3 stares upward, frozen in absolute terror. His mouth trembles as he struggles to speak.
+MAN #3What... the... fuck...?
+SHOT 21 — QIONGQI'S FACE REVEAL
+Framing: Medium Close-Up (MCU) / Creature Hero ShotCamera: Slow, controlled revealEstimated duration: 4 seconds
+Dense, dark crimson mist rolls through the shadows. Two enormous light crimson eyes open within it.
+As the smoke slowly shifts, Qiongqi's face emerges from the darkness. Its tiger-like features, massive backward-curving horns, and pale grey-white fur gradually become visible.
+The creature breathing heavily. Wisps of smoke drift around its muzzle and horns.
+VFX direction: The mist should resemble thick, organic smoke with a subtle Chinese ink-wash quality. Avoid cosmic clouds, glowing particles, or science-fiction energy effects.
+SHOT 22 — THE BEAST UNLEASHED / MONEY SHOT
+Framing: Full Shot / Wide Hero CompositionCamera: Low-angle wide shot, with a subtle pullback to accommodate the creature's scaleEstimated duration: 5–6 seconds
+Ivy stands in the foreground, centered, small and battered. Behind her, Qiongqi emerges from the darkness, towering over her slender figure.
+The beast steps forward, revealing its immense body and massive wings. With a thunderous roar, it spreads its wings to their full span.
+The force of the movement sends a powerful gust through the alley. Thick smoke tears apart and rolls outward, loose trash scatters across the wet pavement, and nearby garbage bins topple or slide from the impact.
+For one overwhelming moment, the tiny human figure and the colossal ancient beast occupy the same frame.
+Sound: A thunderous roar, rushing air, rattling metal, and debris scraping across the pavement. The carnival jazz remains absent.
+Directorial priority: This is the sequence's primary money shot. The composition must emphasize the extreme contrast between Ivy's fragile silhouette and Qiongqi's overwhelming size and presence.
+VFX priority: Convincing creature scale, physical weight, wing movement, volumetric smoke displacement, and environmental interaction.
+
+SHOT 23 — PANIC
+Framing: Medium Group Shot (Three-Shot)Camera: Handheld, abrupt backward movementEstimated duration: 1–2 seconds
+The three men scream and stumble backward as Qiongqi's thunderous roar fills the alley. One of them turns to flee.
+Sound: Their screams overlap with the fading roar.
+SHOT 24 — THE FIRST VICTIM
+Framing: Wide Shot / Whip PanCamera: Fast whip pan following the fleeing manEstimated duration: 2 seconds
+The first man sprints toward the end of the alley. Before he can escape, Qiongqi's enormous wing suddenly sweeps across the frame with terrifying speed.
+The massive wing becomes a moving curtain of darkness, its feathered silhouette swallowing the man completely. Smoke and air are violently displaced by its movement, briefly plunging the frame into near-total blackness.
+His scream is abruptly cut off.
+Visual direction: The wing should feel like a sweeping stroke of black ink, with its feathered edges briefly visible against the neon-lit environment. No slow motion or visible physical impact. The disappearance should be sudden and shocking.
+SHOT 25 — THE WARNING
+Framing: Medium Close-Up (MCU) on QiongqiCamera: Low angle, over the second man's shoulder / Approximate POVEstimated duration: 1–2 seconds
+From over the second man's shoulder, Qiongqi turns toward him, baring its enormous fangs. Its muzzle curls into a menacing snarl, revealing rows of sharp teeth.
+A deep growl vibrates through the air.
+SHOT 26 — THE CLAW
+Framing: Medium Close-Up / Approximate POVCamera: Low angle, maintaining the second man's eyelineEstimated duration: 1 second
+Qiongqi suddenly lashes out with one massive claw, striking directly toward the camera.
+Editing: Cut on the fastest point of the movement.
+SHOT 27 — THE IMPACT
+Framing: Side-Profile Wide ShotCamera: Locked-off, with a sharp impact shakeEstimated duration: 2 seconds
+The second man is violently hurled across the frame, traveling from one side of the alley to the other before slamming into a brick wall with tremendous force.
+Dust and loose mortar burst from the impact. The man collapses out of frame as his scream echoes through the narrow alley.
+Visual direction: The static side-profile composition emphasizes the extraordinary force of the attack. The man's sudden movement across the frame should feel almost instantaneous, making Qiongqi's strength seem effortless. Focus on the environmental impact rather than bodily injury.
+SHOT 28 — THE FINAL PLEA
+Framing: Tight Frontal Close-Up (CU) transitioning into a Profile Medium Two-ShotCamera: Slow 60–90-degree orbit / Dolly arc around Man #3Estimated duration: 4–5 seconds
+The third man stands frozen in terror, trembling uncontrollably. Tears stream down his face as he stares upward, barely able to breathe.
+The camera begins in a tight frontal close-up and slowly arcs around him toward his profile. As the composition gradually widens, Qiongqi's enormous head enters the frame, revealing the terrifying difference in scale between them.
+The beast slowly lowers its face until it is inches from the man, almost as though examining an insignificant creature. Its hot breath stirs his hair and clothing.
+The man trembles, struggling to speak.
+MAN #3Please—
+Before he can finish, Qiongqi's jaws suddenly snap forward.
+Camera direction: The continuous orbit transforms an isolated close-up into a terrifying confrontation. Qiongqi should enter the composition naturally as the camera moves, allowing the audience to discover its proximity and overwhelming size.
+Performance: Complete psychological collapse. This is the same man who was laughing at Ivy moments earlier.
+Editing: Cut at the moment of contact, without showing the bite itself.
+SHOT 29 — THE AFTERMATH
+Framing: Static Close-Up / Brick Wall InsertCamera: Locked-offEstimated duration: 1–2 seconds
+A sudden spray of blood strikes the wet brick wall.
+The man's scream ends instantly.
+A sickening crunch and the sound of crushing bone echo briefly through the alley.
+Then silence.
+Visual direction: Keep the violence entirely off-screen. The abrupt sound and blood splatter should allow the audience to imagine something more terrible than what is shown.
+SHOT 30 — THE ALLEY FALLS SILENT
+Framing: Extreme High Angle / Overhead Extreme Wide ShotCamera: Same master composition established in Shots 03 and 09Estimated duration: 3–4 seconds
+Return to the overhead view of the alley.
+The three men are gone. Only Ivy and Qiongqi remain, surrounded by scattered debris and drifting smoke.
+The beast slowly turns toward Ivy and begins approaching her.
+Ivy stands motionless, watching it.
+Sound: Near-total silence, broken only by the creature's heavy breathing and faint environmental ambience.
+Directorial intent: The repeated overhead composition completes the reversal of power. The same alley that once held three men surrounding a helpless girl now contains a colossal beast approaching her. The transition from explosive violence to stillness prepares the audience for the unexpected tenderness of their interaction.
+Cut to the intimate interaction between Ivy and Qiongqi.
+SHOT 31 — THE APPROACH
+Framing: Close-Up / Tracking InsertCamera: Low-angle tracking, moving alongside Qiongqi's pawsEstimated duration: 1–2 seconds
+Qiongqi's enormous paws move slowly across the wet pavement. Each heavy step sends subtle ripples through the puddles, its claws scraping lightly against the ground.
+Its deep, labored breathing fills the silence.
+Sound: Heavy breathing, soft footfalls, and the faint movement of water.
+Directorial intent: The creature's immense physical presence remains intimidating, but its movement has become noticeably slower and gentler.
+SHOT 32 — THE FIRST TOUCH
+Framing: Profile Medium Two-ShotCamera: Static or very subtle push-inEstimated duration: 3–4 seconds
+Ivy stands quietly as Qiongqi approaches her. The enormous beast slowly lowers its head until its forehead gently presses against hers.
+Ivy closes her eyes, accepting the touch.
+The terrifying creature that moments ago slaughtered three men now behaves with extraordinary tenderness toward this small, battered woman.
+Performance: Ivy shows no fear. Her expression softens, revealing a vulnerability she has not allowed anyone else to see.
+Visual direction: Emphasize the contrast in scale. Qiongqi's enormous head should dwarf Ivy without obscuring the intimacy of their connection.
+SHOT 33 — THE AFFECTION
+Framing: Close-Up / InsertCamera: Static, intimateEstimated duration: 2 seconds
+Ivy's hand gently reaches beneath Qiongqi's massive jaw, scratching its thick pale fur.
+The beast leans into her touch, releasing a deep, rumbling purr.
+Sound: A low, resonant purr, almost like an enormous house cat.
+Visual direction: Capture the tactile interaction between Ivy's fingers and Qiongqi's fur. The creature's movement should feel instinctive and affectionate.
+SHOT 34 — I MISSED YOU TOO
+Framing: Close-Up (CU) on Ivy, beginning in partial profileCamera: Subtle push-in or locked-offEstimated duration: 3–4 seconds
+Ivy gently nuzzles her forehead against Qiongqi's, lingering in the embrace.
+She slowly turns her face slightly toward the camera, her expression soft and vulnerable. For a fleeting moment, the loneliness beneath her tough exterior becomes visible.
+IVYI know. I missed you too.
+A quiet beat.
+The distant carnival jazz gradually returns, faint at first, then slowly growing clearer.
+Performance: The line should feel private and deeply familiar, as though she is speaking to the only being in the world who truly understands her. Avoid excessive sentimentality.
+SHOT 35 — THE WORLD RETURNS
+Framing: Full Shot / Wide Two-ShotCamera: Static or subtle pullbackEstimated duration: 2–3 seconds
+Ivy and Qiongqi remain together in the middle of the alley.
+The darkness surrounding them begins to recede. Warm light from the street gradually spills back into the alley, illuminating the wet pavement and surrounding brick walls.
+The distant carnival jazz grows louder. The ordinary world is returning.
+Lighting: Transition gradually from the oppressive darkness of Qiongqi's arrival to the familiar purple, magenta, and warm streetlight tones established earlier.
+Directorial intent: Their brief moment together feels suspended outside the ordinary world. As the lights and music return, the audience senses that their time together is ending.
+SHOT 36 — THE GOODBYE
+Framing: Close-Up (CU) on Ivy, with Qiongqi partially in frameCamera: StaticEstimated duration: 3 seconds
+Ivy slowly lifts her head and looks at Qiongqi, a trace of sadness passing across her face.
+She gives the beast one last gentle stroke.
+A quiet beat.
+Qiongqi begins dissolving into drifting crimson embers. Its enormous form gradually disappears from beside her, leaving Ivy's hand suspended in empty air.
+VFX direction: The transformation should feel delicate and organic, like glowing embers carried away by a faint breeze. Avoid explosive particles or science-fiction disintegration effects.
+Performance: Ivy is familiar with this goodbye, but that does not make it any less painful.
+SHOT 37 — ALONE AGAIN
+Framing: Wide Shot from the alley entranceCamera: Locked-offEstimated duration: 2 seconds
+From the brightly lit entrance of the alley, Ivy stands alone beneath a streetlight.
+The enormous creature is gone. The surrounding space suddenly feels empty.
+Beyond the alley, the carnival continues, its music and distant laughter drifting into the darkness.
+Composition: Ivy should appear small within the environment, surrounded by negative space. The contrast between the lively street and the deserted alley emphasizes her isolation.
+SHOT 38 — WALKING AWAY
+Framing: Close-Up (CU) transitioning to Medium Close-Up (MCU)Camera: Subtle follow or slight pullbackEstimated duration: 2–3 seconds
+Ivy slowly lifts her head, gathering herself.
+She turns away from the street and begins limping deeper into the deserted alley, her body still aching from the beating.
+Performance: A quiet return to emotional self-protection. No tears or dramatic breakdown. She simply continues on her own.
+SHOT 39 — DISAPPEARING INTO THE DARKNESS / THE WATCHER REVEALED
+Framing: Wide Shot transitioning into an Extreme High Angle / Bird's-Eye EWS, then an Over-the-Shoulder Wide ShotCamera: Continuous crane up and pullback, gradually transitioning into the mysterious man's over-the-shoulder perspectiveEstimated duration: 5–6 seconds
+Ivy walks farther into the darkness, away from the warm lights and distant carnival.
+The camera slowly pulls back and rises above the alley, gradually returning to the familiar bird's-eye perspective established earlier.
+As the frame widens, Ivy becomes smaller and smaller, a solitary figure moving through the vast, neon-lit alley.
+The streetlights stretch her shadow into a long, lonely silhouette across the wet pavement.
+The camera continues pulling back, rising toward a nearby rooftop.
+Gradually, the shoulder and silhouette of a mysterious man enter the foreground, revealing that the elevated view of Ivy has been framed from his vantage point all along.
+Far below, Ivy continues walking into the darkness, unaware that she is being watched.
+Sound: Carnival jazz continues in the distance, accompanied by the faint echo of Ivy's footsteps.
+Directorial intent: The continuous camera movement transforms a moment of solitude into an unsettling revelation. The recurring bird's-eye perspective takes on a new meaning, suggesting that Ivy has been under observation throughout the scene.
+Camera direction: Maintain one uninterrupted pullback from Ivy's departure to the rooftop reveal. The mysterious man's shoulder should enter the frame only near the end of the movement, preserving the surprise.
+Transition: Cut to the extreme close-up of the mysterious man's lower face in Shot 40.
+SHOT 39 — THE WATCHER REVEALED (CONTINUATION)
+Framing: Extreme High Angle / Bird's-Eye EWS transitioning into an Over-the-Shoulder Wide ShotCamera: Continuous crane back / PullbackEstimated duration: 2–3 seconds (continuation of the previous shot)
+Continuing the camera movement from Scene 1D, the camera pulls farther away from Ivy, who is now a tiny figure disappearing into the dark alley below.
+As the camera retreats, the shoulder and silhouette of a mysterious man gradually enter the foreground.
+The composition reveals that the elevated view of the alley has been framed from the man's position on a rooftop overlooking the city.
+He stands motionless, watching Ivy disappear into the darkness.
+Directorial intent: Recontextualize the recurring bird's-eye perspective. What initially appeared to be an objective view of Ivy's isolation now suggests that she has been under observation.
+Camera direction: The transition must feel seamless, as though the camera has been pulling back toward the watcher all along.
+SHOT 40 — FOUND HER / BIFANG REVEAL
+Framing: Extreme Close-Up (ECU) transitioning into a Close-Up (CU), then a Medium / Wide RevealCamera: Continuous pullback with a controlled pivot around the mysterious manEstimated duration: 5–7 seconds
+A tight, slightly angled close-up, approximately 30 degrees off frontal, frames only the mysterious man's jaw and mouth, concealing his identity.
+He calmly raises a phone to his ear.
+MYSTERIOUS MANFound her.
+He lowers the phone.
+Sound: A distinct call-disconnect tone.
+The camera slowly pulls back, revealing his entire face for the first time. His expression remains cold and unreadable.
+Suddenly, flickering blue-green firelight illuminates one side of his face.
+The camera pivots toward his profile and continues pulling back, revealing the source of the eerie glow.
+Behind him, BIFANG, an enormous one-legged mythical bird, stands perched on the rooftop's steel framework.
+Blue-green flames ripple across its feathers as it slowly unfurls its magnificent wings and raises its head toward the night sky.
+Lighting: The supernatural blue-green firelight contrasts sharply with the purple, magenta, and amber glow of New Orleans below.
+Directorial intent: Build the reveal in stages: the man's identity, the mysterious firelight, and finally the creature itself. The camera should reveal Bifang through its movement rather than through an abrupt cut.
+VFX priority: Convincing blue-green flame interaction with the man's face, consistent rooftop geography, Bifang's one-legged anatomy, and believable wing movement.
+SHOT 41 — THE COMING STORM
+Framing: Extreme Wide Shot / Rooftop Establishing Hero ShotCamera: Slow, continuous pullbackEstimated duration: 2–3 seconds
+A wide view reveals the mysterious man and Bifang perched high above the city on an exposed steel beam along the rooftop.
+Far below, New Orleans glows with carnival lights, crowded streets, and vibrant nightlife.
+Bifang spreads its enormous flaming wings and releases a piercing, otherworldly shriek across the city.
+The camera continues pulling back, making the man and the creature appear increasingly small against the vast urban landscape.
+A sudden rumble of thunder rolls across the sky. Lightning flashes through the clouds, briefly illuminating the entire rooftop.
+The distant carnival jazz swells louder and louder, almost defiantly cheerful against the approaching storm.
+The contrast between the lively city below and the supernatural threat above suggests that something far greater is about to unfold.
+Sound: Bifang's piercing shriek, thunder, a sharp crack of lightning, and carnival jazz rising into the final cut.
+Final image: The mysterious man and Bifang silhouetted against the stormy New Orleans skyline.
+CUT TO BLACK.
+
+
+

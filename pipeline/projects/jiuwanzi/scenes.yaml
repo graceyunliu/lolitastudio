@@ -1,0 +1,51 @@
+# Set geography for 九万字. Marks are metres on a top-down plan (x east, y north).
+# Cameras are added when the shot breakdown is written; then run `lgc.py blocking jiuwanzi --maps`.
+aspect: "16:9"     # landscape version first (2026-11-12); switch to 9:16 for the vertical pass
+# All cameras stay EAST of the line (x > 0), so the enemy is always frame right and north (the exile) is frame right.
+scenes:
+  - id: storm_valley
+    cast: {nuba: 女魃, fengbo: 风伯, yushi: 雨师, warriors: 蚩尤战士}
+    line: [nuba_land, enemy_front]     # 女魃 vs the army: keep the camera on the south side
+    marks:
+      nuba_land: [0, 0]         # where she lands in the mud
+      clash: [0, 6]             # where she meets the warriors
+      enemy_front: [0, 14]      # front rank of 蚩尤's warriors
+      ridge_camp: [8, 40]       # banners on the ridge
+      wind_sky: [-4, 10]        # 风伯 hovers west, high (moved in from -6 so his reveal can be a medium shot)
+      flood_edge: [7, 8]        # 雨师 stands in the flood, east
+      turn_spot: [0, 9]         # where she raises her hand and the storm stops
+    props:
+      river: {at: [10, 4], r: 3}
+      broken_chariot: {at: [-4, 3], r: 1}
+    cameras:
+      est:      {at: [30, -25], facing: 125, lens: 24, height: 6}     # S01 storm over the whole valley
+      land:     {at: [4, -3],   facing: 143, lens: 28, height: 0.6}   # S02 low angle on her landing
+      face:     {at: [1.6, 1.6], facing: 218, lens: 85, height: 1.6}  # S03, S07 her face / hands
+      mask:     {at: [3, 11.5], facing: 151, lens: 50, height: 1.4}   # S04 warrior mask close
+      wind:     {at: [0.5, 9],  facing: 167, lens: 35, height: 0.8, tilt: 25}   # S05 风伯 reveal, looking up
+      rain:     {at: [9.5, 5.5], facing: 151, lens: 35, height: 0.7}  # S06 雨师 reveal, low
+      standoff: {at: [25, 6],   facing: 180, lens: 35, height: 2.0}   # S08, S15 three-way wide
+      charge:   {at: [3, -2],   facing: 125, lens: 35, height: 1.5}   # S09 over her shoulder at the charge
+      hit:      {at: [8, 4.5],  facing: 170, lens: 35, height: 1.4}   # S10 first strike, medium wide
+      blast:    {at: [5, 6.5],  facing: 180, lens: 35, height: 1.6}   # S11 shockwave, her left, ranks blown out frame right
+      dive:     {at: [6, 3],    facing: 135, lens: 28, height: 0.6, tilt: 20}   # S12 风伯 dives, she meets him
+      whip:     {at: [3, -3],   facing: 88,  lens: 35, height: 1.2}   # S13 雨师's water whips, her left, him right
+      contact:  {at: [2, 4.5],  facing: 141, lens: 50, height: 1.5}   # S14 whip hits her forearm
+      clash:    {at: [4, -5],   facing: 92,  lens: 28, height: 1.5}   # S15 wind and rain together
+      clash2:   {at: [9, 7],    facing: 170, lens: 35, height: 1.5}   # S15 matches the approved clash image: her left, 风伯 high mid-frame, 雨师 right
+      turn:     {at: [4, 3],    facing: 142, lens: 28, height: 0.5, tilt: 20}   # S16 the turn, low angle to the sky
+  - id: village_road
+    cast: {nuba: 女魃, villagers: 村民}
+    line: [door_row, road_north]
+    marks:
+      door_row: [-4, 0]          # houses on the west side of the road
+      road_start: [0, 0]
+      door1: [-3.6, 2]          # doorway of house1, facing the road
+      road_north: [0, 30]
+    props:
+      house1: {at: [-5, 2], r: 1.5}
+      house2: {at: [-5, 7], r: 1.5}
+    cameras:
+      doors:    {at: [-1.5, 3.5], facing: 204, lens: 50, height: 1.5}   # S17 hands closing doors
+      north:    {at: [1, -4],   facing: 88,  lens: 35, height: 1.6}     # S18 behind her, looking north up the road like the village_road_north master; houses frame left
+

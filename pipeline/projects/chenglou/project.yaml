@@ -1,0 +1,45 @@
+# lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
+project:
+  id: chenglou
+  title: "露娜 vs 李白：城楼"
+  shelf: production             # production | inventory | parked (Projects menu; Done is worked out from the files)
+  format: fight            # music_video | narrative_short | pov_short | explainer
+  modules: [historical, character_continuity, fight]   # no music in the cut: Grace adds it on TikTok (Dec 5)
+  platform: tiktok
+  aspect_ratio: "9:16"
+  resolution: [1080, 1920]
+  target_seconds: 30
+  budget_cap_usd: 15.0
+  style: null                    # a folder in kb/craft/styles/, e.g. stylized-cinematic-mythic-realism
+  universe: honor_of_kings                 # shared world across projects, e.g. shanhaijing (九尾狐, 九万字)
+  video_model: seedance_dreamina   # every shot's video model unless a shot sets model (with model_by); from rules/models.yaml current_video at creation
+  still_model: openai_flare   # stills via API (rules/models.yaml images): openai_flare is written at creation only when OPENAI_API_KEY is in .env
+  media_root: media          # where stills, clips and renders live (absolute or relative to this file)
+  created: 2026-12-05
+
+# Eight phases (spec section 3.1). Each gate: open | done | waived (add a reason).
+gates:
+  intent: done        # Grace Dec 5 14:51: 30 s, one Seedance 2.5 run (about 870 credits), $15 cap; 王者荣耀 fan piece (露娜, 李白) posted on her TikTok, music added there
+  source: open        # song brief, lyric map, history vs legend, references
+  structure: open     # treatment chosen, beat map, hook, ending
+  continuity: open    # character, set and prop masters approved
+  plan: waived        # Grace Dec 5 ("30秒，一条 2.5 直出"): no stills or shot ledger; the beats are written in structure/beat-map.md and the prompt, masters as references (as G04)
+  produce: open       # all keeper stills and clips logged
+  edit: open          # picture lock from edit.yaml, QC passed
+  release: open       # exported, posted, caption, disclosure
+  learn: open         # results logged, lessons promoted
+
+open_questions: []     # anything Grace must decide; blocks the next phase while not empty
+
+masters:
+  - {id: luna_master_sheet, kind: character, file: masters/luna_master_sheet_v9_correct_hair_tie_cape.png, approved: true}   # from baojun; used for G03, G04
+  - {id: libai_master_sheet, kind: character, file: masters/libai_master_sheet.png, approved: true}   # from baojun; used for G03, G04
+
+sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
+  - id: seq-01
+    shots: []
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+
+notes: ""

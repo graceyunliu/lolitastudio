@@ -1,0 +1,1122 @@
+# Shot ledger for Eigen prompt tests, group BS (brand and spec): 40 prompts. seq-01 is batch 1 (run first), seq-02 is batch 2. Tracker Sheet: https://claude.ai/artifact/3sFjJCSoZ8Ltt3AjgAyoLC
+shots:
+- id: BS01
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: '马戏: juggling physics, exact count (3)'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 马戏
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: juggling physics, exact count (3)
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 马戏团帐篷里，白脸小丑单脚站在木箱上，抛接红、黄、蓝三个小球，轨迹清晰、球不互换，他边抛边眨眼微笑。中景固定镜头，暖色聚光灯，观众虚化。音效：小球落手轻响、零星掌声与笑声，无音乐。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS06
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: '搞笑: chase, comic expression, follow cam'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 搞笑
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: chase, comic expression, follow cam
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 森林小路上，一只小猫双爪举着相机惊恐地狂奔，身后一头棕熊咆哮着追赶。镜头在小猫前方倒退跟拍。音效：小猫急促喘气、熊的吼声、落叶被踩碎声。[跟随]
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS13
+  sequence: seq-01
+  time:
+  - 0
+  - 15
+  beat: '古装喜剧: Sichuan dialect, two-person dialogue'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 古装喜剧
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Sichuan dialect, two-person dialogue
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 古装剧场景，雕花窗前，一对锦衣夫妻本该文绉绉对白，丈夫却用四川话说："娘子，今晚吃火锅噻？"妻子翻白眼用四川话回："吃吃吃，就晓得吃！"正反打镜头，暖色烛光。音效：烛火声、窗外虫鸣。15秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS19
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: '仙侠搞笑: 3-beat timing, deadpan reveal, guzheng'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 仙侠搞笑
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: 3-beat timing, deadpan reveal, guzheng
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 0-3秒：清晨山门后厨小院，白衣师姐负手立于石台，银色飞剑绕身一周，青衣师妹仰望。3-6秒：师妹问："师姐，这是什么剑法？"师姐淡淡道："万剑归宗。"飞剑射向案板。6-10秒：葱段齐刷刷切好落进锅里，音乐骤停，师妹面无表情："葱好了，面还没下。"切师姐尴尬特写。音效：古筝、剑鸣、切菜声、木鱼一响。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS21
+  sequence: seq-01
+  time:
+  - 0
+  - 15
+  beat: '城市奇观vlog: scale, crowd, calm realism'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 城市奇观vlog
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: scale, crowd, calm realism
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 手机手持vlog视角，成都太古里，一只楼房大小的超写实大熊猫卡在两栋老建筑之间，下巴搭在屋檐上。路人淡定拍照，店主递上一串竹子装饰，熊猫嗅了嗅失去兴趣。音效：人群闲聊、街头背景音，结尾路人旁白："成都人，见怪不怪。"15秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS22
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: '萌宠: fixed surveillance angle, timestamp text'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 萌宠
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: fixed surveillance angle, timestamp text
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 监控摄像头俯视角度，面包店后厨深夜，一只橘猫站在案板上用前爪认真揉面团，做成牛角包形状，然后抬头看向摄像头"喵"了一声。画面左上角有跳动的时间戳。音效：冰箱低频嗡鸣、烤箱计时滴答、一声猫叫。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS23
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: '解压ASMR: cutting, refraction, ASMR sound'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 解压ASMR
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: cutting, refraction, ASMR sound
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 竖屏4K微距。大理石台面上放着一颗透明玻璃质感的粉色草莓，内部可见折射光点。菜刀从正面缓缓切下，一片片薄片倒下，刀移向下一刀。柔和漫射光，背景干净。音效：清脆玻璃切割声、刀刃摩擦声，无音乐。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS29
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: '品牌: Chinese text on glass/curved surface'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 品牌
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Chinese text on glass/curved surface
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 木桌上一只透明玻璃茶杯，杯身印着两个清晰的书法字"山茶"，茶水倒入时，文字随杯壁弧度和液体折射轻微变形。镜头缓慢环绕半圈。柔和自然窗光。音效：倒茶水声、瓷器轻碰。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS30
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: '电商: voiceover plus 花字 price graphic'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 电商
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: voiceover plus 花字 price graphic
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 竖屏电商短视频，货架上一瓶蓝色洗发水，镜头从货架推进到瓶身。女声热情配音："今天限时，九块九！"画面同步弹出跳动的红色大字"9.9元"和黄色爆炸贴纸花字。明亮棚光。音效：叮咚提示音、欢快节拍。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS31
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: '文字动效: Chinese kinetic text, mood shift'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 文字动效
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Chinese kinetic text, mood shift
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 黑暗中，金色大字逐句浮现："慢慢来"，停顿后出现"比较快"。背景从漆黑过渡到日出暖光，文字边缘有细微光晕，最后定格为干净的结尾画面。居中构图。音效：低频氛围音逐渐明亮，结尾一声清脆钟响。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS37
+  sequence: seq-01
+  time:
+  - 0
+  - 10
+  beat: '实验: continuous morph, scale change'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 实验
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: continuous morph, scale change
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'One continuous shot. Extreme macro of cappuccino foam dusted with cocoa. The camera pushes forward slowly as the foam ridges become sand dunes and the cocoa grains become drifting desert dust, until it is a vast desert at golden hour. Shallow depth of field, backlight. Sound: soft café hum fading into desert wind. 10s.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS02
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '萌宠: camera pull-back then follow, balance'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 萌宠
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: camera pull-back then follow, balance
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 一只穿红马甲的小猴子在马戏团圆形场地骑独轮车，先直行，再减速转弯。镜头先向后拉成全景，再跟随猴子移动。明亮舞台灯，木屑地面。音效：车轮吱呀、铃铛、观众惊呼。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS03
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '美妆: mirror reflections, hand-prop interaction'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 美妆
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: mirror reflections, hand-prop interaction
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 化妆间里，一位短发女子对着大镜子涂口红，桌上还有一面小圆镜同时映出她的侧脸。近景，缓慢推进，柔和顶光加暖色化妆灯泡。音效：口红旋开的咔哒声、轻微呼吸声、远处吹风机声。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS04
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '纪录片: time progression in one take'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 纪录片
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: time progression in one take
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 一位骑手在辽阔草原上策马奔驰，十秒内依次经过春天野花、夏日绿草、秋天金黄、冬季白雪，季节随马蹄自然过渡。航拍侧跟，纪录片质感。音效：马蹄声、风声随季节变化，冬天只剩风雪声。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS05
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '体育: bracket camera syntax, water physics'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 体育
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: bracket camera syntax, water physics
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 跳水馆，一位女运动员从十米台起跳，空中转体一周，笔直入水，只溅起一小圈水花。音效：起跳板回弹声、入水的轻响、场馆回声。[跟随，下移]
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS07
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '情感: micro-expressions, acting'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 情感
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: micro-expressions, acting
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 女孩强装镇定地对镜头微笑，眼神躲闪着左右张望，又看回镜头，终于忍不住低头委屈地哭出来。微表情层层变化，影后级表演，专业电影镜头。音效：压抑的抽泣声、室内安静的底噪。[固定镜头]
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS08
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '特效: fast camera, speed'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 特效
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: fast camera, speed
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 穿越机第一人称视角，贴着河面低空俯冲，高速钻进雾气弥漫的山洞，洞内急转弯，冲出洞口后猛然拉升飞向天空。音效：螺旋桨高频嗡鸣、风噪、洞内回声。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS09
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '特效: debris, fire, scale'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 特效
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: debris, fire, scale
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 一头燃烧的火麒麟从天而降，重重砸在破碎的城市街道上，四蹄落地，火焰沿身体蔓延，碎石与火星四溅，远处高楼缓缓倒塌。音效：落地轰鸣、火焰呼啸、玻璃碎裂。[固定镜头]
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS10
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '动画: material texture, stop-motion frame rate'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 动画
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: material texture, stop-motion frame rate
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 黏土定格动画：一只橙色黏土小狐狸穿过黏土森林，冲出悬崖边缘，慢动作跃起，翻滚着落进一堆落叶里。表面可见指纹痕迹，每秒约12帧的定格节奏。音效：俏皮木管乐、落叶沙沙声。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS11
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '儿童: style vocabulary (毛毡)'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 儿童
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: style vocabulary (毛毡)
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 毛毡风格动画：一只羊毛毡小刺猬在毛线织成的厨房里，用小爪子揉面团，面粉扬起像小雪花。中景，柔和暖光，浅景深。音效：揉面的噗噗声、炉火噼啪、轻柔八音盒旋律。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS12
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '口播: Beijing dialect speech, lip-sync'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 口播
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: Beijing dialect speech, lip-sync
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 北京胡同口，一位穿白背心的大爷坐在马扎上摇蒲扇，冲镜头用地道北京话慢悠悠地说："这天儿热的，您呐，先来碗豆汁儿。"近景固定镜头，午后阳光。音效：知了声、远处自行车铃。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS14
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: '职场剧: code-switching, anger acting'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 职场剧
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: code-switching, anger acting
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 写字楼会议室，女员工A气得发抖，用粤语夹英文质问男同事B："个 deck 系我通宵改嘅，你点可以话系你做？"B靠在椅背上冷笑："Relax 啦，大家都系 team 嘛。"近景正反打，冷白日光灯。音效：空调底噪、手指敲桌声。15秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS15
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: '动作: auto shot planning (no camera words)'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 动作
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: auto shot planning (no camera words)
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 夜晚的香港街头，一名特工被人追赶，他紧张地回头张望，跳上一辆正在行驶的叮叮车，走向车尾，追兵在站台停下，再也追不上。紧张、快节奏、电影感。音效：急促脚步声、电车铃声、霓虹嗡鸣。15秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS16
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: '武侠: two-person handoff, quoted line, mood'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 武侠
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: two-person handoff, quoted line, mood
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 竖屏。雾气弥漫的竹林小径，两名披斗篷的侠客相遇，一人递出封着火漆的信，低声说："阅后即焚。"另一人拆信，瞳孔一缩。冷月光，灯笼摇晃。音效：虫鸣、风过竹叶，结尾停在一次屏息。15秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS17
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: '短剧: shot sizes, tension, two lines'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 短剧
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: shot sizes, tension, two lines
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 竖屏。顶层公寓夜景，女人双手发抖地签署文件，男人站在落地窗前背对她。中景、过肩、手部特写依次切换。女人："签完，我们两清。"男人转身，只说："你确定？"结尾停在他的凝视。音效：紧张弦乐、城市低频嗡鸣。15秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS18
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: '短剧逆袭: humiliation to payoff beat'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 短剧逆袭
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: humiliation to payoff beat
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 竖屏。豪华宴会厅，众人哄笑，一个贵妇把红酒泼向穿素色裙子的女主。女主不躲不闪，擦掉脸上的酒，平静地掏出一张黑卡放在桌上："这家酒店，刚刚是我的了。"全场安静，众人表情僵住。特写加反应镜头。音效：笑声戛然而止、玻璃杯轻响。15秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS20
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: '赛博朋克: fight choreography, rain, neon'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 赛博朋克
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: fight choreography, rain, neon
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 新中式赛博朋克，雨夜窄巷，龙形霓虹招牌闪烁。身穿黑红飞鱼服铠甲的女刀客缓步走入，黑衣刺客从阴影中扑出，她一刀出鞘击退来者，雨水与红色刀光飞溅。低角度跟拍，慢动作。结尾她站上招牌，身后浮现巨大红龙虚影。音效：雨声、刀鸣、霓虹电流声。15秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS24
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '解压ASMR: crush physics, shatter'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 解压ASMR
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: crush physics, shatter
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 工业液压机缓缓压下一颗玻璃菠萝，表面先出现裂纹，随后炸裂成无数晶莹碎片向四周飞溅。特写固定镜头，戏剧化侧光，黑色背景。音效：液压机低鸣、玻璃开裂的咔咔声、碎片落地。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS25
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '美食: liquid physics, latte-art heart shape'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 美食
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: liquid physics, latte-art heart shape
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 咖啡师把丝滑奶泡缓缓注入浓缩咖啡，杯面逐渐形成一颗完整的爱心拉花。俯视特写，缓慢推进，窗边暖光，热气升腾。音效：奶泡注入的细响、咖啡馆低声人语、杯碟轻碰。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS26
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '广告: orbit, slow motion, liquid splash'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 广告
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: orbit, slow motion, liquid splash
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 蓝色包装的巧克力从包装中滑出，慢动作掰开，牛奶与奶油在周围旋转飞溅。镜头环绕产品，穿插微距特写。渐变背景，棚拍光，产品边缘有柔光。音效：巧克力掰断的脆响、液体流动声，结尾低沉鼓点。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS27
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: '产品: exploded view, timed segments'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 产品
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: exploded view, timed segments
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: '0-4s macro tracking along matte black over-ear headphones on a reflective pedestal. 4-8s slow 360 rotation, thin rim light on a black studio set. 8-12s parts float apart into an exploded view. 12-15s they snap back together as the camera dollies in. Sound: soft whooshes, magnetic clicks, deep bass hit at the end. 15s.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS28
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: '饮料广告: before/after transformation'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 饮料广告
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: before/after transformation
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 烈日下的柏油马路，热浪扭曲空气，一个满头大汗的路人喝了一口冰镇果汁，四周瞬间变成清凉绿洲，冰块和果肉慢动作飞溅，结尾定格在挂满水珠的瓶身特写。音效：蝉鸣转为水花声、开瓶"呲"的一声。15秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS32
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: '儿童教育: character morph, narration timing'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 儿童教育
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: character morph, narration timing
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 粉彩3D卡通风格。一个大大的汉字"日"在画面中央发光，慢慢变成一个笑脸太阳；接着"月"变成弯弯的月亮。童声旁白依次念："日，太阳的日。""月，月亮的月。"每次变形伴随一声叮铃。15秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS33
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '音乐: singing lip-sync, music generation'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 音乐
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: singing lip-sync, music generation
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: Live House舞台，粉色头发的女歌手弹着红色电吉他边弹边唱，唱出一句中文歌词："今夜的风，吹不散你。"聚光灯穿过烟雾，台下观众剪影晃动。中景缓慢推近。音效：鼓点、吉他失真、观众欢呼。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS34
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '游戏: HUD overlay, first-person handheld'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 游戏
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: HUD overlay, first-person handheld
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'First-person shooter gameplay. The player runs through a desert military base, rifle in hand. A generic HUD shows ammo count bottom right and a minimap top left. Player ducks behind crates and returns fire. Handheld player-head movement, no cinematic camera. Sound: gunfire, footsteps on gravel, radio chatter. 10s.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS35
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: '预告片: title card, deep male voice, hard cut'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 预告片
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: title card, deep male voice, hard cut
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 'A derelict spaceship drifts past a ringed planet, cabin lights flickering. Cut to frost creeping across cockpit glass. A low male voice says: "We were never alone." Hard cut to black, then a title card "ECHO" fades in. Sound: slow tense strings, deep bass hit on the title. 15s.'
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS36
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '声音设计: ambience-only storytelling'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 声音设计
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: ambience-only storytelling
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 闭馆前的图书馆阅览室，管理员推着书车走过，把最后一本书放回书架，伸手关掉最后一盏台灯，房间陷入黑暗。中景固定镜头，暖黄台灯光。无对白，无音乐，只有书车轮子声、书页摩擦声、台灯开关咔哒声和房间底噪。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS38
+  sequence: seq-02
+  time:
+  - 0
+  - 15
+  beat: '自然: transformation, time-lapse feel'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 自然
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: transformation, time-lapse feel
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 微距特写，树枝上一条绿色毛毛虫吐丝结茧，茧逐渐透明，一只蓝色蝴蝶破茧而出，缓缓展开湿润的翅膀。延时摄影质感，晨雾柔光，背景虚化。音效：细微的丝线摩擦声、晨鸟啼鸣。15秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS39
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '动漫: anime motion, rooftop parkour'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 动漫
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: anime motion, rooftop parkour
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 日系赛璐璐动画风格，黄昏，校服少女在高楼天台之间奔跑跳跃，空中翻身落地，裙摆和发丝飘动，晚霞染红天空。动态侧跟镜头，速度线。音效：风声、落地脚步声、远处电车声。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: BS40
+  sequence: seq-02
+  time:
+  - 0
+  - 10
+  beat: '网络梗: slang understanding, style transition'
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 网络梗
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: slang understanding, style transition
+  emotion: {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 两个年轻人在客厅模仿"AI视频翻车"打闹，动作夸张变形；突然画面切换成黑白铅笔速写风格，线条歪歪扭扭像"灵魂画手"画的。搞笑综艺感。音效：综艺音效"咚咚"、夸张笑声。10秒。
+  video_look: ''
+  review_note: ''
+  transition_out: hard_cut
+  locks: []
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null

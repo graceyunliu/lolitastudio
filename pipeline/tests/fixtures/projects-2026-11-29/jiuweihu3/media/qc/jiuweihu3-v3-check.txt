@@ -1,0 +1,11 @@
+jiuweihu3-v3.mp4 for TikTok
+  PASS duration        30.67s  (max 600s; project target 30s)
+  PASS aspect          9:16  (expected 9:16/1:1)
+  PASS resolution      1080x1920  (short side >= 1080)
+  PASS fps             30.0  (<= 60)
+  PASS video codec     h264  (h264/hevc)
+  PASS pixel format    yuv420p  (yuv420p plays everywhere)
+  INFO sound           no audio track  (edit.yaml says the sound is added at posting; pick it in the app)
+  INFO black           30.50s to 30.63s  (the planned fade to black at the end)
+  8 checks, 0 failed, 0 warnings
+  look: /Users/graceliu/lolitagc/pipeline/projects/jiuweihu3/media/qc/jiuweihu3-v3-safe-tiktok.jpg  (red = covered by TikTok's UI; nothing readable or important goes there)

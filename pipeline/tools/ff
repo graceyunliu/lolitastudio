@@ -1,0 +1,16 @@
+#!/bin/bash
+# Run any ffmpeg-skill tool (tools/ffmpeg-skill/scripts) with the pipeline's own Python 3.12 and a real ffprobe.
+#   tools/ff check.py VIDEO --platform tiktok
+#   tools/ff look.py VIDEO --tiles 4x2 --safe tiktok -o sheet.png
+#   tools/ff --list            (every tool)
+# Python 3.12.16: python-build-standalone 20261124 (tools/python312). ffprobe 9.1: ffmpeg.martin-riedl.de
+# (tools/ffmpeg-skill/bin). ffmpeg 7.1: tools/ffmpeg. Studio itself still runs on the Mac's Python 3.9.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+export PATH="$HERE/ffmpeg-skill/bin:$HERE:$PATH"
+PY="$HERE/python312/bin/python3.12"
+S="$HERE/ffmpeg-skill/scripts"
+if [ -z "$1" ] || [ "$1" = "--list" ]; then ls "$S" | grep -E '\.py$' | grep -v '^_'; exit 0; fi
+if [ "$1" = "--version" ]; then "$PY" --version; ffprobe -v error -version | head -1; ffmpeg -version | head -1; exit 0; fi
+T="$1"; shift
+[ -f "$S/$T" ] || T="$T.py"
+exec "$PY" "$S/$T" "$@"

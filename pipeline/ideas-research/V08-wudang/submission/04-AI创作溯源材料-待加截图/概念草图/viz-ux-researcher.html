@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX researcher: what I'm envisioning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f3ec; --ink:#1f2326; --ink2:#4a5055; --mist:#d9dcd6; --wash:#e9ebe5;
+  --jade:#3f6f62; --jadeL:#dbe7e1; --cinnabar:#b5452f; --cinL:#f3dfd8; --gold:#a9884a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 28px 72px}
+header{position:relative;padding:28px 0 22px;border-bottom:1px solid var(--mist);margin-bottom:36px}
+header h1{font-family:"Noto Serif SC",serif;font-weight:600;font-size:30px;margin:0 0 6px}
+header p{margin:0;color:var(--ink2);max-width:760px}
+header svg{position:absolute;right:0;top:0;opacity:.55}
+section{background:#fff;border:1px solid var(--mist);border-radius:14px;padding:28px 28px 22px;margin-bottom:34px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.num{font-family:"Noto Serif SC",serif;color:var(--cinnabar);font-size:14px;letter-spacing:.08em}
+h2{font-family:"Noto Serif SC",serif;font-weight:600;font-size:22px;margin:2px 0 4px}
+.caption{color:var(--ink2);font-size:14.5px;margin:0 0 20px;max-width:820px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:99px;margin-right:6px}
+.tag.hyp{background:var(--cinL);color:var(--cinnabar)}
+.tag.ev{background:var(--jadeL);color:var(--jade)}
+.tag.as{background:var(--wash);color:var(--ink2);border:1px dashed #9aa09a}
+/* personas */
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcard{border:1px solid var(--mist);border-radius:12px;padding:20px;background:linear-gradient(180deg,#fbfaf6,#fff)}
+.pcard h3{margin:8px 0 2px;font-size:18px}
+.pcard .who{color:var(--ink2);font-size:13.5px;margin-bottom:12px}
+.pcard ul{margin:0;padding-left:18px;font-size:14px}
+.pcard li{margin-bottom:5px}
+.quote{font-family:"Noto Serif SC",serif;font-size:15px;border-left:3px solid var(--jade);padding:4px 0 4px 12px;margin:12px 0;color:var(--ink)}
+.themes{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.theme{background:var(--wash);border-radius:8px;padding:7px 11px;font-size:13px}
+.theme b{color:var(--jade);font-weight:600}
+.langs{margin-top:16px;font-size:13px;color:var(--ink2)}
+.langs span{display:inline-block;border:1px solid var(--mist);border-radius:99px;padding:2px 10px;margin:3px 4px 0 0;color:var(--ink);background:#fff}
+.note{font-size:12.5px;color:var(--ink2);margin-top:14px}
+/* journey */
+.journey{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.lane h3{font-size:16px;margin:0 0 4px}
+.lane .sub{font-size:13px;color:var(--ink2);margin-bottom:12px}
+.step{position:relative;border:1px solid var(--mist);border-radius:10px;padding:12px 14px 12px 52px;margin-bottom:10px;background:#fff}
+.step.ev{border-left:4px solid var(--jade)}
+.step.as{border-left:4px dashed #9aa09a}
+.step .t{position:absolute;left:12px;top:12px;font-family:"Noto Serif SC",serif;font-size:13px;color:var(--cinnabar)}
+.step .what{font-weight:600;font-size:14px}
+.step .q{font-size:13.5px;margin-top:3px}
+.step .f{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:22px;height:0;border-top:4px solid var(--jade);vertical-align:middle;margin-right:6px}
+.legend i.d{border-top:4px dashed #9aa09a}
+/* map */
+.mapwrap{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+.side h4{margin:0 0 6px;font-size:14px}
+.side ul{margin:0 0 14px;padding-left:18px;font-size:13px}
+.side li{margin-bottom:4px}
+footer{color:var(--ink2);font-size:12.5px;text-align:center}
+@media (max-width:820px){.personas,.journey,.mapwrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg width="300" height="110" viewBox="0 0 300 110" aria-hidden="true">
+    <path d="M0 100 L40 60 L70 78 L120 22 L160 64 L190 46 L240 90 L300 70 L300 110 L0 110Z" fill="#d9dcd6"/>
+    <path d="M30 110 L90 52 L130 80 L175 38 L230 96 L300 84 L300 110Z" fill="#b9c2bc" opacity=".7"/>
+    <circle cx="238" cy="26" r="13" fill="#b5452f" opacity=".75"/>
+  </svg>
+  <h1>🔍 UX researcher: what I'm envisioning</h1>
+  <p>Three views from the research seat: who I think the user is, what their first minute feels like under two openings, and where we could stand in Track 4. Everything here comes from thin evidence, and I mark it that way.</p>
+</header>
+
+<!-- 1 PERSONAS -->
+<section>
+  <div class="num">01 · THE USER</div>
+  <h2>The foreign first-time visitor</h2>
+  <p class="caption">These two people are my hypothesis, built from the 295 comments on one TikTok tai chi video. No one has validated them, so please read them as a starting guess and not as findings.</p>
+  <span class="tag hyp">HYPOTHESIS · not validated</span>
+  <span class="tag ev">Source: comments on one video, self-selected viewers who already stopped scrolling</span>
+
+  <div class="personas" style="margin-top:18px">
+    <div class="pcard">
+      <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#dbe7e1"/><circle cx="28" cy="22" r="9" fill="#3f6f62"/><path d="M12 48c3-10 29-10 32 0" fill="#3f6f62"/></svg>
+      <h3>The calm seeker</h3>
+      <div class="who">Scrolls late, stops for anything that slows them down. Knows little or nothing about Wudang or Taoism.</div>
+      <div class="quote">"I can't scroll to the next video."</div>
+      <ul>
+        <li>Reacts to the person's calm smile more than to the technique</li>
+        <li>Replays for the feeling; the song matters to them</li>
+        <li>Wants a moment of calm, not a lesson</li>
+      </ul>
+      <div class="note">What would lose them: text walls, menus, a tour that starts with history.</div>
+    </div>
+    <div class="pcard">
+      <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#f3dfd8"/><circle cx="28" cy="22" r="9" fill="#b5452f"/><path d="M12 48c3-10 29-10 32 0" fill="#b5452f"/></svg>
+      <h3>The curious learner</h3>
+      <div class="who">Watched, felt something, now wants to understand it and maybe try it.</div>
+      <div class="quote">"What does each movement mean?"</div>
+      <ul>
+        <li>Wants to learn; asks how to start</li>
+        <li>Asks about meaning, not only how to copy the move</li>
+        <li>Notices the clothing; one comment asks about hanfu</li>
+      </ul>
+      <div class="note">What would lose them: an answer that only says "this is a famous move" without the idea behind it.</div>
+    </div>
+  </div>
+
+  <div class="themes">
+    <div class="theme"><b>Calm smile</b> · people respond to the person, not the moves</div>
+    <div class="theme"><b>Soft but strong</b> · "moves like the ocean", "like water in motion"</div>
+    <div class="theme"><b>Healing and replay</b> · they stay and watch it again</div>
+    <div class="theme"><b>Want to learn</b> · many ask how to start</div>
+    <div class="theme"><b>Meaning</b> · "what does each movement mean"</div>
+    <div class="theme"><b>Song name</b> · asked repeatedly</div>
+    <div class="theme"><b>Hanfu</b> · one ask about the clothing</div>
+  </div>
+  <div class="langs">Languages seen in comments:
+    <span>Indonesian</span><span>Spanish</span><span>Portuguese</span><span>French</span><span>Russian</span><span>Thai</span><span>Japanese</span><span>English</span><span>Vietnamese*</span>
+  </div>
+  <div class="note">*Vietnamese comments came mainly from a second post, a 斗破苍穹 clip with 19 comments quoting 莫欺少年穷. That's two posts in total, so the sample is thin.</div>
+</section>
+
+<!-- 2 JOURNEY -->
+<section>
+  <div class="num">02 · THE FIRST 60 SECONDS</div>
+  <h2>Two openings, one minute each</h2>
+  <p class="caption">On the left, the first minute opens with the practitioner; on the right, it follows the brief's order. The practitioner side has more steps backed by evidence, but only the first two, and every step on the right is an assumption we haven't tested.</p>
+  <div class="legend"><span><i></i>Backed by comment evidence</span><span><i class="d"></i>Assumption, untested</span></div>
+
+  <div class="journey">
+    <div class="lane">
+      <h3>A · Practitioner first</h3>
+      <div class="sub">The Way → softness like water → longevity → stone tortoise</div>
+      <div class="step ev"><span class="t">0s</span><div class="what">A smiling practitioner moves slowly in the rain</div><div class="q">"Who is this? Why is he so calm?"</div><div class="f">Feeling: stopped, a little hushed</div></div>
+      <div class="step ev"><span class="t">10s</span><div class="what">Tap a movement and its meaning appears</div><div class="q">"What does this movement mean?"</div><div class="f">Feeling: curious, rewarded</div></div>
+      <div class="step as"><span class="t">25s</span><div class="what">Softness leads to water, and water to the Taoist idea behind it</div><div class="q">"So soft can be strong?"</div><div class="f">Feeling: a small surprise</div></div>
+      <div class="step as"><span class="t">40s</span><div class="what">The camera pulls back to the 沙盘 map; three places glow</div><div class="q">"Where is this? What else is here?"</div><div class="f">Feeling: oriented, wants more</div></div>
+      <div class="step as"><span class="t">55s</span><div class="what">Longevity leads to the stone tortoise at the temple</div><div class="q">"Why a tortoise?"</div><div class="f">Feeling: hooked on a connection</div></div>
+    </div>
+    <div class="lane">
+      <h3>B · Brief's order</h3>
+      <div class="sub">Summit → temple → stone tortoise → longevity → tai chi</div>
+      <div class="step as"><span class="t">0s</span><div class="what">A mountain entrance in mist, with a path to a temple</div><div class="q">"Pretty. Where am I?"</div><div class="f">Feeling: impressed, maybe passive</div></div>
+      <div class="step as"><span class="t">10s</span><div class="what">The user has to find and choose an object</div><div class="q">"What am I supposed to click?"</div><div class="f">Feeling: risk of hesitating</div></div>
+      <div class="step as"><span class="t">25s</span><div class="what">Stone tortoise symbolism, longevity</div><div class="q">"Interesting fact."</div><div class="f">Feeling: informed more than moved</div></div>
+      <div class="step as"><span class="t">40s</span><div class="what">Longevity leads to Taoist ideas about nature</div><div class="q">"Where does this go?"</div><div class="f">Feeling: depends on the writing</div></div>
+      <div class="step as"><span class="t">55s</span><div class="what">The path leads to the tai chi training space</div><div class="q">"Oh, here's a person."</div><div class="f">Feeling: the human moment arrives late</div></div>
+    </div>
+  </div>
+  <div class="note">Both lanes are a script, not data. I don't have evidence for the feelings after 10s on either side. If 创作者 recruits a few people, the 10s step is the one I'd watch.</div>
+</section>
+
+<!-- 3 POSITIONING -->
+<section>
+  <div class="num">03 · THE FIELD</div>
+  <h2>Where Track 4 entries sit, and where we could stand</h2>
+  <p class="caption">I placed these clusters by reading titles only, so where each one sits is my judgment and not a measurement. What I notice is an empty corner: from the titles, no entry seems aimed at a foreign first-time visitor, or at explaining what things mean.</p>
+  <span class="tag hyp">BASED ON TITLES ONLY</span>
+  <span class="tag as">56 entries in Track 4 · 328 across all tracks</span>
+
+  <div class="mapwrap" style="margin-top:16px">
+    <svg viewBox="0 0 640 470" width="100%" role="img" aria-label="Positioning map of Track 4 entries">
+      <defs>
+        <radialGradient id="wash" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#b9c2bc" stop-opacity=".55"/><stop offset="100%" stop-color="#b9c2bc" stop-opacity="0"/></radialGradient>
+        <radialGradient id="washR" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#b5452f" stop-opacity=".28"/><stop offset="100%" stop-color="#b5452f" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="60" y="20" width="560" height="390" fill="#fbfaf6" stroke="#d9dcd6"/>
+      <line x1="340" y1="20" x2="340" y2="410" stroke="#d9dcd6" stroke-dasharray="4 4"/>
+      <line x1="60" y1="215" x2="620" y2="215" stroke="#d9dcd6" stroke-dasharray="4 4"/>
+      <!-- axes labels -->
+      <text x="340" y="440" text-anchor="middle" font-size="13" fill="#4a5055">Who it seems made for</text>
+      <text x="64" y="428" font-size="12" fill="#4a5055">Visitors who already know Wudang</text>
+      <text x="616" y="428" text-anchor="end" font-size="12" fill="#4a5055">Foreign first-time visitors</text>
+      <text x="22" y="215" text-anchor="middle" font-size="13" fill="#4a5055" transform="rotate(-90 22 215)">What it offers</text>
+      <text x="40" y="404" text-anchor="middle" font-size="11.5" fill="#4a5055" transform="rotate(-90 40 404)">Show the place / object</text>
+      <text x="40" y="26" text-anchor="end" font-size="11.5" fill="#4a5055" transform="rotate(-90 40 26)">Explain the meaning</text>
+
+      <!-- sandboxes / maps -->
+      <ellipse cx="170" cy="340" rx="110" ry="58" fill="url(#wash)"/>
+      <text x="170" y="315" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2326">Sandboxes and maps</text>
+      <circle cx="140" cy="345" r="13" fill="#1f2326" opacity=".85"/>
+      <text x="140" y="373" text-anchor="middle" font-size="11.5" fill="#1f2326">《武当沙盘》 热度 671</text>
+      <circle cx="215" cy="335" r="12" fill="#1f2326" opacity=".7"/>
+      <text x="228" y="358" text-anchor="start" font-size="11.5" fill="#1f2326">《一念登金顶》 580</text>
+
+      <!-- virtual guides -->
+      <ellipse cx="240" cy="160" rx="115" ry="55" fill="url(#wash)"/>
+      <text x="240" y="140" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2326">Virtual guides</text>
+      <text x="240" y="160" text-anchor="middle" font-size="11.5" fill="#4a5055">玄清 · 云岫 · 三丰</text>
+      <circle cx="190" cy="178" r="4" fill="#4a5055"/><circle cx="240" cy="182" r="4" fill="#4a5055"/><circle cx="290" cy="176" r="4" fill="#4a5055"/>
+
+      <!-- tai chi interactions -->
+      <ellipse cx="440" cy="300" rx="110" ry="55" fill="url(#wash)"/>
+      <text x="440" y="280" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2326">Tai chi interactions</text>
+      <text x="440" y="300" text-anchor="middle" font-size="11.5" fill="#4a5055">copy the move, gesture control</text>
+      <circle cx="395" cy="318" r="4" fill="#4a5055"/><circle cx="425" cy="322" r="4" fill="#4a5055"/><circle cx="455" cy="318" r="4" fill="#4a5055"/><circle cx="485" cy="322" r="4" fill="#4a5055"/>
+
+      <!-- merch -->
+      <ellipse cx="150" cy="250" rx="80" ry="34" fill="url(#wash)"/>
+      <text x="150" y="246" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2326">Merch and 盲盒</text>
+      <text x="150" y="264" text-anchor="middle" font-size="11.5" fill="#4a5055">四象 · 榫卯积木 · 瓦当纹样</text>
+
+      <!-- us -->
+      <ellipse cx="515" cy="95" rx="100" ry="62" fill="url(#washR)"/>
+      <circle cx="515" cy="95" r="15" fill="none" stroke="#b5452f" stroke-width="2.5"/>
+      <circle cx="515" cy="95" r="5" fill="#b5452f"/>
+      <text x="515" y="58" text-anchor="middle" font-size="14" font-weight="600" fill="#b5452f">Wudang Uncovered</text>
+      <text x="515" y="128" text-anchor="middle" font-size="11.5" fill="#b5452f">what each movement and object means,</text>
+      <text x="515" y="143" text-anchor="middle" font-size="11.5" fill="#b5452f">for someone who has never heard of it</text>
+    </svg>
+    <div class="side">
+      <h4>What we know</h4>
+      <ul>
+        <li>56 entries in Track 4, titles and covers only</li>
+        <li>Two leaders by 热度: 《武当沙盘》 671 and 《一念登金顶》 580; every other entry is at 61 or below</li>
+        <li>No title or cover seen targets foreign visitors or uses another language</li>
+        <li>At least four titles are tai chi interactions</li>
+      </ul>
+      <h4>What we don't know</h4>
+      <ul>
+        <li>What's inside any ZIP; 《武当沙盘》 has no description</li>
+        <li>Whether any tai chi entry explains meaning rather than copying the move</li>
+        <li>How Chinese judges and voters (20% public vote) will read a foreign angle</li>
+      </ul>
+      <h4>My caveat</h4>
+      <ul>
+        <li>The foreign visitor is the user in the 落地说明; the work itself should read well in Chinese first</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>UX researcher seat, Wudang Uncovered roundtable · 2026-12-01 · built from today's comment read and the Track 4 listing</footer>
+</div>
+</body>
+</html>

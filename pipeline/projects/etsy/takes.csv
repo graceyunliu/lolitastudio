@@ -1,0 +1,12 @@
+date,shot,type,tool,model,prompt_ref,cost_usd,credits,keeper,failure_reasons,file,version
+2026-11-22,F03L,video,eigen,eigen_h3 720p 11s,jobs.jsonl 2432c8396821bdbe,0.0,,,,F03L_v1_eigen_h3.mp4,
+2026-11-22,F03L,video,eigen,eigen_h3 720p 11s,jobs.jsonl 13676fad38dfa957,0.0,,,,F03L_v2_eigen_h3.mp4,
+2026-11-22,F03L,video,eigen,eigen_h3 720p 11s,jobs.jsonl f9f6b5c714255549,0.0,,yes,,F03L_v3_eigen_h3.mp4,
+2026-11-22,L01,video,eigen,eigen_h3 720p 13s,jobs.jsonl 5dc12ea93328c33a,0.0,,,,L01_v1_eigen_h3.mp4,
+2026-11-22,W01,video,eigen,eigen_h3 720p 13s,jobs.jsonl 148883afbc8c2461,0.0,,yes,,W01_v1_eigen_h3.mp4,
+2026-11-22,L01,video,eigen,eigen_h3 720p 13s,jobs.jsonl dbfcf019faa7bc8a,0.0,,,,L01_v2_eigen_h3.mp4,
+2026-11-22,L01,video,eigen,eigen_h3 720p 13s,jobs.jsonl e9a6efc4d7fb4fc0,0.0,,,,L01_v3_eigen_h3.mp4,
+2026-11-23,L01,video,eigen,eigen_h3 720p 13s,jobs.jsonl fa4a73f2e29721b1,0.0,,,,L01_v4_eigen_h3.mp4,
+2026-11-23,H01,video,eigen,eigen_h3 720p 13s,jobs.jsonl 7663428869aaf83b,0.0,,yes,,H01_v1_eigen_h3.mp4,
+2026-11-23,H02,video,eigen,eigen_h3 720p 13s,jobs.jsonl f2cf60d8825f8fa1,0.0,,yes,,H02_v1_eigen_h3.mp4,
+2026-11-23,H03,video,eigen,eigen_h3 720p 13s,jobs.jsonl 94268837086f0874,0.0,,yes,,H03_v1_eigen_h3.mp4,

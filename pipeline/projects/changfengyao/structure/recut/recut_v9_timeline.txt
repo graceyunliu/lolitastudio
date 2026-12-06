@@ -1,0 +1,36 @@
+ 0.00- 0.53  S06_v1    0.60- 1.40 x1.6  hook 1: killers leap in
+ 0.53- 1.03  S04_v3    2.30- 2.80 x1.0  hook 2: first clash
+ 1.03- 1.53  S08b_v1   1.50- 2.00 x1.0  hook 3: his strike
+ 1.53- 2.03  S08b_v1   3.20- 3.70 x1.0  hook 4: her strike, snow burst
+ 2.03- 2.53  S08b_v1   4.80- 5.30 x1.0  hook 5: diving killer, sparks
+ 2.53- 3.03  S09_v1    1.30- 1.80 x1.0  hook 6: the sweep arc
+ 3.03- 3.63  ink S09_v1 > S02_v1  ink bleed: from the flash-forward back to the start
+ 3.63- 4.53  S02_v1    0.96- 2.40 x1.6  he walks in (sped up: no action)
+ 4.53- 5.47  S03_v1    2.00- 3.40 x1.5  the draw (sped up), push in
+ 5.47- 5.90  S04_v3    1.90- 2.45 x1.3  lunge
+ 5.90- 6.87  S04_v3    2.45- 3.30 x1.0  contact: punch zoom and a 3-frame hit stop
+ 6.87- 7.27  S04_v3    3.30- 3.90 x1.5  they break apart
+ 7.27- 8.70  S04_v3    4.40- 6.80 x1.7  chase
+ 8.70- 9.50  S04_v2    5.60- 6.80 x1.5  chase from above
+ 9.50-11.20  S05_v1    1.20- 3.40 x1.3  exchange in the grove
+11.20-12.20  S05_v1    3.40- 4.70 x1.3  the exchange keeps going into the lock
+12.20-13.03  S05_v1    4.70- 5.50 x1.0  blades lock: punch in and hold the push
+13.03-14.23  S06_v1    0.50- 2.40 x1.6  killers drop
+14.23-14.97  S06b_v1   1.40- 2.10 x1.0  the look
+14.97-15.47  S08_v1    0.50- 1.50 x2.0  killers close in (double speed: no action)
+15.47-15.57  S08_v1    1.50- 1.70 x2.0  whip out
+15.57-15.70  S08b_v1   0.40- 0.52 x1.0  whip in
+15.70-21.70  S08b_v1   0.52- 6.50 x1.0  crowd fight (Grace: looks great); punch on the two spark hits
+21.70-22.20  S08b_v1   6.50- 7.00 x1.0  a killer swings in from the foreground
+22.20-23.07  S08b_v1   8.00- 9.35 x1.6  overhead ring (sped up)
+23.07-23.70  S08b_v1  11.00-11.60 x1.0  they face the crowd
+23.70-24.20  S08b_v1  12.00-12.50 x1.0  blades crossed
+24.20-25.93  S09_v3    0.00- 1.60 x1.0  the charge and the cut: hit stop on the burst
+25.93-28.07  S08b_v1  12.50-14.60 x1.0  regroup back to back on the dip
+28.07-28.83  S08_v1    2.45- 4.00 x2.0  the last wave (double speed)
+28.83-30.40  S09_v1    0.00- 1.55 x1.0  they rush in
+30.40-31.83  S09_v1    1.55- 2.05 x0.35  the one slow-motion beat: the decisive sweep
+31.83-32.00  S09_v1    2.05- 2.20 x1.0  back to speed
+32.00-33.50  S09_v2    2.20- 3.70 x1.0  the bamboo falls on the last hits
+33.50-36.90  S10_v1    1.50- 4.85 x1.0  they stand among the fallen; slow push as the music fades
+total 36.90 s

@@ -1,0 +1,30 @@
+{
+ "shot": "G1",
+ "model": "kling4",
+ "provider": "atlas",
+ "model_id": "kwaivgi/kling-v4.0/image-to-video",
+ "pid": "6949ce2c53d140f89b29d807dc053ab9",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "start": "S02_start_b.png",
+ "end": null,
+ "prompt": "2-shot sequence, 6 seconds, one continuous scene in one place. Keep every person, costume, prop, the light and the weather exactly as in the first frame; no one appears who is not already visible in the first frame. The first frame is the establishing view (WS, 28mm): hold it for half a second, then cut to Shot 1.\nShot 1 (0.0-3.0 s), MS low angle, 35mm: the fox trots down the stone steps toward camera, all nine tails swaying high.\nShot 2 (3.0-6.0 s), cut to WS, 28mm: the man and the fox walk down the path side by side.\nStylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic.\nEffect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white.\nSound effects: soft paw-steps on stone, wind in the pines, tails rustling; footsteps on stone steps, soft wind, robes rustling. No music.",
+ "duration": 6,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.85722,
+ "sig": "|G1|kling4|atlas|S02_start_b.png||6|720p|1|3bb3d13388",
+ "submitted": "2026-11-17T18:59:26",
+ "request": {
+  "model": "kwaivgi/kling-v4.0/image-to-video",
+  "prompt": "2-shot sequence, 6 seconds, one continuous scene in one place. Keep every person, costume, prop, the light and the weather exactly as in the first frame; no one appears who is not already visible in the first frame. The first frame is the establishing view (WS, 28mm): hold it for half a second, then cut to Shot 1.\nShot 1 (0.0-3.0 s), MS low angle, 35mm: the fox trots down the stone steps toward camera, all nine tails swaying high.\nShot 2 (3.0-6.0 s), cut to WS, 28mm: the man and the fox walk down the path side by side.\nStylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic.\nEffect colours in this world stay fixed: 女魃's power is ember red-gold heat, white steam and dry cracking ground; 风伯's wind is pale grey-white streaks; 雨师's water is dark slate-blue rain and whips; lightning is cold blue-white.\nSound effects: soft paw-steps on stone, wind in the pines, tails rustling; footsteps on stone steps, soft wind, robes rustling. No music.",
+  "duration": 6,
+  "resolution": "720p"
+ },
+ "file": "G1_v2_kling4.mp4",
+ "last_frame": "G1_v2_kling4_last.png",
+ "finished": "2026-11-17T19:07:14",
+ "billed": true,
+ "est_before_bill": 0.857
+}

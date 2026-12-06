@@ -1,0 +1,372 @@
+狸奴不出门 (The Cat Who Stays In): keeps
+Copied from media/clips on Dec 4, 2026. Originals stay there so Studio keeps working.
+Prompts: the Chinese is the exact text sent to Eigen, from each clip's generation record (prompt expansion was off, so this is what the model saw). The English is a translation for reference; it was never sent to a model, so it is untested.
+
+============================================================
+C01A_v1_eigen_h3.mp4
+Scene: 书房雨夜 · the original with only the animal changed / Rainy night in the study (the original, with only the animal changed)
+Model: eigen_h3 | 9:16 | 768p | 10 s | seed 2009763550 | prompt expansion off | made 2026-11-22T01:02:25
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖烛光映冷蓝雨色。深夜，一间中式旧书房：一扇圆形花格窗，雨水顺窗而下，窗外竹影摇动；一张低矮木案，摊开一本书、一方砚台、笔筒里几支毛笔，一支蜡烛。
+猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，蜷睡在摊开的书上，爪子收在身下，那条黑尾巴绕在身前。
+音效：稳定的雨声、风中竹叶、蜡烛轻爆、缓慢沉睡的呼吸。无配乐，无人声。
+直接从下方镜头开始。不要建立镜头。
+一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫睡着，身体缓缓起伏。烛火微微摇曳。黑色的尾尖轻甩一下。一只耳朝远方一声闷雷的方向一抖。一页纸角被风吹起又落下。最后一帧与第一帧完全吻合，形成无缝循环。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, vertical 9:16: soft watercolor texture, gentle linework, warm candlelight against cold blue rain. Late at night, an old Chinese study: a round lattice window with rain running down it and bamboo shadows swaying outside; a low wooden desk with an open book, an inkstone, a few brushes in a brush pot, and a candle.
+Cat: a tiny white cat, snow white all over except for a pure black tail, round face, curled up asleep on the open book, paws tucked under, the black tail wrapped around the front of its body.
+Sound effects: steady rain, bamboo leaves in the wind, a candle softly popping, slow sleeping breaths. No score, no voices.
+Start directly on the shot below. No establishing shot.
+One continuous locked-off shot, 0 to 15 seconds, no cuts, no camera movement: the cat sleeps, its body slowly rising and falling. The candle flame flickers slightly. The black tail tip flicks once. One ear twitches toward a distant roll of thunder. The corner of a page is lifted by the wind and falls back. The last frame matches the first frame exactly, forming a seamless loop. No music.
+
+============================================================
+C02_v1_eigen_h3.mp4
+Scene: 风雨夜，火盆边 / Stormy night, by the brazier
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 2009763550 | prompt expansion off | made 2026-11-22T01:20:17
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖橙火光映冷蓝夜色。风雨交加的冬夜，一间山村小屋：纸糊的木格窗被风吹得微微鼓动，一只陶火盆里柴火正红，火盆边铺着一块厚厚的毛毡，旁边放着一把茶壶。
+猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，侧卧在毛毡上睡着，爪子收在身下，那条黑尾巴绕在身前。
+音效：屋外的风雨声、柴火噼啪、窗纸轻响、缓慢沉睡的呼吸。无配乐，无人声。
+直接从下方镜头开始。不要建立镜头。
+一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫睡着，身体缓缓起伏。火盆里迸出一点火星，慢慢熄灭。窗纸随风鼓动一下。一只耳朵朝风声的方向一抖。茶壶口冒着细细的白气。最后一帧与第一帧完全吻合，形成无缝循环。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, vertical 9:16: soft watercolor texture, gentle linework, warm orange firelight against cold blue night. A stormy winter night in a small mountain-village cottage: the paper panes of a wooden lattice window bulge slightly in the wind, firewood glows red in a clay brazier, a thick felt mat is spread beside the brazier, and a teapot sits next to it.
+Cat: a tiny white cat, snow white all over except for a pure black tail, round face, lying asleep on its side on the felt mat, paws tucked under, the black tail wrapped around the front of its body.
+Sound effects: wind and rain outside, firewood crackling, the window paper rustling, slow sleeping breaths. No score, no voices.
+Start directly on the shot below. No establishing shot.
+One continuous locked-off shot, 0 to 15 seconds, no cuts, no camera movement: the cat sleeps, its body slowly rising and falling. A spark jumps from the brazier and slowly dies out. The window paper puffs out once in the wind. One ear twitches toward the sound of the wind. A thin wisp of white steam rises from the teapot spout. The last frame matches the first frame exactly, forming a seamless loop. No music.
+
+============================================================
+C04_v2_eigen_h3.mp4
+Scene: 春日石阶，一只蝴蝶 / Spring stone steps, a butterfly
+Model: eigen_h3 | 9:16 | 768p | 10 s | seed 1266018091 | prompt expansion off | made 2026-11-22T02:06:43
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖黄春日阳光映浅绿草色。春日午后，一段长着青苔的旧石阶，石缝里开着几朵小黄花，阶旁一丛兰草。
+猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，趴在石阶上，下巴贴着前爪，眼睛盯着面前的一只白色蝴蝶，那条黑尾巴平放在身后。
+音效：轻柔的风声、草叶沙沙、远处的鸟叫。无配乐，无人声。
+直接从下方镜头开始。不要建立镜头。
+一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：蝴蝶停在一朵小黄花上，翅膀缓缓开合。猫的眼睛跟着它，黑色的尾尖左右慢慢摆动。蝴蝶飞起，绕了一小圈，又落回同一朵花上。兰草在风里轻轻晃动。最后一帧与第一帧完全吻合，形成无缝循环。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, vertical 9:16: soft watercolor texture, gentle linework, warm yellow spring sunlight against pale green grass. A spring afternoon, a run of old mossy stone steps with a few small yellow flowers growing in the cracks and a clump of orchid grass beside the steps.
+Cat: a tiny white cat, snow white all over except for a pure black tail, round face, amber eyes, lying on the steps with its chin on its front paws, eyes fixed on a white butterfly in front of it, the black tail lying flat behind it.
+Sound effects: a gentle breeze, rustling grass, birds in the distance. No score, no voices.
+Start directly on the shot below. No establishing shot.
+One continuous locked-off shot, 0 to 15 seconds, no cuts, no camera movement: the butterfly rests on a small yellow flower, its wings slowly opening and closing. The cat's eyes follow it, the black tail tip slowly swishing side to side. The butterfly takes off, circles once, and lands back on the same flower. The orchid grass sways gently in the breeze. The last frame matches the first frame exactly, forming a seamless loop. No music.
+
+============================================================
+C05_v1_eigen_h3.mp4
+Scene: 初夏小池，蜻蜓 / Early summer pond, a dragonfly
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 2009763550 | prompt expansion off | made 2026-11-22T01:22:54
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖晨光映清凉水绿色。初夏的清晨，一方小小的池塘：水面上几片圆圆的荷叶，一支还没展开的尖尖小荷，池边一块平整的青石。
+猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，趴在池边的青石上，看着那支小荷，那条黑尾巴垂在石头边。
+音效：几声蛙鸣、细小的流水声、蜻蜓翅膀的轻响。无配乐，无人声。
+直接从下方镜头开始。不要建立镜头。
+一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：一只红蜻蜓落在小荷的尖上，翅膀轻轻颤动。水面漾开一圈细细的波纹。猫歪了一下头，黑色的尾尖轻轻一甩。蜻蜓飞起一点，又落回尖上。最后一帧与第一帧完全吻合，形成无缝循环。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, vertical 9:16: soft watercolor texture, gentle linework, warm morning light against cool water green. An early summer morning, a small pond: a few round lotus leaves on the water, one pointed lotus bud not yet open, and a flat bluestone at the edge of the pond.
+Cat: a tiny white cat, snow white all over except for a pure black tail, round face, amber eyes, lying on the bluestone at the pond's edge watching the lotus bud, the black tail hanging over the edge of the stone.
+Sound effects: a few frog croaks, a faint trickle of water, the soft buzz of dragonfly wings. No score, no voices.
+Start directly on the shot below. No establishing shot.
+One continuous locked-off shot, 0 to 15 seconds, no cuts, no camera movement: a red dragonfly lands on the tip of the lotus bud, its wings trembling slightly. A ring of fine ripples spreads across the water. The cat tilts its head, and the black tail tip gives a small flick. The dragonfly lifts off a little and lands back on the tip. The last frame matches the first frame exactly, forming a seamless loop. No music.
+
+============================================================
+C06_v1_eigen_h3.mp4
+Scene: 梅雨夜，棋盘旁 / Plum-rain night, beside the go board
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 2009763550 | prompt expansion off | made 2026-11-22T01:23:24
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖油灯光映冷蓝雨色。梅雨时节的深夜，一间临窗的小屋：窗外雨帘不断，窗内一张木桌，桌上一盏油灯，一副围棋盘，盘上散着几颗黑白棋子，旁边两只没动过的茶杯。
+猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，蹲坐在棋盘旁边，那条黑尾巴绕在脚边。
+音效：连绵的雨声、远处的蛙声、棋子轻碰棋盘的一声脆响、灯芯轻爆。无配乐，无人声。
+直接从下方镜头开始。不要建立镜头。
+一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫看着棋盘，伸出一只前爪，轻轻碰了一下一颗黑棋子，棋子挪了一格，它把爪子收回去。油灯的灯花轻轻落下一点。窗外的雨一直在下。最后一帧与第一帧完全吻合，形成无缝循环。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, vertical 9:16: soft watercolor texture, gentle linework, warm oil-lamp light against cold blue rain. Late at night in the plum-rain season, a small room by a window: outside, an unbroken curtain of rain; inside, a wooden table with an oil lamp, a go board with a few black and white stones scattered on it, and two untouched teacups beside it.
+Cat: a tiny white cat, snow white all over except for a pure black tail, round face, amber eyes, sitting beside the go board, the black tail wrapped around its feet.
+Sound effects: steady rain, frogs in the distance, one crisp click of a stone against the board, the lamp wick softly popping. No score, no voices.
+Start directly on the shot below. No establishing shot.
+One continuous locked-off shot, 0 to 15 seconds, no cuts, no camera movement: the cat watches the board, reaches out one front paw, gently nudges a black stone so it moves one space, then pulls its paw back. A bit of the lamp's snuff gently drops. The rain keeps falling outside the window. The last frame matches the first frame exactly, forming a seamless loop. No music.
+
+============================================================
+C07_v1_eigen_h3.mp4
+Scene: 七夕，晒书 / Qixi, sunning the books
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 2009763550 | prompt expansion off | made 2026-11-22T01:25:11
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖白盛夏阳光映浓绿树荫。盛夏的晴日，一个安静的小院：一张竹席铺在地上，席上摊着一排排线装旧书，一棵大树的影子落在书上。
+猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，团成一团睡在一摞晒暖的书上，爪子收在身下，那条黑尾巴绕在身前。
+音效：远处的蝉鸣、书页被风翻动的轻响、树叶沙沙。无配乐，无人声。
+直接从下方镜头开始。不要建立镜头。
+一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫睡着，身体缓缓起伏。风把旁边一本书的书页翻过去一页，又翻回来。树影在书上轻轻晃动。猫的一只耳朵抖了一下。最后一帧与第一帧完全吻合，形成无缝循环。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, vertical 9:16: soft watercolor texture, gentle linework, warm white midsummer sunlight against deep green tree shade. A clear midsummer day in a quiet little courtyard: a bamboo mat on the ground with rows of old thread-bound books laid out on it, and the shadow of a big tree falling across the books.
+Cat: a tiny white cat, snow white all over except for a pure black tail, round face, curled into a ball asleep on a sun-warmed stack of books, paws tucked under, the black tail wrapped around the front of its body.
+Sound effects: cicadas in the distance, pages softly turned by the wind, rustling leaves. No score, no voices.
+Start directly on the shot below. No establishing shot.
+One continuous locked-off shot, 0 to 15 seconds, no cuts, no camera movement: the cat sleeps, its body slowly rising and falling. The wind turns a page of a nearby book over, then back again. The tree shadow sways gently across the books. One of the cat's ears twitches. The last frame matches the first frame exactly, forming a seamless loop. No music.
+
+============================================================
+C08_v1_eigen_h3.mp4
+Scene: 中秋，檐下望月 / Mid-Autumn, watching the moon from under the eaves
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 2009763550 | prompt expansion off | made 2026-11-22T01:26:01
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖黄灯笼光映清冷银白月色。中秋的夜晚，一座老屋的屋檐下：木廊上挂着一盏纸灯笼，廊边一棵开满小黄花的桂花树，天上一轮又大又圆的满月。
+猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，背对镜头端坐在木廊边上，仰头望着月亮，那条黑尾巴垂在廊沿外。
+音效：秋夜的虫鸣、微风、桂花落在木板上的细响。无配乐，无人声。
+直接从下方镜头开始。不要建立镜头。
+一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫安静地望着月亮。一小片薄云慢慢从月亮前飘过。几朵桂花飘落下来。垂着的黑色尾尖轻轻摆动。灯笼在风里微微摇晃。最后一帧与第一帧完全吻合，形成无缝循环。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, vertical 9:16: soft watercolor texture, gentle linework, warm yellow lantern light against cool silver-white moonlight. Mid-Autumn night under the eaves of an old house: a paper lantern hangs over a wooden veranda, an osmanthus tree full of small yellow flowers grows at the edge of the veranda, and a big round full moon hangs in the sky.
+Cat: a tiny white cat, snow white all over except for a pure black tail, round face, sitting upright at the edge of the veranda with its back to the camera, head tilted up toward the moon, the black tail hanging over the edge.
+Sound effects: autumn night insects, a light breeze, the faint patter of osmanthus flowers landing on the boards. No score, no voices.
+Start directly on the shot below. No establishing shot.
+One continuous locked-off shot, 0 to 15 seconds, no cuts, no camera movement: the cat quietly watches the moon. A small, thin cloud slowly drifts across the moon. A few osmanthus flowers float down. The hanging black tail tip sways gently. The lantern rocks slightly in the breeze. The last frame matches the first frame exactly, forming a seamless loop. No music.
+
+============================================================
+C09_v1_eigen_h3.mp4
+Scene: 雪晨，墙角梅花 / Snowy morning, plum blossoms at the wall corner
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 2009763550 | prompt expansion off | made 2026-11-22T01:26:51
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖粉晨光映冷白雪色。下雪的清晨，一处白墙黛瓦的墙角：几枝红梅从墙边斜伸出来，枝上积着薄雪，地上一层新雪，没有脚印。
+猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，蹲坐在梅枝下的雪地里，那条黑尾巴卷在身边，在雪地上格外显眼。
+音效：雪落的细微声响、枝头积雪滑落的一声轻响、远处一声鸟叫。无配乐，无人声。
+直接从下方镜头开始。不要建立镜头。
+一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：雪花缓缓飘落。猫呼出一小团白气。一小团雪从梅枝上滑落，掉在它身旁，它转头看了一眼，又转回来。一片红色的花瓣落在雪上。最后一帧与第一帧完全吻合，形成无缝循环。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, vertical 9:16: soft watercolor texture, gentle linework, warm pink morning light against cold white snow. A snowy morning at the corner of a white wall with dark tiles: a few branches of red plum blossom lean out from the wall with a thin layer of snow on them, and the ground is covered in fresh snow with no footprints.
+Cat: a tiny white cat, snow white all over except for a pure black tail, round face, amber eyes, sitting in the snow under the plum branches, the black tail curled beside it and standing out sharply against the snow.
+Sound effects: the faint sound of falling snow, a soft thump of snow sliding off a branch, a single bird call in the distance. No score, no voices.
+Start directly on the shot below. No establishing shot.
+One continuous locked-off shot, 0 to 15 seconds, no cuts, no camera movement: snowflakes drift slowly down. The cat breathes out a small puff of white breath. A small clump of snow slides off a plum branch and lands beside it; it turns its head to look, then turns back. A red petal falls onto the snow. The last frame matches the first frame exactly, forming a seamless loop. No music.
+
+============================================================
+C11_v1_eigen_h3.mp4
+Scene: 冬至，窗边的阳光 / Winter solstice, sunlight by the window
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 2009763550 | prompt expansion off | made 2026-11-22T01:28:25
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，竖版 9:16：柔和水彩质感，温柔线条，暖金冬日阳光映淡蓝阴影。冬日的午后，一间中式旧屋的窗边：一扇木格窗，一道斜斜的阳光照在窗下的木榻上，榻上一只蒲团，旁边的小几上一盆水仙开着白花。
+猫：一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，团成一团睡在蒲团上的那一小块阳光里，爪子收在身下，那条黑尾巴绕在身前。
+音效：安静的屋内底噪、远处隐约的人声市井、木头轻微的吱呀声、缓慢沉睡的呼吸。无配乐，无人声。
+直接从下方镜头开始。不要建立镜头。
+一个连续的固定机位镜头，0 至 15 秒，无剪辑，无运镜：猫睡着，身体缓缓起伏。阳光里的细小浮尘慢慢飘动。水仙的叶子轻轻晃了一下。猫在睡梦里伸了一下前爪，又收回去。最后一帧与第一帧完全吻合，形成无缝循环。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, vertical 9:16: soft watercolor texture, gentle linework, warm gold winter sunlight against pale blue shadows. A winter afternoon by the window of an old Chinese house: a wooden lattice window, a slanting beam of sunlight falling on the wooden daybed below it, a round meditation cushion on the daybed, and a pot of narcissus in white bloom on a small side table.
+Cat: a tiny white cat, snow white all over except for a pure black tail, round face, curled into a ball asleep in the small patch of sunlight on the cushion, paws tucked under, the black tail wrapped around the front of its body.
+Sound effects: quiet room tone, faint street-market voices in the distance, a soft creak of wood, slow sleeping breaths. No score, no voices.
+Start directly on the shot below. No establishing shot.
+One continuous locked-off shot, 0 to 15 seconds, no cuts, no camera movement: the cat sleeps, its body slowly rising and falling. Fine dust drifts slowly in the sunbeam. A narcissus leaf sways slightly. The cat stretches out one front paw in its sleep, then tucks it back. The last frame matches the first frame exactly, forming a seamless loop. No music.
+
+============================================================
+F01_v2_eigen_h3.mp4
+Scene: 白狐 · 淇水石梁 / White fox: the stone beam over the Qi River
+Model: eigen_h3 | 9:16 | 768p | 10 s | seed 1065078371 | prompt expansion off | made 2026-11-22T02:30:14
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖金夕阳映深绿水色。黄昏，一条安静的河，河上横着一道深色的旧石梁，身后是一片浓密的暗绿芦苇，水面映着最后一点金光。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它趴卧在石梁上，离镜头很近，四肢收在身下，尾巴裹在身边。先是它闭着眼睛，身体随呼吸缓缓起伏，接着抬起头，朝水面看了一眼，最后把下巴搁回前爪上。镜头固定不动，一个连续镜头。芦苇在风里轻轻摇动，石梁下的河水缓缓流过，夕阳给白毛镶上一圈暖光。声音：潺潺的流水，芦苇沙沙，远处一声水鸟，没有人声。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm gold sunset against deep green water. Dusk, a quiet river with an old dark stone beam bridge across it, a dense stand of dark green reeds behind it, and the last of the golden light reflected on the water. A tiny young white fox, its silver-white fur thick and fluffy, its body round and plump, its ears, legs and tail all as snow white as its body, with just one big fluffy white tail. It lies on the stone beam close to the camera, legs tucked under, tail wrapped around its side. First its eyes are closed and its body slowly rises and falls with its breathing, then it lifts its head and glances at the water, and finally it rests its chin back on its front paws. The camera is locked off, one continuous shot. The reeds sway gently in the wind, the river flows slowly under the stone beam, and the setting sun edges the white fur with warm light. Sound: babbling water, rustling reeds, a single water bird in the distance, no voices. No music.
+
+============================================================
+F03_v1_eigen_h3.mp4
+Scene: 白狐 · 寒夜茶寮 / White fox: the teahouse on a cold night
+Model: eigen_h3 | 9:16 | 768p | 10 s | seed 160660959 | prompt expansion off | made 2026-11-22T02:53:16
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖红炉火映深蓝夜色。寒冷的夜晚，一间简朴的茶寮，深色的木地板上放着一只竹编外壳的小茶炉，炉里炭火正红，炉上坐着一把陶壶，壶口冒着白汽，旁边的矮几上摆着两只茶盏。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它团成一团睡在离茶炉一步远的深色草席上，离镜头很近，尾巴盖着鼻尖。先是它的身体随呼吸缓缓起伏，接着一只耳朵朝水壶的方向轻轻一抖，最后又安静下来。镜头固定不动，一个连续镜头。壶口的白汽一直在升，炉火忽明忽暗，火光映在白毛上。声音：水将沸的细响，炭火轻轻噼啪，没有人声。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm red stove fire against deep blue night. A cold night in a simple teahouse: on the dark wooden floor sits a small tea stove with a woven bamboo casing, charcoal glowing red inside, a clay kettle on top with white steam rising from the spout, and two tea bowls on a low table beside it. A tiny young white fox, its silver-white fur thick and fluffy, its body round and plump, its ears, legs and tail all as snow white as its body, with just one big fluffy white tail. It is curled into a ball asleep on a dark straw mat one step away from the stove, close to the camera, its tail covering the tip of its nose. First its body slowly rises and falls with its breathing, then one ear gives a small twitch toward the kettle, and finally it settles back into stillness. The camera is locked off, one continuous shot. Steam keeps rising from the kettle spout, the fire glows brighter and dimmer, and the firelight plays on the white fur. Sound: the faint hiss of water about to boil, charcoal softly crackling, no voices. No music.
+
+============================================================
+F04_v1_eigen_h3.mp4
+Scene: 白狐 · 板桥霜晨 / White fox: frosty dawn on the plank bridge
+Model: eigen_h3 | 9:16 | 768p | 10 s | seed 1328123475 | prompt expansion off | made 2026-11-22T02:53:18
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖黄窗灯映深蓝拂晓天色。天还没亮的深秋拂晓，山路边一家茅草顶的小客店，一扇小窗透出暖黄的灯光，店前一道深色的旧木板桥，远处的桥头结着一点白霜，深蓝的天上挂着一弯残月。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它趴卧在桥板上，离镜头很近，四肢收在身下，尾巴裹在身边。先是它闭着眼睛，身体随呼吸缓缓起伏，接着远处传来一声鸡鸣，它抬起头，耳朵转向声音的方向，最后又慢慢趴下。镜头固定不动，一个连续镜头。窗里的灯影微微晃动，店门口的布幌在风里轻轻摆。声音：远处一声鸡鸣，微风，木板轻轻的吱呀，没有人声。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm yellow window light against a deep blue dawn sky. Late autumn before daybreak, a small thatched-roof inn beside a mountain road with warm yellow light coming from one small window, an old dark wooden plank bridge in front of the inn with a little white frost at the far end, and a waning crescent moon in the deep blue sky. A tiny young white fox, its silver-white fur thick and fluffy, its body round and plump, its ears, legs and tail all as snow white as its body, with just one big fluffy white tail. It lies on the bridge planks close to the camera, legs tucked under, tail wrapped around its side. First its eyes are closed and its body slowly rises and falls with its breathing, then a rooster crows in the distance and it lifts its head, turning its ears toward the sound, and finally it slowly lies back down. The camera is locked off, one continuous shot. The lamplight in the window flickers slightly, and the cloth shop sign at the inn door sways gently in the wind. Sound: a rooster crowing in the distance, a light breeze, the soft creak of wooden planks, no voices. No music.
+
+============================================================
+F05_v1_eigen_h3.mp4
+Scene: 白狐 · 首丘 / White fox: facing the home hill
+Model: eigen_h3 | 9:16 | 768p | 10 s | seed 1508717721 | prompt expansion off | made 2026-11-22T03:07:23
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，橙红晚霞映深绿草色。黄昏，一面长满深绿长草的山坡，远处是一座圆圆的小山丘，丘后是一大片橙红的晚霞，几只归巢的鸟慢慢飞过。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它卧在近处的深绿草丛里，离镜头很近，身体朝着那座山丘，四肢收在身下，尾巴裹在身边。先是它抬着头望向山丘，接着慢慢把头搁在前爪上，最后闭上眼睛。镜头固定不动，一个连续镜头。长草像波浪一样在风里起伏，晚霞给白毛镶上一圈暖光。声音：风吹过草坡，远处几声鸟叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, orange-red sunset glow against deep green grass. Dusk, a hillside covered in tall dark green grass, a small round hill in the distance with a wide orange-red sunset behind it, and a few birds slowly flying home. A tiny young white fox, its silver-white fur thick and fluffy, its body round and plump, its ears, legs and tail all as snow white as its body, with just one big fluffy white tail. It lies in the dark green grass in the foreground, close to the camera, its body facing the hill, legs tucked under, tail wrapped around its side. First it holds its head up, gazing at the hill, then it slowly rests its head on its front paws, and finally it closes its eyes. The camera is locked off, one continuous shot. The tall grass rolls like waves in the wind, and the sunset edges the white fur with warm light. Sound: wind across the grassy slope, a few bird calls in the distance. Ambient sound only the whole way through, with no human voice of any kind: no narration, no voiceover, no dialogue. No music.
+
+============================================================
+F06_v1_eigen_h3.mp4
+Scene: 白狐 · 古寺晨钟 / White fox: morning bell at the old temple
+Model: eigen_h3 | 9:16 | 768p | 10 s | seed 661185508 | prompt expansion off | made 2026-11-22T03:07:47
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖金晨光映深棕木色。春天的清晨，一座山中古寺的木廊下，深色的旧木地板和廊柱，廊外一树开着的花，廊边立着一只小石香炉，炉里升起一缕青烟。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它趴卧在廊下的木地板上，离镜头很近，离香炉几步远，四肢收在身下，尾巴裹在身边。先是它张嘴打了一个小小的哈欠，接着远处传来钟声，它把一只耳朵转向钟声的方向，最后眯起眼睛。镜头固定不动，一个连续镜头。一道晨光斜照在木地板和白毛上，香炉的青烟慢慢升起，偶尔落下一片花瓣。声音：悠长的寺钟，几声鸟鸣。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm gold morning light against deep brown wood. A spring morning on the wooden veranda of an old mountain temple: dark old floorboards and pillars, a tree in bloom outside the veranda, and a small stone incense burner at the veranda's edge with a thread of blue smoke rising from it. A tiny young white fox, its silver-white fur thick and fluffy, its body round and plump, its ears, legs and tail all as snow white as its body, with just one big fluffy white tail. It lies on the veranda floorboards close to the camera, a few steps from the incense burner, legs tucked under, tail wrapped around its side. First it opens its mouth in a small yawn, then a bell rings in the distance and it turns one ear toward the sound, and finally it narrows its eyes. The camera is locked off, one continuous shot. A beam of morning light slants across the floorboards and the white fur, the incense smoke rises slowly, and now and then a petal falls. Sound: a long resonant temple bell, a few birdsongs. Ambient sound only the whole way through, with no human voice of any kind: no narration, no voiceover, no dialogue. No music.
+
+============================================================
+F07_v1_eigen_h3.mp4
+Scene: 白狐 · 夜泊 / White fox: moored at night
+Model: eigen_h3 | 9:16 | 768p | 10 s | seed 1220514113 | prompt expansion off | made 2026-11-22T03:05:08
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖橙渔灯映深蓝夜色。深秋的半夜，一条安静的河，岸边泊着一只带深色竹篷的小木船，船头挂着一盏小小的渔灯，远处的水面上有另一点渔火，岸上是枫树的暗影。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它团成一团睡在船篷顶上，就在渔灯旁边，离镜头很近，尾巴盖着鼻尖。先是它的身体随呼吸缓缓起伏，接着远处传来一声钟响，它的耳朵动了一下，最后继续沉睡。镜头固定不动，一个连续镜头。渔灯的光在水里轻轻摇晃，水面的波纹一圈圈荡开，暖光照在白毛上。声音：水轻轻拍着船身，远处一声悠长的钟。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm orange fishing lamp against deep blue night. Midnight in late autumn, a quiet river with a small wooden boat moored at the bank under a dark bamboo canopy, a small fishing lamp hanging at the bow, another distant fishing light on the water, and the dark shapes of maple trees on the shore. A tiny young white fox, its silver-white fur thick and fluffy, its body round and plump, its ears, legs and tail all as snow white as its body, with just one big fluffy white tail. It is curled into a ball asleep on top of the boat's canopy, right beside the fishing lamp, close to the camera, its tail covering the tip of its nose. First its body slowly rises and falls with its breathing, then a bell tolls in the distance and its ears move, and finally it sleeps on. The camera is locked off, one continuous shot. The lamplight sways gently on the water, ripples spread out ring after ring, and the warm light falls on the white fur. Sound: water lapping softly against the hull, one long distant bell. Ambient sound only the whole way through, with no human voice of any kind: no narration, no voiceover, no dialogue. No music.
+
+============================================================
+F08_v1_eigen_h3.mp4
+Scene: 白狐 · 雨夜书斋 / White fox: the study on a rainy night
+Model: eigen_h3 | 9:16 | 768p | 10 s | seed 354896481 | prompt expansion off | made 2026-11-22T03:04:21
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖烛光映冷蓝雨色。深夜的中式旧书斋，一扇圆形花格窗，雨水顺窗而下，窗外竹影摇动；窗下一张深色的低矮木案，案上摊着一本书、一方砚台、一筒毛笔和一支点着的蜡烛。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它团成一团睡在木案上、蜡烛旁边的一块深色软垫上，离镜头很近，尾巴裹住身体。先是它的身体随呼吸缓缓起伏，接着远处一声闷雷，它的一只耳朵抖了一下，最后尾尖轻轻一动，又安静下来。镜头固定不动，一个连续镜头。烛火微微摇曳，雨一直顺着窗格往下流，烛光照在白毛上。声音：稳定的雨声，风中的竹叶，蜡烛轻爆，缓慢的呼吸。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm candlelight against cold blue rain. Late at night in an old Chinese study, a round lattice window with rain running down it and bamboo shadows swaying outside; under the window a low dark wooden desk with an open book, an inkstone, a pot of brushes and a lit candle. A tiny young white fox, its silver-white fur thick and fluffy, its body round and plump, its ears, legs and tail all as snow white as its body, with just one big fluffy white tail. It is curled into a ball asleep on a dark soft cushion on the desk beside the candle, close to the camera, its tail wrapped around its body. First its body slowly rises and falls with its breathing, then thunder rumbles in the distance and one ear twitches, and finally the tip of its tail moves slightly and it settles back into stillness. The camera is locked off, one continuous shot. The candle flame flickers slightly, the rain keeps running down the window lattice, and the candlelight falls on the white fur. Sound: steady rain, bamboo leaves in the wind, a candle softly popping, slow breathing. Ambient sound only the whole way through, with no human voice of any kind: no narration, no voiceover, no dialogue. No music.
+
+============================================================
+F10_v1_eigen_h3.mp4
+Scene: 白狐 · 青丘望月 / White fox: gazing at the moon from Qingqiu
+Model: eigen_h3 | 9:16 | 768p | 10 s | seed 1491456447 | prompt expansion off | made 2026-11-22T03:03:35
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖黄月光映深蓝夜空。月夜，一座高山的山顶，一块深色的大岩石，岩边斜伸出一棵老松的暗影，深蓝的夜空里一轮又大又圆的暖黄满月，几缕薄云慢慢飘过。一只小小的幼年白狐，银白色的毛又厚又蓬松，身体圆滚滚的，耳朵、四肢和尾巴都和身体一样雪白，只有一条又大又蓬松的白尾巴。它蜷卧在岩石上，离镜头很近，四肢收在身下，尾巴裹在身边。先是它闭着眼睛，身体随呼吸缓缓起伏，接着抬起头望向月亮，最后把尾巴往身前拢了拢。镜头固定不动，一个连续镜头。云从月亮前缓缓飘过，松枝在风里轻轻摇动，月光把白毛的边缘照得发亮。声音：松林里的风声，远处夜鸟的一声叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm yellow moonlight against a deep blue night sky. A moonlit night on a high mountaintop, a large dark boulder with the shadow of an old pine leaning out from its edge, a big round warm-yellow full moon in the deep blue sky, and a few thin wisps of cloud drifting slowly past. A tiny young white fox, its silver-white fur thick and fluffy, its body round and plump, its ears, legs and tail all as snow white as its body, with just one big fluffy white tail. It lies curled on the boulder close to the camera, legs tucked under, tail wrapped around its side. First its eyes are closed and its body slowly rises and falls with its breathing, then it lifts its head toward the moon, and finally it draws its tail in closer around itself. The camera is locked off, one continuous shot. Clouds drift slowly across the moon, the pine branches sway gently in the wind, and the moonlight makes the edges of the white fur glow. Sound: wind in the pines, a single night bird call in the distance. Ambient sound only the whole way through, with no human voice of any kind: no narration, no voiceover, no dialogue. No music.
+
+============================================================
+K01_v1_eigen_h3.mp4
+Scene: 运镜 · 侧面跟拍 · 廊下散步 / Camera move: side tracking, a stroll along the veranda
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 1852924887 | prompt expansion off | made 2026-11-22T02:24:41
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖黄灯笼光映深蓝夜色。夜晚，一条长长的中式木廊，深色的木地板和廊柱，廊檐下每隔几步挂着一盏纸灯笼，廊外是暗绿的竹丛。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛。中景，镜头在猫的侧面，与猫同高。先是猫从画面左侧沿着木廊向右慢慢走，接着它停下来，抬头看了一眼头顶的灯笼，然后继续往前走，经过第二盏灯笼时尾巴高高竖起，最后它在一根廊柱旁坐下，舔了舔前爪。镜头从侧面跟着猫向右平稳移动，速度和猫的步子一样，猫始终在画面中间，猫停下时镜头也停下，一个连续镜头。灯笼在风里轻轻摇，暖光一段一段扫过白毛。声音：猫爪踩在木板上的轻响，风吹竹叶，灯笼轻轻的吱呀声，没有人声。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm yellow lantern light against deep blue night. Night, a long Chinese wooden veranda with dark floorboards and pillars, a paper lantern hanging under the eaves every few steps, and a dark green bamboo grove beyond the veranda. A tiny white cat, snow white all over except for a pure black tail, round face, amber eyes. Medium shot, the camera at the cat's side, at the cat's eye level. First the cat walks slowly from the left of frame to the right along the veranda, then it stops and glances up at the lantern overhead, then it keeps walking, its tail standing high as it passes the second lantern, and finally it sits down beside a pillar and licks its front paw. The camera tracks smoothly to the right alongside the cat at the same pace as its steps, keeping the cat centered in frame, and stops when the cat stops, one continuous shot. The lanterns sway gently in the wind and warm light sweeps over the white fur in stretches. Sound: soft paw steps on the floorboards, wind in the bamboo leaves, the gentle creak of the lanterns, no voices. No music.
+
+============================================================
+K02_v1_eigen_h3.mp4
+Scene: 运镜 · 背后跟拍 · 穿过月洞门 / Camera move: follow from behind, through the moon gate
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 1165721858 | prompt expansion off | made 2026-11-22T02:25:30
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖金夕阳映深绿园色。黄昏，一座中式园林，一道白墙上开着圆形的月洞门，门内是一条青石小路，两旁是深绿的芭蕉和太湖石，尽头有一座小亭子。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛。镜头在猫的身后，略高于猫，能看到它的背和竖起的尾巴。先是猫沿着石路朝月洞门走去，接着它跨过门槛，穿过月洞门，然后在门内停了一下，左右看了看，再沿着小路继续走，最后在一块太湖石前停下，回头望了一眼镜头。镜头从背后跟着猫平稳向前移动，保持同样的距离，跟着它一起穿过月洞门，猫停下时镜头也停下，一个连续镜头。夕阳从门里照出来，芭蕉叶在风里轻轻晃。声音：猫爪踩在石板上的细响，风吹芭蕉，远处几声鸟叫，没有人声。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm gold sunset against deep green garden. Dusk in a Chinese garden: a round moon gate in a white wall, a bluestone path beyond it lined with dark green banana plants and Taihu rocks, and a small pavilion at the end. A tiny white cat, snow white all over except for a pure black tail, round face, amber eyes. The camera is behind the cat, slightly above it, showing its back and raised tail. First the cat walks along the stone path toward the moon gate, then it steps over the threshold and passes through the moon gate, pauses just inside and looks left and right, then continues along the path, and finally stops in front of a Taihu rock and looks back at the camera. The camera follows from behind, moving smoothly forward at the same distance, passing through the moon gate with it, and stops when the cat stops, one continuous shot. Sunset light shines out through the gate and the banana leaves sway gently in the wind. Sound: soft paw steps on the flagstones, wind in the banana leaves, a few birds in the distance, no voices. No music.
+
+============================================================
+K03_v1_eigen_h3.mp4
+Scene: 运镜 · 推镜 · 窗边洗脸 / Camera move: push in, washing its face by the window
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 481432116 | prompt expansion off | made 2026-11-22T02:26:39
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖金晨光映深棕木色。清晨，一间中式旧屋，一扇木格窗，窗下一张深色的木榻，榻上一只蒲团，旁边的小几上一只青瓷茶杯冒着热气。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，坐在蒲团上。先是猫打了一个大大的哈欠，接着它抬起一只前爪舔了舔，然后用这只爪子从耳后往前慢慢洗脸，洗了两下，再放下爪子抖了抖耳朵，最后它眯起眼睛，面朝着窗外的晨光。镜头从能看到整张木榻和窗户的中景开始，非常缓慢地向前推近，全程匀速，到最后停在猫的脸部特写，一个连续镜头。晨光斜照在白毛上，茶杯的热气慢慢升起，光里有细小的浮尘。声音：远处的鸟叫，猫舔毛的细响，木头轻微的吱呀，没有人声。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm gold morning light against deep brown wood. Early morning in an old Chinese house: a wooden lattice window, a dark wooden daybed under it with a round cushion on it, and a celadon teacup steaming on a small side table. A tiny white cat, snow white all over except for a pure black tail, round face, amber eyes, sitting on the cushion. First the cat gives a big yawn, then it lifts one front paw and licks it, then uses that paw to slowly wash its face from behind the ear forward, twice, then puts the paw down and shakes its ears, and finally it narrows its eyes and faces the morning light from the window. The camera starts on a medium shot showing the whole daybed and window, pushes in very slowly at a constant speed the whole way, and ends on a close-up of the cat's face, one continuous shot. Morning light slants across the white fur, steam rises slowly from the teacup, and fine dust floats in the light. Sound: birds in the distance, the soft sound of the cat licking its fur, a faint creak of wood, no voices. No music.
+
+============================================================
+K04_v1_eigen_h3.mp4
+Scene: 运镜 · 拉镜 · 雪夜的窗 / Camera move: pull back, the window on a snowy night
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 571525863 | prompt expansion off | made 2026-11-22T02:27:26
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖橙炉火映深蓝雪夜。下雪的夜晚，一间中式旧屋的里面，深色的木地板，一只陶火盆里炭火正红，火盆旁一块厚毛毡，身后一扇大大的木格窗，窗外深蓝的夜里雪花静静地落，远处有几点人家的灯火。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，团在毛毡上。先是猫闭着眼睛睡着，身体缓缓起伏，接着它的耳朵动了一下，然后它睁开眼睛，抬起头看了看火盆，再慢慢伸了一个长长的懒腰，最后重新团成一团，把尾巴盖在鼻子上。镜头从猫的脸部特写开始，非常缓慢地向后拉远，全程匀速，逐渐露出火盆、毛毡和整扇落雪的窗，最后停在能看到整个房间的全景，一个连续镜头。炉火忽明忽暗，窗外的雪一直在落。声音：炭火轻轻噼啪，屋外的风，猫细细的呼噜声，没有人声。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm orange stove fire against deep blue snowy night. A snowy night inside an old Chinese house: dark wooden floor, charcoal glowing red in a clay brazier, a thick felt mat beside the brazier, and behind it a large wooden lattice window where snow falls quietly in the deep blue night, with a few lights from distant homes. A tiny white cat, snow white all over except for a pure black tail, round face, amber eyes, curled up on the felt mat. First the cat is asleep with its eyes closed, its body slowly rising and falling, then one ear moves, then it opens its eyes and lifts its head to look at the brazier, then slowly stretches out in a long stretch, and finally curls back into a ball with its tail over its nose. The camera starts on a close-up of the cat's face and pulls back very slowly at a constant speed the whole way, gradually revealing the brazier, the felt mat and the whole snowy window, and ends on a wide shot of the entire room, one continuous shot. The fire glows brighter and dimmer, and the snow keeps falling outside the window. Sound: charcoal softly crackling, wind outside, the cat's soft purring, no voices. No music.
+
+============================================================
+K05_v1_eigen_h3.mp4
+Scene: 运镜 · 摇镜 · 走过书案 / Camera move: pan, walking along the desk
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 1568926240 | prompt expansion off | made 2026-11-22T02:28:14
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖烛光映冷蓝雨色。雨夜，一间中式书房，一张很长的深色木案从画面左边一直伸到右边，案上从左到右依次摆着一摞线装书、一方砚台、一只笔筒、一卷摊开的画和一支点着的蜡烛，身后是一扇雨水顺流而下的花格窗。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛。先是猫从木案的最左端跳上案面，接着它沿着案边向右慢慢走，绕过那摞书，然后在砚台前停下，低头闻了闻，再继续往前走，从笔筒旁边经过，最后在蜡烛旁边坐下，望着烛火。镜头的位置固定不动，只是从左向右缓慢转动，一直把猫留在画面里，一个连续镜头。烛火微微摇曳，雨一直在窗上流，烛光照在白毛上。声音：稳定的雨声，猫爪落在木案上的轻响，蜡烛轻爆，没有人声。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm candlelight against cold blue rain. A rainy night in a Chinese study: a very long dark wooden desk stretches from the left edge of frame to the right, with, from left to right, a stack of thread-bound books, an inkstone, a brush pot, an unrolled painting and a lit candle, and behind it a lattice window with rain streaming down. A tiny white cat, snow white all over except for a pure black tail, round face, amber eyes. First the cat jumps up onto the far left end of the desk, then walks slowly to the right along the edge, going around the stack of books, then stops at the inkstone and lowers its head to sniff it, then keeps walking past the brush pot, and finally sits down beside the candle and gazes at the flame. The camera stays in one position and only turns slowly from left to right, keeping the cat in frame the whole time, one continuous shot. The candle flame flickers slightly, the rain keeps running down the window, and the candlelight falls on the white fur. Sound: steady rain, soft paw steps on the wooden desk, a candle softly popping, no voices. No music.
+
+============================================================
+K06_v1_eigen_h3.mp4
+Scene: 运镜 · 上摇 · 柿子树下 / Camera move: tilt up, under the persimmon tree
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 190598429 | prompt expansion off | made 2026-11-22T02:29:01
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖橙柿子色映深蓝秋空。深秋的傍晚，一座老院子的一角，一棵叶子落尽的老柿子树，深色的树干和枝条上挂满了橙红的柿子，树顶的枝头停着一只喜鹊，身后是深蓝的天和一面深灰的瓦墙。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，坐在树根旁边。先是猫坐在树下舔了舔前爪，接着树上传来一声喜鹊叫，猫停下来，耳朵竖起，然后它慢慢抬起头，一直往树顶看，尾尖左右摆动，最后树顶的喜鹊歪着头往下看，一片枯叶缓缓飘落。镜头从树根旁的猫开始，在猫抬头的时候跟着它的视线沿树干缓慢向上摇，经过挂满柿子的枝条，最后停在树顶的喜鹊上，一个连续镜头。柿子在风里轻轻晃，晚霞给枝条镶上一圈暖光。声音：喜鹊的叫声，风吹枯枝，一片叶子落地的轻响，没有人声。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm orange persimmon color against deep blue autumn sky. Late autumn at dusk, a corner of an old courtyard: an old persimmon tree that has lost all its leaves, its dark trunk and branches full of orange-red persimmons, a magpie perched on a branch at the top, and behind it a deep blue sky and a dark gray tiled wall. A tiny white cat, snow white all over except for a pure black tail, round face, amber eyes, sitting by the roots of the tree. First the cat sits under the tree licking its front paw, then a magpie calls from the tree and the cat stops, ears pricked, then it slowly lifts its head and looks all the way up to the top of the tree, tail tip swishing side to side, and finally the magpie at the top tilts its head and looks down as a dry leaf drifts slowly down. The camera starts on the cat by the roots and, as the cat looks up, follows its eyeline with a slow tilt up the trunk, past the branches full of persimmons, and ends on the magpie at the top, one continuous shot. The persimmons sway gently in the wind and the sunset glow edges the branches with warm light. Sound: the magpie's call, wind through bare branches, the soft sound of a leaf landing, no voices. No music.
+
+============================================================
+K07_v1_eigen_h3.mp4
+Scene: 运镜 · 升镜 · 屋脊上的黄昏 / Camera move: crane up, dusk on the rooftop ridge
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 2103473755 | prompt expansion off | made 2026-11-22T02:31:04
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖橙晚霞映深青瓦色。黄昏，一座江南小镇，一片连着一片的深青色瓦屋顶，白墙黛瓦，一条小河从镇子中间穿过，河上一座石拱桥，家家窗里亮起暖黄的灯，天边是橙红的晚霞。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，蹲坐在近处一道深青色的屋脊上，背对镜头。先是猫坐在屋脊上望着远处，接着它的尾巴慢慢从左摆到右，然后它转头看了一眼旁边烟囱里升起的炊烟，再转回去，最后几只归巢的鸟从它头顶飞过，它抬头看着鸟飞远。镜头从猫身后的近景开始，缓慢平稳地向上升起，越升越高，逐渐露出整片屋顶、小河、石桥和万家灯火，猫在画面下方变得很小，一个连续镜头。炊烟缓缓升起，河面映着晚霞。声音：远处的人声市井，几声鸟叫，晚风，没有对白。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm orange sunset glow against dark blue-gray tiles. Dusk in a small Jiangnan water town: row upon row of dark blue-gray tiled roofs, white walls and dark tiles, a small river running through the middle of town with a stone arch bridge over it, warm yellow lights coming on in every window, and an orange-red sunset on the horizon. A tiny white cat, snow white all over except for a pure black tail, round face, amber eyes, sitting on a dark blue-gray roof ridge in the foreground with its back to the camera. First the cat sits on the ridge looking into the distance, then its tail slowly swings from left to right, then it turns its head to look at the cooking smoke rising from a nearby chimney and turns back, and finally a few birds flying home pass over its head and it looks up and watches them fly away. The camera starts close behind the cat and rises slowly and smoothly, higher and higher, gradually revealing the whole sea of roofs, the river, the stone bridge and the lit windows of the town, with the cat becoming very small at the bottom of frame, one continuous shot. Cooking smoke rises slowly and the river reflects the sunset. Sound: distant town bustle, a few bird calls, an evening breeze, no dialogue. No music.
+
+============================================================
+K08_v1_eigen_h3.mp4
+Scene: 运镜 · 降镜 · 灯笼下的门口 / Camera move: crane down, the doorway under the lanterns
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 728900679 | prompt expansion off | made 2026-11-22T02:31:52
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖红灯笼光映深蓝夜色。元宵节的夜晚，一座老宅的大门口，深色的木门和门楣，门楣上高高挂着一排红灯笼，灯下垂着流苏，门前几级深色的石阶，夜空里有几点远处的灯火。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，坐在最上面一级石阶上。先是高处的红灯笼在风里轻轻摇晃，流苏摆动，接着镜头降下来看到猫坐在石阶上仰头望着灯笼，然后猫站起来伸了个懒腰，往下走了一级台阶，再坐下，最后它把尾巴绕到脚边，抬头又看了一眼灯笼。镜头从门楣上那排红灯笼的特写开始，缓慢平稳地向下降，经过门楣和木门，最后停在与猫同高的位置，一个连续镜头。灯笼的红光落在白毛和石阶上。声音：远处零星的爆竹声，风吹流苏，猫爪落在石阶上的轻响，没有人声。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm red lantern light against deep blue night. Lantern Festival night at the front gate of an old mansion: dark wooden doors and lintel, a row of red lanterns hanging high from the lintel with tassels beneath them, a few dark stone steps in front of the gate, and a few distant lights in the night sky. A tiny white cat, snow white all over except for a pure black tail, round face, amber eyes, sitting on the top step. First the high red lanterns sway gently in the wind, tassels swinging, then the camera comes down to find the cat sitting on the steps looking up at the lanterns, then the cat stands up and stretches, walks down one step and sits again, and finally wraps its tail around its feet and looks up at the lanterns once more. The camera starts on a close-up of the row of red lanterns on the lintel, descends slowly and smoothly past the lintel and the wooden doors, and ends at the cat's eye level, one continuous shot. The red light of the lanterns falls on the white fur and the stone steps. Sound: scattered firecrackers in the distance, wind in the tassels, soft paw steps on the stone, no voices. No music.
+
+============================================================
+K09_v1_eigen_h3.mp4
+Scene: 运镜 · 环绕 · 棋盘旁 / Camera move: orbit, beside the go board
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 1383964411 | prompt expansion off | made 2026-11-22T02:33:02
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖油灯光映深棕木色。夜晚，一间安静的中式茶室，深色的木地板和木墙，屋子中间一张矮木桌，桌上一盏油灯、一副围棋盘和两只茶杯，墙上挂着一幅山水画。一只小小的白猫，通身雪白，只有一条尾巴是纯黑的，圆脸，琥珀色眼睛，端坐在矮桌旁边的蒲团上，面朝棋盘。先是猫安静地看着棋盘，接着它歪了一下头，然后伸出一只前爪，轻轻碰了一下棋盘边上的一颗黑棋子，再把爪子收回去，最后它舔了舔那只爪子，继续看着棋盘。镜头从猫的正侧面开始，以猫为中心，贴着同样的距离缓慢向右环绕大约四分之一圈，最后停在猫的正面偏侧的位置，全程匀速，一个连续镜头。油灯的火苗轻轻跳动，灯光在白毛和棋子上移动。声音：油灯灯芯轻爆，棋子在木盘上的一声轻响，屋外隐约的虫鸣，没有人声。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm oil-lamp light against deep brown wood. Night in a quiet Chinese tea room: dark wooden floor and walls, a low wooden table in the middle of the room with an oil lamp, a go board and two teacups on it, and a landscape painting on the wall. A tiny white cat, snow white all over except for a pure black tail, round face, amber eyes, sitting upright on a cushion beside the low table, facing the go board. First the cat quietly watches the board, then tilts its head, then reaches out one front paw and gently touches a black stone at the edge of the board, then pulls its paw back, and finally licks that paw and goes on watching the board. The camera starts directly in profile to the cat and, keeping the cat at the center and at the same distance, slowly orbits about a quarter circle to the right, ending at a three-quarter front angle on the cat, constant speed the whole way, one continuous shot. The lamp flame flickers gently and the light moves across the white fur and the go stones. Sound: the lamp wick softly popping, one soft click of a stone on the wooden board, faint insects outside, no voices. No music.
+
+============================================================
+K10_v1_eigen_h3.mp4
+Scene: 运镜 · 主观视角 · 猫眼里的池塘 / Camera move: POV, the pond through the cat's eyes
+Model: eigen_h3 | 9:16 | 768p | 15 s | seed 1887546318 | prompt expansion off | made 2026-11-22T02:53:13
+
+Prompt (Chinese, as sent):
+手绘 2D 动画，柔和水彩质感，温柔线条，暖晨光映清凉水绿色。初夏的清晨，一座园子里，一片深绿的草丛通向一方小池塘，池里有圆圆的荷叶和一支尖尖的小荷，池边一块深色的青石。这是一只小白猫自己眼睛看到的画面，镜头贴近地面，和猫的眼睛一样高，画面最下方偶尔能看到两只雪白的前爪。先是镜头在高高的草叶之间慢慢向前走，草叶从两边擦过，接着走出草丛，池塘出现在眼前，然后镜头停在池边的青石上，低头看了一眼水里自己的倒影，一张圆圆的白猫脸，再抬起来，最后一只红蜻蜓飞来，落在小荷的尖上，镜头跟着蜻蜓轻轻转过去。全程是猫的第一视角，移动的速度像猫在走路，带着一点点轻微的起伏，一个连续镜头。水面漾着细细的波纹，晨光照在荷叶上。声音：草叶沙沙，几声蛙鸣，细小的水声，蜻蜓翅膀的轻响，没有人声。 No music.
+
+Prompt (English):
+Hand-drawn 2D animation, soft watercolor texture, gentle linework, warm morning light against cool water green. An early summer morning in a garden: a patch of dark green grass leads to a small pond with round lotus leaves and one pointed lotus bud, and a dark bluestone at the pond's edge. This is what a little white cat sees through its own eyes: the camera is close to the ground at the height of the cat's eyes, and two snow-white front paws are sometimes visible at the very bottom of frame. First the camera moves slowly forward through tall blades of grass, the grass brushing past on both sides, then it comes out of the grass and the pond appears ahead, then the camera stops on the bluestone at the edge, looks down at its own reflection in the water, a round white cat face, then looks back up, and finally a red dragonfly flies in and lands on the tip of the lotus bud and the camera turns gently to follow it. The whole shot is the cat's first-person view, moving at the speed of a cat walking with a slight gentle bob, one continuous shot. Fine ripples move across the water and morning light falls on the lotus leaves. Sound: rustling grass, a few frog croaks, the faint sound of water, the soft buzz of dragonfly wings, no voices. No music.

@@ -1,0 +1,43 @@
+# Subtitle lines (OCR, sampled every 0.5 s; time = first frame seen). Chinese + English on screen. Female voiceover.
+   0.0  No Home Set Up
+   7.5  宫门很高 / The palace gate is high.
+   9.5  风声很轻 / and the wind was gentle
+  10.0  风声很轻 / and the wind was gentle.
+  10.5  风声很轻 / and the wind was gentle
+  12.5  他们说那是一场婚礼 / They said it was a wedding,
+  17.5  可红烛照不暖夜色 / but the red candles couldn't warm the night
+  18.0  可红烛照不暖夜色 / but the red candles couldn't warm the night,
+  18.5  可红烛照不暖夜色 / but the red candles couldn't warm the night
+  20.0  也照不暖人心 / nor the hearts.
+  27.5  我在祭器旁看见未千的血 / I saw undried blood by the ritual vessel
+  28.0  我在祭器旁看见未干的血 / I saw undried blood by the ritual vessel
+  28.5  我在祭器旁看见未千的血 / saw undried blood by the ritual vessel
+  29.0  我在祭器旁看见未千的血 / I saw undried blood by the ritual vessel
+  32.5  I knew that
+  33.0  才知道 / I knew that
+  34.0  命运早已替我写好了另一种名字 / fate had already writtenanother name for me.
+  34.5  命运早已替我写好了另一种名字 / fate had already written another name for me.
+  41.0  我只是忽然明白 / I suddenly realized that
+  43.0  有些门 / Some doors
+  45.0  走进去是囚笼 / are cages when you walk in.
+  47.0  走进去是囚笼 / are cages wheyou walk in.
+  47.5  走进去是囚笼 / are cages when you walk in.
+  50.1  有些路回过头 / Some paths,when looking back,
+  50.6  有些路回过头 / Somepaths,whenlookingback,
+  51.1  有些路回过头 / Some paths, when looking back,
+  51.6  有些路回过头 / Somepaths,whenlookingback,
+  52.1  有些路回过头 / Some paths, when looking back,
+  54.6  才看得见来处 / you can see the origin
+  55.1  才看得见来处 / you can see the origin.
+  67.1  有人要我留下 / Somewant meto stay,
+  67.6  有人要我留下 / Some want me to stay,
+  70.1  有人盼我消失 / and some hope I disappear
+  71.1  有人盼我消失 / and.some hope I disappear
+  76.6  若雪终将落满这座皇城 / If snow will eventually fall on this imperial city,
+  78.6  若雪终将落满这座皇城 / If snow will eventually fall on this imperial city
+  81.1  我愿做第一个不再沉默的人 / I would be the first to no longer be silent.
+  81.6  我愿做第一个不再沉默的人 / I would be the first to no longer be silent
+  82.6  我愿做第一个不再沉默的人 / I would be the first to no longer be silent.
+  83.6  我愿做第一个不再沉默的人 / I would be the first to no longer be silent,
+  84.1  我愿做第一个不再沉默的人 / I would be the first to no longer be silent.
+  84.6  我愿做第一个不再沉默的人 / I would be the first to no longer be silent

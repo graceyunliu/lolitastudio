@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九万字 · scene sheet · Storm valley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a working call sheet. Narrow reading column, sketch first, wide table, prompt block last. */
+:root {
+  --paper: #f4f2f7;
+  --card: #ffffff;
+  --ink: #1d1a26;
+  --muted: #5e5a6d;
+  --line: #d6d2e0;
+  --ivy: #6b3fa0;
+  --men: #a04a2a;
+  --cam: #0b7a86;
+  --warm: #c98a1b;
+  --floor: #e7e3ef;
+  --wall: #c9c3d6;
+  --him: #4a5b73;
+  --water: #9fc3d6;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, "PingFang SC", "Noto Sans CJK SC", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14121b; --card: #1c1927; --ink: #ece9f4; --muted: #a29db4; --line: #38334a;
+    --ivy: #b48cf0; --men: #e08b62; --cam: #4cc3d1; --warm: #e8b04a; --floor: #211e2e; --wall: #2f2a40;
+    --him: #a7b6cc; --water: #2c4656;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14121b; --card: #1c1927; --ink: #ece9f4; --muted: #a29db4; --line: #38334a;
+  --ivy: #b48cf0; --men: #e08b62; --cam: #4cc3d1; --warm: #e8b04a; --floor: #211e2e; --wall: #2f2a40;
+  --him: #a7b6cc; --water: #2c4656;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 36px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+h1 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: 24px; margin: 0 0 4px; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); max-width: 68ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.decide { border-left: 4px solid var(--warm); }
+.decide ol { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.decide li { max-width: 72ch; }
+.sketchwrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .sketchwrap { grid-template-columns: 1fr; } }
+.sketch { padding: 10px; }
+.sketch svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.legend h3 { font-family: var(--font-display); font-size: 17px; margin: 0; }
+.legend ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+/* svg styling through tokens */
+.floor { fill: var(--floor); }
+.wall { fill: var(--wall); }
+.street { fill: var(--warm); opacity: .35; }
+.lbl { font: 600 12px var(--font-body); fill: var(--muted); letter-spacing: .05em; }
+.small { font: 500 12px var(--font-body); fill: var(--muted); }
+.prop { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.lamp { fill: var(--warm); }
+.lampglow { fill: var(--warm); opacity: .16; }
+.scale { stroke: var(--muted); stroke-width: 2; }
+.ink { fill: var(--muted); }
+.axis { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; opacity: .55; }
+.axis2 { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 6; opacity: .35; }
+.fov { fill: var(--cam); opacity: .10; stroke: var(--cam); stroke-width: 1; stroke-opacity: .55; }
+.fov.dashed { stroke-dasharray: 5 4; opacity: .07; }
+.cam { fill: var(--card); stroke: var(--cam); stroke-width: 2.5; }
+.camhi { stroke-dasharray: 4 3; }
+.camt { font: 700 15px var(--font-mono); fill: var(--cam); }
+.ivy { fill: var(--ivy); }
+.man { fill: var(--men); }
+.face { opacity: .95; }
+.ivyf { fill: var(--ivy); }
+.manf { fill: var(--men); }
+.pt { font: 700 15px var(--font-mono); fill: #fff; }
+.ghost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ghostt { font: 600 12px var(--font-mono); fill: var(--muted); }
+.push { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.fov.pov { fill: var(--warm); stroke: var(--warm); opacity: .12; stroke-dasharray: 2 3; }
+.povt { font: 700 12px var(--font-mono); fill: var(--warm); }
+.girl { fill: var(--warm); }
+.girlarrow { stroke: var(--warm); stroke-width: 2; }
+.path { fill: none; stroke: var(--men); stroke-width: 2; stroke-dasharray: 5 4; }
+/* table */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 1000px; font-size: 14.5px; }
+td:nth-child(3), td:nth-child(5), td:nth-child(6) { min-width: 190px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: color-mix(in srgb, var(--card) 85%, var(--line)); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+td.shot { font-family: var(--font-mono); font-weight: 500; font-size: 16px; white-space: nowrap; }
+td.spot { font-family: var(--font-mono); font-weight: 500; color: var(--cam); min-width: 150px; max-width: 170px; }
+td.spot small { font-family: var(--font-body); font-weight: 400; }
+td:nth-child(4) { min-width: 170px; }
+td small { display: block; color: var(--muted); margin-top: 4px; font-size: 13px; }
+td.feel { min-width: 130px; background-image: repeating-linear-gradient(transparent 0 25px, var(--line) 25px 26px); }
+.note { color: var(--muted); font-size: 14.5px; max-width: 80ch; }
+/* prompt */
+.refs { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.promptbox { position: relative; }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.6; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 18px; }
+button { font: 600 14px var(--font-body); color: var(--paper); background: var(--ink); border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; align-self: flex-start; }
+button:hover { background: var(--cam); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; }
+.check { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+#status { font-size: 14px; color: var(--muted); }
+/* ---- additions for Studio's generated sheets (lgc.py scenesheet): per-person colours, highlight on click ---- */
+.her { fill: var(--ivy); } .herf { fill: var(--ivy); }
+.him { fill: var(--him); } .himf { fill: var(--him); }
+.foe { fill: var(--men); } .foef { fill: var(--men); }
+.oth { fill: var(--warm); } .othf { fill: var(--warm); }
+.ghost.g-her { stroke: var(--ivy); } .ghost.g-him { stroke: var(--him); } .ghost.g-foe { stroke: var(--men); } .ghost.g-oth { stroke: var(--warm); }
+.ghostt.t-her { fill: var(--ivy); } .ghostt.t-him { fill: var(--him); } .ghostt.t-foe { fill: var(--men); } .ghostt.t-oth { fill: var(--warm); }
+.path.p-her { stroke: var(--ivy); } .path.p-him { stroke: var(--him); } .path.p-foe { stroke: var(--men); } .path.p-oth { stroke: var(--warm); }
+.pt.pts { font-size: 12px; }
+.water { fill: var(--water); opacity: .6; }
+.small.who { fill: var(--ink); font-weight: 600; }
+.camoff { stroke-dasharray: 2 2; }
+.camg.box { cursor: pointer; }
+.camlead { stroke: var(--cam); stroke-width: 1.2; opacity: .8; }
+.camdot { fill: var(--cam); }
+svg.many .fov { opacity: 1; fill-opacity: .045; }
+svg.many .fov.dashed { fill-opacity: .03; }
+.fov.nostroke { stroke: none; }
+.fovedge { fill: none; stroke: var(--cam); stroke-width: 1; stroke-opacity: .55; }
+.fovedge.dashed { stroke-dasharray: 5 4; }
+svg.many .fovedge { stroke-opacity: .35; }
+svg.focus .camg.cone:not(.hi) .fovedge { stroke-opacity: .08; }
+.camg.cone.hi .fovedge { stroke-opacity: .9; stroke-width: 2; }
+.camg.box:focus-visible rect { outline: none; stroke: var(--warm); }
+svg.focus .camg.cone:not(.hi) .fov { opacity: 1; fill-opacity: .012; stroke-opacity: .10; }
+.camg.cone.hi .fov { opacity: 1; fill-opacity: .28; stroke-width: 2; stroke-opacity: .9; }
+.camg.box.hi .cam { fill: var(--cam); }
+.camg.box.hi .camt { fill: var(--card); }
+tr[data-cam] { cursor: pointer; }
+tr[data-cam].hi td { background-color: color-mix(in srgb, var(--cam) 12%, var(--card)); }
+tr[data-cam]:focus-visible { outline: 3px solid var(--warm); outline-offset: -3px; }
+.legend code, .note code, .decide code { font-family: var(--font-mono); font-size: .9em; }
+.pblock { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.pblock h3 { font-family: var(--font-display); font-size: 18px; margin: 8px 0 0; }
+.pblock h4 { font-family: var(--font-display); font-size: 15px; margin: 4px 0 0; }
+.cstatus, #camstatus { font-size: 14px; color: var(--muted); }
+.err { color: var(--men); font-weight: 600; }
+/* one shot at a time (Nov 26): the sketch shows one L-shot layer; "Show all cameras" shows the L-all layer instead */
+.sketch svg .L-shot { display: none; }
+.sketch svg.mode-shot .L-all { display: none; }
+.sketch svg.mode-shot .L-shot.on { display: inline; }
+.outframe { opacity: .45; }
+.shotcap { fill: var(--cam); font-size: 13px; }
+.stepper { margin: 0 0 12px; }
+.shnow { font: 600 15px var(--font-body); color: var(--ink); min-width: 15ch; }
+button.ghostbtn { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+button.ghostbtn[aria-pressed="true"] { background: var(--cam); color: var(--paper); box-shadow: none; }
+tr[data-shot].cur td { background-color: color-mix(in srgb, var(--cam) 16%, var(--card)); }
+tr[data-shot].cur td.shot { box-shadow: inset 4px 0 0 var(--cam); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="eyebrow">九万字 · scene sheet · storm_valley · shots S01 to S16 · 16:9</div><h1>Storm valley</h1><p class="lede">16 shots in one place, 15 camera spots, 4 people or groups. Drawn from scenes.yaml and shots.yaml by <code>lgc.py scenesheet</code> on 2026-11-26. Who is in frame and their left-to-right order come from the camera projection in blocking.py, not typed by hand: change the blocking, then run it again.</p></header>
+<section class="card decide" aria-labelledby="decide-h"><h2 id="decide-h">Decisions</h2><ol><li><strong>The line.</strong> Settled. It runs from 女魃 (nuba land) to 蚩尤战士 (enemy front), and all 16 cameras stay on the east side. So from every camera 女魃 (nuba land) is screen left of 蚩尤战士 (enemy front).</li><li><strong>Sun or key light.</strong> Open. No <code>sun</code> in scenes.yaml for this scene.</li><li><strong>Blocking flags.</strong> Settled. None open.</li><li><strong>Feelings.</strong> Still open. The last column of the shot table is empty on purpose, for you to fill in (Studio's feeling line on each shot).</li><li><strong>Geography.</strong> Only marks, 2 props and the cameras are in the data; no walls or ground are drawn rather than guessed.</li></ol></section>
+<section aria-labelledby="sk-h"><h2 id="sk-h">1. Top-down sketch</h2><div class="stepper row" role="group" aria-label="Step through the shots"><button type="button" id="shprev" aria-label="Previous shot">&#8592; Previous</button><span id="shnow" class="shnow" role="status" aria-live="polite"></span><button type="button" id="shnext" aria-label="Next shot">Next &#8594;</button><button type="button" id="shall" class="ghostbtn" aria-pressed="false">Show all cameras</button><span class="note">Arrow keys step through the shots.</span></div><div class="sketchwrap"><div class="card sketch"><svg viewBox="0 0 760 990" role="img" aria-labelledby="sk-t sk-d" xmlns="http://www.w3.org/2000/svg" class="many">
+<title id="sk-t">Top-down sketch of Storm valley</title><desc id="sk-d">Top-down sketch of Storm valley, north up. 16 camera spots lettered in shot order, 4 people.</desc>
+<defs><clipPath id="vclip"><rect x="34.0" y="46.0" width="692.0" height="874.1"/></clipPath>
+<marker id="ah-her" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="herf"/></marker>
+<marker id="ah-him" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="himf"/></marker>
+<marker id="ah-foe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="foef"/></marker>
+<marker id="ah-oth" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="othf"/></marker>
+</defs>
+<rect x="34.0" y="46.0" width="692.0" height="874.1" class="floor"/>
+<g clip-path="url(#vclip)">
+<circle cx="693.6" cy="503.3" r="121.4" class="prop"/>
+<circle cx="127.1" cy="543.8" r="40.5" class="prop"/>
+<line x1="288.9" y1="920.1" x2="288.9" y2="46.0" class="axis"/>
+</g>
+<g clip-path="url(#vclip)" class="L-all">
+<g class="camg cone" data-cam="est"><polygon points="1503.0,1676.9 1506.9,1555.5 1387.6,1639.1" class="fov nostroke dashed"/><path d="M 1506.9 1555.5 L 1503.0 1676.9 L 1387.6 1639.1" class="fovedge dashed"/></g>
+<g class="camg cone" data-cam="land"><polygon points="450.8,786.6 359.7,539.8 188.5,767.0" class="fov nostroke"/><path d="M 359.7 539.8 L 450.8 786.6 L 188.5 767.0" class="fovedge"/></g>
+<g class="camg cone" data-cam="face"><polygon points="353.7,600.4 217.5,667.0 256.2,716.5" class="fov nostroke"/><path d="M 217.5 667.0 L 353.7 600.4 L 256.2 716.5" class="fovedge"/></g>
+<g class="camg cone" data-cam="mask"><polygon points="410.4,199.8 268.1,37.3 197.2,165.3" class="fov nostroke"/><path d="M 268.1 37.3 L 410.4 199.8 L 197.2 165.3" class="fovedge"/></g>
+<g class="camg cone" data-cam="wind"><polygon points="309.2,300.9 120.4,141.3 69.5,361.7" class="fov nostroke"/><path d="M 120.4 141.3 L 309.2 300.9 L 69.5 361.7" class="fovedge"/></g>
+<g class="camg cone" data-cam="rain"><polygon points="673.4,442.6 563.2,277.8 475.3,436.4" class="fov nostroke"/><path d="M 563.2 277.8 L 673.4 442.6 L 475.3 436.4" class="fovedge"/></g>
+<g class="camg cone" data-cam="standoff"><polygon points="1300.6,422.4 203.0,-142.1 203.0,986.8" class="fov nostroke"/><path d="M 203.0 -142.1 L 1300.6 422.4 L 203.0 986.8" class="fovedge"/></g>
+<g class="camg cone" data-cam="charge"><polygon points="410.4,746.1 320.9,91.5 -174.2,438.1" class="fov nostroke"/><path d="M 320.9 91.5 L 410.4 746.1 L -174.2 438.1" class="fovedge"/></g>
+<g class="camg cone" data-cam="hit"><polygon points="612.7,483.1 290.9,238.6 226.7,602.7" class="fov nostroke"/><path d="M 290.9 238.6 L 612.7 483.1 L 226.7 602.7" class="fovedge"/></g>
+<g class="camg cone" data-cam="blast"><polygon points="491.3,402.1 257.4,281.8 257.4,522.4" class="fov nostroke"/><path d="M 257.4 281.8 L 491.3 402.1 L 257.4 522.4" class="fovedge"/></g>
+<g class="camg cone" data-cam="dive"><polygon points="531.8,543.8 415.5,9.1 -2.9,427.5" class="fov nostroke"/><path d="M 415.5 9.1 L 531.8 543.8 L -2.9 427.5" class="fovedge"/></g>
+<g class="camg cone" data-cam="whip"><polygon points="410.4,786.6 659.9,340.4 192.6,324.1" class="fov nostroke"/><path d="M 659.9 340.4 L 410.4 786.6 L 192.6 324.1" class="fovedge"/></g>
+<g class="camg cone" data-cam="contact"><polygon points="369.9,483.1 271.3,320.3 190.2,420.5" class="fov nostroke"/><path d="M 271.3 320.3 L 369.9 483.1 L 190.2 420.5" class="fovedge"/></g>
+<g class="camg cone" data-cam="clash2"><polygon points="653.2,381.9 154.9,3.5 55.5,567.1" class="fov nostroke"/><path d="M 154.9 3.5 L 653.2 381.9 L 55.5 567.1" class="fovedge"/></g>
+<g class="camg cone" data-cam="turn"><polygon points="450.8,543.8 354.7,268.7 160.6,517.0" class="fov nostroke"/><path d="M 354.7 268.7 L 450.8 543.8 L 160.6 517.0" class="fovedge"/></g>
+<g class="camg cone" data-cam="clash"><polygon points="450.8,867.5 512.9,763.1 381.6,767.7" class="fov nostroke"/><path d="M 512.9 763.1 L 450.8 867.5 L 381.6 767.7" class="fovedge"/></g>
+</g>
+<g clip-path="url(#vclip)" class="L-all">
+<path d="M 288.9 648.2 L 288.9 556.8" class="path p-her" marker-end="url(#ah-her)"/>
+<path d="M 288.9 531.8 L 288.9 455.6" class="path p-her" marker-end="url(#ah-her)"/>
+<path d="M 283.6 431.9 L 274.5 413.7" class="path p-her" marker-end="url(#ah-her)"/>
+<path d="M 139.1 272.5 L 239.3 372.7" class="path p-oth" marker-end="url(#ah-oth)"/>
+<path d="M 92.0 330.7 L 121.3 272.1" class="path p-oth" marker-end="url(#ah-oth)"/>
+<path d="M 288.9 115.6 L 288.9 328.4" class="path p-oth" marker-end="url(#ah-oth)"/>
+<path d="M 288.9 353.4 L 288.9 348.6" class="path p-oth" marker-end="url(#ah-oth)"/>
+<path d="M 288.9 349.6 L 288.9 233.0" class="path p-oth" marker-end="url(#ah-oth)"/>
+</g>
+<g class="L-all">
+<g class="camg box" data-cam="est" tabindex="0" role="button" aria-label="Camera A, est"><rect x="696.0" y="819.8" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="709.0" y="838.3" class="camt" text-anchor="middle">A</text></g>
+<g class="camg box" data-cam="land" tabindex="0" role="button" aria-label="Camera B, land"><rect x="437.8" y="773.6" width="26" height="26" rx="6" class="cam"/><text x="450.8" y="792.1" class="camt" text-anchor="middle">B</text></g>
+<g class="camg box" data-cam="face" tabindex="0" role="button" aria-label="Camera C, face"><rect x="340.7" y="587.4" width="26" height="26" rx="6" class="cam"/><text x="353.7" y="605.9" class="camt" text-anchor="middle">C</text></g>
+<g class="camg box" data-cam="mask" tabindex="0" role="button" aria-label="Camera D, mask"><rect x="397.4" y="186.8" width="26" height="26" rx="6" class="cam"/><text x="410.4" y="205.3" class="camt" text-anchor="middle">D</text></g>
+<g class="camg box" data-cam="wind" tabindex="0" role="button" aria-label="Camera E, wind"><rect x="296.2" y="287.9" width="26" height="26" rx="6" class="cam"/><text x="309.2" y="306.4" class="camt" text-anchor="middle">E</text></g>
+<g class="camg box" data-cam="rain" tabindex="0" role="button" aria-label="Camera F, rain"><rect x="660.4" y="429.6" width="26" height="26" rx="6" class="cam"/><text x="673.4" y="448.1" class="camt" text-anchor="middle">F</text></g>
+<g class="camg box" data-cam="standoff" tabindex="0" role="button" aria-label="Camera G, standoff"><rect x="696.0" y="448.4" width="26" height="26" rx="6" class="cam camoff"/><text x="709.0" y="466.9" class="camt" text-anchor="middle">G</text></g>
+<g class="camg box" data-cam="charge" tabindex="0" role="button" aria-label="Camera H, charge"><rect x="397.4" y="733.1" width="26" height="26" rx="6" class="cam"/><text x="410.4" y="751.6" class="camt" text-anchor="middle">H</text></g>
+<g class="camg box" data-cam="hit" tabindex="0" role="button" aria-label="Camera I, hit"><rect x="599.7" y="470.1" width="26" height="26" rx="6" class="cam"/><text x="612.7" y="488.6" class="camt" text-anchor="middle">I</text></g>
+<g class="camg box" data-cam="blast" tabindex="0" role="button" aria-label="Camera J, blast"><rect x="478.3" y="389.1" width="26" height="26" rx="6" class="cam"/><text x="491.3" y="407.6" class="camt" text-anchor="middle">J</text></g>
+<g class="camg box" data-cam="dive" tabindex="0" role="button" aria-label="Camera K, dive"><rect x="518.8" y="530.8" width="26" height="26" rx="6" class="cam"/><text x="531.8" y="549.3" class="camt" text-anchor="middle">K</text></g>
+<g class="camg box" data-cam="whip" tabindex="0" role="button" aria-label="Camera L, whip"><rect x="397.4" y="773.6" width="26" height="26" rx="6" class="cam"/><text x="410.4" y="792.1" class="camt" text-anchor="middle">L</text></g>
+<g class="camg box" data-cam="contact" tabindex="0" role="button" aria-label="Camera M, contact"><rect x="356.9" y="470.1" width="26" height="26" rx="6" class="cam"/><text x="369.9" y="488.6" class="camt" text-anchor="middle">M</text></g>
+<g class="camg box" data-cam="clash2" tabindex="0" role="button" aria-label="Camera N, clash2"><rect x="640.2" y="368.9" width="26" height="26" rx="6" class="cam"/><text x="653.2" y="387.4" class="camt" text-anchor="middle">N</text></g>
+<g class="camg box" data-cam="turn" tabindex="0" role="button" aria-label="Camera O, turn"><rect x="437.8" y="530.8" width="26" height="26" rx="6" class="cam"/><text x="450.8" y="549.3" class="camt" text-anchor="middle">O</text></g>
+<g class="camg box" data-cam="clash" tabindex="0" role="button" aria-label="Camera P, clash"><rect x="437.8" y="854.5" width="26" height="26" rx="6" class="cam"/><text x="450.8" y="873.0" class="camt" text-anchor="middle">P</text></g>
+<polygon points="288.9,525.8 292.2,533.8 285.6,533.8" class="face herf"/>
+<circle cx="288.9" cy="543.8" r="11" class="ghost g-her"/><text x="288.9" y="547.8" class="ghostt" text-anchor="middle">1</text>
+<polygon points="288.9,424.6 292.2,432.6 285.6,432.6" class="face herf"/>
+<circle cx="288.9" cy="442.6" r="11" class="ghost g-her"/><text x="288.9" y="446.6" class="ghostt" text-anchor="middle">1</text>
+<polygon points="286.4,398.6 279.2,403.4 277.9,396.9" class="face herf"/>
+<circle cx="268.7" cy="402.1" r="11" class="ghost g-her"/><text x="268.7" y="406.1" class="ghostt" text-anchor="middle">1</text>
+<circle cx="248.5" cy="381.9" r="11" class="ghost g-oth"/><text x="248.5" y="385.9" class="ghostt" text-anchor="middle">2</text>
+<polygon points="103.3,348.1 94.7,348.2 97.1,342.1" class="face othf"/>
+<circle cx="86.6" cy="341.4" r="11" class="ghost g-oth"/><text x="86.6" y="345.4" class="ghostt" text-anchor="middle">2</text>
+<polygon points="288.9,359.4 285.6,351.4 292.2,351.4" class="face othf"/>
+<circle cx="288.9" cy="341.4" r="11" class="ghost g-oth"/><text x="288.9" y="345.4" class="ghostt" text-anchor="middle">4</text>
+<polygon points="288.9,379.6 285.6,371.6 292.2,371.6" class="face othf"/>
+<circle cx="288.9" cy="361.6" r="11" class="ghost g-oth"/><text x="288.9" y="365.6" class="ghostt" text-anchor="middle">4</text>
+<circle cx="288.9" cy="220.0" r="11" class="ghost g-oth"/><text x="288.9" y="224.0" class="ghostt" text-anchor="middle">4</text>
+<polygon points="288.9,638.2 294.4,650.2 283.4,650.2" class="face herf"/>
+<circle cx="288.9" cy="665.2" r="16" class="her"/><text x="288.9" y="670.2" class="pt" text-anchor="middle">1</text>
+<polygon points="137.1,285.5 127.5,276.4 137.8,272.4" class="face othf"/>
+<circle cx="127.1" cy="260.5" r="16" class="oth"/><text x="127.1" y="265.5" class="pt" text-anchor="middle">2</text>
+<polygon points="554.4,361.7 558.2,349.1 566.5,356.3" class="face othf"/>
+<circle cx="572.2" cy="341.4" r="16" class="oth"/><text x="572.2" y="346.4" class="pt" text-anchor="middle">3</text>
+<polygon points="288.9,125.6 283.4,113.6 294.4,113.6" class="face othf"/>
+<circle cx="288.9" cy="98.6" r="16" class="oth"/><text x="288.9" y="103.6" class="pt" text-anchor="middle">4</text>
+<text x="691.0" y="836.8" class="small" text-anchor="end">A: 29 m off</text>
+<text x="667.2" y="424.8" class="small" text-anchor="end">G: 15 m off</text>
+<text x="309.9" y="669.2" class="small who" text-anchor="start">女魃 · S02</text>
+<text x="148.1" y="264.5" class="small who" text-anchor="start">风伯 · S05</text>
+<text x="593.2" y="345.4" class="small who" text-anchor="start">雨师 · S06</text>
+<text x="309.9" y="102.6" class="small who" text-anchor="start">蚩尤战士 · S04</text>
+<text x="304.9" y="547.8" class="ghostt t-her" text-anchor="start">S09 end, S10</text>
+<text x="304.9" y="446.6" class="ghostt t-her" text-anchor="start">S10 end, S11, S12</text>
+<text x="252.7" y="406.1" class="ghostt t-her" text-anchor="end">S12 end, S13, S14, S15, S16</text>
+<text x="264.5" y="385.9" class="ghostt t-oth" text-anchor="start">S12 end</text>
+<text x="102.6" y="345.4" class="ghostt t-oth" text-anchor="start">S15</text>
+<text x="304.9" y="345.4" class="ghostt t-oth" text-anchor="start">S09 end, S10</text>
+<text x="304.9" y="365.6" class="ghostt t-oth" text-anchor="start">S10 end, S11</text>
+<text x="304.9" y="224.0" class="ghostt t-oth" text-anchor="start">S11 end</text>
+<text x="296.9" y="608.5" class="ghostt t-her" text-anchor="start">S09</text>
+<text x="296.9" y="497.2" class="ghostt t-her" text-anchor="start">S10</text>
+<text x="286.8" y="426.4" class="ghostt t-her" text-anchor="start">S12</text>
+<text x="195.8" y="325.2" class="ghostt t-oth" text-anchor="start">S12</text>
+<text x="114.8" y="304.9" class="ghostt t-oth" text-anchor="start">S15</text>
+<text x="273.7" y="224.0" class="ghostt t-oth" text-anchor="end">S09</text>
+<text x="273.7" y="355.5" class="ghostt t-oth" text-anchor="end">S10</text>
+<text x="280.9" y="294.8" class="ghostt t-oth" text-anchor="end">S11</text>
+</g>
+<g class="L-shot" data-shot="S01"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="est"><polygon points="1503.0,1676.9 1506.9,1555.5 1387.6,1639.1" class="fov nostroke dashed"/><path d="M 1506.9 1555.5 L 1503.0 1676.9 L 1387.6 1639.1" class="fovedge dashed"/></g></g><g clip-path="url(#vclip)"></g><g class="camg box hi" data-cam="est"><rect x="696.0" y="819.8" width="26" height="26" rx="6" class="cam camhi camoff"/><text x="709.0" y="838.3" class="camt" text-anchor="middle">A</text></g><text x="691.0" y="836.8" class="small who" text-anchor="end">A: 29 m off</text><text x="42.0" y="910.1" class="lbl shotcap">S01 · camera A · est · EWS</text></g>
+<g class="L-shot" data-shot="S02"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="land"><polygon points="450.8,786.6 359.7,539.8 188.5,767.0" class="fov nostroke"/><path d="M 359.7 539.8 L 450.8 786.6 L 188.5 767.0" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="288.9,638.2 294.4,650.2 283.4,650.2" class="face herf"/><circle cx="288.9" cy="665.2" r="16" class="her"/><text x="288.9" y="670.2" class="pt" text-anchor="middle">1</text><g class="camg box hi" data-cam="land"><rect x="437.8" y="773.6" width="26" height="26" rx="6" class="cam"/><text x="450.8" y="792.1" class="camt" text-anchor="middle">B</text></g><text x="309.9" y="669.2" class="small who" text-anchor="start">女魃</text><text x="42.0" y="910.1" class="lbl shotcap">S02 · camera B · land · WS low angle</text></g>
+<g class="L-shot" data-shot="S03"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="face"><polygon points="353.7,600.4 217.5,667.0 256.2,716.5" class="fov nostroke"/><path d="M 217.5 667.0 L 353.7 600.4 L 256.2 716.5" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="288.9,638.2 294.4,650.2 283.4,650.2" class="face herf"/><circle cx="288.9" cy="665.2" r="16" class="her"/><text x="288.9" y="670.2" class="pt" text-anchor="middle">1</text><g class="camg box hi" data-cam="face"><rect x="340.7" y="587.4" width="26" height="26" rx="6" class="cam"/><text x="353.7" y="605.9" class="camt" text-anchor="middle">C</text></g><text x="309.9" y="669.2" class="small who" text-anchor="start">女魃</text><text x="42.0" y="910.1" class="lbl shotcap">S03 · camera C · face · MCU</text></g>
+<g class="L-shot" data-shot="S04"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="mask"><polygon points="410.4,199.8 268.1,37.3 197.2,165.3" class="fov nostroke"/><path d="M 268.1 37.3 L 410.4 199.8 L 197.2 165.3" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="288.9,125.6 283.4,113.6 294.4,113.6" class="face othf"/><circle cx="288.9" cy="98.6" r="16" class="oth"/><text x="288.9" y="103.6" class="pt" text-anchor="middle">4</text><g class="camg box hi" data-cam="mask"><rect x="397.4" y="186.8" width="26" height="26" rx="6" class="cam"/><text x="410.4" y="205.3" class="camt" text-anchor="middle">D</text></g><text x="309.9" y="102.6" class="small who" text-anchor="start">蚩尤战士</text><text x="42.0" y="910.1" class="lbl shotcap">S04 · camera D · mask · CU</text></g>
+<g class="L-shot" data-shot="S05"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="wind"><polygon points="309.2,300.9 120.4,141.3 69.5,361.7" class="fov nostroke"/><path d="M 120.4 141.3 L 309.2 300.9 L 69.5 361.7" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="137.1,285.5 127.5,276.4 137.8,272.4" class="face othf"/><circle cx="127.1" cy="260.5" r="16" class="oth"/><text x="127.1" y="265.5" class="pt" text-anchor="middle">2</text><g class="camg box hi" data-cam="wind"><rect x="296.2" y="287.9" width="26" height="26" rx="6" class="cam"/><text x="309.2" y="306.4" class="camt" text-anchor="middle">E</text></g><text x="148.1" y="264.5" class="small who" text-anchor="start">风伯</text><text x="42.0" y="910.1" class="lbl shotcap">S05 · camera E · wind · MS low angle</text></g>
+<g class="L-shot" data-shot="S06"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="rain"><polygon points="673.4,442.6 563.2,277.8 475.3,436.4" class="fov nostroke"/><path d="M 563.2 277.8 L 673.4 442.6 L 475.3 436.4" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="554.4,361.7 558.2,349.1 566.5,356.3" class="face othf"/><circle cx="572.2" cy="341.4" r="16" class="oth"/><text x="572.2" y="346.4" class="pt" text-anchor="middle">3</text><g class="camg box hi" data-cam="rain"><rect x="660.4" y="429.6" width="26" height="26" rx="6" class="cam"/><text x="673.4" y="448.1" class="camt" text-anchor="middle">F</text></g><text x="593.2" y="345.4" class="small who" text-anchor="start">雨师</text><text x="42.0" y="910.1" class="lbl shotcap">S06 · camera F · rain · MS low angle</text></g>
+<g class="L-shot" data-shot="S07"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="face"><polygon points="353.7,600.4 217.5,667.0 256.2,716.5" class="fov nostroke"/><path d="M 217.5 667.0 L 353.7 600.4 L 256.2 716.5" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="288.9,638.2 294.4,650.2 283.4,650.2" class="face herf"/><circle cx="288.9" cy="665.2" r="16" class="her"/><text x="288.9" y="670.2" class="pt" text-anchor="middle">1</text><g class="camg box hi" data-cam="face"><rect x="340.7" y="587.4" width="26" height="26" rx="6" class="cam"/><text x="353.7" y="605.9" class="camt" text-anchor="middle">C</text></g><text x="309.9" y="669.2" class="small who" text-anchor="start">女魃</text><text x="42.0" y="910.1" class="lbl shotcap">S07 · camera C · face · MCU</text></g>
+<g class="L-shot" data-shot="S08"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="standoff"><polygon points="1300.6,422.4 203.0,-142.1 203.0,986.8" class="fov nostroke"/><path d="M 203.0 -142.1 L 1300.6 422.4 L 203.0 986.8" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="288.9,638.2 294.4,650.2 283.4,650.2" class="face herf"/><circle cx="288.9" cy="665.2" r="16" class="her"/><text x="288.9" y="670.2" class="pt" text-anchor="middle">1</text><polygon points="137.1,285.5 127.5,276.4 137.8,272.4" class="face othf"/><circle cx="127.1" cy="260.5" r="16" class="oth"/><text x="127.1" y="265.5" class="pt" text-anchor="middle">2</text><polygon points="554.4,361.7 558.2,349.1 566.5,356.3" class="face othf"/><circle cx="572.2" cy="341.4" r="16" class="oth"/><text x="572.2" y="346.4" class="pt" text-anchor="middle">3</text><polygon points="288.9,125.6 283.4,113.6 294.4,113.6" class="face othf"/><circle cx="288.9" cy="98.6" r="16" class="oth"/><text x="288.9" y="103.6" class="pt" text-anchor="middle">4</text><g class="camg box hi" data-cam="standoff"><rect x="696.0" y="448.4" width="26" height="26" rx="6" class="cam camoff"/><text x="709.0" y="466.9" class="camt" text-anchor="middle">G</text></g><text x="309.9" y="102.6" class="small who" text-anchor="start">蚩尤战士</text><text x="593.2" y="345.4" class="small who" text-anchor="start">雨师</text><text x="148.1" y="264.5" class="small who" text-anchor="start">风伯</text><text x="309.9" y="669.2" class="small who" text-anchor="start">女魃</text><text x="691.0" y="465.4" class="small who" text-anchor="end">G: 15 m off</text><text x="42.0" y="910.1" class="lbl shotcap">S08 · camera G · standoff · WS</text></g>
+<g class="L-shot" data-shot="S09"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="charge"><polygon points="410.4,746.1 320.9,91.5 -174.2,438.1" class="fov nostroke"/><path d="M 320.9 91.5 L 410.4 746.1 L -174.2 438.1" class="fovedge"/></g></g><g clip-path="url(#vclip)"><path d="M 288.9 648.2 L 288.9 556.8" class="path p-her" marker-end="url(#ah-her)"/><path d="M 288.9 115.6 L 288.9 328.4" class="path p-oth" marker-end="url(#ah-oth)"/></g><circle cx="288.9" cy="543.8" r="11" class="ghost g-her"/><text x="288.9" y="547.8" class="ghostt" text-anchor="middle">1</text><polygon points="288.9,638.2 294.4,650.2 283.4,650.2" class="face herf"/><circle cx="288.9" cy="665.2" r="16" class="her"/><text x="288.9" y="670.2" class="pt" text-anchor="middle">1</text><circle cx="288.9" cy="341.4" r="11" class="ghost g-oth"/><text x="288.9" y="345.4" class="ghostt" text-anchor="middle">4</text><polygon points="288.9,125.6 283.4,113.6 294.4,113.6" class="face othf"/><circle cx="288.9" cy="98.6" r="16" class="oth"/><text x="288.9" y="103.6" class="pt" text-anchor="middle">4</text><g class="camg box hi" data-cam="charge"><rect x="397.4" y="733.1" width="26" height="26" rx="6" class="cam"/><text x="410.4" y="751.6" class="camt" text-anchor="middle">H</text></g><text x="309.9" y="102.6" class="small who" text-anchor="start">蚩尤战士</text><text x="309.9" y="669.2" class="small who" text-anchor="start">女魃</text><text x="304.9" y="547.8" class="small who" text-anchor="start">ends here</text><text x="304.9" y="345.4" class="small who" text-anchor="start">ends here</text><text x="42.0" y="910.1" class="lbl shotcap">S09 · camera H · charge · OTS medium wide</text></g>
+<g class="L-shot" data-shot="S10"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="hit"><polygon points="612.7,483.1 290.9,238.6 226.7,602.7" class="fov nostroke"/><path d="M 290.9 238.6 L 612.7 483.1 L 226.7 602.7" class="fovedge"/></g></g><g clip-path="url(#vclip)"><path d="M 288.9 526.8 L 288.9 455.6" class="path p-her" marker-end="url(#ah-her)"/><path d="M 288.9 358.4 L 288.9 348.6" class="path p-oth" marker-end="url(#ah-oth)"/></g><circle cx="288.9" cy="442.6" r="11" class="ghost g-her"/><text x="288.9" y="446.6" class="ghostt" text-anchor="middle">1</text><polygon points="288.9,516.8 294.4,528.8 283.4,528.8" class="face herf"/><circle cx="288.9" cy="543.8" r="16" class="her"/><text x="288.9" y="548.8" class="pt" text-anchor="middle">1</text><circle cx="288.9" cy="361.6" r="11" class="ghost g-oth"/><text x="288.9" y="365.6" class="ghostt" text-anchor="middle">4</text><polygon points="288.9,368.4 283.4,356.4 294.4,356.4" class="face othf"/><circle cx="288.9" cy="341.4" r="16" class="oth"/><text x="288.9" y="346.4" class="pt" text-anchor="middle">4</text><g class="camg box hi" data-cam="hit"><rect x="599.7" y="470.1" width="26" height="26" rx="6" class="cam"/><text x="612.7" y="488.6" class="camt" text-anchor="middle">I</text></g><text x="309.9" y="345.4" class="small who" text-anchor="start">蚩尤战士</text><text x="309.9" y="547.8" class="small who" text-anchor="start">女魃</text><text x="304.9" y="446.6" class="small who" text-anchor="start">ends here</text><text x="288.9" y="389.6" class="small who" text-anchor="middle">ends here</text><text x="42.0" y="910.1" class="lbl shotcap">S10 · camera I · hit · MWS</text></g>
+<g class="L-shot" data-shot="S11"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="blast"><polygon points="491.3,402.1 257.4,281.8 257.4,522.4" class="fov nostroke"/><path d="M 257.4 281.8 L 491.3 402.1 L 257.4 522.4" class="fovedge"/></g></g><g clip-path="url(#vclip)"><path d="M 288.9 344.6 L 288.9 233.0" class="path p-oth" marker-end="url(#ah-oth)"/></g><polygon points="288.9,415.6 294.4,427.6 283.4,427.6" class="face herf"/><circle cx="288.9" cy="442.6" r="16" class="her"/><text x="288.9" y="447.6" class="pt" text-anchor="middle">1</text><circle cx="288.9" cy="220.0" r="11" class="ghost g-oth"/><text x="288.9" y="224.0" class="ghostt" text-anchor="middle">4</text><polygon points="288.9,388.6 283.4,376.6 294.4,376.6" class="face othf"/><circle cx="288.9" cy="361.6" r="16" class="oth"/><text x="288.9" y="366.6" class="pt" text-anchor="middle">4</text><g class="camg box hi" data-cam="blast"><rect x="478.3" y="389.1" width="26" height="26" rx="6" class="cam"/><text x="491.3" y="407.6" class="camt" text-anchor="middle">J</text></g><text x="309.9" y="365.6" class="small who" text-anchor="start">蚩尤战士</text><text x="309.9" y="446.6" class="small who" text-anchor="start">女魃</text><text x="304.9" y="224.0" class="small who" text-anchor="start">ends here</text><text x="42.0" y="910.1" class="lbl shotcap">S11 · camera J · blast · MWS</text></g>
+<g class="L-shot" data-shot="S12"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="dive"><polygon points="531.8,543.8 415.5,9.1 -2.9,427.5" class="fov nostroke"/><path d="M 415.5 9.1 L 531.8 543.8 L -2.9 427.5" class="fovedge"/></g></g><g clip-path="url(#vclip)"><path d="M 281.3 427.4 L 274.5 413.7" class="path p-her" marker-end="url(#ah-her)"/><path d="M 139.1 272.5 L 239.3 372.7" class="path p-oth" marker-end="url(#ah-oth)"/></g><circle cx="268.7" cy="402.1" r="11" class="ghost g-her"/><text x="268.7" y="406.1" class="ghostt" text-anchor="middle">1</text><polygon points="271.0,422.4 283.1,427.7 274.9,435.0" class="face herf"/><circle cx="288.9" cy="442.6" r="16" class="her"/><text x="288.9" y="447.6" class="pt" text-anchor="middle">1</text><circle cx="248.5" cy="381.9" r="11" class="ghost g-oth"/><text x="248.5" y="385.9" class="ghostt" text-anchor="middle">2</text><polygon points="137.1,285.5 127.5,276.4 137.8,272.4" class="face othf"/><circle cx="127.1" cy="260.5" r="16" class="oth"/><text x="127.1" y="265.5" class="pt" text-anchor="middle">2</text><g class="camg box hi" data-cam="dive"><rect x="518.8" y="530.8" width="26" height="26" rx="6" class="cam"/><text x="531.8" y="549.3" class="camt" text-anchor="middle">K</text></g><text x="148.1" y="264.5" class="small who" text-anchor="start">风伯</text><text x="309.9" y="446.6" class="small who" text-anchor="start">女魃</text><text x="284.7" y="406.1" class="small who" text-anchor="start">ends here</text><text x="264.5" y="385.9" class="small who" text-anchor="start">ends here</text><text x="42.0" y="910.1" class="lbl shotcap">S12 · camera K · dive · MWS low angle</text></g>
+<g class="L-shot" data-shot="S13"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="whip"><polygon points="410.4,786.6 659.9,340.4 192.6,324.1" class="fov nostroke"/><path d="M 659.9 340.4 L 410.4 786.6 L 192.6 324.1" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="295.2,396.8 284.5,404.6 282.3,393.8" class="face herf"/><circle cx="268.7" cy="402.1" r="16" class="her"/><text x="268.7" y="407.1" class="pt" text-anchor="middle">1</text><polygon points="546.3,348.8 556.3,340.2 559.3,350.8" class="face othf"/><circle cx="572.2" cy="341.4" r="16" class="oth"/><text x="572.2" y="346.4" class="pt" text-anchor="middle">3</text><g class="camg box hi" data-cam="whip"><rect x="397.4" y="773.6" width="26" height="26" rx="6" class="cam"/><text x="410.4" y="792.1" class="camt" text-anchor="middle">L</text></g><text x="593.2" y="345.4" class="small who" text-anchor="start">雨师</text><text x="289.7" y="406.1" class="small who" text-anchor="start">女魃</text><text x="42.0" y="910.1" class="lbl shotcap">S13 · camera L · whip · WS</text></g>
+<g class="L-shot" data-shot="S14"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="contact"><polygon points="369.9,483.1 271.3,320.3 190.2,420.5" class="fov nostroke"/><path d="M 271.3 320.3 L 369.9 483.1 L 190.2 420.5" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="295.2,396.8 284.5,404.6 282.3,393.8" class="face herf"/><circle cx="268.7" cy="402.1" r="16" class="her"/><text x="268.7" y="407.1" class="pt" text-anchor="middle">1</text><g class="camg box hi" data-cam="contact"><rect x="356.9" y="470.1" width="26" height="26" rx="6" class="cam"/><text x="369.9" y="488.6" class="camt" text-anchor="middle">M</text></g><text x="289.7" y="406.1" class="small who" text-anchor="start">女魃</text><text x="42.0" y="910.1" class="lbl shotcap">S14 · camera M · contact · MCU</text></g>
+<g class="L-shot" data-shot="S15"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="clash2"><polygon points="653.2,381.9 154.9,3.5 55.5,567.1" class="fov nostroke"/><path d="M 154.9 3.5 L 653.2 381.9 L 55.5 567.1" class="fovedge"/></g></g><g clip-path="url(#vclip)"><path d="M 94.2 326.2 L 121.3 272.1" class="path p-oth" marker-end="url(#ah-oth)"/></g><polygon points="270.5,375.2 275.2,387.5 264.2,386.8" class="face herf"/><circle cx="268.7" cy="402.1" r="16" class="her"/><text x="268.7" y="407.1" class="pt" text-anchor="middle">1</text><circle cx="127.1" cy="260.5" r="11" class="ghost g-oth"/><text x="127.1" y="264.5" class="ghostt" text-anchor="middle">2</text><polygon points="111.7,351.4 98.5,352.1 102.6,341.9" class="face othf"/><circle cx="86.6" cy="341.4" r="16" class="oth"/><text x="86.6" y="346.4" class="pt" text-anchor="middle">2</text><polygon points="546.3,348.8 556.3,340.2 559.3,350.8" class="face othf"/><circle cx="572.2" cy="341.4" r="16" class="oth"/><text x="572.2" y="346.4" class="pt" text-anchor="middle">3</text><g class="camg box hi" data-cam="clash2"><rect x="640.2" y="368.9" width="26" height="26" rx="6" class="cam"/><text x="653.2" y="387.4" class="camt" text-anchor="middle">N</text></g><text x="593.2" y="345.4" class="small who" text-anchor="start">雨师</text><text x="107.6" y="345.4" class="small who" text-anchor="start">风伯</text><text x="289.7" y="406.1" class="small who" text-anchor="start">女魃</text><text x="143.1" y="264.5" class="small who" text-anchor="start">ends here</text><text x="42.0" y="910.1" class="lbl shotcap">S15 · camera N · clash2 · WS</text></g>
+<g class="L-shot" data-shot="S16"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="turn"><polygon points="450.8,543.8 354.7,268.7 160.6,517.0" class="fov nostroke"/><path d="M 354.7 268.7 L 450.8 543.8 L 160.6 517.0" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="270.5,375.2 275.2,387.5 264.2,386.8" class="face herf"/><circle cx="268.7" cy="402.1" r="16" class="her"/><text x="268.7" y="407.1" class="pt" text-anchor="middle">1</text><g class="camg box hi" data-cam="turn"><rect x="437.8" y="530.8" width="26" height="26" rx="6" class="cam"/><text x="450.8" y="549.3" class="camt" text-anchor="middle">O</text></g><text x="289.7" y="406.1" class="small who" text-anchor="start">女魃</text><text x="42.0" y="910.1" class="lbl shotcap">S16 · camera O · turn · MWS low angle</text></g>
+<text transform="translate(736.0 483.1) rotate(-90)" class="lbl" text-anchor="middle">EAST SIDE, camera side</text>
+<text transform="translate(28.0 483.1) rotate(-90)" class="lbl" text-anchor="middle">WEST</text>
+<text x="274.9" y="854.2" class="small" text-anchor="end">line of action: 女魃 to 蚩尤战士</text>
+<text x="302.9" y="854.2" class="lbl" text-anchor="start">cameras stay on this side</text>
+<text x="693.6" y="411.3" class="small" text-anchor="middle">river</text>
+<text x="160.4" y="547.8" class="small" text-anchor="start">broken chariot</text>
+<line x1="38.0" y1="964.1" x2="118.9" y2="964.1" class="scale"/>
+<text x="78.5" y="956.1" class="small" text-anchor="middle">2 m</text>
+<g transform="translate(712.0 952.1)"><line x1="0" y1="14" x2="0" y2="-12" class="scale"/><polygon points="0,-20 -6,-6 6,-6" class="ink"/><text x="0" y="30" class="small" text-anchor="middle">N</text></g>
+</svg></div><div class="card legend"><h3>How to read it</h3><ul><li><span class="sw" style="background:var(--ivy)"></span><strong>1 女魃</strong>. First at the <code>nuba_land</code> mark in S02. Moves in S09 (nuba land to a point); S10 (a point to a point); S12 (a point to a point).</li><li><span class="sw" style="background:var(--warm)"></span><strong>2 风伯</strong>. First at the <code>wind_sky</code> mark in S05. Moves in S12 (wind sky to a point); S15 (a point to wind sky).</li><li><span class="sw" style="background:var(--warm)"></span><strong>3 雨师</strong>. First at the <code>flood_edge</code> mark in S06. Does not move inside a shot.</li><li><span class="sw" style="background:var(--warm)"></span><strong>4 蚩尤战士</strong>. First at the <code>enemy_front</code> mark in S04. Moves in S09 (enemy front to a point); S10 (a point to a point); S11 (a point to a point).</li><li><span class="sw" style="background:transparent;border:1.5px dashed var(--muted)"></span>The solid dot is where each person is first; dashed circles with the same number are their later marks, labelled with the shots. The small triangle shows where they face. Dashed arrows are moves inside a shot.</li><li><span class="sw" style="background:var(--cam)"></span>The dashed line is the line of action, from <code>nuba_land</code> to <code>enemy_front</code>. All 16 cameras are on the east side. So from every camera 女魃 (nuba land) is screen left of 蚩尤战士 (enemy front).</li></ul><h3>Camera spots</h3><ul><li><strong>A</strong> <code>est</code> · 24mm, 6 m high, facing north-west, beyond the sketch. Shot S01.</li><li><strong>B</strong> <code>land</code> · 28mm, 0.6 m high, facing north-west. Shot S02.</li><li><strong>C</strong> <code>face</code> · 85mm, 1.6 m high, facing south-west. Shots S03, S07.</li><li><strong>D</strong> <code>mask</code> · 50mm, 1.4 m high, facing north-west. Shot S04.</li><li><strong>E</strong> <code>wind</code> · 35mm, 0.8 m high, tilted up 25, facing west. Shot S05.</li><li><strong>F</strong> <code>rain</code> · 35mm, 0.7 m high, facing north-west. Shot S06.</li><li><strong>G</strong> <code>standoff</code> · 35mm, 2 m high, facing west, beyond the sketch. Shot S08.</li><li><strong>H</strong> <code>charge</code> · 35mm, 1.5 m high, facing north-west. Shot S09.</li><li><strong>I</strong> <code>hit</code> · 35mm, 1.4 m high, facing west. Shot S10.</li><li><strong>J</strong> <code>blast</code> · 35mm, 1.6 m high, facing west. Shot S11.</li><li><strong>K</strong> <code>dive</code> · 28mm, 0.6 m high, tilted up 20, facing north-west. Shot S12.</li><li><strong>L</strong> <code>whip</code> · 35mm, 1.2 m high, facing north. Shot S13.</li><li><strong>M</strong> <code>contact</code> · 50mm, 1.5 m high, facing north-west. Shot S14.</li><li><strong>N</strong> <code>clash2</code> · 35mm, 1.5 m high, facing west. Shot S15.</li><li><strong>O</strong> <code>turn</code> · 28mm, 0.5 m high, tilted up 20, facing north-west. Shot S16.</li><li><strong>P</strong> <code>clash</code> · 28mm, 1.5 m high, facing north. No shot uses it.</li></ul><p class="note">scenes.yaml has marks, props and cameras for this scene but no shapes for the ground, walls or water, so none are drawn. Props are a centre and a radius only, so they are dashed circles. Add a <code>shapes</code> list to the scene to draw them. Cones show the lens width for 16:9; their length stops just past the farthest person that camera sees.</p><p class="note">The sketch shows one shot at a time: its camera and cone, and where each person stands in that shot. Use the arrow keys or click a shot row to step through the shots; "Show all cameras" puts every spot and mark on one view.</p></div></div></section>
+<section aria-labelledby="st-h"><h2 id="st-h">2. Shot table</h2><p class="note">Click a row to show that shot on the sketch. <span id="camstatus" role="status" aria-live="polite"></span></p><div class="tablewrap" tabindex="0" role="region" aria-label="Shot table, scrolls sideways on small screens"><table><thead><tr><th>Shot</th><th>Spot</th><th>In frame, and which side</th><th>Looking at</th><th>Starts with</th><th>Ends with</th><th>Feeling (you)</th></tr></thead><tbody><tr data-cam="est" data-shot="S01" tabindex="0"><td class="shot">S01</td><td class="spot">A<small>est · EWS, 24mm · camera slow push-in · 3 s</small></td><td>Nobody in frame.<small>Shot list says: horizon low, sky two thirds, army on ridge right third</small></td><td>Nobody in frame.<small>Emotion: mood dread</small></td><td>S01_start.png</td><td>supercell rotates over the mountains, lightning walks the ridges<small>No end still (first frame only).</small></td><td class="feel"></td></tr>
+<tr data-cam="land" data-shot="S02" tabindex="0"><td class="shot">S02</td><td class="spot">B<small>land · WS low angle, 28mm · camera static · 2.5 s</small></td><td>女魃 at center, mid-ground.<small>Shot list says: center by intent: the light column is the axis</small></td><td>女魃: toward 蚩尤战士; profile, looking toward frame right.<small>Emotion: 女魃 resolve</small></td><td>S02_start.png<small>Marks: 女魃 at nuba_land.</small></td><td>S02_end.png</td><td class="feel"></td></tr>
+<tr data-cam="face" data-shot="S03" tabindex="0"><td class="shot">S03</td><td class="spot">C<small>face · MCU, 85mm · camera static · 2.5 s</small></td><td>女魃 on the left third, close to camera.<small>Shot list says: thirds L, looking frame right toward the enemy</small></td><td>女魃: toward 蚩尤战士; three-quarter, looking toward frame right.<small>Emotion: 女魃 resolve</small></td><td>S03_start.png<small>Marks: 女魃 at nuba_land.</small></td><td>she opens her eyes; the ember mark between her brows glows; rain turns to steam on her shoulders<small>No end still (first frame only).</small></td><td class="feel"></td></tr>
+<tr data-cam="mask" data-shot="S04" tabindex="0"><td class="shot">S04</td><td class="spot">D<small>mask · CU, 50mm · camera static · 1.5 s</small></td><td>蚩尤战士 on the right third, mid-ground.<small>Shot list says: thirds R, his face and crown fill the right third, ranks soft behind</small></td><td>蚩尤战士: toward 女魃; three-quarter, looking toward frame left.<small>Emotion: 蚩尤战士 menace</small></td><td>S04_start.png<small>Marks: 蚩尤战士 at enemy_front.</small></td><td>rain runs off a warrior&#x27;s horned bronze crown and fur mantle; his eyes lift to her as lightning flashes<small>No end still (first frame only).</small></td><td class="feel"></td></tr>
+<tr data-cam="wind" data-shot="S05" tabindex="0"><td class="shot">S05</td><td class="spot">E<small>wind · MS low angle, 35mm · camera static · 1.5 s</small></td><td>风伯 at center, mid-ground, 4 m up.<small>Shot list says: center, high in frame, sky behind</small></td><td>风伯: toward 女魃; three-quarter, looking toward frame left.<small>Emotion: 风伯 cruel amusement</small></td><td>S05_start.png<small>Marks: 风伯 at wind_sky.</small></td><td>风伯 rises into frame on the wind, torn robe strips streaming sideways<small>No end still (first frame only).</small></td><td class="feel"></td></tr>
+<tr data-cam="rain" data-shot="S06" tabindex="0"><td class="shot">S06</td><td class="spot">F<small>rain · MS low angle, 35mm · camera static · 2 s</small></td><td>雨师 on the right third, mid-ground.<small>Shot list says: thirds R, low and wide in frame</small></td><td>雨师: toward 女魃; three-quarter, looking toward frame left.<small>Emotion: 雨师 patient</small></td><td>S06_start.png<small>Marks: 雨师 at flood_edge.</small></td><td>雨师 lifts one arm; the rain bends into a whip around his hand<small>No end still (first frame only).</small></td><td class="feel"></td></tr>
+<tr data-cam="face" data-shot="S07" tabindex="0"><td class="shot">S07</td><td class="spot">C<small>face · MCU, 85mm · camera static · 3 s</small></td><td>女魃 on the left third, close to camera.<small>Shot list says: thirds L, hands low in frame</small></td><td>女魃: toward 蚩尤战士; three-quarter, looking toward frame right.<small>Emotion: 女魃 focus</small></td><td>S07_start.png<small>Marks: 女魃 at nuba_land.</small></td><td>she wipes rain from her fingers; it steams off; she looks up<small>No end still (first frame only).</small></td><td class="feel"></td></tr>
+<tr data-cam="standoff" data-shot="S08" tabindex="0"><td class="shot">S08</td><td class="spot">G<small>standoff · WS, 35mm · camera static · 2 s</small></td><td>Left to right: 女魃 on the left third, far, about 25 m away; 雨师 at center, far, about 18 m away; 风伯 at center, far, about 29 m away, 4 m up; 蚩尤战士 on the right third, far, about 25 m away.<small>Shot list says: 女魃 left third; 风伯 high and 雨师 mid-frame; ranks frame right</small></td><td>女魃: toward 蚩尤战士; three-quarter, looking toward frame right.<br>雨师: toward 女魃; profile, looking toward frame left.<br>风伯: toward 女魃; three-quarter, looking toward frame left.<br>蚩尤战士: toward 女魃; three-quarter, looking toward frame left.<small>Emotion: 女魃 focus; 风伯 cruel amusement; 雨师 patient; 蚩尤战士 menace</small></td><td>S08_start.png<small>Marks: 女魃 at nuba_land; 风伯 at wind_sky; 雨师 at flood_edge; 蚩尤战士 at enemy_front.</small></td><td>three-way standoff, only rain and banners move<small>No end still (first frame only).</small></td><td class="feel"></td></tr>
+<tr data-cam="charge" data-shot="S09" tabindex="0"><td class="shot">S09</td><td class="spot">H<small>charge · OTS medium wide, 35mm · camera static · 1 s</small></td><td>Left to right: 女魃 on the left third, mid-ground, moves to center by the end; 蚩尤战士 on the right third, far, about 15 m away, moves, still on the right third at the end.<small>Shot list says: her shoulder frame left foreground, ranks running at frame right</small></td><td>女魃: toward 蚩尤战士; profile, looking toward frame right.<br>蚩尤战士: toward 女魃; facing camera.<small>Emotion: 女魃 focus; 蚩尤战士 fury</small></td><td>S09_start.png<small>Marks: 女魃 at nuba_land; 蚩尤战士 at enemy_front.</small></td><td>S09_end.png<small>Ends on: 女魃 at a point; 蚩尤战士 at a point.</small></td><td class="feel"></td></tr>
+<tr data-cam="hit" data-shot="S10" tabindex="0"><td class="shot">S10</td><td class="spot">I<small>hit · MWS, 35mm · camera static · 2 s</small></td><td>Left to right: 女魃 on the left third, mid-ground, moves to center by the end; 蚩尤战士 on the right third, far, about 8 m away, moves, still on the right third at the end.<small>Shot list says: thirds: her left, warrior right, lead room into the strike</small></td><td>女魃: toward 蚩尤战士; three-quarter, looking toward frame right.<br>蚩尤战士: toward 女魃; three-quarter, looking toward frame left.<small>Emotion: 女魃 focus; 蚩尤战士 fury</small></td><td>S10_start.png<small>Marks: 女魃 at a point (0, 3); 蚩尤战士 at a point (0, 8).</small></td><td>S10_end.png<small>Ends on: 女魃 at a point; 蚩尤战士 at a point.</small></td><td class="feel"></td></tr>
+<tr data-cam="blast" data-shot="S11" tabindex="0"><td class="shot">S11</td><td class="spot">J<small>blast · MWS, 35mm · camera static · 2 s</small></td><td>Left to right: 女魃 on the left third, mid-ground; 蚩尤战士 on the right third, mid-ground, exits frame right by the end.<small>Shot list says: her left third, ranks blown to the right</small></td><td>女魃: toward 蚩尤战士; three-quarter, looking toward frame right.<br>蚩尤战士: toward 女魃; three-quarter, looking toward frame left.<small>Emotion: 女魃 focus; 蚩尤战士 fear</small></td><td>S11_start.png<small>Marks: 女魃 at a point (0, 5.5); 蚩尤战士 at a point (0, 7.5).</small></td><td>a heat shockwave ring blasts out of her; the front ranks fly back in steam; lightning on the hit<small>No end still (first frame only).</small><small>Ends on: 蚩尤战士 at a point.</small></td><td class="feel"></td></tr>
+<tr data-cam="dive" data-shot="S12" tabindex="0"><td class="shot">S12</td><td class="spot">K<small>dive · MWS low angle, 28mm · camera static · 2 s</small></td><td>Left to right: 女魃 on the left third, mid-ground, moves, still on the left third at the end; 风伯 at center, far, about 12 m away, 4 m up, moves to the left third by the end.<small>Shot list says: 女魃 left third rising; 风伯 diving from above, mid-frame</small></td><td>女魃: toward 风伯; back to camera.<br>风伯: toward 女魃; facing camera.<small>Emotion: 女魃 focus; 风伯 fury</small></td><td>S12_start.png<small>Marks: 女魃 at a point (0, 5.5); 风伯 at wind_sky.</small></td><td>S12_end.png<small>Ends on: 女魃 at a point; 风伯 at a point.</small></td><td class="feel"></td></tr>
+<tr data-cam="whip" data-shot="S13" tabindex="0"><td class="shot">S13</td><td class="spot">L<small>whip · WS, 35mm · camera static · 2 s</small></td><td>Left to right: 女魃 on the left third, far, about 9 m away; 雨师 on the right third, far, about 11 m away.<small>Shot list says: her left, 雨师 right, whips crossing the frame</small></td><td>女魃: toward 雨师; three-quarter, looking toward frame right.<br>雨师: toward the clash mark; three-quarter, looking toward frame left.<small>Emotion: 女魃 focus; 雨师 fury</small></td><td>S13_start.png<small>Marks: 女魃 at a point (-0.5, 6.5); 雨师 at flood_edge.</small></td><td>雨师 swings rain whips at her; they boil away into steam around her<small>No end still (first frame only).</small></td><td class="feel"></td></tr>
+<tr data-cam="contact" data-shot="S14" tabindex="0"><td class="shot">S14</td><td class="spot">M<small>contact · MCU, 50mm · camera static · 2 s</small></td><td>女魃 at center, mid-ground.<small>Shot list says: her center-left, forearm raised into frame right</small></td><td>女魃: toward 雨师; three-quarter, looking toward frame right.<small>Emotion: 女魃 focus</small></td><td>S14_start.png<small>Marks: 女魃 at a point (-0.5, 6.5).</small></td><td>S14_end.png</td><td class="feel"></td></tr>
+<tr data-cam="clash2" data-shot="S15" tabindex="0"><td class="shot">S15</td><td class="spot">N<small>clash2 · WS, 35mm · camera static · 2 s</small></td><td>Left to right: 女魃 on the left third, far, about 9 m away; 风伯 at center, far, about 14 m away, 4 m up, moves, still at center at the end; 雨师 on the right third, close to camera.<small>Shot list says: 女魃 left third; 风伯 high mid-frame; 雨师 right; the water wall comes from the right (matches approved 05-first-elemental-clash)</small></td><td>女魃: toward 蚩尤战士; three-quarter, looking toward frame right.<br>风伯: toward the clash mark; facing camera.<br>雨师: toward the clash mark; profile, looking toward frame left.<small>Emotion: 女魃 resolve; 风伯 fury; 雨师 fury</small></td><td>S15_start.png<small>Marks: 女魃 at a point (-0.5, 6.5); 风伯 at a point (-5, 8); 雨师 at flood_edge.</small></td><td>风伯 and 雨师 drive a wall of water at her; it hits her and turns to steam<small>No end still (first frame only).</small><small>Ends on: 风伯 at wind_sky.</small></td><td class="feel"></td></tr>
+<tr data-cam="turn" data-shot="S16" tabindex="0"><td class="shot">S16</td><td class="spot">O<small>turn · MWS low angle, 28mm · camera static · 2 s</small></td><td>女魃 at center, mid-ground.<small>Shot list says: her center by intent, sky above her</small></td><td>女魃: toward 蚩尤战士; profile, looking toward frame right.<small>Emotion: 女魃 command</small></td><td>S16_start.png<small>Marks: 女魃 at a point (-0.5, 6.5).</small></td><td>S16_end.png</td><td class="feel"></td></tr></tbody></table></div></section>
+<section aria-labelledby="pr-h"><h2 id="pr-h">3. Prompt blocks</h2><p>The layout line for each still comes from the same projection as the table. Paste it into the still prompt with the references shown.</p><div class="pblock"><h3>S01 · spot A · the storm</h3><div class="promptbox"><pre id="lay-S01">Layout: . Camera high angle, 24mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S01">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S01">Slow push-in toward the mountains. The low storm clouds drift slowly across the sky, keeping their shape. Brief lightning flashes inside the clouds. Heavy rain falls across the battlefield.</pre></div><div class="row"><button type="button" data-copy="mo-S01">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div></div>
+<div class="pblock"><h3>S02 · spot B · she comes down</h3><div class="promptbox"><pre id="lay-S02">Layout: 女魃 on the center, mid-ground, profile, looking toward frame right. Camera low angle, 28mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S02">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><p class="note">No video prompt yet: the Seedance engineer writes it before clips.</p><h4>Approve the still when</h4><ul class="check"><li>女魃 is at center, mid-ground, profile, looking toward frame right.</li></ul></div>
+<div class="pblock"><h3>S03 · spot C · her face</h3><div class="promptbox"><pre id="lay-S03">Layout: 女魃 on the left third, close to camera, three-quarter, looking toward frame right. Camera eye level, 85mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S03">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><p class="note">No video prompt yet: the Seedance engineer writes it before clips.</p><h4>Approve the still when</h4><ul class="check"><li>女魃 is on the left third, close to camera, three-quarter, looking toward frame right.</li></ul></div>
+<div class="pblock"><h3>S04 · spot D · the enemy</h3><div class="promptbox"><pre id="lay-S04">Layout: 蚩尤战士 on the right third, mid-ground, three-quarter, looking toward frame left. Camera eye level, 50mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S04">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S04">Static camera. Rain runs off his horned bronze crown and fur mantle. His eyes lift toward someone off screen. One lightning flash lights his face.</pre></div><div class="row"><button type="button" data-copy="mo-S04">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>蚩尤战士 is on the right third, mid-ground, three-quarter, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S05 · spot E · 风伯</h3><div class="promptbox"><pre id="lay-S05">Layout: 风伯 on the center, mid-ground, three-quarter, looking toward frame left, high in the air. Camera low angle, 35mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S05">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><p class="note">No video prompt yet: the Seedance engineer writes it before clips.</p><h4>Approve the still when</h4><ul class="check"><li>风伯 is at center, mid-ground, three-quarter, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S06 · spot F · 雨师</h3><div class="promptbox"><pre id="lay-S06">Layout: 雨师 on the right third, mid-ground, three-quarter, looking toward frame left. Camera low angle, 35mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S06">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><p class="note">No video prompt yet: the Seedance engineer writes it before clips.</p><h4>Approve the still when</h4><ul class="check"><li>雨师 is on the right third, mid-ground, three-quarter, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S07 · spot C · she wipes her fingers</h3><div class="promptbox"><pre id="lay-S07">Layout: 女魃 on the left third, close to camera, three-quarter, looking toward frame right. Camera eye level, 85mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S07">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><p class="note">No video prompt yet: the Seedance engineer writes it before clips.</p><h4>Approve the still when</h4><ul class="check"><li>女魃 is on the left third, close to camera, three-quarter, looking toward frame right.</li></ul></div>
+<div class="pblock"><h3>S08 · spot G · everyone waits</h3><div class="promptbox"><pre id="lay-S08">Layout: 女魃 on the left third, in the far background, three-quarter, looking toward frame right; 雨师 on the center, in the far background, profile, looking toward frame left; 风伯 on the center, in the far background, three-quarter, looking toward frame left, high in the air; 蚩尤战士 on the right third, in the far background, three-quarter, looking toward frame left. Camera eye level, 35mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S08">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S08">camera rotates towards 风伯, as he flies up, an army from behind him is seen. Heavy rain falls. one distant lightning flash</pre></div><div class="row"><button type="button" data-copy="mo-S08">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>女魃 is on the left third, far, about 25 m away, three-quarter, looking toward frame right.</li><li>雨师 is at center, far, about 18 m away, profile, looking toward frame left.</li><li>风伯 is at center, far, about 29 m away, three-quarter, looking toward frame left.</li><li>蚩尤战士 is on the right third, far, about 25 m away, three-quarter, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S09 · spot H · the charge</h3><div class="promptbox"><pre id="lay-S09">Layout: 女魃 on the left third, mid-ground, profile, looking toward frame right, moving to the center by the end; 蚩尤战士 on the right third, in the far background, facing camera, moving to the right third by the end. Camera eye level, 35mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S09">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><p class="note">No video prompt yet: the Seedance engineer writes it before clips.</p><h4>Approve the still when</h4><ul class="check"><li>女魃 is on the left third, mid-ground, profile, looking toward frame right.</li><li>蚩尤战士 is on the right third, far, about 15 m away, facing camera.</li></ul></div>
+<div class="pblock"><h3>S10 · spot I · first strike</h3><div class="promptbox"><pre id="lay-S10">Layout: 女魃 on the left third, mid-ground, three-quarter, looking toward frame right, moving to the center by the end; 蚩尤战士 on the right third, in the far background, three-quarter, looking toward frame left, moving to the right third by the end. Camera eye level, 35mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S10">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><p class="note">No video prompt yet: the Seedance engineer writes it before clips.</p><h4>Approve the still when</h4><ul class="check"><li>女魃 is on the left third, mid-ground, three-quarter, looking toward frame right.</li><li>蚩尤战士 is on the right third, far, about 8 m away, three-quarter, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S11 · spot J · shockwave</h3><div class="promptbox"><pre id="lay-S11">Layout: 女魃 on the left third, mid-ground, three-quarter, looking toward frame right; 蚩尤战士 on the right third, mid-ground, three-quarter, looking toward frame left, exiting frame right by the end. Camera eye level, 35mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S11">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S11">a heat shockwave ring blasts out of her as she extends her arms out; the front ranks fly back in steam; lightning flashes</pre></div><div class="row"><button type="button" data-copy="mo-S11">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>女魃 is on the left third, mid-ground, three-quarter, looking toward frame right.</li><li>蚩尤战士 is on the right third, mid-ground, three-quarter, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S12 · spot K · 风伯 dives</h3><div class="promptbox"><pre id="lay-S12">Layout: 女魃 on the left third, mid-ground, back to camera, moving to the left third by the end; 风伯 on the center, in the far background, facing camera, high in the air, moving to the left third by the end. Camera low angle, 28mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S12">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><p class="note">No video prompt yet: the Seedance engineer writes it before clips.</p><h4>Approve the still when</h4><ul class="check"><li>女魃 is on the left third, mid-ground, back to camera.</li><li>风伯 is at center, far, about 12 m away, facing camera.</li></ul></div>
+<div class="pblock"><h3>S13 · spot L · 雨师&#x27;s whips</h3><div class="promptbox"><pre id="lay-S13">Layout: 女魃 on the left third, in the far background, three-quarter, looking toward frame right; 雨师 on the right third, in the far background, three-quarter, looking toward frame left. Camera eye level, 35mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S13">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S13">雨师 swings rain whips at her circling around her and boil away into steam</pre></div><div class="row"><button type="button" data-copy="mo-S13">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>女魃 is on the left third, far, about 9 m away, three-quarter, looking toward frame right.</li><li>雨师 is on the right third, far, about 11 m away, three-quarter, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S14 · spot M · the hit</h3><div class="promptbox"><pre id="lay-S14">Layout: 女魃 on the center, mid-ground, three-quarter, looking toward frame right. Camera eye level, 50mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S14">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><p class="note">No video prompt yet: the Seedance engineer writes it before clips.</p><h4>Approve the still when</h4><ul class="check"><li>女魃 is at center, mid-ground, three-quarter, looking toward frame right.</li></ul></div>
+<div class="pblock"><h3>S15 · spot N · wind and rain together</h3><div class="promptbox"><pre id="lay-S15">Layout: 女魃 on the left third, in the far background, three-quarter, looking toward frame right; 风伯 on the center, in the far background, facing camera, high in the air, moving to the center by the end; 雨师 on the right third, close to camera, profile, looking toward frame left. Camera eye level, 35mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S15">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S15">风伯 and 雨师 drive a wall of water at her exerts a fire wave; it hits her fire wave and turns to steam</pre></div><div class="row"><button type="button" data-copy="mo-S15">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>女魃 is on the left third, far, about 9 m away, three-quarter, looking toward frame right.</li><li>风伯 is at center, far, about 14 m away, facing camera.</li><li>雨师 is on the right third, close to camera, profile, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S16 · spot O · she stops it</h3><div class="promptbox"><pre id="lay-S16">Layout: 女魃 on the center, mid-ground, profile, looking toward frame right. Camera low angle, 28mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S16">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S16">water on the floor around her boils off into steam; the clouds slowly tear open and pale sun falls on cracking mud</pre></div><div class="row"><button type="button" data-copy="mo-S16">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>女魃 is at center, mid-ground, profile, looking toward frame right.</li></ul></div></section>
+<section class="card" aria-labelledby="cc-h"><h2 id="cc-h">Continuity checks</h2><p class="note">From <code>blocking.py</code>, the same check as <code>lgc.py blocking</code>: mark jumps, crossing the line, screen-side flips, people out of frame, first appearances too far away.</p><ul class="check"><li>No flags.</li></ul></section>
+</div>
+<script>
+(function () {
+  var svg = document.querySelector(".sketch svg");
+  var status = document.getElementById("camstatus");
+  var on = "";
+  function pick(cam, letter) {
+    on = (on === cam) ? "" : cam;
+    if (svg) {
+      svg.classList.toggle("focus", !!on);
+      svg.querySelectorAll(".camg").forEach(function (g) { g.classList.toggle("hi", g.getAttribute("data-cam") === on); });
+    }
+    document.querySelectorAll("tr[data-cam]").forEach(function (r) { r.classList.toggle("hi", r.getAttribute("data-cam") === on); });
+    if (status) status.textContent = on ? ("Camera " + letter + " (" + on + ") is lit on the sketch.") : "";
+  }
+  function letterOf(cam) {
+    var t = svg && svg.querySelector('.camg.box[data-cam="' + cam + '"] text');
+    return t ? t.textContent : "";
+  }
+  // one shot at a time: arrow keys, the buttons and the table rows step through the shots; #S03 opens at S03
+  var rows = Array.prototype.slice.call(document.querySelectorAll("tr[data-shot]"));
+  var ids = rows.map(function (r) { return r.getAttribute("data-shot"); });
+  var cur = -1, all = false;
+  var now = document.getElementById("shnow"), allb = document.getElementById("shall");
+  function show(i, fromHash) {
+    if (!ids.length || !svg) return;
+    cur = (i + ids.length) % ids.length; all = false;
+    svg.classList.add("mode-shot");
+    svg.querySelectorAll(".L-shot").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-shot") === ids[cur]); });
+    rows.forEach(function (r, j) { r.classList.toggle("cur", j === cur); });
+    var cam = rows[cur].getAttribute("data-cam");
+    if (now) now.textContent = ids[cur] + " · camera " + letterOf(cam) + " · " + (cur + 1) + " of " + ids.length;
+    if (allb) allb.setAttribute("aria-pressed", "false");
+    if (!fromHash && history.replaceState) history.replaceState(null, "", "#" + ids[cur]);
+  }
+  function showAll() {
+    if (!svg) return;
+    all = !all;
+    if (!all) { show(cur < 0 ? 0 : cur); return; }
+    svg.classList.remove("mode-shot");
+    rows.forEach(function (r) { r.classList.remove("cur"); });
+    if (now) now.textContent = "All " + ids.length + " shots, every camera";
+    if (allb) allb.setAttribute("aria-pressed", "true");
+  }
+  function fromHash() {
+    var h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+    var j = ids.indexOf(h);
+    if (j < 0) j = ids.map(function (x) { return x.toUpperCase(); }).indexOf(h.toUpperCase());
+    show(j < 0 ? (cur < 0 ? 0 : cur) : j, true);
+  }
+  window.addEventListener("hashchange", fromHash);
+  document.addEventListener("keydown", function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); show(all ? cur : cur + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); show(all ? cur : cur - 1); }
+  });
+  var pv = document.getElementById("shprev"), nx = document.getElementById("shnext");
+  if (pv) pv.addEventListener("click", function () { show(cur - 1); });
+  if (nx) nx.addEventListener("click", function () { show(cur + 1); });
+  if (allb) allb.addEventListener("click", showAll);
+  rows.forEach(function (r, j) {
+    var cam = r.getAttribute("data-cam");
+    r.addEventListener("click", function () { if (all) pick(cam, letterOf(cam)); else show(j); });
+    r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (all) pick(cam, letterOf(cam)); else show(j); } });
+  });
+  fromHash();
+  if (svg) svg.querySelectorAll(".camg.box").forEach(function (g) {
+    var cam = g.getAttribute("data-cam");
+    g.addEventListener("click", function () { pick(cam, letterOf(cam)); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(cam, letterOf(cam)); } });
+  });
+  document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+    var st = btn.parentNode.querySelector(".cstatus");
+    btn.addEventListener("click", function () {
+      var text = document.getElementById(btn.getAttribute("data-copy")).innerText;
+      function done(msg) { if (st) { st.textContent = msg; setTimeout(function () { st.textContent = ""; }, 3000); } }
+      try {
+        navigator.clipboard.writeText(text).then(function () { done("Copied."); }, function () { done("Copy was blocked. Select the text and copy it by hand."); });
+      } catch (e) { done("Copy was blocked. Select the text and copy it by hand."); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

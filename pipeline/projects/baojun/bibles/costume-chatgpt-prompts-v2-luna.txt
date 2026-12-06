@@ -1,0 +1,34 @@
+Make three separate costume concept images of the same woman, one at a time. Save each into this folder (it already exists, do not create new folders):
+/Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/
+
+Read these two files first.
+1. /Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/luna_layered_2.png
+   Use it ONLY for her face, height, lean athletic build and standing pose. Do not copy its costume, hair or accessories.
+2. /Users/graceliu/lolitagc/pipeline/projects/baojun/media/inbox/libai_A.png
+   This is the man she appears beside. Use it ONLY for the fabric and the photo setup: washed, hand-dyed, slightly wrinkled gauze and ramie with uneven dye, matte and chalky, never shiny; plain warm grey studio backdrop; soft key light from one side; 35mm film look. She must look like she belongs in the same film as him.
+
+Shared for all three: photorealistic costume concept photo, one person standing full length, front three-quarter view, arms slightly away from the body so the clothes read, wind lifting the fabric, vertical 2:3 (1024 x 1536). Not CGI, not a game render, not an illustration. No text, no logos, no weapon effects, no collage. East Asian woman, late 20s, tall, long legs, lean athletic build with defined shoulders and arms and a strong flat core, calm fierce expression, no pin-up pose.
+
+The costume is built the same way in all three images. Only the colors change.
+- Top: a fitted sleeveless crossed-collar top (交领右衽, the left panel wraps over the right), shoulders and arms bare.
+- Skirt: a 八破裙, eight long trapezoid panels of light raw silk (轻绡), split to the hip so she can run, worn over fitted trousers and soft flat boots. The panels are dip-dyed: the main color at the waist fading to the light color at the hem.
+- Scarf: one very long sheer gauze 披帛 draped behind her shoulders and over her arms, streaming in the wind. One end is wound three loose turns around her LEFT wrist and forearm, with bare skin showing between the turns.
+- Right forearm: one plain dark leather bracer, on the sword arm only. No bracer on the left arm.
+- Belt: one narrow leather 蹀躞带 with a few short hanging straps and small silver crescent-moon plaques. One belt only, no stacked belts, no rivets.
+- Pattern: a vertical row of small moon phases embroidered tone on tone down the front panel, and a band of Dunhuang-style curling clouds (卷云) along the hem that looks like faded mineral paint.
+- Hair: a high ponytail tied with a ribbon, the long length flying in the wind, a few loose strands at the temples, one small silver crescent hairpin with no dangling chains or beads.
+- Weapon: a long single-edged slightly curved blade held low in her right hand, plain grip, no tassel.
+- Not allowed: any red or crimson anywhere on her, a one-shoulder cut, a gown, tattered or ragged tiers, a shoulder clasp, any jewelry other than the hairpin and belt plaques.
+
+Colors.
+
+1. Save as luna_G_zitan.png (紫檀香雾)
+Top in 紫檀紫, a deep muted violet #6C4A79. Skirt panels 紫檀紫 at the waist fading to 乳玉白, a warm milk white #EFE8E0, at the hem. The long scarf in sheer 雾粉灰, a pale misty pink grey #C9B7BC. Trousers a darker shade of the violet, boots dark grey-brown suede.
+
+2. Save as luna_H_qingjin.png (青金月白)
+Top in 青金蓝, a deep lapis blue #2C4F8E. Skirt panels 青金蓝 at the waist fading to 月白, a soft moon white #F3F0E7, at the hem. The long scarf in sheer 月白 with a faint 云灰 cool grey #B5BBC8 cast. Trousers a darker shade of the blue, boots dark grey-brown suede.
+
+3. Save as luna_I_yehai.png (夜海墨 and 月雾银)
+Top and trousers in 夜海墨, a blue-black like a night sea #1F2B3A. Skirt panels and the long scarf in sheer 月雾银, a pale silver mist #D4D8DE, so the dark legs show faintly through the pale gauze. Boots black suede.
+
+In every image the pale color must be clearly visible and the figure must not read as dark from head to toe.

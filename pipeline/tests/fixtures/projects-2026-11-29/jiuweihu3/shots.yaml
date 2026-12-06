@@ -1,0 +1,326 @@
+# Shot ledger for 九尾狐 III: the arrow (为你而来 part 3). Built 2026-11-26 from source/jiuweihu3-arrow-plan.md
+# (locked 10-beat sheet, joins, stills list) and source/jiuweihu3-chatgpt-kit.md (locations, characters, screen direction).
+# Times are placeholders on a 30 s grid until Grace picks the song section (open question in project.yaml).
+# Screen direction, every shot: he is frame left, the far bank and the hunters frame right, the arrow flies right to left.
+# join: the L062 label from the plan (all CUT; no CHAIN, so every start still can be made up front).
+# transition_out: the edit join (L065): straight cuts; cut_on_action where the plan cuts on a movement.
+# Model: no model line on the shots, so every shot uses project.yaml video_model (seedance_dreamina, Seedance 2.0 Pro
+# on Dreamina). The kling4 lines copied from the old template were removed 2026-11-26 (they no longer applied).
+# test_models on S04 to S08 is the planned Seedance 2.0 Pro vs Kling comparison from the same start still (pending Grace's yes).
+shots:
+- id: S01
+  sequence: seq-01
+  time: [0, 3]
+  beat: she hears them coming
+  lyric: ''
+  caption: "They came for him. So did she."
+  tier: C
+  scene: river_bend
+  camera_setup: c01_close
+  framing: CU, mid-chest up, eye level, 85mm, shallow depth of field
+  composition: 'left third, lead room right for her look toward the far bank; she sits in the lower two thirds, top third empty dusk sky for the caption'
+  camera: static
+  subject_action: kneeling at the water, her head snaps toward frame right, listening
+  emotion:
+    her: alert, listening
+  set: 'the shelf: flat warm grey stone at the water''s edge, gold shallows, soft dark band of far-bank pines at frame right; dusk, low gold-rose sun behind her at frame left rimming her hair, blue mist'
+  refs: [girl, riverbank]
+  sfx: river over stones, a breath of wind
+  blocking:
+    her: {start: her_kneel, facing: hunters}
+  start_frame: 'S01_start.png: P3-01, kneeling close, eyes lifting, head turning toward frame right'
+  end_frame: 'none: CUT, first frame only'
+  motion_prompt: "Static camera, close shot, held. She kneels at the water's edge; her fingertips lift out of the water and her head turns sharply toward frame right, eyes widening, lips parting, listening. A breath of wind stirs a few loose strands and her vermilion ribbon. Only her head, eyes and hair move; her body stays kneeling and the camera does not move. Gold light flickers softly on the river behind her."   # edited in Studio 2026-11-27
+  transition_out: hard_cut
+  join: CUT    # eyeline match: she looks right, the pines sit right in S02
+  locks: [identity, costume, crown_high_per_master]   # was crown_low_flat (jiuweihu2 leftover); master has a high braided crown. Keep it no taller than the master: his hand rests on her head in S10
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: 'S01_start_gpt2.png approved Nov 26 after the stills check (structure/stills-check-2026-11-26.md). S01_start_gpt1.png came from the pre-blocking card and is kept only as a fallback.'
+- id: S02
+  sequence: seq-01
+  time: [3, 6]
+  beat: the hunters draw on him
+  lyric: ''
+  tier: C
+  scene: river_bend
+  camera_setup: c02_grove
+  framing: WS, eye level from the near bank, 35mm, deep focus
+  composition: 'grove fills the right half with the hunters on the right third; left half opens to dusk sky over distant cliffs; gold river across the lower third'
+  camera: static (slow push added in the edit, so the clip stays a HOLD)
+  subject_action: one hunter draws the longbow to full draw, aimed toward frame left
+  emotion:
+    hunters: cold, intent (no faces)
+  set: 'the grove: tall dark old pines on a low rocky rise across the river, blue mist at the roots, treetops rim-lit gold-rose by the sun just off frame left, gold river below; no one on the near bank'
+  refs: [riverbank]
+  sfx: wind in the pines, a creak of the bow
+  blocking:
+    hunters: {start: hunters, facing: him, elevation: 1.0}
+  start_frame: 'S02_start.png: P3-02, two small hooded silhouettes at the grove edge, one at full draw aimed frame left'
+  end_frame: 'none: HOLD, slow push in the edit'
+  motion_prompt: "Static camera, wide shot across the river, locked off. On the far bank at the right third, one faceless hooded hunter slowly draws a plain longbow to full draw, aiming toward frame left; the second hunter stays still beside him. Mist drifts slowly between the dark pines and the river glints gold in the lower third. Nothing else moves; the camera stays locked."   # edited in Studio 2026-11-27
+  transition_out: hard_cut
+  join: CUT    # new subject, new size
+  locks: [hunters_faceless]
+  risk_tags: [crowd]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: 'Hunters only as dark faceless silhouettes. Wide by design: blocking flags their first appearance (L011) at about 19 m; see project notes.'
+- id: S03
+  sequence: seq-01
+  time: [6, 9]
+  beat: he is unaware; she rises behind him
+  lyric: ''
+  tier: C
+  scene: river_bend
+  camera_setup: c03_medium
+  framing: MS, knees up, eye level, 50mm, moderate depth of field
+  composition: 'man on the left third in the foreground; she smaller and softer, just right of center behind him; the grove at frame right, the old pine at the left edge'
+  camera: static
+  subject_action: she rises from kneeling, head turned sharply toward frame right
+  emotion:
+    man: calm, unaware
+    her: alarmed
+  set: 'the shelf: warm grey stone, moss and tiny white wildflowers, gold river and the dark far-bank grove at frame right, the old twisted pine at the left edge; dusk, sun low beyond the bend'
+  refs: [girl, man, riverbank]
+  sfx: river, wind, silk rustle as she rises
+  blocking:
+    man: {start: him, facing: 205}
+    her: {start: her_kneel, facing: hunters}
+  start_frame: 'S03_start.png: P3-03, him foreground left gazing downstream, her mid-ground rising'
+  end_frame: 'none: CUT, first frame only'
+  motion_prompt: "Static camera, medium shot from the knees up, locked off. He stands in the foreground on the left third at the water's edge, looking downstream toward frame left, head slightly bowed, calm and unaware; he stays still, only his sleeves, cream gauze streamers and hair stir in the wind. Behind him, smaller and softer in focus, she rises from kneeling to full height, her head turned sharply toward frame right, eyes wide and fixed on the far bank; her red robe and vermilion ribbons swing as she stands, and at the end her weight shifts toward frame right, ready to run. She never looks at him. The camera does not move."
+  transition_out: cut_on_action
+  join: CUT    # she grows from small behind him to medium; cut on her first stride
+  locks: [identity, costume, height_difference, gold_pin_horizontal]
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: S04
+  sequence: seq-01
+  time: [9, 12]
+  beat: she runs and becomes the fox
+  lyric: ''
+  tier: C
+  test_models: [seedance2, kling4]
+  scene: river_bend
+  camera_setup: c04_track
+  framing: MS, eye level, 50mm
+  composition: 'she is centered by intent (the camera tracks with her), head in the upper third; shawl, sleeves and ribbons stream back to frame left'
+  camera: tracking with her, left to right
+  subject_action: she runs toward frame right and bursts into the white nine-tailed fox mid-stride
+  emotion:
+    her: fierce, set
+  set: 'the shelf: stone underfoot, background soft: gold river and dark far-bank pines at frame right, sun low beyond the bend; first swirl of silver-white mist at her hem'
+  refs: [girl, fox, riverbank]
+  sfx: running steps, a whoosh of mist
+  blocking:
+    her: {start: her_kneel, end: run_end, facing: run_end}
+  start_frame: 'S04_start.png: P3-04 start, still fully human on her first stride toward frame right'
+  end_frame: 'S04_end.png: P3-04 end, the white fox mid-stride heading right, nine tails streaming back to frame left, same framing'
+  motion_prompt: "The camera tracks sideways with her toward frame right, matching her pace. She runs across the stone toward frame right; mid-stride silver-white mist swirls up from her hem and wraps her whole body, and she bursts out of the mist as the white nine-tailed fox, running low toward frame right with her nine tails streaming back toward frame left. The gold river and the far bank stay soft behind her."   # edited in Studio 2026-11-27
+  transition_out: hard_cut
+  join: CUT    # insert, new subject
+  locks: [identity, costume, tail_count_9, no_clothing_on_fox]
+  risk_tags: [reverse_needed]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: 'Action beat: test on Seedance 2.0 Pro and on Kling from the same approved start still. He is just off frame LEFT of this camera (corrected Nov 26); keep him out of the still.'
+- id: S05
+  sequence: seq-01
+  time: [12, 14]
+  beat: the bowstring snaps; the arrow flies
+  lyric: ''
+  tier: C
+  test_models: [seedance2, kling4]
+  scene: river_bend
+  camera_setup: c05_insert
+  framing: insert CU, eye level, long telephoto 135mm, very shallow depth of field
+  composition: 'hand and bow limb on the right third at the right edge; the arrow crisp mid-frame pointing left, lead room left'
+  camera: static
+  subject_action: the string is released and the arrow leaves toward frame left, tip glinting
+  emotion:
+    hunters: none visible (hand only)
+  set: 'edge of the grove: dark gloved hand, plain wooden longbow, one plain arrow (dark shaft, grey fletching, small bronze tip); dark needles in blue mist, gold river light blurred at frame left'
+  refs: [riverbank]
+  sfx: bowstring snap, arrow hiss
+  blocking:
+    hunters: {start: hunters, facing: him, elevation: 1.0}
+  start_frame: 'S05_start.png: P3-05, string just released, arrow pointing left with a gold glint'
+  end_frame: 'none: CUT, first frame only'
+  motion_prompt: "Static close insert, very shallow focus. The gloved hand stays gripping the bow, steady. The arrow, already free of the string, flies out of frame toward frame left, its bronze tip glinting. No loose cord, ribbon or trailing line appears anywhere. Only the arrow moves; the camera does not move and no face is seen."   # rewritten after S05_start_gpt2 (string removed from frame)
+  transition_out: hard_cut
+  join: CUT    # close to wide; the arrow must enter S06 from frame right
+  locks: [arrow_design, hunters_faceless]
+  risk_tags: [recurring_prop]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: 'Action beat: test on Seedance 2.0 Pro and Kling. 2 s on the timeline: generate the model minimum (Kling 3 s, Seedance 4 s) and trim.'
+- id: S06
+  sequence: seq-01
+  time: [14, 17]
+  beat: the fox leaps into the arrow's path
+  lyric: ''
+  tier: C
+  test_models: [seedance2, kling4]
+  scene: river_bend
+  camera_setup: c06_side
+  framing: WS side view, full figure, eye level, 28mm, deep focus
+  composition: 'man on the left third, full figure, facing frame left; the fox springs from beside him and crosses toward the right third; the arrow enters from the right edge'
+  camera: static
+  subject_action: the fox leaps left to right across him into the arrow's path
+  emotion:
+    man: unaware
+    her: resolute
+  set: 'the shelf seen side-on: warm grey stone, gold river and the far-bank pines behind at frame right; dusk'
+  refs: [fox, man_full, riverbank]
+  sfx: rush of fur and air, arrow hiss
+  blocking:
+    man: {start: him, facing: 195}
+    her: {start: leap, end: hit, facing: hit, elevation: 1.5}
+  start_frame: 'S06_start.png: P3-06, him full figure left, fox airborne beside him at head height heading right, arrow entering from the right'
+  end_frame: 'none: CUT on the impact, first frame only'
+  motion_prompt: "Static wide side view, the camera does not move. He stands at frame left looking toward frame left, unaware, and stays still. The white nine-tailed fox hangs in midair in the middle of the frame and stays in the frame the whole time, she does not travel; her head faces frame right. A single arrow enters from the right edge flying left at her height and strikes her chest from the front: the arrow stops dead against her body and is hidden by her fur and a soft white flash that blooms at the point of contact. The arrow never passes through her and never appears behind or beyond her. She flinches, her nine tails flare outward, and she arches back. No wound, no blood. The shot ends on the white flash and her arched body, with the man behind her untouched."   # rewritten 2026-11-26 v3: arrow is blocked by her body
+  transition_out: cut_on_action
+  join: CUT    # cut on the impact; the flash covers the join
+  locks: [identity, costume, tail_count_9, arrow_design, gold_pin_horizontal]
+  risk_tags: [recurring_prop]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: 'Action beat: test on Seedance 2.0 Pro and Kling. The impact must land to his right (mark hit, on the line), never above or left of him, or his S08 lunge goes away from her.'
+- id: S07
+  sequence: seq-01
+  time: [17, 19]
+  beat: the arrow strikes her
+  lyric: ''
+  tier: C
+  test_models: [seedance2, kling4]
+  scene: river_bend
+  camera_setup: c07_impact
+  framing: MS, eye level, 50mm
+  composition: 'fox in the right third midair at the impact, falling toward frame left; his shoulder and the back of his head at the lower left edge'
+  camera: static
+  subject_action: a white flash on impact; she flinches midair and falls toward frame left
+  emotion:
+    her: pain, flinch
+    man: just starting to turn
+  set: 'the shelf, gold river behind, far-bank pines soft at frame right; the flash casts a cool white glow on the mist; no wound, no blood, no arrow visible in her'
+  refs: [fox, man, riverbank]
+  sfx: a soft bright impact, a gasp of air
+  blocking:
+    her: {start: hit, end: fall_mid, elevation: 1.6}
+    man: {start: him, facing: 60}    # turned away from camera, starting to turn toward the flash
+  start_frame: 'S07_start.png: P3-07, fox midair at the impact, flash hiding the contact point, his shoulder lower left'
+  end_frame: 'none: CUT, first frame only'
+  motion_prompt: "Static medium shot, the camera does not move. On the right third, the white nine-tailed fox is midair at the instant of impact: a bright soft white flash blooms at her side and hides the point of contact; she flinches and curls, her nine tails flung outward, and is knocked back, falling toward frame left while her head still points toward frame right, the flash fading into a cool white glow on the mist. At the lower left edge, his back and the back of his head are partly out of frame; he just starts to turn toward frame right. No wound, no blood, no arrow visible in her. Only the flash, the fox and his turn move."
+  transition_out: hard_cut
+  join: CUT    # new subject; his lunge right meets her fall left
+  locks: [tail_count_9, no_wound_no_blood, gold_pin_horizontal]
+  risk_tags: [contact_pose]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: 'Action beat: test on Seedance 2.0 Pro and Kling. 2 s on the timeline: generate the model minimum and trim.'
+- id: S08
+  sequence: seq-01
+  time: [19, 21]
+  beat: he lunges to catch her
+  lyric: ''
+  tier: C
+  test_models: [seedance2, kling4]
+  scene: river_bend
+  camera_setup: c08_lunge
+  framing: MS, thighs up, eye level, 50mm
+  composition: 'man on the left third, lunging toward frame right, arms opening; a soft white blur of falling fur in the top right corner'
+  camera: static
+  subject_action: he turns and lunges toward frame right, arms open
+  emotion:
+    man: alarmed, intent
+    her: limp, falling
+  set: 'the shelf, far-bank pines soft at frame right, a last trace of white glow fading in the mist; sun low beyond the bend'
+  refs: [man, fox, riverbank]
+  sfx: a sharp step on stone, robes snapping
+  blocking:
+    man: {start: him, end: him_kneel, facing: fall_mid}
+    her: {start: fall_mid, end: catch, elevation: 2.2}
+  start_frame: 'S08_start.png: P3-08, him mid-turn lunging right, sleeves and streamers flaring back to frame left'
+  end_frame: 'none: CUT on the catch, first frame only'
+  motion_prompt: "Static medium shot, the camera does not move. He turns from frame left and lunges toward frame right with both arms opening wide to catch, his sleeves, cream gauze streamers and long hair flaring back toward frame left. A soft white blur of falling fur drops in from the top right corner. Only he and the falling fox move."   # edited in Studio 2026-11-27
+  transition_out: cut_on_action
+  join: CUT    # cut on the catch; size steps in
+  locks: [identity, costume, gold_pin_horizontal]
+  risk_tags: []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: 'Action beat: test on Seedance 2.0 Pro and Kling. 2 s on the timeline: generate the model minimum and trim.'
+- id: S09
+  sequence: seq-01
+  time: [21, 27]
+  beat: he catches her; she becomes the woman again
+  lyric: ''
+  tier: C
+  scene: river_bend
+  camera_setup: c09_catch
+  framing: MCU, slightly high angle, 50mm, shallow depth of field
+  composition: 'man on the left third, on one knee, three-quarters toward frame right; she lies across his arms through the center, her head at his chest, tails or skirt spilling toward frame right'
+  camera: static (HOLD)
+  subject_action: he sinks to one knee holding the fox; mist rises and she turns back into the woman, eyes opening on him
+  emotion:
+    man: anxious, then relieved and tender
+    her: limp, eyes closed, then opening on him
+  set: 'the shelf at the water''s edge, gold river and blurred far bank behind, sun low beyond the bend; silver-white mist rising from her; robe whole, no wound'
+  refs: [man, fox, girl, riverbank]
+  sfx: river, a breath, mist hush
+  blocking:
+    man: {start: him_kneel, facing: her}
+    her: {start: her_land, facing: man}
+  start_frame: 'S09_start.png: P3-09 start, him on one knee holding the limp fox against his chest'
+  end_frame: 'S09_end.png: P3-09 end, same frame, the woman in red in his arms, eyes open on him'
+  motion_prompt: "Static camera, slightly high medium close shot, held. He kneels on one knee at frame left, holding the limp white fox against his chest. Slowly, silver-white mist rises from her fur and wraps her; through the thinning mist the fox becomes the woman in red, lying across his arms with her head against his chest, and her eyes open to look up at him. He looks down at her, relieved and tender. He stays on his knee, only the mist and her change move, and the camera does not move. No wound and no blood; her robe is whole."   # edited in Studio 2026-11-27
+  transition_out: hard_cut
+  join: CUT    # medium close to aerial
+  locks: [identity, costume, tail_count_9, his_pose, height_difference, gold_pin_horizontal]
+  risk_tags: [contact_pose, over_5s]
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+  notes: 'Longest beat (6 s), the HOLD. Start and end stills share framing, light and his pose.'
+- id: S10
+  sequence: seq-01
+  time: [27, 30]
+  beat: together on the riverbank; the arrow drifts away
+  lyric: ''
+  tier: C
+  scene: river_bend
+  camera_setup: c10_aerial
+  framing: aerial EWS looking steeply down, 35mm, deep focus
+  composition: 'the pair small, center by intent on the shelf in the lower middle; the river curves into the braided shoal, the empty grove at frame right, ridges and the low sun at the top'
+  camera: aerial pull up
+  subject_action: the camera pulls up while his hand rests on her head
+  emotion:
+    man: tender
+    her: at peace
+  set: 'the shoal from above: the shelf, the gold river widening into a braided pebble shoal, the grove now empty at frame right, one tiny arrow drifting downstream; blue mist thickening, sun touching the ridge'
+  refs: [man_full, girl, riverbank]
+  sfx: river, wind, fading
+  blocking:
+    man: {start: him_kneel, facing: her}
+    her: {start: her_land, facing: man}
+  start_frame: 'S10_start.png: P3-10 start, aerial at moderate height, the two small on the shelf, his hand on her head'
+  end_frame: 'S10_end.png: P3-10 end, same frame much higher and wider (the PULL landing)'
+  motion_prompt: "Aerial camera tilted steeply down, no horizon in frame. The camera pulls straight up and slowly tilts up as it rises, until the ridges and the low sun slide into the top of the frame and everything grows smaller and wider. Below, the two stay still on the stone shelf, he kneeling with his hand resting on her head, she close against him; her vermilion is the one saturated color. In the braided shoal at the lower right, one tiny arrow drifts slowly downstream; the grove at frame right stands empty, and blue mist thickens over the river. Nothing else moves."
+  transition_out: fade_to_black
+  join: none    # last shot; inside the take it is a PULL (size changes), hence the S10_end still; fade to black at the end (L065)
+  locks: [vermilion_single_saturated_color]
+  risk_tags: [far_pullback]
+  status: planned
+  keeper_still: null
+  keeper_clip: null

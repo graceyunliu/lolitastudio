@@ -1,0 +1,84 @@
+# Studio Room settings (spec section 6.1 and 10). Grace edits this file; the Team panel will edit it from Phase 3.
+# Studio reads it at every turn, so changes apply without a restart.
+
+# Q3 (Nov 26, 15:42): no daily cap. Studio still counts turns and calls ("Today: N turns, M seat calls").
+# Set a number (for example 150) to refuse new turns once that many Claude calls were made since midnight New York.
+daily_calls_cap: null
+
+# Q2 (Nov 26): Sonnet for room seats and for tasks.
+models:
+  room: sonnet
+  task: sonnet
+  setup: sonnet          # the one-word smoke call in `room.py check`
+
+max_parallel: 4          # not used by Room turns since Nov 26 (seats speak one at a time); kept for tasks (Phase 3)
+wave1_cap: 6             # seats called before loop-ins. Soft for seats Grace named, seats matched by topic words and
+                         # seats brought in: they always speak. Only the other listening seats are cut, last in order first.
+wave2_cap: 2             # looped-in seats called in the second wave (never reduced by a big first wave)
+
+# Repeats (Grace, Nov 26 night). Every seat after the first starts with "NEW: <point>" or replies PASS; on top of that,
+# a cheap code check (no model call) turns a reply into PASS ("passed (repeat)") when at least this share of its content
+# words (English words without stop words; Chinese as character pairs) is already in one earlier bubble of the turn.
+# 0.5 caught the real repeats in the jiuweihu3 (16:43) and changfengyao (17:19) rooms (0.50 to 0.62) and left the replies
+# that added a point alone (0.42 and lower). Raise it if a real new point gets dropped; null turns the check off.
+dedupe_threshold: 0.5
+dedupe_min_words: 4      # replies with fewer content words than this are never checked
+# Brevity (Grace, Nov 27 16:14: "i said one sentence and i have to read a whole wall of text"). Her roundtable rules: silence
+# is the default, only seats with something relevant speak, two to four people speak in a normal turn, two sentences a seat.
+max_speakers: 3          # seats that may post a bubble per turn, the chair not counted. Seats Grace names always speak and count
+                         # first; then the topic seats and the seat that speaks first; any other seat posts only a strong
+                         # disagreement or a fact nobody gave (it says kind: disagree or new_fact). Once 3 have posted, the rest
+                         # are not called at all ("not called (budget)" in the passed line). null turns the budget off.
+reply_max_words: 45      # about this many words per bubble (Chinese: two characters to a word)
+reply_max_sentences: 2   # a longer reply shows its first sentences; the rest sits under "more" in the bubble
+chair_max_sentences: 1   # the chair: one sentence, a decision Grace must make or a fact correction
+seat_timeout_s: 180      # Nov 28: 120 -> 180 so kb-reading seats have time to open files; a seat that takes longer gets a grey "timed out" line and the next seat speaks
+
+# What seats may read (Grace, Nov 26), relative to the lolitagc folder. Read only: seats have no write tool.
+# Studio refuses anything outside lolitagc, lolitagc itself, the pipeline folder itself (its .env), _to_delete and hidden
+# folders. The deny rules in team/claude-settings.json keep .env, secrets files, _to_delete and ~/.codex out even here.
+read_dirs:
+  - pipeline/projects
+  - pipeline/rules
+  - pipeline/docs
+  - pipeline/team
+  - library
+  - kb
+
+max_turns: 8             # --max-turns for a room seat
+
+# Where the claude program is. null = look it up (PATH, ~/.local/bin, /opt/homebrew/bin, /usr/local/bin, ~/.claude/local).
+# The environment variable LGC_CLAUDE overrides this (tests use it to point at a stand-in).
+claude_path: null
+
+# Command line switches that the spec lists as "to verify" (V items). Turn one off here if the installed
+# Claude Code rejects it; `python3 bin/room.py check` prints the command it would run.
+cli:
+  min_version: "2.1.259"          # needed for --permission-prompts (V10)
+  permission_prompts_none: true   # V10: --permission-prompts none
+  json_schema: true               # V6: --json-schema (falls back to plain text when the result has no structured_output)
+  system_prompt_file: true        # V6: --system-prompt-file
+  settings_file: true             # V3, V4: --settings team/claude-settings.json
+  strict_mcp: true                # --strict-mcp-config --mcp-config '{"mcpServers":{}}'
+  no_session_persistence: true
+  setting_sources: null           # V5: for example "user" to pass --setting-sources user; null = not passed
+  extra_args: []                  # anything else, as a list of strings
+
+# V7: text that means the plan's usage limit was hit (matched case-insensitively against the error).
+# Fix this list from the first real message (Studio logs it in team/usage.jsonl).
+limit_patterns:
+  - usage limit
+  - limit reached
+  - rate limit
+  - rate_limit
+  - "5-hour limit"
+  - weekly limit
+
+# Auto-fix inside the stills check (Grace approved Nov 28, 00:53; bin/autofix.py). After a check, FIX stills go to Atlas
+# as an edit with the check's fix line and REDO stills are made again; Claude then checks only the new stills. Never
+# OpenAI direct (a project may name another model with autofix_still_model in its project.yaml). Never approves anything.
+autofix:
+  enabled: true
+  max_usd: 1.00          # the most one run may spend; the run pauses with "Auto-fix paused at $X: approve more?"
+  rounds: 2              # automatic tries per shot; after that the shot is "stuck after 2 tries" and goes to Grace
+  still_model: atlas_flare   # GPT Image 2.5 Flare on Atlas, $0.044 a still (rules/models.yaml images)

@@ -1,0 +1,21 @@
+# Sky-palace combo test B (three cuts by the model), Dec 4 2026. From structure/edit-plan-combo-B.md (Grace approved 20:36). Own file (L083).
+# Same treatment as combo-A.yaml; only the material differs. Landing contact on the song's full bass (37.1 s).
+base: montage
+provenance: {edit_plan: structure/edit-plan-combo-B.md}
+source: {kind: hand, file: edit/combo-B.yaml, version: 1}
+version: 1
+bpm: 112
+size: [1080, 1920]
+fps: 30
+grade: {contrast: 1.0, saturation: 0.95, gamma: 1.08, look: teal_gold, grain: 4}
+fade_out_s: 0.3
+audio: luz_roja_slowed.mp3
+audio_offset: 31.44
+segments:
+- {clip: ../tests/combo_B_cuts.mp4, pieces: [[0.00, 1.00, 1.25]], keep_sound: true, note: '起势: 燕子抄水 skim, from the dropout'}
+- {clip: ../tests/combo_B_cuts.mp4, pieces: [[1.00, 1.90, 1.25], [1.90, 2.40, 2.5]], keep_sound: true, note: 'spring to the eave; standing part 2.5x'}
+- {clip: ../tests/combo_B_cuts.mp4, pieces: [[2.40, 3.72, 1.25]], keep_sound: true, note: '踏空连跃, kick returns'}
+- {clip: ../tests/combo_B_cuts.mp4, pieces: [[3.75, 5.10, 1.0]], keep_sound: true, hits: [{at: 0.25, strength: 2}, {at: 0.87, strength: 1}, {at: 1.25, strength: 1}], skip_hit_effects: [impact_frame], note: '攻: flurry part 1 (model cut at 3.75)'}
+- {clip: ../tests/combo_B_cuts.mp4, pieces: [[6.10, 6.95, 1.0]], keep_sound: true, hits: [{at: 0.15, strength: 1}, {at: 0.77, strength: 2}], skip_hit_effects: [impact_frame], note: '攻: flurry part 2, jump cut over repeated spins'}
+- {clip: ../tests/combo_B_cuts.mp4, pieces: [[7.58, 7.73, 0.25], [7.73, 8.05, 1.0]], smooth: true, keep_sound: true, freeze: {at: 0.62, dur: 0.13, keep_sound: true}, hits: [{at: 0.62, strength: 3}], skip_hit_effects: [hit_stop, impact_frame], punch: {at: 0.62, amount: 0.15, tau: 0.15}, shake: {amp: 50, start: 0.75, end: 1.0}, note: '击中 signature: slow-in, snap, landing on the full bass'}
+- {clip: ../tests/combo_B_cuts.mp4, pieces: [[8.05, 9.25, 1.0]], keep_sound: true, note: '亮相 1.2 s with falling debris, end once'}

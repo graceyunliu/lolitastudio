@@ -1,0 +1,59 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  S01:
+    keeper_still: S01_start_gpt3.png
+    status: keeper
+    reviewed: '2026-11-26T22:39:40'
+    keeper_clip: S01_v2_kling4.mp4
+  S02:
+    keeper_still: S02_start_gpt1.png
+    status: keeper
+    reviewed: '2026-11-26T22:09:54'
+    keeper_clip: S02_v1_kling4.mp4
+  S04:
+    keeper_still: S04_start_gpt1.png
+    status: keeper
+    reviewed: '2026-11-26T22:11:37'
+    end_frame_file: S04_end_gpt1.png
+    keeper_clip: S04_v1_kling4.mp4
+  S05:
+    keeper_still: S05_start_gpt2.png
+    status: keeper
+    reviewed: '2026-11-26T22:42:54'
+    keeper_clip: S05_v2_kling4.mp4
+  S06:
+    keeper_still: S06_start_gpt1.png
+    status: keeper
+    reviewed: '2026-11-26T22:56:24'
+    keeper_clip: S06_v3_kling4.mp4
+  S08:
+    keeper_still: S08_start_gpt1.png
+    status: keeper
+    reviewed: '2026-11-26T22:38:27'
+    end_frame_file: S09_start_gpt1.png
+    keeper_clip: S08_v1_kling4.mp4
+  S09:
+    keeper_still: S09_start_gpt1.png
+    status: keeper
+    reviewed: '2026-11-26T22:45:03'
+    end_frame_file: S09_end_gpt1.png
+    keeper_clip: S09_v1_kling4.mp4
+  S03:
+    status: keeper
+    keeper_still: S03_start_gpt2.png
+    reviewed: '2026-11-26T22:51:26'
+    keeper_clip: S03_v1_kling4.mp4
+    cut:
+      trim_in: 0.0
+      trim_out: 2.5
+  S07:
+    status: keeper
+    keeper_still: S07_start_gpt2.png
+    reviewed: '2026-11-26T22:50:11'
+    keeper_clip: S07_v1_kling4.mp4
+  S10:
+    status: keeper
+    keeper_still: S10_start_gpt1.png
+    end_frame_file: S10_end_gpt1.png
+    reviewed: '2026-11-26T22:43:14'
+    keeper_clip: S10_v1_kling4.mp4

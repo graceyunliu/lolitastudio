@@ -1,0 +1,27 @@
+# removed in Studio 2026-11-23T03:19:21
+- id: N02
+  sequence: seq-01
+  time: *id001
+  beat: 莫高窟 · 唐 · 追飞天
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 莫高窟 · 唐 · 追飞天
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: 莫高窟 · 唐 · 追飞天
+  emotion: *id002
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 手绘 2D 动画，柔和水彩质感，温柔线条，赭黄沙色映石青天光。一个连续的无人机长镜头，15秒，中间没有剪辑。唐代敦煌，黄昏。一位飞天仙女背对镜头飞在前方，长长的朱红和石绿飘带在身后飘舞。画面上方是起伏的金色沙丘和远处一弯月牙形的泉水；画面中间是一面赭黄色的崖壁，崖壁上的洞窟有的大有的小，一座朱红的木构窟檐楼贴着崖壁高高立起；画面下方是崖下的小河和白杨树。画面里没有别的人，也没有动物。先是镜头背后跟拍飞天，贴着崖壁向前飞，洞窟口的彩绘一闪而过，接着跟着她从窟檐楼的檐角下面穿过，穿过一阵扬起的金色沙尘，最后飞天向上飞起，镜头跟着慢慢升高，越过崖顶，停在高处的远景：沙丘一直延伸到天边，月牙泉在画面右下方，地平线在画面上方，飞天在画面左边三分之一变得很小。一个连续镜头，中间没有剪辑。停稳后只有飘带和沙尘还在轻轻动。声音：风吹沙的声音，崖上风铎的叮当声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。
+  video_look: ''
+  review_note: 'Round 3 (new idea, built from the round 2 review): style line first; a moving guide followed from behind; each level of the tall frame named (top, middle, bottom); one big gap; mist or cloud between zones; a slow rise in the last third; ends high and far with the horizon in frame and one landmark on a third. Dunhuang. Guide: a flying apsara seen from behind (no face), her ribbons trailing. Gap: under the eave corner of the cave-temple tower. A gust of sand between zones. Ends high over the dunes and the crescent spring. Check: no cut, the guide stays one creature or object, no copied buildings in the unnamed parts, the ending feels wide.'
+  transition_out: hard_cut
+  locks: *id003
+  risk_tags: *id004
+  status: planned
+  keeper_still: null
+  keeper_clip: null

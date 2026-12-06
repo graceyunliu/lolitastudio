@@ -1,0 +1,24 @@
+# Bamboo combo round 2, Seedance 2.5 take, Dec 5 2026. From structure/edit-plan-combo-r2-25.md (Grace approved 00:00). Own file (L083).
+# v2 (Grace 00:05, 'at 5 seconds... looks like the video is stuck'): the slow-in stretched 0.1 s of near-still frames to 0.4 s and the freeze fell before the impact; now real speed and the freeze on the impact frame.
+# Same treatment as combo-A.yaml (round 1, the cut Grace preferred). Landing contact on the song's full bass (37.1 s).
+base: montage
+provenance: {edit_plan: structure/edit-plan-combo-r2-25.md}
+source: {kind: hand, file: edit/combo-r2-25.yaml, version: 2}
+version: 2
+bpm: 112
+size: [1080, 1920]
+fps: 30
+grade: {contrast: 1.0, saturation: 0.95, gamma: 1.08, look: teal_gold, grain: 4}
+fade_out_s: 0.3
+audio: luz_roja_slowed.mp3
+audio_offset: 31.99
+segments:
+- {clip: ../tests/combo_r2_bamboo_25.mp4, pieces: [[0.10, 0.65, 1.0]], keep_sound: true, note: '起势: the glare, changed frames only'}
+- {clip: ../tests/combo_r2_bamboo_25.mp4, pieces: [[0.65, 0.95, 1.25]], keep_sound: true, note: 'arm across the lens, built-in wipe'}
+- {clip: ../tests/combo_r2_bamboo_25.mp4, pieces: [[1.00, 2.25, 1.0]], keep_sound: true, hits: [{at: 0.70, strength: 2}], skip_hit_effects: [impact_frame], note: '攻: run, 直刺 line, blade into bamboo'}
+- {clip: ../tests/combo_r2_bamboo_25.mp4, pieces: [[2.25, 3.70, 1.25]], keep_sound: true, hits: [{at: 0.84, strength: 1}], skip_hit_effects: [impact_frame], note: '攻: up the bamboo, rising arcs'}
+- {clip: ../tests/combo_r2_bamboo_25.mp4, pieces: [[3.75, 4.65, 1.25]], keep_sound: true, note: 'the breath at the top: ring over the canopy'}
+- {clip: ../tests/combo_r2_bamboo_25.mp4, pieces: [[4.70, 6.00, 1.25]], keep_sound: true, note: 'dive down the waterfall'}
+- {clip: ../tests/combo_r2_bamboo_25.mp4, pieces: [[6.05, 6.60, 1.0]], keep_sound: true, freeze: {at: 0.12, dur: 0.13, keep_sound: true}, hits: [{at: 0.12, strength: 3}], skip_hit_effects: [hit_stop, impact_frame], punch: {at: 0.12, amount: 0.15, tau: 0.15}, shake: {amp: 50, start: 0.25, end: 0.6}, note: '击中: 劈 into the pool, real speed, freeze on the impact frame (6.17) on the full bass; v2 dropped the slow-in (Grace 00:05: looked stuck)'}
+- {clip: ../tests/combo_r2_bamboo_25.mp4, pieces: [[7.00, 7.95, 1.25]], keep_sound: true, note: '收势: run on the water'}
+- {clip: ../tests/combo_r2_bamboo_25.mp4, pieces: [[8.05, 9.25, 1.0]], keep_sound: true, note: '亮相 1.2 s, bamboo falling, end once'}

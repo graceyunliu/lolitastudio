@@ -1,0 +1,82 @@
+[
+ {
+  "shot": "K01",
+  "prompt": "integrated_multimodal_description: [Shot 1] Chinese paper-cut animation: flat intricate figures cut from bright red paper with fine lacy cut-out patterns, laid on cream handmade paper, slightly raised so they cast soft shadows, moved like jointed cut-outs. A wide shot of a round red paper-cut moon with a cassia tree inside it. A paper-cut rabbit pounds a mortar with a pestle beneath the tree. [Shot 2] At 00:05.000, the camera cuts to a closer shot as a paper-cut lady in long flowing robes and trailing ribbons floats up from the bottom of the frame toward the moon, her ribbons unfurling in lacy curls. [Shot 3] At 00:10.000, the camera cuts to a close shot inside the moon as the rabbit stops pounding, hops to the lady and she lifts it into her arms. Red paper-cut clouds drift across and close over them like a curtain.\n\noverall_soundscape: Paper rustling, a soft wooden pestle tapping, wind chimes, a single small bell.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "K02",
+  "prompt": "integrated_multimodal_description: [Shot 1] An animated Dunhuang cave mural: flat mineral pigments of malachite green, azurite blue, earthen red and faded gold on cracked, flaking plaster, with visible wall texture and worn patches. A wide shot of a dim cave wall lit by one oil lamp, painted with three celestial dancers in long skirts and long trailing scarves, frozen in flight among painted clouds. [Shot 2] At 00:04.000, the camera cuts to a close shot of one painted dancer as her scarves begin to ripple and her eyes open; small flakes of plaster fall. [Shot 3] At 00:08.000, the camera cuts to a wide shot as all three painted dancers glide across the wall in the same flat mural style, scarves streaming, one playing a painted pipa behind her head, painted lotus petals scattering. [Shot 4] At 00:12.000, the camera cuts to a wide shot as they settle back into their first poses and stillness returns. The lamp flame steadies.\n\noverall_soundscape: Cave silence, an oil lamp flame, plaster dust falling, a few soft plucked pipa notes from inside the wall, desert wind outside.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "K03",
+  "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic macro product cinematography of a tall blue-and-white porcelain vase on a dark wooden stand against black, soft studio light, glossy glaze reflections. The cobalt-blue brush painting on the vase shows a dragon among clouds above waves. The camera slowly circles the vase. [Shot 2] At 00:05.000, the camera cuts to a close-up of the vase surface as the painted cobalt-blue dragon begins to move, swimming through the painted clouds around the curve of the vase, staying flat in the glaze like moving brushwork. [Shot 3] At 00:10.000, the camera cuts to a medium shot as the painted dragon circles the whole vase once, the painted waves below rolling, then coils back into its first position and freezes. A fine ring sounds from the porcelain.\n\noverall_soundscape: A quiet room, a faint porcelain hum, soft water-like swishing, one clear ringing note of porcelain.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "K04",
+  "prompt": "integrated_multimodal_description: [Shot 1] Stop-motion embroidery animation: everything is made of glossy silk thread stitched on pale gold satin stretched in a round bamboo hoop, visible individual stitches, soft raking light that catches the thread. A close-up of an embroidered white crane with a red crown standing among stitched green reeds and blue water lines. [Shot 2] At 00:05.000, the camera cuts to an extreme close-up as the crane's stitched wings open, each feather a row of satin stitches re-forming frame by frame; a needle with white thread darts in and out at the wing tip. [Shot 3] At 00:10.000, the camera cuts to a wider shot of the whole hoop as the embroidered crane flies up across the satin, leaving a trail of loose silver thread that stitches itself into clouds.\n\noverall_soundscape: A needle pulling silk thread through taut satin, tiny taps, wing beats like shaken silk, a distant crane call.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "K05",
+  "prompt": "integrated_multimodal_description: [Shot 1] A traditional Chinese glove puppet theatre filmed close: small hand puppets with carved, painted wooden heads, real hair topknots and embroidered silk costumes, performing on a miniature carved and gilded wooden stage with a painted mountain backdrop, warm stage lamps, shallow depth of field. A medium shot of two swordsman puppets, one in white silk and one in black, facing each other and bowing stiffly. [Shot 2] At 00:04.000, the camera cuts to a close shot as the two puppets clash with tiny swords, spinning and leaping with quick snappy hand-puppet movement, sleeves flying. [Shot 3] At 00:09.000, the camera cuts to a wide shot of the little stage as the white puppet somersaults over the black one and knocks its sword away; the sword sticks quivering in the stage floor. [Shot 4] At 00:12.000, the camera cuts to a close-up of the white puppet's painted face as it flicks its sleeve and turns away.\n\noverall_soundscape: Live percussion from behind the stage: sharp wooden clappers, a small gong, fast drum, tiny swords clicking, an audience laughing and clapping.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "K06",
+  "prompt": "integrated_multimodal_description: [Shot 1] Hand-painted Chinese ink wash animation on rice paper: wet black ink blooming into soft grey washes, large areas of empty white paper, bleeding edges, one small red accent. A wide shot of white paper with a single bamboo stalk in grey ink. A lone swordsman, painted in a few loose black brushstrokes with a wide straw hat and flowing robe, stands small in the centre. [Shot 2] At 00:04.000, the camera cuts to a medium shot as he draws his sword and begins a sword dance; every sweep of the blade leaves a long wet brushstroke of ink hanging in the air that slowly bleeds into the paper. [Shot 3] At 00:09.000, the camera cuts to a wide shot as he spins and the trailing strokes join into the shape of a soaring ink crane that flies off the top of the paper. [Shot 4] At 00:12.000, the camera cuts to a wide shot as he sheathes the sword; bamboo leaves painted in quick strokes drift down, and a small red seal stamp appears in the corner.\n\noverall_soundscape: Wind in bamboo, cloth snapping, a blade cutting air, a brush dragging on wet paper, one soft crane cry.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "K07",
+  "prompt": "integrated_multimodal_description: [Shot 1] Traditional Chinese shadow puppet theatre filmed from the audience: flat translucent painted leather puppets with jointed limbs moved on thin rods behind a glowing backlit white cloth screen, warm lamp light, visible cloth weave, puppets in red, green, blue and black with fine cut-out patterns. A wide shot of the screen: on the left a young cowherd puppet beside an ox puppet, on the right a weaver girl puppet in long robes, a band of cut-out stars and wavy lines between them as a river. [Shot 2] At 00:05.000, the camera cuts to a closer shot of the screen as dozens of small black magpie puppets flutter in from both sides and line up wing to wing into an arched bridge over the river. [Shot 3] At 00:10.000, the camera cuts to a wide shot of the screen as the two puppets step onto the bridge from each end, meet in the middle and join hands. The lamp glows brighter and the ox puppet nods.\n\noverall_soundscape: Live music from behind the screen: a soft erhu, light wooden clappers, the flutter of leather wings on cloth, an audience murmuring warmly.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "K08",
+  "prompt": "integrated_multimodal_description: [Shot 1] 1990s hand-drawn cel anime style: slightly grainy film, soft pastel night colours, flat cel shading, gentle line wobble. A wide shot of a snowy pedestrian street in Harbin at night with onion-domed old buildings, strings of warm lights and glowing ice sculptures. A young man of twenty-five with messy black hair, a long grey wool coat and a red scarf walks alone, breath steaming. [Shot 2] At 00:05.000, the camera cuts to a close-up of a street cart: a row of glossy red candied hawthorn skewers stuck in a straw stand, snow falling on them; a mittened hand takes one. [Shot 3] At 00:09.000, the camera cuts to a close-up of the same young man with messy black hair and a red scarf biting the top hawthorn; he squeezes his eyes shut, shivers, then grins with red cheeks. He (S1) says in a bright, laughing young man's voice: <d>[Chinese] 好冰！</d>\n\noverall_soundscape: Snow crunching, distant street chatter, a vendor calling, sugar shell cracking, a shivery laugh.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "K09",
+  "prompt": "integrated_multimodal_description: [Shot 1] 2D Chinese donghua animation in an elegant classical gufeng illustration style: fine ink linework, soft cel shading, a palette of spring green, cream and peach-blossom pink, delicate glowing highlights. A first-person point-of-view shot from the top of a garden wall, looking down past the viewer's own hands gripping the roof tiles into a sunny courtyard full of peach blossom. Below stands a handsome man of twenty-six with gentle refined features, a clean-shaven face and long black hair half tied with a jade pin, wearing pale green scholar's robes, holding a folded fan, looking up with one eyebrow raised. He (S1) says in a warm, amused young man's voice: <d>[Chinese] 又翻墙？</d> [Shot 2] At 00:06.000, the camera cuts to a first-person close-up looking down at the same man in pale green scholar's robes as he sighs, tucks the fan into his sleeve and opens both arms. He (S1) says: <d>[Chinese] 下来，我接着。</d> [Shot 3] At 00:11.000, the camera cuts to a first-person shot dropping from the wall toward him; his face fills the frame, laughing, petals swirling.\n\noverall_soundscape: Birdsong, a breeze in blossom, roof tiles scraping, a fan snapping shut, a rush of air and a soft laugh.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ },
+ {
+  "shot": "K10",
+  "prompt": "integrated_multimodal_description: [Shot 1] An animated Chinese New Year woodblock print: bold black carved outlines, flat hand-printed blocks of red, yellow, green and pink slightly out of register, coarse paper texture, limited jerky movement like printed layers sliding. A wide shot of a chubby little boy in a red apron with two small hair buns sitting on a lotus leaf, hugging a huge golden-red carp almost as big as he is. [Shot 2] At 00:05.000, the camera cuts to a close shot as the carp wriggles, slaps its tail and slips out of his arms into printed blue waves; the boy tumbles backward laughing. [Shot 3] At 00:10.000, the camera cuts to a wide shot as the carp leaps out of the waves in a high arc over a red printed gate, scattering printed gold coins and lotus petals, while the boy claps his hands.\n\noverall_soundscape: Firecrackers far away, water splashing, a child's giggle, a small gong, paper rustling.\n\nnon_diegetic_music: N/A",
+  "seed": 101,
+  "duration": 15,
+  "aspect": "9:16",
+  "use_pe": false
+ }
+]

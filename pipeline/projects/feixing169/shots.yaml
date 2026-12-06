@@ -1,0 +1,185 @@
+shots:
+- id: W01
+  sequence: seq-01
+  time: &id001
+  - 0
+  - 14
+  beat: 对照 · F02 第二轮原样
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 对照 · F02 第二轮原样
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: 对照 · F02 第二轮原样
+  emotion: &id002 {}
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 手绘 2D 动画，柔和水彩质感，温柔线条，暮色青蓝映暖黄灯光。黄昏，宋代的平江城。城墙上开着一道黑洞洞的水城门，运河从门洞穿进城里，在前方向左弯过去。河边有的人家是白墙，有的是木板门面的小店，石阶伸进水里，有人蹲着洗菜，竹竿上晾着蓝印花布，茶楼的木头水阁探到河面上，暖黄的灯光从门板缝里透出来。河道尽头水面变宽，一座细高的砖木佛塔立在晚霞里。一只黑色的燕子贴着水面飞在镜头前方，除了燕子，画面里没有别的动物。先是镜头贴着水面追着燕子向前冲，钻过黑洞洞的水城门，门洞的阴影从头顶一闪而过，接着顺着河道向左侧身转弯，晾着的蓝布和水阁的栏杆擦着镜头向后飞走，最后燕子向上飞起，镜头跟着拉起，越过屋檐。背后跟拍燕子，从贴近水面的低处开始，和燕子一样快，最后减速停稳在屋檐上方，佛塔在画面右边三分之一，河道从左下方弯向远处，一个连续镜头，中间没有剪辑。停稳后只有水面的灯影还在轻轻动。声音：掠过的风声，流水声，燕子的一声鸣叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。
+  video_look: ''
+  review_note: '16:9 test (Nov 23). Control: the F02 round 2 prompt word for word (F02 v2 was the best 9:16 clip). Shows how Eigen composes the same route in 16:9. Check: no cut; the frame uses its width (something on the left and the right, not just the middle); nothing repeats in the unnamed parts; the ending feels wide.'
+  transition_out: hard_cut
+  locks: &id003 []
+  risk_tags: &id004 []
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: W02
+  sequence: seq-01
+  time: *id001
+  beat: 江山长卷 · 北宋 · 横移
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 江山长卷 · 北宋 · 横移
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: 江山长卷 · 北宋 · 横移
+  emotion: *id002
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 手绘 2D 动画，柔和水彩质感，温柔线条，石青石绿映淡金天光。一个连续的横移长镜头，15秒，中间没有剪辑。清晨，北宋的青绿山水。近处是松枝和竹叶；中间从左到右依次是：一面陡峭的石青色崖壁，栈道贴着崖壁绕过去，一道瀑布落进深潭；山谷里茅草屋和灰瓦小院挨在一起，溪边一架水车在转；一座朴素的木桥跨过水面，桥中间立着一座木头桥亭；远处是一层比一层淡的青绿山峰，右边山脚下大江开阔，白帆的船散在江上。画面里没有人，也没有动物。先是镜头在半山腰从左向右横移，近处的松枝和竹叶飞快地从镜头前划过，中间的崖壁和栈道慢慢移过，远山几乎不动，接着穿过瀑布的水雾，画面一白，冲出水雾后飞过山谷里的村子，最后一边横移一边慢慢升高，停在大江上空的远景：大江从画面右边铺向天边，地平线在画面上方三分之一，桥亭在画面左边三分之一。一个连续镜头，中间没有剪辑。停稳后只有江水和帆还在轻轻动。声音：瀑布声，风吹竹林声，水车的吱呀声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。
+  video_look: ''
+  review_note: '16:9 test (Nov 23). The handscroll F05 should have been: sideways, three layers moving at different speeds, mist between zones. Fixes from review: no painting name (it pulled the look to 工笔), one plain timber bridge pavilion (F05 pro doubled a red Qing one). Check: no cut; the frame uses its width (something on the left and the right, not just the middle); nothing repeats in the unnamed parts; the ending feels wide.'
+  transition_out: hard_cut
+  locks: *id003
+  risk_tags: *id004
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: W03
+  sequence: seq-01
+  time: *id001
+  beat: 三峡出峡 · 唐 · 追帆船
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 三峡出峡 · 唐 · 追帆船
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: 三峡出峡 · 唐 · 追帆船
+  emotion: *id002
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 手绘 2D 动画，柔和水彩质感，温柔线条，青灰峡谷映金色朝阳。一个连续的无人机长镜头，15秒，中间没有剪辑。唐代的长江三峡，日出。一条挂着竹席帆的木船顺流而下，在镜头前方，船上看不到人。左边是陡峭的灰色峭壁，崖上挂着一道细细的瀑布和一座小小的白墙庙宇；右边的峭壁上长着红叶和斜伸出去的老松；前方峭壁从左右靠拢，只留下一道窄窄的峡口，峡口外透着金光。画面里没有人，也没有动物。先是镜头背后跟拍木船，贴着江面向前飞，右边老松的枝叶擦着镜头掠过，接着跟着船穿过窄窄的峡口，峭壁的阴影从镜头旁边飞快退去，穿过峡口外的一团江雾，最后镜头慢慢升高，停在高处的远景：峡谷在身后打开，长江在朝阳下变得宽阔，弯弯曲曲流向远处的群山，地平线在画面上方三分之一，木船在画面左边三分之一变成一个小点。一个连续镜头，中间没有剪辑。停稳后只有江雾还在轻轻动。声音：江水声，峡谷里的回风声，帆被风吹响的声音。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。
+  video_look: ''
+  review_note: '16:9 test (Nov 23). Narrow, then wide: the gorge mouth opens onto a wide river at sunrise, a reveal that needs a wide frame. Guide: a sailing boat with nobody visible on it. Check: no cut; the frame uses its width (something on the left and the right, not just the middle); nothing repeats in the unnamed parts; the ending feels wide.'
+  transition_out: hard_cut
+  locks: *id003
+  risk_tags: *id004
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: W04
+  sequence: seq-01
+  time: *id001
+  beat: 玉门关 · 唐 · 追雁群
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 玉门关 · 唐 · 追雁群
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: 玉门关 · 唐 · 追雁群
+  emotion: *id002
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 手绘 2D 动画，柔和水彩质感，温柔线条，金黄草色映暮色晚霞。一个连续的无人机长镜头，15秒，中间没有剪辑。唐代的西北边塞，黄昏。一行大雁排成长长的一字，贴着草原飞在镜头前方。近处是被风吹倒的金黄野草；中间从左到右是：一座土黄色的夯土烽燧，顶上插着一面褪色的红旗；一座方方的土城关，城门洞黑洞洞的；远处是一条长长的雪山山脉，山顶积着白雪。画面里没有人，除了大雁没有别的动物。先是镜头背后跟拍雁群，贴着野草向前飞，野草飞快地从镜头下方掠过，红旗从镜头旁一闪而过，接着跟着雁群穿过关城黑洞洞的城门洞，穿过门外扬起的一阵黄沙，最后雁群向上飞起，镜头跟着慢慢升高，停在高处的远景：雪山山脉横在天边，戈壁和草原从脚下一直铺到山脚，地平线在画面上方三分之一，关城在画面左边三分之一，雁群在晚霞里变成一行小黑点。一个连续镜头，中间没有剪辑。停稳后只有野草还在轻轻动。声音：大风吹过草原的声音，大雁的鸣叫，旗子被风吹响的声音。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。
+  video_look: ''
+  review_note: '16:9 test (Nov 23). The frontier pass. A horizon-wide snow range is the payoff, which suits 16:9. Guide: a line of wild geese (watch whether the flock stays one flock). Check: no cut; the frame uses its width (something on the left and the right, not just the middle); nothing repeats in the unnamed parts; the ending feels wide.'
+  transition_out: hard_cut
+  locks: *id003
+  risk_tags: *id004
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: W05
+  sequence: seq-01
+  time: *id001
+  beat: 汴河横移 · 北宋 · 跟货船
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 汴河横移 · 北宋 · 跟货船
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: 汴河横移 · 北宋 · 跟货船
+  emotion: *id002
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 手绘 2D 动画，柔和水彩质感，温柔线条，暖金午后映青灰屋瓦。一个连续的横移长镜头，15秒，中间没有剪辑。北宋汴京城外的汴河，春天的午后。一条张着帆的货船顺着河向右走，和镜头一起向右移动。近处是岸边的柳枝；中间从左到右依次是：一个码头，挑夫正从粮船上卸下麻袋；一座没有桥墩的木头大拱桥，桥上有小摊；一座高高的城门楼，城墙上开着门洞；城里一座搭着彩色门楼的酒楼；远处是麦田和淡淡的远山。画面里的人都很小，看不清脸，没有动物。先是镜头在船帆的高度跟着货船从左向右横移，柳枝飞快地从镜头前划过，码头和卸货的挑夫慢慢移过，接着货船驶近木拱桥，镜头从桥洞下面穿过，桥洞的阴影一闪而过，最后镜头一边横移一边慢慢升高，越过城门楼，停在高处的远景：汴河向右弯向远方，城里的屋顶隐在薄雾里，地平线在画面上方三分之一，城门楼在画面左边三分之一。一个连续镜头，中间没有剪辑。停稳后只有柳枝和河水还在轻轻动。声音：河水声，船橹声，远处街市的嘈杂声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。
+  video_look: ''
+  review_note: '16:9 test (Nov 23). Song Kaifeng street life along the river, read left to right like a handscroll, without naming the painting. Filler city is hidden in mist so it can''t tile. Watch the tiny people. Check: no cut; the frame uses its width (something on the left and the right, not just the middle); nothing repeats in the unnamed parts; the ending feels wide.'
+  transition_out: hard_cut
+  locks: *id003
+  risk_tags: *id004
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: W06
+  sequence: seq-01
+  time: *id001
+  beat: 寒江独钓 · 拉镜
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 寒江独钓 · 拉镜
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: 寒江独钓 · 拉镜
+  emotion: *id002
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 手绘 2D 动画，柔和水彩质感，温柔线条，白雪映淡青天光。一个连续的拉镜长镜头，15秒，中间没有剪辑。冬天，下着小雪，一条宽阔的大江。江心一条小小的乌篷船，船头坐着一位披蓑衣、戴斗笠的老渔翁，背对镜头，手里握着一根细长的钓竿。江的左岸是覆雪的山，松树上挂着雪；右岸是一片落满雪的芦苇；远处是一层比一层淡的雪山。画面里没有别的人，也没有动物。先是镜头从老渔翁背后很近的地方开始，斗笠上的积雪清清楚楚，接着镜头慢慢向后拉，越拉越高，小船越来越小，江面越来越宽，最后停在高空的大远景：小船在画面中间偏左，变成一个小黑点，大江从左到右横过画面，江岸的雪山一直延伸到天边，地平线在画面上方三分之一。一个连续镜头，中间没有剪辑。停稳后只有雪花还在轻轻飘。声音：落雪的沙沙声，江水声，风声。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。
+  video_look: ''
+  review_note: '16:9 test (Nov 23). 柳宗元''s 江雪 as one pull-back: from the old fisherman''s snowy hat to a tiny boat on a vast white river. 拉镜 worked in K04. Scale by contrast, which a wide frame shows best. Check: no cut; the frame uses its width (something on the left and the right, not just the middle); nothing repeats in the unnamed parts; the ending feels wide.'
+  transition_out: hard_cut
+  locks: *id003
+  risk_tags: *id004
+  status: planned
+  keeper_still: null
+  keeper_clip: null
+- id: W07
+  sequence: seq-01
+  time: *id001
+  beat: 对照 · N03 漓江原样
+  lyric: ''
+  tier: C
+  model: eigen_h3
+  scene: 对照 · N03 漓江原样
+  framing: ''
+  composition: ''
+  camera: ''
+  subject_action: 对照 · N03 漓江原样
+  emotion: *id002
+  set: ''
+  sfx: ''
+  start_frame: none (text-to-video)
+  end_frame: none
+  motion_prompt: 手绘 2D 动画，柔和水彩质感，温柔线条，青绿山色映清晨薄雾。一个连续的无人机长镜头，15秒，中间没有剪辑。清晨的漓江。一只白鹭贴着深绿的江面飞在镜头前方。画面上方是远近不同的石灰岩山峰，有的像竹笋，有的像倒扣的碗，消失在晨雾里；画面中间，一座天然的石拱横在江上，像大象把鼻子伸进水里；画面下方是深绿的江水、岸边的凤尾竹和一座木头的风雨桥。江上没有船，画面里没有人，除了白鹭没有别的动物。先是镜头背后跟拍白鹭，贴着江面向前飞，凤尾竹的枝叶擦着镜头掠过，接着跟着它钻过石拱下面的水洞，穿过江上的一团晨雾，最后白鹭向上飞起，镜头跟着慢慢升高，停在高处的远景：江水从画面左下方弯弯曲曲流向远处的山峰之间，地平线在画面上方，石拱在画面右边三分之一，白鹭变成一个小白点。一个连续镜头，中间没有剪辑。停稳后只有晨雾还在轻轻动。声音：江水声，竹叶沙沙声，白鹭的一声鸣叫。全程只有环境声，没有任何人声：没有旁白，没有画外音，没有对白。
+  video_look: ''
+  review_note: '16:9 test (Nov 23). Control: the N03 prompt word for word, to compare the new template at 9:16 (N03) and 16:9 (W07). Check: no cut; the frame uses its width (something on the left and the right, not just the middle); nothing repeats in the unnamed parts; the ending feels wide.'
+  transition_out: hard_cut
+  locks: *id003
+  risk_tags: *id004
+  status: planned
+  keeper_still: null
+  keeper_clip: null

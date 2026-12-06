@@ -1,0 +1,16 @@
+# Beats: groups of shots generated as ONE take (Seedance takes the shot list in one prompt).
+# Drafted by the pipeline chat 2026-11-13 from structure/story.md's beat map. Edit freely.
+#   shots: the shots this take covers (their times set the take length)
+#   anchor: the shot whose approved start frame starts the take. Everyone who appears anywhere in the beat must be in it.
+#   start: chain   -> start from the last frame of the previous beat's kept take instead
+#   end_frame: a shot whose approved end frame the take must land on (optional)
+#   prompt / look: override the assembled shot list / the project look for this beat (optional)
+#   model: seedance2 (default), seedance25, wan3, kling4
+groups:
+- {id: G1, title: storm,    shots: [S01],                     anchor: S01}
+- {id: G2, title: arrival,  shots: [S02, S03],                anchor: S02}
+- {id: G3, title: standoff, shots: [S04, S05, S06, S07, S08], anchor: S08}
+- {id: G4, title: charge,   shots: [S09],                     anchor: S09}
+- {id: G5, title: fight,    shots: [S10, S11, S12, S13, S14, S15], anchor: S10}
+- {id: G6, title: turn,     shots: [S16],                     anchor: S16}
+- {id: G7, title: exile,    shots: [S17, S18],                anchor: S17}

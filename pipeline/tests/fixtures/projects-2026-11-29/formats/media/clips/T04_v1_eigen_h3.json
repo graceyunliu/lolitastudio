@@ -1,0 +1,28 @@
+{
+ "seed": 101,
+ "model": "eigen_h3",
+ "expand": false,
+ "prompt": "integrated_multimodal_description: [Shot 1] Photorealistic, shot like a Chinese historical drama at night: 85mm lens, shallow depth of field, warm lantern light against cold blue rain, slight slow motion. A first-person point-of-view shot from under a palace corridor roof. A tall man in his early thirties in black lamellar armour and a dark fur-collared cloak walks toward the camera through the rain, his face cold, as guards step aside. [Shot 2] At 00:05.000, the camera cuts to a close shot, still first-person, as the same man in black armour stops very close and looks down into the camera. His expression softens slightly. He unfastens his dark cloak and lifts it forward so its edge passes over the top of the frame, as if placing it around the viewer's shoulders. [Shot 3] At 00:10.000, the camera cuts to an extreme close-up of the same man's face, rain on his eyelashes, lantern light on one cheek. The man (S1) says in a low, quiet voice: <d>[Chinese] 有我在。</d> He holds the look. There is no on-screen text and there are no subtitles.\n\noverall_soundscape: Steady rain on roof tiles, armour leather creaking, one slow breath, cloth settling.\n\nnon_diegetic_music: N/A",
+ "response_keys": [
+  "aspect_ratio",
+  "created_at",
+  "download_url",
+  "duration",
+  "error",
+  "finished_at",
+  "hardware",
+  "id",
+  "inference_seconds",
+  "model",
+  "output",
+  "processing_seconds",
+  "request_origin",
+  "resolution",
+  "seed",
+  "stage",
+  "started_at",
+  "status",
+  "status_url",
+  "use_pe"
+ ]
+}

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demand Research · Studio</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f4efe4,#22201c);--sheet:light-dark(#faf7ef,#2c2822);--ink:light-dark(#262016,#f6ece0);--muted:light-dark(#685e4e,#cabca8);--line:light-dark(#d9ccb7,#584b3c);--accent:light-dark(#9d3022,#f1a590);--white:light-dark(#fff8f1,#291813);font:15px/1.5 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,.logo{font-family:Georgia,serif;line-height:1.16}h1{font-size:clamp(2rem,5vw,3rem);font-weight:500;margin:0 0 14px}h2{font-size:1.4rem;font-weight:500;margin:0 0 10px}h3{font-weight:500;margin:0 0 5px}p{margin:0 0 12px}a{color:var(--accent)}[hidden]{display:none!important}
+nav{display:flex;align-items:center;gap:24px;padding:16px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);flex-wrap:wrap}nav a{text-decoration:none}.logo{font-weight:700;color:var(--ink);font-size:20px}nav [aria-current]{color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(190px,260px) minmax(0,1fr);max-width:1360px;margin:auto;min-height:calc(100vh - 64px)}
+aside{border-right:1px solid var(--line);padding:24px 14px 24px 20px}aside h2{margin-top:24px}main{padding:clamp(18px,4vw,44px);background:var(--sheet)}
+button,textarea,input,select{font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:7px;padding:7px 10px}button{cursor:pointer}button[disabled]{opacity:.55;cursor:wait}.primary{background:var(--accent);color:var(--white);border-color:var(--accent)}button.list{display:block;width:100%;margin:5px 0;text-align:left;background:transparent;overflow-wrap:anywhere}button[aria-current]{border-color:var(--accent);color:var(--accent)}
+textarea{display:block;width:100%;margin:4px 0 10px;resize:vertical}label{display:block}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row label{display:grid;gap:4px}.unit{border-top:1px solid var(--line);margin-top:20px;padding-top:17px}.muted,small{color:var(--muted)}small{display:block}.tag{font-weight:600}.err{color:var(--accent);margin:0 0 14px}details{margin:10px 0}summary{cursor:pointer}li{margin:6px 0}ul{padding-left:22px}.output{max-width:850px}.scope input{max-width:95px}blockquote{margin:4px 0;padding-left:12px;border-left:2px solid var(--line)}
+@media(max-width:700px){.layout{display:block;min-height:0}aside{border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}aside h2{font-size:1rem;margin:14px 0 6px}nav{gap:14px}main{padding:24px 16px}}
+#create .row,#platform{align-items:end}.search-terms{overflow-wrap:anywhere}
+#refine input{display:block;width:min(100%,24rem);margin:4px 0 8px}
+.research-progress{position:sticky;top:8px;z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:850px;padding:10px 14px;margin:0 0 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:7px;background:var(--sheet)}
+.research-progress progress{width:46px;accent-color:var(--accent)}
+</style>
+</head>
+<body>
+<nav aria-label="Studio"><a class="logo" href="/">Studio</a><a href="/?ideas=1">Projects</a><span aria-current="page">Demand Research</span></nav>
+<div class="layout"><aside id="dr-nav"></aside><main><div id="dr-message" role="status"></div>
+<div id="dr-progress" class="research-progress" hidden><progress aria-label="Research in progress" hidden></progress><strong role="status"></strong><a href="#research-reports" hidden>View report</a></div>
+<div id="dr-main" class="output"><p>Opening Demand Research…</p></div></main></div>
+<script>
+const nav = document.querySelector("#dr-nav");
+const main = document.querySelector("#dr-main");
+const message = document.querySelector("#dr-message");
+const progress = document.querySelector("#dr-progress");
+const route = "/api/demand-research";
+const url = new URL(location.href);
+let selected = url.searchParams.get("study"), prefill = url.searchParams.get("idea"), data, estimate, timer, busy = false;
+let quoteKey, quoteProblem = "", quoteRequested = false, scopeDraft = null;
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const label = platform => platform === "tiktok" ? "TikTok" : "Instagram";
+const short = brief => brief.length > 65 ? brief.slice(0, 62) + "…" : brief;
+const lines = value => value.split("\n").map(x => x.trim()).filter(Boolean);
+const counted = (n, noun) => `${n} ${noun}${n===1?"":"s"}`;
+function source(href) {
+  try {
+    const parsed = new URL(href);
+    return parsed.protocol === "https:" && ["tiktok.com","www.tiktok.com","instagram.com","www.instagram.com"].includes(parsed.hostname) ? parsed.href : "";
+  } catch (_) { return ""; }
+}
+function sourceLink(r, text = "Open post") {
+  const href = source(r.url);
+  return href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>` : "";
+}
+function speak(text, error=false) {
+  message.className = error ? "err" : "muted";
+  message.textContent = text || "";
+}
+function showProgress(text="", working=false, report=false) {
+  const status = progress.querySelector("strong");
+  if (status.textContent !== text) status.textContent = text;
+  progress.hidden = !text;
+  progress.querySelector("progress").hidden = !working;
+  progress.querySelector("a").hidden = !report;
+}
+function researchProgress() {
+  const study = data.study;
+  if (!study) return showProgress();
+  const job = data.collection?.revision === study.plan_revision ? data.collection : null;
+  const state = job?.state;
+  const report = study.reports.some(row=>row.sample_id===job?.sample_id);
+  if (data.active_work === "planning") return showProgress("Preparing search terms…", true);
+  if (state === "unconfirmed") return showProgress("Collection is paused while Studio verifies the Apify run.");
+  if (["approved","running"].includes(state)) {
+    if (!data.running) return showProgress("Collection paused. Resume it below.");
+    const run = job.runs.at(-1);
+    const active = run && run.state !== "done" ? run : null;
+    const nextPlatform = Object.keys(job.plan.searches).find(platform=>!job.runs.some(r=>r.platform===platform&&!r.post_id));
+    const nextPost = job.selection?.selected?.find(id=>!job.runs.some(r=>r.post_id===id));
+    const text = active ? (active.post_id ? `Collecting ${label(active.platform)} comments…` :
+      `Searching ${label(active.platform)} for posts…`) : nextPlatform ? `Searching ${label(nextPlatform)} for posts…` :
+      !job.selection ? "Checking which posts match your idea…" : nextPost ? "Starting the next comment pull…" :
+      "Saving the collected evidence…";
+    return showProgress(text, true);
+  }
+  if (data.running) return showProgress(data.active_work === "analysis" ? "Reading the saved evidence…" : "Writing your research report…", true);
+  if (report) return showProgress(state==="partial"?"Report ready with partial results.":"Report ready.", false, true);
+  if (state === "stale") return showProgress("Collection stopped. Check the scope and get a fresh estimate.");
+  if (["ready","partial"].includes(state)) {
+    const reading = study.analysis_requests?.["collection-"+job.id];
+    return showProgress(reading ? "Evidence saved. The report didn’t finish." : "Collection finished without a report.");
+  }
+  if (study.plan) return showProgress(estimate ? "Search plan ready. Approve the estimate to start collecting." :
+    quoteProblem ? "Search plan ready. The estimate is unavailable." : "Search plan ready. Review the search terms.");
+  showProgress();
+}
+async function api(body) {
+  const pending = body ? fetch(route,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+                       : fetch(route + (selected ? "?study="+encodeURIComponent(selected) : ""));
+  const response = await pending;
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw Error(result.msg || "Studio could not finish this request.");
+  return result;
+}
+async function load() {
+  clearTimeout(timer);
+  const studyId = selected;
+  try {
+    const latest = await api();
+    if (studyId !== selected) return;
+    data = latest;
+    render();
+    researchProgress();
+    if (data.running) timer = setTimeout(load, 1800);
+    else if (data.study?.plan && data.setup.apify && data.setup.anthropic &&
+        (quoteRequested || !data.collection || data.collection.revision !== data.study.plan_revision)) {
+      const key = selected + ":" + data.study.plan_revision;
+      if (quoteKey !== key) {
+        quoteKey = key;
+        quoteProblem = "";
+        showProgress("Search plan ready. Checking the collection cost…", true);
+        try {
+          const result = await api({op:"quote",study_id:studyId});
+          if (studyId !== selected || quoteKey !== key) return;
+          estimate = result.quote;
+        } catch (error) {
+          if (studyId !== selected || quoteKey !== key) return;
+          quoteProblem = error.message;
+        }
+        quoteRequested = false;
+        render();
+        researchProgress();
+      }
+    }
+  } catch (error) {
+    if (studyId !== selected) return;
+    if (data?.running) {
+      showProgress("Trying to reconnect to Studio…", true);
+      timer = setTimeout(load, 1800);
+    } else {
+      showProgress();
+      speak(error.message,true);
+    }
+  }
+}
+function openStudy(id) {
+  selected = id || null;
+  prefill = null;
+  url.searchParams.delete("idea");
+  estimate = null;
+  quoteKey = null;
+  quoteProblem = "";
+  quoteRequested = false;
+  scopeDraft = null;
+  if (id) url.searchParams.set("study",id); else url.searchParams.delete("study");
+  history.replaceState(null,"",url);
+  speak("");
+  showProgress();
+  return load();
+}
+function platformPicker(choice="tiktok", disabled=false) {
+  const options = {tiktok:"TikTok",instagram:"Instagram",both:"TikTok and Instagram"};
+  return `<label>Where to search <select name="platform" ${disabled?"disabled":""}>${Object.entries(options).map(
+    ([value,text])=>`<option value="${value}" ${value===choice?"selected":""}>${text}</option>`).join("")}</select></label>`;
+}
+async function act(button, args, done) {
+  if (busy) return;
+  busy = true;
+  if (button) button.disabled = true;
+  speak("");
+  const pending = {create:"Preparing your search…",plan:"Preparing search terms…",quick_plan:"Preparing search terms…",
+    approve:"Starting collection…",resume:"Resuming collection…",analyze:"Opening the saved evidence…",
+    refine_search:"Updating search terms…"};
+  if (pending[args.op]) showProgress(pending[args.op], true);
+  try {
+    const result = await api({study_id:selected,...args});
+    speak("");
+    if (done) await done(result); else await load();
+  } catch (error) { if(data)researchProgress(); speak(error.message,true); }
+  finally { if (button?.isConnected) button.disabled = false; busy = false; }
+}
+function render() {
+  nav.innerHTML = `<button class="primary" data-study="">New research</button>
+    <h2>Your studies</h2>
+    ${data.studies.map(row => `<button class="list" data-study="${esc(row.id)}" ${row.id===selected?'aria-current="page"':""}>${esc(short(row.brief))}</button>`).join("") || '<p class="muted">No studies yet.</p>'}
+    ${data.legacy.length ? `<details><summary>Past Audience Checks</summary><ul>${data.legacy.map(row => `<li><a href="/?audience=${encodeURIComponent(row.idea_id)}">${esc(data.ideas.find(i=>i.id===row.idea_id)?.title || row.idea_id)}</a><small>${esc(row.verdict)}</small></li>`).join("")}</ul></details>` : ""}`;
+  nav.querySelectorAll("[data-study]").forEach(b => b.onclick = () => openStudy(b.dataset.study));
+  const study = data.study;
+  const keyPanel = `<details class="unit" ${!data.setup.anthropic?"open":""}><summary>Provider setup</summary>
+    <p>${data.setup.anthropic?"Demand Research key saved.":"Add the Anthropic Console key for Demand Research."}
+    ${data.setup.apify?"Apify is connected.":'Set up Apify in Studio’s <a href="/?ideas=1">Video Ideas</a> section.'}</p>
+    <form id="key"><label>Anthropic Console key <input name="key" type="password" autocomplete="off" required></label>
+    <button type="submit">Save key</button></form></details>`;
+  if (!study) {
+    const idea = data.ideas.find(i=>i.id===prefill);
+    main.innerHTML = `<h1>Demand Research</h1>
+      <form id="create"><label for="brief">What idea are you exploring?</label>
+      <textarea id="brief" name="brief" rows="6" maxlength="4000" required placeholder="Describe your video idea and what you want to find out.">${esc(idea?.title || "")}</textarea>
+      <div class="row">${platformPicker()}<button value="quick" class="primary">Use quick search</button>
+      ${data.setup.anthropic?'<button value="anthropic">Plan with Anthropic credits</button>':""}</div>
+      <small>Quick search is free. Collection needs a separate approval.</small></form>${keyPanel}`;
+    document.querySelector("#create").onsubmit = event => {
+      event.preventDefault();
+      const fields=event.currentTarget.elements;
+      const paid = event.submitter?.value === "anthropic";
+      act(event.submitter,{op:"create",brief:fields.brief.value,platform:fields.platform.value,
+          quick:!paid,prepare:paid,confirm:paid,idea_id:idea?.id || null},
+          result=>openStudy(result.study_id));
+    };
+  } else {
+    const plan = study.plan;
+    const job = data.collection;
+    const working = data.running || ["approved","running"].includes(job?.state);
+    const canRefine = plan && !working && job?.state !== "unconfirmed";
+    const needsRefinement = job?.revision === study.plan_revision && ["ready","partial"].includes(job?.state) &&
+      Object.values(job.coverage || {}).every(row=>row.comment_selection?.selected?.length===0);
+    const platforms = plan ? Object.keys(plan.searches) : (study.planning?.platforms || []);
+    const choice = platforms.length===2?"both":platforms[0]||"tiktok";
+    main.innerHTML = `<h1>Demand Research</h1><p>${esc(study.brief)}</p>
+      <details><summary>${study.idea_id?"Linked video idea":"Link to a video idea"}</summary><form class="row" id="link"><label>Video idea
+      <select name="idea"><option value="">No linked idea</option>${data.ideas.map(row => `<option value="${esc(row.id)}" ${row.id===study.idea_id?"selected":""}>${esc(row.title)}</option>`).join("")}</select></label>
+      <button>Save link</button></form></details>
+      <section class="unit"><h2>${plan?"Review search":"Prepare research"}</h2>
+      ${!plan&&["failed","unconfirmed"].includes(study.planning?.state)?'<p class="muted">Studio didn’t save a search plan. Pick a platform and try again, or use a quick search.</p>':
+        study.planning?.message?`<p class="muted">${esc(study.planning.message)}</p>`:""}
+      <form class="row" id="platform">${platformPicker(choice,working)}
+      ${!plan ? `<button class="primary" id="quick-plan" type="button" ${working?"disabled":""}>Use quick search</button>
+        <button id="plan" ${working||!data.setup.anthropic?"disabled":""}>Plan with Anthropic credits</button>` : ""}</form>
+      ${!plan&&working?"<p>Preparing your searches…</p>":""}
+      ${plan?`<p>Last ${esc(plan.days)} days · up to ${esc(plan.posts_per_platform)} posts per platform · up to ${esc(plan.comments_per_post)} comments on each of ${esc(plan.comment_posts_per_platform)} posts per platform</p>`:""}
+      ${plan?`<ul class="search-terms" aria-label="Planned searches">${Object.entries(plan.searches).map(([platform,terms])=>
+        `<li><strong>${label(platform)}</strong> · ${esc(terms.join(" · "))}</li>`).join("")}</ul>`:""}
+      ${plan?`<p>Research questions</p><ul>${plan.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`:""}
+      ${canRefine?`<details ${needsRefinement?"open":""}><summary>Refine search</summary>
+        ${needsRefinement?'<p>No posts qualified for comments. Try a character name, title, or more specific angle.</p>':""}
+        <form id="refine"><label>What should the search focus on?
+          <input type="text" name="focus" maxlength="300" placeholder="Leave blank to use the brief" size="36"></label>
+          <button>Update searches</button>
+          <small>This is free. Earlier results stay in Reports.</small></form></details>`:""}
+      <details><summary>Customize searches and limits</summary>
+      <form class="scope" id="scope">
+        <label>Questions, one per line<textarea name="questions" rows="3" required>${esc((plan?.questions || []).join("\n"))}</textarea></label>
+        <label>TikTok searches, one per line<textarea name="tiktok" rows="2">${esc((plan?.searches?.tiktok || []).join("\n"))}</textarea></label>
+        <label>Instagram hashtags or @accounts, one per line<textarea name="instagram" rows="2">${esc((plan?.searches?.instagram || []).join("\n"))}</textarea></label>
+        <div class="row">
+          <label>Days back <input type="number" name="days" min="1" max="365" value="${plan?.days || 30}" required></label>
+          <label>Posts per platform <input type="number" name="posts" min="1" max="15" value="${plan?.posts_per_platform || 8}" required></label>
+          <label>Posts for comments per platform <input type="number" name="commentPosts" min="1" max="5" value="${plan?.comment_posts_per_platform || 1}" required></label>
+          <label>Comments per post <input type="number" name="comments" min="1" max="20" value="${plan?.comments_per_post || 10}" required></label>
+        </div>
+        <p><button ${working?"disabled":""}>Save changes</button> <button id="discard-scope" type="button" hidden>Discard changes</button></p>
+      </form></details>
+      <p id="scope-warning" role="status" hidden>Save your search changes to refresh the estimate.</p>
+      ${quoteProblem?`<p class="err">${esc(quoteProblem)}</p>`:""}
+      ${plan&&!working&&!estimate&&data.setup.apify&&data.setup.anthropic?`<button id="new-quote" type="button">${quoteProblem?"Retry cost estimate":"Get current cost estimate"}</button>`:""}
+      ${estimate&&!working ? `<form class="unit" id="approve"><h3>Collection estimate</h3>
+          <p>${esc(estimate.start.slice(0,10))} to ${esc(estimate.end.slice(0,10))} (UTC)</p>
+          <ul>${Object.entries(estimate.platform_caps).map(([platform,price])=>`<li>${label(platform)} · up to $${esc(price)}</li>`).join("")}</ul>
+          <p>Anthropic uses separate credits for up to two calls after discovery. The output limit is
+          ${esc(estimate.anthropic_output_tokens?.toLocaleString())} tokens in total, plus billed input. The Apify cap covers collection.</p>
+          <button class="primary">Approve up to $${esc(estimate.approved_usd)} on Apify and run research</button></form>`:""}</section>
+      ${collectionView(job, study.plan_revision)}
+      ${reportsView(study)}
+      ${keyPanel}`;
+    wireStudy(study);
+  }
+  document.querySelector("#key").onsubmit = event => {
+    event.preventDefault();
+    const field = event.currentTarget.elements.key, key=field.value;
+    field.value = "";
+    act(event.submitter,{op:"key",key});
+  };
+}
+function collectionView(job, planRevision) {
+  if (!job) return "";
+  const stages = {approved:"Collection approved", running:"Collecting posts and comments", ready:"Collection complete",
+                  partial:"Partial results", unconfirmed:"A run needs confirmation", stale:"Collection stopped because the scope or credit changed"};
+  const extra = job.state === "unconfirmed" ? `<form id="reconcile"><label>Existing Apify run ID
+    <input name="run" required></label><button>Reconcile and resume</button></form>` :
+    (!data.running && ["running","approved"].includes(job.state) ? '<button id="resume">Resume collection</button>' : "");
+  const noComments = data.sample?.id === job.sample_id && data.sample?.comments?.length === 0;
+  const title = job.revision !== planRevision ? "Previous collection" :
+    job.state === "ready" && noComments ? "No relevant comments collected" : stages[job.state] || job.state;
+  return `<section class="unit"><h2>${esc(title)}</h2><p>Apify recorded $${esc(job.charged_usd)} of the $${esc(job.approved_usd)} approved cap.${job.over_cap?' Provider charge exceeded the approved cap.':''}${job.analysis_cost?" Relevance analysis estimated "+esc(job.analysis_cost)+".":""}</p>
+    ${Object.entries(job.coverage || {}).map(([platform,row]) => `<p><strong>${label(platform)}</strong> · ${esc(row.posts)} posts${Number.isInteger(row.comments)?` · ${esc(row.comments)} comments`:""} · ${esc(row.status)}
+    ${row.missing?.length ? `<small>Incomplete: ${esc(row.missing.map(value=>value.replace(/^(tiktok|instagram)-[\w-]+$/,"comment pull")).join(", "))}</small>`:""}
+    ${row.posts && row.comment_selection?.selected?.length===0 && row.status==="complete" ? "<small>No posts qualified for a comment pull.</small>":""}</p>`).join("")}
+    ${extra}
+    ${job.posts?.length ? `<details><summary>Open ${job.posts.length} source posts</summary><ul>${job.posts.map(post => {
+      const reason = job.selection?.excluded?.find(r=>r.post_id===post.id);
+      return `<li>${sourceLink(post, label(post.platform))}<p>${esc(post.caption || "No caption was available.")}</p>
+       <small>${reason ? esc(reason.reason || reason.status) : job.selection?.selected?.includes(post.id) ? "Selected for comments" : "Awaiting relevance review"}</small></li>`;
+    }).join("")}</ul></details>` : ""}</section>`;
+}
+function reportsView(study) {
+  const reports = [...study.reports].reverse();
+  const notices = Object.values(study.analysis_requests || {}).filter(r=>["failed","unconfirmed","started"].includes(r.state));
+  const samples = study.samples || [];
+  const defaultSample = study.current_sample || samples.at(-1);
+  const idea = data.ideas.find(row=>row.id===study.idea_id);
+  const title = study.brief.split("\n",1)[0].trim().slice(0,180);
+  const ideaNote = [study.brief, reports.find(report=>report.test)?.test].filter(Boolean).join("\n\n").slice(0,4500);
+  const sampleLabel = id => {
+    const n = samples.indexOf(id) + 1;
+    const row = data.sample_collections?.[id];
+    if (!row) return `Collection ${n}`;
+    const date = new Date(row.at).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+    return `Collection ${n} · ${date} · ${row.platforms.map(label).join(" and ")} · ${counted(row.posts,"post")} · ${counted(row.comments,"comment")}`;
+  };
+  return `<section class="unit" id="research-reports"><h2>Reports</h2>
+    ${notices.length ? '<p class="muted">An analysis did not finish or is still running. Saved evidence is available for another explicit analysis.</p>' : ""}
+    ${reports.map((report,index)=>`<details ${index===0?"open":""}><summary>${esc(report.question || "Research report")}</summary>
+      <small>${esc(sampleLabel(report.sample_id))}</small>
+      ${report.analysis_cost?`<p class="muted">Estimated Anthropic cost ${esc(report.analysis_cost)}</p>`:""}
+      <p><strong>${report.findings.some(f=>f.strength==="recurring")?"Recurring signals in this sample":
+        report.findings.length?"Limited evidence in this sample":"This sample does not establish demand"}</strong></p>
+      ${Object.entries(report.summary.coverage || {}).map(([platform,row])=>`<p><strong>${label(platform)}</strong> · ${esc(row.posts)} posts
+        ${Number.isInteger(row.known_creators)?` · ${esc(counted(row.known_creators,"identified creator"))}`:""}
+        ${Number.isInteger(row.comments)?` · ${esc(counted(row.comments,"sampled comment"))}`:""}
+        ${row.status==="partial"?'<small>Some sources could not be collected.</small>':""}</p>`).join("")}
+      <h3>Sample summary</h3><p>${esc(report.summary.subject)} ${esc(report.summary.tone)}</p>
+      <p>${esc(Object.entries(report.summary.languages).map(([language,n])=>language+" "+n).join(" · ") || "No usable comments in this sample.")}</p>
+      ${Object.keys(report.summary.reported_regions).length?`<p>Reported regions: ${esc(Object.entries(report.summary.reported_regions).map(([region,n])=>region+" "+n).join(" · "))}</p>`:""}
+      ${report.summary.unknown_region_count ? `<p class="muted">Region unavailable for ${esc(report.summary.unknown_region_count)} comments.</p>` : ""}
+      ${Object.entries(report.summary.most_liked).filter(([,rows])=>rows.length).map(([platform,rows])=>`<details><summary>Most liked in the ${label(platform)} sample</summary><ul>${rows.map(r=>`<li>${esc(r.text)} · ${esc(r.likes)} likes ${sourceLink(r)} ${r.gloss?`<small>${esc(r.gloss)}</small>`:""}</li>`).join("")}</ul></details>`).join("")}
+      ${report.findings.length ? `<h3>Findings</h3><ul>${report.findings.map(f=>`<li><strong>${esc(f.claim)}</strong><small>${esc(f.kind)} · ${esc(f.strength)} · ${esc(f.post_count)} posts</small>
+      ${f.evidence.map(e=>`<blockquote>${esc(e.quote || "")} ${sourceLink(e)}</blockquote>`).join("")}</li>`).join("")}</ul>` : '<p>No supported findings in this sample.</p>'}
+      <h3>Questions</h3><ul>${report.question_parts.map(q=>`<li>${esc(q.question)}<small>${esc(q.answer || "The sample did not answer this.")}</small>${q.evidence.map(e=>`<blockquote>${esc(e.quote || "")} ${sourceLink(e)}</blockquote>`).join("")}</li>`).join("")}</ul>
+      ${report.test?`<h3>One thing to test</h3><p>${esc(report.test)}</p>`:""}</details>`).join("")}
+    ${reports.length ? (idea?`<p><a href="/?ideas=1&amp;focus_idea=${encodeURIComponent(idea.id)}">Open video idea · ${esc(idea.title)}</a></p>`:
+      data.running?"":`<details><summary>Save as a video idea</summary>
+        <form id="save-idea"><label>Idea title <input name="title" maxlength="180" required value="${esc(title)}"></label>
+          <label for="save-idea-note">Idea note</label>
+          <textarea id="save-idea-note" name="note" maxlength="4500" rows="3">${esc(ideaNote)}</textarea>
+          <button>Save video idea</button>
+        </form></details>`) : ""}
+    ${defaultSample ? `<form id="analyze" class="unit">
+      ${samples.length>1?`<label>Collection to analyze <select name="sample">${samples.map(id=>
+        `<option value="${esc(id)}" ${id===defaultSample?"selected":""}>${esc(sampleLabel(id))}</option>`).join("")}</select></label>`:
+        `<input type="hidden" name="sample" value="${esc(defaultSample)}">`}
+      <label>Follow-up question on the saved sample
+      <textarea name="question" rows="2" maxlength="300" required></textarea></label>
+      <button ${data.running||!data.setup.anthropic?"disabled":""}>Ask follow-up</button>
+      ${notices.some(r=>r.state!=="started")||!reports.some(r=>r.sample_id===defaultSample)?
+        `<button id="read-sample" type="button" ${data.running||!data.setup.anthropic?"disabled":""}>${notices.some(r=>r.state!=="started")?"Retry report":"Read saved sample"}</button>`:""}
+      <small>Uses Anthropic API credits. No new Apify collection.</small></form>` : ""}
+  </section>`;
+}
+function wireStudy(study) {
+  const op = (id, operation) => {
+    const b = document.getElementById(id);
+    if (b) b.onclick = () => act(b,{op:operation,confirm:true,job_id:data.collection?.id});
+  };
+  op("resume","resume");
+  const picker = document.querySelector("#platform");
+  picker.onsubmit = event => {
+    event.preventDefault();
+    act(event.submitter,{op:"plan",confirm:true,platform:picker.elements.platform.value});
+  };
+  const quick = document.querySelector("#quick-plan");
+  if (quick) quick.onclick = () => act(quick,{op:"quick_plan",platform:picker.elements.platform.value});
+  if (study.plan) picker.elements.platform.onchange = () => {
+    estimate=null; quoteKey=null; quoteRequested=true;
+    act(null,{op:"platform",platform:picker.elements.platform.value,revision:study.plan_revision});
+  };
+  const refine = document.querySelector("#refine");
+  if (refine) refine.onsubmit = event => {
+    event.preventDefault();
+    act(event.submitter,{op:"refine_search",revision:study.plan_revision,focus:refine.elements.focus.value},async result=>{
+      if (result.changed) {
+        estimate=null; quoteKey=null; quoteProblem=""; quoteRequested=true;
+        await load();
+      } else {
+        speak("The searches are already up to date. Try a more specific name or angle.");
+      }
+    });
+  };
+  const newQuote = document.querySelector("#new-quote");
+  if (newQuote) newQuote.onclick = () => {
+    quoteKey=null; quoteRequested=true; load();
+  };
+  document.querySelector("#link").onsubmit = event => {
+    event.preventDefault(); act(event.submitter,{op:"link",idea_id:event.currentTarget.elements.idea.value || null});
+  };
+  const saveIdea = document.querySelector("#save-idea");
+  if (saveIdea) saveIdea.onsubmit = event => {
+    event.preventDefault();
+    act(event.submitter,{op:"save_idea",title:saveIdea.elements.title.value,note:saveIdea.elements.note.value},
+        async()=>{await load(); speak("Saved in Video Ideas.");});
+  };
+  const scope = document.querySelector("#scope");
+  const approve = document.querySelector("#approve");
+  const discardScope = document.querySelector("#discard-scope");
+  const originalScope = Object.fromEntries(new FormData(scope));
+  if (scopeDraft?.study === study.id && scopeDraft.revision === study.plan_revision) {
+    for (const [name,value] of Object.entries(scopeDraft.values)) scope.elements[name].value = value;
+    scope.closest("details").open = true;
+  } else {
+    scopeDraft = null;
+  }
+  const updateScopeGuard = () => {
+    const values = Object.fromEntries(new FormData(scope));
+    const dirty = Object.keys(originalScope).some(key=>originalScope[key]!==values[key]);
+    scopeDraft = dirty ? {study:study.id,revision:study.plan_revision,values} : null;
+    document.querySelector("#scope-warning").hidden = !dirty;
+    discardScope.hidden = !dirty;
+    if (approve) approve.hidden = dirty;
+    picker.elements.platform.disabled = dirty || data.running || ["approved","running"].includes(data.collection?.state);
+    if (refine) refine.querySelector("button").disabled = dirty;
+  };
+  updateScopeGuard();
+  scope.addEventListener("input", updateScopeGuard);
+  discardScope.onclick = () => {scope.reset(); updateScopeGuard();};
+  scope.onsubmit = event => {
+    event.preventDefault();
+    const el = event.currentTarget.elements, searches = {};
+    for (const platform of ["tiktok","instagram"]) {
+      const terms = lines(el[platform].value); if (terms.length) searches[platform] = terms;
+    }
+    act(event.submitter,{op:"save_plan",revision:study.plan_revision,plan:{
+      questions:lines(el.questions.value),searches,days:Number(el.days.value),posts_per_platform:Number(el.posts.value),
+      comment_posts_per_platform:Number(el.commentPosts.value),comments_per_post:Number(el.comments.value)
+    }},async()=>{
+      scopeDraft=null; estimate=null; quoteKey=null; quoteRequested=true;
+      await load();
+    });
+  };
+  if (approve) approve.onsubmit = event => {
+    event.preventDefault();
+    if (scopeDraft) return;
+    act(event.submitter,{op:"approve",confirm:true,quote_id:estimate.id,approved_usd:estimate.approved_usd},async()=>{estimate=null; await load();});
+  };
+  const analysis = document.querySelector("#analyze");
+  if (analysis) {
+    const analyze = (button, question) => act(button,{op:"analyze",confirm:true,sample_id:analysis.elements.sample.value,
+      request_id:crypto.randomUUID(),question});
+    analysis.onsubmit = event => {
+      event.preventDefault();
+      const question = analysis.elements.question.value.trim();
+      if (question) analyze(event.submitter, question);
+    };
+    const read = document.querySelector("#read-sample");
+    if (read) read.onclick = () => analyze(read,null);
+  }
+  const reconcile = document.querySelector("#reconcile");
+  if (reconcile) reconcile.onsubmit = event => {
+    event.preventDefault();
+    act(event.submitter,{op:"reconcile",job_id:data.collection.id,run_id:event.currentTarget.elements.run.value});
+  };
+}
+load();
+</script>
+</body>
+</html>

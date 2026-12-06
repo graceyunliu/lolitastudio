@@ -1,0 +1,7 @@
+# Prompts for `lgc.py gen changfengyao <key>`. The suffix is added to every prompt unless no_suffix: true.
+# suffix = the 画质 (image quality) block from source/changfengyao-casting-kit.md, Message 1 (2026-11-26).
+size: [1360, 768]
+suffix: >-
+  photoreal next-gen real-time game render; subsurface skin, hair strands in back-light, cloth weave and sheen, AO and contact shadows, clean sharp, highlights never blown; faces real with pores and asymmetry, never glamour-smoothed;
+  restrained low-saturation colour, 16:9 widescreen, no text, no watermark
+prompts: {}

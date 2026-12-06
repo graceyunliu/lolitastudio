@@ -1,0 +1,64 @@
+{
+ "shot": "S09",
+ "model": "seedance_dreamina",
+ "provider": "dreamina",
+ "model_id": "dreamina-default",
+ "pid": "706c0f1f-d672-491b-94e8-9ab4fc3371be|a793c413-c0dd-4051-8a61-18f4baa18440",
+ "state": "downloaded",
+ "type": "video",
+ "version": "",
+ "credits": 170.0,
+ "sent": [
+  {
+   "file": "S09_start_gpt1.png",
+   "label": "Start frame"
+  },
+  {
+   "file": "girl-turnaround-16x9.png",
+   "label": "girl, keep this person's face, hair and costume exactly"
+  },
+  {
+   "file": "man-full-body-turnaround-16x9.png",
+   "label": "man_full, keep this person's face, hair and costume exactly"
+  },
+  {
+   "file": "phoenix-turnaround-16x9.png",
+   "label": "phoenix, keep this creature's look exactly"
+  },
+  {
+   "file": "man-upper-body-turnaround-16x9.png",
+   "label": "man, keep this person's face, hair and costume exactly"
+  }
+ ],
+ "start": "S09_start_gpt1.png",
+ "end": null,
+ "prompt": "Crane-down shot, high angle to eye level, 35mm, deep focus, 10 seconds. 0 to 3 s: the camera starts above the crown of an enormous ancient tree at sunrise, passing through thin cloud while circling slowly around the crown; the phoenix circles once above it as a gold shape. 3 to 7 s: it descends slowly along the trunk, past the bare side and the golden-leaved side, gold leaves drifting down through shafts of low sunlight. 7 to 10 s: it settles on a medium wide of the two standing under the tree, he at frame left and she at frame right, mist at the roots, and holds still as the phoenix lifts away high above and she turns her head toward him. The sun rises at frame right. Cinematic look: anamorphic feel, gentle film grain, atmospheric haze between layers, soft highlight roll-off. Their outfits unchanged. Stylized cinematic Chinese mythological realism, believable Chinese characters with subtly idealized features, natural anatomy and restrained performances, practical-inspired ancient costumes, tactile silk, gauze, jade and bronze, monumental shanshui-inspired digital-matte environments, painterly atmospheric depth, selective detail, muted cinematic colors, controlled volumetric lighting, restrained bloom, graphic but physically grounded elemental effects, mythic yet believable, no glossy mobile-game aesthetic. Everyone stays on their own side of the frame and no one new enters, but people move naturally and fully: bodies, robes, hair and weather all in motion. The camera does only what is described. Sound effects: wind in leaves, a distant wingbeat. No background music, no score, no instruments: only the sounds of what is on screen.",
+ "duration": 10.0,
+ "res": "720p",
+ "seed": null,
+ "est_cost": 0.5667,
+ "sig": "|S09|seedance_dreamina|dreamina|S09_start_gpt1.png||10|720p|1|87275de8e9",
+ "submitted": "2026-11-28T19:40:28",
+ "request": {
+  "mode": "m2v",
+  "model": "seedance_2.0",
+  "display_name": "Dreamina Seedance 2.0",
+  "duration": 10.0,
+  "resolution": "720p",
+  "aspect_ratio": "from start frame",
+  "canvas": "https://dreamina.capcut.com/ai-tool/ai-canvas/a793c413-c0dd-4051-8a61-18f4baa18440",
+  "project_id": "a793c413-c0dd-4051-8a61-18f4baa18440",
+  "node_id": "node_2wjnfrq4n6",
+  "credits_quoted": 170,
+  "credit_ceiling": 400
+ },
+ "poll_state": "running",
+ "poll_error": null,
+ "last_progress": "2026-11-28T19:40:43",
+ "last_reply": "\n{\"schemaVersion\":\"2\",\"ok\":false,\"error\":{\"code\":40011,\"message\":\"No final result was observed within this wait period.\",\"operationRef\":\"706c0f1f-d672-491b-94e8-9ab4fc3371be\"},\"meta\":{\"requestId\":\"20261129004035255C30E1B0A80D42C99E\"}}\n",
+ "file": "S09_v1_seedance_dreamina.mp4",
+ "last_frame": "S09_v1_seedance_dreamina_last.png",
+ "finished": "2026-11-28T19:44:14",
+ "billed": true,
+ "est_before_bill": 0.5667
+}
