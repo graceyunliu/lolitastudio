@@ -8,6 +8,8 @@ origin: [shanhaijing, xianxia]
 
 From the 穷奇 / 邽山 sect chats (2026-11-09). For the xianxia × 山海经 world.
 
+**Means:** a contradictory ancient beast whose surviving texts make it both a man-eating embodiment of wickedness and an exiled border guardian that devours evil. In this universe it is a prisoner and weapon at once: honesty is dangerous around it, and every gift from it is an accusation.
+
 ## What the sources say
 
 - **《山海经·西山经》:** 邽山上有兽，"其状如牛，猬毛……音如嗥狗，是食人。" Ox-like, hedgehog quills, sounds like a howling dog, eats people.
@@ -17,11 +19,15 @@ From the 穷奇 / 邽山 sect chats (2026-11-09). For the xianxia × 山海经 w
 - **《后汉书·礼仪志》:** in the Han 大傩 exorcism, one of the beasts that devour evil (穷奇、腾根共蛊).
 - **《淮南子·墬形训》:** born of 广莫风, the north wind.
 
-## The bridge (xianxia look, 山海经 rules)
+## Story uses
 
 The sect sits on 邽山 as a border garrison. 穷奇 was exiled there to hold back demons: prisoner and weapon at once. Xianxia supplies the look and society (cultivation, sword flying, white robes, sea of clouds); 山海经 supplies creatures, places and rules. The 神异经 inversion is the story engine: on this mountain honesty is dangerous, and the beast's gifts are an accusation.
 
-## Visual card
+- A supposedly evil creature is the only thing holding a worse threat outside the border.
+- Its reaction tests a character's moral status, but according to an inverted rule: it rewards the wicked and punishes the honest.
+- Freeing it can be rescue, treason and catastrophe in the same action.
+
+## How to shoot
 
 > A huge tiger-bodied beast with folded dark feathered wings, a ridge of long hedgehog-like quills along its spine and shoulders, smoke-grey fur with an iron sheen, pale eyes, heavy bronze chains on its forelegs.
 > 虎身、双翼、背生猬毛般的长刺、烟灰色毛、铁色光泽、前肢锁青铜链
@@ -40,3 +46,7 @@ The sect sits on 邽山 as a border garrison. 穷奇 was exiled there to hold ba
 ## English end-card line
 
 *In the old texts, Qiongqi brings gifts only to the wicked.*
+
+## Seen in
+
+- 穷奇 / 邽山 sect development chats (Nov 9, 2026): Grace chose the xianxia × 山海经 bridge, the beast as both prisoner and border weapon, and the moral inversion as the story engine.

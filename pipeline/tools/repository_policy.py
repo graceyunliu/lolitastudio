@@ -6,6 +6,7 @@ import argparse
 import ast
 import os
 import pathlib
+import re
 import sys
 from dataclasses import dataclass
 
@@ -113,6 +114,7 @@ def concept_cards(root: pathlib.Path, policy: dict) -> list[Finding]:
     directory = root / str(cfg.get("directory") or "kb/story/concepts")
     required = list(cfg.get("required_fields") or [])
     expected_kind = cfg.get("kind")
+    required_sections = list(cfg.get("required_sections") or [])
     findings, seen = [], {}
     for path in sorted(directory.glob("*.md")) if directory.is_dir() else []:
         if path.name == "README.md":
@@ -136,6 +138,12 @@ def concept_cards(root: pathlib.Path, policy: dict) -> list[Finding]:
             findings.append(Finding("concept.kind", rel, f"kind must be {expected_kind!r}", f"set kind: {expected_kind}"))
         if meta.get("origin") and not isinstance(meta.get("origin"), list):
             findings.append(Finding("concept.origin_shape", rel, "origin must be a YAML list", "write origin as a list of reusable tags"))
+        text = path.read_text(encoding="utf-8")
+        missing_sections = [name for name in required_sections if not re.search(
+            rf"(?im)^(?:#{{1,6}}\s+|\*\*){re.escape(str(name))}(?:\s*\*\*\s*:|\*\*|\s*:|\s*$)", text)]
+        if missing_sections:
+            findings.append(Finding("concept.required_sections", rel, "missing sections: " + ", ".join(missing_sections),
+                                    "add the agreed human-readable sections; do not invent evidence to fill them"))
     return findings
 
 

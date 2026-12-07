@@ -22,6 +22,7 @@ concept_cards:
   directory: kb/story/concepts
   required_fields: [id, kind, origin]
   kind: story_concept
+  required_sections: [Means, Story uses, How to shoot, Seen in]
 
 report_only:
   secret_access:

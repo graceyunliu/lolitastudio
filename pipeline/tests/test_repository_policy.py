@@ -33,7 +33,8 @@ def fixture():
         "lifecycle": {"registry": "pipeline/rules/knowledge-lifecycle.yaml", "pilot_count": 1,
                       "statuses": ["candidate", "library", "core", "retired"],
                       "enforcement_kinds": ["check", "judgment"], "check_refs": {"fixture.check": "pipeline/bin/example.py"}},
-        "concept_cards": {"directory": "kb/story/concepts", "required_fields": ["id", "kind", "origin"], "kind": "story_concept"},
+        "concept_cards": {"directory": "kb/story/concepts", "required_fields": ["id", "kind", "origin"], "kind": "story_concept",
+                          "required_sections": ["Means", "Story uses", "How to shoot", "Seen in"]},
         "report_only": {"secret_access": {"roots": ["pipeline/bin"]}, "durable_writes": {"roots": ["pipeline/bin"]}},
         "boundaries": {"config_module": "pipeline/bin/studio_config.py", "write_inventory": "pipeline/rules/write-boundaries.yaml"},
     })
@@ -46,7 +47,7 @@ def fixture():
     write(root, "pipeline/rules/write-boundaries.yaml", {"legacy_direct_writes": {}})
     write(root, "pipeline/bin/studio_config.py", "import os\ndef get(k): return os.environ.get(k)\n")
     write(root, "kb/core.md", "core")
-    write(root, "kb/story/concepts/oath.md", "---\nid: oath\nkind: story_concept\norigin: [myth]\n---\n# Oath\n")
+    write(root, "kb/story/concepts/oath.md", "---\nid: oath\nkind: story_concept\norigin: [myth]\n---\n# Oath\n\n**Means:** A vow.\n\n**Story uses**\n- Binding.\n\n**How to shoot**\n- Hold.\n\n**Seen in**\n- Fixture.\n")
     return root
 
 
@@ -77,6 +78,10 @@ def main():
         found = codes(root)
         assert "concept.unique_id" in found and "concept.filename_id" in found
         os.unlink(root / "kb/story/concepts/second.md")
+
+        write(root, "kb/story/concepts/oath.md", "---\nid: oath\nkind: story_concept\norigin: [myth]\n---\n# Oath\n")
+        assert "concept.required_sections" in codes(root)
+        write(root, "kb/story/concepts/oath.md", "---\nid: oath\nkind: story_concept\norigin: [myth]\n---\n# Oath\n\n**Means:** A vow.\n\n**Story uses**\n- Binding.\n\n**How to shoot**\n- Hold.\n\n**Seen in**\n- Fixture.\n")
 
         lifecycle = yaml.safe_load((root / "pipeline/rules/knowledge-lifecycle.yaml").read_text())
         lifecycle["records"][0]["status"] = "core"

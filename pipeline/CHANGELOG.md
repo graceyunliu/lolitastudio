@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 AGE-390, concept-card contract (Codex, pipeline chat)
+- Completed the agreed card structure across the existing concept library. The older 穷奇 lore card now explicitly separates meaning, story uses, shooting guidance and source evidence without discarding its researched lore.
+- Repository policy now blocks concept cards missing any of those four human-readable sections, in addition to the existing metadata, ID and origin checks.
+
 ## 2026-12-07 AGE-389 Slice 7, attributable taste feedback (Codex, pipeline chat)
 - Studio now records the KB sources chosen with a story direction and whether they survive approval of the script, visual bibles, shot plan, and release. Loading or searching a source does not count.
 - The Story workflow shows a compact, collapsed Creative memory summary. The end-of-project learning task receives the actual decision ledger and cross-project counts instead of reconstructing evidence from memory.
