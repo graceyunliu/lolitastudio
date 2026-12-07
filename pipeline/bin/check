@@ -26,7 +26,7 @@ TESTS = PIPE / "tests"
 
 # Registration is intentional. Discovery below fails if a new suite is not added.
 EXPECTED = {
-    "test_knowledge_feedback.py", "test_ux_budget.py", "test_ux_ratchet.py", "test_take_import.py", "test_cold_read.py", "test_interrupted_tasks.py", "test_task_timeout.py", "test_next_order.py", "test_nocodes.py", "test_audience.py", "test_auto_edit_fixes.py", "test_auto_export_check.py", "test_autofix.py",
+    "test_ui_syntax.py", "test_knowledge_feedback.py", "test_ux_budget.py", "test_ux_ratchet.py", "test_take_import.py", "test_cold_read.py", "test_interrupted_tasks.py", "test_task_timeout.py", "test_next_order.py", "test_nocodes.py", "test_audience.py", "test_auto_edit_fixes.py", "test_auto_export_check.py", "test_autofix.py",
     "test_backlog_integrity.py", "test_capability_tasks.py", "test_chain_end.py", "test_check_runner.py",
     "test_clip_sound_with_song.py", "test_demand_research.py", "test_demand_tiktok.py", "test_demand_workspace.py",
     "test_drawer_fix.py", "test_drawer_steps.py", "test_dreamina.py", "test_edit_engine.py",
@@ -43,7 +43,7 @@ UI = {"test_ux_budget.py", "test_drawer_steps.py", "test_shelves.py", "test_slic
 # The fast lane covers the shared task boundary, safety gates, core production
 # transformations and UI contracts without the expensive media-heavy suites.
 FAST = {
-    "test_ux_ratchet.py", "test_take_import.py", "test_cold_read.py", "test_interrupted_tasks.py", "test_task_timeout.py", "test_next_order.py", "test_nocodes.py", "test_backlog_integrity.py", "test_capability_tasks.py", "test_check_runner.py", "test_demand_research.py",
+    "test_ui_syntax.py", "test_ux_ratchet.py", "test_take_import.py", "test_cold_read.py", "test_interrupted_tasks.py", "test_task_timeout.py", "test_next_order.py", "test_nocodes.py", "test_backlog_integrity.py", "test_capability_tasks.py", "test_check_runner.py", "test_demand_research.py",
     "test_edit_plan.py", "test_history.py", "test_knowledge_feedback.py", "test_knowledge_gate.py", "test_knowledge_retrieval.py", "test_preproduction_capabilities.py",
     "test_prompt_context.py", "test_repository_policy.py", "test_reference_study.py", "test_learning_lifecycle.py", "test_room_apply.py", "test_studio_boundaries.py", "test_studio_learning_fight.py", "test_truth.py",
 }

@@ -3380,7 +3380,7 @@ async function pollJobs(){
   b.textContent=(J.running||J.stuck||J.unconfirmed)?[J.running?`⟳ ${J.running} generating`:"",J.stuck?`${J.stuck} stuck`:"",J.unconfirmed?`${J.unconfirmed} to verify`:""].filter(Boolean).join(" · "):O.length?(O.some(o=>o.running)?"⟳ ":"")+[O.reduce((a,o)=>a+(o.running||0),0)?`${O.reduce((a,o)=>a+(o.running||0),0)} generating`:"",O.reduce((a,o)=>a+(o.stuck||0),0)?`${O.reduce((a,o)=>a+(o.stuck||0),0)} stuck`:""].filter(Boolean).join(", ")+" elsewhere":"";
   b.title=O.length?O.map(oTxt).join("; "):"";   // AGE-405: short chip, the project names in the tooltip
   const jo=$("#jothers"); jo.hidden=!O.length; jo.textContent=O.length?"Other projects: "+O.map(oTxt).join("; ")+". Open the project from Projects to check them or mark them as failed.":"";
-  const capRows=(J.capability_tasks||[]).map(t=>({shot:(t.owner||t.scope?.group||"").replaceAll("_"," "),task:t.id,what:CAPLABEL[t.capability]||(t.capability||"Studio task").replaceAll("_"," "),cost:"free (your plan)",state:t.status,when:fmtT(t.updated_at),msg:t.status==="failed"?(t.detail||""):""}));
+  const capRows=(J.capability_tasks||[]).map(t=>({shot:ownerName(t.owner||t.scope?.group||""),task:t.id,what:CAPLABEL[t.capability]||(t.capability||"Studio task").replaceAll("_"," "),cost:"free (your plan)",state:t.status,when:fmtT(t.updated_at),msg:t.status==="failed"?(t.detail||""):""}));
   const operationRows=[...J.tasks.map(t=>({shot:t.shot,what:t.what,cost:t.kind==="stillscheck"?(t.spent?`free check + $${(+t.spent).toFixed(2)} auto-fix (Atlas)`:"free (your plan)"):t.est?`$${t.est.toFixed(2)}`:"",state:t.state,when:fmtT(t.started),msg:t.state==="failed"||t.kind==="stillscheck"?t.msg:""})),
               ...J.jobs.map(j=>({shot:j.shot,pid:j.pid,canvas:j.canvas,provider:j.provider,what:j.type==="still"?`still · ${j.model} on ${j.provider}${j.file?" → "+j.file:""}`:`clip · ${j.model} on ${j.provider} · ${j.duration}s${j.type==="test"?" · test":""}${j.file?" → "+j.file:""}`,cost:j.cost_usd!=null?`$${(+j.cost_usd).toFixed(3)}`:j.est_cost!=null?`$${(+j.est_cost).toFixed(2)}`:"",state:j.state,when:fmtT(j.finished||j.submitted||j.submit_started),msg:j.error||(j.state==="submitted"&&j.poll_error?"couldn't check: "+j.poll_error:"")}))];
   const rowHtml=r=>`<div class="jrow"><b>${esc(r.shot)}</b><span>${esc(r.what)}${r.msg?`<br><span class="meta" style="color:var(--accent)">${esc(r.msg.slice(-240))}</span>`:""}${r.state==="needs_approval"?`<br><button class="btn small primary" data-capapply="${esc(r.task)}">Review</button>`:""}${["stuck","submission_unknown"].includes(r.state)?stuckActs(r):""}</span><span class="st st-${esc(r.state)}">${esc({prepared:"queued",needs_approval:"ready to review",approved:"approved",revision_required:"changes requested",submitted:"generating",running:"working",downloaded:"downloaded",done:"done",failed:"failed",stuck:"stuck",submitting:"sending",submission_unknown:"check provider"}[r.state]||r.state.replaceAll("_"," "))}</span><span>${esc(r.cost)}</span><span class="meta">${esc(r.when)}</span></div>`;
@@ -3450,13 +3450,15 @@ function artifactReview(cap,a){
   if(a.prompt)return `<h4>Prompt</h4><div class="review-body">${md(a.prompt)}</div>${a.viewer_feeling?`<h4>Intended viewer feeling</h4><p>${esc(a.viewer_feeling)}</p>`:""}${a.non_negotiables?.length?`<h4>Non-negotiables</h4>${reviewList(a.non_negotiables)}`:""}`;
   return reviewObject(a);
 }
+// A capability can have one owner or several (plan_shots: cinematographer and script supervisor). Dec 7: a list here broke Review.
+function ownerName(o){return (Array.isArray(o)?o:[o]).filter(Boolean).map(x=>String(x).replaceAll("_"," ")).join(" + ")}
 async function reviewCapability(taskId){
   const r=await api("/api/capability/task?task="+encodeURIComponent(taskId));if(!r.task||!r.artifact){toast(r.msg||"The staged result could not be opened.");return}
   const a=r.artifact,t=r.task,box=$("#mbox");
   const cap=t.capability||"task",label=CAPLABEL[cap]||cap.replaceAll("_"," "),target=CAPTARGET[cap]||"the project";
   const choosing=cap==="develop_source"&&a.directions?.length;
   box.classList.add("wide","capreview");
-  const owner=(t.owner||"the assigned seat").replaceAll("_"," "),questions=a.open_questions?.length||0,risks=a.open_risks?.length||0;
+  const owner=ownerName(t.owner)||"the assigned teammate",questions=a.open_questions?.length||0,risks=a.open_risks?.length||0;
   box.innerHTML=`<header class="review-head"><div><h3>Review ${esc(label)}</h3><p class="meta" style="margin:3px 0 0">Prepared by ${esc(owner)}${t.scope?.group?` for ${esc(t.scope.group)}`:""}</p></div><span class="review-state">Ready for review</span></header>
     <div class="review-layout"><div class="review-document">${artifactReview(cap,a)}
       ${a.reasoning?`<details><summary class="meta" style="cursor:pointer">Reasoning</summary><div class="review-body">${md(a.reasoning)}</div></details>`:""}
