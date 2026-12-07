@@ -4,7 +4,7 @@
 # Skips when no code, rules, tests or templates are staged (docs-only commits stay fast).
 # Emergency only: `git commit --no-verify` skips it; say why in the commit message.
 root=$(git rev-parse --show-toplevel) || exit 1
-if ! git diff --cached --name-only | grep -qE '^pipeline/(bin|rules|tests|templates|tools|team)/'; then
+if ! git diff --cached --name-only | grep -qE '^pipeline/(bin|rules|tests|templates|tools|team)/|^pipeline/docs/HISTORY.md|^pipeline/CHANGELOG.md'; then
   exit 0
 fi
 py=python3
