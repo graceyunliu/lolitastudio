@@ -6,6 +6,10 @@ The full history, one row per change with the reason and the backup folder, is i
 
 composition.md: shape relationships from 耿嘉辉's game-art post (general). architecture.md: overlap note on the place list. No code changed. Backup: _to_delete/composition-relations-2026-12-07/.
 
+## 2026-12-07 13:39 (send mode in brief)
+
+The engineer knows the start still is the first frame.
+
 ## 2026-12-07 13:37 (still reject)
 
 Reject a still with a reason typed under it.
