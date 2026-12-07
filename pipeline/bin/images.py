@@ -827,3 +827,52 @@ def cmd_frames(d, p, P, shots, media, shot_id, which, n, env, budget_left, takes
             print(f"cost ${item['cost']:.4f} ({'from OpenAI usage' if item['cost_src'] == 'usage' else 'estimated, no usage in the answer'}; "
                   f"{_tok_text(item.get('usage'))})")
         print(out)
+
+
+# ---------- character references from the bibles (Dec 7, 罗真与杨也) ----------
+def charref_prompt(char_id, entry, aspect="16:9"):
+    """A reference image for one bible character: the face and look every still must keep. Text only (no references)."""
+    import yaml as _y
+    import masterroles
+    creature = masterroles.is_creature({"id": char_id, "kind": "character"})
+    body = _y.safe_dump(entry, allow_unicode=True, sort_keys=False) if not isinstance(entry, str) else entry
+    if creature:
+        head = (f"Reference sheet for the animal {char_id}: the same animal shown twice side by side, a full side view and a "
+                "three-quarter front view, sitting, plain light grey studio background, soft even light, photoreal.")
+    else:
+        head = (f"Character reference for {char_id}: the same person shown twice side by side, a head-and-shoulders portrait "
+                "facing camera and a full-length standing view, neutral expression, plain light grey studio background, soft "
+                "even light, photoreal film still, East Asian contemporary adult.")
+    return (head + " Follow this character bible exactly (face anchors first; where it lists looks for different scenes, "
+            "use the look for the most scenes):\n" + body[:3500] + f"\nFraming {framing_words(aspect)}. No text, no labels, no captions.")
+
+
+def cmd_charref(d, p, media, char_id, entry, env, budget_left, takes_csv, n=1, model=None):
+    """Make n reference candidates for one character into masters/ -> [paths]. Logged like any still (takes.csv row
+    'ref:<id>'), so the spend counts against the budget."""
+    sm, src = resolve_still_model(p, env, model)
+    spec = still_models()[sm]
+    if spec.get("provider") == "openai" and not openai_key(env):
+        raise SystemExit(OPENAI_KEY_MSG)
+    if spec.get("provider") == "atlas":
+        raise SystemExit("character references need a text-to-image still model (Atlas Flare needs a reference image)")
+    aspect = active_aspect(d, p)
+    prompt = charref_prompt(char_id, entry, aspect)
+    size = still_size(spec, aspect)
+    each, _ = estimate_still(spec, size, 0, prompt)
+    if budget_left is not None and each * n > budget_left:
+        raise SystemExit(f"REFUSED: {n} image(s) est ${each * n:.3f}, only ${budget_left:.2f} left")
+    out_dir = os.path.join(d, "masters")
+    os.makedirs(out_dir, exist_ok=True)
+    made = make_stills(sm, spec, env, prompt, [], size, n, each)
+    outs = []
+    for item in made:
+        k = 1
+        while os.path.exists(os.path.join(out_dir, f"{char_id}_ref_c{k}.png")):
+            k += 1
+        out = os.path.join(out_dir, f"{char_id}_ref_c{k}.png")
+        save_still(item, out)
+        log_still(d, takes_csv, f"ref:{char_id}", sm, spec, size, item, out, p.get("_version"), each, {"prompt": prompt, "refs": []})
+        print(out)
+        outs.append(out)
+    return outs

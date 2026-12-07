@@ -561,6 +561,7 @@ def state(pid):
         style=pr.get("style"), style_stages=pr.get("style_stages"),
         song={"lines": song.get("lines") or [], "beat_grid": song.get("beat_grid")} if song else None,
         masters=[{**m, "path": _abs(d, p, media, m.get("file"))} for m in p.get("masters") or []],
+        refs_need=lgc.refs_needed(p, shots, d),
         shots=out_shots, beats=beats, beat_frames=1, cut_fill=1, room=1, cut=cut, cut_look=cut_look, final_cut=final_cut, edited=edited_cuts(d, p),
         gate_notes={g: _gate_note(d, g) for g in lgc.PHASES}, release_platforms=lgc.release_platforms(p),
         release_package=os.path.isfile(os.path.join(d, "release", "release-package.yaml")), release_record=p.get("release") if isinstance(p.get("release"), dict) else {},
@@ -2686,6 +2687,48 @@ def _ref_set_aside(d, rel):
     shutil.move(src, os.path.join(gone, f"{stamp}-{os.path.basename(src)}"))
 
 
+def charrefs(pid, b):
+    """Character references from the bibles (Dec 7, 罗真与杨也: 13 stills made without any reference came back with the
+    wrong person, gender or side; the stills check failed most of them). run false: who needs one and the cost. run
+    true: one candidate per character, filed as an unapproved master; Grace approves it on the References tab."""
+    import images as I
+    d, p, shots, edit, takes, media = lgc.load(pid)
+    need = lgc.refs_needed(p, shots, d)
+    env = lgc.env()
+    try:
+        sm, _ = I.resolve_still_model(p, env)
+        spec = I.still_models()[sm]
+        each = I.estimate_still(spec, I.still_size(spec, I.active_aspect(d, p)), 0, "x" * 3000)[0]
+    except SystemExit as e:
+        return {"ok": False, "msg": str(e), "need": need}
+    if not b.get("run"):
+        return {"ok": True, "need": need, "each": round(each, 3), "total": round(each * len(need), 2), "model": spec.get("label") or sm}
+    picked = [c for c in (b.get("chars") or need) if c in need]
+    if not picked:
+        return {"ok": False, "msg": "Every character already has an approved reference."}
+    left = _left(d, p, takes)
+    if left is not None and each * len(picked) > left:
+        return {"ok": False, "msg": f"Nothing was sent: about ${each * len(picked):.2f} needed, ${left:.2f} left in the budget."}
+
+    def go_one(cid):
+        def go():
+            code, out = _cli(["charref", pid, cid], 900)
+            made = [l.strip() for l in out.splitlines() if l.strip().endswith(".png") and os.path.exists(l.strip())]
+            if made:
+                with LOCK:
+                    p2 = lgc.yload(os.path.join(d, "project.yaml")) or {}
+                    ms = [m for m in (p2.get("masters") or []) if isinstance(m, dict) and str(m.get("id")) != cid]
+                    import masterroles
+                    kind = "creature" if masterroles.is_creature({"id": cid, "kind": "character"}) else "character"
+                    ms.append({"id": cid, "kind": kind, "file": os.path.relpath(made[-1], d), "approved": False})
+                    _masters_write(d, ms)
+            return bool(made), out[-400:]
+        return go
+    for cid in picked:
+        _task(pid, f"ref:{cid}", "frames", f"reference for {cid}", each, go_one(cid))
+    return {"ok": True, "msg": f"Making {len(picked)} reference{'s' if len(picked) > 1 else ''} ({', '.join(picked)}), about ${each * len(picked):.2f}. They appear here in about a minute; approve each one."}
+
+
 def edit_ref(pid, b):
     d = os.path.join(lgc.PROJ, pid)
     p = lgc.yload(os.path.join(d, "project.yaml")) or {}
@@ -4157,6 +4200,8 @@ class H(BaseHTTPRequestHandler):
                     return result.get("status") == "needs_approval", result.get("detail") or result.get("status")
                 task = _task(self.pid, "reference", "capability", f"study reference {os.path.basename(video)}", 0, go_reference_study)
                 return self._send(200, {"ok": True, "task": task["id"], "msg": "Studio is studying the reference. The result will wait for review in Jobs."})
+            if u.path == "/api/charrefs":
+                return self._send(200, charrefs(self.pid, json.loads(raw or b"{}")))
             if u.path == "/api/refedit":
                 return self._send(200, edit_ref(self.pid, json.loads(raw or b"{}")))
             if u.path == "/api/storyidea":

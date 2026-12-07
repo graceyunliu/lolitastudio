@@ -98,6 +98,22 @@ def main():
     assert "drawtext" in edit_engine.caption_filter("五年后", 1920, 1080, 0.3, 2.5)
     assert "caption" in runner.PLAN_INSTRUCTION
 
+    # character references: who needs one, and stills made before an approved reference are remade
+    import time
+    write(os.path.join(root, "bibles", "characters.yaml"), {"characters": {"luo": {"face": "almond eyes"}, "cat": {"coat": "black and white"}}})
+    pp = {"masters": []}
+    assert lgc.refs_needed(pp, [good, EMPTY], root) == ["luo"]
+    old = os.path.join(root, "S02_start_c1.png"); open(old, "wb").write(b"x")
+    time.sleep(0.05)
+    os.makedirs(os.path.join(root, "masters"), exist_ok=True)
+    open(os.path.join(root, "masters", "luo_ref_c1.png"), "wb").write(b"x")
+    pp = {"masters": [{"id": "luo", "file": "masters/luo_ref_c1.png", "approved": True}]}
+    assert lgc.refs_needed(pp, [good], root) == [] and lgc._before_refs(pp, root, good, [old])
+    import images
+    assert "almond eyes" in images.charref_prompt("luo", {"face": "almond eyes"}) and "animal" in images.charref_prompt("奶牛猫", {})
+    ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
+    assert "/api/charrefs" in ui
+
     # approved steps can be redone from the Story tab
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
     assert "data-capredo" in ui and 's.make!=="edit"' in ui and "Studio's plan check" in ui

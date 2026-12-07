@@ -1068,6 +1068,7 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
             if g.get("start") != "chain":
                 anchors[anchor_id(g)] = g["id"]
         fix, make_start, make_end, review_, clips_make, clips_review, gen = [], [], [], [], [], [], []
+        need_refs = [] if t2v else refs_needed(p, shots, d)    # stills without the people's references miss them (Dec 7)
         end_src = {}                               # chained shot -> the shot whose end still its end still is made from
         need_check, chain_ready, rej = [], [], rejected_names(d)   # stills no stills check covers yet (Claude first); chained starts whose clip is kept
         need_prompt = []                  # ready for a clip, but no video prompt written yet: the Seedance engineer goes first
@@ -1106,6 +1107,8 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
                 pk = next((x for x in shots if x.get("id") == chain), {})
                 if pk.get("keeper_clip"):
                     chain_ready.append(sid)
+            elif not t2v and not approved and starts and _before_refs(p, d, s, starts):
+                make_start.append(sid)                 # every still predates the people's approved references: remake
             elif not t2v and not approved:
                 v = V.get(sid)
                 newer = [f for f in starts if v and newer_than_check(v, f)]
@@ -1134,6 +1137,9 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
                     clips_review.append(sid)
                 elif not clips:
                     (clips_make if has_motion_prompt(s) else need_prompt).append(sid)
+        if need_refs:
+            add("You", "refs", [], lambda _: f"make and approve character references for {', '.join(need_refs)} (References tab); stills use them", "stills")
+            fix, make_start, make_end = [], [], []
         if fix:
             vs = sorted({v for _, v in fix})
             add("ChatGPT", "stills_fix", [i for i, _ in fix], lambda x: f"fix {_ids(x)} (stills check {'/'.join(vs)})", "stills")
@@ -2058,6 +2064,57 @@ def cmd_ingest(a):
                        by_name=True if getattr(a, "by_name", False) else None)
 
 
+def bible_characters(d):
+    """Characters in bibles/characters.yaml -> {id: entry} (a mapping or a list of entries with id/name)."""
+    f = os.path.join(d, "bibles", "characters.yaml")
+    try:
+        ch = (yload(f) or {}).get("characters") if os.path.exists(f) else None
+    except Exception:
+        ch = None
+    if isinstance(ch, dict):
+        return {str(k): v for k, v in ch.items()}
+    if isinstance(ch, list):
+        return {str(x.get("id") or x.get("name")): x for x in ch if isinstance(x, dict) and (x.get("id") or x.get("name"))}
+    return {}
+
+
+def _before_refs(p, d, s, files):
+    """True when a shot shows people with approved references and every one of its stills is older than the newest of
+    those references (made while Studio was guessing their faces)."""
+    who = set((s.get("emotion") or {}) if isinstance(s.get("emotion"), dict) else []) | set((s.get("blocking") or {}) if isinstance(s.get("blocking"), dict) else [])
+    ts = []
+    for m in p.get("masters") or []:
+        if isinstance(m, dict) and m.get("approved") and str(m.get("id")) in who and m.get("file"):
+            f = m["file"] if os.path.isabs(m["file"]) else os.path.join(d, m["file"])
+            if os.path.exists(f):
+                ts.append(os.path.getmtime(f))
+    return bool(ts) and all(os.path.getmtime(f) < max(ts) for f in files if os.path.exists(f))
+
+
+def refs_needed(p, shots, d):
+    """Bible characters who appear in a live shot (emotion or blocking) and have no approved reference image."""
+    ms = {str(m.get("id")): m for m in (p.get("masters") or []) if isinstance(m, dict)}
+    seen = []
+    for s in shots:
+        if s.get("status") == "cut" or edit_made(s):
+            continue
+        for k in list((s.get("emotion") or {}) if isinstance(s.get("emotion"), dict) else []) + list((s.get("blocking") or {}) if isinstance(s.get("blocking"), dict) else []):
+            if k not in seen:
+                seen.append(k)
+    chars = bible_characters(d)
+    return [c for c in chars if c in seen and not (ms.get(c) or {}).get("approved")]
+
+
+def cmd_charref(a):
+    d, p, shots, edit, takes, media = load(a.id)
+    cap = p.get("project", {}).get("budget_cap_usd")
+    left = (float(cap) - spend(takes)) if cap is not None else None
+    entry = bible_characters(d).get(a.char)
+    if entry is None:
+        sys.exit(f"no character {a.char} in bibles/characters.yaml")
+    _imgs().cmd_charref(d, p, media, a.char, entry, env(), left, os.path.join(d, "takes.csv"), n=a.n)
+
+
 def cmd_frames(a):
     d, p, shots, edit, takes, media = load(a.id)
     cap = p.get("project", {}).get("budget_cap_usd")
@@ -2250,6 +2307,8 @@ def main():
     fr.add_argument("--fix-ref", action="append", default=[], help="with --fix: a reference image attached after the one to edit (repeat)")
     fr.add_argument("--model", help="still model: openai_flare, openai_sunburst or atlas_flare (rules/models.yaml images)")
     fr.add_argument("--dry-run", action="store_true"); fr.set_defaults(f=cmd_frames)
+    cr = sp.add_parser("charref"); cr.add_argument("id"); cr.add_argument("char"); cr.add_argument("--n", type=int, default=1)
+    cr.set_defaults(f=cmd_charref)
     gr = sp.add_parser("group"); gr.add_argument("id"); gr.add_argument("group", nargs="?"); gr.add_argument("--model", choices=["wan3", "kling4", "seedance2", "seedance25", "seedance_dreamina", "eigen_h3", "eigen_h3_pro"])
     gr.add_argument("--provider", choices=["atlas", "fal", "eigen", "dreamina"]); gr.add_argument("--duration", type=int); gr.add_argument("--dry-run", action="store_true")
     gr.add_argument("--again", action="store_true"); gr.add_argument("--force", action="store_true"); gr.add_argument("--show", action="store_true"); gr.set_defaults(f=cmd_group)
