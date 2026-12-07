@@ -2,6 +2,14 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 06:10 (kb, creative chat)
+
+Slow motion rule changed (Grace): never on the contact, long on the consequence. fight-rhythm.md rule 4 and R28; wuxia lean wording. No code changed. Backup: _to_delete/slowmo-rule-2026-12-07/.
+
+## 2026-12-07 06:01 (NEXT bar)
+
+NEXT opens the tab for its step; no paid fixes offered on stills about to be remade; References card names what waits for approval.
+
 ## 2026-12-07 05:50 (character references)
 
 Studio makes character references from the bibles (References tab, cost first), NEXT asks for them before stills, and stills made before an approved reference are remade.

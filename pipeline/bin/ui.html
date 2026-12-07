@@ -983,9 +983,12 @@ function renderHeader(){
   $("#next").innerHTML=NL.length?nlRow(NL[0]):`<span class="meta">nothing waiting</span>`;
   $("#next").title=NL.map(x=>plainMsg(x.text)).join("\n");
   $$("#next [data-nq]").forEach(el=>el.onclick=openQs);
+  // Dec 7: the NEXT line takes you to where the step is done
+  {const go={refs:"refs",stills_make:"shots",stills_review:"shots",stills_fix:"shots",clips_make:"beats",clips_review:"beats",video_prompts:"beats",edit:"cut",plan_review:"cut",source:"story",structure:"story",source_brief:"story",shotlist:"story",blocking:"story"}[(NL[0]||{}).kind];
+   const ln=$("#next .ln");if(ln&&go&&!ln.dataset.nq){ln.style.cursor="pointer";ln.title=`Open the ${go==="refs"?"References":go[0].toUpperCase()+go.slice(1)} tab`;ln.onclick=()=>tab(go)}}
   {const hc=$("#hcheck"), due=NL.some(x=>x.kind==="stills_check");   // Claude's stills check is due: the button to run it
     const afp=(S.shots||[]).some(x=>x.autofix&&x.autofix.state==="paused");   // a paused auto-fix waits for "approve more?" in the same window
-    hc.hidden=!due&&!afp&&!S.stills_check_running; hc.disabled=!!S.stills_check_running; hc.textContent=S.stills_check_running?"Stills check running…":"Run stills check";
+    hc.hidden=(!due&&!afp&&!S.stills_check_running)||(NL[0]&&NL[0].kind==="refs");   // no paid fixes on stills that get remade with references hc.disabled=!!S.stills_check_running; hc.textContent=S.stills_check_running?"Stills check running…":"Run stills check";
     hc.onclick=e=>{e.stopPropagation();checkDialog()}}
   const nm=$("#nextMore"); nm.hidden=NL.length<2; nm.textContent=`+${Math.max(0,NL.length-1)} more`;
   nm.onclick=e=>{e.stopPropagation();if(popIsOn(nm))return closePop();
@@ -1598,10 +1601,11 @@ function refQueue(files){for(const f of files){if(!/^image\/(png|jpeg|webp)$/.te
   rd.addEventListener("drop",e=>refQueue(e.dataTransfer.files))})();
 function renderRefs(){
   // Character references from the bibles (Dec 7): one button, the cost shown before anything is sent.
-  const need=S.refs_need||[];let cr=$("#charrefs");if(!cr){cr=document.createElement("div");cr.id="charrefs";$("#refs").before(cr)}
+  const need=S.refs_need||[],waiting=need.filter(c=>(S.masters||[]).some(m=>m.id===c&&m.path&&!m.approved));let cr=$("#charrefs");if(!cr){cr=document.createElement("div");cr.id="charrefs";$("#refs").before(cr)}
   cr.innerHTML=need.length?`<div class="panel" style="margin-bottom:12px"><h3 style="margin:0 0 4px">Character references</h3>
     <p class="meta" style="margin:0 0 8px">${esc(need.join(", "))} ${need.length>1?"have":"has"} no approved reference, so stills guess their faces. Studio makes one from the character bible; you approve it.</p>
-    <button class="btn primary" id="crgo">Make ${need.length} reference${need.length>1?"s":""}</button> <span class="meta" id="crcost"></span></div>`:"";
+    ${waiting.length?`<p style="margin:0 0 8px"><b>Approve ${esc(waiting.join(" and "))} below</b> if the face matches the bible, or make new ones.</p>`:""}
+    <button class="btn ${waiting.length?"ghost":"primary"}" id="crgo">${waiting.length?"Make new ones":`Make ${need.length} reference${need.length>1?"s":""}`}</button> <span class="meta" id="crcost"></span></div>`:"";
   const cg=$("#crgo");if(cg)cg.onclick=async()=>{if(!cg.dataset.ok){const r=await api("/api/charrefs",{});if(!r.ok){toast(r.msg);return}
       cg.dataset.ok="1";cg.textContent=`Confirm: about $${r.total.toFixed(2)} with ${r.model}`;$("#crcost").textContent=`$${r.each.toFixed(2)} each`;return}
     cg.disabled=true;cg.textContent="Sending…";const r=await api("/api/charrefs",{run:true});toast(r.msg);pollJobs();setTimeout(load,1500)};
