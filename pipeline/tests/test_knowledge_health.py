@@ -41,6 +41,7 @@ def main():
                 json.dumps({"event": "survived", "sources": ["kb/story/used.md"]}),
             ]) + "\n")
         report = health.build(root)
+        assert report["period_days"] == 7
         assert report["summary"] == {"library_files": 3, "used_files": 1, "unused_files": 2}
         assert report["duplicates"] == [["kb/craft/unused.md", "kb/shenmei/duplicate.md"]]
         assert report["core_packs"][0]["bytes"] == 4 and not report["core_packs"][0]["over_budget"]
@@ -48,7 +49,7 @@ def main():
         assert proposals == {"used": "core", "stale": "library"}
         text = health.markdown(report)
         assert "Read-only evidence" in text and "used: library → core" in text
-        print("PASS: monthly knowledge health is read-only, attributable and reviewable")
+        print("PASS: weekly knowledge health is read-only, attributable and reviewable")
     finally:
         shutil.rmtree(root)
 

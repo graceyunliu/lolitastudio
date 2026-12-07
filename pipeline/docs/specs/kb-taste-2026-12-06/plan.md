@@ -21,7 +21,7 @@ Studio should turn a small idea into grounded creative options, remember which k
 
 ## Remaining slice
 
-4. **Monthly knowledge health.** A read-only report must show used and unused library files, duplicate content, each core pack's byte budget, and conservative promotion/demotion proposals. It must never edit canonical knowledge. Proof: a fixture with two projects produces stable counts, flags an unused file and duplicate, reports pack size, and proposes changes only from attributable evidence.
+4. **Weekly knowledge health.** A read-only report must show used and unused library files, duplicate content, each core pack's byte budget, and conservative promotion/demotion proposals. It must never edit canonical knowledge. Proof: a fixture with two projects produces stable counts, flags an unused file and duplicate, reports pack size, and proposes changes only from attributable evidence.
 
 ## Deliberate limits
 

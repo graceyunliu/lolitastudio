@@ -68,7 +68,7 @@ Where taste gets lost (the early stages: story and world):
 ### 4.5 Measure use, then review on a schedule
 - Packs already fingerprint which files each task read. Add: each seat output cites which kb items it actually used (prompts partly do this via `direction_provenance`).
 - Tie Grace's verdicts (approve, reject, notes) back to the cited items: used in approved work, used in rejected work, never used.
-- A monthly scheduled health report: used and unused files, contradictions and duplicates, core size per seat, proposed promotions and demotions. Grace approves each change like any other approval.
+- A weekly scheduled health report: used and unused files, contradictions and duplicates, core size per seat, proposed promotions and demotions. Grace approves each change like any other approval.
 - Promotion exists (`learning_promotion`). Add demotion: core rules that are stale, contradicted or unused move back to the library or merge.
 
 ## 5. Out of scope
@@ -96,17 +96,17 @@ With the Linear board (project "Studio (lolitagc)"):
    - Montage `skip_hit_effects` silently ignores unknown names; hit sounds and freeze ducking (Dec 4 entries).
    Put each on the board; they are small and independent of this spec except the first.
 
-Suggested order: board sync; git (with kb); lesson labelling together with 4.1 and 4.5 design; kb tags and checks (4.3, item 3); Showrunner unfenced and develop_source directions (4.4); citations and the monthly report (4.5).
+Suggested order: board sync; git (with kb); lesson labelling together with 4.1 and 4.5 design; kb tags and checks (4.3, item 3); Showrunner unfenced and develop_source directions (4.4); citations and the weekly report (4.5).
 
 ## 7. How to prove it worked
 - A new project started from a one-line seed gets two or three directions, each citing at least three kb items from more than one library, and Grace can tell which parts were invented.
-- The monthly report lists files never used in 30 days, and at least one promotion or demotion proposal with evidence.
+- The weekly report lists files not used in the last 7 days, and at least one promotion or demotion proposal with evidence.
 - Core size per seat is reported and under budget.
 
 ## 8. Open questions for you
 1. Which knowledge, if any, already reaches the Showrunner outside its card and pack (Room seats, `team/settings.yaml` read_dirs include all of kb)?
 2. Retrieval: tag filter plus a short index file, or something heavier? Grace prefers the simplest thing that works, like `tools/techniques.py`.
-3. Where should citations live in task artifacts so the monthly report can read them without parsing prose?
+3. Where should citations live in task artifacts so the weekly report can read them without parsing prose?
 4. Does anything else in code depend on `kb/story/` holding exactly `structure.md` and `README.md`?
 
 ## 9. Logging note

@@ -88,7 +88,7 @@ def build(root: Path = ROOT, now: dt.datetime | None = None) -> dict:
     used = sorted(path for path in paths if path in evidence)
     return {
         "generated_at": (now or dt.datetime.now(dt.timezone.utc)).isoformat(timespec="seconds"),
-        "period_days": 30,
+        "period_days": 7,
         "summary": {"library_files": len(paths), "used_files": len(used), "unused_files": len(paths) - len(used)},
         "used": [evidence[path] for path in used],
         "unused": [path for path in paths if path not in evidence],
