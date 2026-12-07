@@ -196,7 +196,7 @@ def static_parts(html):
           ".drawer{position:fixed;top:var(--hh,0px);right:0;bottom:0;width:100vw;" in html and "@media (min-width:1100px){.drawer{width:min(720px,50vw)}}" in html)
     check("layout: content width capped at 1680 px with grids adding columns", "--padx:max(24px,calc((100vw - 1680px) / 2))" in html and "padding:20px var(--padx) 80px" in html)
     check("layout: windows are min(720px, 92vw) wide", "width:min(720px,92vw)" in html and ".mbox{max-height:90vh;overflow:auto}" in html)
-    check("layout: card titles two lines with the full text on hover", '<div class="cbeat" title="${esc(s.beat||"")}">' in html and "-webkit-line-clamp:2" in html)
+    check("layout: card titles two lines with the full text on hover", '<div class="cbeat" title="${esc(s.beat||"")}"' in html and "-webkit-line-clamp:2" in html)
     check("layout: Rules in play is a popover, not a block inside main", 'id="lessons"' not in html and 'id="pop"' in html and "rulesPop(false)" in html)
     check("layout: the header measures itself (--hh) for the drawer and media caps", '"--hh",H.offsetHeight+"px"' in html and "ResizeObserver" in html)
     check("job: the button is on the Shots tab and in the ChatGPT tab", 'id="gptjob"' in html and 'id="bjob"' in html and "jobDialog()" in html)
@@ -275,7 +275,7 @@ GEOM = """() => {
   const kids = [...hrow.children].filter(vis).map(R);
   return {W: innerWidth, H: innerHeight, header: R(document.querySelector('#hdr')), hrow: R(hrow), kids,
     main: R(document.querySelector('main')), mainMR: getComputedStyle(document.querySelector('main')).marginRight,
-    gates: [...document.querySelectorAll('#gates .gate, #gates .gate-summary')].map(R),   // Dec 7: the dots became one stage summary button card: R(document.querySelector('.card')),
+    gates: [...document.querySelectorAll('#gates .gate, #gates .gate-summary')].map(R), card: R(document.querySelector('.card')),   /* Dec 7: the dots became one stage summary button */
     drawer: R(document.querySelector('#drawer')), drawerOn: document.querySelector('#drawer').classList.contains('on')};
 }"""
 

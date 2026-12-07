@@ -1053,7 +1053,7 @@ function renderBoard(){
       <div class="thumb ${!s.thumb&&s.ref_image?"isref":""}" style="${(s.thumb||s.ref_image)?`background-image:url('${T(s.thumb||s.ref_image,520)}')`:""}">${s.thumb?"":(s.keeper_clip&&!s.ref_image)?`<video class="kv" src="${F(s.keeper_clip)}#t=0.1" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()"></video><span class="reflab">kept clip · hover to play</span>`:s.ref_image?`<span class="reflab">reference · no frame yet</span>`:s.end_frame_file?"no start frame yet":"no frame yet"}${s.end_frame_file?`<img class="endinset" src="${T(s.end_frame_file,200)}" title="end frame">`:""}</div>
       ${n?`<span class="count">${s.stills.length} img${s.clips.length?` · ${s.clips.length} clip`:""}</span>`:""}
       <div class="cbody"><div class="crow"><span class="sid">${esc(s.id)}</span><span class="time">${t}</span></div>
-      <div class="cbeat" data-content title="${esc(s.beat||"")}">${esc(s.beat||"")}</div>${s.intent?`<div class="feelline" title="${esc(s.intent)}${s.intent_by?" (the director's)":""}">“${esc(s.intent)}”${s.intent_by?` <span style="font-style:normal">· director</span>`:""}</div>`:""}${s.lyric?`<div class="lyric">${esc(s.lyric)}</div>`:""}
+      <div class="cbeat" title="${esc(s.beat||"")}" data-content>${esc(s.beat||"")}</div>${s.intent?`<div class="feelline" title="${esc(s.intent)}${s.intent_by?" (the director's)":""}">“${esc(s.intent)}”${s.intent_by?` <span style="font-style:normal">· director</span>`:""}</div>`:""}${s.lyric?`<div class="lyric">${esc(s.lyric)}</div>`:""}
       <div class="tags"><span class="tag st-${esc(s.status)}">${esc(LABEL[s.status]||s.status)}</span>
       <span class="tag stills-run" hidden></span>
       ${s.keeper_still?`<span class="tag st-keeper">${s.end_frame_file?"start + end":"start"}</span>`:""}
@@ -3148,7 +3148,9 @@ function renderEdited(){
     $("#edbuild").onclick=async()=>{
       if(!ready){
         const c=$("#aecard");
-        if(c){c.closest("details").open=true;c.scrollIntoView({behavior:"smooth",block:"start"})}
+        if(c){c.closest("details").open=true;c.scrollIntoView({behavior:"smooth",block:"start"});
+          const draft=$("#aeredo");   // the plan card is there: start the draft, do not just point at it
+          if(draft&&!draft.disabled)draft.click();else toast("The edit plan is below: set the song or direction, then Draft the edit plan.")}
         else{const d=[...document.querySelectorAll("#tab-cut details")].find(x=>/Plan settings/.test(x.querySelector("summary")?.textContent||""));
           if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}
           toast("The edit plan needs a song or a direction first: set them in Plan settings.")}

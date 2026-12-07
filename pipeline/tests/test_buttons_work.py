@@ -82,8 +82,17 @@ def run(base):
                     asked_before = len(asked)
                     before = pg.evaluate("({url: location.href, y: scrollY, modal: !!document.querySelector('#modal.on'), toast: (document.querySelector('#toast')||{}).textContent})")
                     try:
-                        pg.click(f'[data-qa="{b["id"]}"]', timeout=3000)
+                        try:
+                            pg.click(f'[data-qa="{b["id"]}"]', timeout=3000)
+                        except Exception:
+                            pg.wait_for_timeout(1500)   # a message may be fading over it: a person would wait too
+                            pg.click(f'[data-qa="{b["id"]}"]', timeout=3000)
                     except Exception as e:
+                        cover = pg.evaluate("""(id) => { const b = document.querySelector(`[data-qa="${id}"]`); if (!b) return 'it disappeared';
+                            const r = b.getBoundingClientRect(); if (!r.width) return 'it has no size';
+                            const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                            return e === b || b.contains(e) ? 'not covered' : 'covered by ' + (e ? (e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]) : 'nothing (off screen)'); }""", b["id"])
+                        e = Exception(f"{cover}; {str(e).splitlines()[0][:60]}")
                         broken.append(f"{tab}: '{b['label']}' could not be clicked ({str(e).splitlines()[0][:80]})")
                         clicked.append((tab, b["label"], "could not click"))
                         continue
