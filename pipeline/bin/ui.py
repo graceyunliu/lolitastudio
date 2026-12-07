@@ -4471,7 +4471,8 @@ def auto_review_takes(once=False):
                 d = os.path.join(lgc.PROJ, pid)
                 if pid.startswith("_") or not os.path.isfile(os.path.join(d, "source", "script-spec.yaml")) or not os.path.isfile(os.path.join(d, "jobs.jsonl")):
                     continue
-                reviewed = {str((x.get("scope") or {}).get("take")) for x in capability_tasks.list_tasks(pid) if x.get("capability") == "review_video"}
+                reviewed = {str((x.get("scope") or {}).get("take")) for x in capability_tasks.list_tasks(pid)
+                            if x.get("capability") == "review_video" and x.get("status") != "failed"}   # a failed review is tried again
                 queued = {t["what"] for t in TASKS if t.get("pid") == pid and t.get("kind") == "capability" and t.get("state") == "running"}
                 groups = {str(g.get("id")) for g in lgc.load_groups(d)}
                 for j in V.read_jobs(d):
