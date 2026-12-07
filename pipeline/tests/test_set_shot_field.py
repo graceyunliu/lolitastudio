@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Setting one shot field never breaks shots.yaml (Dec 7, 罗真与杨也 S09: a saved decision landed inside a two-line note
+and Studio could not open the project)."""
+import os, sys, tempfile
+import yaml
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bin"))
+import ui, lgc
+R = []
+def check(name, ok, detail=""):
+    R.append(bool(ok)); print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"  [{detail}]"))
+root = tempfile.mkdtemp(prefix="setfield-"); lgc.PROJ = root; os.makedirs(os.path.join(root, "fx"))
+f = os.path.join(root, "fx", "shots.yaml")
+open(f, "w").write("""shots:
+- id: S09
+  locks:
+  - prop
+  notes: a long note that wraps onto
+    a second line
+- id: S10
+  notes: short
+""")
+check("decision after a two-line note", ui.set_shot_field("fx", "S09", "decision", "her face visible", after="notes"))
+s = yaml.safe_load(open(f))["shots"]
+check("the file still reads and keeps both fields", s[0]["decision"] == "her face visible" and s[0]["notes"].endswith("second line"), s[0])
+check("after a list field", ui.set_shot_field("fx", "S10", "decision", "x", after="locks") and yaml.safe_load(open(f))["shots"][1]["decision"] == "x")
+print(f"{sum(R)} passed, {len(R) - sum(R)} failed"); sys.exit(0 if all(R) else 1)

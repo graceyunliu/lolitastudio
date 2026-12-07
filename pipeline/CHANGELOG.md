@@ -6,6 +6,10 @@ The full history, one row per change with the reason and the backup folder, is i
 
 composition.md: shape relationships from 耿嘉辉's game-art post (general). architecture.md: overlap note on the place list. No code changed. Backup: _to_delete/composition-relations-2026-12-07/.
 
+## 2026-12-07 13:26 (shot field writes)
+
+Saving a shot field can no longer break shots.yaml.
+
 ## 2026-12-07 13:24 (decision box)
 
 Say what the next still should show on any shot still waiting for approval.

@@ -3689,7 +3689,14 @@ def set_shot_field(pid, sid, field, value, after="subject_action"):
             L[fi:j] = [new] if new else []
         elif new:
             ai = next((i for i in range(start, end) if re.match(rf"^  {after}:", L[i])), start)
-            L.insert(ai + 1, new)
+            j = ai + 1      # past the field's own continuation lines (Dec 7: S09's decision landed inside a two-line note)
+            while ai != start and j < end and (L[j].startswith("    ") or L[j].startswith("  - ")):
+                j += 1
+            L.insert(j, new)
+        try:
+            yaml.safe_load("\n".join(L))
+        except yaml.YAMLError:
+            return False        # never write a shots.yaml Studio cannot read back
         atomic_write(f, "\n".join(L), recover=True)
     return True
 
