@@ -2120,7 +2120,7 @@ def cmd_beats(a):
     print(f"{bpm} bpm, downbeat {down} s, {len(beats)} beats in {length:.0f} s -> {out}")
 
 
-FORMATS = ["music_video", "narrative_short", "pov_short", "explainer"]
+FORMATS = ["music_video", "narrative_short", "pov_short", "explainer", "fight"]
 
 
 def story_rubric(p):

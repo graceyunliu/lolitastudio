@@ -100,8 +100,11 @@ class StudioLearning(unittest.TestCase):
             self.assertEqual(character_bibles.absent(tmp, [shot]), [])
             plain = lgc.story_rubric({"project": {"format": "music_video"}})[1]
             fight = lgc.story_rubric({"project": {"format": "music_video", "modules": ["fight"]}})[1]
+            fight_only = lgc.story_rubric({"project": {"format": "fight", "modules": ["fight"]}})[1]
             self.assertNotIn("fight_music", [q["id"] for q in plain["questions"]])
             self.assertIn("fight_music", [q["id"] for q in fight["questions"]])
+            self.assertEqual({q["id"] for q in fight_only["questions"]},
+                             {"fight_readability", "fight_phrasing", "fight_music", "fight_hold"})
 
     def test_multi_part_beat_map_respects_shot_timing_and_effect_budget(self):
         def draft():

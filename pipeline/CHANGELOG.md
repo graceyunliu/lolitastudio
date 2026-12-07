@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 AGE-391, fight story check and sound techniques (Codex, pipeline chat)
+- `format: fight` now resolves to a real story-check rubric instead of failing before it can load the existing fight questions.
+- The technique deck now has a first-class Sound section. Music-build-to-reveal and silence-after-impact moved out of the generic Edit bucket without changing their guidance.
+
 ## 2026-12-07 AGE-390, Studio reference study (Codex, pipeline chat)
 - References now accepts a video plus Grace's reason for saving it, samples the video, and asks the Creative Director to compare it with the existing story-concept library.
 - The result is a readable approval: genuinely new concept, already covered, or look/craft reference only. Every study is retained with its provenance; a new canonical concept card is written only after explicit approval.

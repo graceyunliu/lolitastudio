@@ -102,8 +102,8 @@
 | 圆形展开 Iris open | transition | edit | a reveal, a moon or lantern shape |  |
 | 推入转场 Zoom-in transition | transition | edit | energy, a jump forward |  |
 | 黑场眨眼 Black blink | transition | edit | a held breath, one unbroken moment |  |
-| 音乐铺垫到揭示 Music builds to the reveal | edit | edit | awe, a reveal |  |
-| 撞击后的静默 Silence after the impact | edit | edit | shock, comedy, the moment sinking in |  |
+| 音乐铺垫到揭示 Music builds to the reveal | sound | edit | awe, a reveal |  |
+| 撞击后的静默 Silence after the impact | sound | edit | shock, comedy, the moment sinking in |  |
 | 揭纱 Reveal through a veil | camera | prompt | a face revealed, held breath |  |
 | 交叉剪辑 Cross-cutting (parallel action) | edit | both | dread, fate, two people apart |  |
 
@@ -1226,8 +1226,19 @@ Tested: Grace, Nov 30: liked jiuweihu4 v13 (lab remake), where this was used
 Tested: Grace, Nov 30: jiuweihu3 lab remake (v4) is better than the posted version; used here  
 Sources: mvrefs
 
+### 交叉剪辑 Cross-cutting (parallel action)
+`cross_cut` · edit · where: both
+Also listed as: parallel editing · 平行剪辑
+Feeling: dread, fate, two people apart
+Use: Alternate two places happening at once (one waits, one fights) so each makes the other worse. Plan both strands in the beat map; the cuts can rhyme by shape or colour.
+Tested: 《归来》 (豹裂漫元): her praying and embroidering cut against his last battle; Grace (Dec 6) likes the cross-cutting
+Tested: 《被裁掉的女孩2》 ep 25 (@菲菲飞): a garden photo shoot cut against her bedroom, tied by one object (the lipstick) that goes missing; Grace (Dec 6) likes it
+Sources: baolie, caidiao2
+
+## Sound moves
+
 ### 音乐铺垫到揭示 Music builds to the reveal
-`music_build_reveal` · edit · where: edit  
+`music_build_reveal` · sound · where: edit
 Also listed as: sound: swell to reveal  
 Feeling: awe, a reveal  
 Use: Start near silence and let the score climb so its peak lands on the reveal (a 法相, a transformation, a first full view). Related to the planner rule that the first big effect lands on the music's entrance.  
@@ -1236,22 +1247,13 @@ Tested: 云雾漫漫 《夫君，你的无情道修歪了》 teaser: about -45 d
 Sources: yunwu
 
 ### 撞击后的静默 Silence after the impact
-`silence_after_impact` · edit · where: edit  
+`silence_after_impact` · sound · where: edit
 Also listed as: sound: music drop-out  
 Feeling: shock, comedy, the moment sinking in  
 Use: Drop the music for 2 to 5 s right after the decisive hit; keep only ambience; bring sound back with the next line or the narrator.  
 Edit: duck or cut the music bed for the span; keep clip ambience  
 Tested: Stay invisible 44 to 49 s, after the ball hits the captain, then the narrator's punchline (dialogue-scenes rule 14)  
 Sources: maggie
-
-### 交叉剪辑 Cross-cutting (parallel action)
-`cross_cut` · edit · where: both  
-Also listed as: parallel editing · 平行剪辑  
-Feeling: dread, fate, two people apart  
-Use: Alternate two places happening at once (one waits, one fights) so each makes the other worse. Plan both strands in the beat map; the cuts can rhyme by shape or colour.  
-Tested: 《归来》 (豹裂漫元): her praying and embroidering cut against his last battle; Grace (Dec 6) likes the cross-cutting  
-Tested: 《被裁掉的女孩2》 ep 25 (@菲菲飞): a garden photo shoot cut against her bedroom, tied by one object (the lipstick) that goes missing; Grace (Dec 6) likes it  
-Sources: baolie, caidiao2
 
 ## Style leans (seeded from research and the kb; updated after each film)
 

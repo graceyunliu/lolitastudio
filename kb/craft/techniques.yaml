@@ -1321,7 +1321,7 @@ cards:
   zh: 音乐铺垫到揭示
   en: Music builds to the reveal
   aliases: ["sound: swell to reveal"]
-  kind: edit
+  kind: sound
   where: edit
   feeling: [awe, a reveal]
   use: "Start near silence and let the score climb so its peak lands on the reveal (a 法相, a transformation, a first full view). Related to the planner rule that the first big effect lands on the music's entrance."
@@ -1333,7 +1333,7 @@ cards:
   zh: 撞击后的静默
   en: Silence after the impact
   aliases: ["sound: music drop-out"]
-  kind: edit
+  kind: sound
   where: edit
   feeling: [shock, comedy, the moment sinking in]
   use: "Drop the music for 2 to 5 s right after the decisive hit; keep only ambience; bring sound back with the next line or the narrator."

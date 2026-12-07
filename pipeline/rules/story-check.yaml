@@ -56,6 +56,11 @@ formats:
       - {id: visual,   q: "Does every image show the thing being said?"}
       - {id: english,  q: "Do subtitles read naturally in English and fit their shots?"}
 
+  fight:
+    label: Fight sequence
+    weigh: "Viewers must read the combatants, geography, action phrases and decisive impact. Spectacle does not excuse an unclear fight story."
+    questions: []  # The shared fight module below supplies the questions.
+
 common:
   - "Nothing has been generated yet? Then every fix is free: say so."
   - "Emotion curve: score each beat from -10 to +10 and show the run of numbers. Healthy is a strong start (7 or more), waves that climb (each peak above the last), real dips, and an ending at 9 or more. A curve that only climbs is predictable; one that stays high is flat. (craft-notes note 18)"

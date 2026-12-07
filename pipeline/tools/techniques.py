@@ -20,12 +20,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KB = os.path.join(os.path.dirname(os.path.dirname(HERE)), "kb", "craft")
 DECK = os.path.join(KB, "techniques.yaml")
 PAGE = os.path.join(KB, "techniques.md")
-KINDS = {"camera", "shot", "effect", "transition", "edit"}
+KINDS = {"camera", "shot", "effect", "transition", "edit", "sound"}
 WHERE = {"prompt", "edit", "both"}
 STATUS = {"untested", "planned", "tried", "proven"}
 FORMAT_V = {"yes", "maybe", "no"}
 KIND_TITLE = [("camera", "Camera moves"), ("shot", "Angle, focus and framing"), ("effect", "Effects"),
-              ("transition", "Transitions"), ("edit", "Edit moves")]
+              ("transition", "Transitions"), ("edit", "Edit moves"), ("sound", "Sound moves")]
 
 
 SOURCE_KEYS = set()
