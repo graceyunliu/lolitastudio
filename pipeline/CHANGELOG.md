@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 14:33 (look consistency)
+
+The stills check holds each person to their approved look in the same scene, and asks you when the bible disagrees.
+
 ## 2026-12-07 14:30 AGE-389 (knowledge health)
 
 Studio has a read-only knowledge-health command that reports attributable use, unused creative-library files, exact duplicates, core-pack sizes and conservative promotion or demotion proposals. It changes no canonical knowledge; every proposal still requires approval.

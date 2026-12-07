@@ -134,6 +134,31 @@ def rel(d, f):
         return f
 
 
+def scene_looks(d, p, shots, shot):
+    """{person: [(shot id, approved still path)]} for the people in this shot, from the other shots of the same scene
+    whose start still is approved. Dec 7, 罗真与杨也: S09 passed with a low bun because the check compared it with the bible
+    and the next shot only, while S07, S08 and S11 (same scene, approved) had it on top of her head."""
+    def people(x):
+        out = []
+        for k in ("blocking", "emotion"):
+            if isinstance(x.get(k), dict):
+                out += [w for w in x[k] if w not in out]
+        return out
+    mine, scene = people(shot), shot.get("scene")
+    sd = p.get("_stills_v") or os.path.join(p.get("_media") or os.path.join(d, "media"), "stills")
+    res = {}
+    for x in shots:
+        if x is shot or x.get("id") == shot.get("id") or x.get("scene") != scene or not x.get("keeper_still") or x.get("status") == "cut":
+            continue
+        f = x["keeper_still"] if os.path.isabs(str(x["keeper_still"])) else os.path.join(sd, x["keeper_still"])
+        if not os.path.exists(f):
+            f = os.path.join(d, "media", "stills", os.path.basename(str(x["keeper_still"])))
+        for w in people(x):
+            if w in mine and os.path.exists(f):
+                res.setdefault(w, []).append((x["id"], f))
+    return res
+
+
 def brief(ctx, items, day, out_path, crop_list):
     """The run's brief: which shots and stills, the files to read, and the output name. The method comes first."""
     d, p, shots, media = ctx["d"], ctx["p"], ctx["shots"], ctx["media"]
@@ -176,9 +201,17 @@ def brief(ctx, items, day, out_path, crop_list):
         L.append("End still in the plan: " + ("yes" if it["end"] else "no (start only)"))
         if nb:
             L.append("Neighbours: " + ", ".join(nb))
+        same = scene_looks(d, p, shots, s)
+        if same:
+            L.append("Same scene, approved stills of the same people (hair, costume and makeup must match these):")
+            L += [f"- {who}: " + ", ".join(f"{sid} `{rel(d, f)}`" for sid, f in rows) for who, rows in same.items()]
         L.append("")
     L += ["Read every still listed, and each shot's guide and map, before you write its row. Then send the whole check file "
-          "as your final reply, in the method's format."]
+          "as your final reply, in the method's format.", "",
+          "Look consistency within a scene: a person's hair, costume and makeup must match their approved stills in the same "
+          "scene (listed per shot above). If those approved stills disagree with the bible or the masters (for example the "
+          "bible says a low bun and the approved stills show it on top of her head), do not pick a side: give REDO marked "
+          "`needs Grace` and name both versions, so Grace decides once for the whole scene."]
     return "\n".join(L)
 
 
