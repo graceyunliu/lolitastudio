@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 14:06 (reject: start frame)
+
+A take rejected for its first frame reopens the still, not the prompt.
+
 ## 2026-12-07 14:03 (review output schema)
 
 Fewer failed take reviews.

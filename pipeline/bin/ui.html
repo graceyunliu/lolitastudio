@@ -2692,9 +2692,9 @@ function renderBeats(){
     // Dec 7: no browser prompt box; the reason is the Script Supervisor's brief, or a line typed on the card
     if(a==="reject"){const b=S.beats.find(x=>x.id===bt.dataset.b),m=(b.takes_meta||[]).find(x=>x.file===bt.dataset.f)||{},brief=(m.review||{}).brief;
       if(bt.dataset.reason===undefined){const box=document.createElement("div");box.style.width="100%";
-        box.innerHTML=`<textarea rows="3" style="width:100%" placeholder="Why reject it? The Seedance engineer rewrites the prompt from this.">${esc(brief?("Script Supervisor: "+brief):"")}</textarea><button class="btn small primary">Reject and revise the prompt</button>`;
-        bt.closest(".cf").appendChild(box);bt.dataset.reason="";box.querySelector("button").onclick=async()=>{body.reason=box.querySelector("textarea").value.trim()||"rejected";
-          const r=await api("/api/beat_review",body);toast(r.ok?(r.msg||"Rejected"):r.msg);pollJobs();load()};return}
+        box.innerHTML=`<textarea rows="3" style="width:100%" placeholder="Why reject it? The Seedance engineer rewrites the prompt from this.">${esc(brief?("Script Supervisor: "+brief):"")}</textarea><button class="btn small primary" data-cause="prompt">Reject and revise the prompt</button> <button class="btn small" data-cause="start" title="The take copied a start still that is wrong: reopen the still instead of rewriting the prompt">Reject: the start frame is wrong</button>`;
+        bt.closest(".cf").appendChild(box);bt.dataset.reason="";box.querySelectorAll("button").forEach(x=>x.onclick=async()=>{body.reason=box.querySelector("textarea").value.trim()||"rejected";body.cause=x.dataset.cause;
+          const r=await api("/api/beat_review",body);toast(r.ok?(r.msg||"Rejected"):r.msg);pollJobs();load()});return}
       return}
     const r=await api("/api/beat_review",body);toast(r.ok?(r.msg||{keep:"Take kept",unset:"Undone",reject:"Rejected"}[a]):r.msg);pollJobs();load()});
   $$("#beats [data-coldread]").forEach(bt=>bt.onclick=async()=>{bt.disabled=true;bt.textContent="Watching…";

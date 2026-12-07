@@ -1724,6 +1724,14 @@ def beat_review(pid, body):
         cur = (lgc._review(d).get(v or "_") or {}).get(gid, {}).get("keeper_clip")
         if cur == name:
             _review_write(d, v, gid, {"keeper_clip": None, "status": None})
+        # Dec 7, G09: the take copied an over-the-shoulder start still; rewriting the prompt could not fix that. When the
+        # start frame is the cause, the anchor's still goes back to review instead of the prompt to the engineer.
+        if body.get("cause") == "start":
+            group = next((g for g in lgc.load_groups(d) if str(g.get("id")) == str(gid)), None)
+            anchor = lgc.anchor_id(group) if group else None
+            if anchor and group.get("start") != "chain":
+                review(pid, {"shot": anchor, "action": "unset", "field": "keeper_still"})
+                return {"ok": True, "msg": f"Rejected. {anchor}'s start still is no longer approved: say what it should show in its drawer (Shots tab), remake it, and the beat's prompt stays as it is."}
         # A rejection in a Studio-native project is actionable production feedback, not a dead-end note.
         if os.path.isfile(os.path.join(d, "source", "script-spec.yaml")):
             groups = lgc.load_groups(d)
