@@ -912,7 +912,9 @@ def _ids(xs, n=6):
 
 TASK_LABELS = {"develop_source": ("the source brief", "Story"), "design_structure": ("the structured script", "Story"),
                "build_bibles": ("the visual bibles", "Story"), "plan_shots": ("the shot and group plan", "Story"),
-               "write_group_prompt": ("a video prompt", "Beats"), "review_video": ("a take review", "Beats")}
+               "write_group_prompt": ("a video prompt", "Beats"), "review_video": ("a take review", "Beats"),
+               "direct_group_prompt": ("a beat's creative direction", "Beats")}
+PLURAL = {"write_group_prompt": "video prompts", "direct_group_prompt": "beats' creative directions", "review_video": "take reviews"}
 
 
 def task_steps(d):
@@ -925,10 +927,18 @@ def task_steps(d):
             with contextlib.suppress(ValueError):
                 e = json.loads(line)
                 if e.get("capability") and e.get("status"):
-                    last[e["capability"]] = e
+                    last[e.get("task") or e["capability"]] = e      # per task: 10 beats' prompts are 10 assignments
     out = {"running": [], "needs_approval": [], "failed": []}
-    for cap, e in last.items():
+    seen, count = {}, {}
+    for e in last.values():
+        st = "running" if e["status"] in ("running", "prepared") else e["status"]
+        count[(e["capability"], st)] = count.get((e["capability"], st), 0) + 1
+        seen.setdefault((e["capability"], st), e)
+    for (cap, st_), e in seen.items():
+        n_ = count[(cap, st_)]
         label, tab = TASK_LABELS.get(cap, (cap.replace("_", " "), "Story"))
+        if n_ > 1:
+            label = f"{n_} {PLURAL.get(cap, label)}"
         st = e["status"]
         if st in ("running", "prepared"):
             out["running"].append({"who": "Studio", "text": f"Studio: working on {label} (results wait for you on the {tab} tab)", "kind": "task_running", "shots": [], "blocked": False})

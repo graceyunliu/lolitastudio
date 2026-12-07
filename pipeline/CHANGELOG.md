@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 08:21 (NEXT bar)
+
+NEXT counts assignments per task and sends directions to the Beats tab.
+
 ## 2026-12-07 06:57 (beats)
 
 Prompts for ready beats are assigned first; a referenced person entering later in a Dreamina beat does not block it.
