@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 09:32 (prompt check)
+
+Video prompts carry only what the model should see; a staged prompt can be sent back with a note.
+
 ## 2026-12-07 09:25 (insert shots)
 
 Hand and object inserts no longer get a character's face reference.

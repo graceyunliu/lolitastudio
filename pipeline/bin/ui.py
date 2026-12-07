@@ -4153,7 +4153,10 @@ class H(BaseHTTPRequestHandler):
                     if os.path.realpath(path).startswith(task_root + os.sep) and os.path.isfile(path):
                         with open(path, encoding="utf-8") as fh:
                             artifact = yaml.safe_load(fh) or {}
-                return self._send(200, {"task": task, "artifact": artifact})
+                check = None
+                if task.get("capability") == "write_group_prompt" and artifact:
+                    check = capability_runner.prompt_problems(artifact.get("prompt"), capability_runner.PROMPT_LIMITS.get(str(task.get("model") or "")))
+                return self._send(200, {"task": task, "artifact": artifact, "prompt_check": check})
             if u.path == "/api/learning/promotion":
                 return self._send(200, capability_runner.learning_promotion(self.pid, q.get("task"), apply=False))
             if u.path == "/api/edit/learning":
@@ -4436,6 +4439,22 @@ class H(BaseHTTPRequestHandler):
                     return ok, result.get("detail") or result.get("status") or "Capability task finished."
                 t = _task(self.pid, str(group), "capability", f"write group prompt for {group}", 0, go_capability)
                 return self._send(200, {"ok": True, "task": t["id"], "msg": f"Studio assigned the next prompt task for {group}. The result will wait for approval."})
+            if u.path == "/api/capability/sendback":
+                # Dec 7: a staged beat prompt could only be approved or left; now it goes back to the engineer with a note
+                task_id, note = body.get("task"), " ".join(str(body.get("note") or "").split())
+                task = capability_tasks.load_task(self.pid, task_id) if task_id else None
+                if not task or task.get("capability") != "write_group_prompt" or task.get("status") != "needs_approval":
+                    return self._send(400, {"ok": False, "msg": "Only a staged video prompt can be sent back."})
+                if not note:
+                    return self._send(400, {"ok": False, "msg": "Write what to change."})
+                capability_tasks.transition(self.pid, task_id, "rejected", detail="sent back: " + note[:300])
+                d = os.path.join(lgc.PROJ, self.pid)
+                groups = lgc.load_groups(d)
+                group = next((g for g in groups if str(g.get("id")) == str((task.get("scope") or {}).get("group"))), None)
+                if not group:
+                    return self._send(400, {"ok": False, "msg": "That beat is no longer in the plan."})
+                t = _assign_revision(self.pid, d, groups, group, {"reason": note, "prompt_task": task_id}, "after it was sent back")
+                return self._send(200, {"ok": True, "task": (t or {}).get("id"), "msg": f"Sent back. The Seedance engineer is rewriting {group.get('id')}; the new prompt will wait for approval."})
             if u.path == "/api/capability/apply":
                 task_id = body.get("task")
                 if not task_id:

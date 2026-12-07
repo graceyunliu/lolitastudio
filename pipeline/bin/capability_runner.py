@@ -22,6 +22,32 @@ import reference_study
 from studio_files import atomic_write, take_lock, write_text
 
 
+PROMPT_LEAKS = [   # Dec 7, 罗真与杨也: every sent prompt opened with routing, credits, .env and rules/ paths; the video model reads all of it
+    (r"credits?", "credits"), (r"seedance_dreamina|DREAMINA_MODEL|\bprovider\b|Dreamina", "model routing"),
+    (r"\.env\b|\.ya?ml\b|rules/|masters/|media/|\.jsonl?\b|takes\.csv", "file names or paths"),
+    (r"\.(png|jpe?g|webp|mp4)\b", "image or video file names"), (r"`", "code formatting"),
+    (r"\bStudio\b|\bGrace\b|Script Supervisor|creative.director|production designer|\bengineer\b", "people or tools behind the scenes"),
+    (r"本版|上一版|重做|_v\d\b|\bv1\b|revision|rejected take", "revision history"),
+]
+
+
+def prompt_problems(prompt, limit=None):
+    """What in a staged video prompt would be wrong to send: over the provider's length, or text the video model should
+    never read (routing, credits, files, people, revision notes). -> list of plain sentences, empty when it is clean."""
+    import re
+    text = str(prompt or "")
+    out = []
+    if limit and len(text) > limit:
+        out.append(f"It is {len(text)} characters; the video model takes at most {limit}.")
+    hits = []
+    for pattern, name in PROMPT_LEAKS:
+        m = re.search(pattern, text, re.I)
+        if m and name not in hits:
+            hits.append(name)
+            out.append(f"It contains {name} (\"{text[max(0, m.start() - 12):m.end() + 12].strip()}\"), which the video model would read as part of the shot.")
+    return out
+
+
 PROMPT_LIMITS = {"seedance_dreamina": 4000}   # characters the provider accepts in one prompt (Dreamina: params.prompt <= 4000)
 
 PROMPT_SCHEMA = {
@@ -479,6 +505,8 @@ Approved upstream role decisions and unresolved gaps:
 {yaml.safe_dump(context, allow_unicode=True, sort_keys=False)}
 
 Keep one authorial voice. Incorporate approved upstream decisions; do not concatenate role fragments. Return the prompt, the decisions used, and only risks that require review.
+
+The prompt field is exactly the text the video model reads, nothing else: what is seen and heard, in time order. Name attached images only as 图片1, 图片2 ... in upload order. Never put model names, credits, routing, file names or paths, Studio, Grace, team roles, review notes or revision history in it; those belong in decisions_used or open_risks.
 """
     limit = PROMPT_LIMITS.get(str(model))
     if limit:
@@ -487,16 +515,18 @@ Keep one authorial voice. Incorporate approved upstream decisions; do not concat
     if result.get("status") != "ok":
         tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
         return tasks.load_task(project, task["id"], pipe)
-    if limit and len(str((result.get("artifact") or {}).get("prompt") or "")) > limit - 100:
-        # Dec 7, 罗真与杨也 G10: a 4,977-character prompt was approved and Dreamina refused it (limit 4,000). One rewrite.
-        n = len(result["artifact"]["prompt"])
-        again = room.call_seat(seat, "task", prompt + f"\nYour prompt was {n} characters; the provider refuses anything over {limit}. "
-                               f"Rewrite it under {limit - 300} characters, keeping every decision that changes what is on screen:\n"
-                               + result["artifact"]["prompt"], system, directory, room=str(project), turn=task["id"] + "-short", response_schema=PROMPT_SCHEMA)
+    problems = prompt_problems((result.get("artifact") or {}).get("prompt"), limit and limit - 100)
+    if problems:
+        # Dec 7, 罗真与杨也: G10's 4,977-character prompt failed at Dreamina (limit 4,000), and every prompt carried routing
+        # and file notes the video model read as part of the shot. One rewrite against the same check.
+        again = room.call_seat(seat, "task", prompt + "\nStudio's prompt check found:\n- " + "\n- ".join(problems)
+                               + (f"\nRewrite the prompt under {limit - 300} characters" if limit else "\nRewrite the prompt")
+                               + ", keeping every decision that changes what is on screen and moving everything else to decisions_used or open_risks:\n"
+                               + result["artifact"]["prompt"], system, directory, room=str(project), turn=task["id"] + "-fix", response_schema=PROMPT_SCHEMA)
         if again.get("status") == "ok":
             result = again
-    if limit and len(str((result.get("artifact") or {}).get("prompt") or "")) > limit:
-        result["artifact"].setdefault("open_risks", []).insert(0, f"The prompt is {len(result['artifact']['prompt'])} characters; the provider refuses anything over {limit}.")
+    for line in reversed(prompt_problems(result["artifact"].get("prompt"), limit)):
+        result["artifact"].setdefault("open_risks", []).insert(0, "Studio prompt check: " + line)
     tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
     return tasks.transition(project, task["id"], "needs_approval", detail="Prompt staged; Studio has not changed groups.yaml or spent credits.", pipe=pipe)
 
@@ -837,9 +867,9 @@ def approve_group_prompt(project, task_id, pipe=tasks.PIPE):
     prompt = str(artifact.get("prompt") or "").strip()
     if not prompt:
         raise tasks.CapabilityTaskError("staged artifact has no prompt")
-    lim = PROMPT_LIMITS.get(str(task.get("model") or ""))
-    if lim and len(prompt) > lim:
-        raise tasks.CapabilityTaskError(f"the prompt is {len(prompt)} characters and the video model takes at most {lim}; ask for a shorter one")
+    found = prompt_problems(prompt, PROMPT_LIMITS.get(str(task.get("model") or "")))
+    if found:
+        raise tasks.CapabilityTaskError("Studio's prompt check refused it: " + " ".join(found) + " Send it back with this note.")
     groups_path = os.path.join(directory, "groups.yaml")
     with take_lock(groups_path):
         data = _load(groups_path)

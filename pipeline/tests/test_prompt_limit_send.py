@@ -42,6 +42,14 @@ def main():
     started.clear(); sent.clear()
     r = spend("G2")
     check("a prompt within the limit still goes out", r["ok"] and [w for _, w in started] == ["submit beat G2"], (r, started))
+    # Dec 7: the prompt check behind approval and the review window
+    pp = capability_runner.prompt_problems
+    check("a clean prompt passes the check", pp("镜头固定。图片1中的女人站在门口，暖色台灯从左侧打亮她的手。", 4000) == [])
+    dirty = "模型：seedance_dreamina（17 credits/秒，rules/models.yaml）。本版修复上一版。图片1 = masters/杨也_ref.png"
+    found = " ".join(pp(dirty, 4000))
+    check("routing, credits, paths, file names and revision notes are all caught",
+          all(w in found for w in ("credits", "model routing", "file names or paths", "image or video file names", "revision history")), found)
+    check("length over the limit is caught", "4000" in " ".join(pp("镜" * 4100, 4000)))
     print(f"{sum(RESULTS)} passed, {len(RESULTS) - sum(RESULTS)} failed")
     sys.exit(0 if all(RESULTS) else 1)
 
