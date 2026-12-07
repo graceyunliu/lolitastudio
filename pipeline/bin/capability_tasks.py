@@ -252,3 +252,27 @@ def list_tasks(project, pipe=PIPE):
             except (OSError, yaml.YAMLError):
                 continue
     return sorted(out, key=lambda row: row.get("updated_at") or row.get("id") or "", reverse=True)
+
+
+def close_interrupted(pipe=PIPE):
+    """At Studio start, any task still prepared or running belongs to a process that no longer exists (tasks run in
+    Studio's own threads). Mark each failed with a plain reason so Studio stops showing it as working forever
+    (Dec 6: a visual bibles task sat at "running" for over half an hour after a restart). -> [(project, task_id)]"""
+    closed = []
+    root = os.path.join(pipe, "projects")
+    for name in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+        directory = os.path.join(root, name)
+        if not os.path.isfile(_events_path(directory)) or not os.path.isfile(os.path.join(directory, "project.yaml")):
+            continue
+        latest = {}
+        for event in events(name, pipe):
+            if event.get("task"):
+                latest[event["task"]] = event.get("status")
+        for task_id, status in latest.items():
+            if status in ("prepared", "running"):
+                try:
+                    transition(name, task_id, "failed", detail="interrupted: Studio restarted while it was working", pipe=pipe)
+                    closed.append((name, task_id))
+                except (CapabilityTaskError, OSError, ValueError):
+                    pass
+    return closed

@@ -4230,6 +4230,7 @@ def serve(pid, port=8777, open_browser=True):
     audience_jobs.resume(lgc.ROOT, lgc.env().get("APIFY_TOKEN"))
     demand_workspace.resume(lgc.ROOT, lgc.env().get("APIFY_TOKEN"))
     threading.Thread(target=room.on_server_start, daemon=True).start()   # closes Room turns cut off by a restart
+    threading.Thread(target=capability_tasks.close_interrupted, daemon=True).start()   # Studio tasks cut off by a restart are marked failed, not left "working"
     threading.Thread(target=_warm, daemon=True).start()                  # reads every project once, so the first Projects menu is quick
     url = f"http://127.0.0.1:{port}/"
     print(f"lolitagc app for {pid}: {url}   (Ctrl+C to stop)")
