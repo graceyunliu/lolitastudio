@@ -908,6 +908,44 @@ def _ids(xs, n=6):
     return ", ".join(xs[:n]) + (f" and {len(xs) - n} more" if len(xs) > n else "")
 
 
+TASK_LABELS = {"develop_source": ("the source brief", "Story"), "design_structure": ("the structured script", "Story"),
+               "build_bibles": ("the visual bibles", "Story"), "plan_shots": ("the shot and group plan", "Story"),
+               "write_group_prompt": ("a video prompt", "Beats"), "review_video": ("a take review", "Beats")}
+
+
+def task_steps(d):
+    """Studio assignments in flight (AGE-399): the latest state of each capability from tasks.jsonl, so NEXT says the same
+    thing as the tab that shows the assignment. -> [{who, text, kind, shots, blocked}] running first, then approvals, then failures."""
+    path = os.path.join(d, "tasks.jsonl")
+    last = {}
+    with contextlib.suppress(OSError):
+        for line in open(path, encoding="utf-8"):
+            with contextlib.suppress(ValueError):
+                e = json.loads(line)
+                if e.get("capability") and e.get("status"):
+                    last[e["capability"]] = e
+    out = {"running": [], "needs_approval": [], "failed": []}
+    for cap, e in last.items():
+        label, tab = TASK_LABELS.get(cap, (cap.replace("_", " "), "Story"))
+        st = e["status"]
+        if st in ("running", "prepared"):
+            out["running"].append({"who": "Studio", "text": f"Studio: working on {label} (results wait for you on the {tab} tab)", "kind": "task_running", "shots": [], "blocked": False})
+        elif st == "needs_approval":
+            out["needs_approval"].append({"who": "You", "text": f"You: review and approve {label} on the {tab} tab", "kind": "task_approval", "shots": [], "blocked": False})
+        elif st == "failed":
+            why = {"timeout": "it ran out of time"}.get(str(e.get("detail") or ""), str(e.get("detail") or "it stopped"))
+            out["failed"].append({"who": "You", "text": f"You: {label} did not finish ({why}); start it again on the {tab} tab", "kind": "task_failed", "shots": [], "blocked": False})
+    return out["needs_approval"] + out["failed"] + out["running"]
+
+
+def has_edited_render(p, d):
+    """True when the Cut tab has an edited film to review (same file names ui.edited_cuts reads)."""
+    rdir = os.path.join(p.get("_vroot") or d, "renders")
+    with contextlib.suppress(OSError):
+        return any(re.match(r"montage-v\d+.*\.mp4$", f) or re.match(r".+-compile-edit-v\d+\.mp4$", f) for f in os.listdir(rdir))
+    return False
+
+
 def order_next(free, held, qline, limit=4):
     """Order of the NEXT list (AGE-400). The step that moves the project forward comes first. Open questions lead only
     when one of them is holding a step back (or nothing else can move); otherwise they follow the free steps, so a
@@ -1142,7 +1180,9 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
             add("Studio", "clips_make", beats_make, lambda x: f"make beat takes for {_ids(x)} (Beats tab; you confirm the cost)", "clips")
 
     def g_edit():
-        if G["edit"]["state"] == "active":
+        if G["edit"]["state"] == "active" and not has_edited_render(p, d):   # AGE-399: say what the Cut tab says when there is no cut yet
+            add("You", "edit", [], lambda _: "build the first cut on the Cut tab", "edit")
+        elif G["edit"]["state"] == "active":
             add("You", "edit", [], lambda _: "check the latest render’s gates on the Cut tab, approve it, then lock it as final", "edit")
         elif G["edit"]["state"] != "done":
             plan = os.path.join(PROJ, p.get("id", ""), "structure", "edit-plan.md")
@@ -1202,6 +1242,7 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
                     lambda _: f"add bible entries for {', '.join(missing_bibles[:5])}", "masters")
         except (OSError, ValueError, yaml.YAMLError):
             add("Production designer", "bibles", [], lambda _: "check the character bible format", "masters")
+    steps = task_steps(d) + steps   # assignments in flight come first, so NEXT matches the tab that shows them (AGE-399)
     free = [s for s in steps if not s["blocked"]]
     held = [s for s in steps if s["blocked"]]
     qline = None

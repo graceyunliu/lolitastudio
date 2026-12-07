@@ -2472,6 +2472,9 @@ async function vpEditor(el,id,inDialog,restTo){
 function productionControl(){
   const beats=(S.beats||[]).filter(x=>!x.error), by=Object.fromEntries((S.shots||[]).map(x=>[x.id,x]));
   if(!beats.length)return "";
+  // AGE-399: past production (or production waived), Beats does not invent its own next decision; the NEXT banner owns it
+  const pi=(S.phases||[]).indexOf(S.phase), prodI=(S.phases||[]).indexOf("produce"), pg=((S.gates||{}).produce)||"";
+  if((pi>prodI&&prodI>=0)||pg==="waived"||pg==="done")return "";
   const noFrame=beats.find(b=>!b.start&&!TXT(b.model));
   const frameReview=beats.find(b=>{const s=by[b.anchor]||{};return !b.start&&(s.stills||[]).length});
   const noPrompt=beats.find(b=>!b.prompt_provenance?.task);

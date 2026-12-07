@@ -32,5 +32,34 @@ class NextOrder(unittest.TestCase):
         self.assertEqual(out[0]["text"], "a")
 
 
+class StageAgreement(unittest.TestCase):
+    """AGE-399: NEXT says what the tabs say."""
+    def test_task_steps(self):
+        import json, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "tasks.jsonl"), "w") as f:
+                for e in [{"capability": "build_bibles", "status": "running"}, {"capability": "build_bibles", "status": "failed", "detail": "timeout"},
+                          {"capability": "design_structure", "status": "needs_approval"}, {"capability": "plan_shots", "status": "running"}]:
+                    f.write(json.dumps(e) + "\n")
+            out = [x["text"] for x in lgc.task_steps(d)]
+        self.assertEqual(out[0], "You: review and approve the structured script on the Story tab")
+        self.assertIn("You: the visual bibles did not finish (it ran out of time); start it again on the Story tab", out)
+        self.assertTrue(any(t.startswith("Studio: working on the shot and group plan") for t in out))
+        self.assertFalse(any("working on the visual bibles" in t for t in out))   # only the latest state counts
+
+    def test_no_tasks_file(self):
+        self.assertEqual(lgc.task_steps("/nonexistent"), [])
+
+    def test_has_edited_render(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "renders"))
+            self.assertFalse(lgc.has_edited_render({"_vroot": d}, d))
+            open(os.path.join(d, "renders", "x-compile-both-v1.mp4"), "w").close()
+            self.assertFalse(lgc.has_edited_render({"_vroot": d}, d))
+            open(os.path.join(d, "renders", "montage-v2-share.mp4"), "w").close()
+            self.assertTrue(lgc.has_edited_render({"_vroot": d}, d))
+
+
 if __name__ == "__main__":
     unittest.main()
