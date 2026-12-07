@@ -4519,6 +4519,51 @@ def _warm():
         pass
 
 
+def _waiting_for_limit(task, now):
+    """A task that failed on Claude's session limit, before the limit lifts. Trying it again would only fail again
+    (Dec 7: 266 failed take reviews piled up in three hours and slowed every Studio screen)."""
+    import limit_retry
+    failed_at = limit_retry.task_failed_at(task)
+    return bool(failed_at) and limit_retry.still_limited(task.get("detail"), failed_at, now)
+
+
+_LIMIT_RETRIED = set()
+
+
+def auto_retry_prompts(once=False):
+    """Dec 7: the Claude session limit stopped three beat prompt rewrites ("start it again on the Beats tab"). Once the stated
+    reset has passed, a beat still waiting on a revision whose latest prompt task failed on the limit gets one new try."""
+    import limit_retry
+    while True:
+        try:
+            now = datetime.datetime.now().astimezone()
+            for pid in sorted(os.listdir(lgc.PROJ)):
+                d = os.path.join(lgc.PROJ, pid)
+                if pid.startswith("_") or not os.path.isfile(os.path.join(d, "source", "script-spec.yaml")):
+                    continue
+                tasks = capability_tasks.list_tasks(pid)
+                groups = lgc.load_groups(d)
+                for g in groups:
+                    why = g.get("revision_required")
+                    gid = str(g.get("id"))
+                    mine = sorted((t for t in tasks if t.get("capability") == "write_group_prompt" and str((t.get("scope") or {}).get("group")) == gid),
+                                  key=lambda t: str(t.get("updated_at") or ""))
+                    if not why or not mine:
+                        continue
+                    last = mine[-1]
+                    failed_at = limit_retry.task_failed_at(last)
+                    key = (pid, last.get("id"))
+                    if last.get("status") == "failed" and failed_at and key not in _LIMIT_RETRIED \
+                            and limit_retry.retry_due(last.get("detail"), failed_at, now):
+                        _LIMIT_RETRIED.add(key)
+                        _assign_revision(pid, d, groups, g, why, "after the limit reset")
+        except Exception as e:
+            print("auto retry prompts:", type(e).__name__, e)
+        if once:
+            return
+        time.sleep(60)
+
+
 def auto_review_takes(once=False):
     """Rule 3 (Dec 6, "the builder never grades"): every beat take Dreamina hands back goes to the Script Supervisor for a
     review before Grace looks at it. Every minute: downloaded beat takes in Studio-native projects (with a structured
@@ -4530,8 +4575,10 @@ def auto_review_takes(once=False):
                 d = os.path.join(lgc.PROJ, pid)
                 if pid.startswith("_") or not os.path.isfile(os.path.join(d, "source", "script-spec.yaml")) or not os.path.isfile(os.path.join(d, "jobs.jsonl")):
                     continue
+                now = datetime.datetime.now().astimezone()
                 reviewed = {str((x.get("scope") or {}).get("take")) for x in capability_tasks.list_tasks(pid)
-                            if x.get("capability") == "review_video" and x.get("status") != "failed"}   # a failed review is tried again
+                            if x.get("capability") == "review_video" and (x.get("status") != "failed"      # a failed review is tried again,
+                                                                          or _waiting_for_limit(x, now))}  # but not while the Claude limit still holds
                 queued = {t["what"] for t in TASKS if t.get("pid") == pid and t.get("kind") == "capability" and t.get("state") == "running"}
                 groups = {str(g.get("id")) for g in lgc.load_groups(d)}
                 for j in V.read_jobs(d):
@@ -4569,6 +4616,7 @@ def serve(pid, port=8777, open_browser=True):
     threading.Thread(target=room.on_server_start, daemon=True).start()   # closes Room turns cut off by a restart
     threading.Thread(target=capability_tasks.close_interrupted, daemon=True).start()
     threading.Thread(target=auto_review_takes, daemon=True).start()          # every new beat take gets a Script Supervisor review
+    threading.Thread(target=auto_retry_prompts, daemon=True).start()        # a prompt rewrite stopped by the Claude limit is tried again after the reset
     threading.Thread(target=__import__("take_import").watch, daemon=True).start()   # Dreamina website downloads filed on their group (AGE-403)   # Studio tasks cut off by a restart are marked failed, not left "working"
     threading.Thread(target=_warm, daemon=True).start()                  # reads every project once, so the first Projects menu is quick
     url = f"http://127.0.0.1:{port}/"

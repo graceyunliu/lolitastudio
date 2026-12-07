@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 18:43 (session limit)
+
+When Claude's session limit fails a teammate's task, Studio now shows it as waiting for the reset instead of failed, pauses automatic reviews until then, and retries the failed prompt rewrites once after the reset. Before, each failed review started another one a minute later and hundreds of failed task folders built up.
+
 ## 2026-12-07 14:45 (redo with a note)
 
 Send an approved bible or plan back with what to change.
