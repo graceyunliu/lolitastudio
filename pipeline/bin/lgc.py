@@ -908,6 +908,19 @@ def _ids(xs, n=6):
     return ", ".join(xs[:n]) + (f" and {len(xs) - n} more" if len(xs) > n else "")
 
 
+def order_next(free, held, qline, limit=4):
+    """Order of the NEXT list (AGE-400). The step that moves the project forward comes first. Open questions lead only
+    when one of them is holding a step back (or nothing else can move); otherwise they follow the free steps, so a
+    posting-only question never sits in front of production work. The question line is always kept within the limit."""
+    limit = max(1, limit)
+    if not qline:
+        return (free + held)[:limit]
+    if held or not free:
+        return [qline] + (free + held)[:limit - 1]
+    head = free[:max(1, limit - 1)]
+    return head + [qline] + held[:max(0, limit - 1 - len(head))]
+
+
 def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
     """NEXT as a short list: the open questions as one line, then the next work steps by owner (You, ChatGPT, Claude,
     Studio). A question blocks only the steps its `blocks:` names. -> [{who, text, kind, shots, blocked}]"""
@@ -1191,11 +1204,11 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
             add("Production designer", "bibles", [], lambda _: "check the character bible format", "masters")
     free = [s for s in steps if not s["blocked"]]
     held = [s for s in steps if s["blocked"]]
-    lines = []
+    qline = None
     if Q:
-        lines.append({"who": "You", "kind": "question", "shots": [], "blocked": False,
-                      "text": (f"1 question: {_short(Q[0]['q'])}" if len(Q) == 1 else f"{len(Q)} questions, first: {_short(Q[0]['q'])}")})
-    lines += (free + held)[: max(1, limit - len(lines))]
+        qline = {"who": "You", "kind": "question", "shots": [], "blocked": False,
+                 "text": (f"1 question: {_short(Q[0]['q'])}" if len(Q) == 1 else f"{len(Q)} questions, first: {_short(Q[0]['q'])}")}
+    lines = order_next(free, held, qline, limit)
     if not lines:
         lines.append({"who": "", "kind": "done", "shots": [], "blocked": False,
                       "text": "Project complete." if phase == "done" else "Nothing Studio can see to do next."})

@@ -53,7 +53,7 @@ def _ts():
 DEFAULTS = {
     "daily_calls_cap": None,
     "models": {"room": "sonnet", "task": "sonnet", "setup": "sonnet"},
-    "max_parallel": 4, "wave1_cap": 6, "wave2_cap": 2, "seat_timeout_s": 120, "max_turns": 8,
+    "max_parallel": 4, "wave1_cap": 6, "wave2_cap": 2, "seat_timeout_s": 120, "task_timeout_s": 900, "task_max_turns": 40, "max_turns": 8,
     "dedupe_threshold": 0.5, "dedupe_min_words": 4,
     "max_speakers": 3, "reply_max_words": 45, "reply_max_sentences": 2, "chair_max_sentences": 1,
     "read_dirs": ["pipeline/projects", "pipeline/rules", "pipeline/docs", "pipeline/team", "library", "kb"],
@@ -1138,7 +1138,8 @@ def seat_args(seat, kind, sysfile, schema, cwd=None):
         a += ["--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
     if cli.get("settings_file"):
         a += ["--settings", ensure_team_files()]
-    a += ["--max-turns", str(int(st.get("max_turns") or 8))]
+    turns = st.get("task_max_turns") if kind == "task" else None   # Studio tasks (bibles, plans, reviews) read many files; chat replies stay short
+    a += ["--max-turns", str(int(turns or st.get("max_turns") or 8))]
     if cli.get("no_session_persistence"):
         a += ["--no-session-persistence"]
     if cli.get("setting_sources"):
@@ -1544,7 +1545,8 @@ def call_seat(seat, kind, prompt, sysfile, cwd, holder=None, room=None, turn=Non
     args = seat_args(seat, kind, sysfile, schema)
     if not st["cli"].get("system_prompt_file"):
         prompt = open(sysfile, encoding="utf-8").read() + "\n\n" + prompt
-    proc = Proc(args, prompt, cwd, int(st.get("seat_timeout_s") or 120), holder)
+    limit_s = st.get("task_timeout_s") if kind == "task" else None   # a Room reply gets seat_timeout_s; a Studio task gets task_timeout_s
+    proc = Proc(args, prompt, cwd, int(limit_s or st.get("seat_timeout_s") or 120), holder)
     r = proc.run()
     obj = parse_json_out(r["out"])
     model = args[args.index("--model") + 1]

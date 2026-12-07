@@ -214,7 +214,10 @@ def main():
     d, p, shots, edit, takes, media = lgc.load("jiuweihu3")
     NL = lgc.next_steps(p, shots, takes, edit, limit=8)
     texts = [x["text"] for x in NL]
-    check("NEXT: two questions as one line", NL[0]["text"].startswith("2 questions, first: Which arrow colour?"), texts)
+    qlines = [t for t in texts if "question" in t and t.startswith(("1 question", "2 questions"))]
+    check("NEXT: two questions as one line", qlines == [next((t for t in texts if t.startswith("2 questions, first: Which arrow colour?")), None)], texts)
+    # AGE-400: a question leads only when it holds a step back; otherwise the step that moves the project leads
+    check("NEXT: a question leads only when it holds a step", NL[0]["kind"] != "question" or any(x["blocked"] for x in NL) or len(NL) == 1, texts)
     fixl = next((x for x in NL if x["kind"] == "stills_fix"), None)
     if fixl:
         check("NEXT: a question blocking S03 takes only S03 out of the fix step", "S03" not in fixl["shots"] and "S03 waits for a question" in fixl["text"] and not fixl["blocked"], fixl)

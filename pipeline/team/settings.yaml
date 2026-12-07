@@ -32,6 +32,8 @@ max_speakers: 3          # seats that may post a bubble per turn, the chair not 
 reply_max_words: 45      # about this many words per bubble (Chinese: two characters to a word)
 reply_max_sentences: 2   # a longer reply shows its first sentences; the rest sits under "more" in the bubble
 chair_max_sentences: 1   # the chair: one sentence, a decision Grace must make or a fact correction
+task_timeout_s: 900      # Dec 6: Studio tasks (visual bibles, shot plans, reviews) get 15 minutes; the bibles task timed out 3 times at the Room's 3-minute limit
+task_max_turns: 40       # Dec 6: tasks read the script, bibles and kb files; the Room's 8 turns is too few
 seat_timeout_s: 180      # Nov 28: 120 -> 180 so kb-reading seats have time to open files; a seat that takes longer gets a grey "timed out" line and the next seat speaks
 
 # What seats may read (Grace, Nov 26), relative to the lolitagc folder. Read only: seats have no write tool.
