@@ -56,8 +56,8 @@ def run(base):
         with sp() as p:
             br = p.chromium.launch()
             ctx = br.new_context(viewport={"width": 1512, "height": 793})
-            ctx.on("page", lambda pg_: pg_.close())   # a button that opens a new tab counts as doing something
             pg = ctx.new_page()
+            ctx.on("page", lambda pg_: pg_.close() if pg_ is not pg else None)   # a button that opens a new tab counts as doing something
             url = f"http://127.0.0.1:{port}/?project=jiuweihu4"
             for tab in ["room", "story", "refs", "scenes", "shots", "beats", "cut", "bridge", "jobs"]:
                 pg.goto(url + "&tab=" + tab, wait_until="domcontentloaded")

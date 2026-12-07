@@ -1348,7 +1348,7 @@ function renderDev(){
     sd.addEventListener("drop",e=>scUp(e.dataTransfer.files[0]))}
   const it=$("#ideatxt"); if(it){let tm;it.oninput=()=>{const v=it.value.trim();const action=$("#devcopy")||$("#devnative");if(action)action.disabled=!v;clearTimeout(tm);tm=setTimeout(async()=>{await api("/api/storyidea",{text:it.value});S.idea=it.value},600)}}
   if(native){
-    $("#devnative").onclick=async()=>{if($("#ideatxt")){await api("/api/storyidea",{text:$("#ideatxt").value});S.idea=$("#ideatxt").value}const pp=$("#preproduction");pp.scrollIntoView({behavior:"smooth",block:"start"});const go=[...pp.querySelectorAll("button.btn")].find(b=>!b.disabled&&b.offsetParent);if(go)go.click()};
+    if($("#devnative"))$("#devnative").onclick=async()=>{if($("#ideatxt")){await api("/api/storyidea",{text:$("#ideatxt").value});S.idea=$("#ideatxt").value}const pp=$("#preproduction");pp.scrollIntoView({behavior:"smooth",block:"start"});const go=[...pp.querySelectorAll("button.btn")].find(b=>!b.disabled&&b.offsetParent);if(go)go.click()};
   } else if(!x.from_script){
   $("#devcopy").onclick=async()=>{if($("#ideatxt")){await api("/api/storyidea",{text:$("#ideatxt").value});S.idea=$("#ideatxt").value}
     const r=await api("/api/devrequest",{step:x.id});if(!r.ok){toast(r.text||"failed");return}copyText(r.text,"Request copied: paste it into the project's Claude chat")};
