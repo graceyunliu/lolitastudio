@@ -3305,6 +3305,9 @@ def _set_status_if(pid, sid, from_states, to):
         _review_write(d, p.get("_version"), sid, {"status": to})
 
 
+CAPABILITY_SLOTS = threading.Semaphore(3)
+
+
 def _task(pid, shot, kind, what, est, fn):
     _TID[0] += 1
     t = dict(id=_TID[0], pid=pid, shot=shot, kind=kind, what=what, est=est, state="running",
@@ -3313,7 +3316,11 @@ def _task(pid, shot, kind, what, est, fn):
 
     def run():
         try:
-            ok, msg = fn()
+            if kind == "capability":     # Dec 7: 10 beats' directions at once used up the Claude session limit; 3 at a time
+                with CAPABILITY_SLOTS:
+                    ok, msg = fn()
+            else:
+                ok, msg = fn()
             t.update(state="done" if ok else "failed", msg=msg[-1500:])
         except Exception as e:
             t.update(state="failed", msg=f"{type(e).__name__}: {e}")
