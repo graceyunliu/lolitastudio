@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 05:47 (stills, produce)
+
+Codex usage limit no longer strands stills: the window offers the API still model per missing shot. `make: edit` shots (cards) skip stills and clips. Stills window ticks what NEXT asks for.
+
 ## 2026-12-07 05:33 (produce, plan step)
 
 Beat anchors that are descriptions fall back to the first shot, so NEXT no longer goes blank after a plan is approved; the plan step must give a shot id. Story card shows who is redoing a step.

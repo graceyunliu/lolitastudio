@@ -837,7 +837,7 @@ def progress(p, shots=None, d=None):
             beat_kept.update(g.get("shots") or [])
     sdirs = [p.get("_stills_v"), os.path.join(media, "stills")]
     approved = [s["id"] for s in live if s.get("keeper_still") or s.get("status") in ("stills_approved", "motion_ready", "keeper")]
-    kept = [s["id"] for s in live if s.get("keeper_clip") or s.get("status") == "keeper" or s["id"] in beat_kept]
+    kept = [s["id"] for s in live if s.get("keeper_clip") or s.get("status") == "keeper" or s["id"] in beat_kept or edit_made(s)]
     if not live:
         put("produce", "unknown")
     else:
@@ -1077,6 +1077,8 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
         for g in gl:                      # beats: one take per beat from its anchor's start still (or the previous take)
             if (rvv.get(g["id"]) or {}).get("keeper_clip") or g["id"] in running:
                 continue
+            if all(edit_made(by_id.get(i)) for i in (g.get("shots") or []) if i in by_id):
+                continue
             if _shot_files([p.get("_clips")], g["id"], VIDX):
                 beats_review.append(g["id"])
             elif g.get("start") == "chain" or (anchor_id(g) in P["approved"]) or t2v:
@@ -1087,7 +1089,7 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
                     beats_make.append(g["id"])
         for s in live:
             sid = s["id"]
-            if sid in P["kept"]:
+            if sid in P["kept"] or edit_made(s):
                 continue
             if sid in in_group and sid not in anchors:      # made as part of its beat's take: no own still or clip
                 continue
@@ -1658,6 +1660,11 @@ def markdown_prompt(d, source):
 def _review(d):
     f = os.path.join(d, "review.yaml")
     return (yload(f) or {}) if os.path.exists(f) else {}
+
+
+def edit_made(s):
+    """A shot the edit makes (a title or black card): no still, no clip, no beat take. Plan step writes make: edit."""
+    return str((s or {}).get("make") or "").lower() == "edit"
 
 
 def anchor_id(g):

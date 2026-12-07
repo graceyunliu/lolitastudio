@@ -83,9 +83,13 @@ def main():
     problems = runner.plan_problems(root, {"shots": [EMPTY], "groups": [{"id": "G1", "shots": ["S01"], "anchor": "the hall"}], "blocking_maps": [MAP]})
     assert any("anchor must be one of its shot ids" in p for p in problems), problems
 
+    # a card the edit makes needs no still or clip, and the stills job does not offer it
+    assert lgc.edit_made({"make": "edit"}) and not lgc.edit_made({"make": None})
+    assert "make: edit" in runner.PLAN_INSTRUCTION
+
     # approved steps can be redone from the Story tab
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
-    assert "data-capredo" in ui and "Studio's plan check" in ui
+    assert "data-capredo" in ui and 's.make!=="edit"' in ui and "Studio's plan check" in ui
     print("plan check: 9 checks passed")
 
 

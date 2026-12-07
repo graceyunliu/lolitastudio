@@ -873,7 +873,9 @@ function plainMsg(t){t=String(t==null?"":t);
 // Which stills a ChatGPT job offers: every shot without an approved start (ticked; never a chained shot), end stills of shots with an approved
 // start (ticked where the plan names an end still), and the shots the latest stills check marked FIX or REDO.
 function jobPlan(S){const sh=(S.shots||[]).filter(s=>s.status!=="cut");
-  const starts=sh.filter(s=>!s.keeper_still&&chainOf(s,S)===null).map(s=>({key:s.id+"_start",shot:s.id,on:true,note:(s.stills||[]).length?`${s.stills.length} made, none approved`:""}));
+  // Ticked: the shots NEXT asks stills for (a beat's anchor, not every shot inside a beat; never a card the edit makes).
+  const want=new Set(((S.next_list||[]).find(x=>x.kind==="stills_make")||{}).shots||[]);
+  const starts=sh.filter(s=>!s.keeper_still&&chainOf(s,S)===null&&s.make!=="edit").map(s=>({key:s.id+"_start",shot:s.id,on:want.size?want.has(s.id):true,note:(s.stills||[]).length?`${s.stills.length} made, none approved`:""}));
   // a chained shot whose end_frame names an end still made from another shot's end still is offered too (2026-11-28)
   const fromEnd=s=>!!s.end_from&&!!s.end_planned&&!s.end_frame_file;
   const ends=sh.filter(s=>(s.keeper_still&&!s.end_frame_file)||fromEnd(s)).map(s=>fromEnd(s)
@@ -3384,6 +3386,15 @@ function watchBuild(J){
   if(exportFinished) load();
   paintBuild();
 }
+// One start frame per shot through /api/estimate then /api/spend, the path a single "Make start frame" takes.
+async function stillsViaApi(ids,b){let made=0,cost=0,fail=[];b.disabled=true;
+  for(const id of ids){b.textContent=`Sending ${id} (${made+fail.length+1} of ${ids.length})…`;
+    const body=clipBodyDefault(S,{kind:"frames",shot:id,n:1});const r=await api("/api/estimate",body);
+    if(!r.token){fail.push(`${id}: ${plainMsg(r.msg||"no estimate")}`);continue}
+    const s=await api("/api/spend",{...body,token:r.token});if(s.ok){made++;cost+=+(r.total||0)}else fail.push(`${id}: ${plainMsg(s.msg||"not sent")}`)}
+  b.textContent=`${made} sent${cost?` (about $${cost.toFixed(2)})`:""}. They appear on each shot in about a minute.`;
+  if(fail.length){const u=document.createElement("ul");u.className="meta";u.innerHTML=fail.map(x=>`<li>${esc(x)}</li>`).join("");b.after(u)}
+  pollJobs();load()}
 async function pollJobs(){
   let J; try{J=await api("/api/jobs")}catch(e){return}
   stillsPending=J.tasks.filter(t=>t.kind==="stills_codex"&&t.state==="running").flatMap(t=>t.keys||[]);
@@ -3393,6 +3404,13 @@ async function pollJobs(){
     stillsTask=null;
     const status=$("#stills-job-status");
     if(status)status.textContent=stills.msg;
+    // Dec 7, 罗真与杨也: "Codex reached a usage limit" left 13 stills unmade and no way on. Offer the paid still model,
+    // one shot at a time through the same cost check every frame goes through.
+    const miss=((stills.msg||"").match(/Still missing:\s*([^.]+)/)||[])[1];
+    if(status&&miss){const keys=miss.split(",").map(x=>x.trim()).filter(k=>/_start$/.test(k));
+      if(keys.length){const b=document.createElement("button");b.className="btn primary";b.id="stills-api";
+        b.textContent=`Make ${keys.length} with ${stillOf(S)?.label||"the still model"} instead`;
+        status.after(b);b.onclick=()=>stillsViaApi(keys.map(k=>k.replace(/_start$/,"")),b)}}
     toast(stills.state==="done"?"ChatGPT stills are ready to review.":stills.msg);
     load();
   }

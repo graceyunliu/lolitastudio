@@ -98,6 +98,8 @@ scene, transition_out, motion_prompt, locks, risk_tags, notes.
 - On every shot with a non-empty emotion also give camera_setup (a camera name from that scene's blocking map) and
   blocking: character id -> {start: mark, end: mark (only if they move), facing: another character id or a mark}.
 - scene must equal the id of a blocking map.
+- A shot the edit makes instead of the camera (a black card, a title card, text on black) gets make: edit; it needs no
+  still, clip or blocking.
 
 blocking_maps: one per set, the top-down plan the blocking refers to. Each map:
   {id: the same value the shots use as scene, cast: {character id: name}, line: [mark, mark] (the 180-degree line
