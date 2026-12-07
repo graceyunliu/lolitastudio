@@ -6,6 +6,10 @@ The full history, one row per change with the reason and the backup folder, is i
 
 Slow motion rule changed (Grace): never on the contact, long on the consequence. fight-rhythm.md rule 4 and R28; wuxia lean wording. No code changed. Backup: _to_delete/slowmo-rule-2026-12-07/.
 
+## 2026-12-07 06:08 (stills check)
+
+Stills made before the approved references drop out of the check once newer ones exist.
+
 ## 2026-12-07 06:01 (NEXT bar)
 
 NEXT opens the tab for its step; no paid fixes offered on stills about to be remade; References card names what waits for approval.

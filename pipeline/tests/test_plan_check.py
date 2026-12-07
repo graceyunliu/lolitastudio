@@ -109,6 +109,9 @@ def main():
     open(os.path.join(root, "masters", "luo_ref_c1.png"), "wb").write(b"x")
     pp = {"masters": [{"id": "luo", "file": "masters/luo_ref_c1.png", "approved": True}]}
     assert lgc.refs_needed(pp, [good], root) == [] and lgc._before_refs(pp, root, good, [old])
+    time.sleep(0.05)
+    new = os.path.join(root, "S02_start_c2.png"); open(new, "wb").write(b"x")
+    assert lgc.after_refs(pp, root, good, [old, new]) == [new] and lgc.after_refs(pp, root, good, [old]) == [old]
     import images
     assert "almond eyes" in images.charref_prompt("luo", {"face": "almond eyes"}) and "animal" in images.charref_prompt("奶牛猫", {})
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()

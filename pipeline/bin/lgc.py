@@ -1116,7 +1116,7 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
                     fix.append((sid, v["verdict"]))
                 elif starts:
                     review_.append(sid)
-                    if not check_covers(v, stills_to_check(s, files, rej)):
+                    if not check_covers(v, after_refs(p, d, s, stills_to_check(s, files, rej))):
                         need_check.append(sid)
                 else:
                     make_start.append(sid)
@@ -2089,6 +2089,15 @@ def _before_refs(p, d, s, files):
             if os.path.exists(f):
                 ts.append(os.path.getmtime(f))
     return bool(ts) and all(os.path.getmtime(f) < max(ts) for f in files if os.path.exists(f))
+
+
+def after_refs(p, d, s, files):
+    """A shot's stills minus those made before its people's approved references, when newer ones exist (the old ones
+    guessed the faces: not worth checking, fixing or approving)."""
+    if not files or not _before_refs(p, d, s, [files[0]]) and not any(_before_refs(p, d, s, [f]) for f in files):
+        return files
+    newer = [f for f in files if not _before_refs(p, d, s, [f])]
+    return newer or files
 
 
 def refs_needed(p, shots, d):

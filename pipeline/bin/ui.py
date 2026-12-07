@@ -479,7 +479,7 @@ def state(pid):
         end_from = lgc.end_from(s, shots) if not t2v_ else None
         end_state = lgc.chain_end_state(s, shots, stills, verd.get(s["id"]), rej)[0] if not t2v_ else None
         end_shot = next((x for x in shots if x.get("id") == end_from), {}) if end_from else {}
-        live_stills = lgc.stills_to_check(s, stills, rej) if not t2v_ and not ks and s.get("status") != "cut" and chain is None else []
+        live_stills = lgc.after_refs(p, d, s, lgc.stills_to_check(s, stills, rej)) if not t2v_ and not ks and s.get("status") != "cut" and chain is None else []
         out_shots.append(dict(
             id=s["id"], beat=s.get("beat"), lyric=s.get("lyric"), time=s.get("time"), tier=s.get("tier"),
             model=model, model_src=model_src, shot_model=s.get("model"),

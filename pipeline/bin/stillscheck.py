@@ -67,6 +67,7 @@ def due(pid):
         if not need_end:
             files = [f for f in files if not re.search(r"_end[_.\-]", os.path.basename(f), re.I)]
         files = sorted(set(files), key=lambda f: (bool(re.search(r"_end[_.\-]", os.path.basename(f), re.I)), os.path.basename(f)))
+        files = lgc.after_refs(p, d, s, files)        # not the stills made before the people's references (Dec 7)
         if files and not lgc.check_covers(V.get(s["id"]), files):
             out.append({"shot": s["id"], "stills": files, "end": need_end})
     return ctx, out
