@@ -2593,9 +2593,14 @@ function renderBeats(){
     const takeSrc=f=>{const m=metaOf(f); if(!m.src_start&&!m.src_end) return "";
       const old=m.src_start&&b.start&&m.src_start!==base(b.start);
       return `<div class="meta" style="width:100%;display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:11px"><span>made from</span>${m.src_start?`${srcThumb(m.src_start_path)}<span style="font-family:var(--mono)">${esc(m.src_start)}</span>`:""}${m.src_end?`<span>to</span>${srcThumb(m.src_end_path)}<span style="font-family:var(--mono)">${esc(m.src_end)}</span>`:""}${old?`<span class="tag" style="color:var(--warn)">made from an earlier start frame</span>`:""}</div>`};
+    // Dec 7 (rule 3): the Script Supervisor reviews every take on its own; its verdict sits on the take before Grace decides
+    const takeReview=f=>{const rv=(metaOf(f)||{}).review;if(!rv)return `<div class="meta" style="width:100%">Script Supervisor review: queued</div>`;
+      if(!rv.recommendation)return `<div class="meta" style="width:100%">Script Supervisor review: ${esc(rv.status==="failed"?"did not finish":"working")}</div>`;
+      const col={keep:"var(--ok)",revise:"var(--warn)",reject:"var(--accent)"}[rv.recommendation]||"inherit";
+      return `<div style="width:100%;font-size:12px;margin:4px 0"><b style="color:${col}">Script Supervisor: ${esc(rv.recommendation)}</b> · ${esc(String(rv.summary||"").split(/(?<=[。.!?])\s/)[0].slice(0,180))}${rv.brief&&rv.recommendation!=="keep"?`<details><summary class="meta">What to change</summary><p class="meta">${esc(rv.brief)}</p></details>`:""}</div>`};
     const takeCard=(f)=>{const i=b.takes.indexOf(f);const k=f===b.keeper_take;
       return `<div class="cand ${k?"kept":""}"><video id="bv-${esc(b.id)}-${i}" src="${F(f)}" preload="metadata" controls playsinline></video>${segbar(b,`bv-${b.id}-${i}`)}
-        <div class="cf"><div class="fn">${esc(base(f))}</div>${takeSrc(f)}${k?`<span class="badge">✓ kept</span><button class="btn small ghost" data-ba="unset" data-b="${esc(b.id)}">undo</button>`:
+        <div class="cf"><div class="fn">${esc(base(f))}</div>${takeSrc(f)}${takeReview(f)}${k?`<span class="badge">✓ kept</span><button class="btn small ghost" data-ba="unset" data-b="${esc(b.id)}">undo</button>`:
         rejS.has(f)?`<span class="meta">rejected</span><button class="btn small ghost" data-ba="keep" data-b="${esc(b.id)}" data-f="${esc(f)}">Keep instead</button>`:
         `<button class="btn small" data-coldread="${esc(f)}" data-b="${esc(b.id)}" title="A fresh viewer watches the frames with no plan, then a second check compares what they understood with what you meant">Cold read</button><button class="btn small" data-vreview="${esc(f)}" data-b="${esc(b.id)}">Ask Script Supervisor</button><button class="btn small ok" data-ba="keep" data-b="${esc(b.id)}" data-f="${esc(f)}">Keep</button><button class="btn small ghost" data-ba="reject" data-b="${esc(b.id)}" data-f="${esc(f)}">Reject</button>`}</div></div>`};
     const takes=(order.length?`<div class="btakes">${order.map(takeCard).join("")}</div>`:"")+

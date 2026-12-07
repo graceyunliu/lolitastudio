@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 09:03 (take reviews)
+
+Every new beat take is reviewed by the Script Supervisor automatically; the verdict shows on the take.
+
 ## 2026-12-07 08:48 (generation)
 
 Approved beat prompts are sent as approved; several beats generate after one cost check.

@@ -1578,8 +1578,28 @@ def _gate_note(d, gate):
     return m.group(1).strip() if m else ""
 
 
+def _take_reviews(d):
+    """Latest Script Supervisor review per take file -> {file: {recommendation, summary, brief, task, status}}."""
+    out = {}
+    try:
+        for x in sorted(capability_tasks.list_tasks(d), key=lambda x: str(x.get("updated_at") or "")):
+            if x.get("capability") != "review_video":
+                continue
+            f = str((x.get("scope") or {}).get("take") or "")
+            row = {"task": x.get("id"), "status": x.get("status")}
+            ap = (x.get("artifact") or {}).get("path")
+            if ap and os.path.isfile(os.path.join(d, ap)):
+                a = yaml.safe_load(open(os.path.join(d, ap), encoding="utf-8")) or {}
+                row.update(recommendation=a.get("recommendation"), summary=a.get("summary"), brief=a.get("revision_brief"))
+            out[f] = row
+    except Exception:
+        pass
+    return out
+
+
 def beats_state(d, p, shots, media, jobs):
     groups = lgc.load_groups(d)
+    reviews = _take_reviews(d)
     out = []
     for g in groups:
         try:
@@ -1615,7 +1635,8 @@ def beats_state(d, p, shots, media, jobs):
                         takes_meta=[{"file": t_, "last_frame": lasts.get(os.path.basename(t_)) or src[t_].get("last_frame"),
                                      "last_path": _abs(d, p, media, lasts.get(os.path.basename(t_)) or src[t_].get("last_frame")),
                                      "src_start": src[t_].get("start"), "src_start_path": _abs(d, p, media, src[t_].get("start")),
-                                     "src_end": src[t_].get("end"), "src_end_path": _abs(d, p, media, src[t_].get("end"))} for t_ in takes_],
+                                     "src_end": src[t_].get("end"), "src_end_path": _abs(d, p, media, src[t_].get("end")),
+                                     "review": reviews.get(os.path.basename(t_))} for t_ in takes_],
                         rejected=[t_ for t_ in takes_ if os.path.basename(t_) in _rejected_files(d)]))
     return out
 
@@ -4439,6 +4460,40 @@ def _warm():
         pass
 
 
+def auto_review_takes(once=False):
+    """Rule 3 (Dec 6, "the builder never grades"): every beat take Dreamina hands back goes to the Script Supervisor for a
+    review before Grace looks at it. Every minute: downloaded beat takes in Studio-native projects (with a structured
+    script) that have no review task yet get one (it runs in a teammate slot; three at a time)."""
+    import videogen as V
+    while True:
+        try:
+            for pid in sorted(os.listdir(lgc.PROJ)):
+                d = os.path.join(lgc.PROJ, pid)
+                if pid.startswith("_") or not os.path.isfile(os.path.join(d, "source", "script-spec.yaml")) or not os.path.isfile(os.path.join(d, "jobs.jsonl")):
+                    continue
+                reviewed = {str((x.get("scope") or {}).get("take")) for x in capability_tasks.list_tasks(pid) if x.get("capability") == "review_video"}
+                queued = {t["what"] for t in TASKS if t.get("pid") == pid and t.get("kind") == "capability" and t.get("state") == "running"}
+                groups = {str(g.get("id")) for g in lgc.load_groups(d)}
+                for j in V.read_jobs(d):
+                    f, gid = j.get("file"), str(j.get("shot") or "")
+                    if j.get("state") != "downloaded" or not f or gid not in groups or f in reviewed:
+                        continue
+                    what = f"specialist review of {f}"
+                    if what in queued or not os.path.isfile(os.path.join(d, "media", "clips", f)):
+                        continue
+
+                    def go(pid=pid, gid=gid, f=f):
+                        r = capability_runner.run_video_review(pid, gid, f)
+                        return r.get("status") == "needs_approval", r.get("detail") or r.get("status")
+                    _task(pid, gid, "capability", what, 0, go)
+                    queued.add(what)
+        except Exception as e:
+            print("auto take review:", type(e).__name__, e)
+        if once:
+            return
+        time.sleep(60)
+
+
 def serve(pid, port=8777, open_browser=True):
     lgc.load(pid)  # fail early on a bad id
     try:
@@ -4453,6 +4508,7 @@ def serve(pid, port=8777, open_browser=True):
     demand_workspace.resume(lgc.ROOT, lgc.env().get("APIFY_TOKEN"))
     threading.Thread(target=room.on_server_start, daemon=True).start()   # closes Room turns cut off by a restart
     threading.Thread(target=capability_tasks.close_interrupted, daemon=True).start()
+    threading.Thread(target=auto_review_takes, daemon=True).start()          # every new beat take gets a Script Supervisor review
     threading.Thread(target=__import__("take_import").watch, daemon=True).start()   # Dreamina website downloads filed on their group (AGE-403)   # Studio tasks cut off by a restart are marked failed, not left "working"
     threading.Thread(target=_warm, daemon=True).start()                  # reads every project once, so the first Projects menu is quick
     url = f"http://127.0.0.1:{port}/"
