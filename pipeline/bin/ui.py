@@ -1729,21 +1729,30 @@ def beat_review(pid, body):
             groups = lgc.load_groups(d)
             group = next((g for g in groups if str(g.get("id")) == str(gid)), None)
             if group:
-                group["revision_required"] = {"take": name, "reason": reason, "at": datetime.datetime.now().isoformat(timespec="seconds")}
-                _save_groups(d, groups)
-                active = next((t for t in capability_tasks.list_tasks(pid) if t.get("capability") == "write_group_prompt"
-                               and str((t.get("scope") or {}).get("group")) == str(gid)
-                               and t.get("status") in ("prepared", "running", "needs_approval")), None)
-                if not active:
-                    model = group.get("model") or lgc.resolve_model(p, {})[0]
-                    def revise():
-                        result = capability_runner.run_group_prompt(pid, gid, model)
-                        return result.get("status") == "needs_approval", result.get("detail") or result.get("status")
-                    task = _task(pid, gid, "capability", f"revise {gid} prompt after rejected take", 0, revise)
+                task = _assign_revision(pid, d, groups, group, {"take": name, "reason": reason}, "after rejected take")
+                if task:
                     return {"ok": True, "revision_task": task["id"], "msg": "Rejected. Studio assigned the feedback to the Seedance engineer; the revised prompt will wait for approval."}
     else:
         return {"ok": False, "msg": f"unknown action {act}"}
     return {"ok": True}
+
+
+def _assign_revision(pid, d, groups, group, why, label):
+    """Mark a beat's prompt as needing revision and start the Seedance engineer, unless a prompt task is already open."""
+    gid = group.get("id")
+    group["revision_required"] = dict(why, at=datetime.datetime.now().isoformat(timespec="seconds"))
+    _save_groups(d, groups)
+    active = next((t for t in capability_tasks.list_tasks(pid) if t.get("capability") == "write_group_prompt"
+                   and str((t.get("scope") or {}).get("group")) == str(gid)
+                   and t.get("status") in ("prepared", "running", "needs_approval")), None)
+    if active:
+        return None
+    p = lgc.load(pid)[1]
+    model = group.get("model") or lgc.resolve_model(p, {})[0]
+    def revise():
+        result = capability_runner.run_group_prompt(pid, gid, model)
+        return result.get("status") == "needs_approval", result.get("detail") or result.get("status")
+    return _task(pid, gid, "capability", f"revise {gid} prompt {label}", 0, revise)
 
 
 def record_release(pid, body):
@@ -3471,6 +3480,15 @@ def spend_now(pid, body):
             group = next((g for g in lgc.load_groups(d) if str(g.get("id")) == str(body.get("beat"))), None)
             if not group or not (group.get("prompt_provenance") or {}).get("task") or group.get("revision_required"):
                 return {"ok": False, "msg": "Assign this beat to the Seedance engineer and approve its prompt before generating video."}
+            # Dec 7, G10: an approved 4,977-character prompt went to Dreamina (limit 4,000) and failed. Hand it back instead.
+            model = str(body.get("model") or group.get("model") or "")
+            limit = capability_runner.PROMPT_LIMITS.get(model)
+            if limit and len(str(group.get("prompt") or "")) > limit:
+                n = len(str(group["prompt"]))
+                groups = lgc.load_groups(d)
+                g2 = next(g for g in groups if str(g.get("id")) == str(group.get("id")))
+                _assign_revision(pid, d, groups, g2, {"reason": f"The prompt is {n} characters; {model} refuses anything over {limit}. Shorten it, keeping every decision that changes what is on screen."}, "to fit the provider limit")
+                return {"ok": False, "msg": f"Nothing was sent. The prompt is {n} characters and Dreamina takes at most {limit}, so Studio gave it back to the Seedance engineer to shorten. Approve the new one, then make the take."}
         def gob():
             code, out = _cli(_group_args(pid, body, False), 900)
             return out.rstrip().endswith("submitted"), out
