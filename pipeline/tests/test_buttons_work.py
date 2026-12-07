@@ -15,6 +15,7 @@ import json, os, socket, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 SRC = os.path.dirname(HERE)
+OUT = os.path.join(SRC, "docs", "usability", "buttons")   # evidence: report.md plus a screenshot of every failure
 
 PROBE = r"""() => {
   window.__probe = {mut: 0, req: 0, err: []};
@@ -46,7 +47,11 @@ def run(base):
         return 1
     s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
     pr = base.start_studio(port)
-    dead, broken, total = [], [], 0
+    dead, broken, total, clicked = [], [], 0, []
+    os.makedirs(OUT, exist_ok=True)
+    for f in os.listdir(OUT):
+        if f.endswith(".png"):
+            os.remove(os.path.join(OUT, f))
     try:
         with sp() as p:
             br = p.chromium.launch()
@@ -74,14 +79,23 @@ def run(base):
                         pg.click(f'[data-qa="{b["id"]}"]', timeout=3000)
                     except Exception as e:
                         broken.append(f"{tab}: '{b['label']}' could not be clicked ({str(e).splitlines()[0][:80]})")
+                        clicked.append((tab, b["label"], "could not click"))
                         continue
                     pg.wait_for_timeout(900)
                     after = pg.evaluate("({url: location.href, y: scrollY, modal: !!document.querySelector('#modal.on'), toast: (document.querySelector('#toast')||{}).textContent, probe: window.__probe})")
+                    shot = os.path.join(OUT, f"{tab}-{len(clicked):03d}.png")
                     if after["probe"]["err"]:
                         broken.append(f"{tab}: '{b['label']}' threw {after['probe']['err'][0][:120]}")
+                        pg.screenshot(path=shot); clicked.append((tab, b["label"], "error: " + after["probe"]["err"][0][:80], os.path.basename(shot)))
                     elif (after["url"] == before["url"] and abs(after["y"] - before["y"]) < 2 and after["modal"] == before["modal"]
                           and after["toast"] == before["toast"] and after["probe"]["mut"] <= idle["mut"] * 1.5 + 3 and after["probe"]["req"] <= idle["req"]):
                         dead.append(f"{tab}: '{b['label']}' does nothing")
+                        pg.screenshot(path=shot); clicked.append((tab, b["label"], "does nothing", os.path.basename(shot)))
+                    else:
+                        what = "opened a dialog" if after["modal"] and not before["modal"] else "changed tab or page" if after["url"] != before["url"] \
+                            else "showed a message" if after["toast"] != before["toast"] else "scrolled" if abs(after["y"] - before["y"]) >= 2 \
+                            else "sent a request" if after["probe"]["req"] > idle["req"] else "changed the page"
+                        clicked.append((tab, b["label"], what))
                     if after["modal"]:   # close any dialog it opened, then carry on from the same tab
                         pg.evaluate("document.querySelector('#modal').classList.remove('on')")
                     if after["url"].split("&tab=")[0] != before["url"].split("&tab=")[0] or f"tab={tab}" not in after["url"]:
@@ -94,6 +108,11 @@ def run(base):
     for x in broken + dead:
         print("FAIL " + x)
     print(f"{total} buttons clicked; {len(dead)} did nothing; {len(broken)} errored")
+    import datetime
+    rows = "\n".join(f"| {r[0]} | {r[1] or '(icon)'} | {r[2]} | {r[3] if len(r) > 3 else ''} |" for r in clicked)
+    with open(os.path.join(OUT, "report.md"), "w", encoding="utf-8") as fh:
+        fh.write(f"# Every button clicked ({datetime.datetime.now():%Y-%m-%d %H:%M})\n\nThrowaway copy of jiuweihu4, 1512x793. "
+                 f"{total} buttons clicked; {len(dead)} did nothing; {len(broken)} errored.\n\n| Tab | Button | What happened | Screenshot |\n|---|---|---|---|\n{rows}\n")
     return 1 if dead or broken else 0
 
 
