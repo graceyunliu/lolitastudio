@@ -41,4 +41,10 @@ check("a beat prompt with a ruled-out look is flagged by the prompt check", len(
 check("a clean beat prompt is not", capability_runner.group_look_problems(d, {"shots": ["S09"]}, "罗真高丸子头") == [])
 src = open(os.path.join(os.path.dirname(sc.__file__), "lgc.py"), encoding="utf-8").read()
 check("sending a beat checks the look lock", "look_violations(d, _pairs, prompt)" in src)
+pr = images.shot_prompt({"_dir": d, "masters": [{"id": "杨也", "kind": "character"}, {"id": "罗真", "kind": "character"}]}, {},
+                        {"id": "S11", "scene": 1, "blocking": {"罗真": {}}, "framing": "CU"}, aspect="16:9")
+check("a still prompt names who is in frame and rules out anyone else", "People in frame: 罗真 and nobody else" in pr, pr[:200])
+pr = images.shot_prompt({"_dir": d, "masters": [{"id": "杨也", "kind": "character"}, {"id": "罗真", "kind": "character"}]}, {},
+                        {"id": "S10", "scene": 1, "blocking": {"杨也": {}}, "decision": "罗真's shoulder soft in the foreground"}, aspect="16:9")
+check("someone named in the decision counts as in frame", "People in frame: 杨也, 罗真" in pr, pr[:200])
 print(f"{sum(R)} passed, {len(R) - sum(R)} failed"); sys.exit(0 if all(R) else 1)

@@ -152,6 +152,18 @@ def look_violations(d, people_scenes, text):
     return out
 
 
+def people_line(p, shot):
+    """'People in frame: ... and nobody else' for a still, from the shot's blocking/emotion plus any character named in its
+    decision; None for an insert or a shot with nobody. Dec 7, S11: the still came back over-the-shoulder with 杨也."""
+    import videogen
+    if videogen.is_insert(shot):
+        return None
+    ppl = shot_people(shot)
+    ppl += [str(m.get("id")) for m in p.get("masters") or [] if (m.get("kind") or "character") == "character"
+            and str(m.get("id")) in str(shot.get("decision") or "") and str(m.get("id")) not in ppl]
+    return f"People in frame: {', '.join(ppl)} and nobody else, not even the back of a head or a shoulder of anyone else." if ppl else None
+
+
 def shot_people(shot):
     out = []
     for k in ("blocking", "emotion"):
@@ -178,6 +190,8 @@ def shot_prompt(p, P, shot, layout_line=None, which="start", aspect="9:16"):
                      + "; ".join(f"{w}: {l}" for w, l in looks.items() if l) + ".")
     elif who:
         parts.append("Use the attached reference images for each character's face, hair and costume; keep them identical.")
+    if people_line(p, shot):
+        parts.append(people_line(p, shot))
     if not who and (shot.get("blocking") or shot.get("emotion")) and "insert" in str(shot.get("framing") or "").lower() + str(shot.get("camera_setup") or "").lower():
         parts.append("An insert: only the hands and the object are in frame; no face, the head is out of frame above the top edge.")
     if shot.get("decision"):                             # Grace's answer to a stills-check question wins over the layout

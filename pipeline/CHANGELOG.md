@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 14:38 (who is in frame)
+
+Still prompts say who is in frame and that nobody else is.
+
 ## 2026-12-07 14:36 (look lock)
 
 The bible can rule a look out for a scene, and Studio refuses any prompt that uses it.
