@@ -2678,7 +2678,13 @@ function renderBeats(){
     if(a==="jobs")return tab("jobs"); if(a==="cut")return tab("cut");
   });
   $$("#beats [data-ba]").forEach(bt=>bt.onclick=async()=>{const a=bt.dataset.ba;const body={beat:bt.dataset.b,action:a,file:bt.dataset.f};
-    if(a==="reject"){const r=prompt("Why reject it? (saved in the take log, read when lessons are written at the end of the project)","");if(r===null)return;body.reason=r||"rejected"}
+    // Dec 7: no browser prompt box; the reason is the Script Supervisor's brief, or a line typed on the card
+    if(a==="reject"){const b=S.beats.find(x=>x.id===bt.dataset.b),m=(b.takes_meta||[]).find(x=>x.file===bt.dataset.f)||{},brief=(m.review||{}).brief;
+      if(bt.dataset.reason===undefined){const box=document.createElement("div");box.style.width="100%";
+        box.innerHTML=`<textarea rows="3" style="width:100%" placeholder="Why reject it? The Seedance engineer rewrites the prompt from this.">${esc(brief?("Script Supervisor: "+brief):"")}</textarea><button class="btn small primary">Reject and revise the prompt</button>`;
+        bt.closest(".cf").appendChild(box);bt.dataset.reason="";box.querySelector("button").onclick=async()=>{body.reason=box.querySelector("textarea").value.trim()||"rejected";
+          const r=await api("/api/beat_review",body);toast(r.ok?(r.msg||"Rejected"):r.msg);pollJobs();load()};return}
+      return}
     const r=await api("/api/beat_review",body);toast(r.ok?(r.msg||{keep:"Take kept",unset:"Undone",reject:"Rejected"}[a]):r.msg);pollJobs();load()});
   $$("#beats [data-coldread]").forEach(bt=>bt.onclick=async()=>{bt.disabled=true;bt.textContent="Watching…";
     const r=await api("/api/coldread",{group:bt.dataset.b,take:bt.dataset.coldread});toast(r.msg);pollJobs();if(!r.ok){bt.disabled=false;bt.textContent="Cold read"}});

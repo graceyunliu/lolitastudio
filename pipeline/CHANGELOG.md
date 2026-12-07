@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 09:18 (take reject)
+
+Reject a take with the reviewer's brief, on the card.
+
 ## 2026-12-07 09:16 (prompt length)
 
 Prompts stay under Dreamina's 4,000 characters; invalid requests show as failed.
