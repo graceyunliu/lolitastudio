@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Read-only health report for Studio's creative knowledge."""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "pipeline/bin"))
+import knowledge_feedback  # noqa: E402
+
+
+LIBRARY_ROOTS = ("kb/story", "kb/guzhuang", "kb/shenmei", "kb/craft")
+
+
+def _yaml(path: Path):
+    if not path.is_file():
+        return {}
+    with path.open(encoding="utf-8") as handle:
+        return yaml.safe_load(handle) or {}
+
+
+def library_files(root: Path) -> list[str]:
+    rows = []
+    for relative in LIBRARY_ROOTS:
+        base = root / relative
+        if base.is_dir():
+            rows.extend(path.relative_to(root).as_posix() for path in base.rglob("*.md") if not path.name.startswith("."))
+    return sorted(set(rows))
+
+
+def duplicate_groups(root: Path, paths: list[str]) -> list[list[str]]:
+    groups = {}
+    for relative in paths:
+        text = (root / relative).read_text(encoding="utf-8").strip()
+        if text:
+            groups.setdefault(hashlib.sha256(text.encode()).hexdigest(), []).append(relative)
+    return sorted((sorted(group) for group in groups.values() if len(group) > 1), key=lambda row: row[0])
+
+
+def core_packs(root: Path) -> list[dict]:
+    config = _yaml(root / "pipeline/rules/knowledge-packs.yaml").get("packs") or {}
+    default = int(((_yaml(root / "pipeline/rules/repository-policy.yaml").get("knowledge") or {}).get("default_core_budget_bytes")) or 0)
+
+    def required(name, trail=()):
+        if name in trail or name not in config:
+            return []
+        row = config[name] or {}
+        inherited = required(row.get("extends"), trail + (name,)) if row.get("extends") else []
+        return list(dict.fromkeys(inherited + list(row.get("required") or [])))
+
+    rows = []
+    for name, config_row in sorted(config.items()):
+        paths = required(name)
+        size = sum((root / path).stat().st_size for path in paths if (root / path).is_file())
+        budget = int((config_row or {}).get("core_budget_bytes") or default)
+        rows.append({"pack": name, "files": len(paths), "bytes": size, "budget_bytes": budget, "over_budget": bool(budget and size > budget)})
+    return rows
+
+
+def lifecycle_proposals(root: Path, evidence: dict[str, dict]) -> list[dict]:
+    records = _yaml(root / "pipeline/rules/knowledge-lifecycle.yaml").get("records") or []
+    proposals = []
+    for row in records:
+        source = str(row.get("target") or "")
+        observed = evidence.get(source, {})
+        approved = int(observed.get("released", 0) or observed.get("survived", 0))
+        projects = observed.get("projects") or []
+        if row.get("status") in ("candidate", "library") and approved >= 2 and len(projects) >= 2:
+            proposals.append({"id": row.get("id"), "from": row.get("status"), "to": "core", "reason": f"survived approved production in {len(projects)} projects"})
+        elif row.get("status") == "core" and not approved and not (row.get("evidence") or {}).get("approved_uses"):
+            proposals.append({"id": row.get("id"), "from": "core", "to": "library", "reason": "no attributable approved use recorded; review before changing"})
+    return proposals
+
+
+def build(root: Path = ROOT, now: dt.datetime | None = None) -> dict:
+    pipe = root / "pipeline"
+    paths = library_files(root)
+    usage_rows = knowledge_feedback.aggregate(str(pipe))
+    evidence = {row["source"]: row for row in usage_rows}
+    used = sorted(path for path in paths if path in evidence)
+    return {
+        "generated_at": (now or dt.datetime.now(dt.timezone.utc)).isoformat(timespec="seconds"),
+        "period_days": 30,
+        "summary": {"library_files": len(paths), "used_files": len(used), "unused_files": len(paths) - len(used)},
+        "used": [evidence[path] for path in used],
+        "unused": [path for path in paths if path not in evidence],
+        "duplicates": duplicate_groups(root, paths),
+        "core_packs": core_packs(root),
+        "proposals": lifecycle_proposals(root, evidence),
+        "note": "Read-only evidence. Every lifecycle change requires separate approval.",
+    }
+
+
+def markdown(report: dict) -> str:
+    summary = report["summary"]
+    lines = ["# Knowledge health", "", report["note"], "",
+             f"- Library: {summary['library_files']} files", f"- Used: {summary['used_files']}", f"- Unused: {summary['unused_files']}", "",
+             "## Core packs", "", "| Pack | Files | Size | Budget |", "| --- | ---: | ---: | ---: |"]
+    for row in report["core_packs"]:
+        lines.append(f"| {row['pack']} | {row['files']} | {row['bytes']} | {row['budget_bytes']} |")
+    lines += ["", "## Proposed reviews", ""]
+    lines += [f"- {row['id']}: {row['from']} → {row['to']} — {row['reason']}" for row in report["proposals"]] or ["- None."]
+    lines += ["", "## Duplicate files", ""]
+    lines += ["- " + ", ".join(group) for group in report["duplicates"]] or ["- None."]
+    lines += ["", "## Unused library files", ""]
+    lines += [f"- {path}" for path in report["unused"]] or ["- None."]
+    return "\n".join(lines) + "\n"
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args(argv)
+    report = build(args.root.resolve())
+    print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else markdown(report), end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

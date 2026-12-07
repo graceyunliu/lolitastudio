@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+import importlib.util
+import json
+import pathlib
+import shutil
+import sys
+import tempfile
+
+import yaml
+
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SPEC = importlib.util.spec_from_file_location("knowledge_health", ROOT / "pipeline/tools/knowledge_health.py")
+health = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = health
+SPEC.loader.exec_module(health)
+
+
+def write(root, relative, content):
+    path = root / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content if isinstance(content, str) else yaml.safe_dump(content, sort_keys=False), encoding="utf-8")
+
+
+def main():
+    root = pathlib.Path(tempfile.mkdtemp(prefix="knowledge-health-"))
+    try:
+        write(root, "kb/story/used.md", "used")
+        write(root, "kb/craft/unused.md", "same")
+        write(root, "kb/shenmei/duplicate.md", "same")
+        write(root, "pipeline/team/cards/showrunner.md", "core")
+        write(root, "pipeline/rules/knowledge-packs.yaml", {"packs": {"source": {"required": ["pipeline/team/cards/showrunner.md"]}}})
+        write(root, "pipeline/rules/repository-policy.yaml", {"knowledge": {"default_core_budget_bytes": 100}})
+        write(root, "pipeline/rules/knowledge-lifecycle.yaml", {"records": [
+            {"id": "used", "target": "kb/story/used.md", "status": "library", "evidence": {}},
+            {"id": "stale", "target": "kb/craft/unused.md", "status": "core", "evidence": {}},
+        ]})
+        for project in ("one", "two"):
+            write(root, f"pipeline/projects/{project}/learning/knowledge-feedback.jsonl", "\n".join([
+                json.dumps({"event": "selected", "sources": ["kb/story/used.md"]}),
+                json.dumps({"event": "survived", "sources": ["kb/story/used.md"]}),
+            ]) + "\n")
+        report = health.build(root)
+        assert report["summary"] == {"library_files": 3, "used_files": 1, "unused_files": 2}
+        assert report["duplicates"] == [["kb/craft/unused.md", "kb/shenmei/duplicate.md"]]
+        assert report["core_packs"][0]["bytes"] == 4 and not report["core_packs"][0]["over_budget"]
+        proposals = {row["id"]: row["to"] for row in report["proposals"]}
+        assert proposals == {"used": "core", "stale": "library"}
+        text = health.markdown(report)
+        assert "Read-only evidence" in text and "used: library → core" in text
+        print("PASS: monthly knowledge health is read-only, attributable and reviewable")
+    finally:
+        shutil.rmtree(root)
+
+
+if __name__ == "__main__":
+    main()
