@@ -843,7 +843,7 @@ function noCodes(t){t=String(t==null?"":t);const X="\u0001";
   t=t.replace(/\b(since|per|see|check|under|by|from|in|as|follow|following|break|breaks|breaking|apply|applies)([ \t]+)L\d{3}\b/gi,"$1$2a rule");
   t=t.replace(/(^|[.!?][ \t]+|\n)L\d{3}\b/g,"$1A rule");                                  // L029 says ... at the start of a sentence
   t=t.replace(/\bL\d{3}\b/g,X);                                                          // anywhere else the code just goes
-  t=t.replace(/(?<![\w:\/.])(?:[\w-]+\/)*([\w-]+)\.(?:md|ya?ml|jsonl?|txt|csv|png|jpe?g|webp|mp4|mov)\b/g,(m,b)=>"the "+b.replace(/[-_]/g," "));  // never inside a URL
+  t=t.replace(/(?<![\w:\/.])(?<!\]\([^)\n]*)(?:[\w-]+\/)*([\w-]+)\.(?:md|ya?ml|jsonl?|txt|csv|png|jpe?g|webp|mp4|mov)\b/g,(m,b)=>"the "+b.replace(/[-_]/g," "));  // never inside a URL
   if(!t.includes(X))return t;
   return t.replace(/[(（][ \t]*\u0001[ \t]*[)）]/g,X)                                     // "(" removal ")" leaves nothing
     .replace(/(^|\n)[ \t]*(?:\u0001[ \t]*)+/g,"$1")                                       // a removal at the start of a line

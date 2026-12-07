@@ -29,6 +29,7 @@ CASES = [
     ("按 L011 拍近景", "按规则拍近景"),
     ("- item\n    - nested\n\n    code  block", "- item\n    - nested\n\n    code  block"),
     ("call fn() now", "call fn() now"),
+    ("[the brief](kb/craft/brief.md)", "[the brief](kb/craft/brief.md)"),
     ("empty () stays", "empty () stays"),
     ("x (L029) y\n  - indented (L011) line", "x y\n  - indented line"),
 ]
