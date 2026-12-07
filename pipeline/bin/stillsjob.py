@@ -566,7 +566,7 @@ def build_still(ctx, key):
     card = plain(src, ctx["shot_ids"], drop=drop)
     if looks:
         card = card.rstrip() + " Hair and costume in this scene: " + "; ".join(looks) + "."
-    bad = I.look_violations(d, [(w, shot.get("scene")) for w in I.shot_people(shot)], card)
+    bad = I.look_violations(d, [(w, shot.get("scene")) for w in I.frame_people(d, shot)], card)
     if bad:                 # Dec 7: a look the bible rules out in this scene is never sent (罗真's bun on top of her head)
         return None, f"{key}: left out of this job. Its card says " + "; ".join(f'"{ph}" for {w}' for w, _, ph in bad) + ", which the character bible rules out in this scene."
     st = style_suffix(P)

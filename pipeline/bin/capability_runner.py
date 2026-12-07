@@ -42,7 +42,7 @@ def group_look_problems(directory, group, prompt):
         pairs = []
         for sid in group.get("shots") or []:
             s = shots.get(sid) or {}
-            pairs += [(w, s.get("scene")) for w in images.shot_people(s) if (w, s.get("scene")) not in pairs]
+            pairs += [(w, s.get("scene")) for w in images.frame_people(directory, s) if (w, s.get("scene")) not in pairs]
         return [f"It says \"{ph}\" for {w}, which the character bible rules out in scene {sc}." for w, sc, ph in images.look_violations(directory, pairs, prompt)]
     except Exception:
         return []

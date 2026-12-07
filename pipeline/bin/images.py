@@ -164,6 +164,18 @@ def people_line(p, shot):
     return f"People in frame: {', '.join(ppl)} and nobody else, not even the back of a head or a shoulder of anyone else." if ppl else None
 
 
+def frame_people(d, shot):
+    """Everyone in frame: the shot's blocking/emotion plus any character master named in its decision (Dec 7, S10: 罗真's
+    soft shoulder is in frame by decision only, and the look lock missed 「低位丸子头」 for her)."""
+    import videogen
+    ppl = shot_people(shot)
+    for m in videogen.project_masters(d):
+        mid = str(m.get("id"))
+        if (m.get("kind") or "character") == "character" and mid in str(shot.get("decision") or "") and mid not in ppl:
+            ppl.append(mid)
+    return ppl
+
+
 def shot_people(shot):
     out = []
     for k in ("blocking", "emotion"):
@@ -217,7 +229,7 @@ def shot_prompt(p, P, shot, layout_line=None, which="start", aspect="9:16"):
     if aspect != "9:16":
         sfx = sfx.replace("9:16 vertical", aspect + " landscape").replace("Vertical 9:16", aspect)
     out = " ".join(x.rstrip(". ") + "." for x in parts) + (" " + sfx if sfx else "")
-    bad = look_violations(p.get("_dir") or "", [(w, shot.get("scene")) for w in shot_people(shot)], out)
+    bad = look_violations(p.get("_dir") or "", [(w, shot.get("scene")) for w in frame_people(p.get("_dir") or "", shot)], out)
     if bad:
         raise SystemExit(f"{shot.get('id')}: nothing made. The still's prompt says " + "; ".join(f"\"{ph}\" for {w}" for w, _, ph in bad)
                          + ", which the character bible rules out in this scene. Change the shot's decision or spec.")

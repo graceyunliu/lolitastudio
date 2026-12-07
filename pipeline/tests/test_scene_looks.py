@@ -47,4 +47,8 @@ check("a still prompt names who is in frame and rules out anyone else", "People 
 pr = images.shot_prompt({"_dir": d, "masters": [{"id": "杨也", "kind": "character"}, {"id": "罗真", "kind": "character"}]}, {},
                         {"id": "S10", "scene": 1, "blocking": {"杨也": {}}, "decision": "罗真's shoulder soft in the foreground"}, aspect="16:9")
 check("someone named in the decision counts as in frame", "People in frame: 杨也, 罗真" in pr, pr[:200])
+yaml.safe_dump({"masters": [{"id": "罗真", "kind": "character"}, {"id": "杨也", "kind": "character"}]}, open(os.path.join(d, "project.yaml"), "w"), allow_unicode=True)
+yaml.safe_dump({"shots": [{"id": "S10", "scene": 2, "blocking": {"杨也": {}}, "decision": "罗真's shoulder soft in the foreground"}]}, open(os.path.join(d, "shots.yaml"), "w"), allow_unicode=True)
+gp = capability_runner.group_look_problems(d, {"shots": ["S10"]}, "前景是虚化的肩与低位丸子头")
+check("the lock covers someone in frame by decision only", len(gp) == 1, gp)
 print(f"{sum(R)} passed, {len(R) - sum(R)} failed"); sys.exit(0 if all(R) else 1)

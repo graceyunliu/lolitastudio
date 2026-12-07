@@ -1850,7 +1850,7 @@ def cmd_group(a):
         _pairs = []
         for _sid in gi.get("shots") or []:
             _s = next((x for x in shots if x.get("id") == _sid), {})
-            _pairs += [(w, _s.get("scene")) for w in I.shot_people(_s)]
+            _pairs += [(w, _s.get("scene")) for w in I.frame_people(d, _s)]
         _bad = I.look_violations(d, _pairs, prompt)
         if _bad:
             sys.exit(f"Nothing was sent. {gi['id']}'s prompt says " + "; ".join(f'"{ph}" for {w}' for w, _, ph in _bad)
