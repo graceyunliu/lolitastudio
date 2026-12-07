@@ -102,3 +102,4 @@ pipeline/.studio.log
 pipeline/projects/_checks/
 pipeline/usage/
 pipeline/projects/*/checks/
+pipeline/projects/qa-sandbox/

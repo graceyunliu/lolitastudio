@@ -83,6 +83,8 @@ def run(base):
                     before = pg.evaluate("({url: location.href, y: scrollY, modal: !!document.querySelector('#modal.on'), toast: (document.querySelector('#toast')||{}).textContent})")
                     try:
                         try:
+                            # like a person: bring it to the middle of the screen first, clear of the sticky header
+                            pg.evaluate("(id) => document.querySelector(`[data-qa=\"${id}\"]`).scrollIntoView({block: 'center'})", b["id"])
                             pg.click(f'[data-qa="{b["id"]}"]', timeout=3000)
                         except Exception:
                             pg.wait_for_timeout(1500)   # a message may be fading over it: a person would wait too

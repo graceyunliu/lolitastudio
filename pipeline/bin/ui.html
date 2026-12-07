@@ -785,6 +785,8 @@ const picked=new Set();
 const STATUS=["planned","stills_ready","stills_approved","motion_ready","keeper","cut"];
 const LABEL={planned:"planned",stills_ready:"frames to review",stills_approved:"frame approved",motion_ready:"clips to review",keeper:"done",cut:"hidden"};
 
+// Show in Finder everywhere (Dec 7 click-through: some showed nothing): open it and always say what happened
+async function reveal(path,what){const r=await api("/api/reveal",{path});toast(r&&r.ok===false?(r.msg||"Could not open Finder."):`Opened ${what||"it"} in Finder`)}
 async function api(path,body){
   const r=await projectFetch(path,body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   return r.json();
@@ -1243,7 +1245,7 @@ async function renderDrawer(id,keepScroll){
   dr.classList.add("on"); document.body.classList.add("dopen"); if(keepScroll) dr.scrollTop=y;
   const card=document.querySelector(`.card[data-id="${CSS.escape(id)}"]`); if(card&&!keepScroll) setTimeout(()=>card.scrollIntoView({block:"nearest",behavior:"smooth"}),220);
   $("#dclose").onclick=closeDrawer;
-  dr.querySelectorAll("[data-rev]").forEach(b=>b.onclick=async e=>{e.stopPropagation();const r=await api("/api/reveal",{path:b.dataset.rev});if(r&&r.ok===false)toast(r.msg||"Couldn't open Finder")});
+  dr.querySelectorAll("[data-rev]").forEach(b=>b.onclick=e=>{e.stopPropagation();reveal(b.dataset.rev)});
   dr.querySelectorAll("[data-copyseed]").forEach(b=>b.onclick=e=>{e.stopPropagation();copyText(b.dataset.copyseed,`Seed ${b.dataset.copyseed} copied`)});
   dr.querySelectorAll("[data-useseed]").forEach(b=>b.onclick=e=>{e.stopPropagation();const x={kind:"clips",shot:id,model:b.dataset.usemodel||s.model||"eigen_h3",again:true,seed:+b.dataset.useseed};if(b.dataset.useexp)x.expand=b.dataset.useexp;costFlow(x)});
   $("#drm").onclick=async()=>{ const b=$("#drm");
@@ -1607,12 +1609,12 @@ async function fetchPrompt(){
   $("#btext").value=r.text;
   $("#batts").innerHTML=r.attach.length?r.attach.map(a=>`<div class="att"><img src="${F(a)}" draggable="true" title="drag into ChatGPT"><div class="fn">${esc(base(a))}</div>
     <button class="btn small ghost" data-rev="${esc(a)}">Show in Finder</button></div>`).join(""):`<p class="empty">Nothing to attach (no approved reference for this yet).</p>`;
-  $$("#batts [data-rev]").forEach(b=>b.onclick=()=>api("/api/reveal",{path:b.dataset.rev}));
+  $$("#batts [data-rev]").forEach(b=>b.onclick=()=>reveal(b.dataset.rev));
 }
 $("#bkey").onchange=e=>{bridgeKey=e.target.value;$("#bkeylab").textContent=bridgeKey;fetchPrompt()};
 $("#bcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#btext").value);toast("Prompt copied")}catch(e){$("#btext").select();document.execCommand("copy");toast("Prompt copied")}};
 $("#bopen").onclick=async()=>{const r=await api("/api/chatgpt",{});if(!r.ok)toast("Couldn't open the ChatGPT app: "+r.msg)};
-$("#binbox").onclick=async()=>{const r=await api("/api/reveal",{path:S.inbox_dir});toast(r&&r.ok===false?(r.msg||"Could not open the inbox."):"Opened the inbox in Finder")};
+$("#binbox").onclick=()=>reveal(S.inbox_dir,"the inbox");
 $("#bjob").onclick=()=>jobDialog();
 function renderJobHint(){const P=jobPlan(S),n=P.starts.length,f=P.fixes.length,e=P.ends.filter(x=>x.on).length;
   $("#bjob").disabled=!(n||f||e);   // nothing to make: not the main action (AGE-405 check)
@@ -1693,7 +1695,7 @@ function jobResult(r){const box=$("#mbox");
   $("#jclose").onclick=closeModal;
   if(r.ok)$("#jcopy").onclick=()=>copyText(r.paste,"Copied the ChatGPT line.");
   if(r.ok&&!r.task){$("#jopen").onclick=async()=>{const x=await api("/api/chatgpt",{});if(!x.ok)toast("Couldn't open the ChatGPT app: "+x.msg)};
-    $("#jreveal").onclick=async()=>{const x=await api("/api/reveal",{path:r.local});if(x&&x.ok===false)toast(x.msg||"Couldn't open Finder")};
+    $("#jreveal").onclick=()=>reveal(r.local);
     if(!r.notice)copyText(r.paste,"Job file written. The paste line is copied.")}}
 
 function renderInbox(){
@@ -1808,7 +1810,7 @@ async function renderUpcoming(){
     let r;try{r=await api("/api/shelf",{id:b.dataset.pid,shelf:k})}catch(err){r={ok:false,msg:"Studio needs a restart: quit it and open it again from the Dock"}}
     if(!r||!r.ok){toast((r&&r.msg)||"Couldn't move it");return}
     toast(`${p?p.title:b.dataset.pid} moved to ${SHELF_L[k]}${p&&shOf(p)==="done"?" (it stays under Done while it is done)":""}`);renderUpcoming()});
-  $$("#uplist [data-rev]").forEach(b=>b.onclick=()=>api("/api/reveal",{path:b.dataset.rev}));
+  $$("#uplist [data-rev]").forEach(b=>b.onclick=()=>reveal(b.dataset.rev));
   $("#audience-key").onsubmit=async event=>{
     event.preventDefault();
     const form=event.currentTarget, field=form.elements.token, button=form.querySelector("button"), status=form.querySelector("[role=status]");
@@ -3293,7 +3295,7 @@ function renderCut(){
   renderTT();
   $$("#cutrenders [data-lock]").forEach(b=>b.onclick=()=>openCutVerdicts(b.dataset.lock));
   $$("#cutrenders [data-unlock]").forEach(b=>b.onclick=async()=>{await api("/api/lockcut",{unlock:true});toast("Unlocked. Lock an approved render when it’s ready to post.");load()});
-  $$("#cutrenders [data-rev]").forEach(b=>b.onclick=()=>api("/api/reveal",{path:b.dataset.rev}));
+  $$("#cutrenders [data-rev]").forEach(b=>b.onclick=()=>reveal(b.dataset.rev));
   const L=S.cut_look||{}; $("#lk-grade").value=L.grade||"none"; $("#lk-grain").checked=!!L.grain; $("#lk-vignette").checked=!!L.vignette; $("#lk-letterbox").checked=!!L.letterbox;
   $("#lk-lbwrap").hidden=S.aspect!=="16:9";
   ["lk-grade","lk-grain","lk-vignette","lk-letterbox"].forEach(id=>$("#"+id).onchange=async()=>{const r=await api("/api/cutlook",{grade:$("#lk-grade").value,grain:$("#lk-grain").checked,vignette:$("#lk-vignette").checked,letterbox:$("#lk-letterbox").checked});toast(r.ok?"Look saved":r.msg)});
