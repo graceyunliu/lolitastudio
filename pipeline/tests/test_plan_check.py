@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""The shot plan step hands over a plan that passes Studio's own plan gate (Dec 7, 罗真与杨也: an approved plan still
+stopped at NEXT because the step never asked for emotion or blocking, and empty shots were asked for an emotion)."""
+import os
+import sys
+import tempfile
+
+import yaml
+
+BIN = os.path.join(os.path.dirname(os.path.dirname(__file__)), "bin")
+sys.path.insert(0, BIN)
+
+import capability_runner as runner
+import capability_tasks as tasks
+import lgc
+
+
+def write(path, value):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(value, fh, allow_unicode=True, sort_keys=False)
+
+
+BASE = {"time": [0, 4], "beat": "B1", "tier": "B", "framing": "MS", "composition": "she on the left third",
+        "camera": "static", "subject_action": "she looks up", "set": "hall", "transition_out": "hard_cut"}
+EMPTY = dict(BASE, id="S01", emotion={}, subject_action="empty hall", scene=1)
+PEOPLE = dict(BASE, id="S02", emotion={"luo": "held back"}, scene=1)
+MAP = {"id": 1, "cast": {"luo": "Luo Zhen", "yang": "Yang Ye"}, "line": ["luo_mark", "yang_mark"],
+       "marks": {"luo_mark": [-1, 4], "yang_mark": [1, 4]},
+       "cameras": {"two": {"at": [0, 0], "facing": 90, "lens": 35, "height": 1.6}}}
+
+
+def main():
+    root = tempfile.mkdtemp(prefix="studio-plancheck-")
+    write(os.path.join(root, "project.yaml"), {"project": {"title": "Fixture", "aspect": "16:9", "modules": ["dialogue"]}})
+    write(os.path.join(root, "scenes.yaml"), {"scenes": [{"scene": 1, "name": "hall", "geometry": ["entrance"]}]})
+    write(os.path.join(root, "shots.yaml"), {"shots": [{"id": "OLD"}]})
+    for sub in ("source", "structure", "bibles"):
+        write(os.path.join(root, sub, "x.yaml"), {"x": 1})
+
+    # an empty shot with emotion: {} is complete; a missing emotion key is not
+    assert lgc._missing({}, EMPTY) == []
+    assert "emotion" in lgc._missing({}, {k: v for k, v in EMPTY.items() if k != "emotion"})
+
+    # a shot with people and no blocking is sent back
+    problems = runner.plan_problems(root, {"shots": [EMPTY, PEOPLE], "blocking_maps": []})
+    assert any("S02 has people" in p for p in problems), problems
+    assert not any(p.startswith("S01") for p in problems), problems
+
+    # with a blocking map and blocking, the plan passes
+    good = dict(PEOPLE, camera_setup="two", blocking={"luo": {"start": "luo_mark", "facing": "yang_mark"}})
+    problems = runner.plan_problems(root, {"shots": [EMPTY, good], "blocking_maps": [MAP]})
+    assert problems == [], problems
+
+    # a camera that puts her behind the lens is caught
+    bad = dict(good, id="S03", camera_setup="back")
+    bmap = dict(MAP, cameras=dict(MAP["cameras"], back={"at": [0, 8], "facing": 90, "lens": 35, "height": 1.6}))
+    problems = runner.plan_problems(root, {"shots": [EMPTY, bad], "blocking_maps": [bmap]})
+    assert any("behind the camera" in p for p in problems), problems
+
+    # approval merges the map into the set (keeping the bible's fields) and archives what it replaces
+    task = tasks.prepare(root, "plan_shots", scope={"project": root}, runner="test")
+    tasks.transition(root, task["id"], "running")
+    tasks.save_artifact(root, task["id"], {"shots": [EMPTY, good], "groups": [{"id": "G1", "title": "x", "shots": ["S01", "S02"], "anchor": "S02"}], "blocking_maps": [MAP]})
+    tasks.transition(root, task["id"], "needs_approval")
+    runner.approve(root, task["id"], pipe=root)
+    scene = yaml.safe_load(open(os.path.join(root, "scenes.yaml"), encoding="utf-8"))["scenes"][0]
+    assert scene["name"] == "hall" and scene["id"] == 1 and "two" in scene["cameras"], scene
+    archived = [os.path.join(dp, f) for dp, _, fs in os.walk(os.path.join(root, "_to_delete")) for f in fs]
+    assert any(p.endswith("shots.yaml") for p in archived) and any(p.endswith("scenes.yaml") for p in archived), archived
+
+    # the step loads the dialogue rules when Dialogue is on
+    pack = tasks.resolve_pack("shot_planning", root)
+    assert any(r["path"].endswith("kb/craft/dialogue-scenes.md") for r in pack["sources"])
+
+    # the instruction asks for what the gate checks
+    for word in ("emotion", "camera_setup", "blocking", "blocking_maps"):
+        assert word in runner.PLAN_INSTRUCTION
+
+    # approved steps can be redone from the Story tab
+    ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
+    assert "data-capredo" in ui and "Studio's plan check" in ui
+    print("plan check: 9 checks passed")
+
+
+if __name__ == "__main__":
+    main()

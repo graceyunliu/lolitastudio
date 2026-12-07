@@ -86,6 +86,30 @@ FINISH_SCHEMAS = {
     },
 }
 
+# The plan step must hand over a plan that passes Studio's own plan gate (lgc.py: every REQ field, and scene,
+# camera_setup and blocking on every shot where someone performs, with no blocking flags). Before Dec 7 it asked for
+# neither emotion nor blocking, so an approved plan still stopped at NEXT (Grace, Dec 7 04:52).
+PLAN_INSTRUCTION = """Create an executable shot and generation-group plan from the approved script and bibles.
+
+Every shot needs: id, time ([start, end] seconds), beat, tier, framing, composition, camera, subject_action, emotion, set,
+scene, transition_out, motion_prompt, locks, risk_tags, notes.
+- emotion: a map of on-screen character id to the feeling they play (for example {luozhen: held back, yangye: guilty}).
+  Use an empty map {} only when no one performs in the shot (an empty room, a black card, an object, an animal alone).
+- On every shot with a non-empty emotion also give camera_setup (a camera name from that scene's blocking map) and
+  blocking: character id -> {start: mark, end: mark (only if they move), facing: another character id or a mark}.
+- scene must equal the id of a blocking map.
+
+blocking_maps: one per set, the top-down plan the blocking refers to. Each map:
+  {id: the same value the shots use as scene, cast: {character id: name}, line: [mark, mark] (the 180-degree line
+  between the two people talking), marks: {name: [x, y] metres}, cameras: {name: {at: [x, y], facing: degrees
+  (0 east, 90 north), lens: mm, height: metres}}}.
+Keep every camera on one side of the line within a scene. First appearance of a character should read as a medium
+or closer (within about 6 m of camera). Put each person inside the frame of their camera setup, on the third the
+composition names. Use the project's aspect ratio for framing.
+
+Every group needs id, title, shots, and anchor."""
+
+
 PREPRODUCTION = {
     "develop_source": {
         "seat": "showrunner",
@@ -135,11 +159,95 @@ PREPRODUCTION = {
             "type": "object", "properties": {
                 "shots": {"type": "array", "items": {"type": "object"}},
                 "groups": {"type": "array", "items": {"type": "object"}},
-            }, "required": ["shots", "groups"],
+                "blocking_maps": {"type": "array", "items": {"type": "object"}},
+            }, "required": ["shots", "groups", "blocking_maps"],
         },
-        "instruction": "Create an executable shot and generation-group plan from the approved script and bibles. Every shot needs id, time, beat, framing, composition, camera, subject_action, set, and scene. Every group needs id, title, shots, and anchor.",
+        "instruction": PLAN_INSTRUCTION,
     },
 }
+
+
+def _merge_blocking_maps(scenes_doc, maps):
+    """scenes.yaml with each blocking map merged into the set it names (matched on id, then on the scene number)."""
+    doc = dict(scenes_doc or {})
+    rows = [dict(row) for row in (doc.get("scenes") or [])]
+    for m in maps or []:
+        key = m.get("id")
+        row = next((r for r in rows if r.get("id") is not None and str(r.get("id")) == str(key)), None)
+        row = row or next((r for r in rows if r.get("scene") is not None and str(r.get("scene")) == str(key)), None)
+        if row is None:
+            row = {}
+            rows.append(row)
+        row["id"] = key
+        for field in ("cast", "line", "marks", "cameras", "aspect", "shapes", "props"):
+            if m.get(field) is not None:
+                row[field] = m[field]
+    doc["scenes"] = rows
+    return doc
+
+
+def plan_problems(directory, artifact):
+    """What Studio's plan gate would still stop on if this staged plan were approved (empty list = passes)."""
+    import blocking
+    import lgc
+    out = []
+    shots = artifact.get("shots") or []
+    p = _load(os.path.join(directory, "project.yaml")) if os.path.isfile(os.path.join(directory, "project.yaml")) else {}
+    for s in shots:
+        miss = lgc._missing(p, s)
+        if miss:
+            out.append(f"{s.get('id')} lacks {', '.join(miss)}")
+        if s.get("emotion") and not (s.get("scene") and s.get("camera_setup") and s.get("blocking")):
+            out.append(f"{s.get('id')} has people but no scene, camera_setup and blocking")
+    try:
+        scenes_doc = _load(os.path.join(directory, "scenes.yaml")) if os.path.isfile(os.path.join(directory, "scenes.yaml")) else {}
+        merged = _merge_blocking_maps(scenes_doc, artifact.get("blocking_maps"))
+        pr = p.get("project") or {}
+        aspect = None
+        for v in pr.get("versions") or []:
+            if v.get("id") == pr.get("active_version") and v.get("aspect"):
+                aspect = v["aspect"]
+        aspect = aspect or pr.get("aspect") or merged.get("aspect")
+        by_id = {}
+        for row in merged["scenes"]:
+            if row.get("id") is None or not row.get("cameras"):
+                continue
+            for c in row["cameras"].values():
+                c["aspect"] = c.get("aspect_fixed") or aspect or "9:16"
+            by_id[row["id"]] = row
+        names = {}
+        for row in by_id.values():
+            names.update(row.get("cast") or {})
+        people = [s for s in shots if s.get("emotion")]
+        for s in people:
+            sc = by_id.get(s.get("scene"))
+            if sc is None:
+                out.append(f"{s.get('id')} uses scene {s.get('scene')!r} but no blocking map has that id")
+        for sid, msg in blocking.check(by_id, [s for s in shots if s.get("status") != "cut"], names):
+            if "fine if intended" not in str(msg) and not s_flags_ok(shots, sid, msg):
+                out.append(f"{sid}: {msg}")
+    except Exception as exc:
+        out.append(f"blocking maps could not be checked: {exc}")
+    return out
+
+
+def s_flags_ok(shots, sid, msg):
+    shot = next((s for s in shots if str(s.get("id")) == str(sid)), {})
+    fo = shot.get("flags_ok")
+    return fo is True or (isinstance(fo, list) and any(str(w) in str(msg) for w in fo))
+
+
+def _archive(directory, relative, task_id, pipe):
+    """Keep a copy of a canonical file before an approved redo replaces it (agents archive, they do not delete)."""
+    import datetime
+    src = os.path.join(directory, relative)
+    if not os.path.isfile(src):
+        return
+    stamp = datetime.date.today().isoformat()
+    dst = os.path.join(pipe, "_to_delete", f"{stamp}-replaced-by-{task_id}", os.path.basename(directory), relative)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    with open(src, encoding="utf-8") as fh:
+        write_text(dst, fh.read())
 
 
 def _load(path):
@@ -244,6 +352,21 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
     result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=spec["schema"])
     if result.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
+    if capability == "plan_shots":
+        # Check the plan the way the plan gate will, and send it back to the seat before Grace sees it (rule 3: the
+        # builder never grades; Studio's own gate does). Two repair rounds, then stage with the remaining problems shown.
+        for attempt in range(2):
+            problems = plan_problems(directory, result.get("artifact") or {})
+            if not problems:
+                break
+            fix = prompt + "\n\nStudio checked your plan against its plan gate and found these problems. Return the complete corrected plan:\n- " + "\n- ".join(problems[:40]) + "\n\nYour previous plan:\n" + yaml.safe_dump(result.get("artifact") or {}, allow_unicode=True, sort_keys=False)
+            again = room.call_seat(seat, "task", fix, system, directory, room=str(project), turn=f"{task['id']}-fix{attempt + 1}", response_schema=spec["schema"])
+            if again.get("status") != "ok":
+                break
+            result = again
+        problems = plan_problems(directory, result.get("artifact") or {})
+        if problems:
+            result["artifact"]["studio_check"] = problems
     if capability == "develop_source":
         directions = result.get("artifact", {}).get("directions") or []
         allowed = {row["path"]: row["library"] for row in library_candidates}
@@ -627,6 +750,11 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE):
         incomplete = [row["id"] for row in shots if any(not row.get(key) for key in required)]
         if incomplete:
             raise tasks.CapabilityTaskError("shots missing required production fields: " + ", ".join(incomplete))
+        for relative in ("shots.yaml", "groups.yaml", "scenes.yaml"):
+            _archive(directory, relative, task_id, pipe)
+        if artifact.get("blocking_maps"):
+            scenes_path = os.path.join(directory, "scenes.yaml")
+            _write_yaml(directory, "scenes.yaml", _merge_blocking_maps(_load(scenes_path) if os.path.isfile(scenes_path) else {}, artifact["blocking_maps"]))
         _write_yaml(directory, "shots.yaml", {"shots": shots, "provenance": provenance})
         _write_yaml(directory, "groups.yaml", {"groups": groups, "provenance": provenance})
     if capability != "develop_source":

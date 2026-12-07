@@ -702,7 +702,9 @@ def _missing(p, s):
     """Shot-list fields a shot still lacks. Text-to-video projects (allow_text_to_video) need only time and what happens."""
     if p.get("project", {}).get("allow_text_to_video"):
         return [f for f in ("time",) if not s.get(f)] + ([] if (s.get("motion_prompt") or s.get("subject_action")) else ["motion_prompt"])
-    return [f for f in REQ if not s.get(f)]
+    # emotion: {} is a deliberate "no one performs in this shot" (empty shots, black cards, a cat alone);
+    # only a missing key counts. Blocking already keys on a non-empty emotion the same way.
+    return [f for f in REQ if not (f in s if f == "emotion" else s.get(f))]
 
 
 def _evidence_key(d, p):

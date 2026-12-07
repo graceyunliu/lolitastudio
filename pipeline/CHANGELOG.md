@@ -2,6 +2,68 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 05:02 (preproduction, plan gate)
+
+Empty shots pass the plan gate with `emotion: {}`. The shot plan step asks for emotion, blocking and blocking maps, checks its plan against the gate before Grace sees it, loads the dialogue rules for dialogue projects, and archives what it replaces. Approved preproduction steps have a Redo button. Test: tests/test_plan_check.py.
+
+## 2026-12-07 04:55 (project, creative chat)
+
+罗真与杨也: project title fixed (was 罗真李也). No code changed.
+
+## 2026-12-07 04:10 (kb, creative chat)
+
+dialogue-scenes.md reorganized by seat; general findings moved into composition.md, editing.md, seedance-prompting.md and story/structure.md; copywriter card updated. No code changed; pack wiring is AGE-410. Backup: _to_delete/kb-dialogue-reorg-2026-12-07/.
+
+## 2026-12-07 04:00 情感词库 reaches the edit (rules, kb, creative chat)
+- `rules/knowledge-packs.yaml`: `kb/story/emotions.md` added to `edit_planning` (so `edit_review` too). `kb/craft/editing.md` section 0 step 3: take the feeling word from the beat map, read its entry before choosing tempo, then answer two questions in the plan's feeling line (aimed at someone or at nothing; breaks out or holds back). No per-feeling cutting rules added; the six recipes in section 1 stay the tools. emotions.md mapping table has an edit row; Editor card points to it; spec has an Edit section.
+- Why (Grace, Dec 7): pace, the way scenes are cut and how fast lines are spoken are decided late, in the edit, so the feelings have to be pulled at that step too; she does not want a list of specific rules per feeling.
+- Backup: _to_delete/refs-chenmeng-edit-2026-12-07/.
+
+## 2026-12-07 03:41 情感词库 also feeds story directions (rules, creative chat)
+- `rules/knowledge-packs.yaml`: `kb/story/emotions.md` added to `source_development`, the pack `develop_source` uses when Grace has only an idea and Studio proposes directions. emotions.md mapping table and the emotion-vocabulary spec record how that step works (library search by word overlap; only search results may be cited; the vocabulary is not searched yet) and the code ask to index it entry by entry.
+- Why (Grace, Dec 7): at the brainstorming stage stored knowledge is useful without a trigger; she asked which files that step actually reads.
+- Backup: _to_delete/refs-chenmeng-brainstorm-2026-12-07/.
+
+## 2026-12-07 03:40 Trigger line on every 情感词库 entry; 叠词 rewritten as a usable bank (kb, creative chat)
+- `kb/story/emotions.md`: every entry opens with a Trigger line (the words in a beat, a shot's `emotion` or `set`, a line or a caption that call it up, and the seat and task). 叠词 rewritten from poem examples into a bank by what you describe, for titles, captions, voiceover and lines, not prompts. Scenery as feeling scoped to scripts and captions (untested for prompts). `kb/story/structure.md`: trigger for the countdown essay. `kb/README.md`: filing rule (4), no trigger means it stays in the source notes. Spec: triggers decide what loads.
+- Why (Grace, Dec 7): "every single thing you file ... you have to be clear about how it will be used"; "if it doesn't get triggered to be used" it is not helpful.
+- Backup: _to_delete/refs-chenmeng-triggers-2026-12-07/.
+
+## 2026-12-07 03:26 沉梦听雨 batch 2 (four essays) filed into existing mapped files (kb, creative chat)
+- No new files except the source notes. `kb/story/emotions.md`: now three parts (feelings; images that carry feeling; how feeling gets into words) with new entries 孤独 three kinds, 意难平, 雪, 叠词, scenery as feeling. `kb/story/concepts/oath.md`: proving vow (窦娥). `kb/story/structure.md`: the countdown essay shape (seen in four of five). Source notes `kb/craft/sources/narrative-refs/20261207_chenmengtingyu-batch2_notes.txt`; README rows.
+- Why (Grace, Dec 7): distill her literary interpretations into the kb; Grace's rule from 03:12: add to existing mapped files first.
+- Backup: _to_delete/refs-chenmeng-batch2-2026-12-07/.
+
+## 2026-12-07 03:20 Lifecycle record for the 情感词库 (rules, creative chat)
+- `rules/knowledge-lifecycle.yaml`: new record `vocab:emotions` (candidate; owners showrunner, copywriter, creative_director). `rules/repository-policy.yaml`: lifecycle `pilot_count` 10 to 11 so the record is allowed.
+- Why: Grace, Dec 7, 03:19: "it's fine to do life cycle record too."
+- Backup: _to_delete/refs-chenmeng-henhaiqingtian-2026-12-07/lifecycle/.
+
+## 2026-12-07 03:15 情感词库 mapped into production; 恨海情天 concept card retired (kb and rules, creative chat)
+- `kb/story/emotions.md` stays one growing vocabulary (a new feeling is a new entry, never a new file or card) and now says in its header who uses it at which gate. Added to the `story_review`, `script_development`, `prompt_direction` and `release` packs; kb/README gate table (structure, release) and a filing rule; Creative director card pointer. Concept card `hen-hai-qing-tian.md` retired, its story shapes folded into the vocabulary entry. Code asks (entry-level retrieval, and a lifecycle record once the 10-record pilot opens): `docs/specs/emotion-vocabulary-2026-12-07/`.
+- Why (Grace, Dec 7): "it doesn't get used unless we map those things"; prefer existing files; a new kind of doc must say when and how it joins production; not a concept card per term.
+- Backup: _to_delete/refs-chenmeng-henhaiqingtian-2026-12-07/after-first-filing/.
+
+## 2026-12-07 03:10 恨海情天 literature essay filed: new 情感词库 (kb, creative chat)
+- kb only, no code: new `kb/story/emotions.md` (情感词库: two meanings of 恨, 恨海情天, 爱恨交织, 以恨言爱, 情债, 痴, 生同衾死同穴, each with a classical line and what a scene needs to show it), new concept card `kb/story/concepts/hen-hai-qing-tian.md`, source notes `kb/craft/sources/narrative-refs/20261207_chenmengtingyu-henhaiqingtian_notes.txt`; rows in the story, concepts and narrative-refs READMEs; pointers on the Showrunner and Copywriter cards.
+- Why (Grace, Dec 7): she likes the channel for "the type of emotions and deeper meaning of Chinese literature"; she sees scenes but lacks the precise Chinese words; she wants the analysis in the kb so the skills calibrate each scene to what it must communicate.
+- Backup: _to_delete/refs-chenmeng-henhaiqingtian-2026-12-07/.
+
+## 2026-12-07 02:56 kb learnings from the combo A/B (Claude, creative chat)
+- kb only, no code: fight-prompts rule 8 and rule 2, action-principles rules 5 and 14, seedance-prompting Before sending and Self-check. Why: Grace wants the skill to produce the good parts of the unchecked first draft too.
+
+## 2026-12-07 02:50 (kb, creative chat)
+
+戏中人 fan cut filed with Grace's picks: concept 舍生取义, technique object_chain, white_flash sighting. No code changed. Backup: _to_delete/refs-batch6-xizhongren-2026-12-07/.
+
+## 2026-12-07 02:30 (kb, creative chat)
+
+明星那点事 / 戏中人 reference filed with Grace's picks (one look, four emotions; restraint). No code changed. Backup: _to_delete/refs-batch6-xizhongren-2026-12-07/.
+
+## 2026-12-07 AGE-391, chat prompt gate (Codex, pipeline chat)
+- The shared prompt checker can now validate one-off chat prompt artifacts with `--chat`: every current project/KB source must appear under Sources read, and every live KB “Before sending” row must be checked or explicitly marked missing.
+- The required checklist length is read from the canonical KB at check time, so adding guidance cannot silently leave the chat gate stale.
+
 ## 2026-12-07 AGE-391, fight story check and sound techniques (Codex, pipeline chat)
 - `format: fight` now resolves to a real story-check rubric instead of failing before it can load the existing fight questions.
 - The technique deck now has a first-class Sound section. Music-build-to-reveal and silence-after-impact moved out of the generic Edit bucket without changing their guidance.
@@ -20,6 +82,9 @@ The full history, one row per change with the reason and the backup folder, is i
 - The Story workflow shows a compact, collapsed Creative memory summary. The end-of-project learning task receives the actual decision ledger and cross-project counts instead of reconstructing evidence from memory.
 - Canonical KB status still changes only through the existing separate learning approval. Added deterministic aggregation, deduplication, and tests.
 - Fixed the pre-commit interpreter probe so it uses the bundled Python only when that interpreter can import Studio's required YAML dependency; otherwise it uses the working system Python.
+
+## 2026-12-06 23:50 kb principle "No dead areas" (Claude, creative chat)
+- kb only, no code: `kb/craft/composition.md` new section "No dead areas" with the 九重天 blue-disc gate as a seen-once example; one Before sending line in `kb/craft/seedance-prompting.md`. The measured check is AGE-408 for the pipeline chat. Why: Grace wants principles plus measured checks, not one rule per incident.
 
 ## 2026-12-06 (Lead engineer, chat)
 

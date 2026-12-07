@@ -11,6 +11,7 @@ packs:
     required:
       - pipeline/team/cards/showrunner.md
       - kb/story/structure.md
+      - kb/story/emotions.md
     project_inputs: [project.yaml]
     optional_project_inputs: [source/]
 
@@ -19,6 +20,7 @@ packs:
       - pipeline/team/cards/showrunner.md
       - pipeline/team/cards/creative_director.md
       - kb/story/structure.md
+      - kb/story/emotions.md
     project_inputs: [project.yaml, source/, structure/]
 
   visual_development:
@@ -35,6 +37,9 @@ packs:
       - pipeline/team/cards/script_supervisor.md
       - kb/craft/camera-moves.md
       - kb/craft/composition.md
+    conditional:
+      dialogue:
+        - kb/craft/dialogue-scenes.md
     project_inputs: [project.yaml, source/, structure/, bibles/, scenes.yaml, shots.yaml]
 
   blocking_review:
@@ -74,6 +79,7 @@ packs:
     required:
       - pipeline/team/cards/showrunner.md
       - kb/story/structure.md
+      - kb/story/emotions.md
       - kb/craft/dialogue-scenes.md
     project_inputs:
       - project.yaml
@@ -112,6 +118,7 @@ packs:
       - pipeline/team/cards/creative_director.md
       - kb/shenmei/palettes.md
       - kb/craft/README.md
+      - kb/story/emotions.md
     project_inputs:
       - project.yaml
       - source/
@@ -172,6 +179,7 @@ packs:
       - pipeline/team/cards/editor.md
       - kb/craft/editing.md
       - kb/craft/techniques.yaml
+      - kb/story/emotions.md
     conditional:
       fight:
         - kb/craft/fight-rhythm.md
@@ -204,6 +212,7 @@ packs:
       - pipeline/team/cards/editor.md
       - pipeline/team/cards/copywriter.md
       - pipeline/team/cards/growth.md
+      - kb/story/emotions.md
     project_inputs:
       - project.yaml
     optional_project_inputs:
