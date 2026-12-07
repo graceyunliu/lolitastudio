@@ -927,7 +927,14 @@ def task_steps(d):
             with contextlib.suppress(ValueError):
                 e = json.loads(line)
                 if e.get("capability") and e.get("status"):
-                    last[e.get("task") or e["capability"]] = e      # per task: 10 beats' prompts are 10 assignments
+                    # per task for per-beat work (10 beats' prompts are 10 assignments); one line per project step otherwise,
+                    # so an older superseded draft of an approved step is not shown
+                    key = e["capability"]
+                    if e["capability"] in PLURAL and e.get("task"):
+                        tf = os.path.join(d, "tasks", e["task"], "task.yaml")
+                        grp = (((yload(tf) or {}).get("scope") or {}).get("group") if os.path.exists(tf) else None) or e["task"]
+                        key = (e["capability"], str(grp))      # the latest assignment per beat
+                    last[key] = e
     out = {"running": [], "needs_approval": [], "failed": []}
     seen, count = {}, {}
     for e in last.values():
