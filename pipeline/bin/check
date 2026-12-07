@@ -31,7 +31,7 @@ EXPECTED = {
     "test_clip_sound_with_song.py", "test_demand_research.py", "test_demand_tiktok.py", "test_demand_workspace.py",
     "test_drawer_fix.py", "test_drawer_steps.py", "test_dreamina.py", "test_edit_engine.py",
     "test_edit_plan.py", "test_edit_score.py", "test_edited_cut_only.py", "test_edited_cut_plan_preview.py",
-    "test_history.py", "test_knowledge_gate.py", "test_knowledge_retrieval.py", "test_oncall.py", "test_openai.py", "test_perf.py",
+    "test_history.py", "test_knowledge_gate.py", "test_knowledge_retrieval.py", "test_oncall.py", "test_openai.py", "test_perf.py", "test_reference_study.py",
     "test_plan_frame_size.py", "test_preproduction_capabilities.py", "test_prompt_context.py", "test_repository_policy.py", "test_learning_lifecycle.py", "test_room.py",
     "test_room_apply.py", "test_scenesheet.py", "test_shelves.py", "test_slice1.py", "test_song_in_project_folder.py",
     "test_stills_codex.py", "test_stillscheck.py", "test_stillsjob.py", "test_studio_boundaries.py", "test_studio_learning_fight.py",
@@ -45,7 +45,7 @@ UI = {"test_ux_budget.py", "test_drawer_steps.py", "test_shelves.py", "test_slic
 FAST = {
     "test_ux_ratchet.py", "test_take_import.py", "test_cold_read.py", "test_interrupted_tasks.py", "test_task_timeout.py", "test_next_order.py", "test_nocodes.py", "test_backlog_integrity.py", "test_capability_tasks.py", "test_check_runner.py", "test_demand_research.py",
     "test_edit_plan.py", "test_history.py", "test_knowledge_feedback.py", "test_knowledge_gate.py", "test_knowledge_retrieval.py", "test_preproduction_capabilities.py",
-    "test_prompt_context.py", "test_repository_policy.py", "test_learning_lifecycle.py", "test_room_apply.py", "test_studio_boundaries.py", "test_studio_learning_fight.py", "test_truth.py",
+    "test_prompt_context.py", "test_repository_policy.py", "test_reference_study.py", "test_learning_lifecycle.py", "test_room_apply.py", "test_studio_boundaries.py", "test_studio_learning_fight.py", "test_truth.py",
 }
 
 

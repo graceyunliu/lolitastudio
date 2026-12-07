@@ -224,5 +224,6 @@ packs:
       - pipeline/team/cards/creative_director.md
       - kb/README.md
       - kb/craft/README.md
+      - kb/story/concepts/
     project_inputs:
       - project.yaml

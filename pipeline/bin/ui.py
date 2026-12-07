@@ -40,6 +40,7 @@ import demand_workspace  # noqa: E402
 import capability_tasks  # noqa: E402
 import capability_runner  # noqa: E402
 import knowledge_feedback  # noqa: E402
+import reference_study  # noqa: E402
 import studio_routes  # noqa: E402
 import studio_preproduction_routes  # noqa: F401,E402 (registers modular routes)
 from studio_files import append_jsonl, atomic_write, take_lock  # noqa: E402
@@ -4059,6 +4060,14 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, song_upload(self.pid, q["name"], raw))
             if u.path == "/api/ref":
                 return self._send(200, add_ref(self.pid, q, raw))
+            if u.path == "/api/reference-study":
+                video = reference_study.save_upload(self.pid, q.get("name"), raw)
+                note = str(q.get("why") or "")[:4000]
+                def go_reference_study():
+                    result = reference_study.run(self.pid, video, note)
+                    return result.get("status") == "needs_approval", result.get("detail") or result.get("status")
+                task = _task(self.pid, "reference", "capability", f"study reference {os.path.basename(video)}", 0, go_reference_study)
+                return self._send(200, {"ok": True, "task": task["id"], "msg": "Studio is studying the reference. The result will wait for review in Jobs."})
             if u.path == "/api/refedit":
                 return self._send(200, edit_ref(self.pid, json.loads(raw or b"{}")))
             if u.path == "/api/storyidea":

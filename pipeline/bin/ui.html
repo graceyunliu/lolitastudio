@@ -741,6 +741,11 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
     <div id="scenesheet" style="flex:1 1 auto;min-height:420px"></div>
   </section>
   <section id="tab-refs" hidden>
+    <details class="panel" style="margin-bottom:14px"><summary>Teach Studio from a reference video</summary>
+      <p class="hint">Add the video and why you saved it. Studio checks whether it contains a new story concept or belongs in the existing library.</p>
+      <label class="meta">Why I saved this<textarea id="refstudywhy" rows="2" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 10px" placeholder="What caught your attention? Story, look, camera, editing, sound…"></textarea></label>
+      <input type="file" id="refstudyfile" accept="video/mp4,video/quicktime,.m4v"><button class="btn primary" id="refstudyrun" disabled>Study reference</button>
+    </details>
     <label class="drop" id="refdrop" style="display:block;margin-bottom:14px;padding:14px 16px;cursor:pointer">Add reference: drop images here, or click to choose.<input type="file" id="reffile" accept="image/png,image/jpeg,image/webp" multiple hidden></label>
     <div id="refnew"></div>
     <div class="refs" id="refs"></div></section>
@@ -1542,6 +1547,10 @@ function renderShotsEmpty(){
 }
 let refPending=[];
 const REF_KINDS=["character","set","prop","look"];
+$("#refstudyfile").onchange=e=>$("#refstudyrun").disabled=!e.target.files[0];
+$("#refstudyrun").onclick=async()=>{const b=$("#refstudyrun"),f=$("#refstudyfile").files[0];if(!f)return;b.disabled=true;b.textContent="Uploading…";
+  const why=$("#refstudywhy").value.trim(),url="/api/reference-study?name="+encodeURIComponent(f.name)+"&why="+encodeURIComponent(why);
+  const r=await (await projectFetch(url,{method:"POST",body:f})).json();toast(r.msg||"Reference assigned");if(r.ok){$("#refstudyfile").value="";$("#refstudywhy").value="";pollJobs();tab("jobs")}else{b.disabled=false}b.textContent="Study reference"};
 function refName(f){return f.name.replace(/\.[^.]+$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,24)||"ref"}
 function renderRefNew(){
   const el=$("#refnew");
@@ -3394,8 +3403,8 @@ async function jobFail(pid,btn){if(btn.dataset.armed!=="1"){btn.dataset.armed="1
   toast(r?(r.msg||"Marked as failed"):"This needs the new Studio: restart it from the Dock.");pollJobs();load()}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-jcheck]"),f_=e.target.closest("[data-jfail]");
   if(c){e.preventDefault();jobCheck(c.dataset.jcheck,c)} if(f_){e.preventDefault();jobFail(f_.dataset.jfail,f_)}});
-const CAPLABEL={develop_source:"source brief",design_structure:"structured script",build_bibles:"visual bibles",plan_shots:"shot and group plan",write_group_prompt:"generation prompt",finish_and_release:"release package",promote_learning:"learning proposal"};
-const CAPTARGET={develop_source:"source/source-brief.md",design_structure:"source/script-spec.yaml",build_bibles:"the project, character, and scene bibles",plan_shots:"shots.yaml, scenes.yaml, and groups.yaml",write_group_prompt:"the selected group's prompt",finish_and_release:"the project release package",promote_learning:"a project learning proposal"};
+const CAPLABEL={develop_source:"source brief",design_structure:"structured script",build_bibles:"visual bibles",plan_shots:"shot and group plan",write_group_prompt:"generation prompt",finish_and_release:"release package",promote_learning:"learning proposal",study_craft_reference:"reference study"};
+const CAPTARGET={develop_source:"source/source-brief.md",design_structure:"source/script-spec.yaml",build_bibles:"the project, character, and scene bibles",plan_shots:"shots.yaml, scenes.yaml, and groups.yaml",write_group_prompt:"the selected group's prompt",finish_and_release:"the project release package",promote_learning:"a project learning proposal",study_craft_reference:"the reference-study record and, if approved as new, one concept card"};
 function reviewList(items,empty="None"){
   return items?.length?`<ul>${items.map(x=>`<li>${esc(typeof x==="string"?x:JSON.stringify(x))}</li>`).join("")}</ul>`:`<p class="meta">${esc(empty)}</p>`;
 }
@@ -3409,6 +3418,14 @@ function reviewObject(value,depth=0){
   return Object.entries(value).map(([key,row])=>`<div class="review-kv"><b>${esc(key.replaceAll("_"," ").replace(/^./,c=>c.toUpperCase()))}</b><div>${reviewObject(row,depth+1)}</div></div>`).join("");
 }
 function artifactReview(cap,a){
+  if(cap==="study_craft_reference"){
+    const action={new_concept:"New story concept",existing_concept:"Already covered",not_story_concept:"Look or craft reference only"}[a.action]||a.action;
+    return `<section class="review-focus"><h4>${esc(action)}</h4><p>${esc(a.summary||"")}</p><p class="meta"><b>Your signal:</b> ${esc(a.grace_signal||"")}</p></section>
+      ${a.action==="new_concept"?`<div class="review-lead">${esc(a.concept_title||a.concept_id)}</div><h4>Meaning</h4><p>${esc(a.means||"")}</p><div class="review-grid"><div class="review-card"><h5>Story uses</h5>${reviewList(a.story_uses)}</div><div class="review-card"><h5>How to shoot</h5>${reviewList(a.how_to_shoot)}</div></div><p class="meta"><b>Origin:</b> ${(a.origin||[]).map(esc).join(" · ")}<br><b>Evidence:</b> ${esc(a.seen_in||"")}</p>`:`<p><b>Existing concept:</b> ${esc(a.duplicate_of||"None")}</p>`}
+      ${(a.look_findings||[]).length?`<details><summary>Look findings · ${a.look_findings.length}</summary>${reviewList(a.look_findings)}</details>`:""}
+      ${(a.craft_findings||[]).length?`<details><summary>Craft findings · ${a.craft_findings.length}</summary>${reviewList(a.craft_findings)}</details>`:""}
+      ${(a.limits||[]).length?`<details><summary>What Studio could not verify</summary>${reviewList(a.limits)}</details>`:""}`;
+  }
   if(cap==="develop_source"){
     const constraints=a.creative_constraints||[],questions=a.open_questions||[],preview=constraints.slice(0,3);
     if(a.directions?.length)return `${questions.length?`<section class="review-focus"><h4>${questions.length} decision${questions.length===1?"":"s"} still open</h4>${reviewList(questions)}</section>`:""}

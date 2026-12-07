@@ -344,7 +344,7 @@ capabilities:
     bypass: external_post_is_unrecorded_until_imported
 
   study_craft_reference:
-    status: external
+    status: implemented
     phase: learn
     unit: reference_batch
     owner: creative_director
@@ -352,9 +352,9 @@ capabilities:
     knowledge_pack: craft_reference_study
     output: [source_evidence, study_notes, learning_proposals]
     approval: grace_for_canonical_rule_changes
-    runners: [claude_chrome_skill]
-    crossing: Evidence is gathered outside Studio
-    bypass: skill_currently_writes_kb_directly
+    runners: [studio_reference_study, claude_chrome_skill]
+    crossing: Studio samples uploaded video frames, compares the existing concept library, stages a structured study, and writes a new card only after Grace approves it
+    bypass: logged_in_web_posts_still_need_manual_download_or_claude_chrome
 
   promote_learning:
     status: implemented

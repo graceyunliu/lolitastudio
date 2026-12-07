@@ -18,6 +18,7 @@ import knowledge_gate
 import prompt_context
 import knowledge_retrieval
 import knowledge_feedback
+import reference_study
 from studio_files import atomic_write, take_lock, write_text
 
 
@@ -454,6 +455,8 @@ def approve(project, task_id, pipe=tasks.PIPE):
         return approve_preproduction(project, task_id, pipe)
     if task.get("capability") == "review_video":
         return approve_video_review(project, task_id, pipe)
+    if task.get("capability") == "study_craft_reference":
+        return reference_study.approve(project, task_id, pipe)
     if task.get("capability") in FINISH_SCHEMAS:
         return approve_finish_task(project, task_id, pipe)
     raise tasks.CapabilityTaskError("this capability has no apply handler")
