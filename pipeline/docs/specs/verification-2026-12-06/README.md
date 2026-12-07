@@ -46,3 +46,21 @@ Other observations from screenshots: the Shots tab shows "no frame yet" on every
 2. Edit checker: separate Cut checker after each preview round; graded against Grace's notes on 长风谣.
 3. Take checker: runs automatically on every take, denser frames per action beat.
 4. Studio logs which tabs Grace opens, so later priorities come from use.
+
+## Two kinds of check (Grace, Dec 6, from the 天门 A/B test)
+- **Did we build it right?** Frames match the prompt: look, faces, sides, timing, moves. This is what the Script supervisor review does today.
+- **Did we build the right thing?** A viewer gets the story. Nothing in Studio checks this on the output today.
+
+Grace's procedure, to become Studio's:
+1. Fair test: two takes that differ in one thing only.
+2. Takes come into Studio from the provider (today she downloaded from Dreamina and renamed by hand).
+3. Prompt match: one frame per second, every shot compared with the plan.
+4. Cold read: a fresh agent sees only the frames, no plan, no story, and says what is happening, who wants what, who stands in the way, what is at stake, and the one-sentence story.
+5. Meaning gap: a separate step compares the cold read with the intended meaning per part and lists each gap.
+6. Root cause: each gap names the stage it started at (story, plan, prompt, model, edit). A story-stage gap stops re-prompting and goes back to the outline.
+
+Build:
+- `cold_read` capability: runs on its own after a take is imported and after each edit preview round. Inputs are frames only. The seat gets no card knowledge of the project.
+- `meaning_gap` capability: inputs are the cold read and the intent (story, beat meanings, Grace's feeling lines). Output is a gap list with the stage for each.
+- Same cold read on the plan before generation, from shot descriptions with intent lines removed, so story-stage gaps are caught before any spend.
+- Rubric change made now: `rules/story-check.yaml` common checks gain "opposition and stakes" and "cold read on the plan".
