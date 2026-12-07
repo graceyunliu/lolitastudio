@@ -506,7 +506,7 @@ def build_still(ctx, key):
         refs.append((sp, "the start image of this same shot: match this exactly (camera, framing, lens, light, background "
                          "and anyone who stays) except what the card below says has changed"))
     guide = False
-    if which == "start" and (sec["guide"] if sec else True):
+    if which == "start" and (sec["guide"] if sec else True) and not shot.get("decision"):
         view = os.path.join(p.get("_vroot") or media, "qc", "blocking", f"{sid}_view.png")
         ok, why = guide_check(d, shot, view)
         if ok:

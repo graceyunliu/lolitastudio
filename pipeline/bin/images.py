@@ -144,6 +144,8 @@ def layout_for(d, shot, names_override=None):
     """Returns (layout_line, view_png or None) if the shot has blocking."""
     if not (shot.get("scene") and shot.get("camera_setup") and shot.get("blocking")):
         return None, None
+    if shot.get("decision"):      # Grace answered a conflict between the layout and the shot (Dec 7, S17): her answer wins
+        return None, None
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import blocking as B
     scenes = B.load_scenes(d)

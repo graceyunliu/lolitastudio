@@ -131,6 +131,7 @@ def main():
     # Grace's answer to a stills-check question goes into the still prompt
     assert "Decided: an insert of her hand" in images.shot_prompt({"masters": []}, {}, {"id": "S17", "decision": "an insert of her hand"})
     assert "/api/decide" in ui
+    assert images.layout_for(root, dict(good, decision="an insert of her hand")) == (None, None)
 
     # approved steps can be redone from the Story tab
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
