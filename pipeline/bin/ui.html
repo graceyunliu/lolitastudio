@@ -645,12 +645,12 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
   <section id="tab-bridge" hidden>
     <div class="panel jobpanel" id="jobpanel"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
       <div style="flex:1;min-width:260px"><h3>Stills with ChatGPT</h3>
-        <p class="hint" style="margin:0" id="jobhint">Made on your ChatGPT plan.</p></div>
+        <p class="hint" style="margin:0" id="jobhint">Pick stills and Studio makes them through Codex on your ChatGPT plan.</p></div>
       <button class="btn primary" id="bjob" disabled>Pick stills</button></div></div>
     <div class="bridge">
       <div class="panel">
         <h3>Make it in ChatGPT</h3>
-        <p class="hint">Free on your plan: pick, copy, attach.</p>
+        <p class="hint">Free on your plan: pick a shot, copy the prompt, attach the images in ChatGPT.</p>
         <div class="step"><b>1</b><span>What is it for?</span></div>
         <div style="display:flex;gap:8px;align-items:center">
           <select id="bkey" style="min-width:200px"></select>
@@ -664,7 +664,7 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
       </div>
       <div class="panel">
         <h3>Bring the results back</h3>
-        <p class="hint">Drop images saved from ChatGPT. Named like <code>S03_start.png</code>, each lands on its shot.</p>
+        <p class="hint">Drop images saved from ChatGPT, then press <b>File them</b>. Named like <code>S03_start.png</code>, each lands on its shot.</p>
         <div class="drop" id="drop">Drop images here<br><small>or <label style="text-decoration:underline;cursor:pointer">choose files<input type="file" id="pick" accept="image/*" multiple hidden></label></small></div>
         <div class="inbox" id="inbox"></div>
         <div style="display:flex;gap:8px;margin-top:14px;align-items:center">
@@ -686,7 +686,7 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
             <div id="edempty" hidden style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px"></div></div>
           <div id="edcompare" hidden></div><div id="edpair" hidden></div>
           <div id="edstrip"></div>
-          <div class="cutacts"><button class="btn primary small" id="ednote" hidden>Note at 0:00</button></div>
+          <div class="cutacts"><button class="btn small" id="ednote" hidden>Note at 0:00</button></div>
           <div id="ednotes"></div>
           <div id="edreview" class="cutacts" hidden></div></div></div>
       <div class="panel" id="edworkspace">
@@ -1044,11 +1044,11 @@ function renderBoard(){
     const t=Array.isArray(s.time)?`${(+s.time[0]).toFixed(1)}–${(+s.time[1]).toFixed(1)}s`:"";
     const n=s.stills.length+s.clips.length;
     const canPick=picking&&(s.keeper_still||TXT(s.model))&&!s.keeper_clip&&s.status!=="cut"&&!inBeat(s.id);
-    return `<div class="card ${openShot===s.id?"sel":""}" data-id="${esc(s.id)}" data-content>${canPick?`<input type="checkbox" class="pick" data-pick="${esc(s.id)}" ${picked.has(s.id)?"checked":""}>`:""}
+    return `<div class="card ${openShot===s.id?"sel":""}" data-id="${esc(s.id)}">${canPick?`<input type="checkbox" class="pick" data-pick="${esc(s.id)}" ${picked.has(s.id)?"checked":""}>`:""}
       <div class="thumb ${!s.thumb&&s.ref_image?"isref":""}" style="${(s.thumb||s.ref_image)?`background-image:url('${T(s.thumb||s.ref_image,520)}')`:""}">${s.thumb?"":(s.keeper_clip&&!s.ref_image)?`<video class="kv" src="${F(s.keeper_clip)}#t=0.1" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()"></video><span class="reflab">kept clip · hover to play</span>`:s.ref_image?`<span class="reflab">reference · no frame yet</span>`:s.end_frame_file?"no start frame yet":"no frame yet"}${s.end_frame_file?`<img class="endinset" src="${T(s.end_frame_file,200)}" title="end frame">`:""}</div>
       ${n?`<span class="count">${s.stills.length} img${s.clips.length?` · ${s.clips.length} clip`:""}</span>`:""}
       <div class="cbody"><div class="crow"><span class="sid">${esc(s.id)}</span><span class="time">${t}</span></div>
-      <div class="cbeat" title="${esc(s.beat||"")}">${esc(s.beat||"")}</div>${s.intent?`<div class="feelline" title="${esc(s.intent)}${s.intent_by?" (the director's)":""}">“${esc(s.intent)}”${s.intent_by?` <span style="font-style:normal">· director</span>`:""}</div>`:""}${s.lyric?`<div class="lyric">${esc(s.lyric)}</div>`:""}
+      <div class="cbeat" data-content title="${esc(s.beat||"")}">${esc(s.beat||"")}</div>${s.intent?`<div class="feelline" title="${esc(s.intent)}${s.intent_by?" (the director's)":""}">“${esc(s.intent)}”${s.intent_by?` <span style="font-style:normal">· director</span>`:""}</div>`:""}${s.lyric?`<div class="lyric">${esc(s.lyric)}</div>`:""}
       <div class="tags"><span class="tag st-${esc(s.status)}">${esc(LABEL[s.status]||s.status)}</span>
       <span class="tag stills-run" hidden></span>
       ${s.keeper_still?`<span class="tag st-keeper">${s.end_frame_file?"start + end":"start"}</span>`:""}
@@ -1605,7 +1605,7 @@ $("#binbox").onclick=()=>api("/api/reveal",{path:S.inbox_dir});
 $("#bjob").onclick=()=>jobDialog();
 function renderJobHint(){const P=jobPlan(S),n=P.starts.length,f=P.fixes.length,e=P.ends.filter(x=>x.on).length;
   $("#bjob").disabled=false;
-  $("#jobhint").textContent=`Made on your ChatGPT plan. Available: ${n} start still${n===1?"":"s"}${e?`, ${e} planned end still${e===1?"":"s"}`:""}${f?`, ${f} fix${f===1?"":"es"} from the stills check`:""}.`}
+  $("#jobhint").textContent=`Pick stills and Studio makes them through Codex on your ChatGPT plan. Available: ${n} start still${n===1?"":"s"}${e?`, ${e} planned end still${e===1?"":"s"}`:""}${f?`, ${f} fix${f===1?"":"es"} from the stills check`:""}.`}
 // ---------- Run stills check (2026-11-28): Claude on Grace's plan checks every still no current check covers ----------
 async function checkDialog(after){closePop();const box=$("#mbox");box.classList.remove("costwin","wide");$("#modal").classList.add("on");
   box.innerHTML=`<h3>Run stills check</h3><p class="meta">Looking at what is due…</p>`;
@@ -2553,7 +2553,7 @@ function renderBeats(){
               :`<button class="btn" disabled title="Make and approve a start frame first">Make beat take…</button>`}
             <label class="meta">Model <select data-bset="model" data-b="${esc(b.id)}" style="font-size:12px">${["seedance2","seedance25","seedance_dreamina","kling4","wan3","eigen_h3","eigen_h3_pro"].map(m=>`<option value="${m}" ${m===b.model?"selected":""}>${MLBL[m]||m}</option>`).join("")}</select></label>
             <span class="meta">${b.model.startsWith("seedance")?"takes the shot list as cuts":"one continuous shot: the cuts become camera moves"} · ${b.min_s}–${b.max_s} s</span></div>
-          ${!b.start&&!TXT(b.model)?`<p class="meta" style="margin-top:6px">Needs a start frame. <a href="#" data-btext="${esc(b.id)}" title="eigen_h3 from text only: no references, so faces and places won't match">Try text only</a></p>`:""}
+          ${!b.start&&!TXT(b.model)?`<p class="meta" style="margin-top:6px">Needs a start frame. <a href="#" data-btext="${esc(b.id)}" title="eigen_h3 from text only, with no references">Try text only</a> (faces and places won't match)</p>`:""}
           <details class="bprompt"><summary>Prompt sent for this beat</summary>
             <div class="rest" style="color:var(--ink)">${esc(b.intro)}</div>
             <textarea rows="${Math.min(10,3+b.shots.length*2)}" data-bprompt="${esc(b.id)}" data-orig="${esc(b.prompt_custom||b.prompt_auto)}" style="margin-top:6px">${esc(b.prompt_custom||b.prompt_auto)}</textarea>
@@ -2989,9 +2989,10 @@ function renderReviewWorkspace(clip,force=false){
   if(!busy&&!round.watched) button(next,"Mark watched",()=>editAction(clip,"watched"));
   if(!busy&&preview.kept_round!==clip.round) button(next,"Use this version",()=>editAction(clip,"keep"));
   if(!busy&&round.watched&&!round.approved) button(next,"Approve this version",()=>editAction(clip,"approve"));
+  {const f=next.querySelector("button");if(f){f.classList.add("primary");f.dataset.main=""}}   // AGE-405: the first next step is the main button
   const gate=round.gates||{};
   status.innerHTML=`<div>${esc(clip.label)} · ${round.watched?"Watched":"Unwatched"}</div>
-    <p><b>Cut gates</b></p>
+    <p><b>Cut checks</b></p>
     <div>Technical · ${esc(gate.technical||"Not run")} · ${round.check?'<a href="#edcheck" data-ed-report>Export check</a>':"Export check"}</div>
     <div>Editorial · ${esc(gate.editor||"Not run")} · ${round.review?.status==="done"?'<a href="#edreview">Editor report</a>':"Editor"}</div>
     <div>Approval · ${esc(gate.approval||"Not run")} · Grace</div>`;
@@ -3801,8 +3802,15 @@ load();
 // open tab and makes the rest ordinary, so there is always one obvious next action. Dialogs are not touched.
 let _onePrimaryT=0;
 function onePrimary(){const root=document.querySelector(`#tab-${document.body.dataset.tab}`);if(!root)return;
-  const L=[...root.querySelectorAll(".btn.primary")].filter(b=>b.offsetParent);
-  L.slice(1).forEach(b=>{b.classList.remove("primary");b.dataset.demoted="1"})}
+  root.querySelectorAll('[data-demoted="1"]').forEach(b=>{b.classList.add("primary");delete b.dataset.demoted});   // start over each time
+  const shown=b=>b.offsetParent&&!b.closest("details:not([open])");
+  const L=[...root.querySelectorAll(".btn.primary")].filter(shown);
+  const label=b=>b.textContent.trim().replace(/\s+/g," ");
+  const count={};L.forEach(b=>count[label(b)]=(count[label(b)]||0)+1);
+  // the main action: one marked data-main, else the first enabled button whose action is not repeated card by card
+  const main=L.find(b=>b.dataset.main!==undefined&&!b.disabled)||L.find(b=>!b.disabled&&count[label(b)]===1)||null;
+  L.forEach(b=>{if(b!==main){b.classList.remove("primary");b.dataset.demoted="1"}})}
+document.addEventListener("toggle",()=>{clearTimeout(_onePrimaryT);_onePrimaryT=setTimeout(onePrimary,30)},true);   // opening a section can reveal a main button
 new MutationObserver(()=>{clearTimeout(_onePrimaryT);_onePrimaryT=setTimeout(onePrimary,60)}).observe(document.querySelector("main")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
 </script>
 </body>
