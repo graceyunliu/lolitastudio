@@ -57,7 +57,7 @@ def config(p=None):
         pass
     import images as I
     sm = I.still_models()
-    # Grace, Dec 7 05:52: "Use the same tool as the origination generations. If you're using OpenAI api directly for
+    # Grace, Dec 7: "Use the same tool as the origination generations. If you're using OpenAI api directly for
     # images then do the autofix in the same OpenAI api." Auto-fix uses the project's still model (what made the
     # stills); a project's own autofix_still_model still wins; Atlas Flare only when neither resolves.
     pm = ((p or {}).get("project") or {}).get("autofix_still_model")

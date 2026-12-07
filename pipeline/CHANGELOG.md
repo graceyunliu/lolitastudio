@@ -2,23 +2,23 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
-## 2026-12-07 06:08 (edit)
+## 2026-12-07 05:41 (edit)
 
 Cards (`make: edit`) are rendered into the cut; shot `caption` text is drawn over its segment with a Chinese-capable font.
 
-## 2026-12-07 05:58 (auto-fix)
+## 2026-12-07 05:37 (auto-fix)
 
 Auto-fix uses the still model that made the stills (project still_model), per Grace.
 
-## 2026-12-07 05:47 (stills, produce)
+## 2026-12-07 05:33 (stills, produce)
 
 Codex usage limit no longer strands stills: the window offers the API still model per missing shot. `make: edit` shots (cards) skip stills and clips. Stills window ticks what NEXT asks for.
 
-## 2026-12-07 05:33 (produce, plan step)
+## 2026-12-07 05:26 (produce, plan step)
 
 Beat anchors that are descriptions fall back to the first shot, so NEXT no longer goes blank after a plan is approved; the plan step must give a shot id. Story card shows who is redoing a step.
 
-## 2026-12-07 05:02 (preproduction, plan gate)
+## 2026-12-07 04:58 (preproduction, plan gate)
 
 Empty shots pass the plan gate with `emotion: {}`. The shot plan step asks for emotion, blocking and blocking maps, checks its plan against the gate before Grace sees it, loads the dialogue rules for dialogue projects, and archives what it replaces. Approved preproduction steps have a Redo button. Test: tests/test_plan_check.py.
 
