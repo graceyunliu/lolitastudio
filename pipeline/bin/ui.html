@@ -2553,11 +2553,14 @@ function productionControl(){
   const frameReview=beats.find(b=>{const s=by[b.anchor]||{};return !b.start&&(s.stills||[]).length});
   const noPrompt=beats.find(b=>!b.prompt_provenance?.task&&!promptBusy(b.id));
   const promptWaiting=CAPT.filter(x=>["write_group_prompt","direct_group_prompt"].includes(x.capability)&&x.status==="needs_approval"&&beats.some(b=>b.id===(x.scope||{}).group));
-  const noTake=beats.find(b=>(b.start||TXT(b.model))&&b.prompt_provenance?.task&&!b.takes.length&&!b.jobs.some(j=>j.state==="submitted"));
+  const liveTakes=b=>(b.takes||[]).filter(f=>!(b.rejected||[]).includes(f));
+  const noTake=beats.find(b=>(b.start||TXT(b.model))&&b.prompt_provenance?.task&&!b.revision_required&&!promptBusy(b.id)&&!liveTakes(b).length&&!b.jobs.some(j=>["submitted","submitting","submission_unknown"].includes(j.state)));
   const takeReview=beats.find(b=>b.takes.length&&!b.keeper_take);
   let title="Production complete",body="Every beat has an approved take. Continue to Cut.",action="cut",id="";
   // Dec 7: prompts are written in the background while frames are still being reviewed, so ready beats go first
-  const readyGen=beats.filter(b=>(b.start||TXT(b.model))&&b.prompt_provenance?.task&&!b.takes.length&&!b.jobs.some(j=>["submitted","submitting","submission_unknown"].includes(j.state)));   // never resend one the provider may already have
+  // Dec 7: a beat whose takes were all rejected and whose revised prompt is approved is ready again; a beat whose prompt
+  // is being rewritten is not (G02/G09/G12 never came back; G11 was offered while its prompt was being redone)
+  const readyGen=beats.filter(b=>(b.start||TXT(b.model))&&b.prompt_provenance?.task&&!b.revision_required&&!promptBusy(b.id)&&!liveTakes(b).length&&!b.jobs.some(j=>["submitted","submitting","submission_unknown"].includes(j.state)));   // never resend one the provider may already have
   const readyNP=beats.filter(b=>(b.start||b.chain||b.start_mode==="chain"||TXT(b.model))&&!b.prompt_provenance?.task&&!promptBusy(b.id));
   if(promptWaiting.length){title=`Review ${promptWaiting.length} video prompt${promptWaiting.length>1?"s":""} or direction${promptWaiting.length>1?"s":""}`;body=`Ready: ${esc(promptWaiting.map(x=>(x.scope||{}).group).join(", "))}. Approve each one, or ask for changes.`;action="review-prompt";id=promptWaiting[0].id}
   else if(readyNP.length){title=`Assign video prompts for ${readyNP.length} beat${readyNP.length>1?"s":""} with an approved start frame`;body="The creative director and the Seedance engineer write each from the approved plan, bibles and the model's rules; each comes back for your approval.";action="prompt";id=readyNP.map(b=>b.id).join(",")}

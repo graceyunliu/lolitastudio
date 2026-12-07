@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 13:51 (regenerate after reject)
+
+Rejected beats come back to Generate once the new prompt is approved.
+
 ## 2026-12-07 13:45 (check scope)
 
 The stills check skips stills made before a shot's decision.
