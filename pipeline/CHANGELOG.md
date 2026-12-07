@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 08:30 (beat reviews)
+
+Short direction reviews, one after another; no double assignment.
+
 ## 2026-12-07 08:24 (teammate tasks)
 
 Three teammate tasks at a time.

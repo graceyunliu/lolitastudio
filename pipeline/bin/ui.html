@@ -2519,8 +2519,8 @@ async function vpEditor(el,id,inDialog,restTo){
 }
 
 // ---------- beats: one take per beat ----------
-let CAPT=[];   // the latest capability tasks from /api/jobs (pollJobs)
-const promptBusy=id=>CAPT.some(t=>["write_group_prompt","direct_group_prompt"].includes(t.capability)&&(t.scope||{}).group===id&&["prepared","running","needs_approval"].includes(t.status));
+let CAPT=[],JTASKS=[];   // the latest capability tasks and Studio tasks from /api/jobs (pollJobs)
+const promptBusy=id=>JTASKS.some(t=>t.kind==="capability"&&t.state==="running"&&t.shot===id)||CAPT.some(t=>["write_group_prompt","direct_group_prompt"].includes(t.capability)&&(t.scope||{}).group===id&&["prepared","running","needs_approval"].includes(t.status));
 function productionControl(){
   const by=Object.fromEntries((S.shots||[]).map(x=>[x.id,x]));
   // a beat made only of cards the edit makes (make: edit) needs no frame, prompt or take (Dec 7, S04's black card)
@@ -3430,7 +3430,7 @@ async function stillsViaApi(ids,b){let made=0,cost=0,fail=[];b.disabled=true;
   pollJobs();load()}
 async function pollJobs(){
   let J; try{J=await api("/api/jobs")}catch(e){return}
-  CAPT=J.capability_tasks||[];
+  CAPT=J.capability_tasks||[];JTASKS=J.tasks||[];
   {const sig=JSON.stringify(CAPT.map(x=>[x.id,x.status]));if(sig!==window._capSig){window._capSig=sig;if(S&&S.beats&&typeof renderBeats==="function"&&$("#beats"))try{renderBeats()}catch(e){}}}
   stillsPending=J.tasks.filter(t=>t.kind==="stills_codex"&&t.state==="running").flatMap(t=>t.keys||[]);
   paintStillsRun();
@@ -3479,7 +3479,7 @@ async function jobFail(pid,btn){if(btn.dataset.armed!=="1"){btn.dataset.armed="1
   toast(r?(r.msg||"Marked as failed"):"This needs the new Studio: restart it from the Dock.");pollJobs();load()}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-jcheck]"),f_=e.target.closest("[data-jfail]");
   if(c){e.preventDefault();jobCheck(c.dataset.jcheck,c)} if(f_){e.preventDefault();jobFail(f_.dataset.jfail,f_)}});
-const CAPLABEL={develop_source:"source brief",design_structure:"structured script",build_bibles:"visual bibles",plan_shots:"shot and group plan",write_group_prompt:"generation prompt",finish_and_release:"release package",promote_learning:"learning proposal",study_craft_reference:"reference study"};
+const CAPLABEL={direct_group_prompt:"creative direction",develop_source:"source brief",design_structure:"structured script",build_bibles:"visual bibles",plan_shots:"shot and group plan",write_group_prompt:"generation prompt",finish_and_release:"release package",promote_learning:"learning proposal",study_craft_reference:"reference study"};
 const CAPTARGET={develop_source:"source/source-brief.md",design_structure:"source/script-spec.yaml",build_bibles:"the project, character, and scene bibles",plan_shots:"shots.yaml, scenes.yaml, and groups.yaml",write_group_prompt:"the selected group's prompt",finish_and_release:"the project release package",promote_learning:"a project learning proposal",study_craft_reference:"the reference-study record and, if approved as new, one concept card"};
 function reviewList(items,empty="None"){
   return items?.length?`<ul>${items.map(x=>`<li>${esc(typeof x==="string"?x:JSON.stringify(x))}</li>`).join("")}</ul>`:`<p class="meta">${esc(empty)}</p>`;
@@ -3522,6 +3522,12 @@ function artifactReview(cap,a){
     <div class="review-grid"><div class="review-card"><h5>Characters</h5>${reviewList(a.characters)}</div><div class="review-card"><h5>Sets</h5>${reviewList(a.sets)}</div></div>
     <h4>Dialogue notes</h4>${reviewList(a.dialogue_notes,"No special dialogue notes")}`;
   if(cap==="build_bibles")return `<h4>Project look</h4>${reviewObject(a.project_look)}<details><summary><b>Characters</b> · ${a.characters?.length||0}</summary>${reviewObject(a.characters)}</details><details><summary><b>Scenes and sets</b> · ${a.scenes?.length||0}</summary>${reviewObject(a.scenes)}</details>`;
+  // Dec 7: a beat's direction was three walls of text; the feeling leads, the rest folds away
+  if(cap==="direct_group_prompt"){const first=s=>{s=String(s||"");const m=s.match(/^[\s\S]{12,}?[。！？](?=\s|$|[^）)])/);return m?m[0]:s.slice(0,140)};
+    return `<div class="review-lead">${esc(first(a.viewer_feeling))}</div><p class="meta">The viewer should feel this. The Seedance engineer writes the prompt from it once you approve.</p>
+    <details class="review-section"><summary>Story purpose</summary><div class="review-body">${md(a.story_purpose||"")}</div></details>
+    <details class="review-section"><summary>Full feeling</summary><div class="review-body">${md(a.viewer_feeling||"")}</div></details>
+    <details class="review-section"><summary>Must keep · ${(a.non_negotiables||[]).length}</summary>${reviewList(a.non_negotiables)}</details>`}
   if(cap==="plan_shots")return `${a.studio_check?.length?`<section class="review-focus"><h4>Studio's plan check found ${a.studio_check.length} problem${a.studio_check.length===1?"":"s"}</h4><p class="meta">The teammate had two tries to fix them. Approving keeps them on the NEXT bar.</p>${reviewList(a.studio_check.slice(0,8))}</section>`:`<p class="meta"><b>Studio's plan check passed:</b> every shot is complete and every shot with people has blocking.</p>`}<div class="review-grid"><div class="review-card"><h5>Shots</h5><b>${a.shots?.length||0}</b> planned</div><div class="review-card"><h5>Generation groups</h5><b>${a.groups?.length||0}</b> planned</div><div class="review-card"><h5>Blocking maps</h5><b>${a.blocking_maps?.length||0}</b> sets</div></div><details><summary><b>Review shots</b> · ${a.shots?.length||0}</summary>${reviewObject(a.shots)}</details><details><summary><b>Review generation groups</b> · ${a.groups?.length||0}</summary>${reviewObject(a.groups)}</details>`;
   if(a.prompt)return `<h4>Prompt</h4><div class="review-body">${md(a.prompt)}</div>${a.viewer_feeling?`<h4>Intended viewer feeling</h4><p>${esc(a.viewer_feeling)}</p>`:""}${a.non_negotiables?.length?`<h4>Non-negotiables</h4>${reviewList(a.non_negotiables)}`:""}`;
   return reviewObject(a);
@@ -3549,7 +3555,9 @@ async function reviewCapability(taskId){
   if(choosing)return;
   $("#capapprove").onclick=async()=>{const b=$("#capapprove");
     if(questions){const answers=(a.open_questions||[]).map((q,i)=>({q,a:($(`[data-decision="${i}"]`)?.value||"").trim()})),missing=answers.findIndex(x=>!x.a);if(missing>=0){toast(`Answer decision ${missing+1}, or choose Let Studio decide.`);$(`[data-decision="${missing}"]`).focus();return}b.disabled=true;b.textContent="Sending…";const out=await api("/api/capability/revise",{task:taskId,answers});toast(out.msg||"Revision assigned");if(out.ok){closeModal();pollJobs();load()}else{b.disabled=false;b.textContent="Send answers for revision"}return}
-    b.disabled=true;b.textContent="Applying…";const out=await api("/api/capability/apply",{task:taskId});toast(out.msg||"Applied");if(out.ok){closeModal();pollJobs();load();if(t.capability==="promote_learning")reviewLearningPromotion(taskId)}else{b.disabled=false;b.textContent="Approve and save"}};
+    b.disabled=true;b.textContent="Applying…";const out=await api("/api/capability/apply",{task:taskId});toast(out.msg||"Applied");if(out.ok){closeModal();pollJobs();load();if(t.capability==="promote_learning")reviewLearningPromotion(taskId);
+      // Dec 7: per-beat reviews come one after another, without going back to the button each time
+      if(["direct_group_prompt","write_group_prompt"].includes(t.capability)){const J=await api("/api/jobs");const nx=(J.capability_tasks||[]).find(x=>x.id!==taskId&&["direct_group_prompt","write_group_prompt"].includes(x.capability)&&x.status==="needs_approval");if(nx)setTimeout(()=>reviewCapability(nx.id),400)}}else{b.disabled=false;b.textContent="Approve and save"}};
 }
 async function reviewLearningPromotion(taskId){
   const r=await api("/api/learning/promotion?task="+encodeURIComponent(taskId)),box=$("#mbox");
