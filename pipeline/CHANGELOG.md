@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 09:42 (prompt floor)
+
+A video prompt of a few characters is refused.
+
 ## 2026-12-07 09:38 (stills window ticks)
 
 The Make stills window skips a chained beat's opening shot.

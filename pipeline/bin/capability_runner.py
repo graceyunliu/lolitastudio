@@ -39,6 +39,8 @@ def prompt_problems(prompt, limit=None):
     out = []
     if limit and len(text) > limit:
         out.append(f"It is {len(text)} characters; the video model takes at most {limit}.")
+    if len(text.strip()) < 200:      # Dec 7, G08/G09 send-backs: the engineer's structured result came back as "test"
+        out.append(f"It is only {len(text.strip())} characters; a beat prompt describes every shot, the people, the light and the camera.")
     hits = []
     for pattern, name in PROMPT_LEAKS:
         m = re.search(pattern, text, re.I)
