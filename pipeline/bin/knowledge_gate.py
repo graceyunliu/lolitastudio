@@ -161,11 +161,17 @@ def prompt_check(project):
 VOLATILE = ("groups.yaml", "takes.csv", "jobs.jsonl", "review.yaml")   # logs and every group's approvals
 
 
-def _changed_sources(pack, current):
-    """Sources whose content changed (or appeared or went) since the task, apart from the volatile project files."""
+def _changed_sources(pack, current, project_dir=None):
+    """Sources whose content changed (or appeared or went) since the task, apart from the volatile project files, and
+    apart from shots.yaml when the task's own group's shots are unchanged (pack scope, capability_tasks.scope_shots_digest)."""
     old = {r.get("path"): r.get("sha256") for r in pack.get("sources") or []}
     new = {r.get("path"): r.get("sha256") for r in current.get("sources") or []}
-    return sorted(p for p in set(old) | set(new) if old.get(p) != new.get(p) and not str(p).endswith(VOLATILE))
+    out = sorted(p for p in set(old) | set(new) if old.get(p) != new.get(p) and not str(p).endswith(VOLATILE))
+    scope = pack.get("scope") or {}
+    if project_dir and scope.get("shots_sha256") and any(str(p).endswith("shots.yaml") for p in out) \
+            and capability_tasks.scope_shots_digest(project_dir, scope.get("group")) == scope["shots_sha256"]:
+        out = [p for p in out if not str(p).endswith("shots.yaml")]
+    return out
 
 
 def prompt_sha256(prompt):
@@ -186,8 +192,8 @@ def validate_prompt(project, unit, prompt, provenance):
             current = capability_tasks.resolve_pack(pack["name"], project_dir)
             if current["missing"]:
                 problems.append("knowledge pack is missing: " + ", ".join(current["missing"]))
-            elif current["digest"] != pack["digest"] and _changed_sources(pack, current):
-                problems.append(f"{unit} knowledge pack changed after the prompt task: " + ", ".join(_changed_sources(pack, current)[:4]))
+            elif current["digest"] != pack["digest"] and _changed_sources(pack, current, project_dir):
+                problems.append(f"{unit} knowledge pack changed after the prompt task: " + ", ".join(_changed_sources(pack, current, project_dir)[:4]))
         except (OSError, ValueError) as exc:
             problems.append(f"{unit} knowledge pack cannot be verified: {exc}")
     else:

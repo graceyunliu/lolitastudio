@@ -141,6 +141,18 @@ def main():
     cur["sources"][2]["sha256"] = "c"
     assert knowledge_gate._changed_sources(pk, cur) == ["kb/x.md"]
 
+    # a change to another group's shot (S09's decision) does not void G12's prompt; a change to G12's own shot does
+    sd = tempfile.mkdtemp(prefix="scopeshots-")
+    write(os.path.join(sd, "groups.yaml"), {"groups": [{"id": "G12", "shots": ["S15"]}, {"id": "G07", "shots": ["S09"]}]})
+    write(os.path.join(sd, "shots.yaml"), {"shots": [{"id": "S09", "framing": "CU"}, {"id": "S15", "framing": "WS"}]})
+    dig = tasks.scope_shots_digest(sd, "G12")
+    pk2 = {"sources": [{"path": "p/shots.yaml", "sha256": "a"}], "scope": {"group": "G12", "shots_sha256": dig}}
+    cur2 = {"sources": [{"path": "p/shots.yaml", "sha256": "b"}]}
+    write(os.path.join(sd, "shots.yaml"), {"shots": [{"id": "S09", "framing": "CU", "decision": "face"}, {"id": "S15", "framing": "WS"}]})
+    assert knowledge_gate._changed_sources(pk2, cur2, sd) == []
+    write(os.path.join(sd, "shots.yaml"), {"shots": [{"id": "S09", "framing": "CU"}, {"id": "S15", "framing": "MS"}]})
+    assert knowledge_gate._changed_sources(pk2, cur2, sd) == ["p/shots.yaml"]
+
     # a prompt the Seedance engineer wrote and Grace approved is what gets sent, word for word
     src = open(os.path.join(BIN, "lgc.py"), encoding="utf-8").read()
     assert 'full = str(g["prompt"]).strip()' in src

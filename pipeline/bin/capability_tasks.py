@@ -142,6 +142,25 @@ def append_event(directory, event):
     return event
 
 
+SCOPE_SKIP = ("decision_at",)
+
+
+def scope_shots_digest(directory, group_id):
+    """Fingerprint of one group's own shots in shots.yaml (their content, not the file): a prompt task for G12 is not
+    out of date because S09 changed (Dec 7, 罗真与杨也: a decision saved on S09 blocked approval of G12's prompt)."""
+    try:
+        groups = (yaml.safe_load(open(os.path.join(directory, "groups.yaml"), encoding="utf-8")) or {})
+        rows = groups.get("groups") if isinstance(groups, dict) else groups
+        ids = next((list(g.get("shots") or []) for g in rows or [] if str(g.get("id")) == str(group_id)), None)
+        shots = (yaml.safe_load(open(os.path.join(directory, "shots.yaml"), encoding="utf-8")) or {}).get("shots") or []
+    except (OSError, yaml.YAMLError, AttributeError):
+        return None
+    if ids is None:
+        return None
+    mine = [{k: v for k, v in s.items() if k not in SCOPE_SKIP} for s in shots if isinstance(s, dict) and s.get("id") in ids]
+    return hashlib.sha256(json.dumps(mine, ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+
+
 def prepare(project, capability, scope=None, inputs=None, model=None, runner=None, pipe=PIPE):
     directory = project_dir(project, pipe)
     cap = catalog(pipe).get(capability)
@@ -151,6 +170,8 @@ def prepare(project, capability, scope=None, inputs=None, model=None, runner=Non
     pack = resolve_pack(pack_name, directory, pipe=pipe)
     if pack["missing"]:
         raise CapabilityTaskError("missing knowledge-pack inputs: " + ", ".join(pack["missing"]))
+    if (scope or {}).get("group"):
+        pack["scope"] = {"group": scope["group"], "shots_sha256": scope_shots_digest(directory, scope["group"])}
     task_id = "task_" + uuid.uuid4().hex[:12]
     task_dir = os.path.join(directory, "tasks", task_id)
     os.makedirs(task_dir, exist_ok=False)
