@@ -97,4 +97,3 @@ pipeline/projects/**/recut_tmp*/
 # Keep the frozen test corpus, including its deliberately tiny image/video stand-ins.
 !pipeline/tests/fixtures/**
 pipeline/.studio.log
-pipeline/.studio.log
