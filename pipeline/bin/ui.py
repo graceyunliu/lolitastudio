@@ -1583,8 +1583,15 @@ def beats_state(d, p, shots, media, jobs):
         except Exception as e:
             out.append({"id": g["id"], "title": g.get("title"), "error": f"{type(e).__name__}: {e}", "shots": g.get("shots") or [], "segments": [], "takes": [], "keeper_take": None})
             continue
-        pat = re.compile(rf"^{re.escape(g['id'])}_v\d+(_[A-Za-z0-9._-]+)?\.(mp4|mov)$", re.I)
+        # G01_v2.mp4 from Studio's own runs, and G01_take1.mp4 from takes made on the provider's website (AGE-403)
+        pat = re.compile(rf"^{re.escape(g['id'])}_(v|take)\d+(_[A-Za-z0-9._-]+)?\.(mp4|mov)$", re.I)
         takes_ = _files([p.get("_clips")], pat, (".mp4", ".mov"))
+        if not gi.get("keeper_clip"):   # no keeper chosen in Studio yet: use the takes log's keeper=yes row for this group
+            kept = [r for r in lgc.read_csv(os.path.join(d, "takes.csv"))
+                    if str(r.get("shot")) == g["id"] and str(r.get("keeper") or "").lower() == "yes" and r.get("file")]
+            hit = next((t_ for r in reversed(kept) for t_ in takes_ if os.path.basename(t_) == os.path.basename(str(r["file"]))), None)
+            if hit:
+                gi = dict(gi, keeper_clip=hit)
         lasts = {}
         for j in jobs:
             if j.get("shot") == g["id"] and j.get("file"):
@@ -4230,7 +4237,8 @@ def serve(pid, port=8777, open_browser=True):
     audience_jobs.resume(lgc.ROOT, lgc.env().get("APIFY_TOKEN"))
     demand_workspace.resume(lgc.ROOT, lgc.env().get("APIFY_TOKEN"))
     threading.Thread(target=room.on_server_start, daemon=True).start()   # closes Room turns cut off by a restart
-    threading.Thread(target=capability_tasks.close_interrupted, daemon=True).start()   # Studio tasks cut off by a restart are marked failed, not left "working"
+    threading.Thread(target=capability_tasks.close_interrupted, daemon=True).start()
+    threading.Thread(target=__import__("take_import").watch, daemon=True).start()   # Dreamina website downloads filed on their group (AGE-403)   # Studio tasks cut off by a restart are marked failed, not left "working"
     threading.Thread(target=_warm, daemon=True).start()                  # reads every project once, so the first Projects menu is quick
     url = f"http://127.0.0.1:{port}/"
     print(f"lolitagc app for {pid}: {url}   (Ctrl+C to stop)")
