@@ -34,8 +34,19 @@ def load_scenes(d, aspect=None):
         return {}
     doc = yload(f) or {}
     out = {}
+    # Dec 7, 罗真与杨也: a 16:9 project whose scenes.yaml names no aspect was drawn and checked as 9:16 (layout guides,
+    # the blocking check and the stills job all said "tall"). The project's own aspect_ratio is the fallback now.
+    proj = None
+    pf = os.path.join(d, "project.yaml")
+    if os.path.exists(pf):
+        try:
+            proj = ((yload(pf) or {}).get("project") or {}).get("aspect_ratio")
+        except Exception:
+            proj = None
     for s in doc.get("scenes", []):
-        asp = aspect or s.get("aspect", doc.get("aspect", "9:16"))
+        if "id" not in s:
+            continue
+        asp = aspect or s.get("aspect", doc.get("aspect", proj or "9:16"))
         for c in (s.get("cameras") or {}).values():
             c["aspect"] = c.get("aspect_fixed") or asp  # 9:16 vertical (default) or 16:9 landscape
         out[s["id"]] = s

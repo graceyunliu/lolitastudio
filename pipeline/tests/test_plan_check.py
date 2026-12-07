@@ -32,7 +32,7 @@ MAP = {"id": 1, "cast": {"luo": "Luo Zhen", "yang": "Yang Ye"}, "line": ["luo_ma
 
 def main():
     root = tempfile.mkdtemp(prefix="studio-plancheck-")
-    write(os.path.join(root, "project.yaml"), {"project": {"title": "Fixture", "aspect": "16:9", "modules": ["dialogue"]}})
+    write(os.path.join(root, "project.yaml"), {"project": {"title": "Fixture", "aspect_ratio": "16:9", "modules": ["dialogue"]}})
     write(os.path.join(root, "scenes.yaml"), {"scenes": [{"scene": 1, "name": "hall", "geometry": ["entrance"]}]})
     write(os.path.join(root, "shots.yaml"), {"shots": [{"id": "OLD"}]})
     for sub in ("source", "structure", "bibles"):
@@ -116,6 +116,10 @@ def main():
     assert "almond eyes" in images.charref_prompt("luo", {"face": "almond eyes"}) and "animal" in images.charref_prompt("奶牛猫", {})
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
     assert "/api/charrefs" in ui
+
+    # a 16:9 project whose scenes.yaml names no aspect is drawn and checked wide
+    import blocking
+    assert all(c["aspect"] == "16:9" for sc in blocking.load_scenes(root).values() for c in sc["cameras"].values())
 
     # approved steps can be redone from the Story tab
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()

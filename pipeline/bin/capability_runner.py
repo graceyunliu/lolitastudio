@@ -215,7 +215,7 @@ def plan_problems(directory, artifact):
         for v in pr.get("versions") or []:
             if v.get("id") == pr.get("active_version") and v.get("aspect"):
                 aspect = v["aspect"]
-        aspect = aspect or pr.get("aspect") or merged.get("aspect")
+        aspect = aspect or pr.get("aspect_ratio") or pr.get("aspect") or merged.get("aspect")
         by_id = {}
         for row in merged["scenes"]:
             if row.get("id") is None or not row.get("cameras"):

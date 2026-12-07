@@ -33,10 +33,10 @@ MAC_LGC = "/Users/graceliu/lolitagc"         # Grace's Mac; LGC_MAC_ROOT overrid
 
 HEADER = ("This is a job file from Studio. Read the whole file first. For each still below: open the listed reference "
           "images from disk at the exact paths given and use them as references (faces, hair, costume, scale, place look); "
-          "generate the image at 9:16; save it to the exact output path given (create no other files, edit no other files); "
+          "generate the image at {shape}; save it to the exact output path given (create no other files, edit no other files); "
           "then reply with the list of files you saved.")
-HEADER2 = ("Do not change, move, rename or delete any other file or folder. Save each image as a PNG, tall 9:16 "
-           "(for example 941 x 1672 or 1080 x 1920), with no border and no text. If a reference image will not open or "
+HEADER2 = ("Do not change, move, rename or delete any other file or folder. Save each image as a PNG, {shape_long} "
+           "with no border and no text. If a reference image will not open or "
            "an output path cannot be written, stop and say which one; never use another image or another path instead.")
 
 SOLID_SHARE = 0.5       # figures covering more of the guide than this are a solid block: the guide would mislead
@@ -558,8 +558,10 @@ def build_still(ctx, key):
     st = style_suffix(P)
     if st and st[:60] not in card:
         card = card.rstrip() + " Style: " + st
-    if not re.search(r"vertical 9:16, no text\.?\s*$", card, re.I):
-        card = card.rstrip() + " Vertical 9:16, no text."
+    wide = (p.get("_aspect") or (p.get("project") or {}).get("aspect_ratio") or "9:16") == "16:9"
+    card = re.sub(r"\s*vertical 9:16, no text\.?\s*$", "", card, flags=re.I) if wide else card
+    if not re.search(r"(vertical 9:16|wide 16:9), no text\.?\s*$", card, re.I):
+        card = card.rstrip() + (" Wide 16:9, no text." if wide else " Vertical 9:16, no text.")
     if has_label(card, ctx["shot_ids"]):
         bad = [s for s in sentences(card) if has_label(s, ctx["shot_ids"])]
         return None, f"{key}: the card still carries an internal label ({bad[0][:80]}...). Left out of this job."
@@ -608,7 +610,10 @@ def build_job(pid, keys, out=None):
         else:
             warns.append(w)
     title = (p.get("project") or {}).get("title") or pid
-    L = [f"# Stills job from Studio: {title}", "", HEADER, "", HEADER2, ""]
+    wide = (p.get("_aspect") or (p.get("project") or {}).get("aspect_ratio") or "9:16") == "16:9"
+    shape = "16:9 (wide)" if wide else "9:16"
+    shape_long = "wide 16:9 (for example 1672 x 941 or 1920 x 1080)," if wide else "tall 9:16 (for example 941 x 1672 or 1080 x 1920),"
+    L = [f"# Stills job from Studio: {title}", "", HEADER.format(shape=shape), "", HEADER2.format(shape_long=shape_long), ""]
     if stills:
         L += [f"Stills in this job: {len(stills)}. Output files: " + ", ".join(os.path.basename(s["out"]) for s in stills) + ".", ""]
         look = fixed_look(kit, P, signatures(d, ctx["shot_ids"]), any(s["guide"] for s in stills), ctx["shot_ids"])

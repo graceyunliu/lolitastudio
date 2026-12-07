@@ -483,7 +483,7 @@ def state(pid):
         out_shots.append(dict(
             id=s["id"], beat=s.get("beat"), lyric=s.get("lyric"), time=s.get("time"), tier=s.get("tier"),
             model=model, model_src=model_src, shot_model=s.get("model"),
-            status=s.get("status", "planned"), framing=s.get("framing"), has_motion=lgc.has_motion_prompt(s),
+            status=s.get("status", "planned"), framing=s.get("framing"), has_motion=lgc.has_motion_prompt(s), make=s.get("make"),
             composition=s.get("composition"), camera=s.get("camera"), action=s.get("subject_action"),
             motion_prompt=s.get("motion_prompt"), start_frame=s.get("start_frame"), end_frame=s.get("end_frame"),
             set=s.get("set"), notes=s.get("notes"), review_note=s.get("review_note"), risk_tags=s.get("risk_tags") or [],

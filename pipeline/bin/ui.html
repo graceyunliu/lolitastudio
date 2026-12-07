@@ -2512,25 +2512,33 @@ async function vpEditor(el,id,inDialog,restTo){
 }
 
 // ---------- beats: one take per beat ----------
+let CAPT=[];   // the latest capability tasks from /api/jobs (pollJobs)
+const promptBusy=id=>CAPT.some(t=>t.capability==="write_group_prompt"&&(t.scope||{}).group===id&&["prepared","running","needs_approval"].includes(t.status));
 function productionControl(){
-  const beats=(S.beats||[]).filter(x=>!x.error), by=Object.fromEntries((S.shots||[]).map(x=>[x.id,x]));
+  const by=Object.fromEntries((S.shots||[]).map(x=>[x.id,x]));
+  // a beat made only of cards the edit makes (make: edit) needs no frame, prompt or take (Dec 7, S04's black card)
+  const beats=(S.beats||[]).filter(x=>!x.error&&!(x.shots||[]).every(i=>(by[i]||{}).make==="edit"));
   if(!beats.length)return "";
   // AGE-399: past production (or production waived), Beats does not invent its own next decision; the NEXT banner owns it
   const pi=(S.phases||[]).indexOf(S.phase), prodI=(S.phases||[]).indexOf("produce"), pg=((S.gates||{}).produce)||"";
   if((pi>prodI&&prodI>=0)||pg==="waived"||pg==="done")return "";
   const noFrame=beats.find(b=>!b.start&&!TXT(b.model));
   const frameReview=beats.find(b=>{const s=by[b.anchor]||{};return !b.start&&(s.stills||[]).length});
-  const noPrompt=beats.find(b=>!b.prompt_provenance?.task);
+  const noPrompt=beats.find(b=>!b.prompt_provenance?.task&&!promptBusy(b.id));
+  const promptWaiting=CAPT.filter(x=>x.capability==="write_group_prompt"&&x.status==="needs_approval"&&beats.some(b=>b.id===(x.scope||{}).group));
   const noTake=beats.find(b=>(b.start||TXT(b.model))&&b.prompt_provenance?.task&&!b.takes.length&&!b.jobs.some(j=>j.state==="submitted"));
   const takeReview=beats.find(b=>b.takes.length&&!b.keeper_take);
   let title="Production complete",body="Every beat has an approved take. Continue to Cut.",action="cut",id="";
   if(frameReview){title=`Review ${frameReview.anchor}'s start frames`;body="Choose the frame that locks identity, costume, staging and set continuity before video.";action="review-frame";id=frameReview.anchor}
   else if(noFrame){title=`Make ${noFrame.anchor}'s start frame`;body="The approved shot plan is ready. Create the visual anchor for the next generation group.";action="make-frame";id=noFrame.anchor}
-  else if(noPrompt){title=`Assign ${noPrompt.id}'s video prompt`;body="Studio will give the Seedance engineer the approved plan, bibles, role decisions and model-specific knowledge, then wait for your approval.";action="prompt";id=noPrompt.id}
+  else if(promptWaiting.length){title=`Review ${promptWaiting.length} video prompt${promptWaiting.length>1?"s":""}`;body=`The Seedance engineer finished ${esc(promptWaiting.map(x=>(x.scope||{}).group).join(", "))}. Approve each prompt, or ask for changes.`;action="review-prompt";id=promptWaiting[0].id}
+  else if(noPrompt){const all=beats.filter(b=>(b.start||TXT(b.model))&&!b.prompt_provenance?.task&&!promptBusy(b.id));
+    if(all.length>1){title=`Assign video prompts for ${all.length} beats`;body="The Seedance engineer writes each one from the approved plan, bibles and the model's rules; each waits for your approval.";action="prompt";id=all.map(b=>b.id).join(",")}
+    else{title=`Assign ${noPrompt.id}'s video prompt`;body="Studio will give the Seedance engineer the approved plan, bibles, role decisions and model-specific knowledge, then wait for your approval.";action="prompt";id=noPrompt.id}}
   else if(noTake){title=`Generate ${noTake.id}`;body="Its start frame and authored prompt are approved. Review the cost window, then submit the take.";action="generate";id=noTake.id}
   else if(takeReview){title=`Review ${takeReview.id}'s takes`;body="Keep the take that fulfills the group direction, or reject it with a reason for the next revision.";action="review-take";id=takeReview.id}
   else if(beats.some(b=>b.jobs.some(j=>j.state==="submitted"))){title="Video generation is running";body="Studio will download and log each result automatically. You can leave this page.";action="jobs"}
-  const labels={"review-frame":"Review frames","make-frame":"Make start frame","prompt":"Assign prompt","generate":"Review cost and generate","review-take":"Review takes",jobs:"Open Jobs",cut:"Continue to Cut"};
+  const labels={"review-prompt":"Review prompts","review-frame":"Review frames","make-frame":"Make start frame","prompt":"Assign prompt","generate":"Review cost and generate","review-take":"Review takes",jobs:"Open Jobs",cut:"Continue to Cut"};
   return `<div class="panel" id="production-control" style="margin-bottom:14px"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:260px"><h3 style="margin:0 0 4px">Next production decision · ${esc(title)}</h3><p class="hint" style="margin:0">${esc(body)}</p></div><button class="btn primary" data-prod="${action}" data-id="${esc(id)}">${labels[action]}</button></div></div>`;
 }
 function segbar(b,vidSel){
@@ -2631,7 +2639,9 @@ function renderBeats(){
   $$("#beats [data-prod]").forEach(bt=>bt.onclick=async()=>{const a=bt.dataset.prod,id=bt.dataset.id;
     if(a==="make-frame")return costFlow({kind:"frames",shot:id,n:2});
     if(a==="review-frame"){tab("shots");return renderDrawer(id)}
-    if(a==="prompt"){const b=S.beats.find(x=>x.id===id);bt.disabled=true;bt.textContent="Assigning…";const r=await api("/api/capability/run",{capability:"write_group_prompt",group:id,model:b.model});toast(r.msg);pollJobs();if(!r.ok){bt.disabled=false;bt.textContent="Assign prompt"}return}
+    if(a==="review-prompt"){reviewCapability(id);return}
+    if(a==="prompt"){bt.disabled=true;let ok=0,last="";for(const one of id.split(",")){const b=S.beats.find(x=>x.id===one);bt.textContent=`Assigning ${one}…`;const r=await api("/api/capability/run",{capability:"write_group_prompt",group:one,model:b.model});if(r.ok)ok++;last=r.msg}
+      toast(ok>1?`Assigned ${ok} prompts to the Seedance engineer. Each comes back for review.`:last);pollJobs();if(!ok){bt.disabled=false;bt.textContent="Assign prompt"}return}
     if(a==="generate"){const b=S.beats.find(x=>x.id===id);return costFlow({kind:"beat",beat:id,model:b.model,again:b.takes.length?true:null})}
     if(a==="review-take")return document.getElementById("beat-"+id)?.scrollIntoView({behavior:"smooth"});
     if(a==="jobs")return tab("jobs"); if(a==="cut")return tab("cut");
@@ -3409,6 +3419,8 @@ async function stillsViaApi(ids,b){let made=0,cost=0,fail=[];b.disabled=true;
   pollJobs();load()}
 async function pollJobs(){
   let J; try{J=await api("/api/jobs")}catch(e){return}
+  CAPT=J.capability_tasks||[];
+  {const sig=JSON.stringify(CAPT.map(x=>[x.id,x.status]));if(sig!==window._capSig){window._capSig=sig;if(S&&S.beats&&typeof renderBeats==="function"&&$("#beats"))try{renderBeats()}catch(e){}}}
   stillsPending=J.tasks.filter(t=>t.kind==="stills_codex"&&t.state==="running").flatMap(t=>t.keys||[]);
   paintStillsRun();
   const stills = J.tasks.find(t=>t.id===stillsTask && t.kind==="stills_codex");

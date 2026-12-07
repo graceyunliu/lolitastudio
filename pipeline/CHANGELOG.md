@@ -2,6 +2,14 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 06:40 (kb, creative chat)
+
+Two reference studies (孙悟空 cinematic R28, 武则天 30 s edit) filed into existing routed files, scoped to 仙侠 / 武侠 music videos and story fights; three technique cards and two concept cards added. No code changed. Backup: _to_delete/mv-xianxia-learnings-2026-12-07/.
+
+## 2026-12-07 06:18 (stills aspect, beats)
+
+The project aspect reaches the stills job and blocking guides; card-only beats skip the Beats flow; prompts are assigned and reviewed in one go.
+
 ## 2026-12-07 06:10 (kb, creative chat)
 
 Slow motion rule changed (Grace): never on the contact, long on the consequence. fight-rhythm.md rule 4 and R28; wuxia lean wording. No code changed. Backup: _to_delete/slowmo-rule-2026-12-07/.

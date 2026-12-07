@@ -162,7 +162,7 @@ def main():
           all(w in s["card"] for w in ("Camera:", "In frame:", "Geography", "Sun:", "Frozen instant:", "toward frame right")), s["card"][:200])
     check("card ends with the style and 'Vertical 9:16, no text.'", s["card"].endswith("Vertical 9:16, no text.") and "Stylized cinematic" in s["card"])
     check("header tells ChatGPT the job (verbatim) and to change nothing else",
-          J.HEADER in text and "Do not change, move, rename or delete any other file or folder" in text)
+          J.HEADER.format(shape="9:16") in text and "Do not change, move, rename or delete any other file or folder" in text)
     look = text.split("## The fixed look", 1)[1].split("## Still 1", 1)[0] if "## The fixed look" in text else ""
     check("fixed look block once, before the stills, no stray rule lines", text.count("## The fixed look") == 1 and look and "\n---\n" not in look)
     check("fixed look: crescent moon mark and the mole under her LEFT eye, never 'red dot'",
