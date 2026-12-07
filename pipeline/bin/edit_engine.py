@@ -26,6 +26,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import subprocess
 import studio_config
 
@@ -58,7 +59,9 @@ MONTAGE_KEYS = {"clip", "pieces", "in", "out", "speed", "zoom", "punch", "shake"
                 "flash_color", "rgb_hit", "step_print", "freeze", "hold_end", "light_wipe_in", "light_wipe_out", "reverse", "eq",
                 "smooth", "crop_pos", "glitch", "blur_in", "bw", "mirror", "fade_in", "fade_out", "keep_sound", "xfade_in",
                 "xfade_beats", "xfade_type", "land", "land_t", "fit", "repair", "note", "shot", "id", "moves", "burst", "ink",
-                "hits", "skip_hit_effects", "caption"}
+                "hits", "hit_sound", "skip_hit_effects", "caption"}
+HIT_EFFECTS = {"impact_frame", "hit_stop", "punch_zoom", "handheld", "sub_boom"}
+HIT_SOUNDS = {"thud", "clash", "whoosh", "none"}
 CUT_KEYS = {"clip", "pieces", "in", "out", "speed", "smooth", "ramp", "reverse", "crop_pos", "crop_band", "zoom", "shake", "glitch",
             "blur_in", "bw", "flash", "hold_end", "fade_in", "fade_out", "xfade_in", "xfade_type", "keep_sound", "repair", "note",
             "shot", "id", "moves", "kind", "caption"}
@@ -73,6 +76,28 @@ def _run(cmd):
     if r.returncode:
         raise RenderError("ffmpeg failed:\n" + " ".join(cmd)[-3000:] + "\n" + (r.stderr or "")[-1500:])
     return r
+
+
+def _normalize_loudness(source, output, ffmpeg="ffmpeg"):
+    """Measured EBU R128 pass, then one linear-gain encode to the delivery target."""
+    target = "loudnorm=I=-14:TP=-2:LRA=11"
+    first = subprocess.run([ffmpeg, "-v", "info", "-i", source, "-af", target + ":print_format=json", "-f", "null", "-"],
+                           capture_output=True, text=True)
+    blocks = re.findall(r"\{[^{}]+\}", first.stderr or "", re.S)
+    if first.returncode or not blocks:
+        raise RenderError("loudness measurement failed:\n" + (first.stderr or "")[-1800:])
+    try:
+        measured = json.loads(blocks[-1])
+        filt = (target + f":measured_I={measured['input_i']}:measured_TP={measured['input_tp']}"
+                f":measured_LRA={measured['input_lra']}:measured_thresh={measured['input_thresh']}"
+                f":offset={measured['target_offset']}:linear=true:print_format=summary")
+    except (KeyError, ValueError, json.JSONDecodeError) as exc:
+        raise RenderError(f"loudness measurement was unreadable: {exc}") from exc
+    second = subprocess.run([ffmpeg, "-v", "error", "-y", "-i", source, "-map", "0:v:0", "-map", "0:a:0",
+                             "-c:v", "copy", "-af", filt, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", output],
+                            capture_output=True, text=True)
+    if second.returncode:
+        raise RenderError("two-pass loudness normalization failed:\n" + (second.stderr or "")[-1800:])
 
 
 _PROBE = {}
@@ -163,6 +188,16 @@ def resolve(edit):
     where the next one lands (the end of the film for the last one: `end_t`, or the song's end). Returns a copy with
     concrete xfade_in and piece times; segments without these keys are left as they are."""
     e = copy.deepcopy(edit)
+    for index, segment in enumerate(e.get("segments") or []):
+        skipped = segment.get("skip_hit_effects") or []
+        if not isinstance(skipped, list):
+            raise RenderError(f"segment {index + 1}: skip_hit_effects must be a list")
+        unknown = sorted(set(skipped) - HIT_EFFECTS)
+        if unknown:
+            raise RenderError(f"segment {index + 1}: unknown skip_hit_effects: {', '.join(unknown)}; use {', '.join(sorted(HIT_EFFECTS))}")
+        hit_sound = segment.get("hit_sound")
+        if hit_sound is not None and hit_sound not in HIT_SOUNDS:
+            raise RenderError(f"segment {index + 1}: unknown hit_sound {hit_sound}; use {', '.join(sorted(HIT_SOUNDS))}")
     segs = e.get("segments") or []
     if not any(("land" in s or "land_t" in s or "xfade_beats" in s or s.get("fit")) for s in segs):
         return e
@@ -215,6 +250,18 @@ def resolve(edit):
         s["pieces"] = ps
         s.pop("in", None), s.pop("out", None), s.pop("speed", None)
     return e
+
+
+def output_size(edit, infos, preview=False):
+    """Explicit size wins; otherwise keep the first source clip's native frame."""
+    size = edit.get("size")
+    if not size and infos:
+        first = infos[0]
+        if first.get("w") and first.get("h"):
+            size = [first["w"], first["h"]]
+    W, H = size or [1080, 1920]
+    div = 2 if preview else 1
+    return int(W) // div, int(H) // div
 
 
 def clamp_to_footage(e, srcs, infos):
@@ -321,14 +368,20 @@ def _audio_with_holds(chains, source, events, fps, prefix):
     return source
 
 
-def _impact_audio(chains, source, events, fps, duration, boom=True):
+def _impact_audio(chains, source, events, fps, duration, boom=True, kind="thud"):
     """Insert silence in the source during holds, then mix a short bass hit on each contact."""
     rate = 44100
     source = _audio_with_holds(chains, source, events, fps, "holda")
     booms = []
     for i, (_, frame, strength, _) in enumerate(events if boom else ()):
         gain = (.35, .6, .9)[strength - 1]
-        sound = f"{gain}*(0.75*sin(2*PI*(55*t-22.2222*t*t))*exp(-10*t)+0.12*(2*random(0)-1)*exp(-30*t))"
+        sounds = {
+            "thud": f"{gain}*(0.75*sin(2*PI*(55*t-22.2222*t*t))*exp(-10*t)+0.12*(2*random(0)-1)*exp(-30*t))",
+            "clash": f"{gain}*(0.45*sin(2*PI*1900*t)*exp(-13*t)+0.35*(2*random(0)-1)*exp(-18*t))",
+            "whoosh": f"{gain}*(0.38*(2*random(0)-1)*sin(PI*min(t/0.32,1))*exp(-2*t))",
+            "none": "0",
+        }
+        sound = sounds[kind]
         delay = round(frame * rate / fps)
         label = f"[boom{i}]"
         chains.append(f"aevalsrc='{sound}':s={rate}:d=0.45,aformat=channel_layouts=stereo,adelay={delay}S:all=1{label}")
@@ -538,7 +591,8 @@ def montage_segment(seg, src, out, W, H, fps, div, ffmpeg="ffmpeg", src_info=Non
         else:          # reversed, step-printed or frozen sound would warble: silence instead
             ach, al = [], None
         if hits:
-            _impact_audio(ach, al, hits, fps, D, boom="sub_boom" not in skip_hits)
+            _impact_audio(ach, al, hits, fps, D, boom="sub_boom" not in skip_hits,
+                          kind=str(seg.get("hit_sound") or "thud"))
         elif al:
             ach.append(f"{al}aresample=44100,aformat=channel_layouts=stereo,apad,atrim=duration={D:.4f}[a]")
         else:
@@ -624,9 +678,20 @@ def montage_join(edit, outs, durs, out, fps, prev, ffmpeg="ffmpeg", base_dir=Non
             acur = f"[ja{i}]"
     fg.append(f"{cur}{','.join(chain)}[vout]")
     if au and sound:     # clip sound under/alongside the song (see below)
-        fg.append(f"{acur}aresample=44100,aformat=channel_layouts=stereo[mc];[{len(outs)}:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.8[ms];"
+        ducks, cursor = [], 0.0
+        for index, (segment, duration) in enumerate(zip(segs, durs)):
+            if index:
+                cursor -= float(segment.get("xfade_in") or 0)
+            freeze = segment.get("freeze") or {}
+            if isinstance(freeze, dict) and freeze.get("duck_song"):
+                start = cursor + float(freeze.get("at") or 0)
+                end = start + float(freeze.get("dur") or 0)
+                ducks.append(f"if(between(t\\,{start:.4f}\\,{end:.4f})\\,0.15\\,1)")
+            cursor += duration
+        music_volume = "0.8" + ("*" + "*".join(ducks) if ducks else "")
+        fg.append(f"{acur}aresample=44100,aformat=channel_layouts=stereo[mc];[{len(outs)}:a]aresample=44100,aformat=channel_layouts=stereo,volume='{music_volume}'[ms];"
                   f"[mc][ms]amix=inputs=2:duration=longest:normalize=0,atrim=duration={t:.4f},"
-                  "loudnorm=I=-14:TP=-2:LRA=11,aresample=48000[mix]")
+                  "aresample=48000[mix]")
     for x in extra:
         cmd += x
     cmd += ["-filter_complex", ";".join(fg), "-map", "[vout]"]
@@ -805,13 +870,16 @@ def _render_to(cmd, final, key=None):
     """Renders unless `final` was made by the same recipe. Written to a .part file and renamed when ffmpeg finished, so a
     killed render never leaves a half file that looks done."""
     kf = final + ".key"
-    if key and os.path.exists(final) and os.path.getsize(final) > 0 and os.path.exists(kf) and open(kf).read().strip() == key:
-        return False
+    if key and os.path.exists(final) and os.path.getsize(final) > 0 and os.path.exists(kf):
+        with open(kf, encoding="utf-8") as fh:
+            if fh.read().strip() == key:
+                return False
     part = final[:-4] + ".part" + final[-4:]
     _run(cmd[:-1] + [part])
     os.replace(part, final)
     if key:
-        open(kf, "w").write(key)
+        with open(kf, "w", encoding="utf-8") as fh:
+            fh.write(key)
     return True
 
 
@@ -861,9 +929,7 @@ def render(edit, clips_dir, out, work, preview=False, project_dir=None, ffmpeg="
         if bad:
             raise RenderError(f"segment {i + 1} ({s.get('clip')}): unknown keys for base {base}: {', '.join(bad)}")
     fps = int(e.get("fps", 30))
-    W, H = e.get("size", [1080, 1920])
     div = 2 if preview else 1
-    W, H = int(W) // div, int(H) // div
     os.makedirs(work, exist_ok=True)
     source_sound = bool(e.get("keep_sound") or any(s.get("keep_sound") for s in segs))
     sound = source_sound or bool(base == "montage" and e.get("audio") and any(s.get("hits") for s in segs))
@@ -874,6 +940,7 @@ def render(edit, clips_dir, out, work, preview=False, project_dir=None, ffmpeg="
             raise RenderError(f"segment {i + 1}: clip not found: {seg['clip']}")
         srcs.append(src)
         infos.append(probe(ffprobe, src))
+    W, H = output_size(e, infos, preview)
     clamped = []
     if base == "montage":
         e, clamped = clamp_to_footage(e, srcs, infos)
@@ -913,10 +980,20 @@ def render(edit, clips_dir, out, work, preview=False, project_dir=None, ffmpeg="
         os.makedirs(d, exist_ok=True)
     part = out[:-4] + ".part" + out[-4:]          # the film itself is always made fresh, and only renamed into place when done
     _run(cmd[:-1] + [part])
-    os.replace(part, out)
+    normalize = bool(base == "montage" and sound and e.get("audio"))
+    if normalize:
+        normalized = out[:-4] + ".normalized.part" + out[-4:]
+        if os.path.exists(normalized):
+            os.unlink(normalized)
+        _normalize_loudness(part, normalized, ffmpeg)
+        os.replace(normalized, out)
+        os.unlink(part)
+    else:
+        os.replace(part, out)
     mp["cached_segments"] = len(segs) - rendered if base == "montage" else 0
     if write_map:
-        json.dump(mp, open(os.path.splitext(out)[0] + ".map.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        with open(os.path.splitext(out)[0] + ".map.json", "w", encoding="utf-8") as fh:
+            json.dump(mp, fh, indent=1, ensure_ascii=False)
     return mp
 
 
@@ -969,14 +1046,13 @@ def commands(edit, clips_dir, out, work, preview=False, project_dir=None, ffmpeg
     e = resolve(edit)
     segs = e["segments"]
     fps = int(e.get("fps", 30))
-    W, H = e.get("size", [1080, 1920])
     div = 2 if preview else 1
-    W, H = int(W) // div, int(H) // div
     base = e.get("base") or "montage"
     source_sound = bool(e.get("keep_sound") or any(s.get("keep_sound") for s in segs))
     sound = source_sound or bool(base == "montage" and e.get("audio") and any(s.get("hits") for s in segs))
     srcs = [clip_path(s, clips_dir, project_dir) for s in segs]
     infos = [probe(ffprobe, s) for s in srcs]
+    W, H = output_size(e, infos, preview)
     if base != "montage":
         return [cut_command(e, srcs, infos, out, W, H, fps, ffmpeg, sound)[0]]
     cmds, outs, durs = [], [], []

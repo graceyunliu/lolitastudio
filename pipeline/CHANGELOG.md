@@ -2,6 +2,14 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 14:18 AGE-391 (montage correctness)
+
+Montage keeps the first source clip's native resolution unless a size is explicit, refuses unknown skipped effects and hit-sound names, supports whoosh/clash/thud/none hit sounds and a freeze that ducks the music bed, and sends mixed audio through a measured two-pass -14 LUFS normalizer.
+
+## 2026-12-07 14:16 (beat references)
+
+Beat takes carry the characters' references; prompts name only the images sent.
+
 ## 2026-12-07 14:06 (reject: start frame)
 
 A take rejected for its first frame reopens the still, not the prompt.

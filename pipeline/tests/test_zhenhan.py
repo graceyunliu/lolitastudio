@@ -50,6 +50,43 @@ class ImpactMeasurement(unittest.TestCase):
 
 
 class ImpactLook(unittest.TestCase):
+    def test_montage_defaults_to_source_size_and_rejects_unknown_hit_effects(self):
+        edit = {"base": "montage", "segments": [{"clip": "source.mp4"}]}
+        self.assertEqual(edit_engine.output_size(edit, [{"w": 720, "h": 1280}], False), (720, 1280))
+        self.assertEqual(edit_engine.output_size(edit, [{"w": 720, "h": 1280}], True), (360, 640))
+        self.assertEqual(edit_engine.output_size({**edit, "size": [540, 960]}, [{"w": 720, "h": 1280}], False), (540, 960))
+        edit["segments"][0]["skip_hit_effects"] = ["flash"]
+        with self.assertRaisesRegex(edit_engine.RenderError, "unknown skip_hit_effects: flash"):
+            edit_engine.resolve(edit)
+
+    def test_shared_two_pass_loudness_hits_streaming_target(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "quiet.mp4"
+            output = Path(folder) / "normalized.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=size=160x90:duration=3",
+                            "-f", "lavfi", "-i", "sine=frequency=440:duration=3", "-filter:a", "volume=0.03",
+                            "-c:v", "libx264", "-c:a", "aac", "-shortest", str(source)], check=True)
+            edit_engine._normalize_loudness(str(source), str(output))
+            measured = subprocess.run(["ffmpeg", "-v", "info", "-i", str(output), "-af",
+                                       "loudnorm=I=-14:TP=-2:LRA=11:print_format=json", "-f", "null", "-"],
+                                      capture_output=True, text=True, check=True).stderr
+            value = float(measured.rsplit('"input_i" : "', 1)[1].split('"', 1)[0])
+            self.assertAlmostEqual(value, -14, delta=0.6)
+
+    def test_hit_sound_names_and_freeze_song_duck_are_explicit(self):
+        for sound in ("whoosh", "clash", "thud", "none"):
+            edit_engine.resolve({"segments": [{"hit_sound": sound}]})
+        with self.assertRaisesRegex(edit_engine.RenderError, "unknown hit_sound boom"):
+            edit_engine.resolve({"segments": [{"hit_sound": "boom"}]})
+        edit = {"audio": "music.wav", "segments": [
+            {"freeze": {"at": 0.5, "dur": 0.75, "duck_song": True}},
+            {"xfade_in": 0.2},
+        ]}
+        command, _ = edit_engine.montage_join(edit, ["a.mp4", "b.mp4"], [2, 2], "out.mp4", 30, False,
+                                               base_dir=".", sound=True, W=160, H=90)
+        graph = command[command.index("-filter_complex") + 1]
+        self.assertIn("between(t\\,0.5000\\,1.2500)", graph)
+
     def test_impact_replaces_still_time_only_when_clean_source_can_fill_it(self):
         original = [[0.0, 3.0, 1.0]]
         dead = [[1.0, 2.5]]
