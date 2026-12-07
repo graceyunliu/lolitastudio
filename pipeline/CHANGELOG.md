@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 09:13 (Jobs, Beats)
+
+Mark as failed survives redraws; short take reviews; chained beats get prompts.
+
 ## 2026-12-07 09:07 (generation)
 
 Failed submissions say why; refused-before-sending ones are safe to resend; over-long groups are caught in the plan.

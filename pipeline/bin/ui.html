@@ -2550,7 +2550,7 @@ function productionControl(){
   let title="Production complete",body="Every beat has an approved take. Continue to Cut.",action="cut",id="";
   // Dec 7: prompts are written in the background while frames are still being reviewed, so ready beats go first
   const readyGen=beats.filter(b=>(b.start||TXT(b.model))&&b.prompt_provenance?.task&&!b.takes.length&&!b.jobs.some(j=>["submitted","submitting","submission_unknown"].includes(j.state)));   // never resend one the provider may already have
-  const readyNP=beats.filter(b=>(b.start||TXT(b.model))&&!b.prompt_provenance?.task&&!promptBusy(b.id));
+  const readyNP=beats.filter(b=>(b.start||b.chain||b.start_mode==="chain"||TXT(b.model))&&!b.prompt_provenance?.task&&!promptBusy(b.id));
   if(promptWaiting.length){title=`Review ${promptWaiting.length} video prompt${promptWaiting.length>1?"s":""} or direction${promptWaiting.length>1?"s":""}`;body=`Ready: ${esc(promptWaiting.map(x=>(x.scope||{}).group).join(", "))}. Approve each one, or ask for changes.`;action="review-prompt";id=promptWaiting[0].id}
   else if(readyNP.length){title=`Assign video prompts for ${readyNP.length} beat${readyNP.length>1?"s":""} with an approved start frame`;body="The creative director and the Seedance engineer write each from the approved plan, bibles and the model's rules; each comes back for your approval.";action="prompt";id=readyNP.map(b=>b.id).join(",")}
   else if(readyGen.length){title=readyGen.length>1?`Generate ${readyGen.length} beats`:`Generate ${readyGen[0].id}`;body="Their start frames and prompts are approved. Studio shows the total cost once, then sends them to the video model; each take comes back for review.";action="generate";id=readyGen.map(b=>b.id).join(",")}
@@ -2597,7 +2597,7 @@ function renderBeats(){
     const takeReview=f=>{const rv=(metaOf(f)||{}).review;if(!rv)return `<div class="meta" style="width:100%">Script Supervisor review: queued</div>`;
       if(!rv.recommendation)return `<div class="meta" style="width:100%">Script Supervisor review: ${esc(rv.status==="failed"?"did not finish":"working")}</div>`;
       const col={keep:"var(--ok)",revise:"var(--warn)",reject:"var(--accent)"}[rv.recommendation]||"inherit";
-      return `<div style="width:100%;font-size:12px;margin:4px 0"><b style="color:${col}">Script Supervisor: ${esc(rv.recommendation)}</b> · ${esc(String(rv.summary||"").split(/(?<=[。.!?])\s/)[0].slice(0,180))}${rv.brief&&rv.recommendation!=="keep"?`<details><summary class="meta">What to change</summary><p class="meta">${esc(rv.brief)}</p></details>`:""}</div>`};
+      return `<div style="width:100%;font-size:12px;margin:4px 0"><b style="color:${col}">Script Supervisor: ${esc(rv.recommendation)}</b> · ${esc((s=>{const m=s.match(/^[\s\S]{10,}?[。！？.!?](?=\s|$|[^\w）)])/);return (m?m[0]:s).slice(0,120)+((m?m[0]:s).length>120?"…":"")})(String(rv.summary||"")))}${rv.brief&&rv.recommendation!=="keep"?`<details><summary class="meta">What to change</summary><p class="meta">${esc(rv.brief)}</p></details>`:""}</div>`};
     const takeCard=(f)=>{const i=b.takes.indexOf(f);const k=f===b.keeper_take;
       return `<div class="cand ${k?"kept":""}"><video id="bv-${esc(b.id)}-${i}" src="${F(f)}" preload="metadata" controls playsinline></video>${segbar(b,`bv-${b.id}-${i}`)}
         <div class="cf"><div class="fn">${esc(base(f))}</div>${takeSrc(f)}${takeReview(f)}${k?`<span class="badge">✓ kept</span><button class="btn small ghost" data-ba="unset" data-b="${esc(b.id)}">undo</button>`:
@@ -3489,12 +3489,15 @@ async function pollJobs(){
 // stuck jobs (2026-11-28, Grace 12:34): Check again polls once; Mark as failed only frees the shot (two clicks, no dialog)
 const PROVLBL={dreamina:"Dreamina",atlas:"Atlas",fal:"fal",eigen:"Eigen"};
 function stuckActs(r){return `<div class="jstuck" style="margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-    ${r.state==="submission_unknown"?"":`<button class="btn small" data-jcheck="${esc(r.pid)}">Check again</button>`}<button class="btn small ghost" data-jfail="${esc(r.pid)}">Mark as failed</button>
+    ${r.state==="submission_unknown"?"":`<button class="btn small" data-jcheck="${esc(r.pid)}">Check again</button>`}<button class="btn small ghost" data-jfail="${esc(r.pid)}">${armedFail.pid===r.pid&&Date.now()-armedFail.at<8000?"Click again to mark as failed":"Mark as failed"}</button>
     <span class="meta">Marking it failed cancels nothing and charges nothing; Studio can't tell whether ${esc(r.provider==="dreamina"?"Dreamina charged credits":"the provider charged")}${r.canvas?`: check the <a href="${esc(r.canvas)}" target="_blank" rel="noopener">Dreamina canvas</a>`:""}.</span></div>`}
 async function jobCheck(pid,btn){if(btn){btn.disabled=true;btn.textContent="Checking…"}
   let r;try{r=await api("/api/job_check",{pid})}catch(e){r=null}
   toast(r?(r.msg||"Checked"):"This needs the new Studio: restart it from the Dock.");pollJobs();load()}
-async function jobFail(pid,btn){if(btn.dataset.armed!=="1"){btn.dataset.armed="1";btn.textContent="Click again to mark as failed";setTimeout(()=>{if(btn.dataset.armed==="1"){btn.dataset.armed="";btn.textContent="Mark as failed"}},5000);return}
+// Dec 7: the Jobs list redraws every few seconds, which wiped the armed button before the second click; the armed job lives here
+let armedFail={pid:null,at:0};
+async function jobFail(pid,btn){if(!(armedFail.pid===pid&&Date.now()-armedFail.at<8000)){armedFail={pid,at:Date.now()};btn.textContent="Click again to mark as failed";return}
+  armedFail={pid:null,at:0};
   btn.disabled=true;let r;try{r=await api("/api/job_fail",{pid})}catch(e){r=null}
   toast(r?(r.msg||"Marked as failed"):"This needs the new Studio: restart it from the Dock.");pollJobs();load()}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-jcheck]"),f_=e.target.closest("[data-jfail]");
