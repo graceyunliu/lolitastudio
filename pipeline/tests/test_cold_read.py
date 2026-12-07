@@ -78,6 +78,17 @@ class ColdRead(unittest.TestCase):
         self.assertAlmostEqual(dur, 14, delta=0.2)
         self.assertEqual([(s["start"], round(s["end"])) for s in sheets], [(0, 12), (12, 14)])
 
+    def test_intent_for_uses_story_and_feeling_lines(self):
+        d = os.path.join(self.tmp, "proj")
+        os.makedirs(os.path.join(d, "structure"))
+        open(os.path.join(d, "structure", "story.md"), "w").write("Part 1: they trespass.")
+        open(os.path.join(d, "groups.yaml"), "w").write("groups:\n- {id: G01, title: Climb, shots: [S01, S02]}\n")
+        open(os.path.join(d, "shots.yaml"), "w").write("shots:\n- {id: S01, intent: fear of being caught}\n- {id: S02}\n")
+        text = cr.intent_for(d, "G01")
+        self.assertIn("they trespass", text)
+        self.assertIn("G01: Climb", text)
+        self.assertIn("S01: fear of being caught", text)
+
 
 if __name__ == "__main__":
     unittest.main()

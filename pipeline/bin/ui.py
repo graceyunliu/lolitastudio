@@ -4029,6 +4029,28 @@ class H(BaseHTTPRequestHandler):
                 return self._send(*roomapply.handle_post(u.path, self.headers, raw, WRITERS))
             if u.path.startswith(("/api/room", "/api/team")):
                 return self._send(*room.handle_post(u.path, q, self.headers, raw))
+            if u.path == "/api/coldread":   # AGE-401: a fresh viewer reads the take with no plan; a second agent compares with the intent
+                body = json.loads(raw or b"{}")
+                take = os.path.basename(str(body.get("take") or ""))
+                d_ = os.path.join(lgc.PROJ, self.pid)
+                clip = os.path.join(lgc.load(self.pid)[1].get("_clips") or os.path.join(d_, "media", "clips"), take)
+                if not take or not os.path.isfile(clip):
+                    return self._send(400, {"ok": False, "msg": "Choose a take to read."})
+                def go_cold_read():
+                    import cold_read
+                    intent = cold_read.intent_for(d_, str(body.get("group") or ""))
+                    out = os.path.join(d_, "checks", f"cold-read-{os.path.splitext(take)[0]}-{datetime.datetime.now():%Y%m%d-%H%M%S}")
+                    sheets, _ = cold_read.frame_sheets(clip, out)
+                    if not sheets:
+                        return False, "Could not read frames from the take."
+                    res = cold_read.run(take, intent, sheets=sheets, out_dir=out)
+                    if res.get("status") != "ok":
+                        return False, f"Cold read stopped at {res.get('step')}: {res.get('error')}"
+                    verdict = {"reads_as_meant": "reads as meant", "gaps_fixable_downstream": "gaps a new take or cut can fix",
+                               "back_to_story": "back to the story: the outline needs the fix"}.get((res.get("meaning_gap") or {}).get("verdict"), "no intent to compare")
+                    return True, f"Cold read of {take}: {verdict}. Report: {os.path.relpath(os.path.join(out, 'report.md'), d_)}"
+                t = _task(self.pid, str(body.get("group") or ""), "coldread", f"cold read of {take}", 0, go_cold_read)
+                return self._send(200, {"ok": True, "task": t["id"], "msg": "A fresh viewer is watching the take. The result appears in Jobs."})
             if u.path == "/api/inbox":
                 return self._send(200, save_inbox(self.pid, q.get("name", "image.png"), raw))
             if u.path == "/api/song" and q.get("name"):

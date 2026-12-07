@@ -2522,7 +2522,7 @@ function renderBeats(){
       return `<div class="cand ${k?"kept":""}"><video id="bv-${esc(b.id)}-${i}" src="${F(f)}" preload="metadata" controls playsinline></video>${segbar(b,`bv-${b.id}-${i}`)}
         <div class="cf"><div class="fn">${esc(base(f))}</div>${takeSrc(f)}${k?`<span class="badge">✓ kept</span><button class="btn small ghost" data-ba="unset" data-b="${esc(b.id)}">undo</button>`:
         rejS.has(f)?`<span class="meta">rejected</span><button class="btn small ghost" data-ba="keep" data-b="${esc(b.id)}" data-f="${esc(f)}">Keep instead</button>`:
-        `<button class="btn small" data-vreview="${esc(f)}" data-b="${esc(b.id)}">Ask Script Supervisor</button><button class="btn small ok" data-ba="keep" data-b="${esc(b.id)}" data-f="${esc(f)}">Keep</button><button class="btn small ghost" data-ba="reject" data-b="${esc(b.id)}" data-f="${esc(f)}">Reject</button>`}</div></div>`};
+        `<button class="btn small" data-coldread="${esc(f)}" data-b="${esc(b.id)}" title="A fresh viewer watches the frames with no plan, then a second check compares what they understood with what you meant">Cold read</button><button class="btn small" data-vreview="${esc(f)}" data-b="${esc(b.id)}">Ask Script Supervisor</button><button class="btn small ok" data-ba="keep" data-b="${esc(b.id)}" data-f="${esc(f)}">Keep</button><button class="btn small ghost" data-ba="reject" data-b="${esc(b.id)}" data-f="${esc(f)}">Reject</button>`}</div></div>`};
     const takes=(order.length?`<div class="btakes">${order.map(takeCard).join("")}</div>`:"")+
       (rejL.length?`<details class="brej"><summary class="meta">${rejL.length} rejected · show</summary><div class="btakes">${rejL.map(takeCard).join("")}</div></details>`:"");
     const gen=b.jobs.filter(j=>j.state==="submitted").length;
@@ -2597,6 +2597,8 @@ function renderBeats(){
   $$("#beats [data-ba]").forEach(bt=>bt.onclick=async()=>{const a=bt.dataset.ba;const body={beat:bt.dataset.b,action:a,file:bt.dataset.f};
     if(a==="reject"){const r=prompt("Why reject it? (saved in the take log, read when lessons are written at the end of the project)","");if(r===null)return;body.reason=r||"rejected"}
     const r=await api("/api/beat_review",body);toast(r.ok?(r.msg||{keep:"Take kept",unset:"Undone",reject:"Rejected"}[a]):r.msg);pollJobs();load()});
+  $$("#beats [data-coldread]").forEach(bt=>bt.onclick=async()=>{bt.disabled=true;bt.textContent="Watching…";
+    const r=await api("/api/coldread",{group:bt.dataset.b,take:bt.dataset.coldread});toast(r.msg);pollJobs();if(!r.ok){bt.disabled=false;bt.textContent="Cold read"}});
   $$("#beats [data-vreview]").forEach(bt=>bt.onclick=async()=>{bt.disabled=true;bt.textContent="Assigning…";
     const r=await api("/api/capability/run",{capability:"review_video",group:bt.dataset.b,take:bt.dataset.vreview});toast(r.msg);pollJobs();if(!r.ok){bt.disabled=false;bt.textContent="Ask Script Supervisor"}});
 }

@@ -101,3 +101,4 @@ pipeline/.studio.log
 # Generated check outputs (frames, cold reads); results are summarized in docs and tickets
 pipeline/projects/_checks/
 pipeline/usage/
+pipeline/projects/*/checks/

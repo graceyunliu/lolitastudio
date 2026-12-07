@@ -132,6 +132,28 @@ def plan_text(project_dir):
     return "\n".join(lines)
 
 
+def intent_for(project_dir, group=""):
+    """What we meant, for the meaning-gap step: the story structure, then the group's title and Grace's feeling lines for its
+    shots. Never given to the viewer."""
+    import yaml
+    parts = []
+    story = os.path.join(project_dir, "structure", "story.md")
+    if os.path.isfile(story):
+        parts.append(open(story, encoding="utf-8").read().strip())
+    if group:
+        try:
+            groups = (yaml.safe_load(open(os.path.join(project_dir, "groups.yaml"), encoding="utf-8")) or {}).get("groups") or []
+            shots = {s.get("id"): s for s in ((yaml.safe_load(open(os.path.join(project_dir, "shots.yaml"), encoding="utf-8")) or {}).get("shots") or [])}
+        except (OSError, yaml.YAMLError):
+            groups, shots = [], {}
+        g = next((x for x in groups if x.get("id") == group), None)
+        if g:
+            lines = [f"This take is {group}: {g.get('title', '')}"]
+            lines += [f"- {sid}: {shots[sid].get('intent')}" for sid in g.get("shots") or [] if shots.get(sid, {}).get("intent")]
+            parts.append("\n".join(lines))
+    return "\n\n".join(p for p in parts if p)
+
+
 def viewer_prompt(sheets=None, text=None):
     if text is not None:
         return ("Here is a list of shots for a short film, in order, as a stranger would read them. Read it as if you were watching.\n\n"
