@@ -103,6 +103,26 @@ def shot_ref_ids(p, shot):
     return seen
 
 
+def scene_look(d, who, scene):
+    """A character's hair and costume for one scene, from bibles/characters.yaml when the bible splits the character by
+    scene (a key such as age_28_scenes2_3 with hair/wardrobe). None when it does not. Dec 7, 罗真与杨也: the master shows
+    her scene 1 coat and loose hair, and scene 2 and 3 stills kept copying them."""
+    import yaml
+    try:
+        b = yaml.safe_load(open(os.path.join(d, "bibles", "characters.yaml"), encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return None
+    c = (b.get("characters") if isinstance(b.get("characters"), dict) else b).get(who) if isinstance(b, dict) else None
+    if not isinstance(c, dict) or scene in (None, ""):
+        return None
+    for key, look in c.items():
+        m = re.search(r"scenes?_?((?:\d+_?)+)$", str(key))
+        if m and isinstance(look, dict) and str(scene) in m.group(1).strip("_").split("_"):
+            parts = [str(look[k]) for k in ("hair", "wardrobe", "makeup") if look.get(k)]
+            return "; ".join(parts) or None
+    return None
+
+
 def masters_for(p, ids):
     out = []
     for m in p.get("masters") or []:
@@ -115,7 +135,11 @@ def shot_prompt(p, P, shot, layout_line=None, which="start", aspect="9:16"):
     who = [i for i in shot_ref_ids(p, shot) if next((m for m in p.get("masters") or [] if m.get("id") == i and (m.get("kind") or "character") == "character"), None)]
     names = {}
     parts = []
-    if who:
+    looks = {w: scene_look(p.get("_dir") or "", w, shot.get("scene")) for w in who} if who else {}
+    if who and any(looks.values()):
+        parts.append("Use the attached reference images for each character's face and proportions only; their hair and costume in this scene: "
+                     + "; ".join(f"{w}: {l}" for w, l in looks.items() if l) + ".")
+    elif who:
         parts.append("Use the attached reference images for each character's face, hair and costume; keep them identical.")
     if not who and (shot.get("blocking") or shot.get("emotion")) and "insert" in str(shot.get("framing") or "").lower() + str(shot.get("camera_setup") or "").lower():
         parts.append("An insert: only the hands and the object are in frame; no face, the head is out of frame above the top edge.")

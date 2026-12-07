@@ -27,4 +27,14 @@ check("an insert that lists refs: explicitly keeps them", images.shot_ref_ids(p,
 check("insert: no character master on the Dreamina path", videogen.shot_master_names(d, "S17", insert) == [], videogen.shot_master_names(d, "S17", insert))
 check("person shot on the Dreamina path keeps the master", [n for n, _ in videogen.shot_master_names(d, "S16", person)] == ["罗真"], videogen.shot_master_names(d, "S16", person))
 check("the insert's prompt says the face is out of frame", "no face" in images.shot_prompt(p, {}, insert, aspect="16:9"))
+# Dec 7: a character whose bible splits the look by scene gets that scene's hair and costume, the master for the face only
+os.makedirs(os.path.join(d, "bibles"), exist_ok=True)
+yaml.safe_dump({"characters": {"罗真": {"age_34_scene1": {"hair": "long loose hair", "wardrobe": "camel coat"},
+                                        "age_28_scenes2_3": {"hair": "low bun", "wardrobe": "dusty rose knit"}}}},
+               open(os.path.join(d, "bibles", "characters.yaml"), "w"), allow_unicode=True)
+check("scene 2 look from the bible", images.scene_look(d, "罗真", 2) == "low bun; dusty rose knit", images.scene_look(d, "罗真", 2))
+check("scene 1 look from the bible", images.scene_look(d, "罗真", 1) == "long loose hair; camel coat")
+pp = dict(p, _dir=d)
+txt = images.shot_prompt(pp, {}, dict(person, scene=3), aspect="16:9")
+check("the still prompt names the scene's costume and keeps only the face from the master", "face and proportions only" in txt and "dusty rose knit" in txt and "camel" not in txt, txt[:300])
 print(f"{sum(R)} passed, {len(R) - sum(R)} failed"); sys.exit(0 if all(R) else 1)

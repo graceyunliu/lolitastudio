@@ -537,6 +537,7 @@ def build_still(ctx, key):
     else:
         chosen = [name for _, _, name in req if name in ms]
         chosen.sort(key=lambda i: 0 if (ms[i].get("kind") or "character") == "character" else 1)
+    looks = []
     for mid in chosen:
         mm = ms[mid]
         path, why = V._master_file(d, mm.get("file"))
@@ -544,6 +545,10 @@ def build_still(ctx, key):
             return None, f"{key}: master {mid} {why or 'is not approved in project.yaml'}. Left out of this job."
         role = ctx["roles"].get(mid) or _kind_role(mm)
         role = plain(role, ctx["shot_ids"]) or _kind_role(mm)
+        look = I.scene_look(d, mid, shot.get("scene")) if (mm.get("kind") or "character") == "character" else None
+        if look:            # Dec 7: a character with a different look in this scene keeps only the face from the master
+            role = "keep this character's face and proportions exactly, not the hair or costume (this scene's are in the card); one pose only, not the sheet's layout"
+            looks.append(f"{mid}: {look}")
         if (mm.get("kind") or "character") == "set" and not role.lower().startswith("location"):
             role = "location: look only. " + role
         refs.append((path, role))
@@ -557,6 +562,8 @@ def build_still(ctx, key):
     else:
         src = written_card(d, p, P, shot, which, ctx["shot_ids"])
     card = plain(src, ctx["shot_ids"], drop=drop)
+    if looks:
+        card = card.rstrip() + " Hair and costume in this scene: " + "; ".join(looks) + "."
     st = style_suffix(P)
     if st and st[:60] not in card:
         card = card.rstrip() + " Style: " + st
