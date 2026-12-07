@@ -22,6 +22,8 @@ import reference_study
 from studio_files import atomic_write, take_lock, write_text
 
 
+PROMPT_LIMITS = {"seedance_dreamina": 4000}   # characters the provider accepts in one prompt (Dreamina: params.prompt <= 4000)
+
 PROMPT_SCHEMA = {
     "type": "object",
     "properties": {
@@ -478,10 +480,23 @@ Approved upstream role decisions and unresolved gaps:
 
 Keep one authorial voice. Incorporate approved upstream decisions; do not concatenate role fragments. Return the prompt, the decisions used, and only risks that require review.
 """
+    limit = PROMPT_LIMITS.get(str(model))
+    if limit:
+        prompt += f"\nThe provider takes at most {limit} characters of prompt; stay under {limit - 200}.\n"
     result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=PROMPT_SCHEMA)
     if result.get("status") != "ok":
         tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
         return tasks.load_task(project, task["id"], pipe)
+    if limit and len(str((result.get("artifact") or {}).get("prompt") or "")) > limit - 100:
+        # Dec 7, 罗真与杨也 G10: a 4,977-character prompt was approved and Dreamina refused it (limit 4,000). One rewrite.
+        n = len(result["artifact"]["prompt"])
+        again = room.call_seat(seat, "task", prompt + f"\nYour prompt was {n} characters; the provider refuses anything over {limit}. "
+                               f"Rewrite it under {limit - 300} characters, keeping every decision that changes what is on screen:\n"
+                               + result["artifact"]["prompt"], system, directory, room=str(project), turn=task["id"] + "-short", response_schema=PROMPT_SCHEMA)
+        if again.get("status") == "ok":
+            result = again
+    if limit and len(str((result.get("artifact") or {}).get("prompt") or "")) > limit:
+        result["artifact"].setdefault("open_risks", []).insert(0, f"The prompt is {len(result['artifact']['prompt'])} characters; the provider refuses anything over {limit}.")
     tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
     return tasks.transition(project, task["id"], "needs_approval", detail="Prompt staged; Studio has not changed groups.yaml or spent credits.", pipe=pipe)
 
@@ -822,6 +837,9 @@ def approve_group_prompt(project, task_id, pipe=tasks.PIPE):
     prompt = str(artifact.get("prompt") or "").strip()
     if not prompt:
         raise tasks.CapabilityTaskError("staged artifact has no prompt")
+    lim = PROMPT_LIMITS.get(str(task.get("model") or ""))
+    if lim and len(prompt) > lim:
+        raise tasks.CapabilityTaskError(f"the prompt is {len(prompt)} characters and the video model takes at most {lim}; ask for a shorter one")
     groups_path = os.path.join(directory, "groups.yaml")
     with take_lock(groups_path):
         data = _load(groups_path)

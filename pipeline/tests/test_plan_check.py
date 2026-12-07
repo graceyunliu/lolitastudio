@@ -149,6 +149,9 @@ def main():
     uisrc = open(os.path.join(BIN, "ui.py"), encoding="utf-8").read()
     assert "def auto_review_takes" in uisrc and "target=auto_review_takes" in uisrc and "takeReview(f)" in ui
 
+    # Dreamina takes at most 4,000 characters of prompt: the engineer is told, a longer draft is rewritten, approval refuses it
+    assert runner.PROMPT_LIMITS["seedance_dreamina"] == 4000 and "PROMPT_LIMITS.get" in open(os.path.join(BIN, "capability_runner.py"), encoding="utf-8").read()
+
     # approved steps can be redone from the Story tab
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
     assert "data-capredo" in ui and 's.make!=="edit"' in ui and "Studio's plan check" in ui

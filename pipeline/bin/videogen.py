@@ -1219,7 +1219,7 @@ def submit(d, shot, model, provider, start, end, prompt, duration, res, seed, en
         with jobs_lock(d):
             jobs = read_jobs(d)
             reserved = next((job for job in jobs if job["pid"] == reservation and job["state"] == "submitting"), None)
-            if reserved is not None and "Nothing was charged" in str(exc):
+            if reserved is not None and ("Nothing was charged" in str(exc) or "request parameters are invalid" in str(exc)):
                 reserved.update(state="failed", error=str(exc).strip().splitlines()[-1][:300])   # refused before sending: safe to try again
                 write_jobs(d, jobs)
             elif reserved is not None:
