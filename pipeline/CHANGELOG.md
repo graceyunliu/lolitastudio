@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 06:55 (stills approval)
+
+Approve every KEEP still in one click; answer stuck shots; the stills window skips in-beat shots.
+
 ## 2026-12-07 06:55 (kb, creative chat)
 
 李白 portrait edit (R29): two universal fast-action rules in editing.md; three situational options with use-when lines (portrait shape, angle_cycle card, calm face). No code changed. Backup: _to_delete/libai-portrait-2026-12-07/.
