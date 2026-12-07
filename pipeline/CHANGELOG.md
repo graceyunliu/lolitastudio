@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 06:57 (beats)
+
+Prompts for ready beats are assigned first; a referenced person entering later in a Dreamina beat does not block it.
+
 ## 2026-12-07 06:55 (stills approval)
 
 Approve every KEEP still in one click; answer stuck shots; the stills window skips in-beat shots.

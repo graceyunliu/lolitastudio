@@ -1710,6 +1710,10 @@ def group_info(d, p, shots, g, groups=None):
     end = (endshot.get("end_frame_file") if endshot else None) or g.get("end_still")
     # presence: everyone placed in any shot of the beat must be visible in the start frame
     present = set((anchor.get("blocking") or {}).keys())
+    # Dec 7, 罗真与杨也 G01: someone who walks into a later shot of the beat is not "missing" from the start frame when
+    # their approved reference image goes with the take (Dreamina gets the masters); only an unreferenced person is.
+    refd = {str(m.get("id")) for m in (p.get("masters") or []) if isinstance(m, dict) and m.get("approved") and m.get("file")}
+    present |= refd if "dreamina" in str(g.get("model") or resolve_model(p, anchor)[0]) else set()
     missing = []
     if g.get("input_mode") != "reference_images":
         for s_ in gs:
