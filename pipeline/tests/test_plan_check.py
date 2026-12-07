@@ -141,6 +141,10 @@ def main():
     cur["sources"][2]["sha256"] = "c"
     assert knowledge_gate._changed_sources(pk, cur) == ["kb/x.md"]
 
+    # a prompt the Seedance engineer wrote and Grace approved is what gets sent, word for word
+    src = open(os.path.join(BIN, "lgc.py"), encoding="utf-8").read()
+    assert 'full = str(g["prompt"]).strip()' in src
+
     # approved steps can be redone from the Story tab
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
     assert "data-capredo" in ui and 's.make!=="edit"' in ui and "Studio's plan check" in ui

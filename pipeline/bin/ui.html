@@ -2521,6 +2521,18 @@ async function vpEditor(el,id,inDialog,restTo){
 // ---------- beats: one take per beat ----------
 let CAPT=[],JTASKS=[];   // the latest capability tasks and Studio tasks from /api/jobs (pollJobs)
 const promptBusy=id=>JTASKS.some(t=>t.kind==="capability"&&t.state==="running"&&t.shot===id)||CAPT.some(t=>["write_group_prompt","direct_group_prompt"].includes(t.capability)&&(t.scope||{}).group===id&&["prepared","running","needs_approval"].includes(t.status));
+// Dec 7: several beats with approved frames and prompts, one cost check for all of them, then each is sent in turn
+async function batchGenerate(ids,bt){bt.disabled=true;bt.textContent="Checking the cost…";const ok=[],bad=[];let total=0,unit="";
+  for(const id of ids){const b=S.beats.find(x=>x.id===id);const body=clipBodyDefault(S,{kind:"beat",beat:id,model:b.model});const r=await api("/api/estimate",body);
+    if(r.token&&r.ok!==false&&!r.needs_model_ok){ok.push({body,token:r.token,cost:r.total_text||""});total+=+(r.total||0)}else bad.push(`${id}: ${plainMsg((r.errors||[])[0]||r.msg||"not ready")}`)}
+  const box=$("#mbox");$("#modal").classList.add("on");
+  box.innerHTML=`<h3>Generate ${ok.length} beat${ok.length===1?"":"s"}</h3><p>${esc(ok.map(x=>x.body.beat+(x.cost?" ("+x.cost+")":"")).join(", "))}</p>
+    <p class="meta">${total?`About $${total.toFixed(2)} in all from the project budget.`:"Paid in Dreamina credits; Dreamina quotes each one when it is sent and refuses anything over its cap."}</p>
+    ${bad.length?`<details><summary class="meta">${bad.length} not ready</summary><ul class="meta">${bad.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}
+    <div class="acts"><button class="btn" id="bgcancel">Cancel</button><button class="btn primary" id="bggo" ${ok.length?"":"disabled"}>Send ${ok.length}</button></div>`;
+  $("#bgcancel").onclick=()=>{closeModal();load()};
+  $("#bggo").onclick=async()=>{const g=$("#bggo");g.disabled=true;let sent=0,why=[];for(const x of ok){g.textContent=`Sending ${x.body.beat}…`;const s=await api("/api/spend",{...x.body,token:x.token});if(s.ok)sent++;else why.push(`${x.body.beat}: ${plainMsg(s.msg||"not sent")}`)}
+    closeModal();toast(`${sent} beat${sent===1?"":"s"} sent to the video model${why.length?"; "+why.join("; "):""}. Takes come back for review.`);pollJobs();load()}}
 function productionControl(){
   const by=Object.fromEntries((S.shots||[]).map(x=>[x.id,x]));
   // a beat made only of cards the edit makes (make: edit) needs no frame, prompt or take (Dec 7, S04's black card)
@@ -2537,9 +2549,11 @@ function productionControl(){
   const takeReview=beats.find(b=>b.takes.length&&!b.keeper_take);
   let title="Production complete",body="Every beat has an approved take. Continue to Cut.",action="cut",id="";
   // Dec 7: prompts are written in the background while frames are still being reviewed, so ready beats go first
+  const readyGen=beats.filter(b=>(b.start||TXT(b.model))&&b.prompt_provenance?.task&&!b.takes.length&&!b.jobs.some(j=>j.state==="submitted"));
   const readyNP=beats.filter(b=>(b.start||TXT(b.model))&&!b.prompt_provenance?.task&&!promptBusy(b.id));
   if(promptWaiting.length){title=`Review ${promptWaiting.length} video prompt${promptWaiting.length>1?"s":""} or direction${promptWaiting.length>1?"s":""}`;body=`Ready: ${esc(promptWaiting.map(x=>(x.scope||{}).group).join(", "))}. Approve each one, or ask for changes.`;action="review-prompt";id=promptWaiting[0].id}
   else if(readyNP.length){title=`Assign video prompts for ${readyNP.length} beat${readyNP.length>1?"s":""} with an approved start frame`;body="The creative director and the Seedance engineer write each from the approved plan, bibles and the model's rules; each comes back for your approval.";action="prompt";id=readyNP.map(b=>b.id).join(",")}
+  else if(readyGen.length){title=readyGen.length>1?`Generate ${readyGen.length} beats`:`Generate ${readyGen[0].id}`;body="Their start frames and prompts are approved. Studio shows the total cost once, then sends them to the video model; each take comes back for review.";action="generate";id=readyGen.map(b=>b.id).join(",")}
   else if(frameReview){title=`Review ${frameReview.anchor}'s start frames`;body="Choose the frame that locks identity, costume, staging and set continuity before video.";action="review-frame";id=frameReview.anchor}
   else if(noFrame){title=`Make ${noFrame.anchor}'s start frame`;body="The approved shot plan is ready. Create the visual anchor for the next generation group.";action="make-frame";id=noFrame.anchor}
   else if(promptWaiting.length){title=`Review ${promptWaiting.length} video prompt${promptWaiting.length>1?"s":""} or direction${promptWaiting.length>1?"s":""}`;body=`Ready: ${esc(promptWaiting.map(x=>(x.scope||{}).group).join(", "))}. Approve each prompt, or ask for changes.`;action="review-prompt";id=promptWaiting[0].id}
@@ -2653,7 +2667,8 @@ function renderBeats(){
     if(a==="review-prompt"){reviewCapability(id);return}
     if(a==="prompt"){bt.disabled=true;let ok=0,last="";for(const one of id.split(",")){const b=S.beats.find(x=>x.id===one);bt.textContent=`Assigning ${one}…`;const r=await api("/api/capability/run",{capability:"write_group_prompt",group:one,model:b.model});if(r.ok)ok++;last=r.msg}
       toast(ok>1?`Assigned ${ok} prompts to the Seedance engineer. Each comes back for review.`:last);pollJobs();if(!ok){bt.disabled=false;bt.textContent="Assign prompt"}return}
-    if(a==="generate"){const b=S.beats.find(x=>x.id===id);return costFlow({kind:"beat",beat:id,model:b.model,again:b.takes.length?true:null})}
+    if(a==="generate"){const ids=id.split(",");if(ids.length===1){const b=S.beats.find(x=>x.id===id);return costFlow({kind:"beat",beat:id,model:b.model,again:b.takes.length?true:null})}
+      return batchGenerate(ids,bt)}
     if(a==="review-take")return document.getElementById("beat-"+id)?.scrollIntoView({behavior:"smooth"});
     if(a==="jobs")return tab("jobs"); if(a==="cut")return tab("cut");
   });

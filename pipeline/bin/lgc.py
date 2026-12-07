@@ -1765,6 +1765,11 @@ def group_info(d, p, shots, g, groups=None):
     base = re.sub(r"[;,]?\s*[^;,.]*\bmusic\b[^;,.]*", "", base)
     sound = sound_line(gs)
     full = intro + "\n" + base + ("\n" + look if look else "") + ("\n" + hold if hold else "") + "\n" + sound
+    if (g.get("prompt_provenance") or {}).get("task") and g.get("prompt"):
+        # Dec 7, 罗真与杨也: a prompt the Seedance engineer wrote and Grace approved is sent exactly as approved. Studio's
+        # wrapper lines (intro, hold, sound) made the sent text differ from the approved one, and the prompt gate refused
+        # every beat ("prompt changed after its check").
+        full = str(g["prompt"]).strip()
     pm = (p.get("project") or {}).get("video_model")
     pm = pm[0] if isinstance(pm, list) and pm else pm
     return dict(id=g["id"], title=g.get("title") or "", shots=[s_["id"] for s_ in gs], t0=t0, t1=t1, duration=dur,

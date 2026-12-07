@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 08:48 (generation)
+
+Approved beat prompts are sent as approved; several beats generate after one cost check.
+
 ## 2026-12-07 08:45 (kb, creative chat)
 
 45-place 东方玄幻 list filed (guzhuang card, sources, architecture.md place-list section). No code changed. Backup: _to_delete/xuanhuan45-2026-12-07/.
