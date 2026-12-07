@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import importlib.util
+import datetime as dt
 import json
 import pathlib
 import shutil
@@ -40,13 +41,16 @@ def main():
                 json.dumps({"event": "selected", "sources": ["kb/story/used.md"]}),
                 json.dumps({"event": "survived", "sources": ["kb/story/used.md"]}),
             ]) + "\n")
-        report = health.build(root)
+        now = dt.datetime(2026, 12, 7, tzinfo=dt.timezone.utc)
+        report = health.build(root, now=now)
         assert report["period_days"] == 7
         assert report["summary"] == {"library_files": 3, "used_files": 1, "unused_files": 2}
         assert report["duplicates"] == [["kb/craft/unused.md", "kb/shenmei/duplicate.md"]]
         assert report["core_packs"][0]["bytes"] == 4 and not report["core_packs"][0]["over_budget"]
         proposals = {row["id"]: row["to"] for row in report["proposals"]}
         assert proposals == {"used": "core", "stale": "library"}
+        write(root, "pipeline/projects/old/learning/knowledge-feedback.jsonl", json.dumps({"at": "2026-11-01T00:00:00+00:00", "event": "released", "sources": ["kb/craft/unused.md"]}) + "\n")
+        assert "kb/craft/unused.md" in health.build(root, now=now)["unused"]
         text = health.markdown(report)
         assert "Read-only evidence" in text and "used: library → core" in text
         print("PASS: weekly knowledge health is read-only, attributable and reviewable")

@@ -51,4 +51,12 @@ yaml.safe_dump({"masters": [{"id": "罗真", "kind": "character"}, {"id": "杨�
 yaml.safe_dump({"shots": [{"id": "S10", "scene": 2, "blocking": {"杨也": {}}, "decision": "罗真's shoulder soft in the foreground"}]}, open(os.path.join(d, "shots.yaml"), "w"), allow_unicode=True)
 gp = capability_runner.group_look_problems(d, {"shots": ["S10"]}, "前景是虚化的肩与低位丸子头")
 check("the lock covers someone in frame by decision only", len(gp) == 1, gp)
+check("the stills check brief names the character bible", "bibles/characters.yaml" in src)
+check("Redo on an approved step takes a note and sends the approved version along",
+      "revision = {\"answers\"" in open(os.path.join(os.path.dirname(sc.__file__), "studio_preproduction_routes.py"), encoding="utf-8").read())
+nw = capability_runner._never_words(d, {"shots": ["S10"]})
+check("the engineer brief lists the ruled-out words for people in frame", "低位丸子头" in nw and "not even to rule them out" in nw, nw)
+check("the brief includes the line", "{_never_words(directory, group)}" in open(capability_runner.__file__, encoding="utf-8").read())
+check("the lock catches the reordered form 「丸子头（低位）」", images.look_violations(d, [("罗真", 2)], "核对她的丸子头（低位，碎发）") != [])
+check("the lock does not flag a low camera with a high bun", images.look_violations(d, [("罗真", 2)], "低位机位仰拍，高丸子头盘在头顶") == [])
 print(f"{sum(R)} passed, {len(R) - sum(R)} failed"); sys.exit(0 if all(R) else 1)

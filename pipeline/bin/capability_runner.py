@@ -508,6 +508,26 @@ def _dir_has_files(path):
     return os.path.isdir(path) and any(files for _base, _dirs, files in os.walk(path))
 
 
+def _never_words(directory, group):
+    """The brief line naming the look words the bible rules out for the people in this beat (Dec 7: G08 and G10 wrote
+    "绝不是低位丸子头", and a video model reads the words, not the negation)."""
+    try:
+        import images, yaml
+        shots = {s.get("id"): s for s in (yaml.safe_load(open(os.path.join(directory, "shots.yaml"), encoding="utf-8")) or {}).get("shots") or []}
+        lines = []
+        for sid in group.get("shots") or []:
+            s = shots.get(sid) or {}
+            for w in images.frame_people(directory, s):
+                words = images.scene_never(directory, w, s.get("scene"))
+                line = f"{w}: " + ", ".join(words)
+                if words and line not in lines:
+                    lines.append(line)
+        return ("Never write these words in the prompt, not even to rule them out (the video model reads the words, not the "
+                "negation); describe only the look that is right: " + "; ".join(lines) + ".") if lines else ""
+    except Exception:
+        return ""
+
+
 def _sent_images(directory, group):
     """The images a beat take carries after its first frame, in order (videogen.shot_masters)."""
     try:
@@ -567,6 +587,7 @@ Approved upstream role decisions and unresolved gaps:
 Keep one authorial voice. Incorporate approved upstream decisions; do not concatenate role fragments. Return the prompt, the decisions used, and only risks that require review.
 
 {_send_mode(group, directory)}
+{_never_words(directory, group)}
 
 The prompt field is exactly the text the video model reads, nothing else: what is seen and heard, in time order. Name attached images only as 图片1, 图片2 ... in upload order. Never put model names, credits, routing, file names or paths, Studio, Grace, team roles, review notes or revision history in it; those belong in decisions_used or open_risks.
 """

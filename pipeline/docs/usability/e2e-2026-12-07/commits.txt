@@ -1,0 +1,62 @@
+ab4c541|06:36|Fix Review on plans with two owners; add a page syntax check
+fe545f0|06:51|Remove the dead Go to Studio assignment button; add a click-every-button test
+fb06bf8|06:55|QA evidence report for the button test; hook runs browser checks on screen changes
+4e7d3c8|07:33|Fix page error from the removed button; button test keeps its own page
+bbdd2ea|08:22|Fix dead buttons found by the browser check; tests match the current design
+9e80cd1|08:48|Create edit plan starts the draft; test fixes from the third browser run
+b6ef380|08:57|Click-through of every button as a user; Show in Finder always says what happened
+bb6f28a|09:58|Plan step passes its own gate; empty shots need no emotion; Redo on approved steps
+a478a2e|10:26|Beat anchors fall back to a shot id; NEXT no longer blank after plan approval
+0868439|10:33|Stills: API fallback when Codex is limited; make: edit cards skip stills and clips
+d420e5a|10:37|Auto-fix uses the still model that made the stills
+d954a5c|10:41|Edit: title cards and on-screen captions in Chinese reach the cut
+f0d8bca|10:44|History: use the real commit times for today's rows
+e63f16c|10:50|Character references from the bibles before stills
+b80dfaa|11:01|NEXT opens its tab; references card guides approval
+7cfac77|11:08|Stills check skips stills made before the references
+7a78d9f|11:19|Stills follow the project aspect; Beats batch prompts and skip cards
+45c0101|11:31|Prompt context carries the script's dialogue lines
+e073e9e|11:32|Approved direction starts its prompt; Beats reviews both
+65dbeb4|11:49|Answer a stills-check question from the shot drawer
+b649188|11:55|Approve kept stills in one click; decide stuck shots
+c55f20d|11:57|Beats: prompts first for ready beats; referenced people pass presence
+f7c59f4|13:21|NEXT counts assignments per task
+966061e|13:22|NEXT: latest assignment per beat; no stale step drafts
+2df6842|13:24|Three teammate tasks at a time
+f25a9b0|13:30|Beat reviews: short, chained, no double assignment
+ed16df5|13:39|A decision overrides the layout in still prompts
+341caec|13:43|Prompt gate ignores per-group and log files
+6c11235|13:48|Send approved beat prompts as approved; batch generate
+8f529f2|14:03|Every new take gets a Script Supervisor review automatically
+6faf5bb|14:07|Generation: failures say why; no resend of unknown jobs; over-long groups caught
+82794e0|14:08|Auto take review retries a failed review
+5626341|14:10|NEXT leaves take reviews to the take cards
+72726a0|14:13|Jobs: mark as failed survives redraws; chained beats get prompts
+0db194f|14:16|Prompts stay under Dreamina's 4,000 characters
+facb233|14:18|Reject a take with the reviewer's brief, no browser prompt
+f0c67a6|14:22|Over-limit beat prompt goes back to the engineer instead of Dreamina
+9c2c650|14:25|Insert shots get no character master reference
+f671733|14:32|Prompt check for leaks and length; send a staged prompt back with a note
+ad13a59|14:34|Send-back keeps the earlier revision reason
+e9f6748|14:38|Stills window: no tick for a chained beat's opening shot
+789f950|14:42|Prompt check refuses a prompt under 200 characters
+1ec5265|18:24|Decision box on any shot without an approved still
+c298a25|18:26|Shot field writes skip continuation lines and never write unreadable YAML
+402c279|18:28|A saved decision makes older stills a remake, not a check
+3ca5eb6|18:30|Send each shot's decision to the page
+5b8da22|18:33|Prompt gate checks only the beat's own shots in shots.yaml
+28c42ed|18:35|Stills take hair and costume from the bible for the shot's scene
+34c8c3d|18:37|Inline reason box for rejecting a still; rejected stills skip the decision test
+12b28fd|18:39|Engineer brief says how the take is sent
+a7f83fb|18:43|Plain message when the prompt gate refuses a beat take
+a29a2fc|18:45|Stills check covers only stills made after the shot's decision
+2411127|18:51|Generate offers re-prompted beats, not ones being rewritten
+e38a5ed|18:55|Engineer output: any shape of decision and risk items
+4b09134|19:03|Take review output: any shape of issue items
+8b8c50b|19:06|Reject a take because of its start frame
+5085caf|19:27|Beats send their people's references; the engineer brief lists the images sent
+b4a99cf|19:32|History: 罗真's bun is on top of her head
+1024350|19:33|Stills check: same person, same scene, same look; bible contradictions go to Grace
+2e2c27d|19:36|Look lock: bible never-lists refuse contradicting still and video prompts
+dfce353|19:38|Still prompts state who is in frame and nobody else
+269f690|19:42|Look lock covers people in frame by decision

@@ -143,11 +143,29 @@ def scene_never(d, who, scene):
 
 def look_violations(d, people_scenes, text):
     """[(who, scene, phrase)] for every ruled-out phrase that appears in a prompt. people_scenes: [(who, scene)]."""
-    low = str(text or "").lower()
+    def norm(s):
+        return re.sub(r"[\s\(\)（）【】\[\]、，,。.:：;；/\-\u2014_\"'“”]+", "", str(s or "").lower())
+    low = norm(text)
+
+    def hit(ph):
+        q = norm(ph)
+        if not q:
+            return False
+        if q in low:
+            return True
+        # Dec 7, G05: 「丸子头（低位）」 says 低位丸子头 in the other order. For a Chinese phrase, both halves close together
+        # in either order also count.
+        if len(q) >= 4 and re.search(r"[\u4e00-\u9fff]", q):
+            a, b = q[:len(q) // 2], q[len(q) // 2:]
+            w = 1                      # adjacent once punctuation is gone
+            for m in re.finditer(re.escape(a), low):
+                if b in low[max(0, m.start() - len(b) - w):m.end() + len(b) + w]:
+                    return True
+        return False
     out = []
     for who, scene in people_scenes:
         for ph in scene_never(d, who, scene):
-            if ph.lower() in low and (who, scene, ph) not in out:
+            if hit(ph) and (who, scene, ph) not in out:
                 out.append((who, scene, ph))
     return out
 

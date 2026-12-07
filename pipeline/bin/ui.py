@@ -40,6 +40,7 @@ import demand_workspace  # noqa: E402
 import capability_tasks  # noqa: E402
 import capability_runner  # noqa: E402
 import knowledge_feedback  # noqa: E402
+import knowledge_health_service  # noqa: E402
 import reference_study  # noqa: E402
 import studio_routes  # noqa: E402
 import studio_preproduction_routes  # noqa: F401,E402 (registers modular routes)
@@ -567,7 +568,7 @@ def state(pid):
         release_package=os.path.isfile(os.path.join(d, "release", "release-package.yaml")), release_record=p.get("release") if isinstance(p.get("release"), dict) else {},
                 renders=renders[:8], keys=keys, inbox=inbox_files, inbox_dir=inbox,
         skin=studio_settings().get("skin", "plain"),
-        bible=pr.get("bible"), dev=dev_state(d, p), preproduction=preproduction, taste_health=knowledge_feedback.project_health(pid, lgc.ROOT), scenes=(ensure_scene_sheets(pid) and None) or scenes_info(pid, loaded), script=script_info(d), idea=story_idea(d), shotlist=_doc_info(d, "shotlist"),
+        bible=pr.get("bible"), dev=dev_state(d, p), preproduction=preproduction, taste_health=knowledge_feedback.project_health(pid, lgc.ROOT), knowledge_health=knowledge_health_service.compact(), scenes=(ensure_scene_sheets(pid) and None) or scenes_info(pid, loaded), script=script_info(d), idea=story_idea(d), shotlist=_doc_info(d, "shotlist"),
         projects=sorted(x for x in os.listdir(lgc.PROJ) if not x.startswith((".", "_")) and os.path.isdir(os.path.join(lgc.PROJ, x))),
     )
 

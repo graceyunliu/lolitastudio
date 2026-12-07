@@ -174,6 +174,7 @@ def brief(ctx, items, day, out_path, crop_list):
          f"Shape: {p.get('_aspect') or '9:16'}. Output file Studio will save your reply as: `{rel(d, out_path)}`.",
          "Plan files: `shots.yaml`, `scenes.yaml` (sun, cameras, marks), `project.yaml` (masters)"
          + (", `bibles/signatures.md`" if os.path.exists(os.path.join(d, "bibles", "signatures.md")) else " (no bibles/signatures.md in this project: use the masters alone)")
+         + (", `bibles/characters.yaml` (each character's look per scene; `never:` lists what a scene rules out)" if os.path.exists(os.path.join(d, "bibles", "characters.yaml")) else "")
          + ".", "", "## Masters (approved)", ""]
     for m in p.get("masters") or []:
         if isinstance(m, dict) and m.get("approved") is True and m.get("file"):

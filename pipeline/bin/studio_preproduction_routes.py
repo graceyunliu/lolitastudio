@@ -1,6 +1,7 @@
 """Preproduction HTTP actions registered outside the legacy UI server."""
 import capability_runner
 import capability_tasks
+import knowledge_health_service
 from studio_routes import post
 
 
@@ -9,10 +10,22 @@ def run_preproduction(context):
     capability = context["body"].get("capability")
     if capability not in capability_runner.PREPRODUCTION:
         return None
+    note = " ".join(str(context["body"].get("note") or "").split())
+    revision = None
+    if note:            # Dec 7: Redo with what to change; the approved version goes along so only that changes
+        import os, yaml
+        done = [x for x in capability_tasks.list_tasks(context["project"]) if x.get("capability") == capability and x.get("status") == "completed"]
+        prev = {}
+        if done:
+            ref = (done[-1].get("artifact") or {}).get("path")
+            path = os.path.join(capability_tasks.project_dir(context["project"]), ref or "")
+            if ref and os.path.isfile(path):
+                prev = yaml.safe_load(open(path, encoding="utf-8")) or {}
+        revision = {"answers": [{"q": "What Grace wants changed in the approved version", "a": note}], "artifact": prev}
     def work():
-        result = capability_runner.run_preproduction(context["project"], capability)
+        result = capability_runner.run_preproduction(context["project"], capability, revision=revision)
         return result.get("status") == "needs_approval", result.get("detail") or result.get("status") or "Capability task finished."
-    task = context["enqueue"]("project", capability.replace("_", " "), work)
+    task = context["enqueue"]("project", capability.replace("_", " ") + (" (revision)" if note else ""), work)
     return 200, {"ok": True, "task": task["id"], "msg": f"Studio assigned {capability.replace('_', ' ')}. The result will wait for approval."}
 
 
@@ -55,3 +68,9 @@ def choose_direction(context):
     result = capability_runner.approve_source_direction(
         context["project"], task, direction, body.get("remix_note") or "")
     return 200, {"ok": True, "task": task, "msg": result.get("detail")}
+
+
+@post("/api/knowledge-health")
+def knowledge_health(context):
+    force = bool(context["body"].get("refresh"))
+    return 200, {"ok": True, "report": knowledge_health_service.report(force=force)}
