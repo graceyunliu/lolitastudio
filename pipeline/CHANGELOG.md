@@ -10,6 +10,10 @@ The full history, one row per change with the reason and the backup folder, is i
 
 Two reference studies (孙悟空 cinematic R28, 武则天 30 s edit) filed into existing routed files, scoped to 仙侠 / 武侠 music videos and story fights; three technique cards and two concept cards added. No code changed. Backup: _to_delete/mv-xianxia-learnings-2026-12-07/.
 
+## 2026-12-07 06:32 (video prompts, directions)
+
+An approved direction starts its prompt; the Beats tab reviews directions and prompts together.
+
 ## 2026-12-07 06:31 (video prompts)
 
 Dialogue lines and story purpose from the approved script reach the Seedance engineer.

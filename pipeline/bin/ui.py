@@ -4375,7 +4375,20 @@ class H(BaseHTTPRequestHandler):
                 if not task_id:
                     return self._send(400, {"ok": False, "msg": "Choose a staged capability task."})
                 result = capability_runner.approve(self.pid, task_id)
-                return self._send(200, {"ok": True, "task": task_id, "msg": result.get("detail")})
+                msg = result.get("detail")
+                if result.get("capability") == "direct_group_prompt":
+                    # Dec 7: an approved direction goes straight to the Seedance engineer (no second click per group)
+                    gid = (result.get("scope") or {}).get("group")
+                    grp = next((g for g in lgc.load_groups(os.path.join(lgc.PROJ, self.pid)) if str(g.get("id")) == str(gid)), {})
+                    model = grp.get("model") or lgc.resolve_model(lgc.load(self.pid)[1], {})[0]
+                    pid_ = self.pid
+
+                    def go_prompt(pid_=pid_, gid=gid, model=model):
+                        r = capability_runner.run_group_prompt(pid_, gid, model)
+                        return r.get("status") == "needs_approval", r.get("detail") or r.get("status")
+                    _task(pid_, str(gid), "capability", f"write group prompt for {gid}", 0, go_prompt)
+                    msg = f"Direction approved. The Seedance engineer is writing {gid}'s prompt; it comes back for review."
+                return self._send(200, {"ok": True, "task": task_id, "msg": msg})
             if u.path == "/api/release/record":
                 return self._send(200, record_release(self.pid, body))
             if u.path == "/api/learning/promote":

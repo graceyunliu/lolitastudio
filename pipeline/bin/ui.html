@@ -2513,7 +2513,7 @@ async function vpEditor(el,id,inDialog,restTo){
 
 // ---------- beats: one take per beat ----------
 let CAPT=[];   // the latest capability tasks from /api/jobs (pollJobs)
-const promptBusy=id=>CAPT.some(t=>t.capability==="write_group_prompt"&&(t.scope||{}).group===id&&["prepared","running","needs_approval"].includes(t.status));
+const promptBusy=id=>CAPT.some(t=>["write_group_prompt","direct_group_prompt"].includes(t.capability)&&(t.scope||{}).group===id&&["prepared","running","needs_approval"].includes(t.status));
 function productionControl(){
   const by=Object.fromEntries((S.shots||[]).map(x=>[x.id,x]));
   // a beat made only of cards the edit makes (make: edit) needs no frame, prompt or take (Dec 7, S04's black card)
@@ -2525,13 +2525,13 @@ function productionControl(){
   const noFrame=beats.find(b=>!b.start&&!TXT(b.model));
   const frameReview=beats.find(b=>{const s=by[b.anchor]||{};return !b.start&&(s.stills||[]).length});
   const noPrompt=beats.find(b=>!b.prompt_provenance?.task&&!promptBusy(b.id));
-  const promptWaiting=CAPT.filter(x=>x.capability==="write_group_prompt"&&x.status==="needs_approval"&&beats.some(b=>b.id===(x.scope||{}).group));
+  const promptWaiting=CAPT.filter(x=>["write_group_prompt","direct_group_prompt"].includes(x.capability)&&x.status==="needs_approval"&&beats.some(b=>b.id===(x.scope||{}).group));
   const noTake=beats.find(b=>(b.start||TXT(b.model))&&b.prompt_provenance?.task&&!b.takes.length&&!b.jobs.some(j=>j.state==="submitted"));
   const takeReview=beats.find(b=>b.takes.length&&!b.keeper_take);
   let title="Production complete",body="Every beat has an approved take. Continue to Cut.",action="cut",id="";
   if(frameReview){title=`Review ${frameReview.anchor}'s start frames`;body="Choose the frame that locks identity, costume, staging and set continuity before video.";action="review-frame";id=frameReview.anchor}
   else if(noFrame){title=`Make ${noFrame.anchor}'s start frame`;body="The approved shot plan is ready. Create the visual anchor for the next generation group.";action="make-frame";id=noFrame.anchor}
-  else if(promptWaiting.length){title=`Review ${promptWaiting.length} video prompt${promptWaiting.length>1?"s":""}`;body=`The Seedance engineer finished ${esc(promptWaiting.map(x=>(x.scope||{}).group).join(", "))}. Approve each prompt, or ask for changes.`;action="review-prompt";id=promptWaiting[0].id}
+  else if(promptWaiting.length){title=`Review ${promptWaiting.length} video prompt${promptWaiting.length>1?"s":""} or direction${promptWaiting.length>1?"s":""}`;body=`Ready: ${esc(promptWaiting.map(x=>(x.scope||{}).group).join(", "))}. Approve each prompt, or ask for changes.`;action="review-prompt";id=promptWaiting[0].id}
   else if(noPrompt){const all=beats.filter(b=>(b.start||TXT(b.model))&&!b.prompt_provenance?.task&&!promptBusy(b.id));
     if(all.length>1){title=`Assign video prompts for ${all.length} beats`;body="The Seedance engineer writes each one from the approved plan, bibles and the model's rules; each waits for your approval.";action="prompt";id=all.map(b=>b.id).join(",")}
     else{title=`Assign ${noPrompt.id}'s video prompt`;body="Studio will give the Seedance engineer the approved plan, bibles, role decisions and model-specific knowledge, then wait for your approval.";action="prompt";id=noPrompt.id}}
