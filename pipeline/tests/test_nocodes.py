@@ -1,0 +1,40 @@
+"""noCodes (bin/ui.html) keeps lesson codes and file paths out of on-screen sentences.
+Every case here came from an independent check on Dec 6, 2026 (rule: every correction becomes a check)."""
+import json, os, re, shutil, subprocess, sys
+
+HTML = os.path.join(os.path.dirname(__file__), "..", "bin", "ui.html")
+CASES = [
+    ("inside it (L029).", "inside it."),
+    ("start (L062 CHAIN)", "start"),
+    ("a （L029） b", "a b"),
+    ("since L029 says", "since a rule says"),
+    ("L025's Wan3/Kling routing rule", "the Wan3/Kling routing rule"),
+    ("para\n\n(L029) next", "para\n\n next"),
+    ("see [L029](kb/x.md) ok", "see  ok"),
+    ("(S01, L011)", "(S01)"),
+    ("bare L062 CHAIN here", "bare a rule here"),
+    ("per L011 AND L025", "per these rules"),
+    ("Log it in release/post-log.md now", "Log it in the post log now"),
+    ("see structure/paths-map-B2.png", "see the paths map B2"),
+    ("https://example.com/docs/readme.md", "https://example.com/docs/readme.md"),
+    ("Leica L100", "Leica L100"),
+    ("A LED light (fine)", "A LED light (fine)"),
+]
+
+
+def main():
+    node = shutil.which("node")
+    if not node:
+        print("SKIP test_nocodes: node not installed")
+        return 0
+    src = open(HTML, encoding="utf-8").read()
+    m = re.search(r"^function noCodes\(t\)\{.*?\n(?=function )", src, re.S | re.M)
+    assert m, "noCodes not found in ui.html"
+    js = m.group(0) + "\nconst C=" + json.dumps(CASES, ensure_ascii=False) + ";\nlet bad=0;for(const [i,o] of C){const r=noCodes(i);if(r!==o){bad++;console.log('FAIL',JSON.stringify(i),'->',JSON.stringify(r),'want',JSON.stringify(o))}}\nconsole.log(bad?bad+' failed':'ok '+C.length);process.exit(bad?1:0)\n"
+    r = subprocess.run([node, "-e", js], capture_output=True, text=True)
+    print(r.stdout.strip() or r.stderr.strip())
+    return r.returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main())

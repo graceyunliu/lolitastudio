@@ -834,8 +834,11 @@ function noCodes(t){t=String(t==null?"":t);
   t=t.replace(/[ \t]*[(（\[][ \t]*(?:see[ \t]+)?L\d{3}\b[^)）\]\n]{0,40}[)）\]]/g,"");  // (L029), (L062 CHAIN), (see L029 note), (L029; L030), （L029）
   t=t.replace(/[,;][ \t]*L\d{3}\b(?:[ \t]+[A-Z]{2,}\b)?/g,"");                       // (S01, L011) keeps S01
   t=t.replace(/[ \t]*[(（][ \t]*L\d{0,3}…[ \t]*$/,"…");                               // a code cut off by …
-  t=t.replace(/\b(?:[\w-]+\/)+([\w-]+)\.(?:md|ya?ml|jsonl?|txt|csv)\b/g,(m,b)=>"the "+b.replace(/[-_]/g," "));   // release/post-log.md: the post log
-  return t.replace(/\bL\d{3}(?:'s|’s)[ \t]/g,"the ").replace(/\bL\d{3}\b(?:[ \t]+[A-Z]{2,}\b)?/g,"a rule");}
+  t=t.replace(/(?<![\w:\/.])(?:[\w-]+\/)+([\w-]+)\.(?:md|ya?ml|jsonl?|txt|csv|png|jpe?g|webp|mp4|mov)\b/g,(m,b)=>"the "+b.replace(/[-_]/g," "));   // release/post-log.md: the post log; never inside a URL
+  t=t.replace(/\bL\d{3}(?:[ \t]*(?:,|and|AND|&)[ \t]*L\d{3})+\b/g,"these rules");             // per L011 AND L025
+  return t.replace(/\bL\d{3}(?:'s|’s)[ \t]/g,"the ")
+    .replace(/\bL\d{3}[ \t]+[A-Z]{2,}\b/g,"a rule")                                             // L062 CHAIN
+    .replace(/\b([Ss]ince|[Pp]er|[Ss]ee|[Uu]nder|[Bb]y|[Ff]rom|[Ii]n|[Aa]s)([ \t]+)L\d{3}\b/g,"$1$2a rule");}   // bare codes only after a citing word, so "Leica L100" stays
 function plainMsg(t){t=String(t==null?"":t);
   t=noCodes(t);
   t=t.replace(/Use --again for another take\.?/g,"Press “It's a new take: allow it” for another take.");
@@ -1082,7 +1085,7 @@ async function renderDrawer(id,keepScroll){
   const inBeat=(S.cut&&S.cut.mode==="beats")?(S.beats||[]).find(b=>(b.shots||[]).includes(id)):null;   // beats project: takes are made from the beat's row only
   if(dOpenFor!==id){dOpenFor=id;dOpenSecs=new Set();dVpOpen=false;if((s.clips||[]).length)dOpenSecs.add("clips")}   // a newly opened shot starts with every section closed, except Clips when it has any (2026-11-30: the thing she reviews most)
   const fields=[["beat",s.beat],["lyric",s.lyric],["framing",s.framing],["composition",s.composition],["camera",s.camera],["action",s.action],
-    ["motion prompt",s.motion_prompt],["start frame",s.start_frame],["end frame",s.end_frame],["set",s.set],["notes",s.notes&&noCodes(s.notes)]].filter(f=>f[1]);
+    ["motion prompt",s.motion_prompt],["start frame",s.start_frame],["end frame",s.end_frame],["set",s.set],["notes",s.notes]].filter(f=>f[1]).map(f=>[f[0],typeof f[1]==="string"?noCodes(f[1]):f[1]]);
   const rejS=new Set(s.rejected||[]);   // stills marked keeper=no in takes.csv: folded away, like rejected beat takes
   const others=s.stills.filter(f=>f!==s.keeper_still&&f!==s.end_frame_file&&!rejS.has(f));
   const rejStills=s.stills.filter(f=>f!==s.keeper_still&&f!==s.end_frame_file&&rejS.has(f));
