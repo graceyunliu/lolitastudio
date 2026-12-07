@@ -133,6 +133,14 @@ def main():
     assert "/api/decide" in ui
     assert images.layout_for(root, dict(good, decision="an insert of her hand")) == (None, None)
 
+    # approving one group's prompt (groups.yaml) or logging a take (takes.csv) does not void the other groups' prompts
+    import knowledge_gate
+    pk = {"sources": [{"path": "p/groups.yaml", "sha256": "a"}, {"path": "p/takes.csv", "sha256": "a"}, {"path": "kb/x.md", "sha256": "a"}]}
+    cur = {"sources": [{"path": "p/groups.yaml", "sha256": "b"}, {"path": "p/takes.csv", "sha256": "b"}, {"path": "kb/x.md", "sha256": "a"}]}
+    assert knowledge_gate._changed_sources(pk, cur) == []
+    cur["sources"][2]["sha256"] = "c"
+    assert knowledge_gate._changed_sources(pk, cur) == ["kb/x.md"]
+
     # approved steps can be redone from the Story tab
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
     assert "data-capredo" in ui and 's.make!=="edit"' in ui and "Studio's plan check" in ui

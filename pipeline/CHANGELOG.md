@@ -6,6 +6,10 @@ The full history, one row per change with the reason and the backup folder, is i
 
 45-place 东方玄幻 list filed (guzhuang card, sources, architecture.md place-list section). No code changed. Backup: _to_delete/xuanhuan45-2026-12-07/.
 
+## 2026-12-07 08:43 (prompt gate)
+
+Approving one beat's prompt or logging a take no longer voids the other prompts.
+
 ## 2026-12-07 08:39 (stills decisions)
 
 A decision drops the layout line and guide from that shot's still prompt.

@@ -81,6 +81,15 @@ def _sources_section(text):
     return tail[:end.start()] if end else tail
 
 
+def _named_section(text, name):
+    match = re.search(rf"(?im)^#{{1,6}}\s+{re.escape(name)}\s*$", text)
+    if not match:
+        return ""
+    tail = text[match.end():]
+    end = re.search(r"(?m)^#{1,6}\s+", tail)
+    return tail[:end.start()] if end else tail
+
+
 def _approved(text):
     matches = re.findall(r"(?im)^\s*(?:[-*]\s*)?approved\s+by\s+grace\s*:\s*(.+?)\s*$", text)
     if not matches:
@@ -145,6 +154,20 @@ def prompt_check(project):
     return rows
 
 
+# groups.yaml holds every group's prompt and approvals, so approving one group's prompt rewrote the file and made every
+# other staged or approved prompt fail this check (Dec 7, 罗真与杨也: 8 prompts in a row refused "knowledge pack changed").
+# takes.csv and jobs.jsonl change with every still and take. A group's own plan is written into its prompt; these
+# files as a whole are not compared.
+VOLATILE = ("groups.yaml", "takes.csv", "jobs.jsonl", "review.yaml")   # logs and every group's approvals
+
+
+def _changed_sources(pack, current):
+    """Sources whose content changed (or appeared or went) since the task, apart from the volatile project files."""
+    old = {r.get("path"): r.get("sha256") for r in pack.get("sources") or []}
+    new = {r.get("path"): r.get("sha256") for r in current.get("sources") or []}
+    return sorted(p for p in set(old) | set(new) if old.get(p) != new.get(p) and not str(p).endswith(VOLATILE))
+
+
 def prompt_sha256(prompt):
     return hashlib.sha256((prompt or "").encode("utf-8")).hexdigest()
 
@@ -163,8 +186,8 @@ def validate_prompt(project, unit, prompt, provenance):
             current = capability_tasks.resolve_pack(pack["name"], project_dir)
             if current["missing"]:
                 problems.append("knowledge pack is missing: " + ", ".join(current["missing"]))
-            elif current["digest"] != pack["digest"]:
-                problems.append(f"{unit} knowledge pack changed after the prompt task")
+            elif current["digest"] != pack["digest"] and _changed_sources(pack, current):
+                problems.append(f"{unit} knowledge pack changed after the prompt task: " + ", ".join(_changed_sources(pack, current)[:4]))
         except (OSError, ValueError) as exc:
             problems.append(f"{unit} knowledge pack cannot be verified: {exc}")
     else:
@@ -197,6 +220,43 @@ def require_prompt(project, unit, prompt, provenance):
     return True
 
 
+def before_sending_count():
+    """Number of live checklist rows; the chat gate follows the KB instead of copying it."""
+    path = os.path.join(ROOT, "kb", "craft", "seedance-prompting.md")
+    with open(path, encoding="utf-8") as fh:
+        section = _named_section(fh.read(), "Before sending")
+    return len(re.findall(r"(?m)^\s*[-*]\s+\S", section))
+
+
+def validate_chat_prompt(project, text):
+    """Validate the human review block attached to a one-off chat prompt."""
+    project_dir = _project_dir(project)
+    problems = []
+    sources = _sources_section(text)
+    if not sources:
+        problems.append("chat prompt has no explicit 'Sources read' section")
+    else:
+        missing = [source for source in prompt_required_sources(project_dir) if not _mentions(source, sources)]
+        if missing:
+            problems.append("Sources read is missing: " + ", ".join(missing))
+    checklist = _named_section(text, "Before sending")
+    if not checklist:
+        problems.append("chat prompt has no 'Before sending' checklist")
+    else:
+        rows = re.findall(r"(?im)^\s*[-*]\s*\[(x|missing)\]\s+.+$", checklist)
+        expected = before_sending_count()
+        if len(rows) < expected:
+            problems.append(f"Before sending has {len(rows)} checked or missing rows; the current KB list has {expected}")
+    return problems
+
+
+def require_chat_prompt(project, text):
+    problems = validate_chat_prompt(project, text)
+    if problems:
+        raise GateError("Chat prompt blocked by the knowledge gate:\n- " + "\n- ".join(problems))
+    return True
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="command", required=True)
@@ -207,6 +267,7 @@ def main(argv=None):
     pp.add_argument("project")
     pp.add_argument("unit", nargs="?")
     pp.add_argument("--prompt-file")
+    pp.add_argument("--chat", action="store_true", help="validate the Sources read and Before sending review block on a one-off chat prompt")
     args = ap.parse_args(argv)
     project_dir = _project_dir(args.project)
     if args.command == "edit":
@@ -224,8 +285,16 @@ def main(argv=None):
     for row in rows:
         print(("[ ] " if row["exists"] else "[MISSING] ") + row["source"])
     if args.prompt_file:
-        prompt = open(args.prompt_file, encoding="utf-8").read()
+        with open(args.prompt_file, encoding="utf-8") as fh:
+            prompt = fh.read()
         print("Resolved prompt SHA-256:", prompt_sha256(prompt))
+        if args.chat:
+            problems = validate_chat_prompt(project_dir, prompt)
+            if problems:
+                print("BLOCKED")
+                print("\n".join("- " + problem for problem in problems))
+                return 1
+            print("PASS: current sources and complete Before sending checklist recorded")
     return 1 if any(not row["exists"] for row in rows) else 0
 
 
