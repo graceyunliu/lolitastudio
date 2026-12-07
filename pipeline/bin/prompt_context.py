@@ -22,7 +22,26 @@ def group_context(directory, group):
     intent = group.get("intent") or group.get("story_purpose") or project.get("intent") or project_data.get("intent")
     feeling = group.get("viewer_feeling") or project.get("viewer_feeling")
     nonnegotiables = group.get("non_negotiables") or []
-    dialogue = [{"shot": s.get("id"), "line": s.get("lyric")} for s in selected if s.get("lyric")]
+    # Dec 7, 罗真与杨也: the spoken lines live on the approved structured script's beats (source/script-spec.yaml), keyed
+    # by the shot's beat id; only a shot's `lyric` was read, so a dialogue film reached the Seedance engineer with no lines.
+    # Lines still marked 待写 (to be written) are left out; they are not lines yet.
+    spec = _load(os.path.join(directory, "source", "script-spec.yaml"))
+    by_beat = {str(b.get("id")): b for b in (spec.get("beats") or []) if isinstance(b, dict)}
+    dialogue, purposes = [], []
+    for s in selected:
+        if s.get("lyric"):
+            dialogue.append({"shot": s.get("id"), "line": s.get("lyric")})
+        b = by_beat.get(str(s.get("beat") or ""))
+        if not b:
+            continue
+        for line in b.get("dialogue") or []:
+            line = str(line).strip()
+            if line and "待写" not in line and not any(d["line"] == line for d in dialogue):
+                dialogue.append({"shot": s.get("id"), "line": line})
+        if b.get("purpose") and b["purpose"] not in purposes:
+            purposes.append(b["purpose"])
+    if not intent and purposes:
+        intent = " ".join(str(x) for x in purposes)     # the approved script's own purpose for these beats
     decisions = {
         "creative_director": {"story_purpose": intent, "viewer_feeling": feeling, "non_negotiables": nonnegotiables},
         "showrunner": {"ordered_beats": [{"shot": s.get("id"), "beat": s.get("beat"), "emotion": s.get("emotion")} for s in selected]},

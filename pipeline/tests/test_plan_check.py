@@ -121,6 +121,13 @@ def main():
     import blocking
     assert all(c["aspect"] == "16:9" for sc in blocking.load_scenes(root).values() for c in sc["cameras"].values())
 
+    # the Seedance engineer gets the script's spoken lines and purpose for the group's beats; 待写 lines are left out
+    import prompt_context
+    write(os.path.join(root, "source", "script-spec.yaml"), {"beats": [{"id": "B1", "purpose": "the goodbye", "dialogue": ["luo: bye.", "【VO：待写】"]}]})
+    ctx = prompt_context.group_context(root, {"id": "G1", "shots": ["S02"]})
+    assert ctx["decisions"]["copywriter"]["dialogue"] == [{"shot": "S02", "line": "luo: bye."}], ctx["decisions"]["copywriter"]
+    assert ctx["decisions"]["creative_director"]["story_purpose"] == "the goodbye"
+
     # approved steps can be redone from the Story tab
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
     assert "data-capredo" in ui and 's.make!=="edit"' in ui and "Studio's plan check" in ui
