@@ -42,6 +42,11 @@ def main():
     started.clear(); sent.clear()
     r = spend("G2")
     check("a prompt within the limit still goes out", r["ok"] and [w for _, w in started] == ["submit beat G2"], (r, started))
+    g1 = next(x for x in lgc.load_groups(d) if x["id"] == "G1")
+    groups = lgc.load_groups(d); g1 = next(x for x in groups if x["id"] == "G1")
+    ui._assign_revision(pid, d, groups, g1, {"reason": "Remove the routing notes."}, "after it was sent back")
+    rr = next(x for x in lgc.load_groups(d) if x["id"] == "G1")["revision_required"]["reason"]
+    check("a send-back keeps the earlier reason", rr.startswith("Remove the routing notes.") and "4000" in rr, rr)
     # Dec 7: the prompt check behind approval and the review window
     pp = capability_runner.prompt_problems
     check("a clean prompt passes the check", pp("镜头固定。图片1中的女人站在门口，暖色台灯从左侧打亮她的手。", 4000) == [])

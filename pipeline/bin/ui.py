@@ -1740,6 +1740,9 @@ def beat_review(pid, body):
 def _assign_revision(pid, d, groups, group, why, label):
     """Mark a beat's prompt as needing revision and start the Seedance engineer, unless a prompt task is already open."""
     gid = group.get("id")
+    prev = group.get("revision_required") or {}
+    if prev.get("reason") and prev["reason"] not in str(why.get("reason")):      # a send-back keeps the take's rejection reason
+        why = dict(why, reason=f"{why.get('reason')} Still to fix from before: {prev['reason']}", take=why.get("take") or prev.get("take"))
     group["revision_required"] = dict(why, at=datetime.datetime.now().isoformat(timespec="seconds"))
     _save_groups(d, groups)
     active = next((t for t in capability_tasks.list_tasks(pid) if t.get("capability") == "write_group_prompt"
