@@ -88,7 +88,9 @@ def master_label(m):
 def shot_ref_ids(p, shot):
     """Which approved references belong to a shot: people in its blocking or emotion, the set if it names a reference id, plus any listed in refs."""
     _dk = lambda v: list(v.keys()) if isinstance(v, dict) else []      # emotion may be a plain line ("awe, scale"), not a dict
-    ids = _dk(shot.get("blocking")) + _dk(shot.get("emotion")) + list(shot.get("refs") or [])
+    import videogen                                   # an insert gets no character master (videogen.is_insert, Dec 7 S17)
+    people = [] if videogen.is_insert(shot) else _dk(shot.get("blocking")) + _dk(shot.get("emotion"))
+    ids = people + list(shot.get("refs") or [])
     known = {m.get("id") for m in p.get("masters") or []}
     for k in ("set", "scene"):
         v = str(shot.get(k) or "").strip()
@@ -115,6 +117,8 @@ def shot_prompt(p, P, shot, layout_line=None, which="start", aspect="9:16"):
     parts = []
     if who:
         parts.append("Use the attached reference images for each character's face, hair and costume; keep them identical.")
+    if not who and (shot.get("blocking") or shot.get("emotion")) and "insert" in str(shot.get("framing") or "").lower() + str(shot.get("camera_setup") or "").lower():
+        parts.append("An insert: only the hands and the object are in frame; no face, the head is out of frame above the top edge.")
     if shot.get("decision"):                             # Grace's answer to a stills-check question wins over the layout
         parts.append("Decided: " + str(shot["decision"]))
     frame = shot.get("start_frame") if which == "start" else shot.get("end_frame")

@@ -477,6 +477,14 @@ def _master_file(d, f):
     return q, ""
 
 
+def is_insert(row):
+    """An insert (hands, an object): framing says insert, or the camera setup is an insert one. Dec 7, 罗真与杨也 S17: the
+    hand insert was sent with 罗真's master five times and came back each time as her face in her scene 1 coat, because the
+    master shows her face and that coat. People in an insert's blocking get no character master; `refs:` still apply."""
+    f = str(row.get("framing") or "").lower()
+    return "insert" in f or str(row.get("camera_setup") or "").lower().startswith("insert")
+
+
 def shot_master_names(d, shot, row=None):
     """What a shot or beat needs, in order -> [(name, note)]: every `refs:` entry ('name' or 'name: what it must match'),
     then people in its blocking or emotion whose name is a master id (or a master's `cast:` name), then the set or scene
@@ -496,7 +504,7 @@ def shot_master_names(d, shot, row=None):
             seen.add(name)
             out.append((name, note.strip()))
     extra = []
-    for k in ("blocking", "emotion"):
+    for k in (() if is_insert(row) else ("blocking", "emotion")):
         if isinstance(row.get(k), dict):
             extra += list(row[k].keys())
     extra += [str(row.get(k) or "").strip() for k in ("set", "scene")]

@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 09:25 (insert shots)
+
+Hand and object inserts no longer get a character's face reference.
+
 ## 2026-12-07 09:22 (prompt limit on send)
 
 A beat prompt over the provider limit goes back to the Seedance engineer instead of to Dreamina.
