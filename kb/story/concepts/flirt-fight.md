@@ -1,3 +1,9 @@
+---
+id: flirt-fight
+kind: story_concept
+origin: [guzhuang, wuxia, sweet_romance]
+---
+
 # 打情骂俏 (a fight that is really flirting)
 
 **Origin:** 古装 / 武侠 / 甜宠.

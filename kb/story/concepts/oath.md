@@ -1,3 +1,9 @@
+---
+id: oath
+kind: story_concept
+origin: [daoist_myth, modern_xianxia]
+---
+
 # 誓约 (the oath that binds or severs)
 
 **Origin:** 道教 / 神话 cosmology (天地, 三界, 九霄, 地府, 三魂七魄, 轮回) used as 现代仙侠 drama language.

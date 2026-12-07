@@ -1,3 +1,9 @@
+---
+id: faxiang
+kind: story_concept
+origin: [daoist, buddhist, modern_xianxia]
+---
+
 # 法相 (the spirit form rising behind a person)
 
 **Origin:** 道教 / 佛教 (法相天地) as used in 现代仙侠 and games: a cultivator's true power shown as a giant spirit figure (a beast, a god, a giant self) behind them.

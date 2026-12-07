@@ -1,3 +1,9 @@
+---
+id: rebirth-regret
+kind: story_concept
+origin: [web_fiction, rebirth, modern_or_guzhuang]
+---
+
 # 重生弥补 (a second life to undo a regret)
 
 **Origin:** 现代网文 / 重生 (works in modern and 古装 settings).

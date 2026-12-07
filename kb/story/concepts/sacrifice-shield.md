@@ -1,3 +1,9 @@
+---
+id: sacrifice-shield
+kind: story_concept
+origin: [modern_xianxia, tragic_romance]
+---
+
 # 舍身挡劫 (taking the blow meant for the other)
 
 **Origin:** 现代仙侠 / 虐恋.

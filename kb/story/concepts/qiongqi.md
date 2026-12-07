@@ -1,3 +1,9 @@
+---
+id: qiongqi
+kind: story_concept
+origin: [shanhaijing, xianxia]
+---
+
 # 穷奇 (Qiongqi) · lore card
 
 From the 穷奇 / 邽山 sect chats (2026-11-09). For the xianxia × 山海经 world.

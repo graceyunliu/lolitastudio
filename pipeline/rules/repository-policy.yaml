@@ -1,0 +1,18 @@
+version: 1
+
+knowledge:
+  # Required files are the always-supplied core of a task. This ceiling catches
+  # accidental prompt-pack growth while the later lifecycle slice makes smaller
+  # pack-specific budgets possible.
+  default_core_budget_bytes: 262144
+
+concept_cards:
+  directory: kb/story/concepts
+  required_fields: [id, kind, origin]
+  kind: story_concept
+
+report_only:
+  secret_access:
+    roots: [pipeline/bin]
+  durable_writes:
+    roots: [pipeline/bin]

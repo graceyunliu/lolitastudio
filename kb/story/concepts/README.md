@@ -4,7 +4,7 @@ One card per story concept, from the references Grace likes: myth, cultivation, 
 
 **References in other looks (Grace, Dec 6):** from 3D 国漫 漫剧 references we learn the story only; our own look stays live-action.
 
-Each card: **Means** (one or two lines) · **Story uses** (what it can do, including inversions) · **How to shoot** (pointing at craft rules and tested prompts, not copying them) · **Origin** tags · **Seen in** (the references, with what Grace liked).
+Each card starts with YAML metadata: a stable `id` matching its filename, `kind: story_concept`, and reusable `origin` tags. Its human-readable body keeps **Means** (one or two lines) · **Story uses** (what it can do, including inversions) · **How to shoot** (pointing at craft rules and tested prompts, not copying them) · **Origin** context · **Seen in** (the references, with what Grace liked). `pipeline/tools/repository_policy.py` validates the machine-readable shape.
 
 | Card | Origin | Seen in |
 |---|---|---|

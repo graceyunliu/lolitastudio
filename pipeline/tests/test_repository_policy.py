@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+import importlib.util
+import os
+import pathlib
+import shutil
+import sys
+import tempfile
+
+import yaml
+
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SPEC = importlib.util.spec_from_file_location("repository_policy", ROOT / "pipeline/tools/repository_policy.py")
+policy = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = policy
+SPEC.loader.exec_module(policy)
+
+
+def write(root, relative, value):
+    path = root / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(value, str):
+        path.write_text(value, encoding="utf-8")
+    else:
+        path.write_text(yaml.safe_dump(value, sort_keys=False), encoding="utf-8")
+    return path
+
+
+def fixture():
+    root = pathlib.Path(tempfile.mkdtemp(prefix="repository-policy-"))
+    write(root, "pipeline/rules/repository-policy.yaml", {
+        "knowledge": {"default_core_budget_bytes": 100},
+        "concept_cards": {"directory": "kb/story/concepts", "required_fields": ["id", "kind", "origin"], "kind": "story_concept"},
+        "report_only": {"secret_access": {"roots": ["pipeline/bin"]}, "durable_writes": {"roots": ["pipeline/bin"]}},
+    })
+    write(root, "pipeline/rules/knowledge-packs.yaml", {"packs": {"base": {"required": ["kb/core.md"]}}})
+    write(root, "pipeline/rules/capabilities.yaml", {"capabilities": {"make": {"knowledge_pack": "base"}}})
+    write(root, "kb/core.md", "core")
+    write(root, "kb/story/concepts/oath.md", "---\nid: oath\nkind: story_concept\norigin: [myth]\n---\n# Oath\n")
+    return root
+
+
+def codes(root):
+    return [row.code for row in policy.scan(root)]
+
+
+def main():
+    root = fixture()
+    try:
+        assert not [row for row in policy.scan(root) if row.blocking]
+
+        write(root, "pipeline/bin/old.py.bak", "old")
+        assert "repository.no_alternate_sources" in codes(root)
+        os.unlink(root / "pipeline/bin/old.py.bak")
+
+        os.unlink(root / "kb/core.md")
+        assert "knowledge.required_path" in codes(root)
+        write(root, "kb/core.md", "x" * 101)
+        assert "knowledge.core_budget" in codes(root)
+        write(root, "kb/core.md", "core")
+
+        write(root, "pipeline/rules/capabilities.yaml", {"capabilities": {"make": {"knowledge_pack": "missing"}}})
+        assert "knowledge.capability_pack" in codes(root)
+        write(root, "pipeline/rules/capabilities.yaml", {"capabilities": {"make": {"knowledge_pack": "base"}}})
+
+        write(root, "kb/story/concepts/second.md", "---\nid: oath\nkind: story_concept\norigin: [myth]\n---\n# Duplicate\n")
+        found = codes(root)
+        assert "concept.unique_id" in found and "concept.filename_id" in found
+        os.unlink(root / "kb/story/concepts/second.md")
+
+        write(root, "pipeline/bin/example.py", "import os\nvalue = os.getenv('TOKEN')\nopen('x', 'w').write('x')\n")
+        reports = [row for row in policy.scan(root) if not row.blocking]
+        assert {row.code for row in reports} == {"report.secret_access", "report.durable_writes"}
+        assert all("report-only" in row.fix for row in reports)
+
+        live = policy.scan(ROOT)
+        # The seven pre-git backup files are archived as part of this slice before
+        # this assertion is expected to pass.
+        assert not [row.line() for row in live if row.blocking], "\n".join(row.line() for row in live if row.blocking)
+        print("PASS: repository policy and KB shape")
+    finally:
+        shutil.rmtree(root)
+
+
+if __name__ == "__main__":
+    main()

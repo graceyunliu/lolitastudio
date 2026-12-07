@@ -1,3 +1,9 @@
+---
+id: promise-broken
+kind: story_concept
+origin: [guzhuang, tragic_romance, frontier_war]
+---
+
 # 等我回来 (the promise that breaks)
 
 **Origin:** 古装 / 虐恋 (出征, 边关, 青梅竹马).

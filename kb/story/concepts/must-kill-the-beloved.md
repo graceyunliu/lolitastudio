@@ -1,3 +1,9 @@
+---
+id: must-kill-the-beloved
+kind: story_concept
+origin: [modern_xianxia, tragic_romance]
+---
+
 # 爱人必须死 (loving someone you have to kill)
 
 **Origin:** 现代仙侠 / 虐恋 (仙魔恋, 正邪对立, 各为其主).

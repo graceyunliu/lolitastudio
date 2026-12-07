@@ -5,6 +5,12 @@ The full history, one row per change with the reason and the backup folder, is i
 Every change to `bin/`, `rules/`, `templates/` goes here with the date and which chat made it.
 Rule: pipeline code is changed in the **pipeline chat**. A production chat may hot-fix a blocker, but must add an entry here and flag it to the pipeline chat.
 
+## 2026-12-06 17:55 AGE-388 Slice 3, repository and KB policy (Codex, pipeline chat)
+- Added `tools/repository_policy.py` and the canonical `rules/repository-policy.yaml`; the repository check now enforces KB/capability links, concept-card metadata and IDs, core-pack budgets, and removal of alternate live source files.
+- Direct secret reads and write-mode file access are reported with examples but intentionally do not fail yet.
+- Added stable metadata to all ten story-concept cards and fixture tests for missing paths, unknown packs, duplicates, budgets, backup files and report-only findings.
+- Moved six `bin/*.bak*` files and `tests/test_edit_engine.py.new` intact to `_to_delete/repository-policy-weeds-2026-12-06/`.
+
 ## 2026-12-06 12:10 Story decision and failure UX (Codex, pipeline chat)
 - Compressed Preproduction into a responsive stage strip; completed work no longer occupies full rows and the active task is the only expanded stage.
 - Added an actionable failed state: See problem explains the stored task error, Open Jobs shows its history, and Try again is a separate recovery action.

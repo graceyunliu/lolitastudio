@@ -1,3 +1,9 @@
+---
+id: celestial-wedding
+kind: story_concept
+origin: [modern_xianxia, celestial_court]
+---
+
 # 天界大婚 (a celestial wedding)
 
 **Origin:** 现代仙侠 (天庭, 九霄, 三界 ceremony).
