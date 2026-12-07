@@ -91,7 +91,10 @@ class SmallBacklogItems(unittest.TestCase):
             path = Path(root) / "image.png"
             path.write_bytes(b"aaaa")
             first = lgc._sha1(path)
+            before = os.stat(path).st_mtime_ns
             path.write_bytes(b"bbbb")
+            if os.stat(path).st_mtime_ns == before:   # coarse-clock filesystems (Linux VM mounts) can give the rewrite the same time
+                os.utime(path, ns=(before + 1_000_000_000, before + 1_000_000_000))
             self.assertNotEqual(lgc._sha1(path), first)
             self.assertEqual(lgc._content_sha.cache_info().maxsize, 4096)
 
