@@ -1640,7 +1640,7 @@ async function checkDialog(after){closePop();const box=$("#mbox");box.classList.
   if(!r||r.error||r.ok===false){box.innerHTML=`<h3>Run stills check</h3><p>${r&&r.error?"This Studio window is running an older version. Quit Studio, open it again, then try again.":esc((r&&r.msg)||"Studio didn't answer. Is it still running?")}</p><div class="acts"><button class="btn" id="ckx">Close</button></div>`;$("#ckx").onclick=closeModal;return}
   const n=r.shots.length, af=r.autofix||null;
   // auto-fix (2026-11-28): the line, a note when it cannot spend, and a paused run waiting for "approve more?"
-  const afHtml=af?`<p class="meta" id="ckaf"><b>${esc(af.line)}.</b> FIX stills go to Atlas as an edit with the check's fix line, REDO stills are made again, then Claude checks the new ones. Nothing is approved; a design question goes to you.${af.note?` ${esc(af.note)}`:""}</p>
+  const afHtml=af?`<p class="meta" id="ckaf"><b>${esc(af.line)}.</b> FIX stills are edited with the check's fix line by the same model that made them, REDO stills are made again, then Claude checks the new ones. Nothing is approved; a design question goes to you.${af.note?` ${esc(af.note)}`:""}</p>
       ${af.paused?`<p class="cnote" id="ckpaused">${esc((af.paused.msg||"").replace(/^.*?(Auto-fix paused at)/,"$1"))}</p>`:""}`:"";
   box.innerHTML=`<h3>Run stills check</h3>
     ${n?`<p>Claude checks ${r.stills} still${r.stills>1?"s":""} in ${n} shot${n>1?"s":""} (${esc(r.shots.join(", "))}) against the blocking maps, the shot list, the shots next to each one and the character signatures, and gives KEEP, FIX or REDO for each.</p>

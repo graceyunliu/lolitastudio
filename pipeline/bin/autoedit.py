@@ -263,11 +263,56 @@ def join_sheets(edir, plan, clips_dir, ff):
     return out
 
 
+def make_cards(pid):
+    """Shots the edit makes (make: edit: a black or title card) get a clip here: black at the shot's planned length with
+    its `caption` drawn in the middle. Written once to the clips folder as <shot>_card.mp4 -> the card files."""
+    import edit_engine
+    d, p, shots, media, edir = _ctx(pid)
+    ff, _ = _tools()
+    W, H = frame_size(p)
+    out = []
+    for s in shots:
+        if not lgc.edit_made(s) or s.get("status") == "cut":
+            continue
+        f = os.path.join(p["_clips"], f"{s['id']}_card.mp4")
+        if not os.path.exists(f):
+            t = s.get("time") if isinstance(s.get("time"), list) and len(s["time"]) == 2 else [0, 3]
+            dur = max(float(t[1]) - float(t[0]), 1.0)
+            vf = edit_engine.caption_filter(s.get("caption") or "", W, H, 0.4, dur - 0.3, size=H * 0.06, y=None).replace(
+                "y=h*0.80-text_h/2", "y=(h-text_h)/2") if s.get("caption") else "null"
+            os.makedirs(p["_clips"], exist_ok=True)
+            tmp = f[:-4] + ".part.mp4"
+            r = subprocess.run([ff, "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=black:s={W}x{H}:r=30:d={dur:.3f}",
+                                "-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo", "-t", f"{dur:.3f}", "-vf", vf,
+                                "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", tmp],
+                               capture_output=True, text=True)
+            if r.returncode or not os.path.exists(tmp):
+                raise RuntimeError(f"could not make the {s['id']} card: {(r.stderr or '')[-300:]}")
+            os.replace(tmp, f)
+        out.append(f)
+    return out
+
+
+def add_captions(plan, shots):
+    """A shot's `caption` (on-screen text such as 五年后) rides on its segment; cards already carry theirs."""
+    by = {s["id"]: s for s in shots}
+    for seg in (plan.get("draft_edit") or {}).get("segments") or []:
+        m = re.match(r"([A-Za-z]{1,4}\d{1,3}[a-z]?)_", os.path.basename(str(seg.get("clip") or "")))
+        s = by.get(m.group(1)) if m else None
+        if s and s.get("caption") and not lgc.edit_made(s):
+            seg["caption"] = s["caption"]
+    return plan
+
+
 def make_plan(pid, kept_files, log=None):
     """Measure, repair pass, plan. Writes edit/material.json, flaws.yaml, plan.json, plan.md, sheets/."""
     log = log or (lambda m: None)
     d, p, shots, media, edir = _ctx(pid)
     ff, fp = _tools()
+    try:
+        kept_files = list(kept_files) + [c for c in make_cards(pid) if c not in kept_files]
+    except RuntimeError as x:
+        return {"ok": False, "msg": str(x)}
     items, order = material(pid, kept_files)
     if not items:
         return {"ok": False, "msg": "No kept clips yet: keep a clip on the Shots tab, or drop one in the inbox."}
@@ -310,6 +355,7 @@ def make_plan(pid, kept_files, log=None):
     if fight_wiring.enabled(p):
         plan["sources_read"] += ["kb/craft/fight-rhythm.md", "structure/beat-map.md"]
     plan["draft_edit"]["size"] = frame_size(p)
+    add_captions(plan, shots)
     old = _json(os.path.join(edir, "plan.json"))
     if old and old.get("changes"):
         plan["changes"] = old["changes"]

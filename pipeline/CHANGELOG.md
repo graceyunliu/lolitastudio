@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 06:08 (edit)
+
+Cards (`make: edit`) are rendered into the cut; shot `caption` text is drawn over its segment with a Chinese-capable font.
+
 ## 2026-12-07 05:58 (auto-fix)
 
 Auto-fix uses the still model that made the stills (project still_model), per Grace.

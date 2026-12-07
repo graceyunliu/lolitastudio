@@ -58,10 +58,10 @@ MONTAGE_KEYS = {"clip", "pieces", "in", "out", "speed", "zoom", "punch", "shake"
                 "flash_color", "rgb_hit", "step_print", "freeze", "hold_end", "light_wipe_in", "light_wipe_out", "reverse", "eq",
                 "smooth", "crop_pos", "glitch", "blur_in", "bw", "mirror", "fade_in", "fade_out", "keep_sound", "xfade_in",
                 "xfade_beats", "xfade_type", "land", "land_t", "fit", "repair", "note", "shot", "id", "moves", "burst", "ink",
-                "hits", "skip_hit_effects"}
+                "hits", "skip_hit_effects", "caption"}
 CUT_KEYS = {"clip", "pieces", "in", "out", "speed", "smooth", "ramp", "reverse", "crop_pos", "crop_band", "zoom", "shake", "glitch",
             "blur_in", "bw", "flash", "hold_end", "fade_in", "fade_out", "xfade_in", "xfade_type", "keep_sound", "repair", "note",
-            "shot", "id", "moves", "kind"}
+            "shot", "id", "moves", "kind", "caption"}
 
 
 class RenderError(Exception):
@@ -341,6 +341,29 @@ def _impact_audio(chains, source, events, fps, duration, boom=True):
         chains.append(f"{bed}[a]")
 
 
+# On-screen Chinese text (Dec 7, 罗真与杨也: 五年后 / 五年前 cards): a font that has the characters. macOS ships Hiragino
+# Sans GB and STHeiti; Linux test machines fall back to Noto CJK or DejaVu (no CJK, tests only).
+CJK_FONTS = ["/System/Library/Fonts/Hiragino Sans GB.ttc", "/System/Library/Fonts/STHeiti Medium.ttc",
+             "/System/Library/Fonts/STHeiti Light.ttc", "/System/Library/Fonts/PingFang.ttc",
+             "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"]
+
+
+def text_font():
+    return next((f for f in CJK_FONTS if os.path.exists(f)), CJK_FONTS[-1])
+
+
+def caption_filter(text, W, H, start=0.0, end=None, fade=0.4, size=None, y=None):
+    """One line of text, centred, fading in and out between start and end (seconds in the clip it is drawn on)."""
+    txt = str(text).replace("\\", "\\\\").replace("'", "\u2019").replace(":", "\\:").replace("%", "\\%")
+    a0, a1 = float(start), float(end if end is not None else start + 3)
+    fd = min(float(fade), max((a1 - a0) / 3, 0.01))
+    al = f"if(lt(t,{a0}),0,if(lt(t,{a0 + fd}),(t-{a0})/{fd},if(lt(t,{a1 - fd}),1,if(lt(t,{a1}),({a1}-t)/{fd},0))))"
+    fs = int(size or (H * 0.045))
+    yy = f"{int(y)}" if y is not None else "h*0.80-text_h/2"
+    return (f"drawtext=fontfile='{text_font()}':text='{txt}':fontsize={fs}:fontcolor=white:alpha='{al}':borderw=2:"
+            f"bordercolor=black@0.5:x=(w-text_w)/2:y={yy}")
+
+
 def montage_segment(seg, src, out, W, H, fps, div, ffmpeg="ffmpeg", src_info=None, sound=False, source_sound=True, vignette=None):
     """The command that renders one segment (montage base) and its length. The filter graph is montage.py's (Nov 30) where
     a segment uses only its keys, so every montage made before renders the same."""
@@ -457,6 +480,8 @@ def montage_segment(seg, src, out, W, H, fps, div, ffmpeg="ffmpeg", src_info=Non
                 pos, sig, gain = f"(-0.3+0.8*{pr})*W", f"(0.11+0.34*{pr}*{pr})*W", f"(150+60*{pr})"
             band = f"exp(-pow(X-({pos})-(H-Y)*0.25,2)/(2*pow({sig},2)))"
             post.append(f"geq=lum='min(250,lum(X,Y)+{gain}*{band})':cb='cb(X,Y)-26*{band}':cr='cr(X,Y)+24*{band}':enable='between(t,{a},{a + lw})'")
+    if seg.get("caption"):                                   # on-screen text for this shot (shot's `caption`)
+        post.append(caption_filter(seg["caption"], W, H, 0.3, D - 0.2))
     # Vignette only when the edit asks for it (grade.vignette: true/1, or an angle). Grace, Dec 5 2026: not on every video.
     if vignette:
         post.append("vignette=PI/5" if vignette is True or vignette == 1 else f"vignette=angle={vignette}")
@@ -716,7 +741,7 @@ def _captions(edit, W, H):
         a0, a1, fd = float(cp["start"]), float(cp["end"]), float(cp.get("fade", 0.4))
         txt = cp["text"].replace("'", "\\'").replace(":", "\\:")
         al = f"if(lt(t,{a0}),0,if(lt(t,{a0+fd}),(t-{a0})/{fd},if(lt(t,{a1-fd}),1,if(lt(t,{a1}),({a1}-t)/{fd},0))))"
-        out.append(f"drawtext=fontfile={cp.get('font', '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf')}:text='{txt}':"
+        out.append(f"drawtext=fontfile={cp.get('font') or text_font()}:text='{txt}':"
                    f"fontsize={int(cp.get('size', 38) * W / 1080)}:fontcolor=white:alpha='{al}':borderw=2:bordercolor=black@0.55:"
                    f"shadowx=2:shadowy=2:shadowcolor=black@0.5:x=(w-text_w)/2:y={int(cp.get('y', 380) * H / 1920)}")
     return out

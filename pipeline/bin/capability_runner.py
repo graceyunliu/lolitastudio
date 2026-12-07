@@ -99,7 +99,8 @@ scene, transition_out, motion_prompt, locks, risk_tags, notes.
   blocking: character id -> {start: mark, end: mark (only if they move), facing: another character id or a mark}.
 - scene must equal the id of a blocking map.
 - A shot the edit makes instead of the camera (a black card, a title card, text on black) gets make: edit; it needs no
-  still, clip or blocking.
+  still, clip or blocking. Put the card's words in caption.
+- caption: on-screen text the viewer reads over a shot (a time card such as 五年后, an episode end line); not dialogue.
 
 blocking_maps: one per set, the top-down plan the blocking refers to. Each map:
   {id: the same value the shots use as scene, cast: {character id: name}, line: [mark, mark] (the 180-degree line

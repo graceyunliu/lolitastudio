@@ -87,6 +87,17 @@ def main():
     assert lgc.edit_made({"make": "edit"}) and not lgc.edit_made({"make": None})
     assert "make: edit" in runner.PLAN_INSTRUCTION
 
+    # on-screen text: a shot's caption rides on its segment, cards carry theirs, and the renderer accepts the key
+    import autoedit
+    import edit_engine
+    plan = {"draft_edit": {"segments": [{"clip": "S01_take1.mp4"}, {"clip": "S04_card.mp4"}, {"clip": "S02_take1.mp4"}]}}
+    autoedit.add_captions(plan, [{"id": "S01", "caption": "五年后"}, {"id": "S04", "make": "edit", "caption": "五年前"}, {"id": "S02"}])
+    segs = plan["draft_edit"]["segments"]
+    assert segs[0].get("caption") == "五年后" and "caption" not in segs[1] and "caption" not in segs[2], segs
+    assert "caption" in edit_engine.MONTAGE_KEYS and "caption" in edit_engine.CUT_KEYS
+    assert "drawtext" in edit_engine.caption_filter("五年后", 1920, 1080, 0.3, 2.5)
+    assert "caption" in runner.PLAN_INSTRUCTION
+
     # approved steps can be redone from the Story tab
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
     assert "data-capredo" in ui and 's.make!=="edit"' in ui and "Studio's plan check" in ui
