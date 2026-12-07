@@ -433,6 +433,7 @@ pre.log{white-space:pre-wrap;font:12px var(--mono);background:var(--sunk);border
 .capreview .review-body{font-size:14px;line-height:1.6;max-width:78ch}.capreview .review-body p{margin:7px 0}
 .capreview .review-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .capreview .review-card{background:var(--sunk);border-radius:10px;padding:11px 13px;min-width:0}
+.capreview .direction-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}.capreview .direction-card{border:1px solid var(--line);padding:16px}.capreview .direction-card h3{margin:10px 0 4px}.capreview .direction-card .review-lead{font-size:16px;margin:6px 0}.capreview .direction-card textarea{width:100%;min-height:74px;margin:6px 0 10px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
 .capreview .review-card h5{font:600 13px var(--serif);margin:0 0 6px}.capreview ul{margin:5px 0;padding-left:20px}.capreview li{margin:4px 0;line-height:1.45}
 .capreview .review-item{border-top:1px solid var(--line);padding:10px 0}.capreview .review-item:first-child{border-top:0}
 .capreview .review-kv{display:grid;grid-template-columns:minmax(110px,.3fr) 1fr;gap:8px;padding:4px 0;font-size:13px}.capreview .review-kv>b{color:var(--muted)}
@@ -3375,6 +3376,14 @@ function reviewObject(value,depth=0){
 function artifactReview(cap,a){
   if(cap==="develop_source"){
     const constraints=a.creative_constraints||[],questions=a.open_questions||[],preview=constraints.slice(0,3);
+    if(a.directions?.length)return `${questions.length?`<section class="review-focus"><h4>${questions.length} decision${questions.length===1?"":"s"} still open</h4>${reviewList(questions)}</section>`:""}
+      <div class="direction-grid">${a.directions.map((d,i)=>`<article class="review-card direction-card"><span class="review-state">Direction ${i+1}</span><h3>${esc(d.title)}</h3><p class="review-lead">${esc(d.hook||d.premise||"")}</p><p>${esc(d.premise||"")}</p>
+        <details><summary>What this uses · ${d.used?.length||0} references</summary>${(d.used||[]).map(x=>`<div class="review-item"><b>${esc(x.title||x.path)}</b><p class="meta">${esc(x.library)} · ${esc(x.why)}</p></div>`).join("")}</details>
+        <details><summary>What Studio invented · ${d.invented?.length||0}</summary>${reviewList(d.invented)}</details>
+        <details><summary>Read the full direction</summary><div class="review-body">${md(d.source_brief||"")}</div></details>
+        <label class="meta">Optional remix note<textarea data-remix="${esc(d.id)}" placeholder="Keep this direction, but combine or change…"></textarea></label>
+        <button class="btn primary" data-choose-direction="${esc(d.id)}">Choose this direction</button></article>`).join("")}</div>
+      <h4>Must preserve <span class="meta">${constraints.length}</span></h4>${reviewList(preview,"No special constraints")}${constraints.length>preview.length?`<details><summary>Show all constraints</summary>${reviewList(constraints)}</details>`:""}`;
     return `<div class="review-lead">${esc(a.premise||"")}</div>
       ${questions.length?`<section class="review-focus"><h4>${questions.length} decision${questions.length===1?"":"s"} needed</h4><p class="meta">Answer here. Studio will revise the whole brief before you approve it.</p>${questions.map((q,i)=>`<div class="decision-row"><p><b>${i+1}.</b> ${esc(q)}</p><div class="decision-answer"><input data-decision="${i}" placeholder="Your answer"><button class="btn small ghost" data-studio-decide="${i}">Let Studio decide</button></div></div>`).join("")}</section>`:`<section class="review-focus"><h4>No decisions needed</h4><p class="meta" style="margin:0">The brief is ready for your approval.</p></section>`}
       <h4>Must preserve <span class="meta">${constraints.length}</span></h4>${reviewList(preview,"No special constraints")}
@@ -3393,6 +3402,7 @@ async function reviewCapability(taskId){
   const r=await api("/api/capability/task?task="+encodeURIComponent(taskId));if(!r.task||!r.artifact){toast(r.msg||"The staged result could not be opened.");return}
   const a=r.artifact,t=r.task,box=$("#mbox");
   const cap=t.capability||"task",label=CAPLABEL[cap]||cap.replaceAll("_"," "),target=CAPTARGET[cap]||"the project";
+  const choosing=cap==="develop_source"&&a.directions?.length;
   box.classList.add("wide","capreview");
   const owner=(t.owner||"the assigned seat").replaceAll("_"," "),questions=a.open_questions?.length||0,risks=a.open_risks?.length||0;
   box.innerHTML=`<header class="review-head"><div><h3>Review ${esc(label)}</h3><p class="meta" style="margin:3px 0 0">Prepared by ${esc(owner)}${t.scope?.group?` for ${esc(t.scope.group)}`:""}</p></div><span class="review-state">Ready for review</span></header>
@@ -3402,9 +3412,11 @@ async function reviewCapability(taskId){
       ${a.open_risks?.length?`<h4>Open risks</h4>${reviewList(a.open_risks)}`:""}
       <details style="margin-top:18px"><summary class="meta" style="cursor:pointer">Technical details</summary><p class="meta">Knowledge pack: ${esc(t.knowledge_pack?.name||"")} · fingerprint ${esc((t.knowledge_pack?.digest||"").slice(0,12))}</p><pre class="log">${esc(JSON.stringify(a,null,2))}</pre></details></div>
       <aside class="review-summary"><h4>Decision summary</h4><dl><div><dt>Status</dt><dd>Validated and ready</dd></div><div><dt>Prepared by</dt><dd>${esc(owner)}</dd></div><div><dt>Will save to</dt><dd>${esc(target)}</dd></div><div><dt>Open questions</dt><dd>${questions}</dd></div><div><dt>Open risks</dt><dd>${risks}</dd></div></dl></aside></div>
-    <footer class="review-foot"><span class="meta">${questions?"Answer these before approval; Studio will bring back a revised brief.":"Nothing changes until you approve."}</span><div class="acts"><button class="btn" id="capcancel">Close</button><button class="btn primary" id="capapprove">${questions?"Send answers for revision":"Approve "+esc(label)}</button></div></footer>`;
+    <footer class="review-foot"><span class="meta">${choosing?"Compare the directions, then choose one. Your optional remix note is saved with it.":questions?"Answer these before approval; Studio will bring back a revised brief.":"Nothing changes until you approve."}</span><div class="acts"><button class="btn" id="capcancel">Close</button>${choosing?"":`<button class="btn primary" id="capapprove">${questions?"Send answers for revision":"Approve "+esc(label)}</button>`}</div></footer>`;
   $("#modal").classList.add("on");$("#capcancel").onclick=closeModal;
+  $$('[data-choose-direction]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent="Saving…";const id=b.dataset.chooseDirection,note=$(`[data-remix="${id}"]`)?.value||"";const out=await api("/api/preproduction/direction",{task:taskId,direction:id,remix_note:note});toast(out.msg||"Direction saved");if(out.ok){closeModal();pollJobs();load()}else{b.disabled=false;b.textContent="Choose this direction"}});
   $$('[data-studio-decide]').forEach(b=>b.onclick=()=>{const i=b.dataset.studioDecide,input=$(`[data-decision="${i}"]`);input.value="Use your best judgment and make the production-ready choice.";input.focus()});
+  if(choosing)return;
   $("#capapprove").onclick=async()=>{const b=$("#capapprove");
     if(questions){const answers=(a.open_questions||[]).map((q,i)=>({q,a:($(`[data-decision="${i}"]`)?.value||"").trim()})),missing=answers.findIndex(x=>!x.a);if(missing>=0){toast(`Answer decision ${missing+1}, or choose Let Studio decide.`);$(`[data-decision="${missing}"]`).focus();return}b.disabled=true;b.textContent="Sending…";const out=await api("/api/capability/revise",{task:taskId,answers});toast(out.msg||"Revision assigned");if(out.ok){closeModal();pollJobs();load()}else{b.disabled=false;b.textContent="Send answers for revision"}return}
     b.disabled=true;b.textContent="Applying…";const out=await api("/api/capability/apply",{task:taskId});toast(out.msg||"Applied");if(out.ok){closeModal();pollJobs();load();if(t.capability==="promote_learning")reviewLearningPromotion(taskId)}else{b.disabled=false;b.textContent="Approve and save"}};

@@ -39,6 +39,8 @@ import audience_tests  # noqa: E402
 import demand_workspace  # noqa: E402
 import capability_tasks  # noqa: E402
 import capability_runner  # noqa: E402
+import studio_routes  # noqa: E402
+import studio_preproduction_routes  # noqa: F401,E402 (registers modular routes)
 from studio_files import atomic_write, take_lock  # noqa: E402
 
 IMG = (".png", ".jpg", ".jpeg", ".webp")
@@ -4152,6 +4154,11 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, stills_check_plan(self.pid))
             if u.path == "/api/stillscheck":
                 return self._send(200, stills_check_run(self.pid, body))
+            modular = studio_routes.dispatch_post(u.path, {"project": self.pid, "body": body,
+                "enqueue": lambda scope, what, fn: _task(self.pid, scope, "capability", what, 0, fn)})
+            if modular is not None:
+                status, payload = modular
+                return self._send(status, payload)
             if u.path == "/api/capability/run":
                 capability = body.get("capability")
                 if capability in capability_runner.FINISH_SCHEMAS:
@@ -4170,14 +4177,6 @@ class H(BaseHTTPRequestHandler):
                         return result.get("status") == "needs_approval", result.get("detail") or result.get("status")
                     t = _task(self.pid, str(group), "capability", f"specialist review of {os.path.basename(str(take))}", 0, go_video_review)
                     return self._send(200, {"ok": True, "task": t["id"], "msg": "Studio assigned the take to the Script Supervisor. The review will wait for your approval."})
-                if capability in capability_runner.PREPRODUCTION:
-                    def go_preproduction():
-                        result = capability_runner.run_preproduction(self.pid, capability)
-                        ok = result.get("status") == "needs_approval"
-                        return ok, result.get("detail") or result.get("status") or "Capability task finished."
-                    label = capability.replace("_", " ")
-                    t = _task(self.pid, "project", "capability", label, 0, go_preproduction)
-                    return self._send(200, {"ok": True, "task": t["id"], "msg": f"Studio assigned {label}. The result will wait for your approval."})
                 if capability != "write_group_prompt":
                     return self._send(400, {"ok": False, "msg": "This capability does not have a Studio runner yet."})
                 group, model = body.get("group"), body.get("model")
@@ -4195,20 +4194,6 @@ class H(BaseHTTPRequestHandler):
                     return self._send(400, {"ok": False, "msg": "Choose a staged capability task."})
                 result = capability_runner.approve(self.pid, task_id)
                 return self._send(200, {"ok": True, "task": task_id, "msg": result.get("detail")})
-            if u.path == "/api/capability/revise":
-                task_id = body.get("task")
-                if not task_id:
-                    return self._send(400, {"ok": False, "msg": "Choose a staged capability task."})
-                task = capability_tasks.load_task(self.pid, task_id)
-                capability = task.get("capability")
-                if capability not in capability_runner.PREPRODUCTION:
-                    return self._send(400, {"ok": False, "msg": "Only preproduction artifacts can be revised here."})
-                def go_revision():
-                    result = capability_runner.revise_preproduction(self.pid, task_id, body.get("answers") or [])
-                    ok = result.get("status") == "needs_approval"
-                    return ok, result.get("detail") or result.get("status") or "Revision finished."
-                t = _task(self.pid, "project", "capability", f"revise {capability.replace('_', ' ')}", 0, go_revision)
-                return self._send(200, {"ok": True, "task": t["id"], "msg": "Studio is revising the artifact around your answers. It will return here for review."})
             if u.path == "/api/release/record":
                 return self._send(200, record_release(self.pid, body))
             if u.path == "/api/learning/promote":

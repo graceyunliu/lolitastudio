@@ -5,6 +5,12 @@ The full history, one row per change with the reason and the backup folder, is i
 Every change to `bin/`, `rules/`, `templates/` goes here with the date and which chat made it.
 Rule: pipeline code is changed in the **pipeline chat**. A production chat may hot-fix a blocker, but must add an entry here and flag it to the pipeline chat.
 
+## 2026-12-06 AGE-389 / AGE-388 Slice 6, taste-native Story directions (Codex, pipeline chat)
+- Added deterministic bounded retrieval across story concepts, guzhuang, shenmei and craft libraries; results carry path, library, tags/matches and file fingerprint.
+- `develop_source` now produces two or three materially different directions instead of one opaque brief. Every direction must cite at least three supplied items across two libraries and separate those uses from inventions; Studio rejects invalid provenance.
+- Replaced the source-brief approval wall with comparable direction cards and a choose/remix-note workflow. The chosen brief and structured supplied/used/invented provenance are saved separately.
+- Added a route registry and placed the new preproduction selection endpoint outside `ui.py`, establishing the extraction boundary for later routes.
+
 ## 2026-12-06 AGE-388 Slice 5, safe configuration and write boundaries (Codex, pipeline chat)
 - Added `studio_config.py` as the only process-environment boundary and migrated every runtime environment read to it.
 - Expanded `studio_files.py` with named atomic text, bytes, YAML and JSON writers plus locked text/JSONL appenders; migrated the shared capability-task ledger and artifacts and all capability system prompts.

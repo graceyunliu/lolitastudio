@@ -11,6 +11,8 @@ sys.path.insert(0, BIN)
 
 import capability_runner as runner
 import capability_tasks as tasks
+import studio_routes
+import studio_preproduction_routes  # noqa: F401
 
 
 def write(path, value):
@@ -44,6 +46,16 @@ def main():
         source = stage(root, "develop_source", {"title": "Flood", "premise": "Cross before dawn", "source_brief": "A physical journey about trust.", "creative_constraints": ["No exposition"], "open_questions": []})
         runner.approve(root, source)
         assert os.path.isfile(os.path.join(root, "source", "source-brief.md"))
+
+        options = stage(root, "develop_source", {"title": "Flood", "directions": [{"id": "A", "title": "The crossing", "hook": "Trust under water", "premise": "Cross before dawn", "source_brief": "A physical journey about trust.",
+            "used": [{"path": "kb/story/concepts/oath.md", "library": "story", "why": "A binding promise"}, {"path": "kb/craft/composition.md", "library": "craft", "why": "Isolation"}, {"path": "kb/shenmei/palettes.md", "library": "shenmei", "why": "Storm palette"}], "invented": ["The flooded city"]}],
+            "creative_constraints": ["No exposition"], "open_questions": []})
+        status, response = studio_routes.dispatch_post("/api/preproduction/direction", {"project": root, "body": {"task": options, "direction": "A", "remix_note": "Keep the ending unresolved."}})
+        assert status == 200 and response["ok"]
+        selected = open(os.path.join(root, "source", "source-brief.md"), encoding="utf-8").read()
+        assert "Grace's remix" in selected and "Keep the ending unresolved" in selected
+        provenance = yaml.safe_load(open(os.path.join(root, "source", "source-provenance.yaml"), encoding="utf-8"))
+        assert provenance["selected_direction"] == "A" and len(provenance["used"]) == 3
 
         script = stage(root, "design_structure", {"logline": "She crosses.", "beats": [{"id": "B01", "time": "0-5", "story_purpose": "Commit", "visible_action": "She steps into water", "characters": ["hero"], "location": "street"}], "characters": ["hero"], "sets": ["street"], "dialogue_notes": []})
         runner.approve(root, script)
@@ -90,6 +102,7 @@ def main():
         assert '.prepro-step.done .meta{display:none}' in ui
         assert '$("#devsteps").hidden=native' in ui
         assert 'Go to Studio assignment' in ui
+        assert '/api/preproduction/direction' in ui and 'data-choose-direction' in ui
         assert 'Review and apply</button>' not in ui
         print("PASS: Studio preproduction capability chain")
     finally:

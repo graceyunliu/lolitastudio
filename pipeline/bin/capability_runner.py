@@ -16,6 +16,7 @@ import capability_tasks as tasks
 import room
 import knowledge_gate
 import prompt_context
+import knowledge_retrieval
 from studio_files import atomic_write, take_lock, write_text
 
 
@@ -88,13 +89,19 @@ PREPRODUCTION = {
         "seat": "showrunner",
         "schema": {
             "type": "object", "properties": {
-                "title": {"type": "string"}, "premise": {"type": "string"},
-                "source_brief": {"type": "string"},
+                "title": {"type": "string"},
+                "directions": {"type": "array", "minItems": 2, "maxItems": 3, "items": {"type": "object", "properties": {
+                    "id": {"type": "string"}, "title": {"type": "string"}, "hook": {"type": "string"},
+                    "premise": {"type": "string"}, "source_brief": {"type": "string"},
+                    "used": {"type": "array", "minItems": 3, "items": {"type": "object", "properties": {
+                        "path": {"type": "string"}, "library": {"type": "string"}, "why": {"type": "string"}}, "required": ["path", "library", "why"]}},
+                    "invented": {"type": "array", "items": {"type": "string"}}},
+                    "required": ["id", "title", "hook", "premise", "source_brief", "used", "invented"]}},
                 "creative_constraints": {"type": "array", "items": {"type": "string"}},
                 "open_questions": {"type": "array", "items": {"type": "string"}},
-            }, "required": ["title", "premise", "source_brief", "creative_constraints", "open_questions"],
+            }, "required": ["title", "directions", "creative_constraints", "open_questions"],
         },
-        "instruction": "Develop the project's source material into a production-ready source brief. Preserve canon and clearly separate facts, creative choices, constraints, and open questions.",
+        "instruction": "Develop two or three materially different story directions. Preserve canon, cite the supplied library candidates actually used, and clearly mark every important invention. Do not collapse the options into one answer.",
     },
     "design_structure": {
         "seat": "showrunner",
@@ -189,6 +196,15 @@ def run_preproduction(project, capability, pipe=tasks.PIPE, revision=None):
         raise tasks.CapabilityTaskError(f"no preproduction runner for {capability}")
     directory = tasks.project_dir(project, pipe)
     task_inputs = {"project": str(project)}
+    library_candidates = []
+    if capability == "develop_source":
+        query_parts = []
+        for relative in ("project.yaml", "source/idea.md", "source/story.md"):
+            path = os.path.join(directory, relative)
+            if os.path.isfile(path):
+                query_parts.append(open(path, encoding="utf-8").read()[:20000])
+        library_candidates = knowledge_retrieval.retrieve(os.path.dirname(pipe), "\n".join(query_parts))
+        task_inputs["library_candidates"] = library_candidates
     if revision:
         task_inputs["revision"] = {"answers": revision.get("answers") or []}
     task = tasks.prepare(project, capability, scope={"project": str(project)}, inputs=task_inputs, runner="studio_seat_task", pipe=pipe)
@@ -210,6 +226,9 @@ Decisions:
 Previous staged artifact:
 {yaml.safe_dump(revision.get('artifact') or {}, allow_unicode=True, sort_keys=False)}
 """
+    library_note = ""
+    if library_candidates:
+        library_note = "For each direction, use at least three of these candidates across at least two libraries. Cite only paths from this list, explain why each shaped the direction, and put everything else in invented:\n" + yaml.safe_dump(library_candidates, allow_unicode=True, sort_keys=False)
     prompt = f"""{spec['instruction']}
 
 Studio selected and fingerprinted the complete knowledge pack below. Reopen every source now; earlier session reading does not count:
@@ -217,11 +236,22 @@ Studio selected and fingerprinted the complete knowledge pack below. Reopen ever
 
 Your result will become the canonical input to the next production stage after approval. Be concrete, internally consistent, and production-ready.
 For open_questions, include only decisions that truly require Grace. Resolve ordinary craft and implementation choices yourself. Ask at most three concise questions.
+{library_note}
 {revision_note}
 """
     result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=spec["schema"])
     if result.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
+    if capability == "develop_source":
+        directions = result.get("artifact", {}).get("directions") or []
+        allowed = {row["path"]: row["library"] for row in library_candidates}
+        invalid = len(directions) not in (2, 3)
+        for direction in directions:
+            used = direction.get("used") or []
+            invalid = invalid or len(used) < 3 or len({row.get("library") for row in used}) < 2
+            invalid = invalid or any(row.get("path") not in allowed or row.get("library") != allowed.get(row.get("path")) for row in used)
+        if invalid:
+            return tasks.transition(project, task["id"], "failed", detail="Story directions did not provide 2-3 valid options with three cited items across two libraries.", pipe=pipe)
     tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
     return tasks.transition(project, task["id"], "needs_approval", detail=f"{capability.replace('_', ' ')} staged for review; no canonical production files changed.", pipe=pipe)
 
@@ -542,6 +572,8 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE):
     artifact = _artifact(directory, task)
     provenance = {"task": task_id, "knowledge_pack": task.get("knowledge_pack")}
     if capability == "develop_source":
+        if artifact.get("directions"):
+            raise tasks.CapabilityTaskError("pick or remix a story direction before saving the source brief")
         title = _require(str(artifact.get("title") or "").strip(), "title")
         brief = _require(str(artifact.get("source_brief") or "").strip(), "source brief")
         text = f"# {title}\n\n## Premise\n\n{artifact.get('premise', '').strip()}\n\n## Source brief\n\n{brief}\n\n## Creative constraints\n\n" + "\n".join(f"- {x}" for x in artifact.get("creative_constraints") or []) + "\n\n## Open questions\n\n" + "\n".join(f"- {x}" for x in artifact.get("open_questions") or []) + f"\n\n<!-- Studio task: {task_id} -->\n"
@@ -587,6 +619,33 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE):
         _write_yaml(directory, "shots.yaml", {"shots": shots, "provenance": provenance})
         _write_yaml(directory, "groups.yaml", {"groups": groups, "provenance": provenance})
     return tasks.transition(project, task_id, "completed", detail=f"Approved {capability.replace('_', ' ')} and wrote its canonical project artifacts.", pipe=pipe)
+
+
+def approve_source_direction(project, task_id, direction_id, remix_note="", pipe=tasks.PIPE):
+    directory = tasks.project_dir(project, pipe)
+    task = tasks.load_task(project, task_id, pipe)
+    if task.get("capability") != "develop_source" or task.get("status") != "needs_approval":
+        raise tasks.CapabilityTaskError("only staged story directions can be selected")
+    artifact = _artifact(directory, task)
+    direction = next((row for row in artifact.get("directions") or [] if str(row.get("id")) == str(direction_id)), None)
+    if not direction:
+        raise tasks.CapabilityTaskError("choose one of the staged story directions")
+    note = " ".join(str(remix_note or "").split())[:2000]
+    title = str(direction.get("title") or artifact.get("title") or "Source brief").strip()
+    brief = str(direction.get("source_brief") or "").strip()
+    if note:
+        brief += "\n\n## Grace's remix\n\n" + note
+    text = f"# {title}\n\n## Premise\n\n{str(direction.get('premise') or '').strip()}\n\n## Source brief\n\n{brief}\n\n## Creative constraints\n\n" + "\n".join(f"- {x}" for x in artifact.get("creative_constraints") or []) + "\n\n## Open questions\n\n" + "\n".join(f"- {x}" for x in artifact.get("open_questions") or []) + f"\n\n<!-- Studio task: {task_id} -->\n"
+    source_path = os.path.join(directory, "source", "source-brief.md")
+    os.makedirs(os.path.dirname(source_path), exist_ok=True)
+    with take_lock(source_path):
+        write_text(source_path, text, recover=True)
+    provenance = {"task": task_id, "selected_direction": direction.get("id"), "used": direction.get("used") or [],
+                  "invented": direction.get("invented") or [], "remix_note": note or None,
+                  "supplied": (task.get("inputs") or {}).get("library_candidates") or [],
+                  "knowledge_pack": task.get("knowledge_pack")}
+    _write_yaml(directory, "source/source-provenance.yaml", provenance)
+    return tasks.transition(project, task_id, "completed", detail=f"Direction {direction.get('id')} selected and saved with provenance.", pipe=pipe)
 
 
 def approve_group_prompt(project, task_id, pipe=tasks.PIPE):
