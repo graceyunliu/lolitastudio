@@ -828,17 +828,21 @@ function stageTab(){const ph=S.phase;
 
 // <slice1-pure> pure helpers, run in node by tests/test_slice1.py on the data Studio sends
 // Pipeline wording rewritten for Grace: no CLI flags, no `lgc.py ...` commands (the server rewrites too; this is the safety net)
-// Lesson codes (L029) stay in the rules popover, not in sentences on screen. Checked by bin/ux_check.js.
+// Lesson codes (L029) stay in the rules popover, not in sentences on screen; file names read as plain names.
+// Every L + three digits is treated as a lesson code (rules/lessons.yaml owns that namespace). Cases: tests/test_nocodes.py.
 function noCodes(t){t=String(t==null?"":t);
-  t=t.replace(/\[L\d{3}\]\([^)\n]*\)/g,"");                                       // [L029](kb/x.md): drop the link, not just the code
-  t=t.replace(/[ \t]*[(（\[][ \t]*(?:see[ \t]+)?L\d{3}\b[^)）\]\n]{0,40}[)）\]]/g,"");  // (L029), (L062 CHAIN), (see L029 note), (L029; L030), （L029）
-  t=t.replace(/[,;][ \t]*L\d{3}\b(?:[ \t]+[A-Z]{2,}\b)?/g,"");                       // (S01, L011) keeps S01
-  t=t.replace(/[ \t]*[(（][ \t]*L\d{0,3}…[ \t]*$/,"…");                               // a code cut off by …
-  t=t.replace(/(?<![\w:\/.])(?:[\w-]+\/)+([\w-]+)\.(?:md|ya?ml|jsonl?|txt|csv|png|jpe?g|webp|mp4|mov)\b/g,(m,b)=>"the "+b.replace(/[-_]/g," "));   // release/post-log.md: the post log; never inside a URL
-  t=t.replace(/\bL\d{3}(?:[ \t]*(?:,|and|AND|&)[ \t]*L\d{3})+\b/g,"these rules");             // per L011 AND L025
-  return t.replace(/\bL\d{3}(?:'s|’s)[ \t]/g,"the ")
-    .replace(/\bL\d{3}[ \t]+[A-Z]{2,}\b/g,"a rule")                                             // L062 CHAIN
-    .replace(/\b([Ss]ince|[Pp]er|[Ss]ee|[Uu]nder|[Bb]y|[Ff]rom|[Ii]n|[Aa]s)([ \t]+)L\d{3}\b/g,"$1$2a rule");}   // bare codes only after a citing word, so "Leica L100" stays
+  t=t.replace(/\[L\d{3}\]\([^)\n]*\)/g,"");                                              // [L029](kb/x.md): drop the link too
+  t=t.replace(/[ \t]*[(（\[][ \t]*(?:see[ \t]+)?L\d{3}\b[^)）\]\n]{0,40}[)）\]]/gi,"");    // (L029), (L062 CHAIN), (see L011 note), （L029）
+  t=t.replace(/[ \t]*[(（][ \t]*L\d{0,3}…[ \t]*$/,"…");                                  // a code cut off by …
+  t=t.replace(/\b(L\d{3})[ \t]+(?!AND\b)[A-Z]{2,}\b/g,"$1");                                      // L062 CHAIN: the tag goes with the code
+  t=t.replace(/\bL\d{3}(?:[ \t]*(?:,|and|AND|&)[ \t]*L\d{3}\b)+/g,"these rules");         // L011 AND L025
+  t=t.replace(/\bL\d{3}(?:'s|’s)[ \t]/g,"the ");                                         // L025's routing rule
+  t=t.replace(/\b(since|per|see|check|under|by|from|in|as|follow|following|break|breaks|breaking|apply|applies)([ \t]+)L\d{3}\b/gi,"$1$2a rule");
+  t=t.replace(/(^|[.!?][ \t]+|\n)L\d{3}\b/g,"$1A rule");                                  // L029 says ... at the start of a sentence
+  t=t.replace(/\bL\d{3}\b[ \t]?/g,"");                                                   // anywhere else the code just goes: "and L014 costume words"
+  t=t.replace(/(?<![\w:\/.])(?:[\w-]+\/)*([\w-]+)\.(?:md|ya?ml|jsonl?|txt|csv|png|jpe?g|webp|mp4|mov)\b/g,(m,b)=>"the "+b.replace(/[-_]/g," "));  // masters/swordswoman-face.png, shots.yaml; never inside a URL
+  return t.replace(/[,;][ \t]*([)）])/g,"$1").replace(/[(（][ \t]*[)）]/g,"").replace(/([(（])[ \t]+/g,"$1").replace(/[ \t]+([,.;:)）])/g,"$1")
+          .replace(/\n[ \t]+/g,"\n").replace(/[ \t]{2,}/g," ");}
 function plainMsg(t){t=String(t==null?"":t);
   t=noCodes(t);
   t=t.replace(/Use --again for another take\.?/g,"Press “It's a new take: allow it” for another take.");
