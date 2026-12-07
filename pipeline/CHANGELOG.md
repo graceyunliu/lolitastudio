@@ -5,6 +5,12 @@ The full history, one row per change with the reason and the backup folder, is i
 Every change to `bin/`, `rules/`, `templates/` goes here with the date and which chat made it.
 Rule: pipeline code is changed in the **pipeline chat**. A production chat may hot-fix a blocker, but must add an entry here and flag it to the pipeline chat.
 
+## 2026-12-06 AGE-388 Slice 4, shared learning lifecycle pilot (Codex, pipeline chat)
+- Added a ten-item lifecycle pilot spanning eight production lessons and two story-concept cards, with candidate/library/core/retired status, check-versus-judgment enforcement, ownership, review date and attributable use evidence.
+- Extended repository policy to validate lifecycle targets, lesson IDs, check references, evidence shape and the rule that mechanically enforced knowledge cannot consume core attention without a human-facing reason.
+- Extended Studio's existing second-approval learning flow to preview and apply promotions or demotions, increment approved/rejected-use evidence, record before/after evidence in the receipt, and refuse replay.
+- Added lifecycle fixtures and registered them in the fast and full check lanes.
+
 ## 2026-12-06 17:55 AGE-388 Slice 3, repository and KB policy (Codex, pipeline chat)
 - Added `tools/repository_policy.py` and the canonical `rules/repository-policy.yaml`; the repository check now enforces KB/capability links, concept-card metadata and IDs, core-pack budgets, and removal of alternate live source files.
 - Direct secret reads and write-mode file access are reported with examples but intentionally do not fail yet.

@@ -1,0 +1,92 @@
+version: 1
+
+# A use is approved only when Grace approves the resulting artifact and the
+# cited knowledge materially shaped it. A rejected use is a correction or
+# rejected artifact attributable to this item. Merely loading a pack counts as
+# neither. Transitions are proposals and require Studio's separate approval.
+evidence_policy:
+  approved_use: Grace approved an artifact whose provenance cites this item and whose result follows it.
+  rejected_use: Grace corrected or rejected an artifact because this item was wrong, stale, conflicting, or misapplied.
+  no_use: Loading, searching, or mentioning an item without an attributable production decision.
+
+records:
+  - id: lesson:L006
+    target: pipeline/rules/lessons.yaml
+    item: L006
+    status: library
+    enforced_by: {kind: check, ref: release.export_shape}
+    owners: [producer]
+    evidence: {projects: [yuxitan], approved_uses: 1, rejected_uses: 0}
+    reviewed_at: 2026-12-06
+  - id: lesson:L020
+    target: pipeline/rules/lessons.yaml
+    item: L020
+    status: library
+    enforced_by: {kind: check, ref: blocking.required_fields}
+    owners: [script_supervisor]
+    evidence: {projects: [jiuwanzi], approved_uses: 2, rejected_uses: 0}
+    reviewed_at: 2026-12-06
+  - id: lesson:L064
+    target: pipeline/rules/lessons.yaml
+    item: L064
+    status: library
+    enforced_by: {kind: check, ref: stills.frame_shape}
+    owners: [script_supervisor]
+    evidence: {projects: [jiuweihu2], approved_uses: 1, rejected_uses: 0}
+    reviewed_at: 2026-12-06
+  - id: lesson:L076
+    target: pipeline/rules/lessons.yaml
+    item: L076
+    status: core
+    enforced_by: {kind: judgment}
+    owners: [cinematographer, seedance_engineer]
+    evidence: {projects: [changfengyao, baojun], approved_uses: 2, rejected_uses: 0}
+    reviewed_at: 2026-12-06
+  - id: lesson:L078
+    target: pipeline/rules/lessons.yaml
+    item: L078
+    status: core
+    enforced_by: {kind: judgment}
+    owners: [seedance_engineer]
+    evidence: {projects: [changfengyao, baojun], approved_uses: 2, rejected_uses: 1}
+    reviewed_at: 2026-12-06
+  - id: lesson:L079
+    target: pipeline/rules/lessons.yaml
+    item: L079
+    status: core
+    enforced_by: {kind: judgment}
+    owners: [cinematographer, script_supervisor]
+    evidence: {projects: [changfengyao], approved_uses: 2, rejected_uses: 1}
+    reviewed_at: 2026-12-06
+  - id: lesson:L082
+    target: pipeline/rules/lessons.yaml
+    item: L082
+    status: library
+    enforced_by: {kind: check, ref: prompt.sources}
+    owners: [seedance_engineer]
+    evidence: {projects: [changfengyao, baojun], approved_uses: 3, rejected_uses: 3}
+    reviewed_at: 2026-12-06
+  - id: lesson:L083
+    target: pipeline/rules/lessons.yaml
+    item: L083
+    status: library
+    enforced_by: {kind: check, ref: edit_plan.sources}
+    owners: [editor]
+    evidence: {projects: [baojun], approved_uses: 1, rejected_uses: 1}
+    reviewed_at: 2026-12-06
+  - id: concept:oath
+    target: kb/story/concepts/oath.md
+    item: oath
+    status: library
+    enforced_by: {kind: judgment}
+    owners: [showrunner]
+    evidence: {projects: [], approved_uses: 0, rejected_uses: 0}
+    reviewed_at: 2026-12-06
+  - id: concept:promise-broken
+    target: kb/story/concepts/promise-broken.md
+    item: promise-broken
+    status: candidate
+    enforced_by: {kind: judgment}
+    owners: [showrunner]
+    evidence: {projects: [], approved_uses: 0, rejected_uses: 0}
+    reviewed_at: 2026-12-06

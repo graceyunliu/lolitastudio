@@ -6,6 +6,18 @@ knowledge:
   # pack-specific budgets possible.
   default_core_budget_bytes: 262144
 
+lifecycle:
+  registry: pipeline/rules/knowledge-lifecycle.yaml
+  pilot_count: 10
+  statuses: [candidate, library, core, retired]
+  enforcement_kinds: [check, judgment]
+  check_refs:
+    release.export_shape: pipeline/bin/lgc.py
+    blocking.required_fields: pipeline/bin/blocking.py
+    stills.frame_shape: pipeline/bin/knowledge_gate.py
+    prompt.sources: pipeline/bin/prompt_context.py
+    edit_plan.sources: pipeline/bin/autoedit.py
+
 concept_cards:
   directory: kb/story/concepts
   required_fields: [id, kind, origin]

@@ -139,6 +139,52 @@ def concept_cards(root: pathlib.Path, policy: dict) -> list[Finding]:
     return findings
 
 
+def knowledge_lifecycle(root: pathlib.Path, policy: dict) -> list[Finding]:
+    cfg = policy.get("lifecycle") or {}
+    relative = str(cfg.get("registry") or "pipeline/rules/knowledge-lifecycle.yaml")
+    path = root / relative
+    if not path.is_file():
+        return [Finding("lifecycle.registry_exists", relative, "knowledge lifecycle registry is missing", "restore the canonical lifecycle registry")]
+    data = _yaml(path)
+    records = data.get("records") or []
+    findings, seen = [], set()
+    expected = int(cfg.get("pilot_count") or 0)
+    statuses = set(cfg.get("statuses") or [])
+    kinds = set(cfg.get("enforcement_kinds") or [])
+    refs = cfg.get("check_refs") or {}
+    if expected and len(records) != expected:
+        findings.append(Finding("lifecycle.pilot_count", relative, f"pilot has {len(records)} records, expected {expected}", "review and restore the approved pilot inventory"))
+    lesson_ids = {str(row.get("id")) for row in (_yaml(root / "pipeline/rules/lessons.yaml").get("lessons") or [])} if (root / "pipeline/rules/lessons.yaml").is_file() else set()
+    for index, row in enumerate(records, 1):
+        record_id = str(row.get("id") or "")
+        label = f"{relative}#{record_id or index}"
+        if not record_id or record_id in seen:
+            findings.append(Finding("lifecycle.unique_id", label, "record id is missing or duplicated", "give every lifecycle record one stable id"))
+        seen.add(record_id)
+        target = str(row.get("target") or "")
+        item = str(row.get("item") or "")
+        if not target or not (root / target).is_file():
+            findings.append(Finding("lifecycle.target_exists", label, f"target does not exist: {target!r}", "point at an existing canonical lesson or KB file"))
+        if target == "pipeline/rules/lessons.yaml" and item not in lesson_ids:
+            findings.append(Finding("lifecycle.lesson_exists", label, f"lesson does not exist: {item!r}", "name an id in lessons.yaml"))
+        if row.get("status") not in statuses:
+            findings.append(Finding("lifecycle.status", label, f"unknown status: {row.get('status')!r}", "use one of the configured lifecycle statuses"))
+        enforcement = row.get("enforced_by") or {}
+        kind = enforcement.get("kind")
+        if kind not in kinds:
+            findings.append(Finding("lifecycle.enforcement_kind", label, f"unknown enforcement kind: {kind!r}", "classify the item as check or judgment"))
+        if kind == "check" and enforcement.get("ref") not in refs:
+            findings.append(Finding("lifecycle.check_ref", label, f"unknown check reference: {enforcement.get('ref')!r}", "name a check declared in repository-policy.yaml"))
+        if kind == "check" and row.get("status") == "core" and not str(row.get("human_facing_reason") or "").strip():
+            findings.append(Finding("lifecycle.checked_core", label, "a mechanically enforced rule occupies core without a human-facing reason", "move it to library or explain why people still need it in every task"))
+        evidence = row.get("evidence") or {}
+        if not isinstance(evidence.get("projects", []), list) or any(not isinstance(evidence.get(key, 0), int) or evidence.get(key, 0) < 0 for key in ("approved_uses", "rejected_uses")):
+            findings.append(Finding("lifecycle.evidence_shape", label, "evidence counts or projects have the wrong shape", "use a project list and non-negative integer use counts"))
+        if not row.get("owners") or not row.get("reviewed_at"):
+            findings.append(Finding("lifecycle.ownership", label, "owners or reviewed_at is missing", "name an accountable owner and review date"))
+    return findings
+
+
 def report_only_inventory(root: pathlib.Path, policy: dict) -> list[Finding]:
     findings = []
     roots = set()
@@ -178,7 +224,7 @@ def scan(root: pathlib.Path = ROOT) -> list[Finding]:
     if not policy_path.is_file():
         return [Finding("repository.policy_exists", "pipeline/rules/repository-policy.yaml", "central policy file is missing", "restore the canonical policy file")]
     policy = _yaml(policy_path)
-    return alternate_sources(root) + knowledge_links(root, policy) + concept_cards(root, policy) + report_only_inventory(root, policy)
+    return alternate_sources(root) + knowledge_links(root, policy) + concept_cards(root, policy) + knowledge_lifecycle(root, policy) + report_only_inventory(root, policy)
 
 
 def main(argv=None) -> int:

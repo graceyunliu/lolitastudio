@@ -71,9 +71,15 @@ FINISH_SCHEMAS = {
             "kb_updates": {"type": "array", "items": {"type": "object", "properties": {
                 "target": {"type": "string"}, "find": {"type": "string"}, "replace": {"type": "string"}, "evidence": {"type": "string"}},
                 "required": ["target", "find", "replace", "evidence"]}},
+            "lifecycle_transitions": {"type": "array", "items": {"type": "object", "properties": {
+                "id": {"type": "string"}, "from": {"type": "string"}, "to": {"type": "string"},
+                "evidence": {"type": "string"}, "project": {"type": "string"},
+                "approved_use_delta": {"type": "integer", "minimum": 0},
+                "rejected_use_delta": {"type": "integer", "minimum": 0}},
+                "required": ["id", "from", "to", "evidence", "approved_use_delta", "rejected_use_delta"]}},
             "do_not_promote": {"type": "array", "items": {"type": "string"}},
-        }, "required": ["observations", "proposed_lessons", "kb_updates", "do_not_promote"]},
-        "instruction": "Turn this project's production evidence and feedback into conservative learning proposals. Separate one-off observations from reusable lessons. Do not edit canonical KB or rules.",
+        }, "required": ["observations", "proposed_lessons", "kb_updates", "lifecycle_transitions", "do_not_promote"]},
+        "instruction": "Turn this project's production evidence and feedback into conservative learning proposals. Separate one-off observations from reusable lessons. Lifecycle changes must cite attributable approved or rejected use, and may promote or demote. Do not edit canonical KB or rules.",
     },
 }
 
@@ -472,15 +478,47 @@ def learning_promotion(project, task_id, apply=False, pipe=tasks.PIPE):
         if not replace or not str(change.get("evidence") or "").strip(): errors.append(f"change {i}: replacement and evidence are required"); continue
         texts[path] = text.replace(find, replace, 1)
         prepared.append({"target": target, "find": find, "replace": replace, "evidence": change["evidence"]})
+    transitions = []
+    lifecycle_path = os.path.join(root, "pipeline", "rules", "knowledge-lifecycle.yaml")
+    lifecycle = _load(lifecycle_path) if os.path.isfile(lifecycle_path) else {}
+    records = lifecycle.get("records") or []
+    by_id = {str(row.get("id")): row for row in records if isinstance(row, dict)}
+    allowed_statuses = {"candidate", "library", "core", "retired"}
+    for i, change in enumerate(artifact.get("lifecycle_transitions") or [], 1):
+        record_id = str(change.get("id") or ""); before = str(change.get("from") or ""); after = str(change.get("to") or "")
+        evidence = str(change.get("evidence") or "").strip(); approved = change.get("approved_use_delta", 0); rejected = change.get("rejected_use_delta", 0)
+        row = by_id.get(record_id)
+        if not row: errors.append(f"lifecycle {i}: unknown record id: {record_id}"); continue
+        if row.get("status") != before: errors.append(f"lifecycle {i}: {record_id} is {row.get('status')}, not {before}"); continue
+        if after not in allowed_statuses or after == before: errors.append(f"lifecycle {i}: transition must change to a valid status"); continue
+        if not evidence: errors.append(f"lifecycle {i}: attributable evidence is required"); continue
+        if not isinstance(approved, int) or isinstance(approved, bool) or approved < 0 or not isinstance(rejected, int) or isinstance(rejected, bool) or rejected < 0 or approved + rejected < 1:
+            errors.append(f"lifecycle {i}: at least one non-negative approved/rejected use increment is required"); continue
+        enforcement = row.get("enforced_by") or {}
+        if after == "core" and enforcement.get("kind") == "check" and not str(row.get("human_facing_reason") or "").strip():
+            errors.append(f"lifecycle {i}: checked rule {record_id} cannot enter core without a human-facing reason"); continue
+        ev = row.setdefault("evidence", {})
+        old_evidence = {"projects": list(ev.get("projects") or []), "approved_uses": int(ev.get("approved_uses") or 0), "rejected_uses": int(ev.get("rejected_uses") or 0)}
+        project_name = str(change.get("project") or "").strip()
+        projects = list(old_evidence["projects"])
+        if project_name and project_name not in projects: projects.append(project_name)
+        ev.update(projects=projects, approved_uses=old_evidence["approved_uses"] + approved, rejected_uses=old_evidence["rejected_uses"] + rejected)
+        row["status"] = after
+        transitions.append({"id": record_id, "from": before, "to": after, "evidence": evidence, "project": project_name or None,
+                            "approved_use_delta": approved, "rejected_use_delta": rejected,
+                            "before_evidence": old_evidence, "after_evidence": dict(ev)})
+    if transitions:
+        texts[lifecycle_path] = yaml.safe_dump(lifecycle, allow_unicode=True, sort_keys=False)
     receipt = os.path.join(directory, "learning", "promotions", f"{task_id}.yaml")
     if apply:
-        if errors or not prepared: raise tasks.CapabilityTaskError("promotion validation failed: " + "; ".join(errors or ["no changes"] ))
+        if errors or not (prepared or transitions): raise tasks.CapabilityTaskError("learning change validation failed: " + "; ".join(errors or ["no changes"] ))
         if os.path.exists(receipt): raise tasks.CapabilityTaskError("this proposal was already promoted")
         for path, text in texts.items():
             with take_lock(path): atomic_write(path, text, recover=True)
         os.makedirs(os.path.dirname(receipt), exist_ok=True)
-        atomic_write(receipt, yaml.safe_dump({"task": task_id, "changes": prepared}, allow_unicode=True, sort_keys=False), recover=True)
-    return {"ok": not errors and bool(prepared), "task": task_id, "changes": prepared, "errors": errors, "applied": bool(apply)}
+        atomic_write(receipt, yaml.safe_dump({"task": task_id, "changes": prepared, "lifecycle_transitions": transitions}, allow_unicode=True, sort_keys=False), recover=True)
+    return {"ok": not errors and bool(prepared or transitions), "task": task_id, "changes": prepared,
+            "lifecycle_transitions": transitions, "errors": errors, "applied": bool(apply)}
 
 
 def _artifact(directory, task):

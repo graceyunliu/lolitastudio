@@ -30,11 +30,18 @@ def fixture():
     root = pathlib.Path(tempfile.mkdtemp(prefix="repository-policy-"))
     write(root, "pipeline/rules/repository-policy.yaml", {
         "knowledge": {"default_core_budget_bytes": 100},
+        "lifecycle": {"registry": "pipeline/rules/knowledge-lifecycle.yaml", "pilot_count": 1,
+                      "statuses": ["candidate", "library", "core", "retired"],
+                      "enforcement_kinds": ["check", "judgment"], "check_refs": {"fixture.check": "pipeline/bin/example.py"}},
         "concept_cards": {"directory": "kb/story/concepts", "required_fields": ["id", "kind", "origin"], "kind": "story_concept"},
         "report_only": {"secret_access": {"roots": ["pipeline/bin"]}, "durable_writes": {"roots": ["pipeline/bin"]}},
     })
     write(root, "pipeline/rules/knowledge-packs.yaml", {"packs": {"base": {"required": ["kb/core.md"]}}})
     write(root, "pipeline/rules/capabilities.yaml", {"capabilities": {"make": {"knowledge_pack": "base"}}})
+    write(root, "pipeline/rules/lessons.yaml", {"lessons": [{"id": "L001", "rule": "Fixture"}]})
+    write(root, "pipeline/rules/knowledge-lifecycle.yaml", {"records": [{"id": "lesson:L001", "target": "pipeline/rules/lessons.yaml", "item": "L001",
+        "status": "library", "enforced_by": {"kind": "check", "ref": "fixture.check"}, "owners": ["tester"],
+        "evidence": {"projects": [], "approved_uses": 0, "rejected_uses": 0}, "reviewed_at": "2026-12-06"}]})
     write(root, "kb/core.md", "core")
     write(root, "kb/story/concepts/oath.md", "---\nid: oath\nkind: story_concept\norigin: [myth]\n---\n# Oath\n")
     return root
@@ -67,6 +74,14 @@ def main():
         found = codes(root)
         assert "concept.unique_id" in found and "concept.filename_id" in found
         os.unlink(root / "kb/story/concepts/second.md")
+
+        lifecycle = yaml.safe_load((root / "pipeline/rules/knowledge-lifecycle.yaml").read_text())
+        lifecycle["records"][0]["status"] = "core"
+        write(root, "pipeline/rules/knowledge-lifecycle.yaml", lifecycle)
+        assert "lifecycle.checked_core" in codes(root)
+        lifecycle["records"][0]["human_facing_reason"] = "A person still chooses the final framing."
+        write(root, "pipeline/rules/knowledge-lifecycle.yaml", lifecycle)
+        assert "lifecycle.checked_core" not in codes(root)
 
         write(root, "pipeline/bin/example.py", "import os\nvalue = os.getenv('TOKEN')\nopen('x', 'w').write('x')\n")
         reports = [row for row in policy.scan(root) if not row.blocking]
