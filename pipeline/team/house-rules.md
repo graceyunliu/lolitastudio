@@ -44,3 +44,4 @@ For every seat or chat that changes Studio (code, rules, templates, team files o
 - `tests/test_history.py` fails when CHANGELOG.md has an entry newer than the newest HISTORY.md row.
 - Untested moves are welcome. Label them untested and say what to watch for in the first take. Never use untested as a reason not to try. Nobody argues against a move only because it is untested; name the risk and what to check instead. (Grace, Nov 28)
 - In production rooms the Creative director, Cinematographer and Production designer read the kb before craft advice and name the file; other seats leave the kb to them (Grace, Nov 28).
+- Never cite lesson codes (L029), ticket numbers or file paths to Grace. Say the rule in plain words. (Grace, Dec 6: Studio reads as walls of internal text.)

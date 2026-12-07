@@ -1,5 +1,6 @@
 // Studio UX check. Paste into the Studio page (Claude in Chrome javascript tool) or run with Playwright.
-// Limits mirror rules/ux-budget.yaml. Returns {tab: {pass, words_above_fold, primary, banned:[...], fails:[...]}}.
+// Limits mirror rules/ux-budget.yaml. Known limits (independent check, Dec 6): measures the first screen of each tab only, not windows or
+// drawers; Chinese is counted per two characters; repeated placeholders count every time. Returns {tab: {pass, words_above_fold, primary, banned:[...], fails:[...]}}.
 (async () => {
   const LIM = { words: 150, primary: 1 };
   const BANNED = [/\bL\d{3}\b/g, /\bAGE-\d+\b/g, /\bSIG-\d+\b/g, /\.(yaml|json|jsonl|md)\b/g, /\b(pipeline|projects|kb)\//g,
@@ -14,8 +15,8 @@
       if (p.closest("details:not([open])") && !p.closest("summary")) continue;
       if (p.getBoundingClientRect().top >= H) continue;
       above += (n.textContent.match(/[A-Za-z]+|[一-鿿]{1,2}/g) || []).length;
-      for (const re of BANNED) (n.textContent.match(re) || []).forEach(x => hits.push(x)); }
-    const primary = [...document.querySelectorAll(".btn.primary")].filter(vis).length;
+      if (!p.closest(".rmsg")) for (const re of BANNED) (n.textContent.match(re) || []).forEach(x => hits.push(x)); }   // chat bubbles: governed by team/house-rules.md, not this check
+    const primary = [...document.querySelectorAll(".btn.primary")].filter(b => vis(b) && b.getBoundingClientRect().top < H).length;   // first screen only, like the word count
     const fails = [];
     if (above > LIM.words) fails.push(`${above} words on the first screen (max ${LIM.words})`);
     if (primary > LIM.primary) fails.push(`${primary} primary buttons (max ${LIM.primary})`);

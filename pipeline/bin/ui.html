@@ -828,8 +828,13 @@ function stageTab(){const ph=S.phase;
 
 // <slice1-pure> pure helpers, run in node by tests/test_slice1.py on the data Studio sends
 // Pipeline wording rewritten for Grace: no CLI flags, no `lgc.py ...` commands (the server rewrites too; this is the safety net)
+// Lesson codes (L029) stay in the rules popover, not in sentences on screen. Checked by bin/ux_check.js.
+function noCodes(t){t=String(t==null?"":t);
+  t=t.replace(/\s*[(（\[]\s*(?:see\s+)?L\d{3}\b[^)）\]\n]{0,40}[)）\]]/gi,"");   // (L029), (L062 CHAIN), (see L029), (L029; L030), （L029）
+  t=t.replace(/\s*[(（]\s*L\d{0,3}…\s*$/,"…");                                    // a code cut off by …
+  return t.replace(/\bL\d{3}(?:'s|’s)\s/g,"the ").replace(/\bL\d{3}\b/g,"a rule");}
 function plainMsg(t){t=String(t==null?"":t);
-  t=t.replace(/\s*\((?:L\d{3}(?:,\s*)?)+\)/g,"").replace(/\s*\[(?:L\d{3}(?:,\s*)?)+\]/g,"");   // lesson codes stay in the rules popover, not in sentences
+  t=noCodes(t);
   t=t.replace(/Use --again for another take\.?/g,"Press “It's a new take: allow it” for another take.");
   t=t.replace(/[,;]?\s*(?:or|then)\s+(?:run\s+|paste\s+)?`(?:python3 )?(?:bin\/)?lgc\.py[^`]*`(?:\s+into a Claude chat)?/g,"");
   t=t.replace(/\s*\(\s*`(?:python3 )?(?:bin\/)?lgc\.py[^`]*`\s*\)/g,"");
@@ -1165,8 +1170,8 @@ async function renderDrawer(id,keepScroll){
   if(s.flags.length) parts.push(`⚑ ${s.flags.length} blocking flag${s.flags.length>1?"s":""}`);
   const blockingBody=`${sheetFor(s)?`<div style="margin:2px 0 10px"><button class="btn small primary" id="dsheet">Open scene sheet</button> <span class="meta">at ${esc(s.id)}: its camera, cone and marks</span></div>`:""}
       ${D.layout?`<div class="layout">${esc(D.layout)}</div>`:`<p class="empty">${D.has_blocking?"No layout line yet.":"No blocking for this shot (no people, or scene/camera not set)."}</p>`}
-      ${s.flags.length?`<ul class="flaglist">${s.flags.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}
-      ${(s.hints||[]).length?`<div class="hintbox"><b>Craft hints</b> <span class="meta">(keyword guesses from the shot list and prompt; ignore any that are deliberate)</span><ul>${s.hints.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></div>`:""}
+      ${s.flags.length?`<ul class="flaglist">${s.flags.map(f=>`<li>${esc(noCodes(f))}</li>`).join("")}</ul>`:""}
+      ${(s.hints||[]).length?`<div class="hintbox"><b>Craft hints</b> <span class="meta">(keyword guesses from the shot list and prompt; ignore any that are deliberate)</span><ul>${s.hints.map(h=>`<li>${esc(noCodes(h))}</li>`).join("")}</ul></div>`:""}
       ${D.map||D.view||D.has_blocking?`<details class="techview" style="margin-top:10px"><summary class="meta" style="cursor:pointer">Technical view</summary>
         ${D.map||D.view?`<div class="maps">${D.map?`<img src="${F(D.map)}" data-z="${F(D.map)}" title="top-down map">`:""}${D.view?`<img src="${F(D.view)}" data-z="${F(D.view)}" title="camera view">`:""}</div>`:""}
         ${D.has_blocking?`<div style="margin-top:10px"><button class="btn small" id="dmaps">Redraw maps</button></div>`:""}</details>`:""}`;
@@ -1262,7 +1267,7 @@ function closeDrawer(){openShot=null;$("#drawer").classList.remove("on");documen
   if(!$("#tab-room").hidden) showRoomContext()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#pop").classList.contains("on")){closePop();return}$("#zoom").classList.remove("on");closeDrawer()}});
 
-function md(src){
+function md(src){src=noCodes(src);
   const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*(.+?)\*/g,"<i>$1</i>");
   const L=src.split("\n");let h="",i=0;
   while(i<L.length){const l=L[i];
@@ -2221,7 +2226,7 @@ function openQs(){
   const box=$("#mbox"); box.classList.remove("home"); box.classList.add("wide"); $("#modal").classList.add("on");
   const OQ=S.open_questions||[], D=S.decisions||[], AQ=S.answered||[], QB=S.questions||[];
   box.innerHTML=`<h3>Open questions <span class="meta">${OQ.length}</span></h3><p class="meta">Type an answer and press Enter. Answers go into everything Claude writes next (requests and the bible). For a task, like fixing a reference, just write “done”.</p>
-    ${OQ.length?OQ.map((q,i)=>{const bl=((QB[i]||{}).blocks||[]);return `<div class="qrow"><p>${esc(q)}</p>${bl.length?`<p class="meta">Holds back: ${esc(bl.join(", "))}</p>`:""}<input data-qa="${i}" placeholder="Your answer"></div>`}).join(""):`<p class="meta" style="margin:12px 0">None open.</p>`}
+    ${OQ.length?OQ.map((q,i)=>{const bl=((QB[i]||{}).blocks||[]);return `<div class="qrow"><p>${esc(noCodes(q))}</p>${bl.length?`<p class="meta">Holds back: ${esc(bl.join(", "))}</p>`:""}<input data-qa="${i}" placeholder="Your answer"></div>`}).join(""):`<p class="meta" style="margin:12px 0">None open.</p>`}
     ${AQ.length?`<h3 style="margin-top:16px">Answered <span class="meta">${AQ.length}</span></h3>${AQ.map(x=>`<div class="qans">${x.a?`<b>${esc(x.a)}</b> · `:""}${esc(x.q)}${x.date?` <span class="meta">(${esc(x.date)})</span>`:""}</div>`).join("")}`:""}
     ${D.length>AQ.length?`<details style="margin-top:12px"><summary class="meta" style="cursor:pointer">Other decisions (${D.length-AQ.length})</summary>${D.slice(0,D.length-AQ.length).map(x=>`<div class="qdone"><b>${esc(x.a)}</b> · ${esc(x.q)}</div>`).join("")}</details>`:""}
     <div class="acts"><button class="btn" id="qclose">Close</button></div>`;
@@ -3440,7 +3445,7 @@ const PCUT=new Set(["trim_cut","remove_cut_effect"]);
 const RLEAD={creative:"var(--accent-soft)",production:"var(--ok-soft)",growth:"var(--warn-soft)"};
 const rSeat=id=>RM.roster[id]||{name:id,avatar:"•"};
 const rtime=ts=>String(ts||"").slice(11,16);
-function rtxt(t){let h=esc(t);
+function rtxt(t){let h=esc(noCodes(t));
   h=h.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g,(m,a,u)=>`<a href="${u}" target="_blank" rel="noopener">${a}</a>`);
   h=h.replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*\w])\*([^*\n]+)\*/g,"$1<i>$2</i>");
   return h.replace(/\n/g,"<br>")}
