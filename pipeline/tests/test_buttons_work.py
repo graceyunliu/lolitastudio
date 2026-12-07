@@ -58,6 +58,11 @@ def run(base):
             ctx = br.new_context(viewport={"width": 1512, "height": 793})
             pg = ctx.new_page()
             ctx.on("page", lambda pg_: pg_.close() if pg_ is not pg else None)   # a button that opens a new tab counts as doing something
+            asked = []
+            def on_dialog(d):   # a confirm ("Remove luna?") counts as doing something; always cancel, so nothing is deleted
+                asked.append(d.message)
+                d.dismiss()
+            pg.on("dialog", on_dialog)
             url = f"http://127.0.0.1:{port}/?project=jiuweihu4"
             for tab in ["room", "story", "refs", "scenes", "shots", "beats", "cut", "bridge", "jobs"]:
                 pg.goto(url + "&tab=" + tab, wait_until="domcontentloaded")
@@ -74,6 +79,7 @@ def run(base):
                     pg.wait_for_timeout(900)   # background polling also changes the page: measure it first
                     idle = pg.evaluate("({mut: window.__probe.mut, req: window.__probe.req})")
                     pg.evaluate("window.__probe.mut = 0; window.__probe.req = 0; window.__probe.err = []")
+                    asked_before = len(asked)
                     before = pg.evaluate("({url: location.href, y: scrollY, modal: !!document.querySelector('#modal.on'), toast: (document.querySelector('#toast')||{}).textContent})")
                     try:
                         pg.click(f'[data-qa="{b["id"]}"]', timeout=3000)
@@ -87,6 +93,8 @@ def run(base):
                     if after["probe"]["err"]:
                         broken.append(f"{tab}: '{b['label']}' threw {after['probe']['err'][0][:120]}")
                         pg.screenshot(path=shot); clicked.append((tab, b["label"], "error: " + after["probe"]["err"][0][:80], os.path.basename(shot)))
+                    elif len(asked) > asked_before:
+                        clicked.append((tab, b["label"], "asked to confirm (cancelled by the test)"))
                     elif (after["url"] == before["url"] and abs(after["y"] - before["y"]) < 2 and after["modal"] == before["modal"]
                           and after["toast"] == before["toast"] and after["probe"]["mut"] <= idle["mut"] * 1.5 + 3 and after["probe"]["req"] <= idle["req"]):
                         dead.append(f"{tab}: '{b['label']}' does nothing")

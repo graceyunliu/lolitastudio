@@ -1612,7 +1612,7 @@ async function fetchPrompt(){
 $("#bkey").onchange=e=>{bridgeKey=e.target.value;$("#bkeylab").textContent=bridgeKey;fetchPrompt()};
 $("#bcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#btext").value);toast("Prompt copied")}catch(e){$("#btext").select();document.execCommand("copy");toast("Prompt copied")}};
 $("#bopen").onclick=async()=>{const r=await api("/api/chatgpt",{});if(!r.ok)toast("Couldn't open the ChatGPT app: "+r.msg)};
-$("#binbox").onclick=()=>api("/api/reveal",{path:S.inbox_dir});
+$("#binbox").onclick=async()=>{const r=await api("/api/reveal",{path:S.inbox_dir});toast(r&&r.ok===false?(r.msg||"Could not open the inbox."):"Opened the inbox in Finder")};
 $("#bjob").onclick=()=>jobDialog();
 function renderJobHint(){const P=jobPlan(S),n=P.starts.length,f=P.fixes.length,e=P.ends.filter(x=>x.on).length;
   $("#bjob").disabled=!(n||f||e);   // nothing to make: not the main action (AGE-405 check)
@@ -3149,6 +3149,9 @@ function renderEdited(){
       if(!ready){
         const c=$("#aecard");
         if(c){c.closest("details").open=true;c.scrollIntoView({behavior:"smooth",block:"start"})}
+        else{const d=[...document.querySelectorAll("#tab-cut details")].find(x=>/Plan settings/.test(x.querySelector("summary")?.textContent||""));
+          if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}
+          toast("The edit plan needs a song or a direction first: set them in Plan settings.")}
         return;
       }
       const r=await api("/api/compile",{sound:$("#cutsound").checked,edited:true});
@@ -3788,7 +3791,7 @@ function roomMenu(btn,id){
       box.innerHTML=`<h3>What ${esc(rSeat(m.speaker).name)} saw</h3><p class="meta">${esc(r.path||"")}. The house rules (team/house-rules.md) came first, as the system prompt.</p><pre class="log" style="max-height:62vh">${esc(r.ok?r.text:r.msg)}</pre><div class="acts"><button class="btn" id="rctxc">Close</button></div>`;
       $("#rctxc").onclick=closeModal}});
 }
-function renderRoomAtts(){$("#rpend").innerHTML=RM.atts.map((a,i)=>`<div>${/^image\//.test(a.type||"")?`<img src="${T(a.abs,160)}">`:`📎 ${esc(a.name)}`}<button data-rx="${i}" title="Remove">×</button></div>`).join("");
+function renderRoomAtts(){setTimeout(()=>typeof rsendState==="function"&&rsendState(),0);$("#rpend").innerHTML=RM.atts.map((a,i)=>`<div>${/^image\//.test(a.type||"")?`<img src="${T(a.abs,160)}">`:`📎 ${esc(a.name)}`}<button data-rx="${i}" title="Remove">×</button></div>`).join("");
   $$("#rpend [data-rx]").forEach(b=>b.onclick=()=>{RM.atts.splice(+b.dataset.rx,1);renderRoomAtts()})}
 async function roomAttach(files){
   for(const f of files){
@@ -3805,13 +3808,16 @@ async function roomSend(){
   let r; try{r=await api("/api/room/send",{room:S.id,text:t,attachments:RM.atts.map(a=>a.path),context})}catch(e){r={ok:false,msg:"Studio did not answer."}}
   $("#rsend").disabled=false;
   if(!r.ok){toast(r.msg);return}
-  $("#rtext").value=""; RM.atts=[]; renderRoomAtts();
+  $("#rtext").value=""; RM.atts=[]; renderRoomAtts(); rsendState();
   if(r.queued) toast("Sent. It starts when the current turn ends.");
   RM.running=true; roomPoll(true);
 }
 $("#rsend").onclick=roomSend;
 $("#rstop").onclick=async()=>{const r=await api("/api/room/stop",{room:S.id});if(!r.ok)toast(r.msg);roomPoll(true)};
 $("#rtext").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();roomSend()}});
+// Send stays off until there is something to send (Dec 7 button check: an empty Send did nothing)
+function rsendState(){const b=$("#rsend");if(b&&!b.textContent.includes("…"))b.disabled=!$("#rtext").value.trim()&&!(RM.atts||[]).length}
+$("#rtext").addEventListener("input",rsendState);setTimeout(rsendState,0);
 $("#rtext").addEventListener("paste",e=>{const fs=[...((e.clipboardData&&e.clipboardData.files)||[])];if(fs.length){e.preventDefault();roomAttach(fs)}});
 $("#rfile").onchange=e=>{roomAttach([...e.target.files]);e.target.value=""};
 ["dragenter","dragover"].forEach(ev=>$("#tab-room").addEventListener(ev,e=>{e.preventDefault();$("#tab-room").classList.add("drag")}));

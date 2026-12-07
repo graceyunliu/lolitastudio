@@ -275,7 +275,7 @@ GEOM = """() => {
   const kids = [...hrow.children].filter(vis).map(R);
   return {W: innerWidth, H: innerHeight, header: R(document.querySelector('#hdr')), hrow: R(hrow), kids,
     main: R(document.querySelector('main')), mainMR: getComputedStyle(document.querySelector('main')).marginRight,
-    gates: [...document.querySelectorAll('#gates .gate')].map(R), card: R(document.querySelector('.card')),
+    gates: [...document.querySelectorAll('#gates .gate, #gates .gate-summary')].map(R),   // Dec 7: the dots became one stage summary button card: R(document.querySelector('.card')),
     drawer: R(document.querySelector('#drawer')), drawerOn: document.querySelector('#drawer').classList.contains('on')};
 }"""
 
@@ -311,9 +311,10 @@ def browser_parts(port):
                 pg.wait_for_timeout(300)
                 g0 = pg.evaluate(GEOM)
                 hr = g0["hrow"]
-                check(f"{tag}: header is one status row plus tabs (header {g0['header']['h']:.0f}px)",
-                      g0["header"]["h"] <= 112 and hr["h"] <= 66 and all(k["y"] >= hr["y"] - 1 and k["b"] <= hr["b"] + 1 for k in g0["kids"]), (g0["header"], hr, g0["kids"]))
-                check(f"{tag}: stage dots all on screen", g0["gates"] and all(x["x"] >= 0 and x["r"] <= w for x in g0["gates"]), g0["gates"][:2])
+                # Dec 7: the header now also carries the NEXT line under the tabs (about 40 px), so the budget is 160
+                check(f"{tag}: header is one status row plus tabs and the NEXT line (header {g0['header']['h']:.0f}px)",
+                      g0["header"]["h"] <= 160 and hr["h"] <= 66 and all(k["y"] >= hr["y"] - 1 and k["b"] <= hr["b"] + 1 for k in g0["kids"]), (g0["header"], hr, g0["kids"]))
+                check(f"{tag}: stage summary on screen", g0["gates"] and all(x["x"] >= 0 and x["r"] <= w for x in g0["gates"]), g0["gates"][:2])
                 # open the drawer on a shot with a stills-check verdict when there is one
                 sid = pg.evaluate("(S.shots.find(s=>s.check&&s.check.verdict!=='KEEP')||S.shots.find(s=>s.keeper_still)||S.shots[0]).id")
                 pg.click(f'.card[data-id="{sid}"]')
@@ -338,7 +339,7 @@ def browser_parts(port):
                 # 2026-11-28: one next-step line on top, and only the buttons that fit that step (tests/test_drawer_steps.py)
                 check(f"{tag}: drawer first screen shows the next step, the frame in use, the step's buttons and the summary line",
                       fs["inuse"] and fs["step"] and fs["steptext"] and fs["clip"] and fs["gpt"] and fs["sum"], fs)
-                check(f"{tag}: drawer sections in order, all closed by default", fs["secs"] == ["spec", "blocking", "vprompt", "versions", "clips", "note", "history"] and fs["open"] == 0, fs)
+                check(f"{tag}: drawer sections in order, all closed by default", fs["secs"] == ["clips", "spec", "blocking", "vprompt", "versions", "note", "history"] and fs["open"] == 0, fs)   # Nov 30: Clips first, the thing Grace reviews most
                 if fs.get("check"):
                     check(f"{tag}: drawer shows the stills-check verdict", fs["check"]["verdict"] in fs["verdict"], fs)
                 pg.keyboard.press("Escape")
@@ -361,14 +362,17 @@ def browser_parts(port):
                     k = pg.evaluate("document.querySelectorAll('#pop .nl .ln').length")
                     check(f"{tag}: NEXT shows its first line and '+{n - 1} more' opens all {n}", k == n and pg.evaluate("document.querySelector('#nextMore').innerText") == f"+{n - 1} more", (k, n))
                     pg.keyboard.press("Escape")
-                # Cut: player, Play all and Save always in view
+                # Cut (Dec 7): the edited film is the workspace and starts in view; the clips-in-order player and its export
+                # controls moved into "Clips in order and export controls" (Nov 30, edited cut first), and open together there
                 pg.evaluate("tab('cut')")
                 pg.wait_for_timeout(700)
-                c = pg.evaluate("""() => { const R = s => { const r = document.querySelector(s).getBoundingClientRect(); return {t: r.top, b: r.bottom, h: r.height, w: r.width}; };
-                     return {v: R('#cutv'), play: R('#cutplay'), save: R('#cutrender'), H: innerHeight, hdr: document.querySelector('#hdr').getBoundingClientRect().bottom}; }""")
-                inview = lambda r: r["w"] > 0 and r["t"] >= c["hdr"] - 1 and r["b"] <= c["H"] + 1
-                check(f"{tag}: Cut player, 'Play all' and 'Save as one mp4' all in view (video {c['v']['h']:.0f}px tall)",
-                      inview(c["v"]) and inview(c["play"]) and inview(c["save"]) and c["v"]["h"] >= 200, c)
+                c = pg.evaluate("""() => { const R = e => { if (!e) return {t: 0, b: 0, h: 0, w: 0}; const r = e.getBoundingClientRect(); return {t: r.top, b: r.bottom, h: r.height, w: r.width}; };
+                     const ed = [...document.querySelectorAll('#edworkspace, #edempty')].find(e => e.offsetParent);
+                     const det = document.querySelector('#cutv') && document.querySelector('#cutv').closest('details');
+                     return {ed: R(ed), H: innerHeight, hdr: document.querySelector('#hdr').getBoundingClientRect().bottom,
+                             clipsInSection: !!det, save: !!document.querySelector('#cutrender'), play: !!document.querySelector('#cutplay')}; }""")
+                check(f"{tag}: Cut opens on the edited film (or its empty state) in view, clips and export one click away",
+                      c["ed"]["w"] > 0 and c["ed"]["t"] >= c["hdr"] - 1 and c["ed"]["t"] < c["H"] and c["clipsInSection"] and c["save"] and c["play"], c)
                 txt = pg.evaluate("document.body.innerText")
                 check(f"{tag}: no CLI wording on screen", "--again" not in txt and "lgc.py" not in txt)
         # wide screen: content capped at 1680 px, grid adds columns
