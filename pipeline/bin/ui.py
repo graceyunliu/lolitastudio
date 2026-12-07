@@ -3662,6 +3662,8 @@ def decide_shot(pid, b):
         return {"ok": False, "msg": "Write the decision in a sentence."}
     if not set_shot_field(pid, sid, "decision", text, after="notes"):
         return {"ok": False, "msg": f"No shot {sid}."}
+    # stills older than this are remade, not rechecked (lgc._before_decision; Dec 7 S09)
+    set_shot_field(pid, sid, "decision_at", datetime.datetime.now().isoformat(timespec="seconds"), after="decision")
     d = os.path.join(lgc.PROJ, pid)
     st = A.load_state(d)
     if sid in (st.get("shots") or {}):

@@ -23,4 +23,7 @@ check("decision after a two-line note", ui.set_shot_field("fx", "S09", "decision
 s = yaml.safe_load(open(f))["shots"]
 check("the file still reads and keeps both fields", s[0]["decision"] == "her face visible" and s[0]["notes"].endswith("second line"), s[0])
 check("after a list field", ui.set_shot_field("fx", "S10", "decision", "x", after="locks") and yaml.safe_load(open(f))["shots"][1]["decision"] == "x")
+old = os.path.join(root, "old.png"); open(old, "w").write("x"); os.utime(old, (1e9, 1e9))
+check("stills older than a saved decision are remade", lgc._before_decision({"decision_at": "2026-12-07T13:40:00"}, [old]))
+check("no decision time, no remake", not lgc._before_decision({"decision": "x"}, [old]))
 print(f"{sum(R)} passed, {len(R) - sum(R)} failed"); sys.exit(0 if all(R) else 1)

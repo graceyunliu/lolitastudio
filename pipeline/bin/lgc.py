@@ -1126,8 +1126,8 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
                 pk = next((x for x in shots if x.get("id") == chain), {})
                 if pk.get("keeper_clip"):
                     chain_ready.append(sid)
-            elif not t2v and not approved and starts and _before_refs(p, d, s, starts):
-                make_start.append(sid)                 # every still predates the people's approved references: remake
+            elif not t2v and not approved and starts and (_before_refs(p, d, s, starts) or _before_decision(s, starts)):
+                make_start.append(sid)                 # every still predates the people's approved references or the decision: remake
             elif not t2v and not approved:
                 v = V.get(sid)
                 newer = [f for f in starts if v and newer_than_check(v, f)]
@@ -2117,6 +2117,17 @@ def _before_refs(p, d, s, files):
             if os.path.exists(f):
                 ts.append(os.path.getmtime(f))
     return bool(ts) and all(os.path.getmtime(f) < max(ts) for f in files if os.path.exists(f))
+
+
+def _before_decision(s, files):
+    """True when the shot has a decision saved in Studio (decision_at) and every still is older than it: they were made
+    for a shot that has since been changed, so the next step is a remake, not a check (Dec 7, 罗真与杨也 S09)."""
+    at = s.get("decision_at")
+    try:
+        t = datetime.datetime.fromisoformat(str(at)).timestamp() if at else None
+    except ValueError:
+        t = None
+    return bool(t) and all(os.path.getmtime(f) < t for f in files if os.path.exists(f))
 
 
 def after_refs(p, d, s, files):
