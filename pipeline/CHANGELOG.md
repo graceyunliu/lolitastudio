@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 05:33 (produce, plan step)
+
+Beat anchors that are descriptions fall back to the first shot, so NEXT no longer goes blank after a plan is approved; the plan step must give a shot id. Story card shows who is redoing a step.
+
 ## 2026-12-07 05:02 (preproduction, plan gate)
 
 Empty shots pass the plan gate with `emotion: {}`. The shot plan step asks for emotion, blocking and blocking maps, checks its plan against the gate before Grace sees it, loads the dialogue rules for dialogue projects, and archives what it replaces. Approved preproduction steps have a Redo button. Test: tests/test_plan_check.py.

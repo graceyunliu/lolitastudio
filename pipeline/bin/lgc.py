@@ -1066,7 +1066,7 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
             for sid in g.get("shots") or []:
                 in_group[sid] = g["id"]
             if g.get("start") != "chain":
-                anchors[g.get("anchor") or ((g.get("shots") or [None])[0])] = g["id"]
+                anchors[anchor_id(g)] = g["id"]
         fix, make_start, make_end, review_, clips_make, clips_review, gen = [], [], [], [], [], [], []
         end_src = {}                               # chained shot -> the shot whose end still its end still is made from
         need_check, chain_ready, rej = [], [], rejected_names(d)   # stills no stills check covers yet (Claude first); chained starts whose clip is kept
@@ -1079,7 +1079,7 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
                 continue
             if _shot_files([p.get("_clips")], g["id"], VIDX):
                 beats_review.append(g["id"])
-            elif g.get("start") == "chain" or (g.get("anchor") in P["approved"]) or t2v:
+            elif g.get("start") == "chain" or (anchor_id(g) in P["approved"]) or t2v:
                 lack = [i for i in (g.get("shots") or []) if i in by_id and not has_motion_prompt(by_id[i])]
                 if lack and not str(g.get("prompt") or "").strip():
                     need_prompt += lack
@@ -1660,13 +1660,21 @@ def _review(d):
     return (yload(f) or {}) if os.path.exists(f) else {}
 
 
+def anchor_id(g):
+    """The shot whose start still opens a beat's take: `anchor` when it names one of the beat's shots, else its first shot.
+    (Dec 7, 罗真与杨也: the plan step wrote anchors as descriptions, every shot looked 'made inside a beat' and NEXT went blank.)"""
+    shots_ = [str(x) for x in (g.get("shots") or [])]
+    a = g.get("anchor")
+    return str(a) if a is not None and str(a) in shots_ else (shots_[0] if shots_ else None)
+
+
 def group_info(d, p, shots, g, groups=None):
     """Everything about one beat: its shots, time span, anchor frame, presence check and the assembled prompt."""
     by = {s["id"]: s for s in shots}
     gs = [by[i] for i in g.get("shots") or [] if i in by]
     times = [s["time"] for s in gs if isinstance(s.get("time"), list) and len(s["time"]) == 2]
     t0, t1 = (min(t[0] for t in times), max(t[1] for t in times)) if times else (0.0, 0.0)
-    anchor = by.get(g.get("anchor") or (gs[0]["id"] if gs else ""), {})
+    anchor = by.get(anchor_id(g) or "", {})
     rv = (_review(d).get(p.get("_version") or "_") or {}).get(g["id"]) or {}
     # start frame: the anchor shot's approved start frame, or (chain) the last frame of the previous beat's kept take.
     # One source of truth (docs/SPEC-beats-page-2026-11-23.md, a): the shot's approved still wins; the beat's own

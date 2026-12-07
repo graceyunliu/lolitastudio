@@ -77,6 +77,12 @@ def main():
     for word in ("emotion", "camera_setup", "blocking", "blocking_maps"):
         assert word in runner.PLAN_INSTRUCTION
 
+    # a description in `anchor` falls back to the group's first shot, and the plan check sends it back
+    assert lgc.anchor_id({"shots": ["S05", "S06"], "anchor": "the front door"}) == "S05"
+    assert lgc.anchor_id({"shots": ["S05", "S06"], "anchor": "S06"}) == "S06"
+    problems = runner.plan_problems(root, {"shots": [EMPTY], "groups": [{"id": "G1", "shots": ["S01"], "anchor": "the hall"}], "blocking_maps": [MAP]})
+    assert any("anchor must be one of its shot ids" in p for p in problems), problems
+
     # approved steps can be redone from the Story tab
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
     assert "data-capredo" in ui and "Studio's plan check" in ui

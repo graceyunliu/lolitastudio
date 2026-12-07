@@ -107,7 +107,9 @@ Keep every camera on one side of the line within a scene. First appearance of a 
 or closer (within about 6 m of camera). Put each person inside the frame of their camera setup, on the third the
 composition names. Use the project's aspect ratio for framing.
 
-Every group needs id, title, shots, and anchor."""
+Every group needs id, title, shots, and anchor: the id of the group's shot whose start still opens the take (one of
+its shots; everyone who appears in the group must be in that shot). Put any description of what anchors the group in
+reason_for_group, not in anchor."""
 
 
 PREPRODUCTION = {
@@ -199,6 +201,9 @@ def plan_problems(directory, artifact):
             out.append(f"{s.get('id')} lacks {', '.join(miss)}")
         if s.get("emotion") and not (s.get("scene") and s.get("camera_setup") and s.get("blocking")):
             out.append(f"{s.get('id')} has people but no scene, camera_setup and blocking")
+    for g in artifact.get("groups") or []:
+        if str(g.get("anchor")) not in [str(x) for x in g.get("shots") or []]:
+            out.append(f"group {g.get('id')}: anchor must be one of its shot ids, not {str(g.get('anchor'))[:40]!r}")
     try:
         scenes_doc = _load(os.path.join(directory, "scenes.yaml")) if os.path.isfile(os.path.join(directory, "scenes.yaml")) else {}
         merged = _merge_blocking_maps(scenes_doc, artifact.get("blocking_maps"))

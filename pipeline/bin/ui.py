@@ -1643,7 +1643,7 @@ def _beat_legacy_clear(d, shots, sid, which):
         for g in groups:
             if which == "start":
                 mine = [i for i in g.get("shots") or [] if i in ids]
-                if (g.get("anchor") or (mine[0] if mine else None)) == sid and "keeper_still" in g:
+                if lgc.anchor_id(g) == sid and "keeper_still" in g:
                     g.pop("keeper_still")
                     hit.append(g["id"])
             elif g.get("end_frame") == sid and "end_still" in g:
