@@ -4175,7 +4175,8 @@ class H(BaseHTTPRequestHandler):
                             artifact = yaml.safe_load(fh) or {}
                 check = None
                 if task.get("capability") == "write_group_prompt" and artifact:
-                    check = capability_runner.prompt_problems(artifact.get("prompt"), capability_runner.PROMPT_LIMITS.get(str(task.get("model") or "")))
+                    check = capability_runner.prompt_problems(artifact.get("prompt"), capability_runner.PROMPT_LIMITS.get(str(task.get("model") or ""))) \
+                        + capability_runner.group_look_problems(os.path.join(lgc.PROJ, self.pid), (task.get("inputs") or {}).get("group") or {}, artifact.get("prompt"))
                 return self._send(200, {"task": task, "artifact": artifact, "prompt_check": check})
             if u.path == "/api/learning/promotion":
                 return self._send(200, capability_runner.learning_promotion(self.pid, q.get("task"), apply=False))

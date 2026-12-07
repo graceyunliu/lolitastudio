@@ -20,4 +20,25 @@ check("same-scene approved stills of the same person are listed", {k: [a for a, 
 check("other scenes and other people are not", "S03" not in str(r) and "杨也" not in r)
 src = open(sc.__file__, encoding="utf-8").read()
 check("the brief tells the checker to send a bible contradiction to Grace", "needs Grace" in src and "Look consistency within a scene" in src)
+# deterministic look lock: the bible's never list refuses prompts that contradict it
+import yaml, images
+os.makedirs(os.path.join(d, "bibles"))
+yaml.safe_dump({"characters": {"罗真": {"age_28_scenes2_3": {"hair": "高丸子头，盘在头顶", "never": ["低位丸子头", "low bun"]}}}},
+               open(os.path.join(d, "bibles", "characters.yaml"), "w"), allow_unicode=True)
+check("a ruled-out look is found in a scene it applies to", images.look_violations(d, [("罗真", 2)], "罗真，低位丸子头，针织衫") == [("罗真", 2, "低位丸子头")])
+check("matching is case-insensitive for English", images.look_violations(d, [("罗真", 3)], "a Low Bun") != [])
+check("other scenes are not affected", images.look_violations(d, [("罗真", 1)], "低位丸子头") == [])
+p = {"_dir": d, "masters": []}
+try:
+    images.shot_prompt(p, {}, {"id": "S09", "scene": 2, "blocking": {"罗真": {}}, "decision": "her low bun soft"}, aspect="16:9"); refused = False
+except SystemExit:
+    refused = True
+check("a still prompt with a ruled-out look is refused", refused)
+import capability_runner
+yaml.safe_dump({"shots": [{"id": "S09", "scene": 2, "blocking": {"罗真": {}}}]}, open(os.path.join(d, "shots.yaml"), "w"), allow_unicode=True)
+gp = capability_runner.group_look_problems(d, {"shots": ["S09"]}, "罗真低位丸子头")
+check("a beat prompt with a ruled-out look is flagged by the prompt check", len(gp) == 1 and "低位丸子头" in gp[0], gp)
+check("a clean beat prompt is not", capability_runner.group_look_problems(d, {"shots": ["S09"]}, "罗真高丸子头") == [])
+src = open(os.path.join(os.path.dirname(sc.__file__), "lgc.py"), encoding="utf-8").read()
+check("sending a beat checks the look lock", "look_violations(d, _pairs, prompt)" in src)
 print(f"{sum(R)} passed, {len(R) - sum(R)} failed"); sys.exit(0 if all(R) else 1)

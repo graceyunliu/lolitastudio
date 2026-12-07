@@ -31,6 +31,23 @@ PROMPT_LEAKS = [   # Dec 7, 罗真与杨也: every sent prompt opened with routi
 ]
 
 
+def group_look_problems(directory, group, prompt):
+    """Ruled-out looks (bible `never:` per character and scene) found in a beat's prompt, as sentences."""
+    try:
+        import images, lgc
+        shots = {s.get("id"): s for s in (lgc.load_shots(directory) if hasattr(lgc, "load_shots") else [])}
+        if not shots:
+            import yaml
+            shots = {s.get("id"): s for s in (yaml.safe_load(open(os.path.join(directory, "shots.yaml"), encoding="utf-8")) or {}).get("shots") or []}
+        pairs = []
+        for sid in group.get("shots") or []:
+            s = shots.get(sid) or {}
+            pairs += [(w, s.get("scene")) for w in images.shot_people(s) if (w, s.get("scene")) not in pairs]
+        return [f"It says \"{ph}\" for {w}, which the character bible rules out in scene {sc}." for w, sc, ph in images.look_violations(directory, pairs, prompt)]
+    except Exception:
+        return []
+
+
 def prompt_problems(prompt, limit=None):
     """What in a staged video prompt would be wrong to send: over the provider's length, or text the video model should
     never read (routing, credits, files, people, revision notes). -> list of plain sentences, empty when it is clean."""
@@ -560,7 +577,8 @@ The prompt field is exactly the text the video model reads, nothing else: what i
     if result.get("status") != "ok":
         tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
         return tasks.load_task(project, task["id"], pipe)
-    problems = prompt_problems((result.get("artifact") or {}).get("prompt"), limit and limit - 100)
+    problems = prompt_problems((result.get("artifact") or {}).get("prompt"), limit and limit - 100) \
+        + group_look_problems(directory, group, (result.get("artifact") or {}).get("prompt"))
     if problems:
         # Dec 7, 罗真与杨也: G10's 4,977-character prompt failed at Dreamina (limit 4,000), and every prompt carried routing
         # and file notes the video model read as part of the shot. One rewrite against the same check.
@@ -572,7 +590,7 @@ The prompt field is exactly the text the video model reads, nothing else: what i
             result = again
     for key in ("decisions_used", "open_risks"):
         result["artifact"][key] = _as_lines(result["artifact"].get(key))
-    for line in reversed(prompt_problems(result["artifact"].get("prompt"), limit)):
+    for line in reversed(prompt_problems(result["artifact"].get("prompt"), limit) + group_look_problems(directory, group, result["artifact"].get("prompt"))):
         result["artifact"].setdefault("open_risks", []).insert(0, "Studio prompt check: " + line)
     tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
     return tasks.transition(project, task["id"], "needs_approval", detail="Prompt staged; Studio has not changed groups.yaml or spent credits.", pipe=pipe)
@@ -916,7 +934,8 @@ def approve_group_prompt(project, task_id, pipe=tasks.PIPE):
     prompt = str(artifact.get("prompt") or "").strip()
     if not prompt:
         raise tasks.CapabilityTaskError("staged artifact has no prompt")
-    found = prompt_problems(prompt, PROMPT_LIMITS.get(str(task.get("model") or "")))
+    found = prompt_problems(prompt, PROMPT_LIMITS.get(str(task.get("model") or ""))) \
+        + group_look_problems(directory, (task.get("inputs") or {}).get("group") or {}, prompt)
     if found:
         raise tasks.CapabilityTaskError("Studio's prompt check refused it: " + " ".join(found) + " Send it back with this note.")
     groups_path = os.path.join(directory, "groups.yaml")

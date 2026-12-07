@@ -123,6 +123,43 @@ def scene_look(d, who, scene):
     return None
 
 
+def scene_never(d, who, scene):
+    """Words the bible rules out for a character in one scene (`never:` under the scene's look), e.g. 罗真 in scenes 2
+    and 3: low bun. Dec 7: Grace's correction (the bun is on top of her head) as a check in code, not a reminder."""
+    import yaml
+    try:
+        b = yaml.safe_load(open(os.path.join(d, "bibles", "characters.yaml"), encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return []
+    c = (b.get("characters") if isinstance(b.get("characters"), dict) else b).get(who) if isinstance(b, dict) else None
+    if not isinstance(c, dict) or scene in (None, ""):
+        return []
+    for key, look in c.items():
+        m = re.search(r"scenes?_?((?:\d+_?)+)$", str(key))
+        if m and isinstance(look, dict) and str(scene) in m.group(1).strip("_").split("_"):
+            return [str(x) for x in (look.get("never") or [])]
+    return []
+
+
+def look_violations(d, people_scenes, text):
+    """[(who, scene, phrase)] for every ruled-out phrase that appears in a prompt. people_scenes: [(who, scene)]."""
+    low = str(text or "").lower()
+    out = []
+    for who, scene in people_scenes:
+        for ph in scene_never(d, who, scene):
+            if ph.lower() in low and (who, scene, ph) not in out:
+                out.append((who, scene, ph))
+    return out
+
+
+def shot_people(shot):
+    out = []
+    for k in ("blocking", "emotion"):
+        if isinstance(shot.get(k), dict):
+            out += [w for w in shot[k] if w not in out]
+    return out
+
+
 def masters_for(p, ids):
     out = []
     for m in p.get("masters") or []:
@@ -165,7 +202,12 @@ def shot_prompt(p, P, shot, layout_line=None, which="start", aspect="9:16"):
     sfx = style_suffix(P)
     if aspect != "9:16":
         sfx = sfx.replace("9:16 vertical", aspect + " landscape").replace("Vertical 9:16", aspect)
-    return " ".join(x.rstrip(". ") + "." for x in parts) + (" " + sfx if sfx else "")
+    out = " ".join(x.rstrip(". ") + "." for x in parts) + (" " + sfx if sfx else "")
+    bad = look_violations(p.get("_dir") or "", [(w, shot.get("scene")) for w in shot_people(shot)], out)
+    if bad:
+        raise SystemExit(f"{shot.get('id')}: nothing made. The still's prompt says " + "; ".join(f"\"{ph}\" for {w}" for w, _, ph in bad)
+                         + ", which the character bible rules out in this scene. Change the shot's decision or spec.")
+    return out
 
 
 def layout_for(d, shot, names_override=None):

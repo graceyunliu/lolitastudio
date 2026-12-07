@@ -1845,6 +1845,16 @@ def cmd_group(a):
                                     "Keep every person, costume, prop, the light and the weather the same from shot to shot.")
             prompt = re.sub(r" The first frame is the establishing view \([^)]*\): hold it for half a second, then cut to Shot 1\.", "", prompt)
         import knowledge_gate
+        # Dec 7: a look the character bible rules out in this scene is refused here too (罗真's bun on top of her head)
+        import images as I
+        _pairs = []
+        for _sid in gi.get("shots") or []:
+            _s = next((x for x in shots if x.get("id") == _sid), {})
+            _pairs += [(w, _s.get("scene")) for w in I.shot_people(_s)]
+        _bad = I.look_violations(d, _pairs, prompt)
+        if _bad:
+            sys.exit(f"Nothing was sent. {gi['id']}'s prompt says " + "; ".join(f'"{ph}" for {w}' for w, _, ph in _bad)
+                     + ", which the character bible rules out in this scene. Press Assign prompt to Seedance engineer on this beat.")
         try:
             knowledge_gate.require_prompt(d, gi["id"], prompt, gi.get("prompt_provenance"))
         except knowledge_gate.GateError as e:       # Dec 7, G11: the cost window showed a Python traceback
