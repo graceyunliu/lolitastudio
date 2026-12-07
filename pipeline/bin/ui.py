@@ -544,7 +544,8 @@ def state(pid):
     except capability_tasks.CapabilityTaskError:
         preproduction = None
     return dict(
-        id=pid, title=pr.get("title"), format=pr.get("format"), target=pr.get("target_seconds"), phase=ph,
+        id=pid, title=pr.get("title"), format=pr.get("format"), modules=list(pr.get("modules") or []),
+        module_info=[{"id": k, "label": v[0], "adds": v[1]} for k, v in MODULES.items()], target=pr.get("target_seconds"), phase=ph,
         phases=lgc.PHASES, gates={g: p.get("gates", {}).get(g, "open") for g in lgc.PHASES},
         gate_state={g: PG["gates"][g] for g in lgc.PHASES}, gates_done=PG["done"], progress_line=PG["line"],
         version=p.get("_version"), versions=[v.get("id") for v in pr.get("versions") or []], aspect=p.get("_aspect"), t2v=bool(pr.get("allow_text_to_video")), video_model=lgc.resolve_model(p, {})[0], video_seed=pr.get("video_seed"), eigen_expand=_eigen_expand_default(),
@@ -999,7 +1000,7 @@ def new_project(b):
         d = os.path.join(lgc.PROJ, pid)
         f = os.path.join(d, "project.yaml")
         t = open(f, encoding="utf-8").read()
-        mods = (["music_video"] if fmt == "music_video" else []) + (["historical"] if b.get("historical") else []) + ["character_continuity"] + (["fight"] if b.get("fight") is True else [])
+        mods = (["music_video"] if fmt == "music_video" else []) + (["historical"] if b.get("historical") else []) + ["character_continuity"] + (["fight"] if b.get("fight") is True else []) + (["dialogue"] if b.get("dialogue") is True or (b.get("dialogue") is None and has_speaker_lines(b.get("notes"))) else [])
         t = re.sub(r"(\bmodules:\s*)\[[^\]]*\]", lambda m: m.group(1) + "[" + ", ".join(mods) + "]", t, count=1)
         if aspect == "16:9":
             t = t.replace('aspect_ratio: "9:16"', 'aspect_ratio: "16:9"').replace("resolution: [1080, 1920]", "resolution: [1920, 1080]")
@@ -2009,6 +2010,85 @@ def ingest(pid, key, by_name=True, ready_files=None):
     return {"ok": ok, "msg": out.strip()}
 
 
+# Project add-ons ("modules"). Each one switches on the rules (rules/lessons.yaml triggers), story-check questions and
+# knowledge that belong to it. music_video follows the video type and is not toggled by hand. (AGE-393, Dec 7)
+MODULES = {
+    "dialogue": ("Dialogue", "people speak on screen: lip-sync, who faces camera, voice-over rules"),
+    "fight": ("Fight", "a staged fight: fight planning, beat map, fight review and prompts"),
+    "historical": ("Historical", "a real period: period-correct dress, objects and wording"),
+    "character_continuity": ("Character continuity", "the same faces and costumes across shots"),
+    "high_risk_motion": ("Fast motion", "big moves the model often breaks: extra checks before spending"),
+    "etsy_listing": ("Etsy listing", "a loop for the shop: listing copy and loop checks"),
+}
+SPEAKER_LINE = re.compile(r"^\s*[\u4e00-\u9fffA-Za-z·][\u4e00-\u9fffA-Za-z·\s]{0,11}(?:（[^）]{0,12}）|\([^)]{0,12}\))?\s*[：:]\s*\S", re.M)
+
+
+NOT_SPEAKERS = {"字幕", "场景", "时间", "地点", "人物", "镜头", "注", "备注", "背景", "风格", "标题", "画面", "音乐", "音效", "道具", "服装",
+                "scene", "time", "place", "location", "note", "notes", "title", "music", "sfx", "camera", "shot"}
+
+
+def has_speaker_lines(text):
+    """A script or idea with at least two speaker lines (杨也：…, 罗真（低声）：…, LUO ZHEN: …) has dialogue (AGE-392).
+    Labels such as 字幕：, 场景：, 时间： are not speakers."""
+    n = 0
+    for m in SPEAKER_LINE.finditer(str(text or "")):
+        name = re.split(r"[（(：:]", m.group(0).strip(), 1)[0].strip()
+        if name.lower() not in NOT_SPEAKERS:
+            n += 1
+    return n >= 2
+
+
+def _modules_line(t):
+    m = re.search(r"(\bmodules:\s*)\[([^\]]*)\]", t)
+    return m, ([x.strip() for x in m.group(2).split(",") if x.strip()] if m else [])
+
+
+def project_modules(pid):
+    d = os.path.join(lgc.PROJ, pid)
+    return _modules_line(open(os.path.join(d, "project.yaml"), encoding="utf-8").read())[1]
+
+
+def set_modules(pid, mods, auto=False):
+    """Sets project.modules in place (comments survive). Unknown names are refused. A module Grace switches off is
+    remembered in modules_off, so automatic detection never adds it back (AGE-392, AGE-393)."""
+    bad = [x for x in mods if x not in MODULES]
+    if bad:
+        return {"ok": False, "msg": f"Unknown add-on: {', '.join(bad)}"}
+    f = os.path.join(lgc.PROJ, pid, "project.yaml")
+    with LOCK:
+        t = open(f, encoding="utf-8").read()
+        m, old = _modules_line(t)
+        new = (["music_video"] if "music_video" in old else []) + [x for x in MODULES if x in mods]
+        if m:
+            t = t[:m.start()] + m.group(1) + "[" + ", ".join(new) + "]" + t[m.end():]
+        else:
+            t = re.sub(r"(?m)^(  format:.*\n)", lambda x: x.group(1) + "  modules: [" + ", ".join(new) + "]\n", t, count=1)
+        if not auto:
+            off = sorted({x for x in old if x not in new and x != "music_video"})
+            mo = re.search(r"(?m)^  modules_off:.*\n", t)
+            line = f"  modules_off: [{', '.join(off)}]          # add-ons Grace switched off; never added back automatically\n" if off else ""
+            t = t[:mo.start()] + line + t[mo.end():] if mo else (re.sub(r"(?m)^(  modules:.*\n)", lambda x: x.group(1) + line, t, count=1) if line else t)
+        atomic_write(f, t, recover=True)
+    added = [MODULES[x][0] for x in new if x not in old]
+    removed = [MODULES[x][0] for x in old if x not in new and x in MODULES]
+    msg = "; ".join(([f"Added {', '.join(added)}: its rules now apply"] if added else []) + ([f"Removed {', '.join(removed)}"] if removed else [])) or "No change."
+    return {"ok": True, "modules": new, "msg": msg}
+
+
+def ensure_dialogue(pid, text):
+    """Adds the dialogue add-on when the text has speaker lines, unless Grace switched it off. -> True when added."""
+    if not has_speaker_lines(text):
+        return False
+    f = os.path.join(lgc.PROJ, pid, "project.yaml")
+    t = open(f, encoding="utf-8").read()
+    mods = _modules_line(t)[1]
+    off = re.search(r"(?m)^  modules_off:\s*\[([^\]]*)\]", t)
+    if "dialogue" in mods or (off and "dialogue" in off.group(1)):
+        return False
+    set_modules(pid, [x for x in mods if x != "music_video"] + ["dialogue"], auto=True)
+    return True
+
+
 def set_format(pid, fmt):
     """Sets project.format (and keeps the music_video module in step), editing project.yaml in place so comments survive."""
     if fmt not in lgc.FORMATS:
@@ -2151,7 +2231,14 @@ def _save_source_document(pid, stem, name, raw):
 
 
 def save_script(pid, name, raw):
-    return _save_source_document(pid, "script", name, raw)
+    r = _save_source_document(pid, "script", name, raw)
+    if r.get("ok"):
+        src = os.path.join(lgc.PROJ, pid, "source")
+        text = next((open(os.path.join(src, f), encoding="utf-8", errors="replace").read() for f in ("script-text.txt", "script.txt", "script.md")
+                     if os.path.isfile(os.path.join(src, f))), "")
+        if ensure_dialogue(pid, text):
+            r["msg"] = (r.get("msg") or "Script added.") + " It has speaker lines, so Dialogue is on."
+    return r
 
 
 def story_idea(d):
@@ -2168,6 +2255,8 @@ def save_story_idea(pid, b):
         open(f, "w", encoding="utf-8").write(txt + "\n")
     elif os.path.exists(f):
         os.remove(f)
+    if ensure_dialogue(pid, txt):
+        return {"ok": True, "msg": "The idea has speaker lines, so Dialogue is on."}
     return {"ok": True}
 
 
@@ -4099,6 +4188,8 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, ingest(self.pid, body.get("key"), by_name=body.get("by_name", True)))
             if u.path == "/api/format":
                 return self._send(200, set_format(self.pid, body["format"]))
+            if u.path == "/api/modules":
+                return self._send(200, set_modules(self.pid, [str(x) for x in body.get("modules") or []]))
             if u.path == "/api/storycheck":
                 return self._send(200, storycheck_packet(self.pid))
             if u.path == "/api/beat":

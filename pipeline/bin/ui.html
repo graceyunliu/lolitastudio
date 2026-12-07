@@ -785,6 +785,9 @@ const picked=new Set();
 const STATUS=["planned","stills_ready","stills_approved","motion_ready","keeper","cut"];
 const LABEL={planned:"planned",stills_ready:"frames to review",stills_approved:"frame approved",motion_ready:"clips to review",keeper:"done",cut:"hidden"};
 
+// Speaker lines (杨也：…, 罗真（低声）：…), not labels like 字幕： or 场景：. Same rule as ui.has_speaker_lines (AGE-392).
+function speakerLines(t){const NOT=new Set(["字幕","场景","时间","地点","人物","镜头","注","备注","背景","风格","标题","画面","音乐","音效","道具","服装","scene","time","place","location","note","notes","title","music","sfx","camera","shot"]);
+  return (String(t||"").match(/^\s*[\u4e00-\u9fffA-Za-z·][\u4e00-\u9fffA-Za-z·\s]{0,11}(?:（[^）]{0,12}）|\([^)]{0,12}\))?\s*[：:]\s*\S/gm)||[]).filter(l=>!NOT.has(l.trim().split(/[（(：:]/)[0].trim().toLowerCase())).length}
 // Show in Finder everywhere (Dec 7 click-through: some showed nothing): open it and always say what happened
 async function reveal(path,what){const r=await api("/api/reveal",{path});toast(r&&r.ok===false?(r.msg||"Could not open Finder."):`Opened ${what||"it"} in Finder`)}
 async function api(path,body){
@@ -945,7 +948,13 @@ function renderHeader(){
   $("#home").onclick=()=>openHome();
   const ver=S.versions.length?`<select id="ver">${S.versions.map(v=>`<option ${v===S.version?"selected":""}>${esc(v)}</option>`).join("")}</select>`:"";
   const fmtSel=`<select id="fmt" class="fmt" title="What kind of video this is: decides the story check and which modules apply">${S.formats.map(f=>`<option value="${f.id}" ${f.id===S.format?"selected":""}>${esc(f.label)}</option>`).join("")}</select>`;
-  $("#meta").innerHTML=`${projSel} ${fmtSel} · target ${S.target}s · ${esc(S.aspect)} ${ver}`;
+  const addons=(S.modules||[]).filter(m=>m!=="music_video").map(m=>((S.module_info||[]).find(x=>x.id===m)||{label:m}).label);
+  const modBtn=`<button class="btn small ghost" id="modbtn" title="Add-ons switch on the rules and checks for dialogue, fights, history and more">${addons.length?esc(addons.join(", ")):"Add-ons"}</button>`;
+  $("#meta").innerHTML=`${projSel} ${fmtSel} ${modBtn} · target ${S.target}s · ${esc(S.aspect)} ${ver}`;
+  $("#modbtn").onclick=e=>{e.stopPropagation();if(popIsOn($("#modbtn")))return closePop();
+    popover($("#modbtn"),`<h4 class="poph">Add-ons for this project</h4>${(S.module_info||[]).map(m=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0;cursor:pointer"><input type="checkbox" data-mod="${esc(m.id)}" ${(S.modules||[]).includes(m.id)?"checked":""}><span><b>${esc(m.label)}</b><br><span class="meta">${esc(m.adds)}</span></span></label>`).join("")}`,
+      el=>el.querySelectorAll("[data-mod]").forEach(c=>c.onchange=async()=>{const mods=[...el.querySelectorAll("[data-mod]:checked")].map(x=>x.dataset.mod);
+        const r=await api("/api/modules",{modules:mods});toast(r.msg||(r.ok?"Saved":"Could not save"));closePop();load()}))};
   $("#fmt").onchange=async e=>{const r=await api("/api/format",{format:e.target.value});toast(r.ok?"Video type changed: the story check now uses that checklist":r.msg);load()};
   const vs=$("#ver"); if(vs) vs.onchange=async()=>{const r=await api("/api/run",{args:["version",vs.value]});toast(r.msg.split("\n").pop());load()};
   // One labeled progress control replaces nine unlabeled dots in the crowded shell.
@@ -2230,11 +2239,14 @@ async function newProjectDialog(pre={}){
     <label>Reference images</label><select id="np-ms"><option value="">start empty</option>${UP.projects.filter(p=>!p.error).map(p=>`<option value="${esc(p.id)}">copy from ${esc(p.title)}</option>`).join("")}</select>
     <label></label><label><input type="checkbox" id="np-hist"> set in a real dynasty (adds the historical checks)</label>
     <label></label><label><input type="checkbox" id="np-fight"> includes a staged fight (adds fight planning and review)</label>
+    <label></label><label><input type="checkbox" id="np-dlg"> people speak on screen (adds the dialogue rules)</label>
     <label>From idea</label><input type="text" id="np-seed" value="${esc(pre.seed||"")}" placeholder="optional, e.g. SEED-003">
     <label>Notes</label><textarea id="np-notes" rows="2" placeholder="optional: premise, song ideas">${esc(pre.notes||"")}</textarea>
    </div>
    <div class="acts"><span class="meta" id="np-err" role="status" style="margin:0;flex:1;color:var(--accent)"></span><button class="btn" id="np-cancel">Back</button><button class="btn primary" id="np-go">Create project</button></div>`;
   $("#np-cancel").onclick=()=>openHome();
+  {const nt=$("#np-notes"),dl=$("#np-dlg");let touched=false;dl.onchange=()=>touched=true;   // AGE-392: speaker lines in the notes tick "people speak"
+    const sync=()=>{if(!touched)dl.checked=speakerLines(nt.value)>=2};nt.oninput=sync;sync()}
   $("#np-go").onclick=async()=>{const v=k=>$("#np-"+k).value.trim();
     const title=$("#np-title"), folder=$("#np-id"), status=$("#np-err"), button=$("#np-go");
     if(!v("title")){status.textContent="Give the project a title.";title.focus();return}
@@ -2248,7 +2260,7 @@ async function newProjectDialog(pre={}){
     status.textContent="Creating project…";
     try{
       const r=await api("/api/newproject",{title:v("title"),id:v("id"),format:v("fmt"),aspect:v("ar"),target:v("len"),budget:v("bud"),
-        style:v("style"),universe:v("uni"),masters_from:v("ms"),historical:$("#np-hist").checked,fight:$("#np-fight").checked,seed:v("seed"),notes:v("notes"),idea_id:pre.idea_id||"",audience_test_id:pre.audience_test_id||null,start_without_test:pre.start_without_test===true});
+        style:v("style"),universe:v("uni"),masters_from:v("ms"),historical:$("#np-hist").checked,fight:$("#np-fight").checked,dialogue:$("#np-dlg").checked,seed:v("seed"),notes:v("notes"),idea_id:pre.idea_id||"",audience_test_id:pre.audience_test_id||null,start_without_test:pre.start_without_test===true});
       if(!r.ok){status.textContent=r.msg||"Studio could not create the project.";return}
       location.href="/?project="+encodeURIComponent(r.id);
     }catch(e){status.textContent="Studio did not respond. Check the Projects list before trying again."}

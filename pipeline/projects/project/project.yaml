@@ -4,7 +4,7 @@ project:
   title: "罗真李也"
   shelf: production             # production | inventory | parked (Projects menu; Done is worked out from the files)
   format: narrative_short            # music_video | narrative_short | pov_short | explainer
-  modules: [character_continuity]
+  modules: [dialogue, character_continuity]
   platform: tiktok
   aspect_ratio: "16:9"
   resolution: [1920, 1080]
