@@ -56,7 +56,7 @@ def main():
           all(w in found for w in ("credits", "model routing", "file names or paths", "image or video file names", "revision history")), found)
     check("a dummy answer is caught", any("only 4 characters" in x for x in pp("test", 4000)), pp("test", 4000))
     sm = capability_runner._send_mode
-    check("the engineer is told the start still is frame one", "frame one" in sm({"anchor": "S10"}) and "{_send_mode(group)}" in open(capability_runner.__file__).read())
+    check("the engineer is told the start still is frame one", "frame one" in sm({"anchor": "S10"}) and "{_send_mode(group, directory)}" in open(capability_runner.__file__).read())
     check("a chained beat and a reference beat are described as such", "last frame of the previous" in sm({"start": "chain"}) and "no first frame" in sm({"input_mode": "reference_images"}))
     check("length over the limit is caught", "4000" in " ".join(pp("镜" * 4100, 4000)))
     print(f"{sum(RESULTS)} passed, {len(RESULTS) - sum(RESULTS)} failed")

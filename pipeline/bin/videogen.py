@@ -507,6 +507,16 @@ def shot_master_names(d, shot, row=None):
     for k in (() if is_insert(row) else ("blocking", "emotion")):
         if isinstance(row.get(k), dict):
             extra += list(row[k].keys())
+    # a beat (groups.yaml row with shots): the people of its shots, each shot by its own rule (an insert adds nobody).
+    # Dec 7, 罗真与杨也: beats were sent with the start still only, while the presence check and the prompts assumed the
+    # characters' references went with them.
+    if isinstance(row.get("shots"), list) and row.get("shots") and shot != row.get("shots")[0]:
+        for sid in row["shots"]:
+            srow = _shot_row(d, sid) if sid != shot else {}
+            if srow and srow is not row and not srow.get("shots"):
+                for k in (() if is_insert(srow) else ("blocking", "emotion")):
+                    if isinstance(srow.get(k), dict):
+                        extra += list(srow[k].keys())
     extra += [str(row.get(k) or "").strip() for k in ("set", "scene")]
     for k in extra:
         mid = alias.get(str(k))

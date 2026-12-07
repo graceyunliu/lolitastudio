@@ -491,16 +491,33 @@ def _dir_has_files(path):
     return os.path.isdir(path) and any(files for _base, _dirs, files in os.walk(path))
 
 
-def _send_mode(group):
+def _sent_images(directory, group):
+    """The images a beat take carries after its first frame, in order (videogen.shot_masters)."""
+    try:
+        import videogen
+        return [n for _, _, n in videogen.shot_masters(directory, group.get("id"))[0]]
+    except Exception:
+        return []
+
+
+def _send_mode(group, directory=None):
     """How the take is sent, in the engineer's brief (Dec 7, G08: the engineer wrote for three reference images while
     Studio sends the beat from its start still as frame one)."""
     if group.get("input_mode") == "reference_images":
         return "How it is sent: reference images only, no first frame; name each attached image 图片1, 图片2 ... by what it shows."
     if group.get("start") == "chain":
         return "How it is sent: the take starts from the last frame of the previous beat's kept take; describe the motion from that frame."
-    return (f"How it is sent: the approved start still of {group.get('anchor') or 'the first shot'} is frame one of the take, and the "
-            "characters' approved reference images go with it for identity. Describe the motion from that first frame; do not ask "
-            "for an opening that differs from it. If the first frame must change, say so in open_risks.")
+    refs = _sent_images(directory, group) if directory else []
+    try:
+        import lgc
+        anchor = lgc.anchor_id(group)
+    except Exception:
+        anchor = None
+    images = f"图片1 = the approved start still of {anchor or 'the first shot'} (frame one)" + "".join(
+        f"; 图片{i} = {name}'s approved reference image (face and proportions)" for i, name in enumerate(refs, 2))
+    return (f"How it is sent. Images, in this order and no others: {images}. Describe the motion from that first frame; do not "
+            "ask for an opening that differs from it, and do not describe images that are not in this list. If the first frame "
+            "must change, say so in open_risks.")
 
 
 def run_group_prompt(project, group_id, model, pipe=tasks.PIPE):
@@ -532,7 +549,7 @@ Approved upstream role decisions and unresolved gaps:
 
 Keep one authorial voice. Incorporate approved upstream decisions; do not concatenate role fragments. Return the prompt, the decisions used, and only risks that require review.
 
-{_send_mode(group)}
+{_send_mode(group, directory)}
 
 The prompt field is exactly the text the video model reads, nothing else: what is seen and heard, in time order. Name attached images only as 图片1, 图片2 ... in upload order. Never put model names, credits, routing, file names or paths, Studio, Grace, team roles, review notes or revision history in it; those belong in decisions_used or open_risks.
 """
