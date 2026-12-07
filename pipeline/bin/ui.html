@@ -828,21 +828,30 @@ function stageTab(){const ph=S.phase;
 
 // <slice1-pure> pure helpers, run in node by tests/test_slice1.py on the data Studio sends
 // Pipeline wording rewritten for Grace: no CLI flags, no `lgc.py ...` commands (the server rewrites too; this is the safety net)
-// Lesson codes (L029) stay in the rules popover, not in sentences on screen; file names read as plain names.
+// Lesson codes (L029) stay in the rules popover, not in sentences on screen; file names in prose read as plain names.
 // Every L + three digits is treated as a lesson code (rules/lessons.yaml owns that namespace). Cases: tests/test_nocodes.py.
-function noCodes(t){t=String(t==null?"":t);
-  t=t.replace(/\[L\d{3}\]\([^)\n]*\)/g,"");                                              // [L029](kb/x.md): drop the link too
-  t=t.replace(/[ \t]*[(（\[][ \t]*(?:see[ \t]+)?L\d{3}\b[^)）\]\n]{0,40}[)）\]]/gi,"");    // (L029), (L062 CHAIN), (see L011 note), （L029）
-  t=t.replace(/[ \t]*[(（][ \t]*L\d{0,3}…[ \t]*$/,"…");                                  // a code cut off by …
-  t=t.replace(/\b(L\d{3})[ \t]+(?!AND\b)[A-Z]{2,}\b/g,"$1");                                      // L062 CHAIN: the tag goes with the code
-  t=t.replace(/\bL\d{3}(?:[ \t]*(?:,|and|AND|&)[ \t]*L\d{3}\b)+/g,"these rules");         // L011 AND L025
+// Removals leave a marker (\u0001) so only the spacing around a removal is tidied; markdown indentation and "fn()" stay as written.
+function noCodes(t){t=String(t==null?"":t);const X="\u0001";
+  t=t.replace(/\[L\d{3}\]\([^)\n]*\)/g,X);                                               // [L029](kb/x.md): drop the link too
+  t=t.replace(/[(（\[][ \t]*(?:see[ \t]+)?L\d{3}\b[^)）\]\n]{0,40}[)）\]]/gi,X);           // (L029), (L062 CHAIN), (see L011 note), （L029）
+  t=t.replace(/[(（][ \t]*L\d{0,3}…[ \t]*$/,"…");                                        // a code cut off by …
+  t=t.replace(/\b(L\d{3})[ \t]+(?!AND\b)[A-Z]{2,}\b/g,"$1");                             // L062 CHAIN: the tag goes with the code
+  t=t.replace(/(按|依照|依|根据|见|参见)[ \t]*L\d{3}\b[ \t]*/g,"$1规则");                     // 按 L011 拍近景
+  t=t.replace(/\bL\d{3}(?:[ \t]*(?:,|and|AND|&)[ \t]*L\d{3}\b)+(?=[ \t]*($|[.,;:!?)）\n]))/g,"these rules");  // per L011 AND L025.
+  t=t.replace(/\bL\d{3}(?:[ \t]*(?:,|and|AND|&)[ \t]*L\d{3}\b)+/g,X);                    // L013 and L014 costume words: the list just goes
   t=t.replace(/\bL\d{3}(?:'s|’s)[ \t]/g,"the ");                                         // L025's routing rule
   t=t.replace(/\b(since|per|see|check|under|by|from|in|as|follow|following|break|breaks|breaking|apply|applies)([ \t]+)L\d{3}\b/gi,"$1$2a rule");
   t=t.replace(/(^|[.!?][ \t]+|\n)L\d{3}\b/g,"$1A rule");                                  // L029 says ... at the start of a sentence
-  t=t.replace(/\bL\d{3}\b[ \t]?/g,"");                                                   // anywhere else the code just goes: "and L014 costume words"
-  t=t.replace(/(?<![\w:\/.])(?:[\w-]+\/)*([\w-]+)\.(?:md|ya?ml|jsonl?|txt|csv|png|jpe?g|webp|mp4|mov)\b/g,(m,b)=>"the "+b.replace(/[-_]/g," "));  // masters/swordswoman-face.png, shots.yaml; never inside a URL
-  return t.replace(/[,;][ \t]*([)）])/g,"$1").replace(/[(（][ \t]*[)）]/g,"").replace(/([(（])[ \t]+/g,"$1").replace(/[ \t]+([,.;:)）])/g,"$1")
-          .replace(/\n[ \t]+/g,"\n").replace(/[ \t]{2,}/g," ");}
+  t=t.replace(/\bL\d{3}\b/g,X);                                                          // anywhere else the code just goes
+  t=t.replace(/(?<![\w:\/.])(?:[\w-]+\/)*([\w-]+)\.(?:md|ya?ml|jsonl?|txt|csv|png|jpe?g|webp|mp4|mov)\b/g,(m,b)=>"the "+b.replace(/[-_]/g," "));  // never inside a URL
+  if(!t.includes(X))return t;
+  return t.replace(/[(（][ \t]*\u0001[ \t]*[)）]/g,X)                                     // "(" removal ")" leaves nothing
+    .replace(/(^|\n)[ \t]*(?:\u0001[ \t]*)+/g,"$1")                                       // a removal at the start of a line
+    .replace(/[ \t]*(?:\u0001[ \t]*)+(?=[,.;:!?)）]|$|\n)/g,"")                           // before punctuation or the end
+    .replace(/([(（])[ \t]*(?:\u0001[ \t]*)+/g,"$1")
+    .replace(/[,;][ \t]*(?:\u0001[ \t]*)*([)）])/g,"$1")
+    .replace(/[ \t]*(?:\u0001[ \t]*)+/g," ")
+    .replace(/[,;]([)）])/g,"$1");}
 function plainMsg(t){t=String(t==null?"":t);
   t=noCodes(t);
   t=t.replace(/Use --again for another take\.?/g,"Press “It's a new take: allow it” for another take.");
@@ -1476,7 +1485,7 @@ function renderScenes(){
   const sc=SC.find(x=>x.id===sceneSel);
   if(sc.kind==="generated"){   // structure/scene-sheet-<scene>.html from scenes.yaml + shots.yaml; Studio redraws it when they change
     $("#scenebar").innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">${SC.length>1?`<select id="scsel">${SC.map(x=>`<option value="${esc(x.id)}" ${x.id===sceneSel?"selected":""}>${esc(x.title)}</option>`).join("")}</select>`:`<b>${esc(sc.title)}</b>`}
-      <span class="meta">Drawn from scenes.yaml and shots.yaml · redrawn when they change · updated ${esc(sc.updated||"")} · ${sc.shots.length} shots</span>
+      <span class="meta">Updated ${esc(sc.updated||"")} · ${sc.shots.length} shots</span>
       <a href="${F(sc.html)}${sceneHash?"#"+encodeURIComponent(sceneHash):""}" target="_blank" rel="noopener">Open in a new tab</a></div>`;
     if($("#scsel")) $("#scsel").onchange=e=>{sceneSel=e.target.value;sceneHash="";renderScenes()};
     $("#scenemaster").innerHTML="";
@@ -2237,8 +2246,8 @@ function openQs(){
   const OQ=S.open_questions||[], D=S.decisions||[], AQ=S.answered||[], QB=S.questions||[];
   box.innerHTML=`<h3>Open questions <span class="meta">${OQ.length}</span></h3><p class="meta">Type an answer and press Enter. Answers go into everything Claude writes next (requests and the bible). For a task, like fixing a reference, just write “done”.</p>
     ${OQ.length?OQ.map((q,i)=>{const bl=((QB[i]||{}).blocks||[]);return `<div class="qrow"><p>${esc(noCodes(q))}</p>${bl.length?`<p class="meta">Holds back: ${esc(bl.join(", "))}</p>`:""}<input data-qa="${i}" placeholder="Your answer"></div>`}).join(""):`<p class="meta" style="margin:12px 0">None open.</p>`}
-    ${AQ.length?`<h3 style="margin-top:16px">Answered <span class="meta">${AQ.length}</span></h3>${AQ.map(x=>`<div class="qans">${x.a?`<b>${esc(x.a)}</b> · `:""}${esc(x.q)}${x.date?` <span class="meta">(${esc(x.date)})</span>`:""}</div>`).join("")}`:""}
-    ${D.length>AQ.length?`<details style="margin-top:12px"><summary class="meta" style="cursor:pointer">Other decisions (${D.length-AQ.length})</summary>${D.slice(0,D.length-AQ.length).map(x=>`<div class="qdone"><b>${esc(x.a)}</b> · ${esc(x.q)}</div>`).join("")}</details>`:""}
+    ${AQ.length?`<h3 style="margin-top:16px">Answered <span class="meta">${AQ.length}</span></h3>${AQ.map(x=>`<div class="qans">${x.a?`<b>${esc(noCodes(x.a))}</b> · `:""}${esc(noCodes(x.q))}${x.date?` <span class="meta">(${esc(x.date)})</span>`:""}</div>`).join("")}`:""}
+    ${D.length>AQ.length?`<details style="margin-top:12px"><summary class="meta" style="cursor:pointer">Other decisions (${D.length-AQ.length})</summary>${D.slice(0,D.length-AQ.length).map(x=>`<div class="qdone"><b>${esc(noCodes(x.a))}</b> · ${esc(noCodes(x.q))}</div>`).join("")}</details>`:""}
     <div class="acts"><button class="btn" id="qclose">Close</button></div>`;
   $("#qclose").onclick=closeModal;
   $$("#mbox [data-qa]").forEach(inp=>inp.onkeydown=async e=>{if(e.key!=="Enter")return;e.preventDefault();const a=inp.value.trim();if(!a)return;

@@ -25,6 +25,12 @@ CASES = [
     ("edit shots.yaml", "edit the shots"),
     ("https://example.com/docs/readme.md", "https://example.com/docs/readme.md"),
     ("A LED light (fine)", "A LED light (fine)"),
+    ("L013 and L014 costume words", "costume words"),
+    ("按 L011 拍近景", "按规则拍近景"),
+    ("- item\n    - nested\n\n    code  block", "- item\n    - nested\n\n    code  block"),
+    ("call fn() now", "call fn() now"),
+    ("empty () stays", "empty () stays"),
+    ("x (L029) y\n  - indented (L011) line", "x y\n  - indented line"),
 ]
 
 
