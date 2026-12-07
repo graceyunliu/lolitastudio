@@ -12,6 +12,7 @@ frames   - generates shot start/end frames with GPT Image 2.5 Flare: on the Open
 """
 from studio_files import take_lock
 import base64, csv, datetime, json, os, re, shutil, subprocess, sys, time
+import studio_config
 
 IMG_MODEL = "openai/gpt-image-2.5-flare/edit"
 IMG_COST = {"high": 0.044}          # verified on Atlas 2026-11-13 at 1152x2048
@@ -386,13 +387,13 @@ def _curl(args):
 
 def _atlas_base():
     """https://api.atlascloud.ai; LGC_ATLAS_BASE_URL in the process environment points it at a stand-in (tests only)."""
-    return (os.environ.get("LGC_ATLAS_BASE_URL") or "https://api.atlascloud.ai").rstrip("/")
+    return (studio_config.get("LGC_ATLAS_BASE_URL") or "https://api.atlascloud.ai").rstrip("/")
 
 
 def atlas_image(key, prompt, ref_paths, quality="high", size=IMG_SIZE):
     """size: one of SIZES values."""
     base = _atlas_base()
-    poll = float(os.environ.get("LGC_ATLAS_POLL_S") or 4)
+    poll = float(studio_config.get("LGC_ATLAS_POLL_S") or 4)
     urls = []
     for rp in ref_paths[:16]:
         js = _curl(["-X", "POST", "-H", f"Authorization: Bearer {key}", base + "/api/v1/model/uploadMedia", "-F", f"file=@{rp}"])

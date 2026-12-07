@@ -1,0 +1,21 @@
+version: 1
+
+# Compatibility inventory for direct writes that still need their specialist
+# adapter. New direct writes fail policy; migrated modules disappear from here.
+# Counts are ceilings, never targets.
+legacy_direct_writes:
+  pipeline/bin/autoedit.py: {max: 6, category: mixed_project_media_and_ledgers}
+  pipeline/bin/autofix.py: {max: 1, category: project_state}
+  pipeline/bin/edit_engine.py: {max: 2, category: render_intermediates}
+  pipeline/bin/edit_repair.py: {max: 1, category: render_intermediates}
+  pipeline/bin/edittools.py: {max: 3, category: qc_and_generated_html}
+  pipeline/bin/eigenlab_run.py: {max: 3, category: provider_jobs_and_sidecars}
+  pipeline/bin/images.py: {max: 6, category: binary_media_and_ledgers}
+  pipeline/bin/lgc.py: {max: 10, category: project_files_binary_media_and_ledgers}
+  pipeline/bin/measure.py: {max: 1, category: temporary_analysis}
+  pipeline/bin/room.py: {max: 12, category: room_logs_context_and_test_fixtures}
+  pipeline/bin/roomapply.py: {max: 2, category: approved_project_changes}
+  pipeline/bin/stillscheck.py: {max: 2, category: qc_reports}
+  pipeline/bin/stillsjob.py: {max: 1, category: generated_job_file}
+  pipeline/bin/ui.py: {max: 19, category: legacy_route_mutations}
+  pipeline/bin/videogen.py: {max: 7, category: binary_media_jobs_and_ledgers}

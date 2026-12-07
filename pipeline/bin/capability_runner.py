@@ -16,7 +16,7 @@ import capability_tasks as tasks
 import room
 import knowledge_gate
 import prompt_context
-from studio_files import atomic_write, take_lock
+from studio_files import atomic_write, take_lock, write_text
 
 
 PROMPT_SCHEMA = {
@@ -154,6 +154,11 @@ def _seat(seat_id):
     return seat
 
 
+def _write_system(path, card, instruction):
+    with open(card, encoding="utf-8") as source:
+        write_text(path, source.read() + "\n\n" + instruction.strip() + "\n")
+
+
 def _run_seat_artifact(project, capability, seat_id, group, model, schema, instruction, pipe):
     directory = tasks.project_dir(project, pipe)
     task = tasks.prepare(project, capability, scope={"group": group["id"]}, inputs={"group": group}, model=model, runner="studio_seat_task", pipe=pipe)
@@ -162,10 +167,7 @@ def _run_seat_artifact(project, capability, seat_id, group, model, schema, instr
     source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(directory, task["artifact_dir"], "system.md")
-    with open(system, "w", encoding="utf-8") as fh:
-        with open(card, encoding="utf-8") as card_file:
-            fh.write(card_file.read())
-        fh.write("\n\nThis is a Studio production task, not a Room reply. Produce the complete artifact requested by the response schema. Do not use the Room brevity rules. Do not edit project files.\n")
+    _write_system(system, card, "This is a Studio production task, not a Room reply. Produce the complete artifact requested by the response schema. Do not use the Room brevity rules. Do not edit project files.")
     prompt = f"""{instruction}
 
 Studio selected and fingerprinted this knowledge pack. Reopen every source during this task:
@@ -195,10 +197,7 @@ def run_preproduction(project, capability, pipe=tasks.PIPE, revision=None):
     source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(directory, task["artifact_dir"], "system.md")
-    with open(system, "w", encoding="utf-8") as fh:
-        with open(card, encoding="utf-8") as card_file:
-            fh.write(card_file.read())
-        fh.write("\n\nThis is a Studio production task. Return the complete structured artifact requested by the response schema. Do not edit project files; Grace approves the staged result first.\n")
+    _write_system(system, card, "This is a Studio production task. Return the complete structured artifact requested by the response schema. Do not edit project files; Grace approves the staged result first.")
     revision_note = ""
     if revision:
         revision_note = f"""
@@ -290,9 +289,7 @@ def run_group_prompt(project, group_id, model, pipe=tasks.PIPE):
     source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(directory, task["artifact_dir"], "system.md")
-    with open(system, "w", encoding="utf-8") as fh:
-        fh.write(open(card, encoding="utf-8").read())
-        fh.write("\n\nThis is a Studio production task, not a Room reply. Produce the complete artifact requested by the response schema. Do not use the Room brevity rules. Do not edit project files.\n")
+    _write_system(system, card, "This is a Studio production task, not a Room reply. Produce the complete artifact requested by the response schema. Do not use the Room brevity rules. Do not edit project files.")
     prompt = f"""Write one coherent final video prompt for group {group_id} using model {model}.
 
 Studio has selected and fingerprinted this knowledge pack. Reopen every listed source during this task; earlier session reading does not count:
@@ -334,10 +331,7 @@ def run_video_review(project, group_id, take, pipe=tasks.PIPE):
     source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(task_dir, "system.md")
-    with open(system, "w", encoding="utf-8") as fh:
-        with open(card, encoding="utf-8") as src:
-            fh.write(src.read())
-        fh.write("\n\nThis is a Studio production review. Inspect the supplied frame strip and return the structured review. Do not edit project files and do not make the final keep/reject decision for Grace.\n")
+    _write_system(system, card, "This is a Studio production review. Inspect the supplied frame strip and return the structured review. Do not edit project files and do not make the final keep/reject decision for Grace.")
     prompt = f"""Review take {os.path.basename(clip)} for group {group_id} against the approved group plan and production knowledge.
 
 Reopen every selected source now:
@@ -379,9 +373,7 @@ def run_finish_task(project, capability, pipe=tasks.PIPE):
     tasks.transition(project, task["id"], "running", pipe=pipe)
     seat = _seat(spec["seat"]); task_dir = os.path.join(directory, task["artifact_dir"])
     system = os.path.join(task_dir, "system.md")
-    with open(system, "w", encoding="utf-8") as fh:
-        with open(os.path.join(pipe, "team", seat["card"]), encoding="utf-8") as src: fh.write(src.read())
-        fh.write("\n\nThis is a Studio task. Return the complete structured artifact and do not edit project files.\n")
+    _write_system(system, os.path.join(pipe, "team", seat["card"]), "This is a Studio task. Return the complete structured artifact and do not edit project files.")
     sources = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
     prompt = f"{spec['instruction']}\n\nReopen every selected source now:\n{sources}\n\nApproved workflow input:\n{yaml.safe_dump(finish_input, allow_unicode=True, sort_keys=False)}\nYour result is staged for Grace's approval."
     response = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=spec["schema"])

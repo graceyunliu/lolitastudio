@@ -17,6 +17,7 @@ lgc.py card <id> --title T [--sub S] [--seal C] [--bg CLIP] [--from SEC] [--dur 
 Python 3.9 compatible.
 """
 import html, json, os, re, shutil, subprocess, sys
+import studio_config
 
 # platform specs and UI safe zones, from ffmpeg-skill scripts/_platforms.py (MIT)
 PLATFORMS = {
@@ -286,7 +287,7 @@ def auto_check(d, p, media, f, edit=None, preview=False):
 # ---------------------------------------------------------------- HyperFrames title cards
 def find_npx():
     extra = ["~/.npm-global/bin", "/opt/homebrew/bin", "/usr/local/bin", "~/.local/bin", "~/.bun/bin", "~/.volta/bin"]
-    path = os.pathsep.join([os.environ.get("PATH", "")] + [os.path.expanduser(x) for x in extra])
+    path = os.pathsep.join([studio_config.get("PATH", "")] + [os.path.expanduser(x) for x in extra])
     nvm = os.path.expanduser("~/.nvm/versions/node")
     if os.path.isdir(nvm):
         path += os.pathsep + os.pathsep.join(os.path.join(nvm, v, "bin") for v in sorted(os.listdir(nvm), reverse=True))
@@ -341,7 +342,7 @@ def cmd_card(a, load, TPL):
     if not npx or (ver is not None and ver < 22):
         sys.exit(f"HyperFrames needs Node.js 22 or newer (found: {'node ' + str(ver) if ver else 'no node'}). "
                  f"Install it from nodejs.org, then run this again. The card project is ready at {work}")
-    env = dict(os.environ, PATH=path, HYPERFRAMES_NO_TELEMETRY="1", DO_NOT_TRACK="1", HYPERFRAMES_NO_FEEDBACK="1",
+    env = studio_config.with_values(PATH=path, HYPERFRAMES_NO_TELEMETRY="1", DO_NOT_TRACK="1", HYPERFRAMES_NO_FEEDBACK="1",
                HYPERFRAMES_NO_UPDATE_CHECK="1")
     r = subprocess.run([npx, "--yes", f"hyperframes@{HF_VERSION}", "render", "-o", out], cwd=work, env=env)
     if r.returncode != 0 or not os.path.exists(out):

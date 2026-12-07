@@ -23,6 +23,7 @@ Per still:
 - every path is written as it is on Grace's Mac (/Users/graceliu/lolitagc/...) and checked to exist.
 """
 import argparse, datetime, glob, hashlib, os, re, sys, tempfile
+import studio_config
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                 # .../lolitagc/pipeline
@@ -50,7 +51,7 @@ SHOTID_RE = r"\bS\d{1,3}[a-z]?\b"
 
 # ---------- paths on Grace's Mac ----------
 def mac_root():
-    return (os.environ.get("LGC_MAC_ROOT") or MAC_LGC).rstrip("/")
+    return (studio_config.get("LGC_MAC_ROOT") or MAC_LGC).rstrip("/")
 
 
 def to_mac(path):

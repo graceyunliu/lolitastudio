@@ -27,6 +27,7 @@ import json
 import math
 import os
 import subprocess
+import studio_config
 
 XFADE = {"dissolve": "fade", "fadeblack": "fadeblack", "fadewhite": "fadewhite", "blur": "hblur", "wipe": "wipeleft", "zoom": "zoomin",
          "slide": "slideleft", "circle": "circleopen"}
@@ -549,8 +550,8 @@ def montage_join(edit, outs, durs, out, fps, prev, ffmpeg="ffmpeg", base_dir=Non
         chain.append(f"drawbox=x=0:y=0:w=iw:h={bar}:color=black:t=fill,drawbox=x=0:y=ih-{bar}:w=iw:h={bar}:color=black:t=fill")
     chain.append(f"fade=t=out:st={t - fo}:d={fo}")
     enc_ = edit.get("encode") or {}
-    enc = ["-c:v", "libx264", "-preset", str(enc_.get("preset") or os.environ.get("MONTAGE_PRESET", "medium")),
-           "-crf", str(enc_["crf"] if enc_.get("crf") is not None else os.environ.get("MONTAGE_CRF", "16")) if not prev else "24", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
+    enc = ["-c:v", "libx264", "-preset", str(enc_.get("preset") or studio_config.get("MONTAGE_PRESET", "medium")),
+           "-crf", str(enc_["crf"] if enc_.get("crf") is not None else studio_config.get("MONTAGE_CRF", "16")) if not prev else "24", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
     cmd = [ffmpeg, "-v", "error", "-y"]
     for o in outs:
         cmd += ["-i", o]

@@ -18,6 +18,7 @@ import math
 import os
 import subprocess
 import sys
+import studio_config
 
 SR = 22050
 N_FFT = 2048
@@ -282,7 +283,7 @@ def main(argv):
         sys.exit(__doc__)
     off = float(argv[argv.index("--offset") + 1]) if "--offset" in argv else 0.0
     du = float(argv[argv.index("--duration") + 1]) if "--duration" in argv else None
-    m = measure(argv[1], os.environ.get("FFMPEG", "ffmpeg"), off, du)
+    m = measure(argv[1], studio_config.get("FFMPEG", "ffmpeg"), off, du)
     if "--json" in argv:
         print(json.dumps(m))
     else:

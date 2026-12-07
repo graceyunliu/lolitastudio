@@ -22,6 +22,7 @@ Python 3.9 compatible; standard library plus pyyaml.
 import copy, datetime, fcntl, json, os, re, secrets, shutil, signal, subprocess, sys, threading, time
 
 import yaml
+import studio_config
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -637,7 +638,7 @@ def dotenv_names():
 
 
 def child_env():
-    e = dict(os.environ)
+    e = studio_config.snapshot()
     names = dotenv_names()
     for k in list(e):
         if k in STRIP or k in names or k.startswith(STRIP_PREFIX):
@@ -649,7 +650,7 @@ def child_env():
 
 def find_claude():
     """(path, how). LGC_CLAUDE (tests) and settings claude_path override the search."""
-    for how, v in (("LGC_CLAUDE", os.environ.get("LGC_CLAUDE")), ("settings claude_path", settings().get("claude_path"))):
+    for how, v in (("LGC_CLAUDE", studio_config.get("LGC_CLAUDE")), ("settings claude_path", settings().get("claude_path"))):
         if v:
             p = os.path.expanduser(str(v))
             return (p, how) if os.path.isfile(p) and os.access(p, os.X_OK) else (None, f"{how} points at {p}, which is not a program")
@@ -910,7 +911,7 @@ def setup_check(smoke=True, seat_test=False, quiet=True):
         return done(f"Claude Code {res['version']} is too old for the Room (needs {st['cli']['min_version']}). In Terminal: `claude update`.")
     step("Version", True, res["version"])
     for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
-        if os.environ.get(k):
+        if studio_config.present(k):
             warnings.append(f"{k} is set in Studio's environment. Studio removes it from every Claude call, so the Room still uses your plan.")
     rc, out, err = _quick([claude, "auth", "status"], 30)
     txt = (out + err).strip()

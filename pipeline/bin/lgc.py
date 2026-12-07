@@ -45,12 +45,13 @@ import functools
 import argparse, csv, datetime, json, os, re, shutil, subprocess, sys, tempfile
 import yaml
 from studio_files import take_lock
+import studio_config
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 # ffmpeg/ffprobe: a copy bundled in pipeline/tools (Macs without Homebrew), then Homebrew, then the system.
-os.environ["PATH"] = os.pathsep.join(([os.path.join(ROOT, "tools")] if sys.platform == "darwin" else []) +   # the bundled copy is a Mac binary
-                                     [os.environ.get("PATH", ""), "/opt/homebrew/bin", "/usr/local/bin"])
+studio_config.set_process_value("PATH", os.pathsep.join(([os.path.join(ROOT, "tools")] if sys.platform == "darwin" else []) +
+                                                        [studio_config.get("PATH", ""), "/opt/homebrew/bin", "/usr/local/bin"]))
 PROJ = os.path.join(ROOT, "projects")
 TPL = os.path.join(ROOT, "templates")
 PHASES = ["intent", "source", "structure", "continuity", "plan", "produce", "edit", "release", "learn"]
@@ -1420,7 +1421,7 @@ def env():
                 if "=" in line and not line.strip().startswith("#"):
                     k, v = line.strip().split("=", 1)
                     e[k] = v
-    e.update({k: v for k, v in os.environ.items() if k.startswith(("CF_", "FAL_", "ATLAS"))})
+    e.update(studio_config.prefixed(("CF_", "FAL_", "ATLAS")))
     return e
 
 

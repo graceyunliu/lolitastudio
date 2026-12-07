@@ -12,6 +12,7 @@ import os
 import uuid
 
 import yaml
+from studio_files import append_jsonl, write_yaml
 
 
 PIPE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -137,8 +138,7 @@ def _events_path(directory):
 def append_event(directory, event):
     event = dict(event)
     event.setdefault("at", datetime.datetime.now().astimezone().isoformat(timespec="seconds"))
-    with open(_events_path(directory), "a", encoding="utf-8") as fh:
-        fh.write(json.dumps(event, ensure_ascii=False, sort_keys=True) + "\n")
+    append_jsonl(_events_path(directory), event)
     return event
 
 
@@ -166,8 +166,7 @@ def prepare(project, capability, scope=None, inputs=None, model=None, runner=Non
         "knowledge_pack": pack,
         "artifact_dir": os.path.relpath(task_dir, directory),
     }
-    with open(os.path.join(task_dir, "task.yaml"), "w", encoding="utf-8") as fh:
-        yaml.safe_dump(record, fh, allow_unicode=True, sort_keys=False)
+    write_yaml(os.path.join(task_dir, "task.yaml"), record)
     append_event(directory, {"task": task_id, "capability": capability, "status": "prepared"})
     return record
 
@@ -217,8 +216,7 @@ def transition(project, task_id, status, *, detail=None, pipe=PIPE):
     record["updated_at"] = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     if detail is not None:
         record["detail"] = detail
-    with open(path, "w", encoding="utf-8") as fh:
-        yaml.safe_dump(record, fh, allow_unicode=True, sort_keys=False)
+    write_yaml(path, record)
     directory = project_dir(project, pipe)
     append_event(directory, {"task": task_id, "capability": record["capability"], "status": status, "detail": detail})
     return record
@@ -232,12 +230,10 @@ def save_artifact(project, task_id, artifact, *, filename="artifact.yaml", pipe=
     path = os.path.join(directory, record["artifact_dir"], filename)
     if not os.path.realpath(path).startswith(os.path.realpath(os.path.join(directory, "tasks")) + os.sep):
         raise CapabilityTaskError("artifact path escaped the task directory")
-    with open(path, "w", encoding="utf-8") as fh:
-        yaml.safe_dump(artifact, fh, allow_unicode=True, sort_keys=False)
+    write_yaml(path, artifact)
     digest = _sha(path)
     record["artifact"] = {"path": os.path.relpath(path, directory), "sha256": digest}
-    with open(task_path(project, task_id, pipe), "w", encoding="utf-8") as fh:
-        yaml.safe_dump(record, fh, allow_unicode=True, sort_keys=False)
+    write_yaml(task_path(project, task_id, pipe), record)
     append_event(directory, {"task": task_id, "capability": record["capability"], "status": "artifact_saved", "artifact": record["artifact"]})
     return record["artifact"]
 

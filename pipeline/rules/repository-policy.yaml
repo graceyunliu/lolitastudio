@@ -28,3 +28,7 @@ report_only:
     roots: [pipeline/bin]
   durable_writes:
     roots: [pipeline/bin]
+
+boundaries:
+  config_module: pipeline/bin/studio_config.py
+  write_inventory: pipeline/rules/write-boundaries.yaml

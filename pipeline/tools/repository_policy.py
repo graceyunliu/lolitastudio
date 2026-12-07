@@ -191,6 +191,7 @@ def report_only_inventory(root: pathlib.Path, policy: dict) -> list[Finding]:
     for section in (policy.get("report_only") or {}).values():
         roots.update(section.get("roots") or [])
     secret_hits, write_hits = [], []
+    config_module = str((policy.get("boundaries") or {}).get("config_module") or "")
     for base in sorted(roots):
         for path in (root / base).rglob("*.py") if (root / base).is_dir() else []:
             try:
@@ -198,7 +199,8 @@ def report_only_inventory(root: pathlib.Path, policy: dict) -> list[Finding]:
             except (SyntaxError, UnicodeDecodeError):
                 continue
             for node in ast.walk(tree):
-                if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Attribute) and node.value.attr == "environ":
+                relative = _relative(root, path)
+                if relative != config_module and isinstance(node, ast.Subscript) and isinstance(node.value, ast.Attribute) and node.value.attr == "environ":
                     secret_hits.append(f"{_relative(root, path)}:{node.lineno}")
                 if isinstance(node, ast.Call):
                     name = ""
@@ -206,16 +208,27 @@ def report_only_inventory(root: pathlib.Path, policy: dict) -> list[Finding]:
                         name = node.func.id
                     elif isinstance(node.func, ast.Attribute):
                         name = node.func.attr
-                    if name in ("getenv", "load_dotenv") or (name == "get" and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Attribute) and node.func.value.attr == "environ"):
+                    if relative != config_module and (name in ("getenv", "load_dotenv") or (name == "get" and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Attribute) and node.func.value.attr == "environ")):
                         secret_hits.append(f"{_relative(root, path)}:{node.lineno}")
                     if name == "open":
                         mode = node.args[1].value if len(node.args) > 1 and isinstance(node.args[1], ast.Constant) else next((kw.value.value for kw in node.keywords if kw.arg == "mode" and isinstance(kw.value, ast.Constant)), "r")
                         if any(flag in str(mode) for flag in "wax+"):
                             write_hits.append(f"{_relative(root, path)}:{node.lineno}")
     if secret_hits:
-        findings.append(Finding("report.secret_access", "pipeline/bin", f"{len(secret_hits)} direct environment/config reads; examples: {', '.join(secret_hits[:4])}", "route these through the future configuration boundary; report-only in Slice 3", False))
-    if write_hits:
-        findings.append(Finding("report.durable_writes", "pipeline/bin", f"{len(write_hits)} direct write-mode open calls; examples: {', '.join(write_hits[:4])}", "classify and migrate these to named write adapters; report-only in Slice 3", False))
+        findings.append(Finding("boundary.secret_access", "pipeline/bin", f"{len(secret_hits)} configuration reads bypass studio_config; examples: {', '.join(secret_hits[:4])}", "use studio_config.get, present, snapshot, prefixed or with_values"))
+    inventory_path = root / str((policy.get("boundaries") or {}).get("write_inventory") or "pipeline/rules/write-boundaries.yaml")
+    inventory = (_yaml(inventory_path).get("legacy_direct_writes") or {}) if inventory_path.is_file() else {}
+    counts = {}
+    for hit in write_hits:
+        name = hit.rsplit(":", 1)[0]
+        counts[name] = counts.get(name, 0) + 1
+    for name, count in sorted(counts.items()):
+        allowed = int((inventory.get(name) or {}).get("max") or -1)
+        if allowed < count:
+            findings.append(Finding("boundary.unclassified_write", name, f"{count} direct writes exceed the classified ceiling {allowed}", "use a studio_files adapter or classify the existing specialist write before merging"))
+    for name in inventory:
+        if not (root / name).is_file():
+            findings.append(Finding("boundary.stale_inventory", name, "write-boundary inventory points to a missing module", "remove the stale entry or restore the module"))
     return findings
 
 

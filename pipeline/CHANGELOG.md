@@ -5,6 +5,12 @@ The full history, one row per change with the reason and the backup folder, is i
 Every change to `bin/`, `rules/`, `templates/` goes here with the date and which chat made it.
 Rule: pipeline code is changed in the **pipeline chat**. A production chat may hot-fix a blocker, but must add an entry here and flag it to the pipeline chat.
 
+## 2026-12-06 AGE-388 Slice 5, safe configuration and write boundaries (Codex, pipeline chat)
+- Added `studio_config.py` as the only process-environment boundary and migrated every runtime environment read to it.
+- Expanded `studio_files.py` with named atomic text, bytes, YAML and JSON writers plus locked text/JSONL appenders; migrated the shared capability-task ledger and artifacts and all capability system prompts.
+- Added a categorized compatibility inventory for specialist binary, temporary, ledger and legacy-route writes. Repository policy now fails any new secret read or unclassified write instead of merely reporting it.
+- Added adapter, recovery, append, configuration and policy fixtures and registered them in fast/full checks.
+
 ## 2026-12-06 AGE-388 Slice 4, shared learning lifecycle pilot (Codex, pipeline chat)
 - Added a ten-item lifecycle pilot spanning eight production lessons and two story-concept cards, with candidate/library/core/retired status, check-versus-judgment enforcement, ownership, review date and attributable use evidence.
 - Extended repository policy to validate lifecycle targets, lesson IDs, check references, evidence shape and the rule that mechanically enforced knowledge cannot consume core attention without a human-facing reason.

@@ -35,6 +35,7 @@ def fixture():
                       "enforcement_kinds": ["check", "judgment"], "check_refs": {"fixture.check": "pipeline/bin/example.py"}},
         "concept_cards": {"directory": "kb/story/concepts", "required_fields": ["id", "kind", "origin"], "kind": "story_concept"},
         "report_only": {"secret_access": {"roots": ["pipeline/bin"]}, "durable_writes": {"roots": ["pipeline/bin"]}},
+        "boundaries": {"config_module": "pipeline/bin/studio_config.py", "write_inventory": "pipeline/rules/write-boundaries.yaml"},
     })
     write(root, "pipeline/rules/knowledge-packs.yaml", {"packs": {"base": {"required": ["kb/core.md"]}}})
     write(root, "pipeline/rules/capabilities.yaml", {"capabilities": {"make": {"knowledge_pack": "base"}}})
@@ -42,6 +43,8 @@ def fixture():
     write(root, "pipeline/rules/knowledge-lifecycle.yaml", {"records": [{"id": "lesson:L001", "target": "pipeline/rules/lessons.yaml", "item": "L001",
         "status": "library", "enforced_by": {"kind": "check", "ref": "fixture.check"}, "owners": ["tester"],
         "evidence": {"projects": [], "approved_uses": 0, "rejected_uses": 0}, "reviewed_at": "2026-12-06"}]})
+    write(root, "pipeline/rules/write-boundaries.yaml", {"legacy_direct_writes": {}})
+    write(root, "pipeline/bin/studio_config.py", "import os\ndef get(k): return os.environ.get(k)\n")
     write(root, "kb/core.md", "core")
     write(root, "kb/story/concepts/oath.md", "---\nid: oath\nkind: story_concept\norigin: [myth]\n---\n# Oath\n")
     return root
@@ -84,9 +87,11 @@ def main():
         assert "lifecycle.checked_core" not in codes(root)
 
         write(root, "pipeline/bin/example.py", "import os\nvalue = os.getenv('TOKEN')\nopen('x', 'w').write('x')\n")
-        reports = [row for row in policy.scan(root) if not row.blocking]
-        assert {row.code for row in reports} == {"report.secret_access", "report.durable_writes"}
-        assert all("report-only" in row.fix for row in reports)
+        found = codes(root)
+        assert "boundary.secret_access" in found and "boundary.unclassified_write" in found
+        write(root, "pipeline/rules/write-boundaries.yaml", {"legacy_direct_writes": {"pipeline/bin/example.py": {"max": 1, "category": "fixture"}}})
+        write(root, "pipeline/bin/example.py", "from studio_config import get\nvalue = get('TOKEN')\nopen('x', 'w').write('x')\n")
+        assert not [row for row in policy.scan(root) if row.blocking]
 
         live = policy.scan(ROOT)
         # The seven pre-git backup files are archived as part of this slice before
