@@ -1,0 +1,48 @@
+# Studio verification: the system checks itself (Dec 6, 2026)
+
+Grace's target: Studio checks its own work, and she spends her time evaluating outputs that have already passed a checker. She is asked only what no rule or check can decide, and each answer becomes a check.
+
+## Grace's five rules
+1. Done means proved: a step is done when its check passes, not when its file exists.
+2. Use it like a real person: proof is evidence from the user's side (videos, screenshots, check results), not "tests pass".
+3. The builder never grades: the agent that made the work never marks it passed. For now the checker is a fresh Claude agent; a Codex checker comes later (Grace, Dec 6).
+4. Guard the one-way doors: sending, deleting, publishing get logged; agents archive to `_to_delete/` instead of deleting. Dreamina spend is not a concern (Grace, Dec 6).
+5. Every correction becomes a check: a line in a file can be skipped; a check in code runs every time and passes or fails. Each check names the correction it came from, and is labelled code, proxy or judge.
+
+## What the code does today (read Dec 6)
+| After | Who checks | Gap |
+|---|---|---|
+| Edit preview | Editor seat, automatically (`autoedit._auto_review`) | Editor proposes the fix, Studio builds it, the same Editor reviews it. Sees up to 16 frame strips plus a scorecard, never the sound |
+| Video take | Script supervisor, only on a button (`capability_runner.run_video_review`) | Not automatic. One 6x5 contact sheet at 2 fps, 270 px. Browser takes never reach it |
+| Studio UI changes | Unit tests | Screenshot tests skip when Playwright is missing; nobody judges usability or looks |
+| All seats | Sonnet, same house rules | Different card, not a different mind |
+
+## Checker design
+- A checker is separate from the maker by role and by information: it gets the output, the rubric and Grace's past corrections, never the maker's reasoning.
+- Checkers run on their own after every take, every edit round and every UI change.
+- Grace sees the output only after the checker passed it, with the evidence attached.
+
+## Studio UX (Grace: "giant blocks of text… my brain hurts")
+Studio is for Grace, not for sale. Target: show, don't explain. Picture first, status as a tag, one main button, detail behind "why?".
+Deterministic check: `rules/ux-budget.yaml`, run by `bin/ux_check.js` in the live page.
+
+Baseline, Dec 6 (project baojun, 1512x793 window), after removing lesson codes from sentences:
+| Tab | First-screen words | Primary buttons | Result |
+|---|---|---|---|
+| Room | 214 | 1 | fail: words; "gates", "seats" |
+| Story | 143 | 1 | pass |
+| References | 107 | 5 | fail: buttons |
+| Scenes | 91 | 0 | fail: ".yaml" on screen |
+| Shots | 212 | 0 | fail: words |
+| Beats | 285 | 4 | fail: words, buttons |
+| Cut | 114 | 4 | fail: buttons |
+| ChatGPT | 188 | 2 | fail: words, buttons |
+| Jobs | 128 | 0 | pass |
+
+Other observations from screenshots: the Shots tab shows "no frame yet" on every shot while the header says "7 of 9 · edit in progress" (browser takes never imported); the Cut tab says it needs an approved edit plan while the Producer says to check the latest render there; the Room shows old auth errors inline.
+
+## Order of work
+1. UX: cut text on the failing tabs until `ux_check.js` passes; independent checker reviews screenshots.
+2. Edit checker: separate Cut checker after each preview round; graded against Grace's notes on 长风谣.
+3. Take checker: runs automatically on every take, denser frames per action beat.
+4. Studio logs which tabs Grace opens, so later priorities come from use.

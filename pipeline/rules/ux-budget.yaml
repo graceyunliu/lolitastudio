@@ -1,0 +1,13 @@
+# Studio UX budget (Dec 6, 2026). Grace: "half the time i don't want to use it because i just see giant blocks of text."
+# Checked by bin/ux_check.js, run in the real Studio page by an agent that did not write the change (rule: the builder never grades).
+# Each limit is pass/fail. Raise a limit only with Grace's yes; log why in docs/HISTORY.md.
+words_above_fold_max: 150      # visible words in the first screen of each tab, collapsed sections excluded
+primary_buttons_max: 1         # visible .btn.primary per tab: one obvious next action
+banned_on_screen:              # internal words that belong in files, not in the UI
+  - '\bL\d{3}\b'               # lesson codes
+  - '\bAGE-\d+\b'              # Linear tickets
+  - '\bSIG-\d+\b'
+  - '\.(yaml|json|jsonl|md)\b' # file names
+  - '\b(pipeline|projects|kb)/' # paths
+  - '\b(seat|gate|capability|provenance|knowledge pack)s?\b'
+tabs: [room, story, refs, scenes, shots, beats, cut, bridge, jobs]

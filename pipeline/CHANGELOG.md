@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-06 (Lead engineer, chat)
+
+- UI: lesson codes like "(L029)" no longer appear inside on-screen sentences; they stay in the rules popover. Why: Grace finds Studio a wall of text.
+- New check: `rules/ux-budget.yaml` plus `bin/ux_check.js` (150 first-screen words per tab, one primary button, no internal words). Baseline: 2 of 9 tabs pass. Why: every correction becomes a check that runs on every UI change, run by an agent that did not write the change.
+
 Every change to `bin/`, `rules/`, `templates/` goes here with the date and which chat made it.
 Rule: pipeline code is changed in the **pipeline chat**. A production chat may hot-fix a blocker, but must add an entry here and flag it to the pipeline chat.
 

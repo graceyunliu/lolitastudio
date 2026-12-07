@@ -829,6 +829,7 @@ function stageTab(){const ph=S.phase;
 // <slice1-pure> pure helpers, run in node by tests/test_slice1.py on the data Studio sends
 // Pipeline wording rewritten for Grace: no CLI flags, no `lgc.py ...` commands (the server rewrites too; this is the safety net)
 function plainMsg(t){t=String(t==null?"":t);
+  t=t.replace(/\s*\((?:L\d{3}(?:,\s*)?)+\)/g,"").replace(/\s*\[(?:L\d{3}(?:,\s*)?)+\]/g,"");   // lesson codes stay in the rules popover, not in sentences
   t=t.replace(/Use --again for another take\.?/g,"Press “It's a new take: allow it” for another take.");
   t=t.replace(/[,;]?\s*(?:or|then)\s+(?:run\s+|paste\s+)?`(?:python3 )?(?:bin\/)?lgc\.py[^`]*`(?:\s+into a Claude chat)?/g,"");
   t=t.replace(/\s*\(\s*`(?:python3 )?(?:bin\/)?lgc\.py[^`]*`\s*\)/g,"");
