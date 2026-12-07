@@ -89,9 +89,9 @@ VIDEO_REVIEW_SCHEMA = {
     "type": "object",
     "properties": {
         "summary": {"type": "string"},
-        "continuity_issues": {"type": "array", "items": {"type": "string"}},
-        "action_and_camera_issues": {"type": "array", "items": {"type": "string"}},
-        "identity_and_prop_issues": {"type": "array", "items": {"type": "string"}},
+        "continuity_issues": {"type": "array"},
+        "action_and_camera_issues": {"type": "array"},
+        "identity_and_prop_issues": {"type": "array"},
         "recommendation": {"type": "string", "enum": ["keep", "revise", "reject"]},
         "revision_brief": {"type": "string"},
     },
@@ -598,6 +598,8 @@ Name observable continuity, action/camera, identity, costume, weapon or prop fai
     response = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=VIDEO_REVIEW_SCHEMA)
     if response.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=response.get("error") or response.get("status"), pipe=pipe)
+    for key in ("continuity_issues", "action_and_camera_issues", "identity_and_prop_issues"):   # any item shape (Dec 7)
+        response["artifact"][key] = _as_lines(response["artifact"].get(key))
     tasks.save_artifact(project, task["id"], response["artifact"], pipe=pipe)
     return tasks.transition(project, task["id"], "needs_approval", detail=f"Specialist review of {os.path.basename(clip)} is ready for Grace.", pipe=pipe)
 
