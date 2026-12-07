@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 09:38 (stills window ticks)
+
+The Make stills window skips a chained beat's opening shot.
+
 ## 2026-12-07 09:34 (send back keeps reason)
 
 A sent-back prompt keeps the take's rejection reason.
