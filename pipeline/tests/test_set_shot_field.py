@@ -26,4 +26,6 @@ check("after a list field", ui.set_shot_field("fx", "S10", "decision", "x", afte
 old = os.path.join(root, "old.png"); open(old, "w").write("x"); os.utime(old, (1e9, 1e9))
 check("stills older than a saved decision are remade", lgc._before_decision({"decision_at": "2026-12-07T13:40:00"}, [old]))
 check("no decision time, no remake", not lgc._before_decision({"decision": "x"}, [old]))
+new = os.path.join(root, "new.png"); open(new, "w").write("x")
+check("the stills check covers only stills made after the decision", lgc.stills_to_check({"id": "S09", "decision_at": "2026-12-07T13:40:00"}, [old, new]) == [new])
 print(f"{sum(R)} passed, {len(R) - sum(R)} failed"); sys.exit(0 if all(R) else 1)

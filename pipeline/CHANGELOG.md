@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 13:45 (check scope)
+
+The stills check skips stills made before a shot's decision.
+
 ## 2026-12-07 13:43 (gate message)
 
 A refused take says what to do instead of showing a traceback.

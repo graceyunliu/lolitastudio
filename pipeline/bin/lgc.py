@@ -659,8 +659,16 @@ def rejected_names(d):
 def stills_to_check(s, files, rejected=()):
     """The stills a stills check must cover for a shot: not rejected; end stills only when the plan has an end."""
     need_end = end_needed(s)
-    return [f for f in files if os.path.basename(f) not in rejected
-            and (need_end or not re.search(r"_end[_.\-]", os.path.basename(f), re.I))]
+    out = [f for f in files if os.path.basename(f) not in rejected
+           and (need_end or not re.search(r"_end[_.\-]", os.path.basename(f), re.I))]
+    # Dec 7, 罗真与杨也 S09/S10: stills made before the shot's decision are for a shot that no longer exists; when newer
+    # ones exist, only those are checked (the old ones stay on disk and under Other versions)
+    try:
+        t = datetime.datetime.fromisoformat(str(s.get("decision_at"))).timestamp() if s.get("decision_at") else None
+    except ValueError:
+        t = None
+    newer = [f for f in out if t and os.path.exists(f) and os.path.getmtime(f) >= t]
+    return newer if newer else out
 
 
 def check_covers(v, files):
