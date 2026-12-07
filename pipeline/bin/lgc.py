@@ -949,8 +949,8 @@ def task_steps(d):
         st = e["status"]
         if st in ("running", "prepared"):
             out["running"].append({"who": "Studio", "text": f"Studio: working on {label} (results wait for you on the {tab} tab)", "kind": "task_running", "shots": [], "blocked": False})
-        elif st == "needs_approval" and cap == "review_video":
-            continue                   # a take's review is shown on the take; keeping or rejecting the take is the decision
+        elif cap == "review_video":
+            continue                   # shown on the take, and Studio retries a failed one itself; the decision is keep or reject
         elif st == "needs_approval":
             out["needs_approval"].append({"who": "You", "text": f"You: review and approve {label} on the {tab} tab", "kind": "task_approval", "shots": [], "blocked": False})
         elif st == "failed":
