@@ -8,7 +8,7 @@ if ! git diff --cached --name-only | grep -qE '^pipeline/(bin|rules|tests|templa
   exit 0
 fi
 py=python3
-[ -x "$root/pipeline/tools/python312/bin/python3" ] && "$root/pipeline/tools/python312/bin/python3" -c 1 2>/dev/null && py="$root/pipeline/tools/python312/bin/python3"
+[ -x "$root/pipeline/tools/python312/bin/python3" ] && "$root/pipeline/tools/python312/bin/python3" -c 'import yaml' 2>/dev/null && py="$root/pipeline/tools/python312/bin/python3"
 echo "Studio pre-commit: running the quick check (bin/check fast)..."
 if ! "$py" "$root/pipeline/bin/check" fast; then
   echo ""

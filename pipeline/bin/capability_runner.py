@@ -17,6 +17,7 @@ import room
 import knowledge_gate
 import prompt_context
 import knowledge_retrieval
+import knowledge_feedback
 from studio_files import atomic_write, take_lock, write_text
 
 
@@ -399,6 +400,13 @@ def run_finish_task(project, capability, pipe=tasks.PIPE):
             finish_input["approved_cut"] = final
         elif progress["gates"]["release"]["state"] != "done":
             raise tasks.CapabilityTaskError("record release evidence before proposing reusable learning")
+    if capability == "promote_learning":
+        project_sources = set(knowledge_feedback.project_health(project, pipe).get("sources") or [])
+        finish_input["knowledge_evidence"] = {
+            "project": knowledge_feedback.project_health(project, pipe),
+            "events": knowledge_feedback.events(project, pipe),
+            "portfolio": [row for row in knowledge_feedback.aggregate(pipe) if row.get("source") in project_sources],
+        }
     task = tasks.prepare(project, capability, scope={"project": str(project)}, inputs=finish_input, runner="studio_seat_task", pipe=pipe)
     tasks.transition(project, task["id"], "running", pipe=pipe)
     seat = _seat(spec["seat"]); task_dir = os.path.join(directory, task["artifact_dir"])
@@ -618,6 +626,8 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE):
             raise tasks.CapabilityTaskError("shots missing required production fields: " + ", ".join(incomplete))
         _write_yaml(directory, "shots.yaml", {"shots": shots, "provenance": provenance})
         _write_yaml(directory, "groups.yaml", {"groups": groups, "provenance": provenance})
+    if capability != "develop_source":
+        knowledge_feedback.record(project, "survived", task=task_id, capability=capability, pipe=pipe)
     return tasks.transition(project, task_id, "completed", detail=f"Approved {capability.replace('_', ' ')} and wrote its canonical project artifacts.", pipe=pipe)
 
 
@@ -645,6 +655,8 @@ def approve_source_direction(project, task_id, direction_id, remix_note="", pipe
                   "supplied": (task.get("inputs") or {}).get("library_candidates") or [],
                   "knowledge_pack": task.get("knowledge_pack")}
     _write_yaml(directory, "source/source-provenance.yaml", provenance)
+    knowledge_feedback.record(project, "selected", task=task_id, capability="develop_source",
+                              sources=[row.get("path") for row in direction.get("used") or [] if row.get("path")], pipe=pipe)
     return tasks.transition(project, task_id, "completed", detail=f"Direction {direction.get('id')} selected and saved with provenance.", pipe=pipe)
 
 

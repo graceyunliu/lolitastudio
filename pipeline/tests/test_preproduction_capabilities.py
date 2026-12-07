@@ -11,6 +11,7 @@ sys.path.insert(0, BIN)
 
 import capability_runner as runner
 import capability_tasks as tasks
+import knowledge_feedback
 import studio_routes
 import studio_preproduction_routes  # noqa: F401
 
@@ -56,6 +57,7 @@ def main():
         assert "Grace's remix" in selected and "Keep the ending unresolved" in selected
         provenance = yaml.safe_load(open(os.path.join(root, "source", "source-provenance.yaml"), encoding="utf-8"))
         assert provenance["selected_direction"] == "A" and len(provenance["used"]) == 3
+        assert knowledge_feedback.project_health(root, tasks.PIPE)["source_count"] == 3
 
         script = stage(root, "design_structure", {"logline": "She crosses.", "beats": [{"id": "B01", "time": "0-5", "story_purpose": "Commit", "visible_action": "She steps into water", "characters": ["hero"], "location": "street"}], "characters": ["hero"], "sets": ["street"], "dialogue_notes": []})
         runner.approve(root, script)
@@ -69,6 +71,7 @@ def main():
         runner.approve(root, plan)
         state = runner.preproduction_state(root)
         assert state["complete"] and state["next"] is None
+        assert knowledge_feedback.project_health(root, tasks.PIPE)["survived"] == ["design_structure", "build_bibles", "plan_shots"]
         assert yaml.safe_load(open(os.path.join(root, "groups.yaml"), encoding="utf-8"))["groups"][0]["shots"] == ["S01"]
 
         revise = stage(root, "develop_source", {"title": "Flood", "premise": "Cross before dawn", "source_brief": "Draft.", "creative_constraints": [], "open_questions": ["Red or blue coat?"]})

@@ -2,6 +2,12 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 AGE-389 Slice 7, attributable taste feedback (Codex, pipeline chat)
+- Studio now records the KB sources chosen with a story direction and whether they survive approval of the script, visual bibles, shot plan, and release. Loading or searching a source does not count.
+- The Story workflow shows a compact, collapsed Creative memory summary. The end-of-project learning task receives the actual decision ledger and cross-project counts instead of reconstructing evidence from memory.
+- Canonical KB status still changes only through the existing separate learning approval. Added deterministic aggregation, deduplication, and tests.
+- Fixed the pre-commit interpreter probe so it uses the bundled Python only when that interpreter can import Studio's required YAML dependency; otherwise it uses the working system Python.
+
 ## 2026-12-06 (Lead engineer, chat)
 
 - UI: lesson codes like "(L029)" no longer appear inside on-screen sentences; they stay in the rules popover. Why: Grace finds Studio a wall of text.
