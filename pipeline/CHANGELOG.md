@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 13:43 (gate message)
+
+A refused take says what to do instead of showing a traceback.
+
 ## 2026-12-07 13:40 (kb, creative chat)
 
 composition.md: shape relationships from 耿嘉辉's game-art post (general). architecture.md: overlap note on the place list. No code changed. Backup: _to_delete/composition-relations-2026-12-07/.

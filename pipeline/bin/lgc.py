@@ -1837,7 +1837,11 @@ def cmd_group(a):
                                     "Keep every person, costume, prop, the light and the weather the same from shot to shot.")
             prompt = re.sub(r" The first frame is the establishing view \([^)]*\): hold it for half a second, then cut to Shot 1\.", "", prompt)
         import knowledge_gate
-        knowledge_gate.require_prompt(d, gi["id"], prompt, gi.get("prompt_provenance"))
+        try:
+            knowledge_gate.require_prompt(d, gi["id"], prompt, gi.get("prompt_provenance"))
+        except knowledge_gate.GateError as e:       # Dec 7, G11: the cost window showed a Python traceback
+            sys.exit(f"Nothing was sent. {gi['id']}'s prompt was approved against an older version of the project ("
+                     + "; ".join(l.strip("- ") for l in str(e).splitlines()[1:]) + "). Press Assign prompt to Seedance engineer on this beat and approve the new prompt.")
         print(V.submit(d, gi["id"], model, a.provider, start, end, prompt, dur, "720p", None, env(), left, None,
                        jtype="video", dry=a.dry_run, again=a.again, audio=True, version=p.get("_version") or "", aspect=p.get("_aspect", "9:16")))
     except SystemExit as e:
