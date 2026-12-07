@@ -47,7 +47,7 @@ Other observations from screenshots: the Shots tab shows "no frame yet" on every
 3. Take checker: runs automatically on every take, denser frames per action beat.
 4. Studio logs which tabs Grace opens, so later priorities come from use.
 
-## Two kinds of check (Grace, Dec 6, from the 天门 A/B test)
+## Two kinds of check (Grace, Dec 6, from her Dreamina A/B test)
 - **Did we build it right?** Frames match the prompt: look, faces, sides, timing, moves. This is what the Script supervisor review does today.
 - **Did we build the right thing?** A viewer gets the story. Nothing in Studio checks this on the output today.
 
