@@ -17,7 +17,7 @@
       if (p.closest("[data-content], .rmsg, textarea")) continue;   // the project's own words (shot lists, script, chat) are content, not Studio talking
       above += (n.textContent.match(/[A-Za-z]+|[一-鿿]{1,2}/g) || []).length;
       if (!p.closest(".rmsg")) for (const re of BANNED) (n.textContent.match(re) || []).forEach(x => hits.push(x)); }   // chat bubbles: governed by team/house-rules.md, not this check
-    const primary = [...document.querySelectorAll(".btn.primary")].filter(b => vis(b) && b.getBoundingClientRect().top < H).length;   // first screen only, like the word count
+    const primary = [...document.querySelectorAll(".btn.primary")].filter(b => vis(b) && !b.closest("details:not([open])") && b.getBoundingClientRect().top < H).length;   // first screen only; a closed section hides its buttons   // first screen only, like the word count
     const fails = [];
     if (above > LIM.words) fails.push(`${above} words on the first screen (max ${LIM.words})`);
     if (primary > LIM.primary) fails.push(`${primary} primary buttons (max ${LIM.primary})`);

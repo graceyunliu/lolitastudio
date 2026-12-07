@@ -1604,7 +1604,7 @@ $("#bopen").onclick=async()=>{const r=await api("/api/chatgpt",{});if(!r.ok)toas
 $("#binbox").onclick=()=>api("/api/reveal",{path:S.inbox_dir});
 $("#bjob").onclick=()=>jobDialog();
 function renderJobHint(){const P=jobPlan(S),n=P.starts.length,f=P.fixes.length,e=P.ends.filter(x=>x.on).length;
-  $("#bjob").disabled=false;
+  $("#bjob").disabled=!(n||f||e);   // nothing to make: not the main action (AGE-405 check)
   $("#jobhint").textContent=`Pick stills and Studio makes them through Codex on your ChatGPT plan. Available: ${n} start still${n===1?"":"s"}${e?`, ${e} planned end still${e===1?"":"s"}`:""}${f?`, ${f} fix${f===1?"":"es"} from the stills check`:""}.`}
 // ---------- Run stills check (2026-11-28): Claude on Grace's plan checks every still no current check covers ----------
 async function checkDialog(after){closePop();const box=$("#mbox");box.classList.remove("costwin","wide");$("#modal").classList.add("on");
