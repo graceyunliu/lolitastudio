@@ -75,6 +75,27 @@ def test_prompt_gate():
     assert any("changed after" in x for x in changed)
 
 
+def test_chat_prompt_gate():
+    d = project(False)
+    sources = "\n".join(f"- `{source}`" for source in G.prompt_required_sources(d))
+    checklist = "\n".join(f"- [x] check {number + 1}" for number in range(G.before_sending_count()))
+    artifact = f"""# Prompt
+one coherent provider prompt
+
+## Sources read
+{sources}
+
+## Before sending
+{checklist}
+"""
+    assert G.validate_chat_prompt(d, artifact) == []
+    assert G.require_chat_prompt(d, artifact)
+    broken = artifact.replace("## Before sending", "## Notes")
+    assert any("Before sending" in problem for problem in G.validate_chat_prompt(d, broken))
+    unchecked = artifact.replace("- [x] check 1", "- [ ] check 1")
+    assert any("current KB list" in problem for problem in G.validate_chat_prompt(d, unchecked))
+
+
 def test_markdown_prompt_bridge():
     d = tempfile.mkdtemp(prefix="prompt-source-")
     write(os.path.join(d, "structure", "prompts.md"), """# Prompts
@@ -110,6 +131,7 @@ if __name__ == "__main__":
     test_edit_gate()
     test_mentions_outside_sources_do_not_count()
     test_prompt_gate()
+    test_chat_prompt_gate()
     test_markdown_prompt_bridge()
     test_group_source_and_gate_metadata_survive_resolution()
     print("PASS knowledge gate")
