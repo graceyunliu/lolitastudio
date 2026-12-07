@@ -204,7 +204,19 @@ def plan_problems(directory, artifact):
             out.append(f"{s.get('id')} lacks {', '.join(miss)}")
         if s.get("emotion") and not (s.get("scene") and s.get("camera_setup") and s.get("blocking")):
             out.append(f"{s.get('id')} has people but no scene, camera_setup and blocking")
+    try:
+        import videogen
+        model = ((p.get("project") or {}).get("video_model"))
+        model = model[0] if isinstance(model, list) and model else model
+        hi = videogen.DURATION.get(str(model), (0, 999))[1]
+    except Exception:
+        hi = 999
+    by_shot = {str(s.get("id")): s for s in shots}
     for g in artifact.get("groups") or []:
+        ts = [by_shot[str(i)].get("time") for i in g.get("shots") or [] if str(i) in by_shot]
+        ts = [x for x in ts if isinstance(x, list) and len(x) == 2]
+        if ts and max(x[1] for x in ts) - min(x[0] for x in ts) > hi:   # Dec 7: G11 (17 s) could not be sent to a 15 s model
+            out.append(f"group {g.get('id')}: {max(x[1] for x in ts) - min(x[0] for x in ts):g} s is longer than the video model allows ({hi} s); split it")
         if str(g.get("anchor")) not in [str(x) for x in g.get("shots") or []]:
             out.append(f"group {g.get('id')}: anchor must be one of its shot ids, not {str(g.get('anchor'))[:40]!r}")
     try:

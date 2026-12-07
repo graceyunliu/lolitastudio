@@ -1215,13 +1215,18 @@ def submit(d, shot, model, provider, start, end, prompt, duration, res, seed, en
             reserved = next(job for job in jobs if job["pid"] == reservation)
             reserved.update(fields)
             write_jobs(d, jobs)
-    except BaseException:
+    except BaseException as exc:
         with jobs_lock(d):
             jobs = read_jobs(d)
             reserved = next((job for job in jobs if job["pid"] == reservation and job["state"] == "submitting"), None)
-            if reserved is not None:
-                reserved.update(state="submission_unknown",
-                                error="Studio did not save a provider job ID. Check the provider’s history before trying again.")
+            if reserved is not None and "Nothing was charged" in str(exc):
+                reserved.update(state="failed", error=str(exc).strip().splitlines()[-1][:300])   # refused before sending: safe to try again
+                write_jobs(d, jobs)
+            elif reserved is not None:
+                # Dec 7: keep what went wrong; "check the provider's history" alone left Grace with nothing to act on
+                reserved.update(state="submission_unknown", cause=f"{type(exc).__name__}: {str(exc)[-400:]}",
+                                error="Studio did not save a provider job ID. Check the provider’s history before trying again. Cause: "
+                                      + (str(exc).strip().splitlines() or [type(exc).__name__])[-1][:200])
                 write_jobs(d, jobs)
         raise
     return plan + "  submitted"

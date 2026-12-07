@@ -2549,7 +2549,7 @@ function productionControl(){
   const takeReview=beats.find(b=>b.takes.length&&!b.keeper_take);
   let title="Production complete",body="Every beat has an approved take. Continue to Cut.",action="cut",id="";
   // Dec 7: prompts are written in the background while frames are still being reviewed, so ready beats go first
-  const readyGen=beats.filter(b=>(b.start||TXT(b.model))&&b.prompt_provenance?.task&&!b.takes.length&&!b.jobs.some(j=>j.state==="submitted"));
+  const readyGen=beats.filter(b=>(b.start||TXT(b.model))&&b.prompt_provenance?.task&&!b.takes.length&&!b.jobs.some(j=>["submitted","submitting","submission_unknown"].includes(j.state)));   // never resend one the provider may already have
   const readyNP=beats.filter(b=>(b.start||TXT(b.model))&&!b.prompt_provenance?.task&&!promptBusy(b.id));
   if(promptWaiting.length){title=`Review ${promptWaiting.length} video prompt${promptWaiting.length>1?"s":""} or direction${promptWaiting.length>1?"s":""}`;body=`Ready: ${esc(promptWaiting.map(x=>(x.scope||{}).group).join(", "))}. Approve each one, or ask for changes.`;action="review-prompt";id=promptWaiting[0].id}
   else if(readyNP.length){title=`Assign video prompts for ${readyNP.length} beat${readyNP.length>1?"s":""} with an approved start frame`;body="The creative director and the Seedance engineer write each from the approved plan, bibles and the model's rules; each comes back for your approval.";action="prompt";id=readyNP.map(b=>b.id).join(",")}
