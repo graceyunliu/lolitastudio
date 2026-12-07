@@ -41,7 +41,7 @@ import capability_tasks  # noqa: E402
 import capability_runner  # noqa: E402
 import studio_routes  # noqa: E402
 import studio_preproduction_routes  # noqa: F401,E402 (registers modular routes)
-from studio_files import atomic_write, take_lock  # noqa: E402
+from studio_files import append_jsonl, atomic_write, take_lock  # noqa: E402
 
 IMG = (".png", ".jpg", ".jpeg", ".webp")
 
@@ -4014,6 +4014,12 @@ class H(BaseHTTPRequestHandler):
                 return self._send(400, {"ok": False, "msg": str(exc)})
             except OSError:
                 return self._send(500, {"ok": False, "msg": "Studio could not save this research change. Try again."})
+        if u.path == "/api/tab-open":   # AGE-407: which tabs Grace opens, so later priorities come from real use (local only)
+            tab_ = re.sub(r"[^a-z_-]", "", str(q.get("tab") or "").lower())[:20]
+            if tab_:
+                append_jsonl(os.path.join(lgc.ROOT, "usage", "tabs.jsonl"),
+                             {"at": datetime.datetime.now().isoformat(timespec="seconds"), "tab": tab_, "project": str(q.get("project") or "")[:60]})
+            return self._send(200, {"ok": True})
         if u.path in ("/api/estimate", "/api/spend") and not q.get("project"):
             return self._send(400, {"ok": False, "msg": "Choose a project before checking or confirming a cost."})
         if not self._select_project(q):

@@ -1451,6 +1451,7 @@ function renderStory(){
 // it, and coming back does not reopen it until a card is clicked (Grace, Nov 28 01:12: it covered the Room's side panel).
 const DRAWER_TABS=["shots"];
 function tab(t, roomContext=null){
+  if(t!==document.body.dataset.tab){try{fetch(`/api/tab-open?tab=${encodeURIComponent(t)}&project=${encodeURIComponent(S.id||"")}`,{method:"POST"})}catch(e){}}   // AGE-407: local usage log
   windowURL.searchParams.set("tab",t);
   history.replaceState(null,"",windowURL);
   closePop();
