@@ -1126,7 +1126,7 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
                 pk = next((x for x in shots if x.get("id") == chain), {})
                 if pk.get("keeper_clip"):
                     chain_ready.append(sid)
-            elif not t2v and not approved and starts and (_before_refs(p, d, s, starts) or _before_decision(s, starts)):
+            elif not t2v and not approved and starts and (_before_refs(p, d, s, starts) or _before_decision(s, [f for f in starts if os.path.basename(f) not in rej])):
                 make_start.append(sid)                 # every still predates the people's approved references or the decision: remake
             elif not t2v and not approved:
                 v = V.get(sid)

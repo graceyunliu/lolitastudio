@@ -1309,7 +1309,11 @@ async function renderDrawer(id,keepScroll){
     if(a==="start_only"){body.on=b.dataset.on!=="0";const r=await api("/api/review",body);toast(r.ok?r.msg:(r.msg||"This needs the new Studio: restart it from the Dock."));if(r.ok)await load();return}
     if(a==="start"||a==="end"){const r=await api("/api/review",body);if(!r.ok){toast(r.msg);return}
       toast(r.moved?`${base(b.dataset.f)} is now the ${a} (it was the ${r.moved==="end"?"end":"start"})`:(a==="start"?"Start frame approved":"End frame approved"));await load();return}
-    if(a==="reject"){const r=prompt((s.intent?`You wanted: “${s.intent}”\n`:"")+"Why reject it? (saved in the take log; write \"feeling didn't land\" if that's why)","");if(r===null)return;body.reason=r||"rejected"}
+    // Dec 7: no browser prompt box (it froze the page on S09); the reason is typed in a box under the still
+    if(a==="reject"){if(b.dataset.open)return;b.dataset.open="1";const box=document.createElement("div");box.style.cssText="width:100%;margin:4px 0";
+      box.innerHTML=`<textarea rows="2" style="width:100%" placeholder="${esc((s.intent?`You wanted: ${s.intent}. `:"")+"Why reject it? Saved in the take log.")}"></textarea><button class="btn small primary">Reject this still</button>`;
+      b.parentElement.appendChild(box);box.querySelector("textarea").focus();
+      box.querySelector("button").onclick=()=>{body.reason=box.querySelector("textarea").value.trim()||"rejected";act(body,"Rejected")};return}
     act(body,{start:"Start frame approved",end:"End frame approved",clip:"Clip kept",unset:"Undone",reject:"Rejected",unreject:"Back with the candidates"}[a]);
   });
 }
