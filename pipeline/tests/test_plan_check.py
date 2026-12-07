@@ -128,6 +128,10 @@ def main():
     assert ctx["decisions"]["copywriter"]["dialogue"] == [{"shot": "S02", "line": "luo: bye."}], ctx["decisions"]["copywriter"]
     assert ctx["decisions"]["creative_director"]["story_purpose"] == "the goodbye"
 
+    # Grace's answer to a stills-check question goes into the still prompt
+    assert "Decided: an insert of her hand" in images.shot_prompt({"masters": []}, {}, {"id": "S17", "decision": "an insert of her hand"})
+    assert "/api/decide" in ui
+
     # approved steps can be redone from the Story tab
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
     assert "data-capredo" in ui and 's.make!=="edit"' in ui and "Studio's plan check" in ui

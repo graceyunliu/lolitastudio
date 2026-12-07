@@ -3603,6 +3603,24 @@ def vprompt(pid, sid):
     return lgc.video_prompt(d, s) if s else {"error": f"no shot {sid}"}
 
 
+def decide_shot(pid, b):
+    """Grace answers a stills-check question on one shot (Dec 7, S17: insert of the hand, or her in frame?). The answer
+    is saved on the shot as `decision`, goes into every still prompt for it, and clears the shot's "needs you" stop so
+    its remake is the next step."""
+    import autofix as A
+    sid, text = str(b.get("shot") or ""), " ".join(str(b.get("text") or "").split())[:600]
+    if not sid or not text:
+        return {"ok": False, "msg": "Write the decision in a sentence."}
+    if not set_shot_field(pid, sid, "decision", text, after="notes"):
+        return {"ok": False, "msg": f"No shot {sid}."}
+    d = os.path.join(lgc.PROJ, pid)
+    st = A.load_state(d)
+    if sid in (st.get("shots") or {}):
+        st["shots"].pop(sid)
+        A.save_state(d, st)
+    return {"ok": True, "msg": f"Saved on {sid}. Its next still uses your decision: remake it from NEXT or the Make stills window."}
+
+
 def set_shot_field(pid, sid, field, value, after="subject_action"):
     """Sets (or removes, value=None) one top-level field of one shot in shots.yaml, editing only that line."""
     d = os.path.join(lgc.PROJ, pid)
@@ -4200,6 +4218,8 @@ class H(BaseHTTPRequestHandler):
                     return result.get("status") == "needs_approval", result.get("detail") or result.get("status")
                 task = _task(self.pid, "reference", "capability", f"study reference {os.path.basename(video)}", 0, go_reference_study)
                 return self._send(200, {"ok": True, "task": task["id"], "msg": "Studio is studying the reference. The result will wait for review in Jobs."})
+            if u.path == "/api/decide":
+                return self._send(200, decide_shot(self.pid, json.loads(raw or b"{}")))
             if u.path == "/api/charrefs":
                 return self._send(200, charrefs(self.pid, json.loads(raw or b"{}")))
             if u.path == "/api/refedit":

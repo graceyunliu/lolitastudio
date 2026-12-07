@@ -912,7 +912,7 @@ function drawerStep(s,S,inBeat){
   // auto-fix inside the stills check (2026-11-28): Studio says what it is doing, or why it stopped
   const af=s.autofix;
   if(af&&!s.keeper_clip){
-    if(af.state==="running") return {key:"autofix",text:`Auto-fixing (round ${af.round||1} of ${af.rounds||2}): Studio sends the stills check's fix to Atlas, then Claude checks the new still.`,gpt:"",clip:""};
+    if(af.state==="running") return {key:"autofix",text:`Auto-fixing (round ${af.round||1} of ${af.rounds||2}): Studio sends the stills check's fix to the still model that made it, then Claude checks the new still.`,gpt:"",clip:""};
     if(af.state==="stuck") return {key:"stuck",text:`Stuck after ${af.rounds||2} tries: ${af.reason||"the stills check still says FIX"}`,gpt:"main",clip:""};
     if(af.state==="grace") return {key:"grace",text:`Needs you: ${af.reason||"a design choice the stills check cannot make"}`,gpt:"main",clip:""};
     if(af.state==="paused") return {key:"paused",text:`Auto-fix paused at $${(+(af.spent||0)).toFixed(2)}: approve more? (Run stills check)`,gpt:"quiet",clip:""};
@@ -1197,7 +1197,8 @@ async function renderDrawer(id,keepScroll){
   const gptMain=!S.t2v&&step.gpt==="main", gptQuiet=!S.t2v&&!gptMain&&!(chainId!==null&&!s.keeper_still);
   const runBtn=step.key==="check"?`<button class="btn small primary" id="drun" ${S.stills_check_running?"disabled":""}>${S.stills_check_running?"Stills check running…":"Run stills check"}</button>`:"";
   const gptBtn=gptMain?`<button class="btn small primary" id="dgpt">${step.key==="makeend"?"Make the end still in ChatGPT (free)":"Make in ChatGPT (free)"}</button>`:"";
-  const stepLine=`<p class="dstep" id="dstep" data-step="${esc(step.key)}">${esc(step.text)}</p>`;
+  const stepLine=`<p class="dstep" id="dstep" data-step="${esc(step.key)}">${esc(step.text)}</p>`+(step.key==="grace"?
+    `<div class="dgrace" style="margin:0 0 10px"><textarea id="gdec" rows="2" style="width:100%" placeholder="Your decision in one sentence, e.g. an insert of her hand only, no face"></textarea><button class="btn primary small" id="gdecgo">Save decision</button></div>`:"");
   const parts=[];
   if(!S.t2v) parts.push(s.keeper_still?(s.end_frame_file?"Start and end frames approved":needEnd?"Start frame approved, end frame not yet":"Start frame approved")
     :chainId!==null?`Starts from ${chainId||"the shot before"}'s last frame`:others.length?`${others.length} still${others.length>1?"s":""} to choose from, none approved`:"No stills yet");
@@ -1259,6 +1260,7 @@ async function renderDrawer(id,keepScroll){
   dr.classList.add("on"); document.body.classList.add("dopen"); if(keepScroll) dr.scrollTop=y;
   const card=document.querySelector(`.card[data-id="${CSS.escape(id)}"]`); if(card&&!keepScroll) setTimeout(()=>card.scrollIntoView({block:"nearest",behavior:"smooth"}),220);
   $("#dclose").onclick=closeDrawer;
+  {const g=$("#gdecgo");if(g)g.onclick=async()=>{const x=await api("/api/decide",{shot:id,text:$("#gdec").value});toast(x.msg);if(x.ok)load()}}
   dr.querySelectorAll("[data-rev]").forEach(b=>b.onclick=e=>{e.stopPropagation();reveal(b.dataset.rev)});
   dr.querySelectorAll("[data-copyseed]").forEach(b=>b.onclick=e=>{e.stopPropagation();copyText(b.dataset.copyseed,`Seed ${b.dataset.copyseed} copied`)});
   dr.querySelectorAll("[data-useseed]").forEach(b=>b.onclick=e=>{e.stopPropagation();const x={kind:"clips",shot:id,model:b.dataset.usemodel||s.model||"eigen_h3",again:true,seed:+b.dataset.useseed};if(b.dataset.useexp)x.expand=b.dataset.useexp;costFlow(x)});

@@ -379,6 +379,8 @@ def written_card(d, p, P, shot, which, shot_ids):
             parts.append(f"Camera: about {h:.1f} metres above the ground ({ang}){tw}, {c.get('lens', 35)}mm lens.")
         if shot.get("framing"):
             parts.append("Framing: " + str(shot["framing"]))
+        if shot.get("decision"):                         # Grace's answer to a stills-check question wins over the layout
+            parts.append("Decided: " + str(shot["decision"]))
         sf = str(shot.get("start_frame") or "")
         sf = re.sub(r"^[^:]*\.(?:png|jpe?g|webp):\s*", "", sf)
         if sf and not sf.lower().startswith("none"):

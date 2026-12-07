@@ -115,6 +115,8 @@ def shot_prompt(p, P, shot, layout_line=None, which="start", aspect="9:16"):
     parts = []
     if who:
         parts.append("Use the attached reference images for each character's face, hair and costume; keep them identical.")
+    if shot.get("decision"):                             # Grace's answer to a stills-check question wins over the layout
+        parts.append("Decided: " + str(shot["decision"]))
     frame = shot.get("start_frame") if which == "start" else shot.get("end_frame")
     if frame and not re.search(r"\.(png|jpe?g|webp)$", str(frame), re.I):
         parts.append(str(frame))

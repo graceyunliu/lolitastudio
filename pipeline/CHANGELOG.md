@@ -6,6 +6,10 @@ The full history, one row per change with the reason and the backup folder, is i
 
 李白 portrait edit (R29): two universal fast-action rules in editing.md; three situational options with use-when lines (portrait shape, angle_cycle card, calm face). No code changed. Backup: _to_delete/libai-portrait-2026-12-07/.
 
+## 2026-12-07 06:49 (stills decisions)
+
+Answer a stills-check question in the shot drawer; the answer goes into the still prompts.
+
 ## 2026-12-07 06:40 (kb, creative chat)
 
 Two reference studies (孙悟空 cinematic R28, 武则天 30 s edit) filed into existing routed files, scoped to 仙侠 / 武侠 music videos and story fights; three technique cards and two concept cards added. No code changed. Backup: _to_delete/mv-xianxia-learnings-2026-12-07/.
