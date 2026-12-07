@@ -26,7 +26,7 @@ Grace's target: Studio checks its own work, and she spends her time evaluating o
 Studio is for Grace, not for sale. Target: show, don't explain. Picture first, status as a tag, one main button, detail behind "why?".
 Deterministic check: `rules/ux-budget.yaml`, run by `bin/ux_check.js` in the live page.
 
-Baseline, Dec 6 (project baojun, 1710x897 CSS px window; first screen only), after removing lesson codes from sentences:
+Baseline, Dec 6, primary buttons counted on the first screen only (project baojun, 1710x897 CSS px window; first screen only), after removing lesson codes from sentences:
 | Tab | First-screen words | Primary buttons | Result |
 |---|---|---|---|
 | Room | 214 | 1 | fail: words; "gates", "seats" |
@@ -34,8 +34,8 @@ Baseline, Dec 6 (project baojun, 1710x897 CSS px window; first screen only), aft
 | References | 107 | 5 | fail: buttons |
 | Scenes | 91 | 0 | fail: ".yaml" on screen |
 | Shots | 212 | 0 | fail: words |
-| Beats | 285 | 4 | fail: words, buttons |
-| Cut | 114 | 4 | fail: buttons |
+| Beats | 285 | 2 | fail: words, buttons |
+| Cut | 114 | 2 | fail: buttons |
 | ChatGPT | 188 | 2 | fail: words, buttons |
 | Jobs | 128 | 0 | pass |
 
@@ -70,3 +70,4 @@ A fresh agent that did not write the change checked commit 15603b7 in the live a
 - Claim 1 (lesson codes out of sentences): FAIL. Codes still showed in the questions window, shot drawer flags and Room chat, and "(L062 CHAIN)" escaped the pattern. Fixed: one `noCodes` helper now runs on the Next banner, questions, flags, hints, Room chat and markdown panels; house rules tell seats not to cite codes. Trade-off: a real "(L100 lens)" would also be stripped.
 - Claim 2 (UX check): PASS. Numbers matched on all 9 tabs. Fixed: primary buttons counted on the first screen only; chat bubbles excluded from the banned-word scan. Still open: windows and drawers are not measured.
 - Top usability problems found: (1) the tabs disagree about the project's stage (header "edit", Cut "build your first cut", Beats "make S01's start frame", Room "check the latest render"); (2) the latest take cannot be found anywhere, because browser takes are not imported; (3) the Next banner leads with a posting-only question and hides the real next step behind "+3 more". These are the next fixes.
+- Re-check of e14f204: FAIL on one leak (shot drawer notes row) and regex edge cases (line breaks eaten in markdown, [L029](path) links, "(S01, L011)", bare "L062 CHAIN", file paths like release/post-log.md in the Next banner). All fixed in the next commit; file paths now read as plain names ("the post log").
