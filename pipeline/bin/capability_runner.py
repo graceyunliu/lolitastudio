@@ -56,11 +56,23 @@ PROMPT_SCHEMA = {
     "type": "object",
     "properties": {
         "prompt": {"type": "string"},
-        "decisions_used": {"type": "array", "items": {"type": "string"}},
-        "open_risks": {"type": "array", "items": {"type": "string"}},
+        # Dec 7: items of any shape (the engineer often writes {decision, source} objects); Studio turns them into text.
+        # String-only items made the CLI give up with error_max_structured_output_retries on G02, G07 and G10.
+        "decisions_used": {"type": "array"},
+        "open_risks": {"type": "array"},
     },
     "required": ["prompt", "decisions_used", "open_risks"],
 }
+
+
+def _as_lines(items):
+    out = []
+    for x in items or []:
+        if isinstance(x, dict):
+            out.append("; ".join(f"{k}: {v}" for k, v in x.items()))
+        else:
+            out.append(str(x))
+    return out
 
 DIRECTION_SCHEMA = {
     "type": "object",
@@ -541,6 +553,8 @@ The prompt field is exactly the text the video model reads, nothing else: what i
                                + result["artifact"]["prompt"], system, directory, room=str(project), turn=task["id"] + "-fix", response_schema=PROMPT_SCHEMA)
         if again.get("status") == "ok":
             result = again
+    for key in ("decisions_used", "open_risks"):
+        result["artifact"][key] = _as_lines(result["artifact"].get(key))
     for line in reversed(prompt_problems(result["artifact"].get("prompt"), limit)):
         result["artifact"].setdefault("open_risks", []).insert(0, "Studio prompt check: " + line)
     tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
