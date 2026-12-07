@@ -9,8 +9,9 @@ shot; a shot still FIX or REDO after that stops as "stuck after 2 tries" with th
 
 Spend: before every request the run's total is checked against `autofix.max_usd` in team/settings.yaml ($1.00) and the
 project's budget left; if the next still would pass either, the run stops with "Auto-fix paused at $X: approve more?".
-Every still is logged in takes.csv (counted against the budget) and jobs.jsonl, as Studio logs API stills. Never OpenAI
-direct: the model is atlas_flare unless the project sets `autofix_still_model` in project.yaml.
+Every still is logged in takes.csv (counted against the budget) and jobs.jsonl, as Studio logs API stills. The model is the
+project's still model, the one that made the stills (Grace, Dec 7: same tool as the originals); a project's
+`autofix_still_model` overrides it.
 
 Never: approve anything, change shots.yaml, make clips. A row the check marks "needs Grace" (a story or design choice) is
 not auto-run; it goes to Grace. A still Grace made herself that is newer than the check wins: it is what gets checked
@@ -56,22 +57,28 @@ def config(p=None):
         pass
     import images as I
     sm = I.still_models()
-    if (sm.get(str(c.get("still_model"))) or {}).get("provider") != "atlas":
-        c["still_model"] = "atlas_flare"
+    # Grace, Dec 7 05:52: "Use the same tool as the origination generations. If you're using OpenAI api directly for
+    # images then do the autofix in the same OpenAI api." Auto-fix uses the project's still model (what made the
+    # stills); a project's own autofix_still_model still wins; Atlas Flare only when neither resolves.
     pm = ((p or {}).get("project") or {}).get("autofix_still_model")
-    if pm and pm in sm:
-        c["still_model"] = pm
+    made_with = str(((p or {}).get("project") or {}).get("still_model") or "").strip() or None   # what made the stills
+    c["still_model"] = pm if pm in sm else made_with if made_with in sm else "atlas_flare"
     c["max_usd"] = float(c.get("max_usd") or 0)
     c["rounds"] = int(c.get("rounds") or 0)
     spec = sm.get(c["still_model"]) or {}
-    c["each"] = float(spec.get("usd_per_image") or 0.30)        # a flat rate on Atlas; a careful guess for anything else
+    c["provider"] = spec.get("provider") or "atlas"
+    if spec.get("usd_per_image"):
+        c["each"] = float(spec["usd_per_image"])                 # a flat rate (Atlas)
+    else:                                                        # OpenAI bills tokens: Studio's own per-still estimate
+        asp = ((p or {}).get("project") or {}).get("aspect_ratio") or "9:16"
+        c["each"] = float(I.estimate_still(spec, I.still_size(spec, asp), 3, "x" * 1500)[0] or 0.30)
     c["label"] = spec.get("label") or c["still_model"]
     return c
 
 
 def window_line(c):
     """What the stills-check window says about auto-fix."""
-    via = "Atlas" if c["still_model"] == "atlas_flare" else c["label"]
+    via = "Atlas" if c["still_model"] == "atlas_flare" else c["label"]   # the same model that made the stills
     return f"Auto-fix: up to ${c['max_usd']:.2f} via {via} (${c['each']:.3f} a still), {c['rounds']} rounds"
 
 
@@ -184,12 +191,17 @@ def send(pid, d, item, model, src=None, refs=()):
     return made, out
 
 
+def I_provider(model):
+    import images as I
+    return (I.still_models().get(model) or {}).get("provider") or "atlas"
+
+
 def _job(d, item, model, files, cost, rnd, out):
     import videogen as V
     t = now()
     for f in files or [None]:
         V.append_job(d, {"pid": "autofix-" + datetime.datetime.now().strftime("%H%M%S"), "shot": item["shot"], "type": "still",
-                         "provider": "atlas", "model": model, "still_model": model, "state": "done" if f else "failed",
+                         "provider": (I_provider(model)), "model": model, "still_model": model, "state": "done" if f else "failed",
                          "est_cost": cost, "cost_usd": cost if f else 0, "file": os.path.basename(f) if f else None,
                          "autofix": {"round": rnd, "verdict": item["verdict"], "which": item["which"]},
                          "error": None if f else (out or "")[-300:], "submitted": t, "finished": t})
@@ -218,8 +230,8 @@ def run(pid, check_path, recheck, log=None, allowance=None, cont=False):
         st["run"].update(state="done", msg="Auto-fix is off (team/settings.yaml autofix).", finished=now())
         save_state(d, st)
         return True, st["run"]["msg"], 0.0
-    if not I.atlas_key(lgc.env()):
-        st["run"].update(state="done", msg="Auto-fix needs the Atlas key in pipeline/.env; nothing was sent.", finished=now())
+    if (c.get("provider") == "openai" and not I.openai_key(lgc.env())) or (c.get("provider") != "openai" and not I.atlas_key(lgc.env())):
+        st["run"].update(state="done", msg=f"Auto-fix needs the {'OpenAI' if c.get('provider') == 'openai' else 'Atlas'} key in pipeline/.env; nothing was sent.", finished=now())
         save_state(d, st)
         return False, st["run"]["msg"], 0.0
     spent, sent_total = 0.0, 0
@@ -342,7 +354,7 @@ def run(pid, check_path, recheck, log=None, allowance=None, cont=False):
             if paused:
                 break
             mark(sid, state="running", round=rnd, reason="")
-            st["run"]["msg"] = f"Auto-fix round {rnd} of {R}: {sid} {x['which']} ({x['verdict']}) to Atlas, ${spent:.2f} so far"
+            st["run"]["msg"] = f"Auto-fix round {rnd} of {R}: {sid} {x['which']} ({x['verdict']}) to {c['label']}, ${spent:.2f} so far"
             save_state(d, st)
             say(st["run"]["msg"])
             made, out = send(pid, d, x, model, src, refs)
@@ -354,7 +366,7 @@ def run(pid, check_path, recheck, log=None, allowance=None, cont=False):
                 made_shots.add(sid)
                 items.setdefault(sid, []).extend(made)
             else:
-                say(f"{sid} {x['which']}: Atlas made nothing: {out.splitlines()[-1] if out else 'no output'}")
+                say(f"{sid} {x['which']}: {c['label']} made nothing: {out.splitlines()[-1] if out else 'no output'}")
             _job(d, x, model, made, each, rnd, out)
             st["run"]["spent"] = spent
             save_state(d, st)

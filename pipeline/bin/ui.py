@@ -3303,8 +3303,8 @@ def _autofix_plan(pid, ctx):
     note = ""
     if not c.get("enabled", True):
         note = "Auto-fix is off (team/settings.yaml)."
-    elif not I.atlas_key(lgc.env()):
-        note = "Auto-fix needs the Atlas key in pipeline/.env, so this run only checks."
+    elif (c.get("provider") == "openai" and not I.openai_key(lgc.env())) or (c.get("provider") != "openai" and not I.atlas_key(lgc.env())):
+        note = f"Auto-fix needs the {'OpenAI' if c.get('provider') == 'openai' else 'Atlas'} key in pipeline/.env, so this run only checks."
     elif cap is None:
         note = "This project has no budget for paid stills, so auto-fix pauses before its first still."
     elif left is not None and left < c["each"]:

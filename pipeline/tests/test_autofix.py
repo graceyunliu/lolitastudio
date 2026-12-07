@@ -268,6 +268,8 @@ def main():
     check("config: OpenAI in the settings is refused; auto-fix stays on Atlas", A.config({})["still_model"] == "atlas_flare")
     check("config: only a project's own autofix_still_model picks another model",
           A.config({"project": {"autofix_still_model": "openai_flare"}})["still_model"] == "openai_flare")
+    check("config: a project whose stills come from OpenAI direct fixes them there too (Grace, Dec 7)",
+          A.config({"project": {"still_model": "openai_flare"}})["still_model"] == "openai_flare")
     set_settings(still_model="atlas_flare")
 
     # ---- a full run: check, two rounds of auto-fix, a stuck shot, a design question for Grace

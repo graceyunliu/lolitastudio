@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 05:58 (auto-fix)
+
+Auto-fix uses the still model that made the stills (project still_model), per Grace.
+
 ## 2026-12-07 05:47 (stills, produce)
 
 Codex usage limit no longer strands stills: the window offers the API still model per missing shot. `make: edit` shots (cards) skip stills and clips. Stills window ticks what NEXT asks for.
