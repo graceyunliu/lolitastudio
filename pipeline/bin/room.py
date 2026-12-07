@@ -813,7 +813,7 @@ def usage_today():
 def usage_line(u=None):
     u = u or usage_today()
     pl = lambda n, w: f"{n} {w}" + ("" if n == 1 else "s")
-    s = f"Today: {pl(u['turns'], 'turn')}, {pl(u['calls'], 'seat call')}"
+    s = f"Today: {pl(u['turns'], 'turn')}, {pl(u['calls'], 'teammate reply').replace('replys', 'replies')}"
     if u["setup_calls"]:
         s += ", " + pl(u["setup_calls"], "setup check")
     if u["cap"]:

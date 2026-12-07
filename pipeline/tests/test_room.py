@@ -237,7 +237,7 @@ def t_ask():
           "What you can read (read only; you cannot write anything): " + ", ".join(want) in p and "There is no browser in Studio." in p, p[:1200])
     u = [json.loads(l) for l in open(os.path.join(PIPE, "team", "usage.jsonl"))]
     check("usage.jsonl has one line per seat call with tokens", len([x for x in u if x.get("turn") == "t_0001"]) == 6 and all(x.get("usage") for x in u if x.get("turn") == "t_0001"))
-    check("usage line printed, no cap shown", "Today: 1 turn, 6 seat calls" in out and "Cap" not in out, out)
+    check("usage line printed, no cap shown", "Today: 1 turn, 6 teammate replies" in out and "Cap" not in out, out)
     chair = [r for r in L if r["speaker"] == "chief_of_staff"][-1]
     check("chair wrap is one sentence: the decision for Grace as text, never a list (no meta.questions), the rest under more",
           chair["meta"].get("wrap") and chair["text"] == "Post part 3 tonight or tomorrow?" and not chair["meta"].get("questions")

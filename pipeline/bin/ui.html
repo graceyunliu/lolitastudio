@@ -589,7 +589,7 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
     <div class="budget" id="budget"></div>
   </div>
   <nav id="tabs">
-    <button data-tab="room" title="Talk with the team: each seat is a Claude call on your plan. Seats read and advise; they never spend or post.">Room</button>
+    <button data-tab="room" title="Talk with the team: each teammate is a Claude call on your plan. They read and advise; they never spend or post.">Room</button>
     <button data-tab="story">Story</button>
     <button data-tab="refs">References</button>
     <button data-tab="scenes">Scenes</button>
@@ -629,7 +629,7 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
             <label class="btn" title="Attach images or files (or drop them here, or paste a screenshot)">📎<input type="file" id="rfile" multiple hidden></label>
             <textarea id="rtext" rows="2" placeholder="Message the room. Enter sends, Shift+Enter makes a new line."></textarea>
             <button class="btn primary" id="rsend">Send</button>
-            <button class="btn" id="rstop" hidden title="Stop this turn: the seat thinking and the seats still waiting are cancelled">Stop</button>
+            <button class="btn" id="rstop" hidden title="Stop this turn: whoever is thinking and anyone still waiting are cancelled">Stop</button>
           </div>
         </div>
       </div>
@@ -645,12 +645,12 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
   <section id="tab-bridge" hidden>
     <div class="panel jobpanel" id="jobpanel"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
       <div style="flex:1;min-width:260px"><h3>Stills with ChatGPT</h3>
-        <p class="hint" style="margin:0" id="jobhint">Pick the stills you need. Studio runs Codex on your ChatGPT plan and files the new images for review.</p></div>
+        <p class="hint" style="margin:0" id="jobhint">Made on your ChatGPT plan.</p></div>
       <button class="btn primary" id="bjob" disabled>Pick stills</button></div></div>
     <div class="bridge">
       <div class="panel">
         <h3>Make it in ChatGPT</h3>
-        <p class="hint">Free with your subscription. Pick a shot or a reference key, copy the prompt, drag the attachments into ChatGPT.</p>
+        <p class="hint">Free on your plan: pick, copy, attach.</p>
         <div class="step"><b>1</b><span>What is it for?</span></div>
         <div style="display:flex;gap:8px;align-items:center">
           <select id="bkey" style="min-width:200px"></select>
@@ -659,12 +659,12 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
         </div>
         <div class="step"><b>2</b><span>Prompt</span></div>
         <textarea id="btext" rows="9" readonly></textarea>
-        <div class="step"><b>3</b><span>Attach these (drag them into ChatGPT, or show them in Finder)</span></div>
+        <div class="step"><b>3</b><span>Attach these</span></div>
         <div class="atts" id="batts"></div>
       </div>
       <div class="panel">
         <h3>Bring the results back</h3>
-        <p class="hint">Drop the images you saved from ChatGPT here. They go to the inbox, then <b>File them</b> names and logs them at $0. Save them named like <code>S03_start.png</code> or <code>S04_end.png</code> and each goes to its own shot.</p>
+        <p class="hint">Drop images saved from ChatGPT. Named like <code>S03_start.png</code>, each lands on its shot.</p>
         <div class="drop" id="drop">Drop images here<br><small>or <label style="text-decoration:underline;cursor:pointer">choose files<input type="file" id="pick" accept="image/*" multiple hidden></label></small></div>
         <div class="inbox" id="inbox"></div>
         <div style="display:flex;gap:8px;margin-top:14px;align-items:center">
@@ -973,7 +973,7 @@ function renderHeader(){
   nm.onclick=e=>{e.stopPropagation();if(popIsOn(nm))return closePop();
     popover(nm,`<h4 class="poph">Next (${NL.length})</h4><div class="nl">${NL.map(nlRow).join("")}</div>`,el=>el.querySelectorAll("[data-nq]").forEach(q=>q.onclick=()=>{closePop();openQs()}))};
   if(popIsOn(nm)){closePop();if(!nm.hidden)nm.onclick({stopPropagation(){}})}   // an open list is redrawn with the new data
-  const lb=$("#lessonsBtn"); lb.textContent=S.lessons.length?`${S.lessons.length} rules in play`:""; lb.hidden=!S.lessons.length;
+  const lb=$("#lessonsBtn"); lb.textContent=S.lessons.length?`${S.lessons.length} rules`:""; lb.title=`${S.lessons.length} rules in play for this project`; lb.hidden=!S.lessons.length;
   if(popIsOn(lb)) rulesPop(!!$("#pop")._all);
 }
 // ---------- popovers: anchored to their chip, own scroll; they never move the page under them ----------
@@ -1044,7 +1044,7 @@ function renderBoard(){
     const t=Array.isArray(s.time)?`${(+s.time[0]).toFixed(1)}–${(+s.time[1]).toFixed(1)}s`:"";
     const n=s.stills.length+s.clips.length;
     const canPick=picking&&(s.keeper_still||TXT(s.model))&&!s.keeper_clip&&s.status!=="cut"&&!inBeat(s.id);
-    return `<div class="card ${openShot===s.id?"sel":""}" data-id="${esc(s.id)}">${canPick?`<input type="checkbox" class="pick" data-pick="${esc(s.id)}" ${picked.has(s.id)?"checked":""}>`:""}
+    return `<div class="card ${openShot===s.id?"sel":""}" data-id="${esc(s.id)}" data-content>${canPick?`<input type="checkbox" class="pick" data-pick="${esc(s.id)}" ${picked.has(s.id)?"checked":""}>`:""}
       <div class="thumb ${!s.thumb&&s.ref_image?"isref":""}" style="${(s.thumb||s.ref_image)?`background-image:url('${T(s.thumb||s.ref_image,520)}')`:""}">${s.thumb?"":(s.keeper_clip&&!s.ref_image)?`<video class="kv" src="${F(s.keeper_clip)}#t=0.1" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()"></video><span class="reflab">kept clip · hover to play</span>`:s.ref_image?`<span class="reflab">reference · no frame yet</span>`:s.end_frame_file?"no start frame yet":"no frame yet"}${s.end_frame_file?`<img class="endinset" src="${T(s.end_frame_file,200)}" title="end frame">`:""}</div>
       ${n?`<span class="count">${s.stills.length} img${s.clips.length?` · ${s.clips.length} clip`:""}</span>`:""}
       <div class="cbody"><div class="crow"><span class="sid">${esc(s.id)}</span><span class="time">${t}</span></div>
@@ -1605,7 +1605,7 @@ $("#binbox").onclick=()=>api("/api/reveal",{path:S.inbox_dir});
 $("#bjob").onclick=()=>jobDialog();
 function renderJobHint(){const P=jobPlan(S),n=P.starts.length,f=P.fixes.length,e=P.ends.filter(x=>x.on).length;
   $("#bjob").disabled=false;
-  $("#jobhint").textContent=`Studio runs Codex on your ChatGPT plan and files the new images for review. Available: ${n} start still${n===1?"":"s"}${e?`, ${e} planned end still${e===1?"":"s"}`:""}${f?`, ${f} fix${f===1?"":"es"} from the stills check`:""}.`}
+  $("#jobhint").textContent=`Made on your ChatGPT plan. Available: ${n} start still${n===1?"":"s"}${e?`, ${e} planned end still${e===1?"":"s"}`:""}${f?`, ${f} fix${f===1?"":"es"} from the stills check`:""}.`}
 // ---------- Run stills check (2026-11-28): Claude on Grace's plan checks every still no current check covers ----------
 async function checkDialog(after){closePop();const box=$("#mbox");box.classList.remove("costwin","wide");$("#modal").classList.add("on");
   box.innerHTML=`<h3>Run stills check</h3><p class="meta">Looking at what is due…</p>`;
@@ -2506,7 +2506,8 @@ function renderBeats(){
     if($("#beatgo")) $("#beatgo").onclick=()=>tab("shots");
     return}
   const shotById=Object.fromEntries(S.shots.map(x=>[x.id,x]));
-  el.innerHTML=productionControl()+`<p class="hint" style="margin:0 0 14px">Each beat is generated as one take from one start frame; the shot list goes into the prompt. Everyone who appears anywhere in the beat has to be in that start frame. Shots stay the unit for reviewing and editing: each shot plays its part of the beat's take.</p>`+
+  let mkFirst=true;   // AGE-405: one main button on the page; later "Make start frame" buttons are secondary
+  el.innerHTML=productionControl()+`<details class="why" style="margin:0 0 14px"><summary class="meta" style="cursor:pointer">How beats work</summary><p class="hint" style="margin:6px 0 0">Each beat is generated as one take from one start frame; the shot list goes into the prompt. Everyone who appears anywhere in the beat has to be in that start frame. Shots stay the unit for reviewing and editing: each shot plays its part of the beat's take.</p></details>`+
   S.beats.map(b=>{
     if(b.error) return `<div class="beat"><b>${esc(b.id)}</b> <span class="meta" style="color:var(--accent)">${esc(b.error)}</span></div>`;
     const rejS=new Set(b.rejected||[]);
@@ -2539,12 +2540,12 @@ function renderBeats(){
         ${b.keeper_take?`<span class="tag st-keeper">take kept</span>`:b.takes.length?`<span class="tag st-motion_ready">takes to review</span>`:""}${gen?`<span class="tag st-stills_ready">⟳ generating</span>`:""}</div>
       <div class="bgrid">
         <div class="banchor">${b.start?`<img src="${T(b.start,600)}" style="cursor:default">`:(()=>{const an=shotById[b.anchor]||{};const nc=(an.stills||[]).length;
-            return `<div class="slot">no start frame yet<br>${esc(b.start_src)}<div style="margin-top:10px">${b.chain?"":nc?`<button class="btn small" data-pickframe="${esc(b.anchor)}">Pick one of ${nc} in ${esc(b.anchor)}</button>`:`<button class="btn small primary" data-mkframe="${esc(b.anchor)}">Make start frame</button>`}</div></div>`})()}
+            return `<div class="slot">no start frame yet<br>${esc(b.start_src)}<div style="margin-top:10px">${b.chain?"":nc?`<button class="btn small" data-pickframe="${esc(b.anchor)}">Pick one of ${nc} in ${esc(b.anchor)}</button>`:`<button class="btn small${mkFirst?(mkFirst=false," primary"):""}" data-mkframe="${esc(b.anchor)}">Make start frame</button>`}</div></div>`})()}
           <div class="meta" style="margin-top:4px">Starts from: ${esc(b.start_src)}${b.start?` · ${esc(base(b.start))}`:""}${b.end?` · ends on ${esc(b.end_src)}'s end frame`:""}</div>${swap}
           <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
             <label class="meta">Start from <select data-bset="anchor" data-b="${esc(b.id)}" style="font-size:12px">${b.shots.map(x=>`<option ${x===b.anchor&&!b.chain?"selected":""}>${esc(x)}</option>`).join("")}<option value="chain" ${b.chain?"selected":""}>previous beat's last frame</option></select></label></div></div>
         <div>
-          <div class="bstrip">${b.shots.map(x=>{const s_=shotById[x]||{};return `<div class="bshot" style="cursor:default"><div class="tb" style="${s_.thumb?`background-image:url('${T(s_.thumb,240)}')`:""}"></div><b>${esc(x)}</b> <span class="meta">${s_.framing?esc(s_.framing.split(",")[0]):""}</span><div class="m">${esc(s_.beat||"")}</div></div>`}).join("")}</div>
+          <div class="bstrip" data-content>${b.shots.map(x=>{const s_=shotById[x]||{};return `<div class="bshot" style="cursor:default"><div class="tb" style="${s_.thumb?`background-image:url('${T(s_.thumb,240)}')`:""}"></div><b>${esc(x)}</b> <span class="meta">${s_.framing?esc(s_.framing.split(",")[0]):""}</span><div class="m">${esc(s_.beat||"")}</div></div>`}).join("")}</div>
           ${b.missing.length?`<ul class="bmiss">${b.missing.map(([sid,w])=>`<li>${esc(w)} appears in ${esc(sid)} but isn't in the start frame's shot (${esc(b.anchor)}). Start from a shot that has everyone, or remake the start frame with them in it.</li>`).join("")}</ul>`:""}
           <div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap">
             ${b.start?`<button class="btn primary" data-bgo="${esc(b.id)}">${b.takes.length?"Make another take…":"Make beat take…"}</button>`
@@ -2552,7 +2553,7 @@ function renderBeats(){
               :`<button class="btn" disabled title="Make and approve a start frame first">Make beat take…</button>`}
             <label class="meta">Model <select data-bset="model" data-b="${esc(b.id)}" style="font-size:12px">${["seedance2","seedance25","seedance_dreamina","kling4","wan3","eigen_h3","eigen_h3_pro"].map(m=>`<option value="${m}" ${m===b.model?"selected":""}>${MLBL[m]||m}</option>`).join("")}</select></label>
             <span class="meta">${b.model.startsWith("seedance")?"takes the shot list as cuts":"one continuous shot: the cuts become camera moves"} · ${b.min_s}–${b.max_s} s</span></div>
-          ${!b.start&&!TXT(b.model)?`<p class="meta" style="margin-top:6px">Needs a start frame first: use <b>Make start frame</b> on the left. <a href="#" data-btext="${esc(b.id)}">Or try eigen_h3 from text only (no references, so faces and places won't match)</a>.</p>`:""}
+          ${!b.start&&!TXT(b.model)?`<p class="meta" style="margin-top:6px">Needs a start frame. <a href="#" data-btext="${esc(b.id)}" title="eigen_h3 from text only: no references, so faces and places won't match">Try text only</a></p>`:""}
           <details class="bprompt"><summary>Prompt sent for this beat</summary>
             <div class="rest" style="color:var(--ink)">${esc(b.intro)}</div>
             <textarea rows="${Math.min(10,3+b.shots.length*2)}" data-bprompt="${esc(b.id)}" data-orig="${esc(b.prompt_custom||b.prompt_auto)}" style="margin-top:6px">${esc(b.prompt_custom||b.prompt_auto)}</textarea>
@@ -3363,7 +3364,8 @@ async function pollJobs(){
   // other projects' clips (2026-11-29): named by title, never counted as this project's; shown on the button only when this project has none
   const oTxt=o=>[o.running?`${o.running} generating`:"",o.stuck?`${o.stuck} stuck`:""].filter(Boolean).join(", ")+` in ${o.title}`;
   b.hidden=!J.running&&!J.stuck&&!J.unconfirmed&&!O.length;
-  b.textContent=(J.running||J.stuck||J.unconfirmed)?[J.running?`⟳ ${J.running} generating`:"",J.stuck?`${J.stuck} stuck`:"",J.unconfirmed?`${J.unconfirmed} to verify`:""].filter(Boolean).join(" · "):O.length?(O.some(o=>o.running)?"⟳ ":"")+oTxt(O[0])+(O.length>1?` (+${O.length-1} more)`:""):"";
+  b.textContent=(J.running||J.stuck||J.unconfirmed)?[J.running?`⟳ ${J.running} generating`:"",J.stuck?`${J.stuck} stuck`:"",J.unconfirmed?`${J.unconfirmed} to verify`:""].filter(Boolean).join(" · "):O.length?(O.some(o=>o.running)?"⟳ ":"")+[O.reduce((a,o)=>a+(o.running||0),0)?`${O.reduce((a,o)=>a+(o.running||0),0)} generating`:"",O.reduce((a,o)=>a+(o.stuck||0),0)?`${O.reduce((a,o)=>a+(o.stuck||0),0)} stuck`:""].filter(Boolean).join(", ")+" elsewhere":"";
+  b.title=O.length?O.map(oTxt).join("; "):"";   // AGE-405: short chip, the project names in the tooltip
   const jo=$("#jothers"); jo.hidden=!O.length; jo.textContent=O.length?"Other projects: "+O.map(oTxt).join("; ")+". Open the project from Projects to check them or mark them as failed.":"";
   const capRows=(J.capability_tasks||[]).map(t=>({shot:(t.owner||t.scope?.group||"").replaceAll("_"," "),task:t.id,what:CAPLABEL[t.capability]||(t.capability||"Studio task").replaceAll("_"," "),cost:"free (your plan)",state:t.status,when:fmtT(t.updated_at),msg:t.status==="failed"?(t.detail||""):""}));
   const operationRows=[...J.tasks.map(t=>({shot:t.shot,what:t.what,cost:t.kind==="stillscheck"?(t.spent?`free check + $${(+t.spent).toFixed(2)} auto-fix (Atlas)`:"free (your plan)"):t.est?`$${t.est.toFixed(2)}`:"",state:t.state,when:fmtT(t.started),msg:t.state==="failed"||t.kind==="stillscheck"?t.msg:""})),
@@ -3567,7 +3569,7 @@ function rBubble(m){
       ${M.workspace?`<div class="meta room-origin">From ${esc(M.workspace.label)}</div>`:""}
       ${m.text?`<div>${rtxt(m.text)}</div>`:""}${atts?`<div class="ratts">${atts}</div>`:""}${qs?`<div class="rmeta">${qs}</div>`:""}${more}${li}
       ${me?`<div class="rtme">${rtime(m.ts)}</div>`:""}</div>
-    <button class="btn ghost small rmenu-b" data-rmenu="${esc(m.id)}" title="Copy, pin, or see what this seat saw">⋯</button></div>`;
+    <button class="btn ghost small rmenu-b" data-rmenu="${esc(m.id)}" title="Copy, pin, or see what this teammate saw">⋯</button></div>`;
 }
 // ---- Room cards (2026-11-28): a seat's proposal as a card Grace applies, undoes or dismisses (docs/specs/room-apply-2026-11-28)
 RM.ui=RM.ui||{};
@@ -3732,8 +3734,8 @@ function renderRoomSide(){
       ${st&&st.warnings&&st.warnings.length?`<div class="meta" style="margin-top:4px">${st.warnings.map(w=>esc(w)).join("<br>")}</div>`:""}
       <button class="btn small ghost" id="rcheck" style="margin-top:6px;padding-left:0" title="Runs the setup check now (one small call on your plan)">Check now</button></div>
     <div class="panel"><h4>In the room</h4>${lis.map(id=>who(rSeat(id),RM.calledIn?.includes(id)?"remove":null)).join("")||`<span class="meta">Loading…</span>`}</div>
-    <div class="panel"><h4>On call</h4><details id="r-on-call" ${onCallOpen?"open":""}><summary>${on.length} seats</summary>${Object.keys(groups).map(g=>{const L=on.filter(x=>x.lead===g);return L.length?`<div class="meta" style="margin-top:6px">${groups[g]}</div>${L.map(x=>who(x,"add")).join("")}`:""}).join("")}</details>
-      <p class="meta" style="margin:6px 0 0">Add a seat to keep it listening in this project. You can still name an on-call seat for one message.</p></div>
+    <div class="panel"><h4>On call</h4><details id="r-on-call" ${onCallOpen?"open":""}><summary>${on.length} more teammates</summary>${Object.keys(groups).map(g=>{const L=on.filter(x=>x.lead===g);return L.length?`<div class="meta" style="margin-top:6px">${groups[g]}</div>${L.map(x=>who(x,"add")).join("")}`:""}).join("")}</details>
+      <p class="meta" style="margin:6px 0 0">Add someone to keep them listening here, or name them in one message.</p></div>
     <div class="panel"><h4>Usage today</h4><div style="font-size:13px">${esc(RM.usage_line||"")}</div>
       ${u.cap?`<div class="bar"><b style="width:${Math.min(100,u.pct||0)}%;${(u.pct||0)>=80?"background:var(--warn)":""}"></b></div>${(u.pct||0)>=80?`<div class="meta" style="color:var(--warn)">Close to the daily cap.</div>`:""}`:`<div class="meta">No daily cap. This allowance is shared with your Claude chats.</div>`}</div>`;
   $("#rcheck").onclick=roomCheck;
@@ -3752,11 +3754,11 @@ async function roomCheck(){toast("Checking Claude (one small call on your plan)�
 function roomMenu(btn,id){
   let mnu=$("#rmenu"); if(!mnu){mnu=document.createElement("div");mnu.id="rmenu";mnu.className="rmenu";document.body.append(mnu);document.addEventListener("click",()=>mnu.classList.remove("on"))}
   const m=RM.lines.find(x=>x.id===id); if(!m) return;
-  mnu.innerHTML=`<button data-a="copy">Copy</button><button data-a="pin">Pin as decision</button>${m.meta&&m.meta.ctx?`<button data-a="ctx">Show what this seat saw</button>`:""}`;
+  mnu.innerHTML=`<button data-a="copy">Copy</button><button data-a="pin">Pin as decision</button>${m.meta&&m.meta.ctx?`<button data-a="ctx">Show what they saw</button>`:""}`;
   const b=btn.getBoundingClientRect(); mnu.style.top=(b.bottom+4)+"px"; mnu.style.left=Math.max(8,Math.min(innerWidth-220,b.left-120))+"px"; mnu.classList.add("on");
   mnu.querySelectorAll("button").forEach(x=>x.onclick=async e=>{e.stopPropagation();mnu.classList.remove("on");
     if(x.dataset.a==="copy") copyText(m.text||"");
-    if(x.dataset.a==="pin"){const r=await api("/api/room/pin",{room:S.id,id});toast(r.ok?"Pinned: every seat now sees it as a decision":r.msg);roomPoll(true)}
+    if(x.dataset.a==="pin"){const r=await api("/api/room/pin",{room:S.id,id});toast(r.ok?"Pinned: the whole team now sees it as a decision":r.msg);roomPoll(true)}
     if(x.dataset.a==="ctx"){const r=await api("/api/room/ctx?room="+encodeURIComponent(S.id)+"&id="+encodeURIComponent(id));
       const box=$("#mbox");box.classList.add("wide");$("#modal").classList.add("on");
       box.innerHTML=`<h3>What ${esc(rSeat(m.speaker).name)} saw</h3><p class="meta">${esc(r.path||"")}. The house rules (team/house-rules.md) came first, as the system prompt.</p><pre class="log" style="max-height:62vh">${esc(r.ok?r.text:r.msg)}</pre><div class="acts"><button class="btn" id="rctxc">Close</button></div>`;
@@ -3793,6 +3795,13 @@ $("#rfile").onchange=e=>{roomAttach([...e.target.files]);e.target.value=""};
 $("#tab-room").addEventListener("drop",e=>{if(e.dataTransfer&&e.dataTransfer.files.length)roomAttach([...e.dataTransfer.files])});
 
 load();
+// AGE-405: one main button per screen. Every tab renders its own buttons; this keeps the first visible main button in the
+// open tab and makes the rest ordinary, so there is always one obvious next action. Dialogs are not touched.
+let _onePrimaryT=0;
+function onePrimary(){const root=document.querySelector(`#tab-${document.body.dataset.tab}`);if(!root)return;
+  const L=[...root.querySelectorAll(".btn.primary")].filter(b=>b.offsetParent);
+  L.slice(1).forEach(b=>{b.classList.remove("primary");b.dataset.demoted="1"})}
+new MutationObserver(()=>{clearTimeout(_onePrimaryT);_onePrimaryT=setTimeout(onePrimary,60)}).observe(document.querySelector("main")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
 </script>
 </body>
 </html>

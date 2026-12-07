@@ -14,6 +14,7 @@
       if (!p || !vis(p) || ["SCRIPT", "STYLE"].includes(p.tagName) || p.closest("#pop")) continue;
       if (p.closest("details:not([open])") && !p.closest("summary")) continue;
       if (p.getBoundingClientRect().top >= H) continue;
+      if (p.closest("[data-content], .rmsg, textarea")) continue;   // the project's own words (shot lists, script, chat) are content, not Studio talking
       above += (n.textContent.match(/[A-Za-z]+|[一-鿿]{1,2}/g) || []).length;
       if (!p.closest(".rmsg")) for (const re of BANNED) (n.textContent.match(re) || []).forEach(x => hits.push(x)); }   // chat bubbles: governed by team/house-rules.md, not this check
     const primary = [...document.querySelectorAll(".btn.primary")].filter(b => vis(b) && b.getBoundingClientRect().top < H).length;   // first screen only, like the word count
