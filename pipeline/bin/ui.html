@@ -1309,6 +1309,7 @@ async function copyText(text,msg){try{await navigator.clipboard.writeText(text)}
 function renderDev(){
   const D=S.dev||[]; if(!D.length) return;
   const native=!!S.preproduction;
+  const prodStarted=native&&(S.preproduction.stages||[]).some(x=>x.done||x.task);   // the preproduction card above is the action once any step has begun
   if(S.id!==devPid){devSel=null;devPid=S.id}
   const cur=D.find(x=>x.current); if(!devSel||!D.find(x=>x.id===devSel)) devSel=(cur||D[D.length-1]).id;
   if(native)devSel="brief";
@@ -1330,10 +1331,10 @@ function renderDev(){
   $("#devpanel").classList.toggle("idea-box",native);
   $("#devpanel").innerHTML=`<h3>${native?"Project idea and source":`Step ${n} · ${esc(x.name)}`}</h3>${ideaBox}
     <p class="hint" title="${esc(x.covers.join(" · "))}">${native
-      ?`Studio preproduction above now owns this work. It gives the right specialist the project context and production rules, records the result, and waits for your approval.`
+      ?(prodStarted?"":`Studio preproduction above takes it from here: the right specialist gets the project context and rules, and the result waits for your approval.`)
       :(x.done?`Done ${esc(x.date||"")}. Copy the request again to redo it.`:`${esc(x.blurb)}. Paste the request into Claude; it writes the result into the bible.`)}</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      ${native?`<button class="btn primary" id="devnative" ${needIdea?"disabled title=\"Write the idea first, or drop in a script\"":""}>Go to Studio assignment</button>`
+      ${native?(prodStarted?"":`<button class="btn primary" id="devnative" ${needIdea?"disabled title=\"Write the idea first, or drop in a script\"":""}>Start with the source brief</button>`)
         :`<button class="btn ${x.done?"":"primary"}" id="devcopy" ${needIdea?"disabled title=\"Write the idea first, or drop in a script\"":""}>Copy request for Claude</button>`}
       ${S.bible?`<a class="btn" href="${esc(S.bible)}" target="_blank" rel="noopener" style="text-decoration:none">Open bible</a>`:""}
       ${native?"":`<button class="btn ghost" id="devmark">${x.done?"Reopen":"Mark done"}</button>`}</div>
@@ -1347,7 +1348,7 @@ function renderDev(){
     sd.addEventListener("drop",e=>scUp(e.dataTransfer.files[0]))}
   const it=$("#ideatxt"); if(it){let tm;it.oninput=()=>{const v=it.value.trim();const action=$("#devcopy")||$("#devnative");if(action)action.disabled=!v;clearTimeout(tm);tm=setTimeout(async()=>{await api("/api/storyidea",{text:it.value});S.idea=it.value},600)}}
   if(native){
-    $("#devnative").onclick=async()=>{if($("#ideatxt")){await api("/api/storyidea",{text:$("#ideatxt").value});S.idea=$("#ideatxt").value}$("#preproduction").scrollIntoView({behavior:"smooth",block:"start"})};
+    $("#devnative").onclick=async()=>{if($("#ideatxt")){await api("/api/storyidea",{text:$("#ideatxt").value});S.idea=$("#ideatxt").value}const pp=$("#preproduction");pp.scrollIntoView({behavior:"smooth",block:"start"});const go=[...pp.querySelectorAll("button.btn")].find(b=>!b.disabled&&b.offsetParent);if(go)go.click()};
   } else if(!x.from_script){
   $("#devcopy").onclick=async()=>{if($("#ideatxt")){await api("/api/storyidea",{text:$("#ideatxt").value});S.idea=$("#ideatxt").value}
     const r=await api("/api/devrequest",{step:x.id});if(!r.ok){toast(r.text||"failed");return}copyText(r.text,"Request copied: paste it into the project's Claude chat")};

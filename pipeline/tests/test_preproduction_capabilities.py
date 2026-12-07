@@ -104,7 +104,7 @@ def main():
         assert 'Open Jobs' in ui and 'Try again' in ui
         assert '.prepro-step.done .meta{display:none}' in ui
         assert '$("#devsteps").hidden=native' in ui
-        assert 'Go to Studio assignment' in ui
+        assert 'Start with the source brief' in ui and 'prodStarted' in ui   # Dec 7: the old button only scrolled to a card already on screen
         assert '/api/preproduction/direction' in ui and 'data-choose-direction' in ui
         assert 'Review and apply</button>' not in ui
         print("PASS: Studio preproduction capability chain")
