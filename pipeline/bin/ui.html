@@ -1203,8 +1203,11 @@ async function renderDrawer(id,keepScroll){
   const gptMain=!S.t2v&&step.gpt==="main", gptQuiet=!S.t2v&&!gptMain&&!(chainId!==null&&!s.keeper_still);
   const runBtn=step.key==="check"?`<button class="btn small primary" id="drun" ${S.stills_check_running?"disabled":""}>${S.stills_check_running?"Stills check running…":"Run stills check"}</button>`:"";
   const gptBtn=gptMain?`<button class="btn small primary" id="dgpt">${step.key==="makeend"?"Make the end still in ChatGPT (free)":"Make in ChatGPT (free)"}</button>`:"";
-  const stepLine=`<p class="dstep" id="dstep" data-step="${esc(step.key)}">${esc(step.text)}</p>`+(["grace","stuck"].includes(step.key)?
-    `<div class="dgrace" style="margin:0 0 10px"><textarea id="gdec" rows="2" style="width:100%" placeholder="Your decision in one sentence, e.g. an insert of her hand only, no face"></textarea><button class="btn primary small" id="gdecgo">Save decision</button></div>`:"");
+  // Dec 7: the decision box on any shot without an approved still (S09: the still passed the check but the take review
+  // wanted her face, and there was nowhere to say so); open on a design question, folded otherwise
+  const decBox=`<div class="dgrace" style="margin:0 0 10px"><textarea id="gdec" rows="2" style="width:100%" placeholder="Your decision in one sentence, e.g. an insert of her hand only, no face">${esc(s.decision||"")}</textarea><button class="btn primary small" id="gdecgo">Save decision</button></div>`;
+  const stepLine=`<p class="dstep" id="dstep" data-step="${esc(step.key)}">${esc(step.text)}</p>`+(["grace","stuck"].includes(step.key)?decBox
+    :(!s.keeper_still&&!S.t2v&&!(inBeat&&inBeat.anchor&&inBeat.anchor!==s.id))?`<details style="margin:0 0 10px"><summary class="meta" style="cursor:pointer">Change what the next still shows</summary>${decBox}</details>`:"");
   const parts=[];
   if(!S.t2v) parts.push(s.keeper_still?(s.end_frame_file?"Start and end frames approved":needEnd?"Start frame approved, end frame not yet":"Start frame approved")
     :chainId!==null?`Starts from ${chainId||"the shot before"}'s last frame`:others.length?`${others.length} still${others.length>1?"s":""} to choose from, none approved`:"No stills yet");

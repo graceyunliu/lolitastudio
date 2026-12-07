@@ -2,6 +2,14 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 13:40 (kb, creative chat)
+
+composition.md: shape relationships from 耿嘉辉's game-art post (general). architecture.md: overlap note on the place list. No code changed. Backup: _to_delete/composition-relations-2026-12-07/.
+
+## 2026-12-07 13:24 (decision box)
+
+Say what the next still should show on any shot still waiting for approval.
+
 ## 2026-12-07 09:42 (prompt floor)
 
 A video prompt of a few characters is refused.
