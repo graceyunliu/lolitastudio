@@ -149,11 +149,29 @@ def _move(deck, style, cid, why, by, direction_energy=False):
             "tried": tried(deck, style, cid)}
 
 
+LEAD_SLACK = 0.25  # a still stretch measured from 0.1 s is still the clip's frozen opening (Dec 7, 罗真与杨也: G01 kept 2.4 s of it)
+
+
+def _loud(path, lo, hi, floor=-38.0):
+    """True when the clip has speech-level sound in lo..hi, so a frozen picture there is a held line, not dead air."""
+    import re
+    import subprocess
+    if not path or not os.path.isfile(path):
+        return False
+    try:
+        r = subprocess.run(["ffmpeg", "-v", "info", "-ss", str(lo), "-t", str(max(hi - lo, 0.1)), "-i", path, "-vn",
+                            "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    m = re.search(r"mean_volume:\s*(-?[\d.]+) dB", r.stderr)
+    return bool(m) and float(m.group(1)) > floor
+
+
 def _moving_starts(windows, dead):
     out = []
     for start, end in windows:
         for lo, hi in sorted(dead):
-            if lo <= start < hi:
+            if lo - LEAD_SLACK <= start < hi:
                 start = hi
         if end - start > 0.2:
             out.append((start, end))
@@ -385,7 +403,7 @@ def draft(pid, title, story, shots, material, measures, flaws, song, direction, 
         fl = [f for f in flaws if f["clip"] == os.path.basename(m["clip"])]
         from edit_repair import clean_windows
         win = clean_windows(float(m.get("duration") or ms.get("duration") or 5), fl)
-        dead = ms.get("dead") or []
+        dead = [x for x in (ms.get("dead") or []) if not (x[0] <= LEAD_SLACK and _loud(m.get("path") or m.get("clip"), x[0], x[1]))]
         win = _moving_starts(win, dead)
         if not win:
             gaps.append(f"{m['shot']} has no usable start outside the measured still stretches")

@@ -42,7 +42,8 @@ def report(force=False, now=None):
             generated = dt.datetime.fromisoformat(cached["generated_at"])
         except (KeyError, TypeError, ValueError):
             pass
-    if force or not generated or now - generated >= dt.timedelta(days=7):
+    review_days = int((cached or {}).get("period_days") or 7)
+    if force or not generated or now - generated >= dt.timedelta(days=review_days):
         if _TOOL is None and not (PIPE / "tools" / "knowledge_health.py").exists():
             # A folder without the tool (a test fixture, a slim copy) gets an empty report, never a crash.
             return {"generated_at": now.isoformat(timespec="seconds"), "summary": "Knowledge health tool not installed here.",
@@ -59,9 +60,11 @@ def report(force=False, now=None):
 def compact():
     data = report()
     generated = dt.datetime.fromisoformat(data["generated_at"])
+    review_days = int(data.get("period_days") or 7)
     return {
         "generated_at": data["generated_at"],
-        "next_at": (generated + dt.timedelta(days=7)).isoformat(timespec="seconds"),
+        "next_at": (generated + dt.timedelta(days=review_days)).isoformat(timespec="seconds"),
+        "cadence": data.get("cadence") or ("Weekly" if review_days == 7 else f"Every {review_days} days"),
         "summary": data["summary"],
         "proposal_count": len(data.get("proposals") or []),
         "duplicate_count": len(data.get("duplicates") or []),

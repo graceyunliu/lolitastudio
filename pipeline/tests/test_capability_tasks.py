@@ -58,6 +58,36 @@ class CapabilityTasksTest(unittest.TestCase):
         with self.assertRaisesRegex(C.CapabilityTaskError, "invalid task transition"):
             C.transition("p1", task["id"], "running", pipe=pipe)
 
+    def test_execution_receipt_proves_tools_and_every_required_source(self):
+        temp, pipe = self.fixture()
+        self.addCleanup(temp.cleanup)
+        task = C.prepare("p1", "write", model="seedance25", pipe=pipe)
+        C.transition("p1", task["id"], "running", pipe=pipe)
+        evidence = [
+            {"tool": "Read", "path": os.path.join(os.path.dirname(pipe), "kb/craft/base.md")},
+            {"tool": "Read", "path": os.path.join(os.path.dirname(pipe), "kb/craft/fight.md")},
+            {"tool": "Read", "path": os.path.join(pipe, "projects/p1/project.yaml")},
+            {"tool": "Glob", "path": "bibles"},
+            {"tool": "Read", "path": os.path.join(pipe, "projects/p1/bibles/hero.md")},
+        ]
+        receipt = C.execution_receipt("p1", task["id"], evidence, pipe=pipe)
+        self.assertTrue(receipt["ok"])
+        self.assertEqual(receipt["missing_sources"], [])
+        path = os.path.join(pipe, "projects", "p1", task["artifact_dir"], "execution.yaml")
+        self.assertTrue(os.path.isfile(path))
+
+    def test_execution_receipt_fails_closed_when_agent_skips_knowledge(self):
+        temp, pipe = self.fixture()
+        self.addCleanup(temp.cleanup)
+        task = C.prepare("p1", "write", model="seedance25", pipe=pipe)
+        C.transition("p1", task["id"], "running", pipe=pipe)
+        with self.assertRaisesRegex(C.CapabilityTaskError, "skipped required knowledge"):
+            C.execution_receipt("p1", task["id"], [{"tool": "Read", "path": "project.yaml"}], pipe=pipe)
+        with open(os.path.join(pipe, "projects", "p1", task["artifact_dir"], "execution.yaml"), encoding="utf-8") as source:
+            receipt = yaml.safe_load(source)
+        self.assertFalse(receipt["ok"])
+        self.assertIn("kb/craft/fight.md", receipt["missing_sources"])
+
 
 if __name__ == "__main__":
     unittest.main()

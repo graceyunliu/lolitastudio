@@ -63,7 +63,8 @@ def get_playwright():
 def start_studio(port):
     home = os.path.join(TMP, "home")
     os.makedirs(home, exist_ok=True)
-    env = {"HOME": home, "PATH": os.path.dirname(sys.executable) + os.pathsep + "/usr/bin:/bin", "TMPDIR": TMP, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": os.environ.get("PYTHONPATH", "")}
+    pythonpath = os.pathsep.join(dict.fromkeys([path for path in sys.path if path] + [os.environ.get("PYTHONPATH", "")]))
+    env = {"HOME": home, "PATH": os.path.dirname(sys.executable) + os.pathsep + "/usr/bin:/bin", "TMPDIR": TMP, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": pythonpath}
     log = open(os.path.join(TMP, "studio.log"), "w")
     pr = subprocess.Popen([sys.executable, "bin/lgc.py", "ui", "jiuweihu4", "--port", str(port), "--no-open"], cwd=PIPE, env=env,
                           stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)

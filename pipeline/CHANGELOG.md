@@ -2,6 +2,8 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+- Cut (2026-12-07, Grace): a clip's frozen opening is trimmed from the plan unless it carries speech. Reason: shots opened on one to two seconds of a still before the action began.
+
 - Editor review (2026-12-07, Grace): the Editor lists every blocker in one pass (up to 6) instead of one per review; all are kept and the Lock gate reads the whole list. Reason: each fix revealed the next blocker, so the final cut never passed.
 
 ## 2026-12-07 21:55 (moves to try, surfaced by the seats)

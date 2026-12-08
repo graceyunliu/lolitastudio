@@ -42,13 +42,16 @@ def main():
         ]})
         for project in ("one", "two"):
             write(root, f"pipeline/projects/{project}/learning/knowledge-feedback.jsonl", "\n".join([
-                json.dumps({"event": "selected", "sources": ["kb/story/used.md"]}),
-                json.dumps({"event": "survived", "sources": ["kb/story/used.md"]}),
+                json.dumps({"at": "2026-12-05T00:00:00+00:00", "event": "selected", "sources": ["kb/story/used.md"]}),
+                json.dumps({"at": "2026-12-06T00:00:00+00:00", "event": "survived", "sources": ["kb/story/used.md"]}),
+                json.dumps({"event": "released", "sources": ["kb/craft/unused.md"]}),
             ]) + "\n")
         now = dt.datetime(2026, 12, 7, tzinfo=dt.timezone.utc)
         report = health.build(root, now=now)
         assert report["period_days"] == 7
+        assert report["cadence"] == "Weekly"
         assert report["summary"] == {"library_files": 3, "used_files": 1, "unused_files": 2}
+        assert "kb/craft/unused.md" in report["unused"]
         assert report["duplicates"] == [["kb/craft/unused.md", "kb/shenmei/duplicate.md"]]
         assert report["core_packs"][0]["bytes"] == 4 and not report["core_packs"][0]["over_budget"]
         proposals = {row["id"]: row["to"] for row in report["proposals"]}
@@ -59,6 +62,11 @@ def main():
         cached = service.report(force=True, now=now)
         assert service.CACHE.is_file() and service.compact()["summary"] == cached["summary"]
         assert service.compact()["next_at"].startswith("2026-12-14")
+        assert service.compact()["cadence"] == "Weekly"
+        assert service.report(now=now + dt.timedelta(days=6))["generated_at"] == cached["generated_at"]
+        assert service.report(now=now + dt.timedelta(days=8))["generated_at"].startswith("2026-12-15")
+        ui = (ROOT / "pipeline/bin/ui.html").read_text(encoding="utf-8")
+        assert '${esc(cadence)} knowledge review' in ui and "Weekly knowledge review" not in ui
         text = health.markdown(report)
         assert "Read-only evidence" in text and "used: library → core" in text
         print("PASS: weekly knowledge health is read-only, attributable and reviewable")
