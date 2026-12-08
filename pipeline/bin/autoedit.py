@@ -173,6 +173,14 @@ def set_song(pid, name=None, raw=None, path=None):
     return {"ok": True, "msg": f"Song measured: {m['tempo']:g} bpm, {len(m['beats'])} beats, loudest {m['loudest'][0]:g} to {m['loudest'][1]:g} s.", "song": m}
 
 
+def beat_shots(d):
+    """{beat id: [its shot ids]} from groups.yaml (empty when the project has no beats)."""
+    try:
+        return {g["id"]: list(g.get("shots") or []) for g in lgc.load_groups(d) if isinstance(g, dict) and g.get("id")}
+    except Exception:
+        return {}
+
+
 def material(pid, kept_files):
     """The clips the plan may use, in story order: each shot's kept clip, plus every clip the current cut already uses."""
     d, p, shots, media, edir = _ctx(pid)
@@ -182,14 +190,19 @@ def material(pid, kept_files):
     seen, items = set(), []
     order = sorted(shots, key=lambda s: (s["time"][0] if isinstance(s.get("time"), list) and s["time"] else 1e9, s["id"]))
     rank = {s["id"]: i for i, s in enumerate(order)}
+    groups = beat_shots(d)
     for n in names:
         m = re.match(r"([A-Za-z]{1,4}\d{1,3}[a-z]?)_", n)
         sid = m.group(1) if m else None
+        covers = None
+        if sid not in rank and sid in groups:        # a beat's kept take stands for all of its shots; it sits where its first shot sits
+            covers = [x for x in groups[sid] if x in rank]
+            sid = covers[0] if covers else None
         path = os.path.join(p["_clips"], n)
         if n in seen or sid not in rank or not os.path.exists(path):
             continue
         seen.add(n)
-        items.append({"clip": n, "shot": sid, "path": path, "pos": (rank[sid], used.index(n) if n in used else -1, n)})
+        items.append({"clip": n, "shot": sid, "path": path, "covers": covers or [sid], "pos": (rank[sid], used.index(n) if n in used else -1, n)})
     items.sort(key=lambda x: x["pos"])
     return items, order
 
@@ -304,6 +317,27 @@ def add_captions(plan, shots):
     return plan
 
 
+def beat_script(order, items):
+    """The shot list the planner sees: a kept beat take covering several shots plans as ONE shot (its first), as long as all of them,
+    and the shots it covers drop out, so they do not show up as footage gaps."""
+    cover = {i["shot"]: i["covers"] for i in items if len(i.get("covers") or []) > 1}
+    if not cover:
+        return order
+    hidden = {x for first, c in cover.items() for x in c if x != first}
+    by = {s["id"]: s for s in order}
+    out = []
+    for s in order:
+        if s["id"] in hidden:
+            continue
+        c = cover.get(s["id"])
+        if c:
+            ts = [by[x]["time"] for x in c if x in by and isinstance(by[x].get("time"), list) and len(by[x]["time"]) == 2]
+            if ts:
+                s = {**s, "time": [min(t[0] for t in ts), max(t[1] for t in ts)]}
+        out.append(s)
+    return out
+
+
 def make_plan(pid, kept_files, log=None):
     """Measure, repair pass, plan. Writes edit/material.json, flaws.yaml, plan.json, plan.md, sheets/."""
     log = log or (lambda m: None)
@@ -333,7 +367,7 @@ def make_plan(pid, kept_files, log=None):
         i["duration"] = durs.get(i["clip"])
     beats = fight_wiring.beat_map(d) if fight_wiring.enabled(p) else []
     main_impact = next((row["shot"] for row in beats if row["phase"] == "击中" and row["main"]), None)
-    script = order
+    script = beat_script(order, items)
     if main_impact and not any(shot.get("story_peak") is True for shot in order):
         script = [{**shot, "story_peak": True} if shot["id"] == main_impact else shot for shot in order]
     plan = edit_plan.draft(pid, (p.get("project") or {}).get("title") or pid, story_line(d, p, script), script, items, mat, flaws, sng,

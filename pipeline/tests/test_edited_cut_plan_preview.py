@@ -28,4 +28,9 @@ st = {"cut": {"items": [{"id": "G01", "file": "/c/G01_v2.mp4", "kind": "beat"}, 
                         {"id": "S04", "file": "/c/S04.mp4", "kind": "clip"}]},
       "shots": [{"id": "S04", "keeper_clip": "/c/S04.mp4"}, {"id": "S05"}, {"id": "S06", "keeper_clip": "/c/S06.mp4"}]}
 check("the plan drafter takes kept beat takes as well as shot clips", ui._kept_clips(st) == ["/c/G01_v2.mp4", "/c/S04.mp4", "/c/S06.mp4"])
+order = [{"id": "S01", "time": [0, 2]}, {"id": "S02", "time": [2, 8]}, {"id": "S03", "time": [8, 12]}]
+sc = autoedit.beat_script(order, [{"shot": "S01", "covers": ["S01", "S02"]}, {"shot": "S03", "covers": ["S03"]}])
+check("a beat take covering two shots plans as one shot as long as both", [(x["id"], x["time"]) for x in sc] == [("S01", [0, 8]), ("S03", [8, 12])])
+check("shots covered by a beat take are not reported as footage gaps", "S02" not in [x["id"] for x in sc])
+check("with no multi-shot beat the shot list is untouched", autoedit.beat_script(order, [{"shot": "S01", "covers": ["S01"]}]) is order)
 print(f"\n{sum(R)}/{len(R)} passed"); sys.exit(0 if all(R) else 1)

@@ -2,6 +2,14 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 20:33 (cut plan plans from beat takes)
+
+The edit plan treats a kept beat take as the footage for all of its shots (planned as one shot, as long as the beat). Reason: after the first fix the plan was still one 3 s card, since beat takes are named after their beat, not a shot, and the drafter skipped them.
+
+## 2026-12-07 20:20 (usage budget plan)
+
+Added the usage-budget handoff and the Lead engineer's plan to docs/reviews. The plan checks the Dec 7 usage log, answers the seven questions, and proposes four slices (honest log and usage line, lean smoke check, each task reads its own part, repeated corrections become checks) for Grace to approve one at a time. Nothing in Studio was changed. Reason: her usage runs out after about 3 of 50 checks, and the waste had to be found before anything was built.
+
 ## 2026-12-07 20:17 (cut plan sees kept beats)
 
 The edit plan is drafted from every kept clip in the Cut list, beat takes included. Reason: on 罗真与杨也 all 13 beats were kept but the plan was one 3 s title card with 17 shots reported as having no clip.
