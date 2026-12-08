@@ -754,6 +754,32 @@ def parse_json_out(out):
     return None
 
 
+def tool_evidence(out):
+    """Tool calls observed in Claude's stream; claims in the final prose do not count."""
+    evidence = []
+    for line in (out or "").splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        stack = [event]
+        while stack:
+            value = stack.pop()
+            if isinstance(value, dict):
+                if value.get("type") == "tool_use" and value.get("name"):
+                    inputs = value.get("input") if isinstance(value.get("input"), dict) else {}
+                    path = inputs.get("file_path") or inputs.get("path")
+                    evidence.append({"tool": str(value["name"]), **({"path": str(path)} if path else {})})
+                stack.extend(value.values())
+            elif isinstance(value, list):
+                stack.extend(value)
+    unique = []
+    for row in evidence:
+        if row not in unique:
+            unique.append(row)
+    return unique
+
+
 def limit_hit(text):
     t = str(text or "").lower()
     return any(str(p).lower() in t for p in settings().get("limit_patterns") or [])
@@ -770,15 +796,77 @@ def reset_hint(text):
 
 
 # ---------------------------------------------------------------- usage log
+def _under_test():
+    """True when this process is a test run (a script in tests/, python -m unittest, pytest, or the fake Claude is set).
+    Dec 7: one suite ran 106 times and wrote 212 fake rows into the real usage log (a third of the day's rows)."""
+    if studio_config.get("LGC_TESTING") or studio_config.get("LGC_CLAUDE"):
+        return True
+    a = os.path.abspath(sys.argv[0] or "")
+    return (os.sep + "tests" + os.sep) in a or os.path.basename(a).startswith(("test_", "pytest", "py.test")) \
+        or os.path.basename(os.path.dirname(a)) == "unittest"
+
+
+def _is_temp(path):
+    import tempfile
+    try:
+        return os.path.realpath(path).startswith(os.path.realpath(tempfile.gettempdir()) + os.sep)
+    except OSError:
+        return False
+
+
+_TEST_LOG = []
+
+
 def usage_file():
+    """The real log team/usage.jsonl, except in a test run: a test that points Studio at the real team folder writes to a
+    throwaway file instead (LGC_USAGE_LOG names a file explicitly). A test that works in its own temp copy is untouched."""
+    named = studio_config.get("LGC_USAGE_LOG")
+    if named:
+        return named
+    if _under_test() and not _is_temp(TEAM):
+        if not _TEST_LOG:
+            import tempfile
+            fd, name = tempfile.mkstemp(prefix="lgc-test-usage-", suffix=".jsonl")
+            os.close(fd)
+            _TEST_LOG.append(name)
+            import atexit
+            atexit.register(lambda: os.path.exists(name) and os.remove(name))
+        return _TEST_LOG[0]
     return os.path.join(TEAM, "usage.jsonl")
 
 
+def _task_meta(room, turn):
+    """capability and group of a Studio task from its task.yaml, so every task row says what it was for."""
+    m = re.match(r"^(task_[0-9a-f]+)", str(turn or ""))
+    if not m or not room:
+        return {}
+    try:
+        t = yaml.safe_load(open(os.path.join(PROJ, str(room), "tasks", m.group(1), "task.yaml"), encoding="utf-8")) or {}
+    except (OSError, ValueError, yaml.YAMLError):
+        return {}
+    sc = t.get("scope") if isinstance(t.get("scope"), dict) else {}
+    out = {"capability": t.get("capability"), "group": sc.get("group")}
+    if sc.get("take"):
+        out["take"] = sc.get("take")
+    return {k: v for k, v in out.items() if v}
+
+
 def log_usage(**kw):
-    os.makedirs(TEAM, exist_ok=True)
+    """One row per model call. Every row says what it was for: purpose (production, studio_test, setup), project, and for a
+    Studio task its capability and group; call_seat adds turns and files opened (docs/reviews/usage-budget-plan-2026-12-07.md)."""
     rec = {"ts": _ts()}
     rec.update(kw)
-    _append_jsonl(usage_file(), rec)
+    if not rec.get("purpose"):
+        rec["purpose"] = "setup" if rec.get("kind") == "setup" else ("studio_test" if _under_test() else "production")
+    if rec.get("project") is None and rec.get("room"):
+        rec["project"] = rec["room"]
+    if rec.get("kind") == "task":
+        for k, v in _task_meta(rec.get("room"), rec.get("turn")).items():
+            rec.setdefault(k, v)
+    rec = {k: v for k, v in rec.items() if v is not None or k in ("room", "turn", "seat", "usage", "total_cost_usd", "is_error", "error", "permission_denials")}
+    f = usage_file()
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    _append_jsonl(f, rec)
 
 
 def usage_today():
@@ -819,6 +907,108 @@ def usage_line(u=None):
     if u["cap"]:
         s += f". Cap {u['cap']} calls."
     return s
+
+
+# ---------------------------------------------------------------- usage in this window (usage budget plan, slice 0)
+USAGE_WINDOW_HOURS = 5          # the plan's limit resets every five hours
+USAGE_ANCHOR = (3, 20)          # Dec 7 limits reset at 3:20, 8:20, 1:20 and 6:20 (New York); the newest reset in the log wins
+_USAGE_CACHE = {}
+
+
+def _usage_rows():
+    f = usage_file()
+    try:
+        st = os.stat(f)
+    except OSError:
+        return []
+    key = (f, st.st_mtime_ns, st.st_size)
+    if _USAGE_CACHE.get("key") == key:
+        return _USAGE_CACHE["rows"]
+    rows = []
+    with open(f, "rb") as fh:
+        if st.st_size > 3_000_000:                       # a window never needs more than the last days
+            fh.seek(-3_000_000, os.SEEK_END)
+            fh.readline()
+        for l in fh:
+            try:
+                rows.append(json.loads(l))
+            except ValueError:
+                continue
+    _USAGE_CACHE.update(key=key, rows=rows)
+    return rows
+
+
+def _anchor_from(rows):
+    """Hour and minute of the newest reset time a limit message gave; the default grid when there is none."""
+    for r in reversed(rows):
+        if r.get("status") == "limit":
+            m = re.match(r"^\s*(\d{1,2}):(\d{2})\s*(am|pm)?", str(reset_hint(r.get("error")) or ""), re.I)
+            if m:
+                h = int(m.group(1)) % 12 + (12 if (m.group(3) or "").lower() == "pm" else 0)
+                return h, int(m.group(2))
+    return USAGE_ANCHOR
+
+
+def usage_window(rows=None, at=None):
+    """Start of the current five-hour window: the last whole step of five hours from the newest known reset time."""
+    rows = _usage_rows() if rows is None else rows
+    at = at or now()
+    h, m = _anchor_from(rows)
+    base = at.replace(hour=h, minute=m, second=0, microsecond=0)
+    step = datetime.timedelta(hours=USAGE_WINDOW_HOURS)
+    n = int((at - base).total_seconds() // step.total_seconds())
+    return base + n * step
+
+
+def usage_header(at=None):
+    """What the Studio header shows while she works: this window's tasks, logged cost and written tokens, the three seats that
+    used the most, and how many calls hit a limit. Test rows and the Dec 7 1 ms test noise are left out."""
+    rows = _usage_rows()
+    at = at or now()
+    start = usage_window(rows, at)
+    pl = lambda n, w: f"{n} {w}" + ("" if n == 1 else "s")
+    names = {}
+    try:
+        names = {k: v.get("name") or k for k, v in seat_map().items()}
+    except Exception:
+        pass
+    tasks = calls = limited = 0
+    written = 0
+    cost = 0.0
+    by = {}
+    for r in rows:
+        if r.get("purpose") == "studio_test" or (r.get("status") == "timeout" and (r.get("ms") or 0) <= 1):
+            continue
+        try:
+            t = datetime.datetime.fromisoformat(str(r.get("ts")))
+        except ValueError:
+            continue
+        if t < start:
+            continue
+        calls += 1
+        if r.get("status") == "limit":
+            limited += 1
+        if r.get("kind") == "task" and r.get("ok"):
+            tasks += 1
+        u = r.get("usage") or {}
+        written += int(u.get("cache_creation_input_tokens") or 0) + int(u.get("input_tokens") or 0)
+        c = float(r.get("total_cost_usd") or 0)
+        cost += c
+        who = r.get("seat") or r.get("kind") or "other"
+        by[who] = by.get(who, 0.0) + c
+    top = [(names.get(k, str(k).replace("_", " ").capitalize()), v) for k, v in sorted(by.items(), key=lambda x: -x[1])[:3] if v > 0]
+    mil = f"{written / 1e6:.1f}M" if written >= 1e6 else f"{written // 1000}K"
+    short = f"{pl(tasks, 'task')}, ${cost:.0f}" if cost >= 10 else f"{pl(tasks, 'task')}, ${cost:.2f}"
+    detail = f"Since {start.strftime('%-I:%M %p')}: {pl(tasks, 'task')} done, {mil} tokens written, ${cost:.2f} logged"
+    if top:
+        detail += ". Most: " + ", ".join(f"{n} ${v:.2f}" for n, v in top)
+    if limited:
+        detail += f". {pl(limited, 'call')} hit your limit"
+    if paused():
+        detail += ". Studio is paused until your limit resets"
+    detail += ". Your limit is shared with Claude chats and coding, which this cannot see."
+    return {"short": short, "detail": detail, "since": start.isoformat(timespec="minutes"), "tasks": tasks, "calls": calls,
+            "written_tokens": written, "cost_usd": round(cost, 2), "top": [[n, round(v, 2)] for n, v in top], "limit_hits": limited}
 
 
 # ---------------------------------------------------------------- setup check (spec 4.4)
@@ -866,9 +1056,50 @@ def _user_settings_api():
     return None
 
 
+def claude_command(model, *, output="json", verbose=False, schema=None, sysfile=None, tools="Read,Grep,Glob",
+                   max_turns=8, prompt=None, dirs=None, claude=None):
+    """The one place a Claude command line is built (usage budget slice 1, 2026-12-07). Every call gets the same safety
+    switches: only the tools named, deny rules, no permission prompts, no connector tools (strict MCP), Grace's plan
+    settings, no saved session. A call that skips them loads every connector tool into its prompt and spends usage for
+    nothing, so a bin file never builds a raw `claude -p` list by hand (tests/test_claude_command.py enforces that)."""
+    st = settings()
+    cli = st["cli"]
+    if not claude:
+        claude, _ = find_claude()
+    a = [claude or "claude", "-p"]
+    if prompt is not None:
+        a.append(prompt)
+    a += ["--output-format", output]
+    if verbose:
+        a += ["--verbose"]
+    if schema is not None and cli.get("json_schema"):
+        a += ["--json-schema", json.dumps(schema, ensure_ascii=False, separators=(",", ":"))]
+    a += ["--model", str(model or "sonnet")]
+    if cli.get("system_prompt_file") and sysfile:
+        a += ["--system-prompt-file", sysfile]
+    a += ["--tools", tools]
+    a += ["--disallowedTools", "Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "WebSearch", "mcp__*"]
+    a += ["--permission-mode", "dontAsk"]
+    if cli.get("permission_prompts_none"):
+        a += ["--permission-prompts", "none"]
+    if cli.get("strict_mcp"):
+        a += ["--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
+    if cli.get("settings_file"):
+        a += ["--settings", ensure_team_files()]
+    a += ["--max-turns", str(int(max_turns))]
+    if cli.get("no_session_persistence"):
+        a += ["--no-session-persistence"]
+    if cli.get("setting_sources"):
+        a += ["--setting-sources", str(cli["setting_sources"])]
+    a += [str(x) for x in (cli.get("extra_args") or [])]
+    if dirs:
+        a += ["--add-dir"] + list(dirs)
+    return a
+
+
 def smoke_args(claude):
-    return [claude, "-p", "Reply with the word OK", "--output-format", "stream-json", "--verbose", "--tools", "",
-            "--max-turns", "1", "--no-session-persistence", "--model", str(settings()["models"].get("setup") or "sonnet")]
+    return claude_command(settings()["models"].get("setup") or "sonnet", output="stream-json", verbose=True, tools="",
+                          max_turns=1, prompt="Reply with the word OK", claude=claude)
 
 
 def setup_check(smoke=True, seat_test=False, quiet=True):
@@ -1121,30 +1352,10 @@ def schema_for(kind):
 
 def seat_args(seat, kind, sysfile, schema, cwd=None):
     st = settings()
-    cli = st["cli"]
-    claude, _ = find_claude()
-    a = [claude or "claude", "-p", "--output-format", "json"]
-    if cli.get("json_schema"):
-        a += ["--json-schema", json.dumps(schema, ensure_ascii=False, separators=(",", ":"))]
-    a += ["--model", str(seat.get("model") or st["models"].get("task" if kind == "task" else "room") or "sonnet")]
-    if cli.get("system_prompt_file") and sysfile:
-        a += ["--system-prompt-file", sysfile]
-    a += ["--tools", "Read,Grep,Glob"]
-    a += ["--disallowedTools", "Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "WebSearch", "mcp__*"]
-    a += ["--permission-mode", "dontAsk"]
-    if cli.get("permission_prompts_none"):
-        a += ["--permission-prompts", "none"]
-    if cli.get("strict_mcp"):
-        a += ["--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
-    if cli.get("settings_file"):
-        a += ["--settings", ensure_team_files()]
     turns = st.get("task_max_turns") if kind == "task" else None   # Studio tasks (bibles, plans, reviews) read many files; chat replies stay short
-    a += ["--max-turns", str(int(turns or st.get("max_turns") or 8))]
-    if cli.get("no_session_persistence"):
-        a += ["--no-session-persistence"]
-    if cli.get("setting_sources"):
-        a += ["--setting-sources", str(cli["setting_sources"])]
-    a += [str(x) for x in (cli.get("extra_args") or [])]
+    a = claude_command(seat.get("model") or st["models"].get("task" if kind == "task" else "room") or "sonnet",
+                       output="stream-json" if kind == "task" else "json", verbose=(kind == "task"), schema=schema,
+                       sysfile=sysfile, max_turns=int(turns or st.get("max_turns") or 8))
     # Read access (Grace, Nov 26): settings read_dirs (every project, rules, docs, team, lolitagc/library, lolitagc/kb).
     # Tools stay Read, Grep, Glob, so an added folder is readable, never writable. Deny rules in claude-settings.json
     # keep .env, secrets files, _to_delete, ~/.codex, ~/.ssh and ~/.claude out even inside these folders.
@@ -1550,7 +1761,8 @@ def call_seat(seat, kind, prompt, sysfile, cwd, holder=None, room=None, turn=Non
     r = proc.run()
     obj = parse_json_out(r["out"])
     model = args[args.index("--model") + 1]
-    meta = {"model": model, "ms": r["ms"], "usage": (obj or {}).get("usage"), "structured": False}
+    meta = {"model": model, "ms": r["ms"], "usage": (obj or {}).get("usage"), "structured": False,
+            "tool_evidence": tool_evidence(r["out"]) if kind == "task" else []}
     err_txt = ""
     if r["cancelled"]:
         status = "cancelled"
@@ -1564,7 +1776,9 @@ def call_seat(seat, kind, prompt, sysfile, cwd, holder=None, room=None, turn=Non
     log_usage(room=room, turn=turn, kind=kind, seat=seat["id"], model=model, ok=status == "ok", ms=r["ms"],
               usage=(obj or {}).get("usage"), total_cost_usd=(obj or {}).get("total_cost_usd"), is_error=(obj or {}).get("is_error"),
               error=(err_txt or r["err"] or "")[-500:] if status != "ok" else None, status=status,
-              permission_denials=len((obj or {}).get("permission_denials") or []) if isinstance((obj or {}).get("permission_denials"), list) else None)
+              permission_denials=len((obj or {}).get("permission_denials") or []) if isinstance((obj or {}).get("permission_denials"), list) else None,
+              turns=(obj or {}).get("num_turns"),
+              files_opened=len({e.get("path") for e in meta["tool_evidence"] if e.get("tool") == "Read" and e.get("path")}) if kind == "task" else None)
     out = {"status": status, "meta": meta, "error": err_txt[-400:]}
     if status == "ok" and response_schema is not None:
         artifact = (obj or {}).get("structured_output")

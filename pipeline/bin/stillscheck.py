@@ -266,29 +266,8 @@ def claude_args(timeout_turns=120):
     """The same switches the Room uses for a seat, minus the JSON schema: read-only tools, Grace's plan, deny rules."""
     import room
     st = room.settings()
-    cli = st["cli"]
-    claude, _ = room.find_claude()
-    a = [claude or "claude", "-p", "--output-format", "json",
-         "--model", str((st.get("models") or {}).get("stills_check") or "opus"),
-         "--tools", "Read,Grep,Glob",
-         "--disallowedTools", "Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "WebSearch", "mcp__*",
-         "--permission-mode", "dontAsk"]
-    if cli.get("permission_prompts_none"):
-        a += ["--permission-prompts", "none"]
-    if cli.get("strict_mcp"):
-        a += ["--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
-    if cli.get("settings_file"):
-        a += ["--settings", room.ensure_team_files()]
-    a += ["--max-turns", str(int(timeout_turns))]
-    if cli.get("no_session_persistence"):
-        a += ["--no-session-persistence"]
-    if cli.get("setting_sources"):
-        a += ["--setting-sources", str(cli["setting_sources"])]
-    a += [str(x) for x in (cli.get("extra_args") or [])]
-    dirs = room.read_dirs()
-    if dirs:
-        a += ["--add-dir"] + dirs
-    return a
+    return room.claude_command((st.get("models") or {}).get("stills_check") or "opus", output="json",
+                               max_turns=int(timeout_turns), dirs=room.read_dirs())
 
 
 def write_manifest(out_path, items):

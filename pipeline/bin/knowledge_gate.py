@@ -171,6 +171,14 @@ def _changed_sources(pack, current, project_dir=None):
     if project_dir and scope.get("shots_sha256") and any(str(p).endswith("shots.yaml") for p in out) \
             and capability_tasks.scope_shots_digest(project_dir, scope.get("group")) == scope["shots_sha256"]:
         out = [p for p in out if not str(p).endswith("shots.yaml")]
+    if project_dir and scope.get("looks_sha256") and scope.get("group"):   # a person's hair or costume changed on another group's shot
+        try:
+            import task_pack
+            grp = next((g for g in task_pack._groups(project_dir) if str(g.get("id")) == str(scope["group"])), None)
+            if grp is not None and task_pack.looks_digest(project_dir, grp) != scope["looks_sha256"]:
+                out.append("looks of the people in this group (another shot's hair or costume changed)")
+        except Exception:
+            pass
     return out
 
 

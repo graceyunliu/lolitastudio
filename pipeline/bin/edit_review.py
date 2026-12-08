@@ -78,7 +78,8 @@ def cut_gates(round_):
     editor = "Not run"
     if review.get("status") == "done":
         proposal = review.get("proposal") or {}
-        if proposal.get("blocker", bool(proposal)) or round_.get("open_notes") or any(
+        listed = review.get("findings") or ([proposal] if proposal else [])
+        if any(f.get("blocker", True) for f in listed) or round_.get("open_notes") or any(
                 editor_rows.get(key) == "fail" for key in EDITOR_CHECKS):
             editor = "Fail"
         elif all(editor_rows.get(key) in ("pass", "not_applicable") for key in EDITOR_CHECKS):
@@ -133,8 +134,10 @@ def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, no
               'Each value must be "pass", "fail" or "not_run". Use not_run where the evidence is insufficient. '
               "You cannot hear audio or watch continuous motion from frame strips. "
               "Beat timing can support a music-fit finding when a grid is present. "
-              "Cite a numbered strip or a time in your reply. For a blocker, return one proposal "
-              'with kind "edit_review" and args {"strip": <number>, "change": "<specific edit>", '
+              "Cite a numbered strip or a time in your reply. Report EVERY blocker you can see in this one pass, "
+              "not just the worst: return one proposal per blocker (up to 6), each of kind \"edit_review\", "
+              "and name each in your reply. Do not hold a problem back for a later review. Each proposal has args "
+              '{"strip": <number>, "change": "<specific edit>", '
               '"action": "remove_effect" or "review_only", "blocker": true or false}. Use remove_effect only for the effect marked removable. '
               "Grace chooses when to make another version. Treat pinned notes as feedback for this cut.\n\n"
               f"Frame strips:\n{manifest or 'None.'}\n\nEdit timing:\n{cuts or 'Unavailable.'}\n\n"
@@ -147,7 +150,7 @@ def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, no
         result = room.call_seat(editor, "task", prompt, system.name, directory, room=pid)
     if result["status"] not in ("ok", "pass"):
         return {"status": "error", "reply": "The Editor review did not finish. Try again from the scorecard."}
-    review = {"status": "done", "reply": str(result.get("reply") or "No issue raised.")[:600],
+    review = {"status": "done", "reply": str(result.get("reply") or "No issue raised.")[:1200],
               "strips_offered": len(selected), "strips_available": len(strips)}
     review["checks"] = {key: "not_run" for key in EDITOR_CHECKS}
     if has_music is False:
@@ -164,15 +167,21 @@ def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, no
                 if args.get(key) in ("pass", "fail", "not_run") and review["checks"][key] != "not_applicable":
                     review["checks"][key] = args[key]
             continue
-        if proposal.get("kind") != "edit_review" or review.get("proposal"):
+        if proposal.get("kind") != "edit_review":
             continue
         strip = args.get("strip")
         change = args.get("change")
         if type(strip) is int and strip in by_number and isinstance(change, str) and change.strip():
-            review["proposal"] = {"strip": strip, "time": by_number[strip]["time"], "change": " ".join(change.split())[:500],
-                                  "action": "remove_effect" if args.get("action") == "remove_effect" else "review_only"}
+            found = {"strip": strip, "time": by_number[strip]["time"], "change": " ".join(change.split())[:500],
+                     "action": "remove_effect" if args.get("action") == "remove_effect" else "review_only"}
             if type(args.get("blocker")) is bool:
-                review["proposal"]["blocker"] = args["blocker"]
+                found["blocker"] = args["blocker"]
+            review.setdefault("findings", []).append(found)
+    # Every finding is kept; "proposal" stays the one Studio can build (a removable effect first), so the
+    # Make Editor's version button works as before. The gate reads all findings.
+    found_all = review.get("findings") or []
+    if found_all:
+        review["proposal"] = next((f for f in found_all if f["action"] == "remove_effect"), found_all[0])
     return review
 
 

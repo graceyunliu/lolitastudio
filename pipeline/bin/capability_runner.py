@@ -355,12 +355,35 @@ def _write_system(path, card, instruction):
         write_text(path, source.read() + "\n\n" + instruction.strip() + "\n")
 
 
+def _source_lines(task, pipe):
+    """Give the seat paths it can actually open from its project working directory."""
+    root = os.path.dirname(pipe)
+    kp = task["knowledge_pack"]
+    paths = kp.get("read_sources") or [row["path"] for row in kp["sources"]]
+    return "\n".join(f"- {os.path.join(root, p)}" for p in paths)
+
+
+def _verify_execution(project, task, result, card, pipe):
+    """Fail closed unless the seat's trace proves it retrieved its assigned knowledge."""
+    try:
+        tasks.execution_receipt(
+            project,
+            task["id"],
+            (result.get("meta") or {}).get("tool_evidence") or [],
+            injected_sources=[card],
+            pipe=pipe,
+        )
+    except tasks.CapabilityTaskError as exc:
+        return tasks.transition(project, task["id"], "failed", detail=str(exc), pipe=pipe)
+    return None
+
+
 def _run_seat_artifact(project, capability, seat_id, group, model, schema, instruction, pipe):
     directory = tasks.project_dir(project, pipe)
     task = tasks.prepare(project, capability, scope={"group": group["id"]}, inputs={"group": group}, model=model, runner="studio_seat_task", pipe=pipe)
     tasks.transition(project, task["id"], "running", pipe=pipe)
     seat = _seat(seat_id)
-    source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
+    source_lines = _source_lines(task, pipe)
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(directory, task["artifact_dir"], "system.md")
     _write_system(system, card, "This is a Studio production task, not a Room reply. Produce the complete artifact requested by the response schema. Do not use the Room brevity rules. Do not edit project files.")
@@ -370,11 +393,14 @@ Studio selected and fingerprinted this knowledge pack. Reopen every source durin
 {source_lines}
 
 Group plan:
-{yaml.safe_dump(group, allow_unicode=True, sort_keys=False)}
+{yaml.safe_dump(tasks.task_pack.slim_group(group), allow_unicode=True, sort_keys=False)}
 """
     result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=schema)
     if result.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
+    failed = _verify_execution(project, task, result, card, pipe)
+    if failed:
+        return failed
     tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
     return tasks.transition(project, task["id"], "needs_approval", detail=f"{capability} staged for approval.", pipe=pipe)
 
@@ -399,7 +425,7 @@ def run_preproduction(project, capability, pipe=tasks.PIPE, revision=None):
     task = tasks.prepare(project, capability, scope={"project": str(project)}, inputs=task_inputs, runner="studio_seat_task", pipe=pipe)
     tasks.transition(project, task["id"], "running", pipe=pipe)
     seat = _seat(spec["seat"])
-    source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
+    source_lines = _source_lines(task, pipe)
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(directory, task["artifact_dir"], "system.md")
     _write_system(system, card, "This is a Studio production task. Return the complete structured artifact requested by the response schema. Do not edit project files; Grace approves the staged result first.")
@@ -431,6 +457,9 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
     result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=spec["schema"])
     if result.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
+    failed = _verify_execution(project, task, result, card, pipe)
+    if failed:
+        return failed
     if capability == "plan_shots":
         # Check the plan the way the plan gate will, and send it back to the seat before Grace sees it (rule 3: the
         # builder never grades; Studio's own gate does). Two repair rounds, then stage with the remaining problems shown.
@@ -569,7 +598,7 @@ def run_group_prompt(project, group_id, model, pipe=tasks.PIPE):
     task = tasks.prepare(project, "write_group_prompt", scope={"group": group_id}, inputs={"group": group, "role_decisions": context}, model=model, runner="studio_seat_task", pipe=pipe)
     tasks.transition(project, task["id"], "running", pipe=pipe)
     seat = _seat("seedance_engineer")
-    source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
+    source_lines = _source_lines(task, pipe)
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(directory, task["artifact_dir"], "system.md")
     _write_system(system, card, "This is a Studio production task, not a Room reply. Produce the complete artifact requested by the response schema. Do not use the Room brevity rules. Do not edit project files.")
@@ -579,7 +608,7 @@ Studio has selected and fingerprinted this knowledge pack. Reopen every listed s
 {source_lines}
 
 Group plan:
-{yaml.safe_dump(group, allow_unicode=True, sort_keys=False)}
+{yaml.safe_dump(tasks.task_pack.slim_group(group), allow_unicode=True, sort_keys=False)}
 
 Approved upstream role decisions and unresolved gaps:
 {yaml.safe_dump(context, allow_unicode=True, sort_keys=False)}
@@ -598,6 +627,9 @@ The prompt field is exactly the text the video model reads, nothing else: what i
     if result.get("status") != "ok":
         tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
         return tasks.load_task(project, task["id"], pipe)
+    failed = _verify_execution(project, task, result, card, pipe)
+    if failed:
+        return failed
     problems = prompt_problems((result.get("artifact") or {}).get("prompt"), limit and limit - 100) \
         + group_look_problems(directory, group, (result.get("artifact") or {}).get("prompt"))
     if problems:
@@ -634,7 +666,7 @@ def run_video_review(project, group_id, take, pipe=tasks.PIPE):
     if result.returncode != 0 or not os.path.isfile(strip):
         return tasks.transition(project, task["id"], "failed", detail="Could not build the review frame strip: " + result.stderr[-300:], pipe=pipe)
     seat = _seat("script_supervisor")
-    source_lines = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
+    source_lines = _source_lines(task, pipe)
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(task_dir, "system.md")
     _write_system(system, card, "This is a Studio production review. Inspect the supplied frame strip and return the structured review. Do not edit project files and do not make the final keep/reject decision for Grace.")
@@ -647,13 +679,16 @@ Frame strip to inspect:
 {os.path.relpath(strip, os.path.dirname(pipe))}
 
 Approved group plan:
-{yaml.safe_dump(group, allow_unicode=True, sort_keys=False)}
+{yaml.safe_dump(tasks.task_pack.slim_group(group), allow_unicode=True, sort_keys=False)}
 
 Name observable continuity, action/camera, identity, costume, weapon or prop failures. Recommend keep, revise or reject, then give one concrete revision brief. Grace makes the final decision.
 """
     response = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=VIDEO_REVIEW_SCHEMA)
     if response.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=response.get("error") or response.get("status"), pipe=pipe)
+    failed = _verify_execution(project, task, response, card, pipe)
+    if failed:
+        return failed
     for key in ("continuity_issues", "action_and_camera_issues", "identity_and_prop_issues"):   # any item shape (Dec 7)
         response["artifact"][key] = _as_lines(response["artifact"].get(key))
     tasks.save_artifact(project, task["id"], response["artifact"], pipe=pipe)
@@ -687,12 +722,16 @@ def run_finish_task(project, capability, pipe=tasks.PIPE):
     task = tasks.prepare(project, capability, scope={"project": str(project)}, inputs=finish_input, runner="studio_seat_task", pipe=pipe)
     tasks.transition(project, task["id"], "running", pipe=pipe)
     seat = _seat(spec["seat"]); task_dir = os.path.join(directory, task["artifact_dir"])
+    card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(task_dir, "system.md")
-    _write_system(system, os.path.join(pipe, "team", seat["card"]), "This is a Studio task. Return the complete structured artifact and do not edit project files.")
-    sources = "\n".join(f"- {row['path']}" for row in task["knowledge_pack"]["sources"])
+    _write_system(system, card, "This is a Studio task. Return the complete structured artifact and do not edit project files.")
+    sources = _source_lines(task, pipe)
     prompt = f"{spec['instruction']}\n\nReopen every selected source now:\n{sources}\n\nApproved workflow input:\n{yaml.safe_dump(finish_input, allow_unicode=True, sort_keys=False)}\nYour result is staged for Grace's approval."
     response = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=spec["schema"])
     if response.get("status") != "ok": return tasks.transition(project, task["id"], "failed", detail=response.get("error") or response.get("status"), pipe=pipe)
+    failed = _verify_execution(project, task, response, card, pipe)
+    if failed:
+        return failed
     tasks.save_artifact(project, task["id"], response["artifact"], pipe=pipe)
     return tasks.transition(project, task["id"], "needs_approval", detail=f"{capability.replace('_', ' ')} staged for approval.", pipe=pipe)
 

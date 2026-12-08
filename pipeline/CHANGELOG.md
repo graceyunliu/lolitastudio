@@ -2,6 +2,16 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+- Editor review (2026-12-07, Grace): the Editor lists every blocker in one pass (up to 6) instead of one per review; all are kept and the Lock gate reads the whole list. Reason: each fix revealed the next blocker, so the final cut never passed.
+
+## 2026-12-07 21:55 (moves to try, surfaced by the seats)
+
+New kb/craft/moves-to-try.md (untested fight moves by type). Showrunner, Seedance engineer and Cinematographer cards now surface moves from it while making a film, at least two untested per fight, and a chosen move is not swapped for a tested one. Reason: Grace, Dec 7, the same tested moves in every film (AGE-417). Files: kb/craft/moves-to-try.md, team/cards/showrunner.md, seedance_engineer.md, cinematographer.md, kb/craft/fight-prompts.md. Backup: _to_delete/moves-to-try-wiring-2026-12-07/.
+
+## 2026-12-07 21:50 (tasks read their own part of the project)
+
+Group prompt and video review tasks read small files made in code for their group, not the whole project files: file list per task down from about 363 KB to about 65 KB on the real project. The pack's fingerprint still covers the whole real files, so a change anywhere still counts, and a skipped read still fails the task. A look table and neighbour file keep continuity across groups, and a look change on another group's shot makes the task out of date. Seven new tests in tests/test_task_pack.py. The paid before and after run (tools/usage_trial.py --run, 11 calls, about $6) has not been run; it needs Grace's yes. LGC_TASK_SCOPE=0 switches the change off.
+
 ## 2026-12-07 21:20 (one Claude command builder)
 
 room.claude_command builds every Claude command line; seats, tasks and the stills check produce the same arguments as before, and the setup smoke call now gets the connector-off and deny switches it was missing. Reason: the smoke call likely loaded hundreds of connector tools for a one-word reply. Four new tests in tests/test_claude_command.py. To measure the real saving, run the setup check once (it makes one small paid call) and compare its tokens in the usage log with the 10K target.

@@ -12,6 +12,8 @@ import os
 import uuid
 
 import yaml
+import studio_config
+import task_pack
 from studio_files import append_jsonl, write_yaml
 
 
@@ -175,6 +177,15 @@ def prepare(project, capability, scope=None, inputs=None, model=None, runner=Non
     task_id = "task_" + uuid.uuid4().hex[:12]
     task_dir = os.path.join(directory, "tasks", task_id)
     os.makedirs(task_dir, exist_ok=False)
+    if (scope or {}).get("group") and pack_name in task_pack.SCOPED_PACKS and studio_config.get("LGC_TASK_SCOPE") != "0":   # usage budget slice 2: the task reads its own small files
+        try:
+            pack = task_pack.scope_pack(pack, directory, os.path.dirname(pipe), scope["group"], task_dir)
+            if pack.get("scoped_files"):
+                grp = next((g for g in task_pack._groups(directory) if str(g.get("id")) == str(scope["group"])), None)
+                pack["scope"] = dict(pack.get("scope") or {}, looks_sha256=task_pack.looks_digest(directory, grp) if grp else None)
+        except Exception as exc:   # never block a task on the scoping: fall back to reading the whole files
+            pack = dict(pack, scope_error=f"{type(exc).__name__}: {exc}")
+            pack.pop("scoped_files", None); pack.pop("read_sources", None)
     record = {
         "id": task_id,
         "capability": capability,
@@ -217,6 +228,52 @@ def task_path(project, task_id, pipe=PIPE):
 
 def load_task(project, task_id, pipe=PIPE):
     return _load(task_path(project, task_id, pipe))
+
+
+def _evidence_path(path, directory, root):
+    root = os.path.realpath(root)
+    raw = str(path)
+    if os.path.isabs(raw):
+        value = os.path.realpath(raw)
+    else:
+        # Pack manifests use repository-relative paths while the Claude process
+        # runs in a project directory. Accept either representation, preferring
+        # a repository path when it names a real source there.
+        from_root = os.path.realpath(os.path.join(root, raw))
+        value = from_root if os.path.exists(from_root) else os.path.realpath(os.path.join(directory, raw))
+    try:
+        return os.path.relpath(value, root)
+    except ValueError:
+        return value
+
+
+def execution_receipt(project, task_id, tool_evidence, *, injected_sources=None, pipe=PIPE):
+    """Prove required pack reads from observed tool calls, not the model's prose."""
+    directory = project_dir(project, pipe)
+    root = os.path.dirname(pipe)
+    task = load_task(project, task_id, pipe)
+    injected = {_evidence_path(path, directory, root) for path in (injected_sources or [])}
+    observed = []
+    for row in tool_evidence or []:
+        if not isinstance(row, dict) or not row.get("tool"):
+            continue
+        item = {"tool": str(row["tool"])}
+        if row.get("path"):
+            item["path"] = _evidence_path(row["path"], directory, root)
+        observed.append(item)
+    read_paths = {row.get("path") for row in observed if row.get("tool") in ("Read", "Grep") and row.get("path")}
+    kp = task.get("knowledge_pack") or {}
+    required = set(kp["read_sources"]) if kp.get("read_sources") else {row["path"] for row in kp.get("sources") or []}
+    missing = sorted(required - read_paths - injected)
+    tools = sorted({row["tool"] for row in observed})
+    receipt = {"task": task_id, "required_sources": sorted(required), "injected_sources": sorted(injected),
+               "observed": observed, "tools_used": tools, "missing_sources": missing, "ok": not missing and bool(read_paths)}
+    write_yaml(os.path.join(directory, task["artifact_dir"], "execution.yaml"), receipt)
+    if missing:
+        raise CapabilityTaskError("agent skipped required knowledge: " + ", ".join(missing[:8]))
+    if not read_paths:
+        raise CapabilityTaskError("agent used no observed Read or Grep tool during the production task")
+    return receipt
 
 
 TRANSITIONS = {
