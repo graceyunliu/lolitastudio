@@ -1600,7 +1600,11 @@ def _take_reviews(d):
             ap = (x.get("artifact") or {}).get("path")
             if ap and os.path.isfile(os.path.join(d, ap)):
                 a = yaml.safe_load(open(os.path.join(d, ap), encoding="utf-8")) or {}
-                row.update(recommendation=a.get("recommendation"), summary=a.get("summary"), brief=a.get("revision_brief"))
+                checker = a.get("checker") or {}
+                row.update(recommendation=a.get("recommendation"), summary=a.get("summary"), brief=a.get("revision_brief"),
+                           checker=checker, evidence=a.get("evidence") or [],
+                           ready=(x.get("status") in ("needs_approval", "completed") and checker.get("independent") is True
+                                  and checker.get("maker") != checker.get("reviewer") and bool(a.get("evidence"))))
             out[f] = row
     except Exception:
         pass
@@ -1721,6 +1725,9 @@ def beat_review(pid, body):
     v, gid, act = p.get("_version"), body["beat"], body["action"]
     name = os.path.basename(body.get("file") or "")
     if act == "keep":
+        review = _take_reviews(d).get(name) or {}
+        if not review.get("ready"):
+            return {"ok": False, "msg": "This take needs a completed independent review with timestamped evidence before it can be kept."}
         _review_write(d, v, gid, {"keeper_clip": name, "status": "keeper"})
         _takes_mark(d, name, keeper="yes", version=v)
     elif act == "unset":

@@ -10,6 +10,7 @@ from unittest.mock import DEFAULT, patch
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bin"))
 import autoedit
 import edit_engine
+import edit_review
 import edit_score
 import edit_notes
 import lgc
@@ -156,6 +157,8 @@ def main():
              patch.object(room, "usage_today", return_value={"cap": None, "used": 0}), \
              patch.object(room, "card_text", return_value="fixture"), \
              patch.object(autoedit.fight_wiring, "enabled", return_value=True), \
+             patch.object(edit_review, "independent_cut_check", return_value={"status": "done", "verdict": "pass",
+                          "independent": True, "maker": "studio_edit_engine", "reviewer": "independent_checker"}), \
              patch.object(room, "call_seat", return_value=reply, side_effect=fake_editor) as seat:
             assert not autoedit.start_editor_review("fixture", {"job": "stale", "round": 0})["ok"]
             assert autoedit.start_editor_review("fixture", {"job": job["pid"], "round": 0})["ok"]

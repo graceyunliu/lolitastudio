@@ -18,7 +18,9 @@ def main():
         ok_rows = {"pacing": "pass", "story_order": "pass", "music_fit": "not_applicable", "continuity": "pass"}
         base = {"file": render, "identity": edit_review.render_identity(render), "approved": True,
                 "check": {"rows": [{"name": "a"}], "fails": 0},
-                "review": {"status": "done", "checks": ok_rows}}
+                "review": {"status": "done", "checks": ok_rows},
+                "checker": {"status": "done", "verdict": "pass", "independent": True,
+                            "maker": "studio_edit_engine", "reviewer": "independent_checker"}}
         assert edit_review.cut_gates(base)["passed"]
         multi = {**base, "review": {"status": "done", "checks": ok_rows, "findings": [
             {"strip": 1, "blocker": False}, {"strip": 2, "blocker": True}], "proposal": {"strip": 1, "blocker": False}}}

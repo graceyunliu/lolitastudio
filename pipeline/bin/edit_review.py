@@ -1,4 +1,5 @@
 """Review still strips taken from the composed preview, in output time."""
+import json
 import os
 import subprocess
 import tempfile
@@ -56,6 +57,17 @@ def frame_strips(file, timeline, plan, ffmpeg, earlier=None):
 
 EDITOR_CHECKS = ("pacing", "story_order", "music_fit", "continuity")
 
+CHECKER_SCHEMA = {
+    "type": "object", "properties": {
+        "verdict": {"type": "string", "enum": ["pass", "fail"]},
+        "summary": {"type": "string"},
+        "evidence": {"type": "array", "items": {"type": "object", "properties": {
+            "strip": {"type": "integer"}, "time": {"type": "number"}, "observation": {"type": "string"}},
+            "required": ["strip", "time", "observation"]}},
+        "blockers": {"type": "array", "items": {"type": "string"}},
+    }, "required": ["verdict", "summary", "evidence", "blockers"],
+}
+
 
 def render_identity(path):
     try:
@@ -85,8 +97,53 @@ def cut_gates(round_):
         elif all(editor_rows.get(key) in ("pass", "not_applicable") for key in EDITOR_CHECKS):
             editor = "Pass"
     approval = "Pass" if round_.get("approved") else "Not run"
-    return {"technical": technical, "editor": editor, "approval": approval,
-            "passed": technical == editor == approval == "Pass"}
+    result = round_.get("checker") or {}
+    separated = result.get("independent") is True and result.get("maker") != result.get("reviewer")
+    checker = "Pass" if result.get("status") == "done" and result.get("verdict") == "pass" and separated else \
+              "Fail" if result.get("status") == "done" and result.get("verdict") == "fail" else "Not run"
+    return {"technical": technical, "editor": editor, "independent": checker, "approval": approval,
+            "passed": technical == editor == approval == checker == "Pass"}
+
+
+def independent_cut_check(directory, strips, timeline, maker):
+    """A fresh checker sees only the rendered evidence and rubric, never the maker's review."""
+    import room
+    if maker == "independent_checker":
+        return {"status": "error", "verdict": "not_run", "maker": maker, "reviewer": "independent_checker",
+                "summary": "The maker cannot check its own cut."}
+    selected = sorted(strips or [], key=lambda row: (row.get("time", 0), row.get("strip", 0)))[:20]
+    if not selected:
+        return {"status": "error", "verdict": "not_run", "maker": maker, "reviewer": "independent_checker",
+                "summary": "No frame evidence was available."}
+    manifest = [{"strip": row["strip"], "time": row["time"], "label": row.get("label"), "file": row["file"]}
+                for row in selected]
+    system_text = ("You are an independent output checker. You did not make or revise this cut. Use only the supplied frame strips, "
+                   "timeline facts and rubric. Do not infer unseen motion or sound. Every judgment cites a supplied strip and timestamp.")
+    prompt = ("Check whether this rendered edit is coherent enough for Grace to review. Rubric: visual continuity across joins; readable "
+              "story order; no frozen or broken frame around sampled changes; no visible artifact that makes a planned moment unreadable. "
+              "Fail only for an observable blocker. Return evidence for the verdict.\n\nFrame evidence:\n"
+              + json.dumps(manifest, ensure_ascii=False, indent=2) + "\n\nTimeline facts:\n"
+              + json.dumps({"length": (timeline or {}).get("length"), "segments": len((timeline or {}).get("segments") or [])}, ensure_ascii=False))
+    seat = {"id": "independent_checker", "name": "Independent checker", "model": None}
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".md") as system:
+        system.write(system_text); system.flush()
+        result = room.call_seat(seat, "task", prompt, system.name, directory, response_schema=CHECKER_SCHEMA)
+    if result.get("status") != "ok":
+        return {"status": "error", "verdict": "not_run", "maker": maker, "reviewer": "independent_checker",
+                "summary": "The independent check did not finish."}
+    missing = room.missing_successful_reads(result.get("meta"), [row["file"] for row in selected], directory)
+    if missing:
+        return {"status": "error", "verdict": "not_run", "maker": maker, "reviewer": "independent_checker",
+                "summary": "The checker did not open every frame strip.", "missing": [os.path.basename(path) for path in missing]}
+    artifact = result.get("artifact") or {}
+    offered = {row["strip"]: row["time"] for row in selected}
+    evidence = artifact.get("evidence") or []
+    valid = [row for row in evidence if row.get("strip") in offered and abs(float(row.get("time", -999)) - float(offered[row["strip"]])) < 0.05]
+    if not valid or len(valid) != len(evidence) or (artifact.get("verdict") == "fail" and not artifact.get("blockers")):
+        return {"status": "error", "verdict": "not_run", "maker": maker, "reviewer": "independent_checker",
+                "summary": "The checker returned a verdict without valid frame evidence."}
+    return {"status": "done", "verdict": artifact["verdict"], "summary": artifact["summary"], "evidence": valid,
+            "blockers": artifact.get("blockers") or [], "maker": maker, "reviewer": "independent_checker", "independent": maker != "independent_checker"}
 
 
 def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, notes=None, fight_cues=None):

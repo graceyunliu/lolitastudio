@@ -2622,12 +2622,12 @@ function renderBeats(){
     const takeReview=f=>{const rv=(metaOf(f)||{}).review;if(!rv)return `<div class="meta" style="width:100%">Script Supervisor review: queued</div>`;
       if(!rv.recommendation)return `<div class="meta" style="width:100%">Script Supervisor review: ${esc(rv.status==="failed"?"did not finish":"working")}</div>`;
       const col={keep:"var(--ok)",revise:"var(--warn)",reject:"var(--accent)"}[rv.recommendation]||"inherit";
-      return `<div style="width:100%;font-size:12px;margin:4px 0"><b style="color:${col}">Script Supervisor: ${esc(rv.recommendation)}</b> · ${esc((s=>{const m=s.match(/^[\s\S]{10,}?[。！？.!?](?=\s|$|[^\w）)])/);return (m?m[0]:s).slice(0,120)+((m?m[0]:s).length>120?"…":"")})(String(rv.summary||"")))}${rv.brief&&rv.recommendation!=="keep"?`<details><summary class="meta">What to change</summary><p class="meta">${esc(rv.brief)}</p></details>`:""}</div>`};
+      return `<div style="width:100%;font-size:12px;margin:4px 0"><b style="color:${col}">Script Supervisor: ${esc(rv.recommendation)}</b> · ${esc((s=>{const m=s.match(/^[\s\S]{10,}?[。！？.!?](?=\s|$|[^\w）)])/);return (m?m[0]:s).slice(0,120)+((m?m[0]:s).length>120?"…":"")})(String(rv.summary||"")))}<div class="meta">Checked by ${esc(rv.checker?.reviewer||"unknown")} · ${(rv.evidence||[]).map(e=>`${mmss(e.time)} ${esc(e.observation)}`).join(" · ")}</div>${rv.brief&&rv.recommendation!=="keep"?`<details><summary class="meta">What to change</summary><p class="meta">${esc(rv.brief)}</p></details>`:""}</div>`};
     const takeCard=(f)=>{const i=b.takes.indexOf(f);const k=f===b.keeper_take;
       return `<div class="cand ${k?"kept":""}"><video id="bv-${esc(b.id)}-${i}" src="${F(f)}" preload="metadata" controls playsinline></video>${segbar(b,`bv-${b.id}-${i}`)}
         <div class="cf"><div class="fn">${esc(base(f))}</div>${takeSrc(f)}${takeReview(f)}${k?`<span class="badge">✓ kept</span><button class="btn small ghost" data-ba="unset" data-b="${esc(b.id)}">undo</button>`:
-        rejS.has(f)?`<span class="meta">rejected</span><button class="btn small ghost" data-ba="keep" data-b="${esc(b.id)}" data-f="${esc(f)}">Keep instead</button>`:
-        `<button class="btn small" data-coldread="${esc(f)}" data-b="${esc(b.id)}" title="A fresh viewer watches the frames with no plan, then a second check compares what they understood with what you meant">Cold read</button><button class="btn small" data-vreview="${esc(f)}" data-b="${esc(b.id)}">Ask Script Supervisor</button><button class="btn small ok" data-ba="keep" data-b="${esc(b.id)}" data-f="${esc(f)}">Keep</button><button class="btn small ghost" data-ba="reject" data-b="${esc(b.id)}" data-f="${esc(f)}">Reject</button>`}</div></div>`};
+        rejS.has(f)?`<span class="meta">rejected</span><button class="btn small ghost" data-ba="keep" data-b="${esc(b.id)}" data-f="${esc(f)}" ${metaOf(f).review?.ready?"":"disabled title=\"Independent review required\""}>Keep instead</button>`:
+        `<button class="btn small" data-coldread="${esc(f)}" data-b="${esc(b.id)}" title="A fresh viewer watches the frames with no plan, then a second check compares what they understood with what you meant">Cold read</button><button class="btn small" data-vreview="${esc(f)}" data-b="${esc(b.id)}">Ask Script Supervisor</button><button class="btn small ok" data-ba="keep" data-b="${esc(b.id)}" data-f="${esc(f)}" ${metaOf(f).review?.ready?"":"disabled title=\"Independent review required\""}>Keep</button><button class="btn small ghost" data-ba="reject" data-b="${esc(b.id)}" data-f="${esc(f)}">Reject</button>`}</div></div>`};
     const takes=(order.length?`<div class="btakes">${order.map(takeCard).join("")}</div>`:"")+
       (rejL.length?`<details class="brej"><summary class="meta">${rejL.length} rejected · show</summary><div class="btakes">${rejL.map(takeCard).join("")}</div></details>`:"");
     const gen=b.jobs.filter(j=>j.state==="submitted").length;
@@ -3109,6 +3109,7 @@ function renderReviewWorkspace(clip,force=false){
     <p><b>Cut checks</b></p>
     <div>Technical · ${esc(gate.technical||"Not run")} · ${round.check?'<a href="#edcheck" data-ed-report>Export check</a>':"Export check"}</div>
     <div>Editorial · ${esc(gate.editor||"Not run")} · ${round.review?.status==="done"?'<a href="#edreview">Editor report</a>':"Editor"}</div>
+    <div>Independent · ${esc(gate.independent||"Not run")} · ${round.checker?.status==="done"?`${esc(round.checker.reviewer)} · ${esc(round.checker.evidence?.map(e=>mmss(e.time)).join(", ")||"")}`:"Checker"}</div>
     <div>Approval · ${esc(gate.approval||"Not run")} · Grace</div>`;
   if(round.check?.warns) status.insertAdjacentHTML("beforeend", `<div>${round.check.warns} technical warnings</div>`);
   status.querySelector("[data-ed-report]")?.addEventListener("click",()=>{const check=$("#edcheck");if(check)check.open=true});
@@ -3214,6 +3215,9 @@ function renderEditedReview(force=false){
     (review.proposal?`<span class="meta"><b>At ${mmss(review.proposal.time)}</b> · ${esc(review.proposal.change)}${review.revision?` · ${esc(review.revision)}`:" · Suggested change"}</span>`:"");
   if(review?.checks) slot.insertAdjacentHTML("beforeend",Object.entries(review.checks).map(([key,value])=>
     `<span class="meta">${esc(key.replaceAll("_"," "))} · ${esc(value.replaceAll("_"," "))}</span>`).join(""));
+  const checker=rounds[index].checker;
+  if(checker) slot.insertAdjacentHTML("beforeend",`<span class="meta"><b>Independent checker · ${esc(checker.verdict||"not run")}</b> · ${esc(checker.summary||"")}</span>`+
+    (checker.evidence||[]).map(e=>`<span class="meta">${mmss(e.time)} · ${esc(e.observation)}</span>`).join(""));
   const reason=rounds[index].reason;
   if(reason) slot.innerHTML+=`<span class="meta">${esc(reason)}</span>`;
   const failures=(rounds[index].score||[]).filter(row=>row.state==="fail").length;
@@ -3548,6 +3552,10 @@ function reviewObject(value,depth=0){
   return Object.entries(value).map(([key,row])=>`<div class="review-kv"><b>${esc(key.replaceAll("_"," ").replace(/^./,c=>c.toUpperCase()))}</b><div>${reviewObject(row,depth+1)}</div></div>`).join("");
 }
 function artifactReview(cap,a){
+  if(cap==="review_video")return `<section class="review-focus"><h4>${esc((a.recommendation||"").replace(/^./,c=>c.toUpperCase()))}</h4><p>${esc(a.summary||"")}</p><p class="meta"><b>Checked independently:</b> ${esc(a.checker?.reviewer||"not recorded")} reviewed work by ${esc(a.checker?.maker||"unknown")}</p></section>
+    <h4>What the checker saw</h4>${(a.evidence||[]).length?`<div class="review-list">${a.evidence.map(e=>`<div class="review-item"><b>${mmss(e.time)}</b> · ${esc(e.observation)}</div>`).join("")}</div>`:`<p class="meta">No timestamped evidence; this review is not valid.</p>`}
+    <div class="review-grid"><div class="review-card"><h5>Continuity</h5>${reviewList(a.continuity_issues,"No issue observed")}</div><div class="review-card"><h5>Action and camera</h5>${reviewList(a.action_and_camera_issues,"No issue observed")}</div><div class="review-card"><h5>Identity and props</h5>${reviewList(a.identity_and_prop_issues,"No issue observed")}</div></div>
+    <h4>Revision brief</h4><p>${esc(a.revision_brief||"No revision requested.")}</p>`;
   if(cap==="study_craft_reference"){
     const action={new_concept:"New story concept",existing_concept:"Already covered",not_story_concept:"Look or craft reference only"}[a.action]||a.action;
     return `<section class="review-focus"><h4>${esc(action)}</h4><p>${esc(a.summary||"")}</p><p class="meta"><b>Your signal:</b> ${esc(a.grace_signal||"")}</p></section>

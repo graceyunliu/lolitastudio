@@ -559,6 +559,7 @@ def _start_preview(d, job):
                     strips = []
                 rounds.append({"file": out, "identity": edit_review.render_identity(out), "check": chk, "score": score, "reason": reason, "timeline": timeline,
                                "strips": strips, "edit": edit, "built_at": datetime.datetime.now().isoformat(timespec="seconds"),
+                               "made_by": "editor" if pending and pending.get("editor") else "studio_edit_engine",
                                "from_round": pending.get("from_round") if pending else None,
                                "change_time": pending.get("change_time") if pending else None})
                 if pending and pending.get("room_proposal"):
@@ -715,8 +716,8 @@ def _review_state(d, job):
     return {"state": job["state"], "file": job["file"] if rounds or job["state"] == "edit_done" else None,
             "error": job.get("error"), "check": job.get("check"), "preview_only": job.get("preview_only", False),
             "job": job["pid"], "reviewing": reviewing, "export": bool(job.get("export")),
-            "rounds": [{**{k: r.get(k) for k in ("file", "score", "reason", "strips", "review", "timeline", "check",
-                                                  "built_at", "from_round", "change_time", "seen", "watched", "approved", "note_review", "ratings")},
+            "rounds": [{**{k: r.get(k) for k in ("file", "score", "reason", "strips", "review", "timeline", "check", "checker",
+                                                  "made_by", "checker_required", "built_at", "from_round", "change_time", "seen", "watched", "approved", "note_review", "ratings")},
                         "gates": edit_review.cut_gates(r)} for r in rounds],
             "kept_round": job.get("kept_round", len(rounds) - 1),
             "pins": job.get("pins") or [], "timeline": rounds[-1]["timeline"] if rounds else None}
@@ -1041,6 +1042,9 @@ def start_editor_review(pid, body, automatic=False):
                 pid, d, round_["strips"], round_["score"], timeline=round_["timeline"], edit=_round_edit(job, index),
                 notes=[n for n in job.get("pins") or [] if n.get("result_round") == index or n["round"] == index],
                 fight_cues=fight_wiring.beat_map(d) if fight_wiring.enabled(p) else None)
+            round_["checker_required"] = True
+            round_["checker"] = edit_review.independent_cut_check(
+                d, round_.get("strips") or [], round_.get("timeline") or {}, round_.get("made_by") or "studio_edit_engine")
             review = round_["review"]
             proposal = review.get("proposal") or {}
             if proposal:

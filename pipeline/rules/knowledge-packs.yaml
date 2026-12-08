@@ -63,6 +63,11 @@ packs:
       - pipeline/team/cards/cinematographer.md
     project_inputs: [project.yaml, shots.yaml, groups.yaml, takes.csv, bibles/, media/clips/]
 
+  output_check:
+    required:
+      - pipeline/team/cards/independent_checker.md
+    project_inputs: [media/clips/, media/renders/, edit/]
+
   fight_planning:
     required:
       - pipeline/team/cards/showrunner.md

@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-08 14:46: independent evidence checks for every take and edit round
+
+- A maker can no longer grade its own output. Take reviews inspect every time-coded frame sheet; edit rounds run a separate checker after the Editor. Both fail closed without successful frame reads and valid timestamps, and Studio shows the reviewer, evidence and verdict before Grace approves.
+- Added deterministic tests for role separation, evidence reads, timestamps and cut gating.
+
 ## 2026-12-08 02:23 (retrieval confidence)
 
 Creative-library retrieval now returns only items with actual token or tag overlap and labels each result with its score and confidence. When Studio cannot find at least three relevant items across two libraries, it records an explicit insufficient state and tells the Showrunner to invent transparently with an empty citation list instead of forcing arbitrary KB references.

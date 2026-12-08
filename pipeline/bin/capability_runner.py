@@ -111,9 +111,55 @@ VIDEO_REVIEW_SCHEMA = {
         "identity_and_prop_issues": {"type": "array"},
         "recommendation": {"type": "string", "enum": ["keep", "revise", "reject"]},
         "revision_brief": {"type": "string"},
+        "evidence": {"type": "array", "items": {"type": "object", "properties": {
+            "time": {"type": "number"}, "observation": {"type": "string"},
+        }, "required": ["time", "observation"]}},
     },
-    "required": ["summary", "continuity_issues", "action_and_camera_issues", "identity_and_prop_issues", "recommendation", "revision_brief"],
+    "required": ["summary", "continuity_issues", "action_and_camera_issues", "identity_and_prop_issues", "recommendation", "revision_brief", "evidence"],
 }
+
+
+def take_checker_record(artifact, duration, fps, maker, reviewer="script_supervisor"):
+    """Validate the observable evidence before a take review can reach Grace."""
+    evidence = artifact.get("evidence") or []
+    if maker == reviewer:
+        raise tasks.CapabilityTaskError("the maker cannot check its own take")
+    if not evidence:
+        raise tasks.CapabilityTaskError("the checker returned no timestamped evidence")
+    last_sample = (max(1, int(duration * fps + 0.999)) - 1) / fps
+    try:
+        valid = all(0 <= float(row["time"]) <= last_sample + 0.001 and
+                    abs(float(row["time"]) * fps - round(float(row["time"]) * fps)) < 0.01 and
+                    str(row["observation"]).strip() for row in evidence)
+    except (KeyError, TypeError, ValueError):
+        valid = False
+    if not valid:
+        raise tasks.CapabilityTaskError("the checker cited invalid timestamp evidence")
+    return {"maker": maker, "reviewer": reviewer, "independent": True, "frame_rate": fps, "evidence": evidence}
+
+
+def complete_frame_sheets(sheets, duration, fps, per_sheet=12):
+    frames = max(1, int(duration * fps + 0.999))
+    expected = (frames + per_sheet - 1) // per_sheet
+    if len(sheets) != expected:
+        return False
+    for index, row in enumerate(sheets):
+        if abs(float(row.get("start", -1)) - index * per_sheet / fps) > 0.02:
+            return False
+    return float(sheets[-1].get("end", -1)) >= duration - 0.02
+
+
+def take_maker(directory, clip):
+    import csv
+    try:
+        with open(os.path.join(directory, "takes.csv"), encoding="utf-8") as source:
+            row = next((item for item in csv.DictReader(source)
+                        if os.path.basename(str(item.get("file") or "")) == os.path.basename(clip)), None)
+    except OSError:
+        row = None
+    if not row or not str(row.get("tool") or "").strip():
+        raise tasks.CapabilityTaskError("the take has no recorded maker provenance in takes.csv")
+    return "generator:" + str(row["tool"]).strip()
 
 FINISH_SCHEMAS = {
     "finish_and_release": {
@@ -895,38 +941,42 @@ def run_video_review(project, group_id, take, pipe=tasks.PIPE):
                          inputs={"group": group, "take": os.path.basename(clip)}, runner="studio_seat_task", pipe=pipe)
     tasks.transition(project, task["id"], "running", pipe=pipe)
     task_dir = os.path.join(directory, task["artifact_dir"])
-    strip = os.path.join(task_dir, "frame-strip.jpg")
-    ffmpeg = __import__("videogen").tool("ffmpeg") or "ffmpeg"
-    result = subprocess.run([ffmpeg, "-v", "error", "-nostdin", "-y", "-i", clip, "-vf",
-                             "fps=2,scale=270:-1,tile=6x5", "-frames:v", "1", strip], capture_output=True, text=True)
-    if result.returncode != 0 or not os.path.isfile(strip):
-        return tasks.transition(project, task["id"], "failed", detail="Could not build the review frame strip: " + result.stderr[-300:], pipe=pipe)
+    import cold_read
+    fps = 4 if any(word in yaml.safe_dump(group, allow_unicode=True).lower() for word in ("fight", "combat", "打", "战")) else 2
+    sheets, duration = cold_read.frame_sheets(clip, task_dir, fps=fps, per_sheet=12, width=300)
+    if not complete_frame_sheets(sheets, duration, fps):
+        return tasks.transition(project, task["id"], "failed", detail="Could not build review frame evidence.", pipe=pipe)
     seat = _seat("script_supervisor")
     source_lines = _source_lines(task, pipe)
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(task_dir, "system.md")
-    _write_system(system, card, "This is a Studio production review. Inspect the supplied frame strip and return the structured review. Do not edit project files and do not make the final keep/reject decision for Grace.")
+    _write_system(system, card, "This is a Studio production review. You did not make this take. Inspect every supplied frame sheet and return a structured review with timestamped observable evidence. Do not edit project files and do not make the final keep/reject decision for Grace.")
+    sheet_lines = "\n".join(f"- {row['file']} ({row['start']:.2f}s–{row['end']:.2f}s)" for row in sheets)
     prompt = f"""Review take {os.path.basename(clip)} for group {group_id} against the approved group plan and production knowledge.
 
 Reopen every selected source now:
 {source_lines}
 
-Frame strip to inspect:
-{os.path.relpath(strip, os.path.dirname(pipe))}
+Frame sheets to inspect, all of them, in order ({fps} frames per second):
+{sheet_lines}
 
 Approved group plan:
 {yaml.safe_dump(tasks.task_pack.slim_group(group), allow_unicode=True, sort_keys=False)}
 
-Name observable continuity, action/camera, identity, costume, weapon or prop failures. Recommend keep, revise or reject, then give one concrete revision brief. Grace makes the final decision.
+Name observable continuity, action/camera, identity, costume, weapon or prop failures. Cite exact timestamps from the sheets in evidence. Recommend keep, revise or reject, then give one concrete revision brief. Grace makes the final decision.
 """
     response = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=VIDEO_REVIEW_SCHEMA)
     if response.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=response.get("error") or response.get("status"), pipe=pipe)
-    failed = _verify_execution(project, task, response, card, pipe)
+    failed = _verify_execution(project, task, response, card, pipe, required_sources=[row["file"] for row in sheets])
     if failed:
         return failed
     for key in ("continuity_issues", "action_and_camera_issues", "identity_and_prop_issues"):   # any item shape (Dec 7)
         response["artifact"][key] = _as_lines(response["artifact"].get(key))
+    try:
+        response["artifact"]["checker"] = take_checker_record(response["artifact"], duration, fps, take_maker(directory, clip))
+    except tasks.CapabilityTaskError as exc:
+        return tasks.transition(project, task["id"], "failed", detail=str(exc), pipe=pipe)
     tasks.save_artifact(project, task["id"], response["artifact"], pipe=pipe)
     return tasks.transition(project, task["id"], "needs_approval", detail=f"Specialist review of {os.path.basename(clip)} is ready for Grace.", pipe=pipe)
 
