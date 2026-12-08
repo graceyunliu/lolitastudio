@@ -64,10 +64,15 @@ def retrieve(root, query, limit=9):
     ranked = []
     for row in index(root):
         overlap = wanted & row["tokens"]
-        score = len(overlap) * 10 + len(wanted & _tokens(" ".join(row["tags"]))) * 5
+        tag_overlap = wanted & _tokens(" ".join(row["tags"]))
+        relevance = len(overlap) * 10 + len(tag_overlap) * 5
+        if not relevance:
+            continue
+        score = relevance
         if row["library"] == "story":
             score += 2
-        ranked.append((score, row["path"], {**row, "matched": sorted(overlap)[:8]}))
+        ranked.append((score, row["path"], {**row, "matched": sorted(overlap | tag_overlap)[:8],
+                                             "score": score, "confidence": "strong" if score >= 20 else "possible"}))
     ranked.sort(key=lambda item: (-item[0], item[1]))
     # Seed the result with several libraries, then fill by relevance. This keeps
     # sparse one-line ideas from collapsing into one giant visual library.
@@ -81,4 +86,13 @@ def retrieve(root, query, limit=9):
             break
         if row["path"] not in used:
             chosen.append(row); used.add(row["path"])
-    return [{key: row[key] for key in ("path", "library", "title", "tags", "matched", "sha256")} for row in chosen[:limit]]
+    return [{key: row[key] for key in ("path", "library", "title", "tags", "matched", "score", "confidence", "sha256")}
+            for row in chosen[:limit]]
+
+
+def state(rows):
+    """Whether retrieval is broad enough to shape story options without forcing irrelevant references."""
+    libraries = sorted({row.get("library") for row in rows or [] if row.get("library")})
+    usable = len(rows or []) >= 3 and len(libraries) >= 2
+    return {"status": "matched" if usable else "insufficient", "candidate_count": len(rows or []),
+            "libraries": libraries, "reason": None if usable else "fewer than three relevant items across two libraries"}

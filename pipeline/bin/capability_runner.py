@@ -567,6 +567,23 @@ Shot list in order:
     return result.get("artifact")
 
 
+def story_direction_problem(directions, candidates, retrieval):
+    """Return why source options are unsafe, or None when citations match retrieval confidence."""
+    allowed = {row["path"]: row["library"] for row in candidates or []}
+    if len(directions or []) not in (2, 3):
+        return "Story development must return two or three directions."
+    for direction in directions or []:
+        used = direction.get("used") or []
+        if retrieval.get("status") == "matched":
+            if len(used) < 3 or len({row.get("library") for row in used}) < 2:
+                return "Story directions need three relevant cited items across two libraries."
+            if any(row.get("path") not in allowed or row.get("library") != allowed.get(row.get("path")) for row in used):
+                return "Story directions cited an item outside Studio's relevant retrieval set."
+        elif used:
+            return "Story directions cited knowledge even though Studio found no sufficiently relevant library set."
+    return None
+
+
 def run_preproduction(project, capability, pipe=tasks.PIPE, revision=None):
     spec = PREPRODUCTION.get(capability)
     if not spec:
@@ -582,6 +599,7 @@ def run_preproduction(project, capability, pipe=tasks.PIPE, revision=None):
                 query_parts.append(open(path, encoding="utf-8").read()[:20000])
         library_candidates = knowledge_retrieval.retrieve(os.path.dirname(pipe), "\n".join(query_parts))
         task_inputs["library_candidates"] = library_candidates
+        task_inputs["knowledge_retrieval"] = knowledge_retrieval.state(library_candidates)
     if revision:
         task_inputs["revision"] = {"answers": revision.get("answers") or []}
     task = tasks.prepare(project, capability, scope={"project": str(project)}, inputs=task_inputs, runner="studio_seat_task", pipe=pipe)
@@ -604,8 +622,13 @@ Previous staged artifact:
 {yaml.safe_dump(revision.get('artifact') or {}, allow_unicode=True, sort_keys=False)}
 """
     library_note = ""
-    if library_candidates:
+    retrieval = task_inputs.get("knowledge_retrieval") or {}
+    if retrieval.get("status") == "matched":
         library_note = "For each direction, use at least three of these candidates across at least two libraries. Cite only paths from this list, explain why each shaped the direction, and put everything else in invented:\n" + yaml.safe_dump(library_candidates, allow_unicode=True, sort_keys=False)
+    elif capability == "develop_source":
+        library_note = ("Studio found too little relevant knowledge to ground these directions. Do not cite or force unrelated KB items. "
+                        "Return an empty used list for every direction and put your new creative work in invented. Retrieval status:\n"
+                        + yaml.safe_dump(retrieval, allow_unicode=True, sort_keys=False))
     floor_plans, floor_note = None, ""
     if capability == "plan_shots":
         import geography
@@ -692,14 +715,9 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
             result["artifact"]["studio_check"] = problems
     if capability == "develop_source":
         directions = result.get("artifact", {}).get("directions") or []
-        allowed = {row["path"]: row["library"] for row in library_candidates}
-        invalid = len(directions) not in (2, 3)
-        for direction in directions:
-            used = direction.get("used") or []
-            invalid = invalid or len(used) < 3 or len({row.get("library") for row in used}) < 2
-            invalid = invalid or any(row.get("path") not in allowed or row.get("library") != allowed.get(row.get("path")) for row in used)
-        if invalid:
-            return tasks.transition(project, task["id"], "failed", detail="Story directions did not provide 2-3 valid options with three cited items across two libraries.", pipe=pipe)
+        problem = story_direction_problem(directions, library_candidates, retrieval)
+        if problem:
+            return tasks.transition(project, task["id"], "failed", detail=problem, pipe=pipe)
     tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
     return tasks.transition(project, task["id"], "needs_approval", detail=f"{capability.replace('_', ' ')} staged for review; no canonical production files changed.", pipe=pipe)
 

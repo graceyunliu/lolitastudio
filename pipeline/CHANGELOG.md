@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-08 02:23 (retrieval confidence)
+
+Creative-library retrieval now returns only items with actual token or tag overlap and labels each result with its score and confidence. When Studio cannot find at least three relevant items across two libraries, it records an explicit insufficient state and tells the Showrunner to invent transparently with an empty citation list instead of forcing arbitrary KB references.
+
 ## 2026-12-08 01:50 (production execution evidence)
 
 Studio production tasks now fail before approval unless a successful Claude tool result proves the assigned seat used Read or Grep and retrieved every source in its knowledge pack; attempted, denied and missing tool results do not count. Each invocation and repair keeps an execution receipt. The Production designer and Script supervisor sub-calls now receive and prove the expanded shot-planning pack; cited story-library sources and reference/editor/cold-read frame sheets must also be successfully opened. The weekly knowledge review excludes undated, invalid, future and older events from its seven-day evidence window, and its compact browser experience has a direct deterministic test.
