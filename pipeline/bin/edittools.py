@@ -213,6 +213,9 @@ def run_check(p, media, f, platform, edit, preview=False, sheet=True, target=Non
             row("INFO", "black", f"{_fmt(b0)} to {_fmt(b1)}", "the planned fade to black at the end")
             continue
         w = where(spans, b0)
+        if w and re.search(r"card", os.path.basename(str(w["clip"])), re.I) and where(spans, b1 - 0.02) is w:
+            row("INFO", "black", f"{_fmt(b0)} to {_fmt(b1)}", f"op {w['i']} ({w['shot']}) is a title card; its background is meant to be black")
+            continue
         row("FAIL" if b1 - b0 >= 0.15 else "WARN", "black", f"{_fmt(b0)} to {_fmt(b1)}",
             f"in op {w['i']} ({w['shot']})" if w else "")
     for z0, z1 in freeze:

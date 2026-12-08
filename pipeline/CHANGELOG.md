@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 20:37 (export check knows title cards)
+
+A black span inside a title-card clip is info, not a fail. Reason: the S04 title card on 罗真与杨也 (black ground with text) failed the export check as black 12.00 to 14.37 s. Black in any other clip still fails; two new tests.
+
 ## 2026-12-07 20:33 (cut plan plans from beat takes)
 
 The edit plan treats a kept beat take as the footage for all of its shots (planned as one shot, as long as the beat). Reason: after the first fix the plan was still one 3 s card, since beat takes are named after their beat, not a shot, and the drafter skipped them.

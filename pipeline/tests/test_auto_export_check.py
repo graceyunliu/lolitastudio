@@ -29,6 +29,17 @@ try:
     r3 = edittools.auto_check(tmp, {"_aspect": "16:9", "project": {}}, media, v, None)
     check("a vertical film on a 16:9 project fails the shape check", any(x[1] == "aspect" and x[0] == "FAIL" for x in r3["rows"]))
     check("a broken file never raises", edittools.auto_check(tmp, {"_aspect": "16:9"}, media, os.path.join(tmp, "nope.mp4"), None).get("fails") is not None)
+    # a title card on a black ground is planned black, not a failure (2026-12-07 e2e)
+    h = os.path.join(tmp, "carded.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=1280x720:r=30:d=2", "-f", "lavfi", "-i", "color=c=black:s=1280x720:r=30:d=3",
+                    "-f", "lavfi", "-i", "testsrc2=s=1280x720:r=30:d=2", "-filter_complex", "[0][1][2]concat=n=3:v=1:a=0,format=yuv420p", "-c:v", "libx264", h], check=True)
+    ops = lambda mid: [{"clip": "A.mp4", "in": 0, "out": 2}, {"clip": mid, "in": 0, "out": 3}, {"clip": "B.mp4", "in": 0, "out": 2}]
+    pp = {"_aspect": "16:9", "project": {}, "_clips": tmp}
+    r4 = edittools.auto_check(tmp, pp, media, h, {"ops": ops("S04_card.mp4")})
+    b4 = [x for x in r4["rows"] if x[1] == "black"]
+    check("black inside a title-card clip is info, not a fail", b4 and all(x[0] == "INFO" for x in b4))
+    r5 = edittools.auto_check(tmp, pp, media, h, {"ops": ops("S05_shot.mp4")})
+    check("black inside an ordinary clip still fails", any(x[1] == "black" and x[0] == "FAIL" for x in r5["rows"]))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 print(f"\n{sum(R)}/{len(R)} passed"); sys.exit(0 if all(R) else 1)
