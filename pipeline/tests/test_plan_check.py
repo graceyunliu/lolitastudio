@@ -130,6 +130,8 @@ def main():
 
     # Grace's answer to a stills-check question goes into the still prompt
     assert "Decided: an insert of her hand" in images.shot_prompt({"masters": []}, {}, {"id": "S17", "decision": "an insert of her hand"})
+    _sp = images.shot_prompt({"masters": []}, {}, {"id": "S17", "decision": "no boxes", "composition": "boxes by the door"})
+    assert _sp.rstrip().count("no boxes") >= 2 and "Final correction" in _sp   # decision is also said after the spec lines that may disagree
     assert "/api/decide" in ui
     assert images.layout_for(root, dict(good, decision="an insert of her hand")) == (None, None)
 

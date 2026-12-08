@@ -238,6 +238,8 @@ def shot_prompt(p, P, shot, layout_line=None, which="start", aspect="9:16"):
         parts.append("Feeling: " + emo.strip())
     if layout_line:
         parts.append(layout_line)
+    if shot.get("decision") and which == "start":        # said last too: a decision that only sits first loses to a spec line that disagrees
+        parts.append("Final correction, it overrides anything above that disagrees: " + str(shot["decision"]))
     if which == "end":
         parts.append("This is the END frame of the shot: same place, same light, same people; only what the action changed is different.")
         if shot.get("end_frame") and not re.search(r"\.(png|jpe?g|webp)$", str(shot["end_frame"]), re.I):

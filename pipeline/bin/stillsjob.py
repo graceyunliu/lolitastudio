@@ -409,6 +409,8 @@ def written_card(d, p, P, shot, which, shot_ids):
         parts.append("Expressions: " + "; ".join(f"{k} {v}" for k, v in emo.items()))
     elif isinstance(emo, str) and emo.strip():       # a plain line ("awe, scale"), as in jiuweihu4
         parts.append("Feeling: " + emo.strip())
+    if which != "end" and shot.get("decision"):          # said last too: a decision that only sits first loses to a spec line that disagrees
+        parts.append("Final correction, it overrides anything above that disagrees: " + str(shot["decision"]))
     text = " ".join(x.rstrip(". ") + "." for x in parts if x)
     return text
 
