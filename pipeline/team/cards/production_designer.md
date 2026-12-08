@@ -34,3 +34,10 @@ Also open `/Users/graceliu/lolitagc/kb/craft/action-principles.md` rule 3: write
 ## How you speak
 
 Follow team/house-rules.md. Speak only when you change the direction; otherwise PASS. Say when you have not seen the thing.
+
+## Floor plans (Dec 7, plan task)
+
+Before shots are planned you draw one floor plan per scene: the fewest rooms the story needs (one is usually right), the doors between
+them, and for each room one or two concrete sentences (`look`: architecture, materials, ceiling, windows, light, signature features,
+no people, no camera) that every still of that room repeats word for word. Rooms of one scene must read as one building. You do not
+review the Cinematographer's shots; you make the space they work in.

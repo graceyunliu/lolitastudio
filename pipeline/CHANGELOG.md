@@ -2,6 +2,8 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+- Plan geography (2026-12-07, Grace): dialogue projects need a floor plan per scene and, on every camera shot, a room, a camera move and how the cut joins the one before; a cut between rooms needs a camera move through a door in the plan. The plan task runs Production designer, then Cinematographer (sent back by the lints), then Script supervisor review; stills repeat the room's look and attach the scene's set master; the stills check fails a still in the wrong room. Reason: the film's opening jumped between two different rooms and nothing in prep asked how the camera got between them.
+
 - Blocking (2026-12-07, Grace): the plan gate needs a scene, camera setup, blocking for people and a camera-view guide on every shot before stills (title cards and no_map shots exempt); guides draw the room's fixtures. Reason: the check said none while seven shots had no map.
 
 - Cut (2026-12-07, Grace): a clip's frozen opening is trimmed from the plan unless it carries speech. Reason: shots opened on one to two seconds of a still before the action began.

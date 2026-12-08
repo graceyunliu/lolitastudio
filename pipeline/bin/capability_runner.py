@@ -169,6 +169,17 @@ Keep every camera on one side of the line within a scene. First appearance of a 
 or closer (within about 6 m of camera). Put each person inside the frame of their camera setup, on the third the
 composition names. Use the project's aspect ratio for framing.
 
+Geography (Dec 7): the Production designer's floor plans are given to you below. Every camera shot also needs
+  room: the id of a room in its scene's floor plan,
+  camera_move: one of static, push_in, pull_out, pan, tilt, follow, track, orbit, crane, handheld, rack_focus, reveal,
+    through_door, whip_pan,
+  connection: how this shot joins the shot before it: same_room, same_shot, follow, pan_reveal, through_door,
+    match_action, title_card (a card sits between), insert (a close-up or detail with no room visible) or scene_change.
+A cut between two different rooms of one scene is only allowed with follow, pan_reveal, through_door or match_action, and
+only through a door in the floor plan; write that camera move into motion_prompt (for example "the camera follows her
+through the archway into the next room"). If the story does not need two rooms, put both shots in one room. Do not
+invent rooms or doors the floor plan lacks.
+
 Every group needs id, title, shots, and anchor: the id of the group's shot whose start still opens the take (one of
 its shots; everyone who appears in the group must be in that shot). Put any description of what anchors the group in
 reason_for_group, not in anchor."""
@@ -243,9 +254,26 @@ def _merge_blocking_maps(scenes_doc, maps):
             row = {}
             rows.append(row)
         row["id"] = key
-        for field in ("cast", "line", "marks", "cameras", "aspect", "shapes", "props"):
+        for field in ("cast", "line", "marks", "cameras", "aspect", "shapes", "props", "floor_plan", "master"):
             if m.get(field) is not None:
                 row[field] = m[field]
+    doc["scenes"] = rows
+    return doc
+
+
+def _merge_floor_plans(scenes_doc, plans):
+    """scenes.yaml with each floor plan ({id, rooms, doors, master}) written onto the scene row it names (matched on id)."""
+    doc = dict(scenes_doc or {})
+    rows = [dict(row) for row in (doc.get("scenes") or [])]
+    for fp in plans or []:
+        key = fp.get("id", fp.get("scene"))
+        row = next((r for r in rows if r.get("id") is not None and str(r.get("id")) == str(key)), None)
+        if row is None:
+            row = {"id": key}
+            rows.append(row)
+        row["floor_plan"] = {"rooms": fp.get("rooms") or [], "doors": fp.get("doors") or []}
+        if fp.get("master"):
+            row["master"] = fp["master"]
     doc["scenes"] = rows
     return doc
 
@@ -280,7 +308,12 @@ def plan_problems(directory, artifact):
             out.append(f"group {g.get('id')}: anchor must be one of its shot ids, not {str(g.get('anchor'))[:40]!r}")
     try:
         scenes_doc = _load(os.path.join(directory, "scenes.yaml")) if os.path.isfile(os.path.join(directory, "scenes.yaml")) else {}
-        merged = _merge_blocking_maps(scenes_doc, artifact.get("blocking_maps"))
+        merged = _merge_floor_plans(_merge_blocking_maps(scenes_doc, artifact.get("blocking_maps")), artifact.get("floor_plans"))
+        import geography
+        if geography.required(p):
+            all_by_id = {r["id"]: r for r in merged["scenes"] if r.get("id") is not None}
+            for sid, msg in geography.lint(all_by_id, [s for s in shots if s.get("status") != "cut"]):
+                out.append(f"{sid}: {msg}")
         pr = p.get("project") or {}
         aspect = None
         for v in pr.get("versions") or []:
@@ -405,6 +438,124 @@ Group plan:
     return tasks.transition(project, task["id"], "needs_approval", detail=f"{capability} staged for approval.", pipe=pipe)
 
 
+
+FLOOR_SCHEMA = {
+    "type": "object", "properties": {
+        "floor_plans": {"type": "array", "items": {"type": "object", "properties": {
+            "id": {},
+            "rooms": {"type": "array", "items": {"type": "object", "properties": {
+                "id": {"type": "string"}, "name": {"type": "string"}, "look": {"type": "string"}}, "required": ["id", "name", "look"]}},
+            "doors": {"type": "array", "items": {"type": "object", "properties": {
+                "a": {"type": "string"}, "b": {"type": "string"}, "via": {"type": "string"}}, "required": ["a", "b"]}},
+            "master": {"type": "string"}}, "required": ["id", "rooms", "doors"]}},
+    }, "required": ["floor_plans"],
+}
+FLOOR_INSTRUCTION = """Design the set geography for this film: one floor plan per scene (set) in scenes.yaml, the way a production designer
+hands a director the set before anyone plans shots.
+
+For each scene give: id (the scene's id exactly as scenes.yaml has it), rooms [{id, name, look}], doors [{a, b, via}], and
+master (the id of the shot that should open the scene on a wide, if the script says; otherwise leave it out).
+- Use the fewest rooms the story needs. One room is the right answer whenever the people do not have to travel. Add a second
+  room only when the script has someone moving between spaces or being seen from another space.
+- look: one or two concrete sentences (architecture, materials, ceiling, windows, light, signature features, what is on the
+  walls) that will be pasted word for word into every still of that room. Do not mention people or the camera. Two rooms of
+  one scene must look like parts of the same building.
+- doors: only openings people and the camera can actually pass (archway, door, corridor). a and b are room ids from the
+  same scene. A scene with one room has no doors.
+- Keep what scenes.yaml already says about the set (geometry, anti_tiling, props, set dressing); do not invent new story."""
+
+REVIEW_SCHEMA = {
+    "type": "object", "properties": {
+        "verdict": {"type": "string", "enum": ["pass", "revise"]},
+        "findings": {"type": "array", "items": {"type": "object", "properties": {
+            "shot": {"type": "string"}, "problem": {"type": "string"}, "fix": {"type": "string"}, "blocker": {"type": "boolean"}},
+            "required": ["shot", "problem", "fix", "blocker"]}},
+    }, "required": ["verdict", "findings"],
+}
+REVIEW_INSTRUCTION = """You are the script supervisor reviewing the Cinematographer's shot list before anything is generated. Studio has already
+checked the paperwork (every shot has a room, a camera move and a connection; rooms joined by a door). You check what code
+cannot: does each cut read to a viewer who sees only the finished film?
+
+For every cut, ask: can the viewer tell where we are and how we got here? Do the people stay the same, with the same props,
+costume state, screen direction and eyelines? Does the connection chosen suit the story (a follow where we should feel her
+walk, a reveal where we should discover him), or is a hard cut being used to skip something the viewer needs? Does a clip
+that is meant to move the camera say how, in its motion_prompt?
+
+List findings only for real problems: shot id, problem, a concrete fix, and blocker true when a viewer would be confused. Do
+not repeat the paperwork checks. Do not suggest new story. verdict is pass only when there are no blockers."""
+
+
+def _sub_call(project, task, seat_id, tag, prompt, schema, directory, pipe):
+    """A second or third seat inside one staged task (the Production designer before the Cinematographer, the Script
+    supervisor after). Studio's own lints, not the seat's word, decide whether its work is complete."""
+    seat = _seat(seat_id)
+    card = os.path.join(pipe, "team", seat["card"])
+    system = os.path.join(directory, task["artifact_dir"], f"system-{tag}.md")
+    _write_system(system, card, "This is a Studio production task. Return the complete structured artifact requested by the response schema. Do not edit project files; Grace approves the staged result first.")
+    return room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=f"{task['id']}-{tag}", response_schema=schema)
+
+
+def _scene_rows(directory):
+    path = os.path.join(directory, "scenes.yaml")
+    doc = _load(path) if os.path.isfile(path) else {}
+    return [r for r in (doc.get("scenes") or []) if isinstance(r, dict) and r.get("id") is not None]
+
+
+def _design_sets(project, task, directory, pipe):
+    """-> (floor_plans, error). Reuses floor plans already in scenes.yaml when every scene has a sound one; otherwise the
+    Production designer draws them, with two repair rounds against geography.floor_problems."""
+    import geography
+    rows = _scene_rows(directory)
+    if not rows:
+        return None, "scenes.yaml has no scenes: build the visual bibles first"
+    have = [{"id": r["id"], **(r.get("floor_plan") or {}), **({"master": r["master"]} if r.get("master") else {})} for r in rows if r.get("floor_plan")]
+    if len(have) == len(rows) and not any(geography.floor_problems(r) for r in rows):
+        return have, None
+    spec_path = os.path.join(directory, "source", "script-spec.yaml")
+    script = open(spec_path, encoding="utf-8").read()[:6000] if os.path.isfile(spec_path) else ""
+    brief = yaml.safe_dump([{k: r.get(k) for k in ("id", "name", "geometry", "anti_tiling", "props_set_dressing") if r.get(k)} for r in rows], allow_unicode=True, sort_keys=False)[:9000]
+    prompt = f"""{FLOOR_INSTRUCTION}
+
+Scenes in scenes.yaml:
+{brief}
+
+Script (for where people move):
+{script}
+"""
+    note = ""
+    plans = None
+    for attempt in range(3):
+        result = _sub_call(project, task, "production_designer", f"floor{attempt}", prompt + note, FLOOR_SCHEMA, directory, pipe)
+        if result.get("status") != "ok":
+            return None, f"the Production designer could not draw the floor plans: {result.get('error') or result.get('status')}"
+        plans = (result.get("artifact") or {}).get("floor_plans") or []
+        merged = _merge_floor_plans({"scenes": rows}, plans)
+        by_id = {r["id"]: r for r in merged["scenes"]}
+        problems = [f"scene {r['id']}: {m}" for r in rows for m in geography.floor_problems(by_id[r["id"]])]
+        if not problems:
+            return plans, None
+        note = "\n\nStudio checked your floor plans and found these problems. Return all the floor plans again, corrected:\n- " + "\n- ".join(problems[:20])
+    return plans, "the Production designer's floor plans still had problems after three tries: " + "; ".join(problems[:4])
+
+
+def _supervisor_review(project, task, directory, pipe, artifact):
+    """The Script supervisor reads the finished shot list against the floor plans. -> {verdict, findings} or None."""
+    rows = [{k: s.get(k) for k in ("id", "scene", "room", "framing", "camera_move", "connection", "subject_action", "motion_prompt", "transition_out", "make") if s.get(k) is not None}
+            for s in artifact.get("shots") or []]
+    prompt = f"""{REVIEW_INSTRUCTION}
+
+Floor plans:
+{yaml.safe_dump(artifact.get('floor_plans') or [], allow_unicode=True, sort_keys=False)}
+
+Shot list in order:
+{yaml.safe_dump(rows, allow_unicode=True, sort_keys=False)}
+"""
+    result = _sub_call(project, task, "script_supervisor", "review", prompt, REVIEW_SCHEMA, directory, pipe)
+    if result.get("status") != "ok":
+        return None
+    return result.get("artifact")
+
+
 def run_preproduction(project, capability, pipe=tasks.PIPE, revision=None):
     spec = PREPRODUCTION.get(capability)
     if not spec:
@@ -444,6 +595,24 @@ Previous staged artifact:
     library_note = ""
     if library_candidates:
         library_note = "For each direction, use at least three of these candidates across at least two libraries. Cite only paths from this list, explain why each shaped the direction, and put everything else in invented:\n" + yaml.safe_dump(library_candidates, allow_unicode=True, sort_keys=False)
+    floor_plans, floor_note = None, ""
+    if capability == "plan_shots":
+        import geography
+        pf = os.path.join(directory, "project.yaml")
+        if geography.required(_load(pf) if os.path.isfile(pf) else {}):
+            floor_plans, floor_err = _design_sets(project, task, directory, pipe)
+            if floor_err:
+                return tasks.transition(project, task["id"], "failed", detail=floor_err, pipe=pipe)
+            floor_note = "\n\nFloor plans from the Production designer (use exactly these rooms and doors; set room on every camera shot from them):\n" + yaml.safe_dump(floor_plans, allow_unicode=True, sort_keys=False)
+    if capability == "plan_shots":
+        sp = os.path.join(directory, "shots.yaml")
+        have = (_load(sp).get("shots") if os.path.isfile(sp) else None) or []
+        if len(have) >= 2:
+            floor_note += ("\n\nA plan already exists in shots.yaml and has stills and clips made from it. Keep every shot id and what it already says "
+                           "(time, beat, framing, composition, subject_action, emotion, blocking, camera_setup, keeper files) unless a connection "
+                           "needs it changed. Add room, camera_move and connection to every shot. Where two shots sit in different rooms or looks "
+                           "with nothing joining them, fix it by the smallest change: put both in one room, or add the camera move that joins "
+                           "them to the shot's motion_prompt, or add one bridging shot with a new id (for example S03b). Say in notes what you changed and why.")
     prompt = f"""{spec['instruction']}
 
 Studio selected and fingerprinted the complete knowledge pack below. Reopen every source now; earlier session reading does not count:
@@ -452,7 +621,7 @@ Studio selected and fingerprinted the complete knowledge pack below. Reopen ever
 Your result will become the canonical input to the next production stage after approval. Be concrete, internally consistent, and production-ready.
 For open_questions, include only decisions that truly require Grace. Resolve ordinary craft and implementation choices yourself. Ask at most three concise questions.
 {library_note}
-{revision_note}
+{revision_note}{floor_note}
 """
     result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=spec["schema"])
     if result.get("status") != "ok":
@@ -460,6 +629,8 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
     failed = _verify_execution(project, task, result, card, pipe)
     if failed:
         return failed
+    if capability == "plan_shots" and floor_plans:
+        result["artifact"]["floor_plans"] = floor_plans
     if capability == "plan_shots":
         # Check the plan the way the plan gate will, and send it back to the seat before Grace sees it (rule 3: the
         # builder never grades; Studio's own gate does). Two repair rounds, then stage with the remaining problems shown.
@@ -472,7 +643,26 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
             if again.get("status") != "ok":
                 break
             result = again
+            if floor_plans:
+                result["artifact"]["floor_plans"] = floor_plans
         problems = plan_problems(directory, result.get("artifact") or {})
+        # Dec 7, 23:52: after Studio's own checks pass, the Script supervisor reads the cuts as a viewer would. One round of
+        # blockers goes back to the Cinematographer; what is left is shown to Grace, and is never dropped.
+        if floor_plans and not problems:
+            review = _supervisor_review(project, task, directory, pipe, result["artifact"])
+            blockers = [f for f in (review or {}).get("findings") or [] if f.get("blocker")]
+            if blockers:
+                lines = [f"{f.get('shot')}: {f.get('problem')} Fix: {f.get('fix')}" for f in blockers]
+                fix = prompt + "\n\nThe script supervisor reviewed your shot list and found cuts a viewer would not follow. Return the complete corrected plan:\n- " + "\n- ".join(lines[:20]) + "\n\nYour previous plan:\n" + yaml.safe_dump(result.get("artifact") or {}, allow_unicode=True, sort_keys=False)
+                again = room.call_seat(seat, "task", fix, system, directory, room=str(project), turn=f"{task['id']}-supfix", response_schema=spec["schema"])
+                if again.get("status") == "ok":
+                    result = again
+                    result["artifact"]["floor_plans"] = floor_plans
+                    problems = plan_problems(directory, result["artifact"])
+                    review = _supervisor_review(project, task, directory, pipe, result["artifact"]) if not problems else review
+            if review:
+                result["artifact"]["supervisor_review"] = review
+                problems = problems + [f"Script supervisor, {f.get('shot')}: {f.get('problem')} Fix: {f.get('fix')}" for f in review.get("findings") or [] if f.get("blocker")]
         if problems:
             result["artifact"]["studio_check"] = problems
     if capability == "develop_source":
@@ -944,9 +1134,19 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE):
             raise tasks.CapabilityTaskError("shots missing required production fields: " + ", ".join(incomplete))
         for relative in ("shots.yaml", "groups.yaml", "scenes.yaml"):
             _archive(directory, relative, task_id, pipe)
-        if artifact.get("blocking_maps"):
+        import geography
+        pf = os.path.join(directory, "project.yaml")
+        if geography.required(_load(pf) if os.path.isfile(pf) else {}):
+            geo = [f"{sid}: {msg}" for sid, msg in geography.lint(
+                {r["id"]: r for r in _merge_floor_plans(_merge_blocking_maps(_load(os.path.join(directory, "scenes.yaml")) if os.path.isfile(os.path.join(directory, "scenes.yaml")) else {}, artifact.get("blocking_maps")), artifact.get("floor_plans")).get("scenes", []) if r.get("id") is not None},
+                [s for s in shots if s.get("status") != "cut"])]
+            if geo:
+                raise tasks.CapabilityTaskError("the plan still has floor plan or connection problems; ask for a new draft: " + "; ".join(geo[:3]))
+        if artifact.get("blocking_maps") or artifact.get("floor_plans"):
             scenes_path = os.path.join(directory, "scenes.yaml")
-            _write_yaml(directory, "scenes.yaml", _merge_blocking_maps(_load(scenes_path) if os.path.isfile(scenes_path) else {}, artifact["blocking_maps"]))
+            current = _load(scenes_path) if os.path.isfile(scenes_path) else {}
+            current = _merge_blocking_maps(current, artifact.get("blocking_maps") or [])
+            _write_yaml(directory, "scenes.yaml", _merge_floor_plans(current, artifact.get("floor_plans") or []))
         _write_yaml(directory, "shots.yaml", {"shots": shots, "provenance": provenance})
         _write_yaml(directory, "groups.yaml", {"groups": groups, "provenance": provenance})
     if capability != "develop_source":

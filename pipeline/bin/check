@@ -30,7 +30,7 @@ EXPECTED = {
     "test_backlog_integrity.py", "test_capability_tasks.py", "test_chain_end.py", "test_check_runner.py",
     "test_clip_sound_with_song.py", "test_demand_research.py", "test_demand_tiktok.py", "test_demand_workspace.py",
     "test_drawer_fix.py", "test_drawer_steps.py", "test_dreamina.py", "test_edit_engine.py",
-    "test_edit_plan.py", "test_edit_score.py", "test_blocking_coverage.py", "test_trim_dead_start.py", "test_editor_all_blockers.py", "test_edited_cut_only.py", "test_edited_cut_plan_preview.py",
+    "test_edit_plan.py", "test_edit_score.py", "test_blocking_coverage.py", "test_geography.py", "test_geography_flow.py", "test_trim_dead_start.py", "test_editor_all_blockers.py", "test_edited_cut_only.py", "test_edited_cut_plan_preview.py",
     "test_history.py", "test_usage_log.py", "test_claude_command.py", "test_task_pack.py", "test_knowledge_gate.py", "test_knowledge_retrieval.py", "test_oncall.py", "test_openai.py", "test_perf.py", "test_reference_study.py",
     "test_plan_frame_size.py", "test_preproduction_capabilities.py", "test_plan_check.py", "test_prompt_limit_send.py", "test_insert_refs.py", "test_set_shot_field.py", "test_scene_looks.py", "test_limit_retry.py", "test_prompt_context.py", "test_repository_policy.py", "test_learning_lifecycle.py", "test_room.py",
     "test_room_apply.py", "test_scenesheet.py", "test_shelves.py", "test_slice1.py", "test_song_in_project_folder.py",

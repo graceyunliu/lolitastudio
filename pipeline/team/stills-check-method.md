@@ -30,6 +30,11 @@ Compare the still to:
    brief lists (Studio cut them so faces, hair ornaments and costume details are big enough to see); open the full
    master too when the crops do not show a detail.
 
+5. **The room.** When the brief lists a room and a set master (the approved still of the scene's wide), open both. Walls,
+   ceiling, windows, floor, light and the room's signature features must be the same room; only the camera angle and the
+   people change. A still in a different room is REDO, never FIX, and its reason starts `ROOM:` and says what differs
+   (Dec 7, 罗真与杨也: S03 came out as a classical hall while S01 and S02 were a minimal gallery, and nothing compared them).
+
 ## Verdict per still
 
 - **KEEP**: right on every point above, or only differences that do not matter on screen (say which, briefly).

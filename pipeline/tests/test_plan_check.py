@@ -22,9 +22,11 @@ def write(path, value):
 
 
 BASE = {"time": [0, 4], "beat": "B1", "tier": "B", "framing": "MS", "composition": "she on the left third",
-        "camera": "static", "subject_action": "she looks up", "set": "hall", "transition_out": "hard_cut"}
+        "camera": "static", "subject_action": "she looks up", "set": "hall", "transition_out": "hard_cut",
+        "room": "hall", "camera_move": "static"}
+FP = [{"id": 1, "rooms": [{"id": "hall", "name": "hall", "look": "a stone hall with one arched door"}], "doors": []}]   # Dec 7: dialogue projects need a floor plan
 EMPTY = dict(BASE, id="S01", emotion={}, subject_action="empty hall", scene=1)
-PEOPLE = dict(BASE, id="S02", emotion={"luo": "held back"}, scene=1)
+PEOPLE = dict(BASE, id="S02", emotion={"luo": "held back"}, scene=1, connection="same_room")
 MAP = {"id": 1, "cast": {"luo": "Luo Zhen", "yang": "Yang Ye"}, "line": ["luo_mark", "yang_mark"],
        "marks": {"luo_mark": [-1, 4], "yang_mark": [1, 4]},
        "cameras": {"two": {"at": [0, 0], "facing": 90, "lens": 35, "height": 1.6}}}
@@ -43,25 +45,25 @@ def main():
     assert "emotion" in lgc._missing({}, {k: v for k, v in EMPTY.items() if k != "emotion"})
 
     # a shot with people and no blocking is sent back
-    problems = runner.plan_problems(root, {"shots": [EMPTY, PEOPLE], "blocking_maps": []})
+    problems = runner.plan_problems(root, {"shots": [EMPTY, PEOPLE], "blocking_maps": [], "floor_plans": FP})
     assert any("S02 has people" in p for p in problems), problems
     assert not any(p.startswith("S01") for p in problems), problems
 
     # with a blocking map and blocking, the plan passes
     good = dict(PEOPLE, camera_setup="two", blocking={"luo": {"start": "luo_mark", "facing": "yang_mark"}})
-    problems = runner.plan_problems(root, {"shots": [EMPTY, good], "blocking_maps": [MAP]})
+    problems = runner.plan_problems(root, {"shots": [EMPTY, good], "blocking_maps": [MAP], "floor_plans": FP})
     assert problems == [], problems
 
     # a camera that puts her behind the lens is caught
     bad = dict(good, id="S03", camera_setup="back")
     bmap = dict(MAP, cameras=dict(MAP["cameras"], back={"at": [0, 8], "facing": 90, "lens": 35, "height": 1.6}))
-    problems = runner.plan_problems(root, {"shots": [EMPTY, bad], "blocking_maps": [bmap]})
+    problems = runner.plan_problems(root, {"shots": [EMPTY, bad], "blocking_maps": [bmap], "floor_plans": FP})
     assert any("behind the camera" in p for p in problems), problems
 
     # approval merges the map into the set (keeping the bible's fields) and archives what it replaces
     task = tasks.prepare(root, "plan_shots", scope={"project": root}, runner="test")
     tasks.transition(root, task["id"], "running")
-    tasks.save_artifact(root, task["id"], {"shots": [EMPTY, good], "groups": [{"id": "G1", "title": "x", "shots": ["S01", "S02"], "anchor": "S02"}], "blocking_maps": [MAP]})
+    tasks.save_artifact(root, task["id"], {"shots": [EMPTY, good], "groups": [{"id": "G1", "title": "x", "shots": ["S01", "S02"], "anchor": "S02"}], "blocking_maps": [MAP], "floor_plans": FP})
     tasks.transition(root, task["id"], "needs_approval")
     runner.approve(root, task["id"], pipe=root)
     scene = yaml.safe_load(open(os.path.join(root, "scenes.yaml"), encoding="utf-8"))["scenes"][0]
@@ -80,7 +82,7 @@ def main():
     # a description in `anchor` falls back to the group's first shot, and the plan check sends it back
     assert lgc.anchor_id({"shots": ["S05", "S06"], "anchor": "the front door"}) == "S05"
     assert lgc.anchor_id({"shots": ["S05", "S06"], "anchor": "S06"}) == "S06"
-    problems = runner.plan_problems(root, {"shots": [EMPTY], "groups": [{"id": "G1", "shots": ["S01"], "anchor": "the hall"}], "blocking_maps": [MAP]})
+    problems = runner.plan_problems(root, {"shots": [EMPTY], "groups": [{"id": "G1", "shots": ["S01"], "anchor": "the hall"}], "blocking_maps": [MAP], "floor_plans": FP})
     assert any("anchor must be one of its shot ids" in p for p in problems), problems
 
     # a card the edit makes needs no still or clip, and the stills job does not offer it

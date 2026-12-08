@@ -359,10 +359,10 @@ def written_card(d, p, P, shot, which, shot_ids):
     import blocking as B
     parts = []
     scene, c = None, None
-    if shot.get("scene") and shot.get("camera_setup"):
+    if shot.get("scene"):
         sc = B.load_scenes(d).get(shot["scene"])
         if sc:
-            scene, c = sc, (sc.get("cameras") or {}).get(shot["camera_setup"])
+            scene, c = sc, ((sc.get("cameras") or {}).get(shot["camera_setup"]) if shot.get("camera_setup") else None)
     if which == "end":
         parts.append("Same camera, framing, lens, light and background as the start image listed first; only what the action "
                      "has changed is different.")
@@ -397,6 +397,13 @@ def written_card(d, p, P, shot, which, shot_ids):
             parts.append("Frozen instant: the first moment of this action: " + str(shot["subject_action"]))
     if shot.get("set"):
         parts.append("Place: " + str(shot["set"]))
+    try:
+        import geography as geo
+        rl = geo.room_line(scene, shot.get("room")) if scene else ""
+    except Exception:
+        rl = ""
+    if rl:      # Dec 7: the same room sentence on every still of this room, from the floor plan, so a still cannot drift to another hall
+        parts.append(rl)
     if scene and c:
         g = geography(scene, c)
         if g:
@@ -520,6 +527,26 @@ def build_still(ctx, key):
             notes.append(f"{key}: layout guide not attached: {why}.")
     elif which == "start" and sec and not sec["guide"]:
         notes.append(f"{key}: no layout guide, as the kit says for this shot.")
+    # the set master: the approved still of this scene's wide, so every later still of the scene is the same room
+    try:
+        import geography as geo
+        scn = (ctx.get("scenes") or {}).get(shot.get("scene")) if isinstance(ctx.get("scenes"), dict) else None
+        if scn is None:
+            import blocking as _Bk
+            scn = _Bk.load_scenes(d).get(shot.get("scene"))
+        mid_shot = geo.master_shot(scn, shots) if scn else None
+        mshot = next((x for x in shots if str(x.get("id")) == str(mid_shot)), None) if mid_shot else None
+        if which == "start" and mshot and mshot is not shot and mshot.get("keeper_still") and (shot.get("room") and geo.plan(scn)[0]):
+            mp = I.resolve(d, os.path.join(media, "stills"), mshot["keeper_still"])
+            if os.path.isfile(mp):
+                refs.append((mp, f"the room (set master, shot {mshot['id']}): same room, same walls, ceiling, windows, floor and light; "
+                                 "only the camera angle and the people change. Do not use its people or its framing"))
+            else:
+                notes.append(f"{key}: the set master {mshot['id']} has no approved still on disk yet, so the room is not attached.")
+        elif which == "start" and mshot and mshot is not shot and not mshot.get("keeper_still") and shot.get("room") and geo.plan(scn)[0]:
+            notes.append(f"{key}: the set master {mshot['id']} is not approved yet; approve it first so this still can match its room.")
+    except Exception as exc:
+        notes.append(f"{key}: set master not attached ({exc}).")
     # masters: the kit's list for this still when it has one (mapped to project.yaml masters by content), then the
     # shot's set masters; with no kit section, every master the shot needs. Required ones were checked above.
     chosen = []

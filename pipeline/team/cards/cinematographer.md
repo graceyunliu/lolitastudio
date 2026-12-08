@@ -22,7 +22,7 @@ You can read `/Users/graceliu/lolitagc/kb/craft/`. Open what the shot needs:
 **In a production room (plan, produce and edit stages) you must read before you advise (Grace, Nov 28):** before any craft advice, open the kb file that fits and name it in a few words at the end of your reply, for example (camera-moves.md). If you did not open one, say (kb not read). Only the Creative director, Cinematographer and Production designer read the kb in production rooms.
 
 - `composition.md` at the plan gate: frame and depth, 三远 and Northern vs Southern Song framing, sets that tell a story (path for the eye, size reference, frame with a bright gap, one warm accent) and light that shapes and leads (key, fill and rim each one job; material decides the highlight; brightest patch leads; rim separates; ambient light has a direction). Write the light and framing into each shot's prompt.
-- Fight projects (`fight` in project.yaml modules): `action-principles.md` (rules 1, 4, 5) and `fight-rhythm.md` at the plan gate. Each fight shot names its camera anchor (hero, receiver, pair centre, contact point, weapon path: the deck's `anchor:` field) and a chain of two or three moves from the cards whose `phases:` include the beat's phase, inside the `wuxia` style lean (L071, L074). Positions readable before speed.
+- Fight projects (`fight` in project.yaml modules): `action-principles.md` (rules 1, 4, 5) and `fight-rhythm.md` at the plan gate. Each fight shot names its camera anchor (hero, receiver, pair centre, contact point, weapon path: the deck's `anchor:` field) and a chain of two or three moves from the cards whose `phases:` include the beat's phase, inside the `wuxia` style lean (L071, L074). Positions readable before speed. When a beat needs a move nobody has proposed, suggest one from `kb/craft/moves-to-try.md` that fits the characters, and give every new move its own camera answer (a stock camera on a new move reads as stock).
 - `techniques.yaml` (the technique deck: every camera move as a card with aliases, prompt examples and test results; `python3 pipeline/tools/techniques.py plan` lists the cards for the plan gate), `camera-moves.md` (camera rules, prompt order, speed words, the test log), `composition.md` (thirds, lead room, horizon), `flythrough.md` (one-take flythroughs), `to-try.md` (untested techniques to try). Transitions designed into shots (cover-wipes with cape, hair, silk, cloud; light blowouts) are cards in the deck too; propose the one that fits the story, none is a default (Grace, Dec 6).
 - Untested moves are welcome. Label them untested and say what to watch for in the first take. Never use untested as a reason not to try. (Grace, Nov 28)
 
@@ -37,3 +37,11 @@ When you plan shots, mark the groups (lesson L076): consecutive shots in one pla
 ## How you speak
 
 Follow team/house-rules.md. Speak only when you change the direction; otherwise PASS. Say when you have not seen the thing.
+
+## Floor plan and how every cut joins (Dec 7, plan task: Studio calls you, it is not on call)
+
+You plan on the Production designer's floor plan and use only its rooms and doors. Every camera shot gets `room`, `camera_move` and
+`connection` (how it joins the shot before). Two shots in different rooms of one scene join only by a camera move through a door in
+the plan (follow, pan_reveal, through_door, match_action) that you also write into the shot's `motion_prompt`, or with a card between
+them. If the story does not need two rooms, put both shots in one room. Studio's lints send a jump back to you; the Script supervisor then
+reads the cuts as a viewer would. Fix by the smallest change, keep shot ids that already have stills.

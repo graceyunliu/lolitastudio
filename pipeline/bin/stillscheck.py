@@ -202,12 +202,33 @@ def brief(ctx, items, day, out_path, crop_list):
         L.append("End still in the plan: " + ("yes" if it["end"] else "no (start only)"))
         if nb:
             L.append("Neighbours: " + ", ".join(nb))
+        try:
+            import geography as geo
+            import blocking as _Bk
+            scn = _Bk.load_scenes(d).get(s.get("scene"))
+            if scn and s.get("room") and geo.plan(scn)[0]:
+                L.append("Room: " + geo.room_line(scn, s["room"]).replace("Room: ", "", 1))
+                ms_id = geo.master_shot(scn, shots)
+                ms = next((x for x in shots if str(x.get("id")) == str(ms_id)), None)
+                if ms and ms is not s and ms.get("keeper_still"):
+                    sdir = p.get("_stills_v") or os.path.join(media, "stills")
+                    mf = ms["keeper_still"] if os.path.isabs(str(ms["keeper_still"])) else os.path.join(sdir, ms["keeper_still"])
+                    if not os.path.exists(mf):
+                        mf = os.path.join(d, "media", "stills", os.path.basename(str(ms["keeper_still"])))
+                    if os.path.exists(mf):
+                        L.append(f"Set master (the approved still of this scene's room, shot {ms['id']}): `{rel(d, mf)}`")
+        except Exception:
+            pass
         same = scene_looks(d, p, shots, s)
         if same:
             L.append("Same scene, approved stills of the same people (hair, costume and makeup must match these):")
             L += [f"- {who}: " + ", ".join(f"{sid} `{rel(d, f)}`" for sid, f in rows) for who, rows in same.items()]
         L.append("")
-    L += ["Read every still listed, and each shot's guide and map, before you write its row. Then send the whole check file "
+    L += ["Room match: where a shot lists a room and a set master, open the master and the still side by side. The walls, ceiling, "
+          "windows, floor, light and signature features must be the same room. A different room is REDO and the reason "
+          "starts with `ROOM:` and names what differs (for example `ROOM: classical hall with arches and skylight, master is a "
+          "minimal gallery with a glass wall`). Never KEEP a still in the wrong room.", "",
+          "Read every still listed, and each shot's guide and map, before you write its row. Then send the whole check file "
           "as your final reply, in the method's format.", "",
           "Look consistency within a scene: a person's hair, costume and makeup must match their approved stills in the same "
           "scene (listed per shot above). If those approved stills disagree with the bible or the masters (for example the "

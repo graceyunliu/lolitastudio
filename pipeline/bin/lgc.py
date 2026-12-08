@@ -832,6 +832,15 @@ def progress(p, shots=None, d=None):
             nomap = []
         if nomap:
             why.append(f"{len(nomap)} shot(s) have no blocking map ({nomap[0][0]}: {nomap[0][1]})")
+        # Dec 7, 罗真与杨也: the cut went from an empty gallery to her at a painting to a different hall, and nothing in the plan said
+        # which room each shot was in or how the camera got between them. The floor plan and every cut's connection are checked here.
+        try:
+            import geography as _G
+            geo = _G.lint(_B.load_scenes(d), live) if _G.required(p) else []
+        except Exception:
+            geo = []
+        if geo:
+            why.append(f"{len(geo)} floor plan / connection problem(s) ({geo[0][0]}: {geo[0][1][:110]})")
         if missing:
             why.append(f"{len(missing)} shot(s) missing fields ({missing[0][0]} lacks {', '.join(missing[0][1][:3])})")
         if nb:
