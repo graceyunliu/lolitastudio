@@ -97,6 +97,7 @@ pipeline/projects/**/recut_tmp*/
 # Keep the frozen test corpus, including its deliberately tiny image/video stand-ins.
 !pipeline/tests/fixtures/**
 pipeline/.studio.log
+pipeline/reports/knowledge-health.json
 
 # Generated check outputs (frames, cold reads); results are summarized in docs and tickets
 pipeline/projects/_checks/

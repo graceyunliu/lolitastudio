@@ -28,4 +28,4 @@ Studio should turn a small idea into grounded creative options, remember which k
 - Retrieval stays deterministic and local; no embeddings service.
 - Approval is evidence, not proof of causality.
 - Tags are enforced for concept cards first. Other libraries can adopt shared tags incrementally rather than requiring a risky bulk rewrite.
-- Scheduling the report is an operational follow-up after the report is trusted; the command itself is the canonical implementation.
+- Studio refreshes the report automatically when its seven-day cache expires. The Story page shows only a compact summary; evidence stays behind the review action.

@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 19:25 AGE-389 (weekly review in Studio)
+
+Studio automatically refreshes knowledge health every seven days and shows a compact Story-page summary. Full unused-file evidence and lifecycle suggestions stay behind a review button; refresh remains read-only.
+
 ## 2026-12-07 19:01 (decision wins in still prompts)
 
 A shot's decision is now repeated at the end of the start-still prompt as a final correction that overrides conflicting spec lines. Reason: on 罗真与杨也 S05, the decision "no boxes" lost to the shot's own composition line "boxes stacked by the door" in four remakes in a row.

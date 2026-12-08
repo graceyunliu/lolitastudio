@@ -43,7 +43,7 @@ def report(force=False, now=None):
         except (KeyError, TypeError, ValueError):
             pass
     if force or not generated or now - generated >= dt.timedelta(days=7):
-        if not (PIPE / "tools" / "knowledge_health.py").exists():
+        if _TOOL is None and not (PIPE / "tools" / "knowledge_health.py").exists():
             # A folder without the tool (a test fixture, a slim copy) gets an empty report, never a crash.
             return {"generated_at": now.isoformat(timespec="seconds"), "summary": "Knowledge health tool not installed here.",
                     "proposals": [], "duplicates": [], "core_packs": []}

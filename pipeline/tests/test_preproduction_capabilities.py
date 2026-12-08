@@ -34,6 +34,7 @@ def stage(project, capability, artifact):
 
 
 def main():
+    assert "/api/knowledge-health" in studio_routes.registered()["POST"]
     root = tempfile.mkdtemp(prefix="studio-preproduction-")
     try:
         write(os.path.join(root, "project.yaml"), {"project": {"title": "Fixture", "format": "short", "modules": []}})

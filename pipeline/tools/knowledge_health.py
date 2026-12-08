@@ -80,14 +80,38 @@ def lifecycle_proposals(root: Path, evidence: dict[str, dict]) -> list[dict]:
     return proposals
 
 
+def recent_evidence(root: Path, now: dt.datetime, days=7) -> list[dict]:
+    """Aggregate attributable events inside the review window; legacy undated events remain visible."""
+    cutoff = now - dt.timedelta(days=days)
+    by_source = {}
+    projects = root / "pipeline" / "projects"
+    if projects.is_dir():
+        for project in sorted(path for path in projects.iterdir() if path.is_dir()):
+            for row in knowledge_feedback.events(str(project), str(root / "pipeline")):
+                stamp = row.get("at")
+                if stamp:
+                    try:
+                        if dt.datetime.fromisoformat(stamp) < cutoff:
+                            continue
+                    except (TypeError, ValueError):
+                        continue
+                for source in row.get("sources") or []:
+                    item = by_source.setdefault(source, {"source": source, "projects": set(), "selected": 0, "survived": 0, "released": 0})
+                    item["projects"].add(project.name)
+                    if row.get("event") in ("selected", "survived", "released"):
+                        item[row["event"]] += 1
+    return [{**row, "projects": sorted(row["projects"])} for row in by_source.values()]
+
+
 def build(root: Path = ROOT, now: dt.datetime | None = None) -> dict:
+    now = now or dt.datetime.now(dt.timezone.utc)
     pipe = root / "pipeline"
     paths = library_files(root)
-    usage_rows = knowledge_feedback.aggregate(str(pipe))
+    usage_rows = recent_evidence(root, now, days=7)
     evidence = {row["source"]: row for row in usage_rows}
     used = sorted(path for path in paths if path in evidence)
     return {
-        "generated_at": (now or dt.datetime.now(dt.timezone.utc)).isoformat(timespec="seconds"),
+        "generated_at": now.isoformat(timespec="seconds"),
         "period_days": 7,
         "summary": {"library_files": len(paths), "used_files": len(used), "unused_files": len(paths) - len(used)},
         "used": [evidence[path] for path in used],

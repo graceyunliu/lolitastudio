@@ -15,6 +15,10 @@ SPEC = importlib.util.spec_from_file_location("knowledge_health", ROOT / "pipeli
 health = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = health
 SPEC.loader.exec_module(health)
+SERVICE_SPEC = importlib.util.spec_from_file_location("knowledge_health_service_fixture", ROOT / "pipeline/bin/knowledge_health_service.py")
+service = importlib.util.module_from_spec(SERVICE_SPEC)
+sys.modules[SERVICE_SPEC.name] = service
+SERVICE_SPEC.loader.exec_module(service)
 
 
 def write(root, relative, content):
@@ -51,6 +55,10 @@ def main():
         assert proposals == {"used": "core", "stale": "library"}
         write(root, "pipeline/projects/old/learning/knowledge-feedback.jsonl", json.dumps({"at": "2026-11-01T00:00:00+00:00", "event": "released", "sources": ["kb/craft/unused.md"]}) + "\n")
         assert "kb/craft/unused.md" in health.build(root, now=now)["unused"]
+        service.ROOT, service.PIPE, service.CACHE, service._TOOL = root, root / "pipeline", root / "pipeline/reports/knowledge-health.json", health
+        cached = service.report(force=True, now=now)
+        assert service.CACHE.is_file() and service.compact()["summary"] == cached["summary"]
+        assert service.compact()["next_at"].startswith("2026-12-14")
         text = health.markdown(report)
         assert "Read-only evidence" in text and "used: library → core" in text
         print("PASS: weekly knowledge health is read-only, attributable and reviewable")
