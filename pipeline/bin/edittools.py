@@ -126,6 +126,17 @@ def op_spans(p, edit):
     return out
 
 
+def spans_from_timeline(timeline):
+    """The same span rows op_spans gives, from an edit_engine timeline (segment edits have no ops)."""
+    out = []
+    for sg in (timeline or {}).get("segments") or []:
+        shot = re.match(r"(S\d+)", os.path.basename(str(sg.get("clip", ""))))
+        out.append({"i": int(sg.get("index", len(out))) + 1, "start": float(sg["start"]), "end": float(sg["end"]), "clip": sg.get("clip", ""),
+                    "shot": shot.group(1) if shot else os.path.basename(str(sg.get("clip", ""))),
+                    "hold": any(float(pc[2]) < 0.9 for pc in sg.get("pieces") or [] if len(pc) > 2)})
+    return out
+
+
 def where(spans, t):
     for s in spans:
         if s["start"] <= t < s["end"]:
@@ -192,7 +203,7 @@ def run_check(p, media, f, platform, edit, preview=False, sheet=True, target=Non
     row("PASS" if info["pix_fmt"] == "yuv420p" else "WARN", "pixel format", str(info["pix_fmt"]), "yuv420p plays everywhere")
 
     black, freeze, silence, lufs, tp = detect(f, info["audio"])
-    spans = op_spans(p, edit)
+    spans = edit.get("_spans") or op_spans(p, edit)
     fade = float(edit.get("fade_out_s", 0) or 0)
     if not info["audio"]:
         if edit.get("guide_audio") in (None, "", "null"):

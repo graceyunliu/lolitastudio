@@ -539,7 +539,8 @@ def _start_preview(d, job):
                     timeline = edit_engine.render(edit, job["clips_dir"], out, work, preview=not job.get("export"),
                                                   project_dir=d, ffmpeg=ff, ffprobe=fp, write_map=False)
                 project = {"_aspect": job.get("aspect"), "project": {"target_seconds": job.get("target")}}
-                check_edit = {**edit, "guide_audio": bool(edit.get("audio") or edit.get("keep_sound")) or None}
+                check_edit = {**edit, "guide_audio": bool(edit.get("audio") or edit.get("keep_sound")) or None,
+                              "_spans": edittools.spans_from_timeline(timeline)}
                 chk = edittools.auto_check(d, project, os.path.join(d, "media"), out, check_edit, preview=not job.get("export"))
                 score = edit_score.score(edit, timeline, score_plan, edittools.probe(out)["duration"], chk)
                 try:

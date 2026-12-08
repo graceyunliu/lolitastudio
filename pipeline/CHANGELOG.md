@@ -2,6 +2,14 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 20:43 (export check finds shots in auto-edited films)
+
+The auto-edit hands the export check its timeline spans, so findings name the shot and title-card black is info. Reason: the 20:37 fix did not apply to segment edits (no ops), so the S04 card still failed on 罗真与杨也.
+
+## 2026-12-07 20:40 (usage budget plan, stills continuity)
+
+The plan now explains how the low bun got into the stills and came back after the fixes, adds a look audit and a ruled-out-list check on fix lines to slice 3, and adds a look table and a continuity case to slice 2. Reason: Grace saw a low bun in some stills and a high bun in others and asked whether slice 2 would cut continuity checking. No Studio code, settings or rules changed.
+
 ## 2026-12-07 20:37 (export check knows title cards)
 
 A black span inside a title-card clip is info, not a fail. Reason: the S04 title card on 罗真与杨也 (black ground with text) failed the export check as black 12.00 to 14.37 s. Black in any other clip still fails; two new tests.

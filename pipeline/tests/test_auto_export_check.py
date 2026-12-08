@@ -40,6 +40,13 @@ try:
     check("black inside a title-card clip is info, not a fail", b4 and all(x[0] == "INFO" for x in b4))
     r5 = edittools.auto_check(tmp, pp, media, h, {"ops": ops("S05_shot.mp4")})
     check("black inside an ordinary clip still fails", any(x[1] == "black" and x[0] == "FAIL" for x in r5["rows"]))
+    # segment edits (the auto-edit) give spans through the timeline, not ops
+    tl = {"segments": [{"index": 0, "clip": "A.mp4", "start": 0, "end": 2, "pieces": [[0, 2, 1.0]]}, {"index": 1, "clip": "S04_card.mp4", "start": 2, "end": 5, "pieces": [[0, 3, 1.0]]},
+                       {"index": 2, "clip": "B.mp4", "start": 5, "end": 7, "pieces": [[0, 2, 1.0]]}]}
+    r6 = edittools.auto_check(tmp, pp, media, h, {"segments": [1], "_spans": edittools.spans_from_timeline(tl)})
+    check("a segment edit's title card black is info too", any(x[1] == "black" and x[0] == "INFO" and "title card" in x[3] for x in r6["rows"]))
+    src = open(os.path.join(HERE, "..", "bin", "ui.py")).read() + open(os.path.join(HERE, "..", "bin", "autoedit.py")).read()
+    check("both render paths hand the check the timeline spans", src.count("spans_from_timeline(timeline)") >= 2)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 print(f"\n{sum(R)}/{len(R)} passed"); sys.exit(0 if all(R) else 1)

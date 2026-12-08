@@ -544,7 +544,12 @@ def state(pid):
         preproduction = capability_runner.preproduction_state(pid)
     except capability_tasks.CapabilityTaskError:
         preproduction = None
+    try:
+        claude_window = room.usage_header()      # usage budget plan slice 0: this window's tasks and logged cost, in the header
+    except Exception:
+        claude_window = None
     return dict(
+        claude_window=claude_window,
         id=pid, title=pr.get("title"), format=pr.get("format"), modules=list(pr.get("modules") or []),
         module_info=[{"id": k, "label": v[0], "adds": v[1]} for k, v in MODULES.items()], target=pr.get("target_seconds"), phase=ph,
         phases=lgc.PHASES, gates={g: p.get("gates", {}).get(g, "open") for g in lgc.PHASES},
@@ -1550,7 +1555,7 @@ def render_compile(pid, body):
         if os.path.exists(out):
             try:
                 import edittools     # the export check on every finished film; never fails the render
-                check = edittools.auto_check(d, p, media, out, e)
+                check = edittools.auto_check(d, p, media, out, {**e, "_spans": edittools.spans_from_timeline(timeline)})
                 autoedit.register_render(d, p, out, e, timeline, check, ratings=ratings)
             except Exception as exc:
                 return False, f"Render saved. Could not register its review: {str(exc)[-200:]}"
