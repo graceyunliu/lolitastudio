@@ -247,7 +247,7 @@ def _evidence_path(path, directory, root):
         return value
 
 
-def execution_receipt(project, task_id, tool_evidence, *, injected_sources=None, pipe=PIPE):
+def execution_receipt(project, task_id, tool_evidence, *, injected_sources=None, required_sources=None, receipt_file="execution.yaml", pipe=PIPE):
     """Prove required pack reads from observed tool calls, not the model's prose."""
     directory = project_dir(project, pipe)
     root = os.path.dirname(pipe)
@@ -260,19 +260,21 @@ def execution_receipt(project, task_id, tool_evidence, *, injected_sources=None,
         item = {"tool": str(row["tool"])}
         if row.get("path"):
             item["path"] = _evidence_path(row["path"], directory, root)
+        item["ok"] = row.get("ok") is True
         observed.append(item)
-    read_paths = {row.get("path") for row in observed if row.get("tool") in ("Read", "Grep") and row.get("path")}
+    read_paths = {row.get("path") for row in observed if row.get("ok") and row.get("tool") in ("Read", "Grep") and row.get("path")}
     kp = task.get("knowledge_pack") or {}
     required = set(kp["read_sources"]) if kp.get("read_sources") else {row["path"] for row in kp.get("sources") or []}
+    required.update(_evidence_path(path, directory, root) for path in (required_sources or []))
     missing = sorted(required - read_paths - injected)
     tools = sorted({row["tool"] for row in observed})
     receipt = {"task": task_id, "required_sources": sorted(required), "injected_sources": sorted(injected),
                "observed": observed, "tools_used": tools, "missing_sources": missing, "ok": not missing and bool(read_paths)}
-    write_yaml(os.path.join(directory, task["artifact_dir"], "execution.yaml"), receipt)
+    write_yaml(os.path.join(directory, task["artifact_dir"], receipt_file), receipt)
     if missing:
         raise CapabilityTaskError("agent skipped required knowledge: " + ", ".join(missing[:8]))
     if not read_paths:
-        raise CapabilityTaskError("agent used no observed Read or Grep tool during the production task")
+        raise CapabilityTaskError("agent completed no successful Read or Grep tool during the production task")
     return receipt
 
 

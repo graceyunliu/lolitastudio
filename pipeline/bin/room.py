@@ -755,29 +755,47 @@ def parse_json_out(out):
 
 
 def tool_evidence(out):
-    """Tool calls observed in Claude's stream; claims in the final prose do not count."""
-    evidence = []
+    """Tool calls and their results; attempted or denied reads do not prove retrieval."""
+    uses, results = [], {}
+
+    def blocks(value):
+        if isinstance(value, dict):
+            yield value
+            for child in value.values():
+                yield from blocks(child)
+        elif isinstance(value, list):
+            for child in value:
+                yield from blocks(child)
+
     for line in (out or "").splitlines():
         try:
             event = json.loads(line)
         except ValueError:
             continue
-        stack = [event]
-        while stack:
-            value = stack.pop()
-            if isinstance(value, dict):
-                if value.get("type") == "tool_use" and value.get("name"):
-                    inputs = value.get("input") if isinstance(value.get("input"), dict) else {}
-                    path = inputs.get("file_path") or inputs.get("path")
-                    evidence.append({"tool": str(value["name"]), **({"path": str(path)} if path else {})})
-                stack.extend(value.values())
-            elif isinstance(value, list):
-                stack.extend(value)
+        for value in blocks(event):
+            if value.get("type") == "tool_use" and value.get("name"):
+                inputs = value.get("input") if isinstance(value.get("input"), dict) else {}
+                path = inputs.get("file_path") or inputs.get("path")
+                uses.append({"id": str(value.get("id") or ""), "tool": str(value["name"]),
+                             **({"path": str(path)} if path else {})})
+            elif value.get("type") == "tool_result" and value.get("tool_use_id"):
+                results[str(value["tool_use_id"])] = not bool(value.get("is_error"))
+    evidence = [{k: v for k, v in row.items() if k != "id"} | {"ok": bool(row["id"] and results.get(row["id"]) is True)}
+                for row in uses]
     unique = []
     for row in evidence:
         if row not in unique:
             unique.append(row)
     return unique
+
+
+def missing_successful_reads(meta, required, cwd):
+    """Paths not proven opened successfully by a Read/Grep result in this invocation."""
+    seen = {os.path.realpath(row["path"] if os.path.isabs(row["path"]) else os.path.join(cwd, row["path"]))
+            for row in (meta or {}).get("tool_evidence") or []
+            if row.get("ok") and row.get("tool") in ("Read", "Grep") and row.get("path")}
+    return [path for path in required
+            if os.path.realpath(path if os.path.isabs(path) else os.path.join(cwd, path)) not in seen]
 
 
 def limit_hit(text):

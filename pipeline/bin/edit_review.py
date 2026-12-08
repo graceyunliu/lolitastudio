@@ -150,6 +150,11 @@ def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, no
         result = room.call_seat(editor, "task", prompt, system.name, directory, room=pid)
     if result["status"] not in ("ok", "pass"):
         return {"status": "error", "reply": "The Editor review did not finish. Try again from the scorecard."}
+    evidence_available = "tool_evidence" in (result.get("meta") or {})
+    missing_reads = room.missing_successful_reads(result.get("meta"), [s["file"] for s in selected], directory) if evidence_available else []
+    if missing_reads:
+        return {"status": "error", "reply": "The Editor did not successfully open every frame strip. Try the review again.",
+                "missing": [os.path.basename(path) for path in missing_reads]}
     review = {"status": "done", "reply": str(result.get("reply") or "No issue raised.")[:1200],
               "strips_offered": len(selected), "strips_available": len(strips)}
     review["checks"] = {key: "not_run" for key in EDITOR_CHECKS}

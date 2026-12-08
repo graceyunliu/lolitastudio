@@ -213,6 +213,10 @@ def run(name, intent, sheets=None, text=None, out_dir=None, call=_call):
     r1 = call("cold_viewer", VIEWER_SYSTEM, viewer_prompt(sheets, text), COLD_READ_SCHEMA, out_dir)
     if r1.get("status") != "ok":
         return {"status": "failed", "step": "cold_read", "error": r1.get("error") or r1.get("status"), "dir": out_dir}
+    if sheets and call is _call:
+        missing_reads = __import__("room").missing_successful_reads(r1.get("meta"), [row["file"] for row in sheets], out_dir)
+        if missing_reads:
+            return {"status": "failed", "step": "cold_read", "error": "viewer did not successfully open every frame sheet", "missing": missing_reads, "dir": out_dir}
     cold = r1["artifact"]
     leaks = check_viewer_isolation(cold, sheets) if sheets else []
     write_text(os.path.join(out_dir, "cold-read.json"), json.dumps(cold, ensure_ascii=False, indent=2))

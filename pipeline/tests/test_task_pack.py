@@ -111,7 +111,7 @@ class ScopedPack(unittest.TestCase):
 
     def test_a_skipped_read_fails_closed(self):
         task = prep(self.pipe)
-        reads = [{"tool": "Read", "path": os.path.join(self.root, p)} for p in task["knowledge_pack"]["read_sources"]]
+        reads = [{"tool": "Read", "path": os.path.join(self.root, p), "ok": True} for p in task["knowledge_pack"]["read_sources"]]
         with self.assertRaisesRegex(C.CapabilityTaskError, "skipped required knowledge"):
             C.execution_receipt("p1", task["id"], reads[:-1], pipe=self.pipe)   # the look table not opened
         self.assertTrue(C.execution_receipt("p1", task["id"], reads, pipe=self.pipe)["ok"])

@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-08 01:50 (production execution evidence)
+
+Studio production tasks now fail before approval unless a successful Claude tool result proves the assigned seat used Read or Grep and retrieved every source in its knowledge pack; attempted, denied and missing tool results do not count. Each invocation and repair keeps an execution receipt. The Production designer and Script supervisor sub-calls now receive and prove the expanded shot-planning pack; cited story-library sources and reference/editor/cold-read frame sheets must also be successfully opened. The weekly knowledge review excludes undated, invalid, future and older events from its seven-day evidence window, and its compact browser experience has a direct deterministic test.
+
 - Setup references (2026-12-08, Grace): a still for a camera setup that already has an approved still attaches it as the reference, so a return to an angle keeps the same distance, room and layout; the stills check fails a mismatch. Reason: returns to the same angle came back with a different distance and room layout.
 
 - Plan geography (2026-12-07, Grace): dialogue projects need a floor plan per scene and, on every camera shot, a room, a camera move and how the cut joins the one before; a cut between rooms needs a camera move through a door in the plan. The plan task runs Production designer, then Cinematographer (sent back by the lints), then Script supervisor review; stills repeat the room's look and attach the scene's set master; the stills check fails a still in the wrong room. Reason: the film's opening jumped between two different rooms and nothing in prep asked how the camera got between them.

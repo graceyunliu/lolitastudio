@@ -396,7 +396,7 @@ def _source_lines(task, pipe):
     return "\n".join(f"- {os.path.join(root, p)}" for p in paths)
 
 
-def _verify_execution(project, task, result, card, pipe):
+def _verify_execution(project, task, result, card, pipe, *, required_sources=None, receipt_file="execution.yaml"):
     """Fail closed unless the seat's trace proves it retrieved its assigned knowledge."""
     try:
         tasks.execution_receipt(
@@ -404,6 +404,8 @@ def _verify_execution(project, task, result, card, pipe):
             task["id"],
             (result.get("meta") or {}).get("tool_evidence") or [],
             injected_sources=[card],
+            required_sources=required_sources,
+            receipt_file=receipt_file,
             pipe=pipe,
         )
     except tasks.CapabilityTaskError as exc:
@@ -492,7 +494,16 @@ def _sub_call(project, task, seat_id, tag, prompt, schema, directory, pipe):
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(directory, task["artifact_dir"], f"system-{tag}.md")
     _write_system(system, card, "This is a Studio production task. Return the complete structured artifact requested by the response schema. Do not edit project files; Grace approves the staged result first.")
-    return room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=f"{task['id']}-{tag}", response_schema=schema)
+    sources = _source_lines(task, pipe)
+    result = room.call_seat(seat, "task", prompt + "\n\nReopen every source assigned to this production task now:\n" + sources,
+                            system, directory, room=str(project), turn=f"{task['id']}-{tag}", response_schema=schema)
+    if result.get("status") == "ok":
+        try:
+            tasks.execution_receipt(project, task["id"], (result.get("meta") or {}).get("tool_evidence") or [],
+                                    injected_sources=[card], receipt_file=f"execution-{tag}.yaml", pipe=pipe)
+        except tasks.CapabilityTaskError as exc:
+            return {"status": "error", "error": str(exc)}
+    return result
 
 
 def _scene_rows(directory):
@@ -552,7 +563,7 @@ Shot list in order:
 """
     result = _sub_call(project, task, "script_supervisor", "review", prompt, REVIEW_SCHEMA, directory, pipe)
     if result.get("status") != "ok":
-        return None
+        return {"_error": result.get("error") or result.get("status") or "Script supervisor review failed"}
     return result.get("artifact")
 
 
@@ -626,7 +637,11 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
     result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=spec["schema"])
     if result.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
-    failed = _verify_execution(project, task, result, card, pipe)
+    cited_sources = []
+    if capability == "develop_source":
+        cited_sources = [row.get("path") for direction in (result.get("artifact") or {}).get("directions") or []
+                         for row in direction.get("used") or [] if row.get("path")]
+    failed = _verify_execution(project, task, result, card, pipe, required_sources=cited_sources)
     if failed:
         return failed
     if capability == "plan_shots" and floor_plans:
@@ -642,6 +657,9 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
             again = room.call_seat(seat, "task", fix, system, directory, room=str(project), turn=f"{task['id']}-fix{attempt + 1}", response_schema=spec["schema"])
             if again.get("status") != "ok":
                 break
+            failed = _verify_execution(project, task, again, card, pipe, receipt_file=f"execution-fix{attempt + 1}.yaml")
+            if failed:
+                return failed
             result = again
             if floor_plans:
                 result["artifact"]["floor_plans"] = floor_plans
@@ -650,16 +668,23 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
         # blockers goes back to the Cinematographer; what is left is shown to Grace, and is never dropped.
         if floor_plans and not problems:
             review = _supervisor_review(project, task, directory, pipe, result["artifact"])
+            if (review or {}).get("_error"):
+                return tasks.transition(project, task["id"], "failed", detail=review["_error"], pipe=pipe)
             blockers = [f for f in (review or {}).get("findings") or [] if f.get("blocker")]
             if blockers:
                 lines = [f"{f.get('shot')}: {f.get('problem')} Fix: {f.get('fix')}" for f in blockers]
                 fix = prompt + "\n\nThe script supervisor reviewed your shot list and found cuts a viewer would not follow. Return the complete corrected plan:\n- " + "\n- ".join(lines[:20]) + "\n\nYour previous plan:\n" + yaml.safe_dump(result.get("artifact") or {}, allow_unicode=True, sort_keys=False)
                 again = room.call_seat(seat, "task", fix, system, directory, room=str(project), turn=f"{task['id']}-supfix", response_schema=spec["schema"])
                 if again.get("status") == "ok":
+                    failed = _verify_execution(project, task, again, card, pipe, receipt_file="execution-supfix.yaml")
+                    if failed:
+                        return failed
                     result = again
                     result["artifact"]["floor_plans"] = floor_plans
                     problems = plan_problems(directory, result["artifact"])
                     review = _supervisor_review(project, task, directory, pipe, result["artifact"]) if not problems else review
+                    if (review or {}).get("_error"):
+                        return tasks.transition(project, task["id"], "failed", detail=review["_error"], pipe=pipe)
             if review:
                 result["artifact"]["supervisor_review"] = review
                 problems = problems + [f"Script supervisor, {f.get('shot')}: {f.get('problem')} Fix: {f.get('fix')}" for f in review.get("findings") or [] if f.get("blocker")]
@@ -830,6 +855,9 @@ The prompt field is exactly the text the video model reads, nothing else: what i
                                + ", keeping every decision that changes what is on screen and moving everything else to decisions_used or open_risks:\n"
                                + result["artifact"]["prompt"], system, directory, room=str(project), turn=task["id"] + "-fix", response_schema=PROMPT_SCHEMA)
         if again.get("status") == "ok":
+            failed = _verify_execution(project, task, again, card, pipe, receipt_file="execution-fix.yaml")
+            if failed:
+                return failed
             result = again
     for key in ("decisions_used", "open_risks"):
         result["artifact"][key] = _as_lines(result["artifact"].get(key))

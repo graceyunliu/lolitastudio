@@ -33,13 +33,22 @@ packs:
 
   shot_planning:
     required:
+      - pipeline/team/cards/production_designer.md
       - pipeline/team/cards/cinematographer.md
       - pipeline/team/cards/script_supervisor.md
       - kb/craft/camera-moves.md
       - kb/craft/composition.md
+      - kb/guzhuang/formulas.md
+      - kb/guzhuang/eras.md
+      - kb/guzhuang/lessons.md
+      - kb/guzhuang/architecture.md
+      - kb/shenmei/templates.md
+      - kb/shenmei/palettes.md
     conditional:
       dialogue:
         - kb/craft/dialogue-scenes.md
+      fight:
+        - kb/craft/action-principles.md
     project_inputs: [project.yaml, source/, structure/, bibles/, scenes.yaml, shots.yaml]
 
   blocking_review:

@@ -64,11 +64,11 @@ class CapabilityTasksTest(unittest.TestCase):
         task = C.prepare("p1", "write", model="seedance25", pipe=pipe)
         C.transition("p1", task["id"], "running", pipe=pipe)
         evidence = [
-            {"tool": "Read", "path": os.path.join(os.path.dirname(pipe), "kb/craft/base.md")},
-            {"tool": "Read", "path": os.path.join(os.path.dirname(pipe), "kb/craft/fight.md")},
-            {"tool": "Read", "path": os.path.join(pipe, "projects/p1/project.yaml")},
-            {"tool": "Glob", "path": "bibles"},
-            {"tool": "Read", "path": os.path.join(pipe, "projects/p1/bibles/hero.md")},
+            {"tool": "Read", "path": os.path.join(os.path.dirname(pipe), "kb/craft/base.md"), "ok": True},
+            {"tool": "Read", "path": os.path.join(os.path.dirname(pipe), "kb/craft/fight.md"), "ok": True},
+            {"tool": "Read", "path": os.path.join(pipe, "projects/p1/project.yaml"), "ok": True},
+            {"tool": "Glob", "path": "bibles", "ok": True},
+            {"tool": "Read", "path": os.path.join(pipe, "projects/p1/bibles/hero.md"), "ok": True},
         ]
         receipt = C.execution_receipt("p1", task["id"], evidence, pipe=pipe)
         self.assertTrue(receipt["ok"])
@@ -82,11 +82,24 @@ class CapabilityTasksTest(unittest.TestCase):
         task = C.prepare("p1", "write", model="seedance25", pipe=pipe)
         C.transition("p1", task["id"], "running", pipe=pipe)
         with self.assertRaisesRegex(C.CapabilityTaskError, "skipped required knowledge"):
-            C.execution_receipt("p1", task["id"], [{"tool": "Read", "path": "project.yaml"}], pipe=pipe)
+            C.execution_receipt("p1", task["id"], [{"tool": "Read", "path": "project.yaml", "ok": False}], pipe=pipe)
         with open(os.path.join(pipe, "projects", "p1", task["artifact_dir"], "execution.yaml"), encoding="utf-8") as source:
             receipt = yaml.safe_load(source)
         self.assertFalse(receipt["ok"])
         self.assertIn("kb/craft/fight.md", receipt["missing_sources"])
+
+    def test_cited_library_source_is_an_additional_read_requirement(self):
+        temp, pipe = self.fixture()
+        self.addCleanup(temp.cleanup)
+        root = os.path.dirname(pipe)
+        with open(os.path.join(root, "kb", "craft", "candidate.md"), "w", encoding="utf-8") as source:
+            source.write("candidate")
+        task = C.prepare("p1", "write", model="seedance25", pipe=pipe)
+        C.transition("p1", task["id"], "running", pipe=pipe)
+        evidence = [{"tool": "Read", "path": os.path.join(root, row["path"]), "ok": True}
+                    for row in task["knowledge_pack"]["sources"]]
+        with self.assertRaisesRegex(C.CapabilityTaskError, "candidate.md"):
+            C.execution_receipt("p1", task["id"], evidence, required_sources=["kb/craft/candidate.md"], pipe=pipe)
 
 
 if __name__ == "__main__":

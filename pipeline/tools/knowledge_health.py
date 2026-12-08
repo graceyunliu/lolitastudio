@@ -18,6 +18,11 @@ import knowledge_feedback  # noqa: E402
 
 
 LIBRARY_ROOTS = ("kb/story", "kb/guzhuang", "kb/shenmei", "kb/craft")
+REVIEW_DAYS = 7
+
+
+def cadence_label(days: int) -> str:
+    return "Weekly" if days == 7 else f"Every {days} days"
 
 
 def _yaml(path: Path):
@@ -80,8 +85,8 @@ def lifecycle_proposals(root: Path, evidence: dict[str, dict]) -> list[dict]:
     return proposals
 
 
-def recent_evidence(root: Path, now: dt.datetime, days=7) -> list[dict]:
-    """Aggregate attributable events inside the review window; legacy undated events remain visible."""
+def recent_evidence(root: Path, now: dt.datetime, days=REVIEW_DAYS) -> list[dict]:
+    """Aggregate only attributable, dated events inside the review window."""
     cutoff = now - dt.timedelta(days=days)
     by_source = {}
     projects = root / "pipeline" / "projects"
@@ -89,12 +94,16 @@ def recent_evidence(root: Path, now: dt.datetime, days=7) -> list[dict]:
         for project in sorted(path for path in projects.iterdir() if path.is_dir()):
             for row in knowledge_feedback.events(str(project), str(root / "pipeline")):
                 stamp = row.get("at")
-                if stamp:
-                    try:
-                        if dt.datetime.fromisoformat(stamp) < cutoff:
-                            continue
-                    except (TypeError, ValueError):
+                if not stamp:
+                    continue
+                try:
+                    observed_at = dt.datetime.fromisoformat(stamp)
+                    if observed_at.tzinfo is None:
+                        observed_at = observed_at.replace(tzinfo=dt.timezone.utc)
+                    if observed_at < cutoff or observed_at > now:
                         continue
+                except (TypeError, ValueError):
+                    continue
                 for source in row.get("sources") or []:
                     item = by_source.setdefault(source, {"source": source, "projects": set(), "selected": 0, "survived": 0, "released": 0})
                     item["projects"].add(project.name)
@@ -107,12 +116,13 @@ def build(root: Path = ROOT, now: dt.datetime | None = None) -> dict:
     now = now or dt.datetime.now(dt.timezone.utc)
     pipe = root / "pipeline"
     paths = library_files(root)
-    usage_rows = recent_evidence(root, now, days=7)
+    usage_rows = recent_evidence(root, now, days=REVIEW_DAYS)
     evidence = {row["source"]: row for row in usage_rows}
     used = sorted(path for path in paths if path in evidence)
     return {
         "generated_at": now.isoformat(timespec="seconds"),
-        "period_days": 7,
+        "period_days": REVIEW_DAYS,
+        "cadence": cadence_label(REVIEW_DAYS),
         "summary": {"library_files": len(paths), "used_files": len(used), "unused_files": len(paths) - len(used)},
         "used": [evidence[path] for path in used],
         "unused": [path for path in paths if path not in evidence],

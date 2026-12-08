@@ -73,7 +73,7 @@ capabilities:
     status: implemented
     phase: plan
     unit: episode
-    owner: [cinematographer, script_supervisor]
+    owner: [production_designer, cinematographer, script_supervisor]
     inputs: [script_spec, bibles, set_geography]
     knowledge_pack: shot_planning
     output: [shots_yaml, scenes_yaml, group_plan]

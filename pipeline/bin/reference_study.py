@@ -78,10 +78,15 @@ def run(project, video, why_saved, pipe=tasks.PIPE):
     system = os.path.join(task_dir, "system.md")
     card = os.path.join(pipe, "team", (seat.get("card") or "cards/creative_director.md"))
     card_text = open(card, encoding="utf-8").read() if os.path.isfile(card) else ""
-    write_text(system, card_text + "\n\nStudy only the supplied frame sheets and Grace's note. Propose knowledge; do not edit files. Do not infer dialogue or sound you cannot observe.\n")
+    write_text(system, card_text + "\n\nStudy the supplied frame sheets and the assigned knowledge pack. Grace's note and the frames are the only evidence about this reference. Propose knowledge; do not edit files. Do not infer dialogue or sound you cannot observe.\n")
     paths = "\n".join(row["file"] for row in sheets)
+    root_paths = (task["knowledge_pack"].get("read_sources") or [row["path"] for row in task["knowledge_pack"]["sources"]])
+    knowledge = "\n".join(os.path.join(root, path) for path in root_paths)
     prompt = f"""Study this reference video from {len(sheets)} frame sheets ({duration:.1f} seconds):
 {paths}
+
+Reopen every source in the assigned knowledge pack:
+{knowledge}
 
 Grace's reason for saving it:
 {why_saved.strip() or '(Grace has not supplied a reason; mark this as a limit and be conservative.)'}
@@ -94,6 +99,11 @@ Decide whether the reference introduces one genuinely new reusable story concept
     result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=SCHEMA)
     if result.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
+    try:
+        tasks.execution_receipt(project, task["id"], (result.get("meta") or {}).get("tool_evidence") or [],
+                                injected_sources=[card], required_sources=[row["file"] for row in sheets], pipe=pipe)
+    except tasks.CapabilityTaskError as exc:
+        return tasks.transition(project, task["id"], "failed", detail=str(exc), pipe=pipe)
     artifact = result["artifact"]
     if artifact.get("action") == "new_concept":
         cid = str(artifact.get("concept_id") or "")

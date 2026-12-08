@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Regressions for production invocations that formerly escaped execution proof."""
+import os
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), "bin"))
+import capability_runner as runner
+import capability_tasks as tasks
+
+
+class ExecutionEnforcementTest(unittest.TestCase):
+    def task(self, root):
+        return {"id": "task_proof", "artifact_dir": "tasks/task_proof", "knowledge_pack": {"sources": []}}
+
+    def transitions(self):
+        def transition(_project, _task, status, **kwargs):
+            return {"status": status, "detail": kwargs.get("detail")}
+        return transition
+
+    def base_patches(self, root, task, calls):
+        return (
+            mock.patch.object(runner.tasks, "project_dir", return_value=root),
+            mock.patch.object(runner.tasks, "prepare", return_value=task),
+            mock.patch.object(runner.tasks, "transition", side_effect=self.transitions()),
+            mock.patch.object(runner, "_seat", return_value={"id": "cinematographer", "card": "cards/cinematographer.md"}),
+            mock.patch.object(runner, "_source_lines", return_value="/required.md"),
+            mock.patch.object(runner, "_write_system"),
+            mock.patch.object(runner.room, "call_seat", side_effect=calls),
+        )
+
+    def test_repair_without_reads_fails_instead_of_staging(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "tasks", "task_proof"))
+            task = self.task(root)
+            calls = [
+                {"status": "ok", "artifact": {"shots": [], "groups": []}, "meta": {}},
+                {"status": "ok", "artifact": {"shots": [], "groups": []}, "meta": {}},
+            ]
+            patches = self.base_patches(root, task, calls)
+            with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6], \
+                    mock.patch.object(runner, "plan_problems", side_effect=[["repair me"], []]), \
+                    mock.patch.object(runner, "_verify_execution", side_effect=[None, {"status": "failed", "detail": "repair skipped knowledge"}]), \
+                    mock.patch.object(runner.tasks, "save_artifact") as save:
+                result = runner.run_preproduction(root, "plan_shots", pipe=os.path.join(root, "pipeline"))
+            self.assertEqual(result["status"], "failed")
+            save.assert_not_called()
+
+    def test_sub_call_missing_reads_returns_error(self):
+        with tempfile.TemporaryDirectory() as root:
+            pipe = os.path.join(root, "pipeline")
+            card = os.path.join(pipe, "team", "cards", "production_designer.md")
+            os.makedirs(os.path.dirname(card)); os.makedirs(os.path.join(root, "tasks", "task_proof"))
+            with open(card, "w", encoding="utf-8") as source:
+                source.write("card")
+            task = self.task(root)
+            with mock.patch.object(runner, "_seat", return_value={"card": "cards/production_designer.md"}), \
+                    mock.patch.object(runner, "_source_lines", return_value="/required.md"), \
+                    mock.patch.object(runner.room, "call_seat", return_value={"status": "ok", "artifact": {}, "meta": {"tool_evidence": []}}), \
+                    mock.patch.object(runner.tasks, "execution_receipt", side_effect=tasks.CapabilityTaskError("skipped required knowledge")):
+                result = runner._sub_call(root, task, "production_designer", "floor0", "draw", {}, root, pipe)
+            self.assertEqual(result["status"], "error")
+            self.assertIn("skipped required knowledge", result["error"])
+
+    def test_supervisor_execution_error_fails_parent_task(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "tasks", "task_proof"))
+            task = self.task(root)
+            calls = [{"status": "ok", "artifact": {"shots": [], "groups": []}, "meta": {}}]
+            patches = self.base_patches(root, task, calls)
+            with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6], \
+                    mock.patch.object(runner, "_design_sets", return_value=([{"id": "SC1", "rooms": [], "doors": []}], None)), \
+                    mock.patch.object(runner, "plan_problems", return_value=[]), \
+                    mock.patch.object(runner, "_verify_execution", return_value=None), \
+                    mock.patch.object(runner, "_supervisor_review", return_value={"_error": "supervisor skipped knowledge"}), \
+                    mock.patch("geography.required", return_value=True), \
+                    mock.patch.object(runner.tasks, "save_artifact") as save:
+                result = runner.run_preproduction(root, "plan_shots", pipe=os.path.join(root, "pipeline"))
+            self.assertEqual(result, {"status": "failed", "detail": "supervisor skipped knowledge"})
+            save.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
