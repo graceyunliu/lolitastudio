@@ -123,8 +123,22 @@ def resolve_facing(scene, f, from_pos):
     return f
 
 
+def set_marks(scene):
+    """The room's own fixtures (door, table, sofa), drawn in the layout guide so every shot of a scene shows the same room.
+    Marks named for a person's spot (..._mark, ..._wall) are not fixtures."""
+    out = {}
+    for name, m in (scene.get("marks") or {}).items():
+        if str(name).endswith(("_mark", "_wall")) or str(name) in (scene.get("cast") or {}):
+            continue
+        try:
+            out[name] = (float(m[0]), float(m[1]))
+        except (TypeError, ValueError, IndexError):
+            continue
+    return out
+
+
 def shot_layout(scene, shot, names):
-    c = cam(scene, shot["camera_setup"])
+    c = {**cam(scene, shot["camera_setup"]), "_set_marks": set_marks(scene)}
     out = []
     bl = shot.get("blocking") or {}
     # first pass: positions
@@ -226,6 +240,30 @@ def check(scene_by_id, shots, names):
     return issues
 
 
+def coverage(d, shots, media):
+    """Shots that have no blocking map, so stills for them cannot be pinned to the set. -> [(shot id, reason)].
+    Dec 7, 罗真与杨也: check() skipped every shot without a camera setup and said "none", so S01, S04, S14 and S18 had no map and
+    the stills for them came out in a different-looking room. A shot is covered when it has a scene, a camera setup (where the
+    camera stands in the room), blocking for anyone on screen, and its camera-view guide file. Title cards and shots marked
+    `no_map: <why>` are exempt."""
+    out = []
+    qd = os.path.join(media, "qc", "blocking")
+    for s in shots:
+        if s.get("status") == "cut" or s.get("make") or s.get("no_map"):
+            continue
+        sid = s["id"]
+        people = [k for k, v in (s.get("emotion") or {}).items()] if isinstance(s.get("emotion"), dict) else []
+        if not s.get("scene"):
+            out.append((sid, "no scene"))
+        elif not s.get("camera_setup"):
+            out.append((sid, "no camera setup: where the camera stands in the room is not mapped"))
+        elif (people or s.get("blocking")) and not s.get("blocking"):
+            out.append((sid, "people on screen but no blocking"))
+        elif not os.path.isfile(os.path.join(qd, f"{sid}_view.png")):
+            out.append((sid, "no camera-view guide yet (make the maps)"))
+    return out
+
+
 # ---------- drawing ----------
 COL = [(214, 72, 72), (62, 130, 214), (60, 160, 90), (200, 150, 40), (150, 90, 200), (90, 90, 90)]
 
@@ -289,7 +327,8 @@ def draw_map(scene, shot, c, lay, names, out):
     im.save(out)
 
 
-def draw_view(c, lay, shot, out, W=540, H=960):
+def draw_view(c, lay, shot, out, W=540, H=960, set_marks=None):
+    set_marks = set_marks if isinstance(set_marks, dict) else None
     """Camera-view layout guide: grey sky/ground, horizon from camera height, silhouettes sized by distance."""
     if c.get("aspect") == "16:9":
         W, H = 960, 540
@@ -300,6 +339,16 @@ def draw_view(c, lay, shot, out, W=540, H=960):
     hz = H / 2 + math.tan(tilt) * f_px
     if hz < H:  # horizon can fall below the frame on a steep upward tilt
         d.rectangle([0, max(hz, 0), W, H], fill=(160, 150, 135))
+    for name_, mk in (c.get("_set_marks") or set_marks or {}).items():  # the room itself: door, table, sofa as grey blocks on the floor
+        u_, z_, _ = project(c, mk)
+        if u_ is None or abs(u_) > 1.2 or z_ < 0.5:
+            continue
+        mx = W / 2 + u_ * W / 2
+        yf = hz + c.get("height", 1.6) / z_ * f_px
+        yt = hz + (c.get("height", 1.6) - 1.1) / z_ * f_px
+        ww = 0.9 / z_ * f_px
+        d.rectangle([mx - ww / 2, yt, mx + ww / 2, yf], fill=(120, 118, 114))
+        d.text((mx - ww / 2, max(yt - 22, 4)), name_, fill=(40, 40, 40), font=F)
     for L in sorted(lay, key=lambda x: -(x["depth"] or 0)):
         if L["u"] is None or abs(L["u"]) > 1.3:
             continue

@@ -825,6 +825,13 @@ def progress(p, shots=None, d=None):
         nb = [s["id"] for s in live if s.get("emotion") and not (s.get("scene") and s.get("camera_setup") and s.get("blocking"))]
         flags = _flag_list(d, p, live)
         why = []
+        try:
+            import blocking as _B
+            nomap = _B.coverage(d, live, media) if not (p.get("project") or {}).get("allow_text_to_video") else []
+        except Exception:
+            nomap = []
+        if nomap:
+            why.append(f"{len(nomap)} shot(s) have no blocking map ({nomap[0][0]}: {nomap[0][1]})")
         if missing:
             why.append(f"{len(missing)} shot(s) missing fields ({missing[0][0]} lacks {', '.join(missing[0][1][:3])})")
         if nb:
