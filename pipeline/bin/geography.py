@@ -75,6 +75,21 @@ def master_shot(scene, shots):
     return str(live[0]["id"]) if live else None
 
 
+def setup_reference(shot, shots):
+    """The shot whose approved still is the reference for this shot's camera setup: the first other live shot of the same
+    scene and camera_setup that has an approved start still. Dec 8 (Grace): a return to the two-shot came back a foot apart
+    when it had been three steps, because every shot was pictured from scratch. One reference per setup, reused, makes a
+    return the same camera by construction. -> shot dict or None"""
+    if not shot.get("camera_setup") or shot.get("scene") is None:
+        return None
+    for x in shots:
+        if x is shot or x.get("id") == shot.get("id") or x.get("status") == "cut":
+            continue
+        if x.get("scene") == shot.get("scene") and x.get("camera_setup") == shot.get("camera_setup") and x.get("keeper_still"):
+            return x
+    return None
+
+
 def room_line(scene, room):
     """The sentence every still of this room repeats, from the floor plan; '' when the plan has none."""
     rooms, _ = plan(scene)

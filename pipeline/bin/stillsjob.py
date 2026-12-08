@@ -547,6 +547,17 @@ def build_still(ctx, key):
             notes.append(f"{key}: the set master {mshot['id']} is not approved yet; approve it first so this still can match its room.")
     except Exception as exc:
         notes.append(f"{key}: set master not attached ({exc}).")
+    # the camera setup's reference: the approved still of an earlier shot from this same setup (same camera, distance, room)
+    try:
+        import geography as geo
+        sref = geo.setup_reference(shot, shots) if which == "start" else None
+        if sref:
+            rp = I.resolve(d, os.path.join(media, "stills"), sref["keeper_still"])
+            if os.path.isfile(rp) and not any(os.path.abspath(rp) == os.path.abspath(r[0]) for r in refs):
+                refs.append((rp, f"the same camera setup ({shot['camera_setup']}, shot {sref['id']}): same camera position, lens, distance "
+                                 "between the people, room and furniture; only the moment (pose, expression, what is in their hands) changes as the card says"))
+    except Exception as exc:
+        notes.append(f"{key}: setup reference not attached ({exc}).")
     # masters: the kit's list for this still when it has one (mapped to project.yaml masters by content), then the
     # shot's set masters; with no kit section, every master the shot needs. Required ones were checked above.
     chosen = []

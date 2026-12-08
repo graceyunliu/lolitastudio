@@ -219,6 +219,17 @@ def brief(ctx, items, day, out_path, crop_list):
                         L.append(f"Set master (the approved still of this scene's room, shot {ms['id']}): `{rel(d, mf)}`")
         except Exception:
             pass
+        try:
+            import geography as geo
+            sref = geo.setup_reference(s, shots)
+            if sref:
+                sdir = p.get("_stills_v") or os.path.join(media, "stills")
+                rf = sref["keeper_still"] if os.path.isabs(str(sref["keeper_still"])) else os.path.join(sdir, sref["keeper_still"])
+                if os.path.exists(rf):
+                    L.append(f"Same camera setup ({s.get('camera_setup')}), approved still of {sref['id']}: `{rel(d, rf)}`. Camera position, "
+                             "distance between the people, room and furniture must match it; a different distance or layout is REDO with a reason starting `SETUP:`.")
+        except Exception:
+            pass
         same = scene_looks(d, p, shots, s)
         if same:
             L.append("Same scene, approved stills of the same people (hair, costume and makeup must match these):")

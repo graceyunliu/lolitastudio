@@ -103,6 +103,14 @@ def main():
     assert G.room_line(HOME, "nowhere") == ""
     assert G.master_shot(HOME, [shot("S02", "gallery", framing="CU"), shot("S03", "gallery", framing="WS 全景")]) == "S03"
     assert G.master_shot(dict(HOME, master="S02"), [shot("S02", "gallery", framing="CU"), shot("S03", "gallery", framing="WS")]) == "S02"
+    # one reference per camera setup: a return to a setup reuses the first approved still from it
+    a = {"id": "S07", "scene": 2, "camera_setup": "two", "keeper_still": "S07_start.png"}
+    b = {"id": "S08", "scene": 2, "camera_setup": "her_single", "keeper_still": "S08_start.png"}
+    c = {"id": "S11", "scene": 2, "camera_setup": "two"}
+    e = {"id": "S20", "scene": 3, "camera_setup": "two"}
+    assert G.setup_reference(c, [a, b, c, e])["id"] == "S07"
+    assert G.setup_reference(e, [a, b, c, e]) is None and G.setup_reference(a, [a, b, c, e]) is None
+    assert G.setup_reference({"id": "S01", "scene": 2}, [a]) is None
     print("geography: ok")
 
 
