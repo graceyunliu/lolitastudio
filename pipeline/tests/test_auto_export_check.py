@@ -47,6 +47,10 @@ try:
     check("a segment edit's title card black is info too", any(x[1] == "black" and x[0] == "INFO" and "title card" in x[3] for x in r6["rows"]))
     src = open(os.path.join(HERE, "..", "bin", "ui.py")).read() + open(os.path.join(HERE, "..", "bin", "autoedit.py")).read()
     check("both render paths hand the check the timeline spans", src.count("spans_from_timeline(timeline)") >= 2)
+    import autoedit
+    check("a dialogue project keeps the clips' sound unless turned off", autoedit.keep_sound_on({"project": {"modules": ["dialogue"]}}, {}) is True)
+    check("a saved choice wins over the dialogue default", autoedit.keep_sound_on({"project": {"modules": ["dialogue"]}}, {"keep_clip_sound": False}) is False)
+    check("a project with no dialogue module stays silent by default", autoedit.keep_sound_on({"project": {"modules": ["fight"]}}, {}) is False)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 print(f"\n{sum(R)}/{len(R)} passed"); sys.exit(0 if all(R) else 1)

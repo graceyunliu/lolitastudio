@@ -2,6 +2,18 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 21:20 (one Claude command builder)
+
+room.claude_command builds every Claude command line; seats, tasks and the stills check produce the same arguments as before, and the setup smoke call now gets the connector-off and deny switches it was missing. Reason: the smoke call likely loaded hundreds of connector tools for a one-word reply. Four new tests in tests/test_claude_command.py. To measure the real saving, run the setup check once (it makes one small paid call) and compare its tokens in the usage log with the 10K target.
+
+## 2026-12-07 21:12 (cut keeps clip sound for dialogue projects)
+
+Dialogue projects keep the clips' own sound by default. Reason: the first full film of 罗真与杨也 was silent because the box was off and nothing said so. A saved choice still wins.
+
+## 2026-12-07 21:01 (usage log says what each call was for)
+
+The usage log now records purpose, project, capability and group, plus turns and files opened per call, and tests write to a temp log instead of the real one. The project header shows a Claude window chip. Reason: waste could not be measured while test rows were mixed in and calls were unlabelled. Seven new tests in tests/test_usage_log.py. Calls made outside room.py (stills checks, images, video, audience) are not logged yet.
+
 ## 2026-12-07 20:43 (export check finds shots in auto-edited films)
 
 The auto-edit hands the export check its timeline spans, so findings name the shot and title-card black is info. Reason: the 20:37 fix did not apply to segment edits (no ops), so the S04 card still failed on 罗真与杨也.

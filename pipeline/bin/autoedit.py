@@ -79,13 +79,22 @@ def _direction_settings(edir):
         return yaml.safe_load(file) or {}
 
 
+def keep_sound_on(p, saved):
+    """Keep the clips' own sound unless Grace turned it off: a project with the dialogue module defaults to on, since
+    stripping the clips' sound removes every spoken line (Dec 7: the first film of 罗真与杨也 came out silent)."""
+    if "keep_clip_sound" in (saved or {}):
+        return bool(saved["keep_clip_sound"])
+    mods = (p.get("project") or {}).get("modules") or []
+    return "dialogue" in mods
+
+
 def settings(pid):
     """Direction and style for this project's edit. Stored in edit/direction.yaml once Grace sets them; until then the
     direction is read from her note in structure/edit-plan.md and the style is guessed from the project's style folder."""
     d, p, shots, media, edir = _ctx(pid)
     s = _direction_settings(edir)
     out = {"direction": s.get("direction"), "direction_from": "you" if s.get("direction") else None,
-           "deck_style": s.get("deck_style"), "style_from": "you" if s.get("deck_style") else None, "keep_clip_sound": bool(s.get("keep_clip_sound"))}
+           "deck_style": s.get("deck_style"), "style_from": "you" if s.get("deck_style") else None, "keep_clip_sound": keep_sound_on(p, s)}
     if not out["direction"]:
         ep = os.path.join(d, "structure", "edit-plan.md")
         if os.path.exists(ep):
@@ -418,7 +427,7 @@ def _approved_edit(p, edir, plan):
     edit["size"] = frame_size(p)
     edit["source"] = {**(edit.get("source") or {}), "kind": "plan"}
     edit["provenance"] = {"edit_plan": os.path.relpath(os.path.join(edir, "plan.md"), p.get("_dir") or os.path.dirname(edir))}
-    if _direction_settings(edir).get("keep_clip_sound"):
+    if keep_sound_on(p, _direction_settings(edir)):
         edit["keep_sound"] = True
     else:
         edit.pop("keep_sound", None)
