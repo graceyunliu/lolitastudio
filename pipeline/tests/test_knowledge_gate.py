@@ -127,6 +127,17 @@ def test_group_source_and_gate_metadata_survive_resolution():
     assert got["input_mode"] == "reference_images" and got["references_approved"] is False
 
 
+def test_beat_sends_the_last_shots_approved_end_still():
+    d = tempfile.mkdtemp(prefix="beat-end-")
+    write(os.path.join(d, "prompts.yaml"), "video_suffix: ''\n")
+    p = {"project": {"video_model": "seedance_dreamina"}, "_version": None}
+    shots = [{"id": "S09", "time": [0, 4], "subject_action": "look", "keeper_still": "S09_start.png", "end_frame_file": "S09_end.png"}]
+    g = {"id": "G7", "shots": ["S09"]}
+    assert lgc.group_info(d, p, shots, g, [g])["end"] == "S09_end.png"   # approved with Use as end, beat names no end shot
+    shots[0]["end_frame_file"] = None
+    assert not lgc.group_info(d, p, shots, g, [g])["end"]
+
+
 if __name__ == "__main__":
     test_edit_gate()
     test_mentions_outside_sources_do_not_count()
@@ -134,4 +145,5 @@ if __name__ == "__main__":
     test_chat_prompt_gate()
     test_markdown_prompt_bridge()
     test_group_source_and_gate_metadata_survive_resolution()
+    test_beat_sends_the_last_shots_approved_end_still()
     print("PASS knowledge gate")

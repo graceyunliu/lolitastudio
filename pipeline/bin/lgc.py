@@ -1735,6 +1735,8 @@ def group_info(d, p, shots, g, groups=None):
             start, start_src = lf, f"last frame of {prev['id']}'s kept take" + ("" if lf else " (keep a take of " + prev["id"] + " first)")
     endshot = by.get(g.get("end_frame") or "", {})
     end = (endshot.get("end_frame_file") if endshot else None) or g.get("end_still")
+    if not end and gs:   # Dec 7, 罗真与杨也 G07: "Use as end" on the beat's last shot was ignored unless the beat also named an end shot
+        end = gs[-1].get("end_frame_file") or None
     # presence: everyone placed in any shot of the beat must be visible in the start frame
     present = set((anchor.get("blocking") or {}).keys())
     # Dec 7, 罗真与杨也 G01: someone who walks into a later shot of the beat is not "missing" from the start frame when

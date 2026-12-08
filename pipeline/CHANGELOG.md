@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-07 19:50 (beat end still)
+
+A beat sends its last shot's approved end still with the take (first and last frame mode) even when the beat names no end shot. Reason: on 罗真与杨也 G07 the approved end still was silently dropped, so the take could not do the focus pull to the key ring.
+
 ## 2026-12-07 19:25 AGE-389 (weekly review in Studio)
 
 Studio automatically refreshes knowledge health every seven days and shows a compact Story-page summary. Full unused-file evidence and lifecycle suggestions stay behind a review button; refresh remains read-only.
