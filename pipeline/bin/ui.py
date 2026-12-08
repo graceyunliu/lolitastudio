@@ -1233,8 +1233,12 @@ def edited_cuts(d, p):
 
 
 def _kept_clips(st):
-    """Each shot's kept clip (absolute paths), whatever the Cut list shows."""
-    return [s["keeper_clip"] for s in st.get("shots") or [] if s.get("keeper_clip")]
+    """Every kept clip the Cut list shows (a beat's kept take covers its shots), plus each shot's own kept clip (absolute paths)."""
+    out = []
+    for f in [i.get("file") for i in ((st.get("cut") or {}).get("items") or []) if not i.get("fixed")] + [s.get("keeper_clip") for s in st.get("shots") or []]:
+        if f and f not in out:
+            out.append(f)
+    return out
 
 
 def edit_state(pid):

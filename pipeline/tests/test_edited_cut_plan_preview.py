@@ -23,4 +23,9 @@ try:
     check("no preview job: nothing added", not any(x["key"] == "plan" for x in ui.edited_cuts(d, p)))
 finally:
     autoedit.preview_state = real
+# 2026-12-07 (Grace's end-to-end run): the plan drafter ignored every kept beat take, so a film of 13 kept beats drafted as one 3 s card.
+st = {"cut": {"items": [{"id": "G01", "file": "/c/G01_v2.mp4", "kind": "beat"}, {"id": "G09", "file": "/c/G09_v3.mp4", "kind": "beat", "fixed": True},
+                        {"id": "S04", "file": "/c/S04.mp4", "kind": "clip"}]},
+      "shots": [{"id": "S04", "keeper_clip": "/c/S04.mp4"}, {"id": "S05"}, {"id": "S06", "keeper_clip": "/c/S06.mp4"}]}
+check("the plan drafter takes kept beat takes as well as shot clips", ui._kept_clips(st) == ["/c/G01_v2.mp4", "/c/S04.mp4", "/c/S06.mp4"])
 print(f"\n{sum(R)}/{len(R)} passed"); sys.exit(0 if all(R) else 1)
