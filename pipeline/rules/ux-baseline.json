@@ -12,12 +12,10 @@
   "fails": []
  },
  "story": {
-  "pass": false,
-  "words_above_fold": 151,
+  "pass": true,
+  "words_above_fold": 102,
   "primary": 1,
-  "fails": [
-   "151 words on the first screen (max 150)"
-  ]
+  "fails": []
  },
  "refs": {
   "pass": true,
@@ -50,11 +48,9 @@
   "fails": []
  },
  "jobs": {
-  "pass": false,
-  "words_above_fold": 325,
+  "pass": true,
+  "words_above_fold": 111,
   "primary": 0,
-  "fails": [
-   "325 words on the first screen (max 150)"
-  ]
+  "fails": []
  }
 }

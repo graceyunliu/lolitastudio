@@ -628,7 +628,7 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
           <div class="rpend" id="rpend"></div>
           <div class="rrow">
             <label class="btn" title="Attach images or files (or drop them here, or paste a screenshot)">📎<input type="file" id="rfile" multiple hidden></label>
-            <textarea id="rtext" rows="2" placeholder="Message the room. Enter sends, Shift+Enter makes a new line."></textarea>
+            <textarea id="rtext" rows="2" placeholder="Message the room"></textarea>
             <button class="btn primary" id="rsend">Send</button>
             <button class="btn" id="rstop" hidden title="Stop this turn: whoever is thinking and anyone still waiting are cancelled">Stop</button>
           </div>
@@ -734,7 +734,7 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
       <summary>Character bibles</summary><div id="character-bible-cards"></div>
     </details>
     <section class="panel" id="project-audience-test" hidden style="margin-bottom:14px"></section>
-    <div class="panel md" id="screport" hidden></div>
+    <details class="panel" id="screport" hidden></details>
   </section>
   <section id="tab-scenes" hidden>
     <div id="scenebar"></div>
@@ -753,8 +753,8 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
   <section id="tab-jobs" hidden>
     <div class="panel">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><h3 style="flex:1;margin:0">Jobs</h3>
-        <button class="btn small" id="jcheck">Check for finished clips now</button></div>
-      <p class="hint">Frames take about a minute. Clips take a few minutes and download by themselves; the app checks every 20 seconds while any are generating.</p>
+        <button class="btn small" id="jcheck">Check now</button></div>
+      <p class="hint">Active first. Finished work stays in History.</p>
       <div id="jothers" class="meta" hidden style="margin:4px 0 8px"></div>
       <div id="jlist"></div>
     </div>
@@ -1361,7 +1361,7 @@ function renderDev(){
       <p class="hint">From your script, ${esc(S.script.name)}. To change the story, replace the script on the Brief step.</p>
       <a class="btn" href="${F(S.script.path)}" target="_blank" rel="noopener" style="text-decoration:none">Open script</a>`;
   } else {
-  const ideaBox=x.id==="brief"&&!S.script?`<label class="meta" for="ideatxt" style="display:block;margin:4px 0 6px">What's the idea? A moment, a source, a song, a feeling: whatever you have.</label>
+  const ideaBox=x.id==="brief"&&!S.script?`<label class="meta" for="ideatxt" style="display:block;margin:4px 0 6px">Describe the idea, source, song, or feeling.</label>
     <textarea id="ideatxt" rows="4" style="width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card,transparent);color:inherit;margin-bottom:10px" placeholder="e.g. She cuts her palm, a drop of blood hits the puddle and the jazz stops.">${esc(S.idea||"")}</textarea>`:"";
   const needIdea=x.id==="brief"&&!S.script&&!(S.idea||"").trim();
   $("#devpanel").classList.toggle("idea-box",native);
@@ -1503,7 +1503,7 @@ function renderStory(){
   renderCharacterBibles();
   renderProjectAudienceTest();
   $("#screport").hidden=!S.story_check;
-  $("#screport").innerHTML=S.story_check?`<h3>Story check <span class="meta">${esc(S.story_check_date||"")}</span></h3>`+md(S.story_check):"";
+  $("#screport").innerHTML=S.story_check?`<summary><b>Story check</b> <span class="meta">${esc(S.story_check_date||"")} · open full review</span></summary><div class="md" style="margin-top:12px">${md(S.story_check)}</div>`:"";
 }
 // The shot drawer lives only on the tabs that open it (Shots; Beats opens it by switching to Shots). Any other tab closes
 // it, and coming back does not reopen it until a card is clicked (Grace, Nov 28 01:12: it covered the Room's side panel).
@@ -3255,7 +3255,7 @@ function renderEdited(){
   if(!E.length){v.removeAttribute("src");v.hidden=true;em.hidden=false;$("#edlabel").textContent="";$("#edpick").innerHTML="";$("#edstrip").innerHTML="";
     $("#edworkspace").hidden=true;if(cutwrap)cutwrap.classList.add("cut-empty");
     const ready=AE?.plan?.status==="approved";
-    em.innerHTML=`<div class="compact-empty"><h3>${ready?"Build the approved cut":"Build your first cut"}</h3><p class="meta">${ready?"The edit plan is approved. Studio is ready to assemble the selected clips.":"Studio needs an approved edit plan before it can assemble the film."}</p><div class="setup-flow"><div><b>1 · Edit plan</b><br>${ready?"Approved":"Choose rhythm and order"}</div><div><b>2 · Review</b><br>${ready?"Complete":"Approve the plan"}</div><div><b>3 · Build</b><br>Render the cut</div></div><button class="btn primary" id="edbuild">${ready?"Build approved cut":"Create edit plan"}</button></div>`;
+    em.innerHTML=`<div class="compact-empty"><h3>${ready?"Build the approved cut":"Create the edit plan"}</h3><p class="meta">${ready?"The edit plan is approved. Studio is ready to assemble the selected clips.":"Choose the rhythm and order, then approve the plan before Studio builds the film."}</p><div class="setup-flow"><div><b>1 · Edit plan</b><br>${ready?"Approved":"Choose rhythm and order"}</div><div><b>2 · Review</b><br>${ready?"Complete":"Approve the plan"}</div><div><b>3 · Build</b><br>Render the cut</div></div><button class="btn primary" id="edbuild" data-idle="${ready?"Build approved cut":"Create edit plan"}">${ready?"Build approved cut":"Create edit plan"}</button></div>`;
     $("#edbuild").onclick=async()=>{
       if(!ready){
         const c=$("#aecard");
@@ -3455,7 +3455,7 @@ var RB={id:null,t0:0};     // the render task running for this project, from /ap
 function showBuildMsg(m){const e=$("#edmsg");if(!e)return;e.textContent=m||"";e.hidden=!m}
 function paintBuild(){
   const on=!!RB&&RB.id!==null, n=on?Math.max(0,Math.round((Date.now()-RB.t0)/1000)):0;
-  [["#edbuild","Build the cut"],["#cutrender","Save as one mp4"]].forEach(([q,lab])=>{const b=$(q);if(!b)return;b.disabled=on;b.textContent=on?`Building the cut… ${n}s`:lab});
+  [["#edbuild","Build the cut"],["#cutrender","Save as one mp4"]].forEach(([q,lab])=>{const b=$(q);if(!b)return;b.disabled=on;b.textContent=on?`Building the cut… ${n}s`:(b.dataset.idle||lab)});
   const l=$("#edlabel"); if(l){ if(on&&!$("#edv").src){l.textContent="building, the film appears here when it is done";l.dataset.b="1"} else if(!on&&l.dataset.b){l.textContent="";delete l.dataset.b} }
 }
 setInterval(paintBuild,1000);
@@ -3516,11 +3516,17 @@ async function pollJobs(){
   b.title=O.length?O.map(oTxt).join("; "):"";   // AGE-405: short chip, the project names in the tooltip
   const jo=$("#jothers"); jo.hidden=!O.length; jo.textContent=O.length?"Other projects: "+O.map(oTxt).join("; ")+". Open the project from Projects to check them or mark them as failed.":"";
   const capRows=(J.capability_tasks||[]).map(t=>({shot:ownerName(t.owner||t.scope?.group||""),task:t.id,what:CAPLABEL[t.capability]||(t.capability||"Studio task").replaceAll("_"," "),cost:"free (your plan)",state:t.status,when:fmtT(t.updated_at),msg:t.status==="failed"?(t.detail||""):""}));
+  const modelName=m=>(MLBL[m]||String(m||"").replaceAll("_"," ").replace(/\b\w/g,x=>x.toUpperCase())).split(" (")[0];
   const operationRows=[...J.tasks.map(t=>({shot:t.shot,what:t.what,cost:t.kind==="stillscheck"?(t.spent?`free check + $${(+t.spent).toFixed(2)} auto-fix (Atlas)`:"free (your plan)"):t.est?`$${t.est.toFixed(2)}`:"",state:t.state,when:fmtT(t.started),msg:t.state==="failed"||t.kind==="stillscheck"?t.msg:""})),
-              ...J.jobs.map(j=>({shot:j.shot,pid:j.pid,canvas:j.canvas,provider:j.provider,what:j.type==="still"?`still · ${j.model} on ${j.provider}${j.file?" → "+j.file:""}`:`clip · ${j.model} on ${j.provider} · ${j.duration}s${j.type==="test"?" · test":""}${j.file?" → "+j.file:""}`,cost:j.cost_usd!=null?`$${(+j.cost_usd).toFixed(3)}`:j.est_cost!=null?`$${(+j.est_cost).toFixed(2)}`:"",state:j.state,when:fmtT(j.finished||j.submitted||j.submit_started),msg:j.error||(j.state==="submitted"&&j.poll_error?"couldn't check: "+j.poll_error:"")}))];
-  const rowHtml=r=>`<div class="jrow"><b>${esc(r.shot)}</b><span>${esc(r.what)}${r.msg?`<br><span class="meta" style="color:var(--accent)">${esc(r.msg.slice(-240))}</span>`:""}${r.state==="needs_approval"?`<br><button class="btn small primary" data-capapply="${esc(r.task)}">Review</button>`:""}${["stuck","submission_unknown"].includes(r.state)?stuckActs(r):""}</span><span class="st st-${esc(r.state)}">${esc({prepared:"queued",needs_approval:"ready to review",approved:"approved",revision_required:"changes requested",submitted:"generating",running:"working",downloaded:"downloaded",done:"done",failed:"failed",stuck:"stuck",submitting:"sending",submission_unknown:"check provider"}[r.state]||r.state.replaceAll("_"," "))}</span><span>${esc(r.cost)}</span><span class="meta">${esc(r.when)}</span></div>`;
+              ...J.jobs.map(j=>({shot:j.shot,pid:j.pid,canvas:j.canvas,provider:j.provider,what:j.type==="still"?`${modelName(j.model)} still${j.file?" · ready":""}`:`${j.duration||""}s ${modelName(j.model)} clip${j.type==="test"?" · test":""}${j.file?" · ready":""}`,cost:j.cost_usd!=null?`$${(+j.cost_usd).toFixed(3)}`:j.est_cost!=null?`$${(+j.est_cost).toFixed(2)}`:"",state:j.state,when:fmtT(j.finished||j.submitted||j.submit_started),msg:j.error||(j.state==="submitted"&&j.poll_error?"couldn't check: "+j.poll_error:""),recovery:j.type==="still"?"shots":"beats"}))];
+  const shortFailure=s=>{const x=plainMsg(String(s||"").replace(/^.*?Before:\s*/s,""));if(/No result after \d+ min.*limit.*45 min/i.test(x))return "Timed out after 45 minutes.";return x.split(/(?<=[.!?。！？])\s/)[0].slice(0,100)};
+  const rowHtml=r=>`<div class="jrow"><b>${esc(r.shot)}</b><span>${esc(r.what)}${r.msg?`<div class="meta" style="color:var(--accent)">${esc(shortFailure(r.msg))}</div><details><summary class="meta">Full details</summary><div class="meta">${esc(r.msg.slice(-240))}</div></details>`:""}${r.state==="failed"&&r.recovery?`<button class="btn small" data-jobfix="${esc(r.recovery)}" data-shot="${esc(r.shot)}">Fix input</button>`:""}${r.state==="needs_approval"?`<br><button class="btn small primary" data-capapply="${esc(r.task)}">Review</button>`:""}${["stuck","submission_unknown"].includes(r.state)?stuckActs(r):""}</span><span class="st st-${esc(r.state)}">${esc({prepared:"queued",needs_approval:"ready to review",approved:"approved",revision_required:"changes requested",submitted:"generating",running:"working",downloaded:"downloaded",done:"done",failed:"failed",stuck:"stuck",submitting:"sending",submission_unknown:"check provider"}[r.state]||r.state.replaceAll("_"," "))}</span><span>${esc(r.cost)}</span><span class="meta">${esc(r.when)}</span></div>`;
   const head=first=>`<div class="job-head"><span>${first}</span><span>Work</span><span>Status</span><span>Cost</span><span>Updated</span></div>`;
-  $("#jlist").innerHTML=(capRows.length||operationRows.length)?`${capRows.length?`<section class="jobs-section"><h4>Studio work</h4><p class="meta">Creative assignments waiting on a specialist or your decision.</p>${head("Owner")}${capRows.map(rowHtml).join("")}</section>`:""}${operationRows.length?`<section class="jobs-section"><h4>Generation and processing</h4><p class="meta">Provider work, downloads, checks, and renders.</p>${head("Group")}${operationRows.map(rowHtml).join("")}</section>`:""}`:`<p class="empty">Nothing is running or waiting for review.</p>`;
+  const live=s=>["prepared","needs_approval","revision_required","submitted","running","failed","stuck","submitting","submission_unknown"].includes(s);
+  const capLive=capRows.filter(r=>live(r.state)), opLive=operationRows.filter(r=>live(r.state));
+  const history=[...capRows.filter(r=>!live(r.state)),...operationRows.filter(r=>!live(r.state))];
+  $("#jlist").innerHTML=(capRows.length||operationRows.length)?`${capLive.length?`<section class="jobs-section"><h4>Studio work</h4>${head("Owner")}${capLive.map(rowHtml).join("")}</section>`:""}${opLive.length?`<section class="jobs-section"><h4>Generation and processing</h4>${head("Group")}${opLive.map(rowHtml).join("")}</section>`:""}${history.length?`<details class="jobs-section"><summary>${history.length} finished · History</summary>${head("Group")}${history.map(rowHtml).join("")}</details>`:""}`:`<p class="empty">Nothing is running or waiting for review.</p>`;
+  $$("#jlist [data-jobfix]").forEach(b=>b.onclick=()=>{const target=b.dataset.jobfix,shot=b.dataset.shot;tab(target);if(target==="shots"&&shot)renderDrawer(shot);else if(shot)document.getElementById("beat-"+shot)?.scrollIntoView({behavior:"smooth"})});
   watchBuild(J);
   clearTimeout(pollJobs._t); pollJobs._t=setTimeout(pollJobs,document.visibilityState==="hidden"?60000:RB.id!==null?2000:J.running?5000:20000);
   if(pollJobs._n!==undefined&&pollJobs._n!==J.stuck) load(); pollJobs._n=J.stuck;
@@ -3882,7 +3888,7 @@ function renderRoom(changed){
       h+=rBubble(m);
     }
     flush();
-    log.innerHTML=h||`<p class="empty">Nothing here yet. Ask the team anything about this project: the five leads and the chair are listening, and topic words call in the right specialist.</p>`;
+    log.innerHTML=h||`<p class="empty">Start a project conversation.</p>`;
     $$("#rlog .rpass").forEach(el=>el.onclick=()=>{const t=el.textContent;el.textContent=el.dataset.detail;el.dataset.detail=t});
     $$("#rlog [data-rmenu]").forEach(b=>b.onclick=e=>{e.stopPropagation();roomMenu(b,b.dataset.rmenu)});
     if(atBottom||RM.first) log.scrollTop=log.scrollHeight;
@@ -3908,15 +3914,15 @@ function renderRoomSide(){
   const st=RM.setup, u=RM.usage||{};
   const groups={chair:"Chair's office",creative:"Creative",production:"Production",growth:"Growth",business:"Business",rnd:"R&D",board:"Board"};
   const onCallOpen=$("#r-on-call")?.open;
-  $("#rside").innerHTML=`<div class="panel"><h4>Claude</h4><div style="font-size:13px">${!st?`Not checked yet. Studio checks when you send the first message.`
+  $("#rside").innerHTML=`<details class="panel"><summary><b>Team</b> · ${lis.length} listening</summary>
+    <div style="margin-top:12px"><h4>Claude</h4><div style="font-size:13px">${!st?`Checked when you send the first message.`
       :st.ok?`<span class="badge">✓</span> ${esc(st.msg)}`:rtxt(st.msg||"Not ready")}</div>
       ${st&&st.warnings&&st.warnings.length?`<div class="meta" style="margin-top:4px">${st.warnings.map(w=>esc(w)).join("<br>")}</div>`:""}
       <button class="btn small ghost" id="rcheck" style="margin-top:6px;padding-left:0" title="Runs the setup check now (one small call on your plan)">Check now</button></div>
-    <div class="panel"><h4>In the room</h4>${lis.map(id=>who(rSeat(id),RM.calledIn?.includes(id)?"remove":null)).join("")||`<span class="meta">Loading…</span>`}</div>
-    <div class="panel"><h4>On call</h4><details id="r-on-call" ${onCallOpen?"open":""}><summary>${on.length} more teammates</summary>${Object.keys(groups).map(g=>{const L=on.filter(x=>x.lead===g);return L.length?`<div class="meta" style="margin-top:6px">${groups[g]}</div>${L.map(x=>who(x,"add")).join("")}`:""}).join("")}</details>
-      <p class="meta" style="margin:6px 0 0">Add someone to keep them listening here, or name them in one message.</p></div>
-    <div class="panel"><h4>Usage today</h4><div style="font-size:13px">${esc(RM.usage_line||"")}</div>
-      ${u.cap?`<div class="bar"><b style="width:${Math.min(100,u.pct||0)}%;${(u.pct||0)>=80?"background:var(--warn)":""}"></b></div>${(u.pct||0)>=80?`<div class="meta" style="color:var(--warn)">Close to the daily cap.</div>`:""}`:`<div class="meta">No daily cap. This allowance is shared with your Claude chats.</div>`}</div>`;
+    <div style="margin-top:12px"><h4>In the room</h4>${lis.map(id=>who(rSeat(id),RM.calledIn?.includes(id)?"remove":null)).join("")||`<span class="meta">Loading…</span>`}</div>
+    <details id="r-on-call" ${onCallOpen?"open":""} style="margin-top:12px"><summary><b>On call</b> · ${on.length} teammates</summary>${Object.keys(groups).map(g=>{const L=on.filter(x=>x.lead===g);return L.length?`<div class="meta" style="margin-top:6px">${groups[g]}</div>${L.map(x=>who(x,"add")).join("")}`:""}).join("")}</details>
+    <div style="margin-top:12px"><h4>Usage today</h4><div style="font-size:13px">${esc(RM.usage_line||"")}</div>
+      ${u.cap?`<div class="bar"><b style="width:${Math.min(100,u.pct||0)}%;${(u.pct||0)>=80?"background:var(--warn)":""}"></b></div>${(u.pct||0)>=80?`<div class="meta" style="color:var(--warn)">Close to the daily cap.</div>`:""}`:`<div class="meta">Shared with your Claude chats.</div>`}</div></details>`;
   $("#rcheck").onclick=roomCheck;
 }
 $("#rside").addEventListener("click",async event=>{

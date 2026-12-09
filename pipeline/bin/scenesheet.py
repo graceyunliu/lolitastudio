@@ -1023,7 +1023,7 @@ def build_scene(p, scene, shots, all_scenes, aspect, today=None):
         dec.append("<li><strong>Feelings.</strong> Still open. The last column of the shot table is empty on purpose, for you to fill in (Studio's feeling line on each shot).</li>")
     dec.append("<li><strong>Geography.</strong> %s</li>" % ("Ground and walls drawn from <code>shapes</code>." if shapes else
                                                          "Only marks, %d props and the cameras are in the data; no walls or ground are drawn rather than guessed." % n_props))
-    decide_html = '<section class="card decide" aria-labelledby="decide-h"><h2 id="decide-h">Decisions</h2><ol>%s</ol></section>' % "".join(dec)
+    decide_html = '<details class="card decide"><summary><strong>Planning decisions</strong> · %d items</summary><ol>%s</ol></details>' % (len(dec), "".join(dec))
 
     # ---------------------------------------------------------------- prompt blocks
     pb = []
@@ -1073,18 +1073,16 @@ def build_scene(p, scene, shots, all_scenes, aspect, today=None):
     span = ("shots %s to %s" % (ids[0], ids[-1])) if len(ids) > 1 else ("shot %s" % ids[0] if ids else "no shots yet")
     eyebrow = "%s · scene sheet · %s · %s · %s" % (pr.get("title") or pr.get("id") or "", sid, span, aspect)
     lede = (str(scene.get("summary")).strip() + " ") if scene.get("summary") else ""
-    lede += ("%d shots in one place, %d camera spots, %d people or groups. Drawn from scenes.yaml and shots.yaml by "
-             "<code>lgc.py scenesheet</code> on %s. Who is in frame and their left-to-right order come from the camera projection in "
-             "blocking.py, not typed by hand: change the blocking, then run it again.") % (len(sh), len(used), len(track), E(today))
+    lede += "%d shots · %d camera spots · %d people or groups." % (len(sh), len(used), len(track))
     body = ['<div class="wrap">',
             '<header><div class="eyebrow">%s</div><h1>%s</h1><p class="lede">%s</p></header>' % (E(eyebrow), E(title), lede),
-            decide_html,
             '<section aria-labelledby="sk-h"><h2 id="sk-h">1. Top-down sketch</h2>'
             '<div class="stepper row" role="group" aria-label="Step through the shots"><button type="button" id="shprev" aria-label="Previous shot">&#8592; Previous</button>'
             '<span id="shnow" class="shnow" role="status" aria-live="polite"></span><button type="button" id="shnext" aria-label="Next shot">Next &#8594;</button>'
             '<button type="button" id="shall" class="ghostbtn" aria-pressed="false">Show all cameras</button>'
             '<span class="note">Arrow keys step through the shots.</span></div>'
             '<div class="sketchwrap"><div class="card sketch">%s</div>%s</div></section>' % (svg_html, legend_html),
+            decide_html,
             '<section aria-labelledby="st-h"><h2 id="st-h">2. Shot table</h2><p class="note">Click a row to show that shot on the sketch. '
             '<span id="camstatus" role="status" aria-live="polite"></span></p>%s</section>' % table_html,
             prompts_html, cont_html, "</div>"]

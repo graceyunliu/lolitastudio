@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-08 21:28: every Studio tab passes the UX budget
+
+- Jobs shows failed and active work first with human labels, a concise reason and Fix input; Room folds team setup and usage; Story folds the full check; Scenes leads with the map; Cut asks for the edit plan before Build.
+- Browser evidence: 9 of 9 tabs under 150 first-screen words, no more than one primary action, zero ratchet regressions.
+
 ## 2026-12-08 Take review no longer fails on the video file
 - capability_tasks.execution_receipt: .mp4 and .mov are not required reads (frame sheets are).
 - Beats take card: failed review shows the reason and what to press; newer takes are tagged "new, waiting for your decision".
