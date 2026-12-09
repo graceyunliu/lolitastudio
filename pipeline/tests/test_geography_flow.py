@@ -4,6 +4,7 @@ the order, the repair rounds and the blockers that stay are what is proved."""
 import os
 import sys
 import tempfile
+from unittest.mock import patch
 
 import yaml
 
@@ -25,7 +26,7 @@ PLANS = [{"id": 1, "rooms": [{"id": "gallery", "name": "gallery", "look": "white
                              {"id": "hall", "name": "hall", "look": "arched hall, skylight"}],
           "doors": [{"a": "gallery", "b": "hall", "via": "archway"}]}]
 BASE = {"time": [0, 4], "beat": "B1", "tier": "B", "composition": "centre", "subject_action": "x", "set": "gallery",
-        "scene": 1, "transition_out": "hard_cut", "emotion": {}}
+        "scene": 1, "camera_setup": "wide", "transition_out": "hard_cut", "emotion": {}}
 
 
 def s(i, room_id, conn=None, **kw):
@@ -43,7 +44,8 @@ GROUPS = [{"id": "G1", "title": "x", "shots": ["S01", "S02"], "anchor": "S01"}]
 def main():
     root = tempfile.mkdtemp(prefix="studio-geoflow-")
     write(os.path.join(root, "project.yaml"), {"project": {"title": "Fixture", "aspect_ratio": "16:9", "modules": ["dialogue"]}})
-    write(os.path.join(root, "scenes.yaml"), {"scenes": [{"id": 1, "name": "gallery", "geometry": ["entrance"]}]})
+    write(os.path.join(root, "scenes.yaml"), {"scenes": [{"id": 1, "name": "gallery", "geometry": ["entrance"],
+          "cameras": {"wide": {"at": [0, 0], "facing": 0, "height": 1.6, "lens": 35}}}]})
     write(os.path.join(root, "shots.yaml"), {"shots": []})
     for sub in ("source", "structure", "bibles"):
         write(os.path.join(root, sub, "x.yaml"), {"x": 1})
@@ -72,17 +74,16 @@ def main():
             return {"status": "ok", "artifact": {"verdict": "pass", "findings": []}, "meta": {}}
         raise AssertionError(seat["id"])
 
-    real_call, real_verify = room.call_seat, runner._verify_execution
-    room.call_seat, runner._verify_execution = fake, lambda *a, **k: None
-    try:
+    # Fake seats do not read files. Receipt enforcement is covered by its own tests.
+    with patch.object(room, "call_seat", side_effect=fake), patch.object(runner, "_verify_execution", return_value=None), \
+         patch.object(tasks, "execution_receipt"):
         task = runner.run_preproduction(root, "plan_shots")
-    finally:
-        room.call_seat, runner._verify_execution = real_call, real_verify
     order = [c[0] for c in calls]
     assert order[0] == "production_designer", order                         # the set before the shots
-    assert order.index("cinematographer") < order.index("script_supervisor"), order
-    assert order.count("cinematographer") >= 2, order                       # the jump was sent back by Studio's lints
+    assert task.get("status") == "needs_approval", (order, task.get("detail"))
     art = runner._artifact(root, tasks.load_task(root, task["id"]))
+    assert "script_supervisor" in order and order.index("cinematographer") < order.index("script_supervisor"), (order, art.get("studio_check"))
+    assert order.count("cinematographer") >= 2, order                       # the jump was sent back by Studio's lints
     assert art["floor_plans"] == PLANS, art.get("floor_plans")
     assert [x.get("connection") for x in art["shots"]][1] == "follow", art["shots"]
     assert not art.get("studio_check"), art.get("studio_check")             # the supervisor's blocker was fixed in its round

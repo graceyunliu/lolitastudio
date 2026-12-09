@@ -739,6 +739,7 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
   </section>
   <section id="tab-scenes" hidden>
     <div id="scenebar"></div>
+    <div id="scene-rooms"></div>
     <div id="scenemaster"></div>
     <div id="scenesheet" style="flex:1 1 auto;min-height:420px"></div>
   </section>
@@ -1134,9 +1135,12 @@ async function renderDrawer(id,keepScroll){
   const rejStills=s.stills.filter(f=>f!==s.keeper_still&&f!==s.end_frame_file&&rejS.has(f));
   const needEnd=endNeeded(s), chainId=chainOf(s,S), step=drawerStep(s,S,inBeat?inBeat.id:null);
   // any still can be the start or the end, whatever its name (B4, Grace 02:07); the one its name fits comes first
+  const frameButton=(f,kind,style)=>{const verdict=s.image_checks?.[f];
+    const label=verdict==="KEEP"?`Use as ${kind}`:verdict?`Check failed · ${kind}`:`Check needed · ${kind}`;
+    return `<button class="btn small ${style}" data-a="${kind}" data-f="${esc(f)}">${label}</button>`};
   const useBtns=(f,cls)=>{const k=stillKind(f);
-    const bS=chainId===null?`<button class="btn small ${k!=="end"?cls||"":"ghost"}" data-a="start" data-f="${esc(f)}">Use as start</button>`:"";
-    const bE=(k==="end"&&needEnd)||(s.keeper_still&&f!==s.keeper_still)?`<button class="btn small ${k==="end"?cls||"":"ghost"}" data-a="end" data-f="${esc(f)}">Use as end</button>`:"";
+    const bS=chainId===null?frameButton(f,"start",k!=="end"?cls||"":"ghost"):"";
+    const bE=(k==="end"&&needEnd)||(s.keeper_still&&f!==s.keeper_still)?frameButton(f,"end",k==="end"?cls||"":"ghost"):"";
     return k==="end"?bE+bS:bS+bE};
   const stills=others.map(f=>{const isS=f===s.keeper_still,isE=f===s.end_frame_file;
     return `<div class="cand ${isS||isE?"kept":""}"><img src="${T(f,640)}" data-z="${F(f)}">
@@ -1184,7 +1188,7 @@ async function renderDrawer(id,keepScroll){
     if(s.keeper_still) inuse=`<div class="inuse" id="dinuse">${fig(s.keeper_still,`${esc(base(s.keeper_still))} <button class="btn small ghost" data-a="unset" data-field="keeper_still">undo</button>`,"START")}`
       +(s.end_frame_file?`<span class="farrow">→</span>`+fig(s.end_frame_file,`${esc(base(s.end_frame_file))} <button class="btn small ghost" data-a="unset" data-field="end_frame_file">undo</button>${refMode?` <span title="Dreamina gets the start frame and the masters; the end frame is not sent">not sent (reference mode)</span>`:""}`,"END")
         :startOnly?`<span class="farrow">→</span><div class="slot so" id="dsonly"><span>No end frame. The clip starts here and runs free.</span><button class="btn small ghost" data-a="start_only" data-on="0">Add an end frame</button></div>`
-        :step.key==="pickend"?others.filter(f=>stillKind(f)!=="start").slice(0,2).map(f=>fig(f,`<button class="btn small primary" data-a="end" data-f="${esc(f)}">Use as end</button><button class="btn small ghost" data-a="reject" data-f="${esc(f)}">Reject</button>`)).join(""):"")
+        :step.key==="pickend"?others.filter(f=>stillKind(f)!=="start").slice(0,2).map(f=>fig(f,`${frameButton(f,"end","primary")}<button class="btn small ghost" data-a="reject" data-f="${esc(f)}">Reject</button>`)).join(""):"")
       +`<!--CLIP--></div>`;
     else if(chainId!==null) inuse=`<div class="inuse${s.chain_last?" choose":""}" id="dinuse">${s.chain_last?fig(s.chain_last,`Last frame of ${esc(chainId)}'s kept clip <button class="btn small primary" data-a="start" data-f="${esc(s.chain_last)}">Use as start</button>`)
       :`<div class="slot">starts from the last frame of ${esc(chainId||"the shot before")}'s kept clip</div>`}<!--CLIP--></div>`;
@@ -1236,6 +1240,9 @@ async function renderDrawer(id,keepScroll){
       <div class="vp" id="dvp" style="margin-top:10px" ${dVpOpen?"":"hidden"}><span class="meta">Loading the video prompt…</span></div>
       <div class="feelrow" id="dfeel" style="margin-top:12px"><span class="meta">The feeling:</span>${s.intent?`<span class="it">“${esc(s.intent)}”</span>${s.mood_on?"":` <span class="meta">(not in the prompt)</span>`}`:`<span class="meta">not named yet</span>`}
         <button class="btn small ghost" id="dfeeledit">${s.intent?"edit":"name it"}</button></div>`;
+  const roomMaster=s.room?`<figure style="margin:0;min-width:135px;max-width:220px">
+    ${s.room.image?`<img src="${T(s.room.image,480)}" data-z="${F(s.room.image)}" alt="${esc(s.room.name)} master" style="width:100%;border-radius:8px;cursor:zoom-in">`:""}
+    <figcaption><b>${esc(s.room.name)}</b><div class="meta">${s.room.approved?"Approved room master":"Needs an approved room master"}</div></figcaption></figure>`:"";
   const versionsBody=`${gptQuiet?`<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center"><button class="btn small ghost" id="dgpt" title="Opens the ChatGPT tab with this shot's prompt. Free.">New version in ChatGPT</button></div>`:""}
       <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center"><span class="meta">Make by API instead:</span>
       ${chainId!==null?`<span class="meta">no start stills: this shot starts from the last frame of ${esc(chainId||"the shot before")}'s kept clip</span>`:`<button class="btn small" id="dfr" title="${esc(stillLabel(S))}">Start frames via API · ${esc(stillEach(S))}…</button>`}
@@ -1253,12 +1260,15 @@ async function renderDrawer(id,keepScroll){
       ${clFold.length?`<details class="brej" id="dclold"><summary class="meta">${clFold.length} older${clFold.some(f=>rejS.has(f))?" or rejected":""} · show</summary><div class="cands">${clFold.map(clipCard).join("")}</div></details>`:""}
       ${!inBeat&&(S.t2v||s.keeper_still)?`<div style="margin-top:10px"><button class="btn small" id="dclip2">${s.clips.length?"Make another take…":"Make clip…"}</button>${!S.t2v&&!s.end_frame_file?` <span class="meta">start only (no end frame)</span>`:""}</div>`:""}`;
   const histBody=`${D.takes.length?`<table><tr><th>date</th><th>type</th><th>tool</th><th>model</th><th>seed</th><th>cost</th><th>keeper</th><th>file</th></tr>${D.takes.map(t=>
-      `<tr><td>${esc(t.date)}</td><td>${esc(t.type)}</td><td>${esc(t.tool)}</td><td>${esc(t.model||"")}</td><td style="user-select:all">${t.seed!=null?esc(t.seed):""}</td><td>${t.cost_usd?"$"+esc(t.cost_usd):""}</td><td>${esc(t.keeper)}${t.failure_reasons?` · ${esc(t.failure_reasons)}`:""}</td><td>${esc(t.file)}</td></tr>`).join("")}</table>`:`<p class="empty">Nothing logged.</p>`}
+      `<tr><td>${esc(t.date)}</td><td>${esc(t.type)}</td><td>${esc(t.tool)}</td><td>${esc(t.model||"")}</td><td style="user-select:all">${t.seed!=null?esc(t.seed):""}</td><td>${t.cost_usd?"$"+esc(t.cost_usd):""}</td><td>${esc(t.keeper)}${t.failure_reasons?` · ${esc(t.failure_reasons)}`:""}</td><td>${esc(t.file)}
+      ${t.request?`<details><summary>What Studio sent</summary>${t.request.retake_reason?`<p>${esc(t.request.retake_reason)}</p>`:""}
+        <ul>${(t.request.references||(t.request.refs||[]).map(path=>({path}))).map(ref=>`<li title="${esc(ref.path)}">${esc(base(ref.path))}${ref.role?` · ${esc(ref.role)}`:""}</li>`).join("")}</ul>
+        <p style="white-space:pre-wrap">${esc(t.request.prompt||"")}</p></details>`:""}</td></tr>`).join("")}</table>`:`<p class="empty">Nothing logged.</p>`}
       <div style="margin-top:14px;display:flex;gap:8px;align-items:center"><button class="btn small ghost" id="drm" title="Take this shot out of the project. Its text is kept in removed_shots.yaml; clips already made stay on disk.">Remove shot…</button></div>`;
   dr.innerHTML=`<div class="dhead"><h2 title="${esc(s.id)} · ${esc(s.beat||"")}">${esc(s.id)} · ${esc(s.beat||"")}</h2>
       <select id="dstat" title="Status (Studio sets it from the files; change it only to override)">${STATUS.map(x=>`<option value="${x}" ${x===s.status?"selected":""}>${esc(LABEL[x])}</option>`).join("")}</select>
       <button class="btn ghost" id="dclose" title="Close (Esc)">✕</button></div>
-    <div class="dnow" id="dnow">${stepLine}${stuckNote}${inuse}${verdict}
+    <div class="dnow" id="dnow">${stepLine}${stuckNote}${roomMaster?`<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start"><div style="flex:1;min-width:180px">${inuse}</div>${roomMaster}</div>`:inuse}${verdict}
       ${clipBtn||gptBtn||runBtn||soBtn?`<div class="dacts">${runBtn}${clipBtn}${gptBtn}${soBtn}</div>`:""}
       ${!inBeat&&s.has_motion===false?`<div class="cnote" id="dnoprompt" style="margin:6px 0 0">Video prompt missing: written by the Seedance engineer before clips. Making a clip now sends the shot's action line instead.</div>`:""}
       <p class="dsum" id="dsum">${esc(parts.join(" · "))}</p>${morphLine}${mastHtml}</div>
@@ -1313,7 +1323,25 @@ async function renderDrawer(id,keepScroll){
     const a=b.dataset.a; let body={shot:id,action:a,file:b.dataset.f,field:b.dataset.field};
     if(a==="shotref_rm"){const r=await api("/api/shot_refs",{shot:id,remove:b.dataset.id});toast(r.msg||"Done");if(r.ok)await load();return}
     if(a==="start_only"){body.on=b.dataset.on!=="0";const r=await api("/api/review",body);toast(r.ok?r.msg:(r.msg||"This needs the new Studio: restart it from the Dock."));if(r.ok)await load();return}
-    if(a==="start"||a==="end"){const r=await api("/api/review",body);if(!r.ok){toast(r.msg);return}
+    if(a==="start"||a==="end"){const r=await api("/api/review",body);if(!r.ok){
+      toast(r.msg);
+      if(r.still_check_blocked&&!b.dataset.overrideOpen){
+        b.dataset.overrideOpen="1";
+        const details=document.createElement("details");
+        details.innerHTML=`<summary>Override stills check</summary><p>${esc(r.msg)}</p><label>Reason <textarea rows="2"></textarea></label><button class="btn small">Approve with override</button>`;
+        b.after(details);
+        if(!s.image_checks?.[body.file]){
+          const run=document.createElement("button");
+          run.className="btn small";run.textContent="Run stills check";run.onclick=()=>checkDialog();
+          details.before(run);
+        }
+        details.querySelector("button").onclick=()=>{
+          const reason=details.querySelector("textarea").value.trim();
+          if(!reason){toast("Enter a reason for approving this image.");return}
+          act({...body,override_reason:reason},"Frame approved with override.");
+        };
+      }
+      return}
       toast(r.moved?`${base(b.dataset.f)} is now the ${a} (it was the ${r.moved==="end"?"end":"start"})`:(a==="start"?"Start frame approved":"End frame approved"));await load();return}
     // Dec 7: no browser prompt box (it froze the page on S09); the reason is typed in a box under the still
     if(a==="reject"){if(b.dataset.open)return;b.dataset.open="1";const box=document.createElement("div");box.style.cssText="width:100%;margin:4px 0";
@@ -1564,7 +1592,63 @@ function sizeSheet(){}   // the sheet frame fills the Scenes tab and scrolls ins
 function sheetFor(s){return (S.scenes||[]).find(x=>x.kind==="generated"&&x.scene&&x.scene===s.scene)||null}
 function openSheet(s){const sc=sheetFor(s);if(!sc){toast("No scene sheet for this shot's scene yet");return}
   sceneSel=sc.id;sceneHash=s.id;const dr=$("#drawer");if(dr&&typeof closeDrawer==="function")closeDrawer();tab("scenes");renderScenes()}
+let roomSceneSelection="";
+function renderSceneRooms(){
+  const panel=$("#scene-rooms"), scenes=S.room_scenes||[];
+  if(!scenes.length){panel.innerHTML="";return}
+  const open=panel.querySelector("details")?.open;
+  const scene=scenes.find(row=>String(row.id)===roomSceneSelection)||scenes[0];
+  const option=(value,label,selected)=>`<option value="${esc(value)}" ${selected?"selected":""}>${esc(label)}</option>`;
+  const options=scene.rooms.map(room=>option(room.id,room.name)).join("");
+  const name=id=>scene.rooms.find(room=>room.id===String(id))?.name||id;
+  const roomForm=room=>`<form data-room-save="${esc(room?.id||"")}">
+    <label>Room name <input name="name" value="${esc(room?.name||"")}" required></label>
+    <label>Room look <textarea name="look" rows="2" required>${esc(room?.look||"")}</textarea></label>
+    <button class="btn small">${room?"Save room":"Add room"}</button></form>`;
+  panel.innerHTML=`<details class="panel" style="margin-bottom:14px" ${open?"open":""}>
+    <summary>Rooms and set masters</summary>
+    <label>Scene <select id="room-scene-select">${scenes.map(row=>option(row.id,row.title,row===scene)).join("")}</select></label>
+    ${scene.rooms.map(room=>`<article style="margin:12px 0">
+      <div class="refbox">${room.image?`<img src="${T(room.image,480)}" alt="${esc(room.name)} master" data-room-zoom="${F(room.image)}">`:""}
+        <div><b>${esc(room.name)}</b><div class="meta">${room.approved?"Approved master":room.image?"Master ready to review":"No approved master"}</div>
+          ${room.plate&&room.image&&!room.approved?`<button class="btn small" data-room-approve="${esc(room.id)}" data-file="${esc(room.image)}">Approve plate</button>`:""}
+        </div></div>
+      <details><summary>Edit room or master</summary>${roomForm(room)}
+        <form data-room-master="${esc(room.id)}"><label>Master shot <select name="shot" required>
+          <option value="">Choose a shot in this room</option>${scene.shots.filter(shot=>String(shot.room)===room.id).map(shot=>option(shot.id,shot.id,shot.id===room.master_shot)).join("")}
+          </select></label><button class="btn small">Set master shot</button></form>
+        <label>Or upload a reference plate <input type="file" accept="image/png,image/jpeg,image/webp" data-room-plate="${esc(room.id)}"></label>
+      </details></article>`).join("")}
+    <details><summary>Add a room</summary>${roomForm(null)}</details>
+    ${scene.rooms.length>1?`<details><summary>Doors · ${scene.doors.length}</summary>
+      ${scene.doors.map(door=>`<p>${esc(name(door.a))} ↔ ${esc(name(door.b))} ${esc(door.via||"")}
+        <button class="btn small" data-remove-door data-a="${esc(door.a)}" data-b="${esc(door.b)}">Remove door</button></p>`).join("")}
+      <form id="room-door-form"><label>From <select name="a">${options}</select></label><label>To <select name="b">${options}</select></label>
+        <label>Door or opening <input name="via"></label><button class="btn small">Save door</button></form></details>`:""}
+    </details>`;
+  $("#room-scene-select").onchange=event=>{roomSceneSelection=event.target.value;renderSceneRooms()};
+  async function save(body){
+    const result=await api("/api/scene/rooms",{...body,scene:scene.id});
+    toast(result.msg);if(result.ok)await load();
+  }
+  panel.querySelectorAll("[data-room-save],[data-room-master],#room-door-form").forEach(form=>form.onsubmit=event=>{
+    event.preventDefault();const data=Object.fromEntries(new FormData(form));
+    if(form.hasAttribute("data-room-save"))return save({...data,action:"save_room",room:form.dataset.roomSave});
+    if(form.hasAttribute("data-room-master"))return save({...data,action:"master_shot",room:form.dataset.roomMaster});
+    return save({...data,action:"save_door"});
+  });
+  panel.querySelectorAll("[data-remove-door]").forEach(button=>button.onclick=()=>save({action:"remove_door",a:button.dataset.a,b:button.dataset.b}));
+  panel.querySelectorAll("[data-room-approve]").forEach(button=>button.onclick=()=>save({action:"approve_plate",room:button.dataset.roomApprove,file:button.dataset.file}));
+  panel.querySelectorAll("[data-room-zoom]").forEach(image=>image.onclick=()=>zoom(image.dataset.roomZoom));
+  panel.querySelectorAll("[data-room-plate]").forEach(input=>input.onchange=async()=>{
+    if(!input.files[0])return;
+    const query=new URLSearchParams({scene:String(scene.id),room:input.dataset.roomPlate});
+    const result=await (await projectFetch("/api/scene/room-plate?"+query,{method:"POST",body:input.files[0]})).json();
+    toast(result.msg);if(result.ok)await load();
+  });
+}
 function renderScenes(){
+  renderSceneRooms();
   const SC=S.scenes||[];
   if(!SC.length){
     $("#scenebar").innerHTML=`<div class="panel"><h3>No scene sheets yet</h3><p class="hint">A scene sheet plans one scene: who stands where, the camera spots, a shot table and the master frame prompt. Drop the sheet's .md file here (and its .html page if you have it).</p>
@@ -2998,13 +3082,17 @@ async function openCutVerdicts(file){
   if(!card.ok){toast(card.msg);return}
   const box=$("#mbox");
   box.classList.remove("wide","home","costwin");$("#modal").classList.add("on");
-  box.innerHTML=`<h3>Lock this cut</h3><p class="meta">Export check, Editor review and your approval passed for this render.</p>
+  const blocked=!!card.blockers?.length;
+  box.innerHTML=`<h3>Lock this cut</h3>
+    ${blocked?`<ul>${card.blockers.map(reason=>`<li>${esc(reason)}</li>`).join("")}</ul>
+      <label>Reason for overriding these checks<textarea id="lock-override" rows="2" required></textarea></label>`
+      :'<p class="meta">Export check, Editor review and your approval passed for this render.</p>'}
     ${card.cards.length?`<label>Learn for <select id="lock-style"><option value="">Choose a style</option>
       ${card.styles.map(style=>`<option value="${esc(style)}" ${card.style===style?"selected":""}>${esc(style)}</option>`).join("")}</select></label>
       <div class="ac-form" style="margin:10px 0">${card.cards.map(c=>`<label>${esc(c.label)} <select data-lock-rating="${esc(c.id)}">${editRatingOptions}</select></label>`).join("")}</div>
       <label class="meta">Reason (optional)<textarea id="lock-note" maxlength="500" rows="2" style="width:100%"></textarea></label>`:""}
     <p class="meta" id="lock-msg" role="status"></p>
-    <div class="ac-actions"><button class="btn primary" id="lock-confirm">${card.cards.length?"Lock and save verdicts":"Lock as final"}</button>
+    <div class="ac-actions"><button class="btn primary" id="lock-confirm">${blocked?"Lock with override":card.cards.length?"Lock and save verdicts":"Lock as final"}</button>
       ${card.cards.length?'<button class="btn" id="lock-plain">Lock without verdicts</button>':""}
       <button class="btn ghost" id="lock-cancel">Cancel</button></div>`;
   for(const select of $$("[data-lock-rating]")){
@@ -3013,6 +3101,10 @@ async function openCutVerdicts(file){
   }
   const submit=async(learn)=>{
     const payload={file};
+    if(blocked){
+      payload.override_reason=$("#lock-override").value.trim();
+      if(!payload.override_reason){$("#lock-msg").textContent="Enter a reason to override the checks.";return}
+    }
     if(learn&&card.cards.length){
       payload.style=$("#lock-style").value;
       if(!payload.style){$("#lock-msg").textContent="Choose a style or lock without verdicts.";return}

@@ -308,7 +308,7 @@ def _merge_blocking_maps(scenes_doc, maps):
 
 
 def _merge_floor_plans(scenes_doc, plans):
-    """scenes.yaml with each floor plan ({id, rooms, doors, master}) written onto the scene row it names (matched on id)."""
+    """Apply floor plans by scene id and preserve the user's master choices by room id."""
     doc = dict(scenes_doc or {})
     rows = [dict(row) for row in (doc.get("scenes") or [])]
     for fp in plans or []:
@@ -317,9 +317,13 @@ def _merge_floor_plans(scenes_doc, plans):
         if row is None:
             row = {"id": key}
             rows.append(row)
-        row["floor_plan"] = {"rooms": fp.get("rooms") or [], "doors": fp.get("doors") or []}
-        if fp.get("master"):
-            row["master"] = fp["master"]
+        existing = {str(room["id"]): room["master"] for room in (row.get("floor_plan") or {}).get("rooms") or []
+                    if room.get("id") is not None and room.get("master")}
+        rooms = [dict(room) for room in fp.get("rooms") or []]
+        for room in rooms:
+            if str(room.get("id")) in existing:
+                room["master"] = existing[str(room["id"])]
+        row["floor_plan"] = {"rooms": rooms, "doors": fp.get("doors") or []}
     doc["scenes"] = rows
     return doc
 
@@ -494,15 +498,15 @@ FLOOR_SCHEMA = {
             "rooms": {"type": "array", "items": {"type": "object", "properties": {
                 "id": {"type": "string"}, "name": {"type": "string"}, "look": {"type": "string"}}, "required": ["id", "name", "look"]}},
             "doors": {"type": "array", "items": {"type": "object", "properties": {
-                "a": {"type": "string"}, "b": {"type": "string"}, "via": {"type": "string"}}, "required": ["a", "b"]}},
-            "master": {"type": "string"}}, "required": ["id", "rooms", "doors"]}},
+                "a": {"type": "string"}, "b": {"type": "string"}, "via": {"type": "string"}}, "required": ["a", "b"]}}},
+            "required": ["id", "rooms", "doors"]}},
     }, "required": ["floor_plans"],
 }
 FLOOR_INSTRUCTION = """Design the set geography for this film: one floor plan per scene (set) in scenes.yaml, the way a production designer
 hands a director the set before anyone plans shots.
 
-For each scene give: id (the scene's id exactly as scenes.yaml has it), rooms [{id, name, look}], doors [{a, b, via}], and
-master (the id of the shot that should open the scene on a wide, if the script says; otherwise leave it out).
+For each scene give: id (the scene's id exactly as scenes.yaml has it), rooms [{id, name, look}], and doors [{a, b, via}].
+Studio will choose and approve a master image separately for each room.
 - Use the fewest rooms the story needs. One room is the right answer whenever the people do not have to travel. Add a second
   room only when the script has someone moving between spaces or being seen from another space.
 - look: one or two concrete sentences (architecture, materials, ceiling, windows, light, signature features, what is on the
@@ -565,7 +569,7 @@ def _design_sets(project, task, directory, pipe):
     rows = _scene_rows(directory)
     if not rows:
         return None, "scenes.yaml has no scenes: build the visual bibles first"
-    have = [{"id": r["id"], **(r.get("floor_plan") or {}), **({"master": r["master"]} if r.get("master") else {})} for r in rows if r.get("floor_plan")]
+    have = [{"id": r["id"], **r["floor_plan"]} for r in rows if r.get("floor_plan")]
     if len(have) == len(rows) and not any(geography.floor_problems(r) for r in rows):
         return have, None
     spec_path = os.path.join(directory, "source", "script-spec.yaml")

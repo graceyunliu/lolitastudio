@@ -9,9 +9,9 @@ reveal, one room) stays with the Cinematographer, and a Script supervisor review
 
 Floor plan, per scene row in scenes.yaml (written by the Production designer):
     floor_plan:
-      rooms: [{id: gallery, name: 展厅, look: "one sentence that every still of this room repeats"}]
+      rooms: [{id: gallery, name: 展厅, look: "one sentence that every still of this room repeats", master: S01}]
       doors: [{a: gallery, b: hall, via: 拱门}]          # the ways between rooms; a scene with one room has none
-    master: S01                                          # optional: the shot whose approved still is the room's master
+    # A reference-only plate can also be a room's master: {file: masters/gallery.png, approved: true}
 
 Per shot in shots.yaml (written by the Cinematographer):
     room: gallery                    which room the camera is in
@@ -20,6 +20,7 @@ Per shot in shots.yaml (written by the Cinematographer):
 
 Nothing here calls a model or writes a file.
 """
+import os
 import re
 
 CONNECTIONS = ("same_room", "same_shot", "follow", "pan_reveal", "through_door", "match_action", "title_card", "insert",
@@ -63,16 +64,42 @@ def required(project):
     return g == "required" or "dialogue" in (pr.get("modules") or [])
 
 
-def master_shot(scene, shots):
-    """The shot whose approved still is this scene's set master: scene.master, else the first live wide shot of the scene."""
-    m = (scene or {}).get("master")
-    live = [s for s in shots if s.get("scene") == (scene or {}).get("id") and s.get("status") != "cut" and not s.get("make")]
-    if m and any(str(s.get("id")) == str(m) for s in live):
-        return str(m)
-    for s in live:
-        if WIDE.search(str(s.get("framing") or "")):
-            return str(s["id"])
-    return str(live[0]["id"]) if live else None
+class RoomMasterError(ValueError):
+    """This still cannot be generated until its room has an approved master."""
+
+
+def room_master_reference(project, scene, shot, shots, which, resolve, *, editing=False):
+    """Return the approved reference and its role, or raise for a missing room master."""
+    rooms, _ = plan(scene)
+    if shot.get("make") or (not rooms and not required(project) and not shot.get("room")):
+        return None
+    room_id = shot.get("room")
+    if not room_id and shot.get("connection") == "insert":
+        return None
+    shot_id = str(shot["id"])
+    room = rooms.get(str(room_id))
+    if room is None:
+        raise RoomMasterError(f"{shot_id}: choose a room from this scene's floor plan before making a still.")
+    name = room.get("name") or room_id
+    master = room.get("master")
+    file = None
+    if isinstance(master, dict):
+        if master.get("approved") is True:
+            file = master.get("file")
+    elif master:
+        master_shot = next((row for row in shots if str(row["id"]) == str(master)
+                            and str(row.get("scene")) == str(shot.get("scene"))
+                            and str(row.get("room")) == str(room_id)
+                            and row.get("status") != "cut" and not row.get("make")), None)
+        if master_shot:
+            if str(master) == shot_id and which == "start" and not editing and not master_shot.get("keeper_still"):
+                return None  # The designated first start still establishes its own room.
+            file = master_shot.get("keeper_still")
+    path = resolve(file) if isinstance(file, str) and file.strip() else None
+    if not path or not os.path.isfile(path):
+        raise RoomMasterError(f"{shot_id}: approve a master for {name} in Scenes before making this still.")
+    return path, (f"approved room master for {name}: keep the room layout, walls, windows, furniture and light. "
+                  "Use the shot's own framing and people.")
 
 
 def setup_reference(shot, shots):
@@ -85,7 +112,8 @@ def setup_reference(shot, shots):
     for x in shots:
         if x is shot or x.get("id") == shot.get("id") or x.get("status") == "cut":
             continue
-        if x.get("scene") == shot.get("scene") and x.get("camera_setup") == shot.get("camera_setup") and x.get("keeper_still"):
+        if (x.get("scene") == shot.get("scene") and x.get("room") == shot.get("room")
+                and x.get("camera_setup") == shot.get("camera_setup") and x.get("keeper_still")):
             return x
     return None
 

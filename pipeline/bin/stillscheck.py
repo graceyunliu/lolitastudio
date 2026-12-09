@@ -51,16 +51,20 @@ def due(pid):
     rej = _rejected(d)
     sdirs = [p.get("_stills_v"), os.path.join(media, "stills")]
     V = lgc.stills_verdicts(d, shots, sdirs)
+    exact = image_checks(d)
     out = []
     for s in shots:
-        if s.get("status") == "cut" or s.get("keeper_still"):
+        if s.get("status") == "cut":
             continue
         if lgc.chain_from(s, shots) is not None:
             # a chained shot gets no start still; only an end still made from another shot's end still is checked
             files = lgc._shot_files(sdirs, s["id"], lgc.IMGX)
             st, ends = lgc.chain_end_state(s, shots, files, V.get(s["id"]), rej)
-            if st == "check":
-                out.append({"shot": s["id"], "stills": sorted(set(ends), key=os.path.basename), "end": True})
+            unchecked = [f for f in ends if f != s.get("end_frame_file")
+                         and os.path.basename(f) != os.path.basename(s.get("end_frame_file") or "")
+                         and image_verdict(exact, s["id"], f) is None]
+            if st != "done" and unchecked:
+                out.append({"shot": s["id"], "stills": sorted(set(unchecked), key=os.path.basename), "end": True})
             continue
         need_end = lgc.end_needed(s)
         files = [f for f in lgc._shot_files(sdirs, s["id"], lgc.IMGX) if os.path.basename(f) not in rej]
@@ -68,7 +72,9 @@ def due(pid):
             files = [f for f in files if not re.search(r"_end[_.\-]", os.path.basename(f), re.I)]
         files = sorted(set(files), key=lambda f: (bool(re.search(r"_end[_.\-]", os.path.basename(f), re.I)), os.path.basename(f)))
         files = lgc.after_refs(p, d, s, files)        # not the stills made before the people's references (Dec 7)
-        if files and not lgc.check_covers(V.get(s["id"]), files):
+        approved = {os.path.basename(s.get(field) or "") for field in ("keeper_still", "end_frame_file")}
+        files = [f for f in files if os.path.basename(f) not in approved and image_verdict(exact, s["id"], f) is None]
+        if files:
             out.append({"shot": s["id"], "stills": files, "end": need_end})
     return ctx, out
 
@@ -159,7 +165,20 @@ def scene_looks(d, p, shots, shot):
     return res
 
 
-def brief(ctx, items, day, out_path, crop_list):
+def room_references(ctx, items):
+    import images
+
+    by_shot = {s["id"]: s for s in ctx["shots"]}
+    masters = {}
+    for item in items:
+        shot = by_shot[item["shot"]]
+        master = images.room_reference(ctx["d"], ctx["p"], ctx["media"], shot, ctx["shots"], "start")
+        if master:
+            masters[shot["id"]] = master[0]
+    return masters
+
+
+def brief(ctx, items, day, out_path, crop_list, masters=None):
     """The run's brief: which shots and stills, the files to read, and the output name. The method comes first."""
     d, p, shots, media = ctx["d"], ctx["p"], ctx["shots"], ctx["media"]
     pr = p.get("project") or {}
@@ -208,17 +227,10 @@ def brief(ctx, items, day, out_path, crop_list):
             scn = _Bk.load_scenes(d).get(s.get("scene"))
             if scn and s.get("room") and geo.plan(scn)[0]:
                 L.append("Room: " + geo.room_line(scn, s["room"]).replace("Room: ", "", 1))
-                ms_id = geo.master_shot(scn, shots)
-                ms = next((x for x in shots if str(x.get("id")) == str(ms_id)), None)
-                if ms and ms is not s and ms.get("keeper_still"):
-                    sdir = p.get("_stills_v") or os.path.join(media, "stills")
-                    mf = ms["keeper_still"] if os.path.isabs(str(ms["keeper_still"])) else os.path.join(sdir, ms["keeper_still"])
-                    if not os.path.exists(mf):
-                        mf = os.path.join(d, "media", "stills", os.path.basename(str(ms["keeper_still"])))
-                    if os.path.exists(mf):
-                        L.append(f"Set master (the approved still of this scene's room, shot {ms['id']}): `{rel(d, mf)}`")
         except Exception:
             pass
+        if master := (masters or {}).get(s["id"]):
+            L.append(f"Approved master for this room: `{rel(d, master)}`. Read it before deciding whether the room matches.")
         try:
             import geography as geo
             sref = geo.setup_reference(s, shots)
@@ -294,33 +306,75 @@ def tidy(text, items):
     return md, verdicts
 
 
-def claude_args(timeout_turns=120):
+def claude_args(timeout_turns=120, *, verify_reads=False):
     """The same switches the Room uses for a seat, minus the JSON schema: read-only tools, Grace's plan, deny rules."""
     import room
     st = room.settings()
-    return room.claude_command((st.get("models") or {}).get("stills_check") or "opus", output="json",
+    return room.claude_command((st.get("models") or {}).get("stills_check") or "opus",
+                               output="stream-json" if verify_reads else "json", verbose=verify_reads,
                                max_turns=int(timeout_turns), dirs=room.read_dirs())
 
 
-def write_manifest(out_path, items):
-    """structure/<check name>.stills.json next to the check: name, size and sha1 of every still the check was given, so
-    "a newer still came in after the check" is decided by the picture, never by the file date (2026-11-28)."""
-    import hashlib, json
+def image_manifest(items):
+    """Capture the exact input before sending it to a reviewer."""
     man = {}
     for i in items or []:
         for f in i.get("stills") or []:
             try:
-                h = hashlib.sha1()
-                with open(f, "rb") as fh:
-                    for b in iter(lambda: fh.read(1 << 20), b""):
-                        h.update(b)
-                man[os.path.basename(f)] = {"sha1": h.hexdigest(), "size": os.path.getsize(f), "shot": i.get("shot")}
+                man[os.path.basename(f)] = {"sha1": lgc._sha1(f), "size": os.path.getsize(f), "shot": i.get("shot")}
             except OSError:
                 pass
+    return man
+
+
+def write_manifest(out_path, items, *, snapshot=None, report=""):
+    """Pair the review with the original image digest and its explicitly named verdict."""
+    import json
+    from studio_files import write_text
+
+    man = image_manifest(items) if snapshot is None else snapshot
+    for line in report.splitlines():
+        row = ROW.match(line.strip())
+        if not row:
+            continue
+        shot, cell, verdict = row.groups()
+        names = [name for name, entry in man.items() if entry["shot"] == shot and
+                 re.search(r"(?<![\w.-])" + re.escape(name) + r"(?![\w.-])", cell)]
+        if len(names) == 1:
+            entry = man[names[0]]
+            entry["verdict"] = max(verdict, entry.get("verdict", "KEEP"), key=RANK.__getitem__)
     mp = out_path[:-3] + ".stills.json" if out_path.endswith(".md") else out_path + ".stills.json"
-    with open(mp, "w", encoding="utf-8") as fh:
-        json.dump(man, fh, ensure_ascii=False, indent=1, sort_keys=True)
+    write_text(mp, json.dumps(man, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     return mp
+
+
+def image_checks(directory):
+    """Newest exact-image result for each shot and filename."""
+    import json
+    from pathlib import Path
+
+    checks = {}
+    folder = Path(directory) / "structure"
+    for path in sorted(folder.glob("stills-check*.md"), key=lambda path: lgc._check_order(path.name)):
+        try:
+            manifest = json.loads(path.with_suffix(".stills.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(manifest, dict):
+            for name, entry in manifest.items():
+                if isinstance(entry, dict) and isinstance(entry.get("shot"), str):
+                    checks[entry["shot"], name] = entry
+    return checks
+
+
+def image_verdict(checks, shot, path):
+    entry = checks.get((shot, os.path.basename(path)), {})
+    if entry.get("verdict") not in RANK:
+        return None
+    try:
+        return entry["verdict"] if entry.get("sha1") == lgc._sha1(path) else None
+    except OSError:
+        return None
 
 
 def run(pid, log=None, holder=None, items=None):
@@ -342,15 +396,21 @@ def run(pid, log=None, holder=None, items=None):
     if not stt.get("ok"):
         return False, "Claude is not ready on your plan: " + str(stt.get("msg") or stt.get("why") or "see the Room's setup check"), None
     d, p = ctx["d"], ctx["p"]
+    try:
+        masters = room_references(ctx, items)
+    except (OSError, ValueError) as error:
+        return False, f"Room check could not run: {error}", None
     day = datetime.date.today().isoformat()
     out_path = target(d, day)
     say(f"Cutting zoomed crops of the masters for {len(items)} shot(s)")
     cl = crops(d, p, os.path.join(p.get("_vroot") or ctx["media"], "qc", "stills-check-crops", day))
-    text = open(METHOD, encoding="utf-8").read().rstrip() + "\n\n" + brief(ctx, items, day, out_path, cl)
+    text = open(METHOD, encoding="utf-8").read().rstrip() + "\n\n" + brief(ctx, items, day, out_path, cl, masters)
     say(f"Claude is checking {', '.join(i['shot'] for i in items)}")
+    snapshot = image_manifest(items)
+    text += "\n\nReturn a separate verdict row for every input still. Use its exact filename in the Still column."
     t0 = time.time()
     n = sum(len(i["stills"]) for i in items)
-    r = room.Proc(claude_args(max(60, 12 * n + 20)), text, d, max(900, 240 * n), holder).run()
+    r = room.Proc(claude_args(max(60, 12 * n + 20), verify_reads=bool(masters)), text, d, max(900, 240 * n), holder).run()
     obj = room.parse_json_out(r.get("out"))
     res = str((obj or {}).get("result") or "")
     if r.get("cancelled"):
@@ -362,6 +422,11 @@ def run(pid, log=None, holder=None, items=None):
         if room.limit_hit(err):
             return False, "Your Claude plan's usage limit was reached; no check file was written. Try again when it resets.", None
         return False, "Claude did not finish; no check file was written. " + err, None
+    if masters:
+        required = list(masters.values()) + [path for item in items if item["shot"] in masters for path in item["stills"]]
+        evidence = {"tool_evidence": room.tool_evidence(r["out"])}
+        if room.missing_successful_reads(evidence, required, d):
+            return False, "The reviewer did not open every required room master and still. No verdict was saved.", None
     md, verdicts = tidy(res, items)
     if md is None:
         return False, f"No check file was written: {verdicts}.", None
@@ -370,7 +435,11 @@ def run(pid, log=None, holder=None, items=None):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as fh:
         fh.write(md)
-    write_manifest(out_path, items)
+    write_manifest(out_path, items, snapshot=snapshot, report=md)
+    missing = [os.path.basename(path) for item in items for path in item["stills"]
+               if snapshot.get(os.path.basename(path), {}).get("verdict") not in RANK]
+    if missing:
+        return False, "The stills check did not return an exact verdict for " + ", ".join(missing[:5]) + ".", out_path
     c = {k: list(verdicts.values()).count(k) for k in ("KEEP", "FIX", "REDO")}
     mins = (time.time() - t0) / 60
     return True, (f"Stills check written: {rel(d, out_path)} ({c['KEEP']} KEEP, {c['FIX']} FIX, {c['REDO']} REDO, "

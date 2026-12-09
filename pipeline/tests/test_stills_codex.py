@@ -74,7 +74,8 @@ raise SystemExit(1)
             source = root / "staged.png"
             source.write_bytes(b"validated upstream")
             (inbox / "S05_end.png").write_bytes(b"existing")
-            job = {"ok": True, "included": ["S04_start", "S05_end"], "paste": "Paste line"}
+            requests = {"S04_start": {"prompt": "A north-facing room.", "references": [{"path": "north.png"}]}}
+            job = {"ok": True, "included": ["S04_start", "S05_end"], "paste": "Paste line", "requests": requests}
             result = (root, {"_version": "main"}, [], None, None, root)
             args = {"keys": job["included"]}
             with patch.object(ui.lgc, "load", return_value=result), \
@@ -94,7 +95,7 @@ raise SystemExit(1)
                 okay, msg = task.call_args.args[-1]()
                 self.assertFalse(okay)
                 self.assertIn("Still missing: S05_end", msg)
-                ingest.assert_called_once_with("fixture", None, ready_files={"S04_start.png"})
+                ingest.assert_called_once_with("fixture", None, ready_files={"S04_start.png"}, requests=requests)
                 self.assertEqual((inbox / "S05_end.png").read_bytes(), b"existing")
                 row = __import__("videogen").read_jobs(root)[0]
                 self.assertEqual(row["state"], "stills_partial")

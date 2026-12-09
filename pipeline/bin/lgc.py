@@ -148,6 +148,22 @@ def load(pid):
     p["_vroot"] = vroot
     p["_stills_v"] = os.path.join(vroot, "stills")
     p["_clips"] = os.path.join(vroot if av else media, pr.get("clips_dir", "clips"))
+    for shot in shots:
+        for field, kind in (("keeper_still", "start"), ("end_frame_file", "end")):
+            name, digest = shot.get(field), shot.get(f"{kind}_image_sha1")
+            if not name or not digest:
+                continue
+            roots = (p["_stills_v"], os.path.join(media, "stills"), p["_clips"], d, media)
+            candidate = next((os.path.join(root, name) for root in roots if os.path.isfile(os.path.join(root, name))), None)
+            try:
+                still_current = candidate is not None and _sha1(candidate) == digest
+            except OSError:
+                still_current = False
+            if not still_current:
+                shot.pop(field, None)
+                shot.setdefault("stale_frame_approvals", []).append(kind)
+                if kind == "start" and shot.get("status") in ("stills_approved", "motion_ready"):
+                    shot["status"] = "stills_ready"
     p["_dir"], p["_shots"] = d, shots          # for progress() / phase_of(p): stages derived from the files
     return d, p, shots, edit, takes, media
 
@@ -156,6 +172,43 @@ def is_mv(p):
     """The song map (song.lines, beat grid, `beats`) belongs to the music_video module only."""
     pr = p.get("project", {})
     return pr.get("format") == "music_video" or "music_video" in (pr.get("modules") or [])
+
+
+def production_prerequisite(d, p, shots):
+    """Known upstream failures that prevent accepting footage or a finished cut."""
+    import blocking
+    import geography
+    import story_review
+
+    story = story_review.blocker(d, p)
+    if story:
+        return story.replace("Video generation paused. ", "", 1)
+    if geography.required(p):
+        try:
+            scenes = blocking.load_scenes(d)
+            problems = geography.lint(scenes, shots)
+        except Exception:
+            return "The room and connection check failed to run. Check the scene plan."
+        if problems:
+            location, problem = problems[0]
+            return f"Fix the scene plan before approval. {location}: {problem}"
+        flags = _flag_list(d, p, shots)
+        if flags is None:
+            return "The blocking check failed to run. Check the scene plan."
+        if flags:
+            affected, finding = flags[0]
+            return f"{', '.join(affected)}: {finding}"
+        for shot in shots:
+            if shot.get("status") == "cut":
+                continue
+            try:
+                _imgs().room_reference(d, p, p["_media"], shot, shots, "start", editing=True)
+            except geography.RoomMasterError as error:
+                return str(error)
+            except (OSError, ValueError, yaml.YAMLError):
+                return "The room master check failed to run. Check the scene plan."
+    stale = next((shot for shot in shots if shot.get("status") != "cut" and shot.get("stale_frame_approvals")), None)
+    return f"{stale['id']} has a replacement frame that needs review." if stale else ""
 
 
 def spend(takes, tests=False):
@@ -692,7 +745,7 @@ def _flag_list(d, p, shots):
             names.update(sc.get("cast") or {})
         iss = B.check(scenes, shots, names)
     except Exception:
-        return []
+        return None
     by = {s["id"]: s for s in shots}
     out = []
     for i, m in iss:
@@ -752,6 +805,16 @@ def cut_release_ready(d, p, file):
 
     if not file:
         return False
+    final = ((_review(d).get(p.get("_version") or "_") or {}).get("_cut") or {}).get("final") or {}
+    if isinstance(final, dict) and final.get("file") == os.path.basename(file):
+        override = final.get("override") or {}
+        path = os.path.join(p.get("_vroot") or p.get("_media") or d, "renders", final["file"])
+        try:
+            if (override.get("reason") and (not os.path.isabs(file) or os.path.realpath(file) == os.path.realpath(path))
+                    and override.get("sha1") == _sha1(path)):
+                return True
+        except OSError:
+            return False
     try:
         jobs = videogen.read_jobs(d)
     except (OSError, ValueError):
@@ -773,7 +836,8 @@ def progress(p, shots=None, d=None):
     pr = p.get("project", {})
     d = d or p.get("_dir") or os.path.join(PROJ, pr.get("id", ""))
     shots = shots if shots is not None else (p.get("_shots") or [])
-    key = _evidence_key(d, p)
+    key = (_evidence_key(d, p), tuple((s["id"], tuple(s.get("stale_frame_approvals") or []))
+                                      for s in shots if s.get("stale_frame_approvals")))
     hit = _PROGRESS.get(key)
     if hit:
         return hit
@@ -820,6 +884,7 @@ def progress(p, shots=None, d=None):
     # plan: shot list complete, blocking on shots with people, no unfixed blocking flags
     live = [s for s in shots if s.get("status") != "cut"]
     flags = []
+    plan_check_failed = False
     if not live:
         put("plan", "unknown")
     else:
@@ -828,11 +893,17 @@ def progress(p, shots=None, d=None):
         nb = [s["id"] for s in live if s.get("emotion") and not (s.get("scene") and s.get("camera_setup") and s.get("blocking"))]
         flags = _flag_list(d, p, live)
         why = []
+        if flags is None:
+            plan_check_failed = True
+            flags = []
+            why.append("the blocking check failed to run")
         try:
             import blocking as _B
             nomap = _B.coverage(d, live, media) if not (p.get("project") or {}).get("allow_text_to_video") else []
         except Exception:
+            plan_check_failed = True
             nomap = []
+            why.append("the blocking coverage check failed to run")
         if nomap:
             why.append(f"{len(nomap)} shot(s) have no blocking map ({nomap[0][0]}: {nomap[0][1]})")
         # Dec 7, 罗真与杨也: the cut went from an empty gallery to her at a painting to a different hall, and nothing in the plan said
@@ -840,8 +911,9 @@ def progress(p, shots=None, d=None):
         try:
             import geography as _G
             geo = _G.lint(_B.load_scenes(d), live) if _G.required(p) else []
-        except Exception:
-            geo = []
+        except Exception as exc:
+            plan_check_failed = True
+            geo = [("scene geography", f"the floor plan check could not run ({type(exc).__name__}); check the scene data")]
         if geo:
             why.append(f"{len(geo)} floor plan / connection problem(s) ({geo[0][0]}: {geo[0][1][:110]})")
         if missing:
@@ -903,6 +975,8 @@ def progress(p, shots=None, d=None):
     clicked = p.get("gates") or {}
     for g in PHASES:
         c = clicked.get(g)
+        if g == "plan" and c == "done" and plan_check_failed:
+            continue
         if g != "edit" and c in ("done", "waived") and G[g]["state"] != "done":
             G[g] = {"state": c, "why": f"marked {c} in Studio" + (f" (files: {G[g]['why']})" if G[g]["why"] else ""), "src": "clicked"}
     last = -1
@@ -1095,7 +1169,10 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
     def g_produce():
         if not live or G["produce"]["state"] in ("done", "waived"):
             return
+        import stillscheck
+
         t2v = bool(pr.get("allow_text_to_video"))
+        exact_checks = stillscheck.image_checks(d) if not t2v else {}
         sdirs = [p.get("_stills_v"), os.path.join(media, "stills")]
         V = verdicts if verdicts is not None else (stills_verdicts(d, shots, sdirs) if not t2v else {})
         jobs = []
@@ -1161,12 +1238,17 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
                 if v and v["verdict"] in ("FIX", "REDO") and not newer:
                     fix.append((sid, v["verdict"]))
                 elif starts:
-                    review_.append(sid)
-                    if not check_covers(v, after_refs(p, d, s, stills_to_check(s, files, rej))):
+                    candidates = after_refs(p, d, s, stills_to_check(s, files, rej))
+                    results = [stillscheck.image_verdict(exact_checks, sid, path) for path in candidates]
+                    if "KEEP" in results:
+                        review_.append(sid)
+                    if None in results:
                         need_check.append(sid)
                 else:
                     make_start.append(sid)
-            ce = chain_end_state(s, shots, files, V.get(sid), rej)[0] if chain is not None else None
+            ce, chained_ends = chain_end_state(s, shots, files, V.get(sid), rej) if chain is not None else (None, [])
+            if ce == "pick" and any(stillscheck.image_verdict(exact_checks, sid, path) is None for path in chained_ends):
+                ce = "check"
             if ce == "make":                           # chained, end made from another shot's end still: asked for now
                 make_end.append(sid)
                 end_src[sid] = end_from(s, shots)

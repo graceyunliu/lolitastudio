@@ -1076,6 +1076,8 @@ def approve(pid, body, build_preview=False):
     act = body.get("action")
     now = datetime.datetime.now().isoformat(timespec="minutes")
     if act == "approve":
+        if reason := lgc.production_prerequisite(d, p, shots):
+            return {"ok": False, "msg": reason}
         if not (plan.get("draft_edit") or {}).get("segments"):
             return {"ok": False, "msg": "Draft the plan again before approving it."}
         plan["status"], plan["approved"] = "approved", now.replace("T", " ")

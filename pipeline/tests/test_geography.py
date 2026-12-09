@@ -3,6 +3,9 @@ to a different hall with him in it, and nothing in the plan said which room each
 them). The deterministic half: the plan is checked for completeness and for cuts that cannot read."""
 import os
 import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bin"))
 import geography as G
@@ -29,7 +32,79 @@ def has(res, sid, frag):
     return any(a == sid and frag in b for a, b in res)
 
 
+def check_room_master_paths():
+    import json
+    from io import BytesIO
+    from PIL import Image
+    import images
+    import lgc
+    import stillsjob
+
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "inbox").mkdir()
+        gallery, hall = root / "gallery.png", root / "hall.png"
+        gallery.touch()
+        hall.touch()
+        project = {"project": {"modules": ["dialogue"]}}
+        scene = {"id": 1, "floor_plan": {"rooms": [
+            {"id": "gallery", "master": "S01"},
+            {"id": "hall", "master": {"file": str(hall), "approved": True}},
+        ]}}
+        source = shot("S01", "gallery", keeper_still=str(gallery), camera_setup="wide")
+        targets = [shot(f"S0{i}", "hall", camera_setup="wide", decision="Keep the room.") for i in range(2, 5)]
+        shots = [source, *targets]
+        ctx = dict(d=directory, p=project, P={}, shots=shots, media=directory,
+                   kit=None, roles={}, shot_ids=[])
+        with patch("blocking.load_scenes", return_value={1: scene}), \
+             patch("videogen.shot_masters", return_value=([], [])), \
+             patch.object(stillsjob, "to_mac", side_effect=lambda value: value), \
+             patch.object(stillsjob, "written_card", return_value="A quiet hall."), \
+             patch.object(images, "layout_for", return_value=("", None)):
+            for target in targets:
+                refs, prompt, _ = images.frame_plan(directory, project, {}, shots, directory,
+                                                     target, target["id"], "start", None, "atlas")
+                assert refs == [str(hall)] and "approved room master" in prompt, (refs, prompt)
+                still, error = stillsjob.build_still(ctx, target["id"] + "_start")
+                assert not error and [path for path, _ in still["refs"]] == [str(hall)], (still, error)
+
+            keys = [target["id"] + "_start" for target in targets]
+            with patch.object(lgc, "load", return_value=(directory, project, shots, {}, [], directory)):
+                job, *_ = stillsjob.build_job("fixture", keys)
+            requests = json.loads(Path(job + ".requests.json").read_text(encoding="utf-8"))
+            image = BytesIO()
+            Image.new("RGB", (16, 16)).save(image, format="PNG")
+            takes = str(root / "takes.csv")
+            for key in keys:
+                (root / "inbox" / (key + ".png")).write_bytes(image.getvalue())
+            images.cmd_ingest(directory, project, directory, None, takes, shot_ids=[s["id"] for s in shots],
+                              ready_files={key + ".png" for key in keys}, requests=requests)
+            fake_image = {"data": image.getvalue(), "id": "stub", "cost": 0, "cost_src": "fixture"}
+            with patch.object(images, "make_stills", return_value=[fake_image]) as generate:
+                for target, key in zip(targets, keys):
+                    images.cmd_frames(directory, project, {}, shots, directory, target["id"], "start", 1,
+                                      {}, None, takes, model="atlas_flare")
+                    assert generate.call_args.args[4] == [str(hall)]
+                    for suffix in ("_c1", "_gpt1"):
+                        record = json.loads((root / "stills" / (key + suffix + ".json")).read_text(encoding="utf-8"))
+                        assert record["prompt"] and [ref["path"] for ref in record["references"]] == [str(hall)], record
+            scene["floor_plan"]["rooms"][1]["master"]["approved"] = False
+            target = targets[0]
+            still, error = stillsjob.build_still(ctx, "S02_start")
+            assert still is None and "approve a master for hall" in error, (still, error)
+            try:
+                images.frame_plan(directory, project, {}, shots, directory, target, "S02", "start", None, "atlas")
+            except SystemExit as error:
+                assert "approve a master for hall" in str(error), error
+            else:
+                raise AssertionError("API accepted an unapproved room plate")
+            source.pop("keeper_still")
+            assert images.room_reference(directory, project, directory, source, shots, "start") is None
+
+
 def main():
+    check_room_master_paths()
+    check_room_editor()
     scenes = {1: HOME, 2: ONE}
 
     # no floor plan on a two-shot scene
@@ -101,8 +176,6 @@ def main():
     # the room sentence and the set master
     assert G.room_line(HOME, "hall").startswith("Room: hall. classical hall")
     assert G.room_line(HOME, "nowhere") == ""
-    assert G.master_shot(HOME, [shot("S02", "gallery", framing="CU"), shot("S03", "gallery", framing="WS 全景")]) == "S03"
-    assert G.master_shot(dict(HOME, master="S02"), [shot("S02", "gallery", framing="CU"), shot("S03", "gallery", framing="WS")]) == "S02"
     # one reference per camera setup: a return to a setup reuses the first approved still from it
     a = {"id": "S07", "scene": 2, "camera_setup": "two", "keeper_still": "S07_start.png"}
     b = {"id": "S08", "scene": 2, "camera_setup": "her_single", "keeper_still": "S08_start.png"}
@@ -112,6 +185,46 @@ def main():
     assert G.setup_reference(e, [a, b, c, e]) is None and G.setup_reference(a, [a, b, c, e]) is None
     assert G.setup_reference({"id": "S01", "scene": 2}, [a]) is None
     print("geography: ok")
+
+
+def check_room_editor():
+    import yaml
+    from io import BytesIO
+    from PIL import Image
+    import lgc
+    import ui
+
+    with TemporaryDirectory() as directory, patch.object(lgc, "PROJ", directory):
+        project = Path(directory) / "room-fixture"
+        project.mkdir()
+        (project / "project.yaml").write_text("project: {title: Room test}\n", encoding="utf-8")
+        (project / "scenes.yaml").write_text(yaml.safe_dump({"scenes": [{"id": 1, "floor_plan": {
+            "rooms": [{"id": "gallery", "name": "Gallery", "look": "White walls"}], "doors": []}}]}), encoding="utf-8")
+        def edit(action, **body):
+            return ui.edit_room_plan("room-fixture", {"scene": 1, "action": action, **body})
+        def view():
+            d, p, shots, _, _, media = lgc.load("room-fixture")
+            return ui.scene_rooms(d, p, shots, media)[0]
+        assert edit("save_room", name="Corridor", look="Yellow walls")["ok"]
+        hall = view()["rooms"][1]["id"]
+        assert edit("save_door", a="gallery", b=hall, via="Archway")["ok"]
+        assert view()["doors"][0]["via"] == "Archway"
+        data = BytesIO()
+        Image.new("RGB", (16, 16)).save(data, format="PNG")
+        assert ui.edit_room_plan("room-fixture", {"action": "upload_plate", "scene": 1, "room": hall}, data.getvalue())["ok"]
+        plate = view()["rooms"][1]
+        assert plate["image"] and not plate["approved"]
+        assert edit("approve_plate", room=hall, file=plate["image"])["ok"]
+        assert view()["rooms"][1]["approved"]
+        render = project / "renders" / "fixture.mp4"
+        render.parent.mkdir()
+        render.write_bytes(b"fixture render")
+        assert ui.lock_cut("room-fixture", {"file": str(render)})["approval_blocked"]
+        assert ui.lock_cut("room-fixture", {"file": str(render), "override_reason": "Fixture override"})["ok"]
+        d, p, *_ = lgc.load("room-fixture")
+        assert lgc.cut_release_ready(d, p, str(render))
+        render.write_bytes(b"different render")
+        assert not lgc.cut_release_ready(d, p, str(render))
 
 
 if __name__ == "__main__":

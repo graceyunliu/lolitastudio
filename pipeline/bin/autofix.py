@@ -203,7 +203,7 @@ def _job(d, item, model, files, cost, rnd, out):
         V.append_job(d, {"pid": "autofix-" + datetime.datetime.now().strftime("%H%M%S"), "shot": item["shot"], "type": "still",
                          "provider": (I_provider(model)), "model": model, "still_model": model, "state": "done" if f else "failed",
                          "est_cost": cost, "cost_usd": cost if f else 0, "file": os.path.basename(f) if f else None,
-                         "autofix": {"round": rnd, "verdict": item["verdict"], "which": item["which"]},
+                         "autofix": {"round": rnd, "verdict": item["verdict"], "which": item["which"], "reason": item["text"]},
                          "error": None if f else (out or "")[-300:], "submitted": t, "finished": t})
 
 
@@ -216,14 +216,17 @@ def run(pid, check_path, recheck, log=None, allowance=None, cont=False):
     d, p, shots, edit, takes, media = lgc.load(pid)
     c = config(p)
     limit = float(allowance if allowance is not None else c["max_usd"])
-    R, model, each = c["rounds"], c["still_model"], c["each"]
+    R, model, each = min(c["rounds"], 2), c["still_model"], c["each"]
     st = load_state(d)
     prev = st.get("shots") or {}
     prev_checks = [x for x in ((st.get("run") or {}).get("checks") or []) if os.path.exists(os.path.join(d, x))] if cont else []
+    stopped = {sid: e for sid, e in prev.items()
+               if e.get("state") == "stuck" and int(e.get("round") or 0) >= R and shot_state(d, p, media, sid, st)}
     used = {sid: int(e.get("round") or 0) for sid, e in prev.items() if cont and e.get("state") in ("paused", "running")}
     st = {"run": {"state": "running", "started": now(), "spent": 0.0, "max": limit, "model": model, "rounds": R,
                   "check": os.path.relpath(check_path, d), "checks": [], "msg": ""},
-          "shots": {k: v for k, v in prev.items() if v.get("state") in ("stuck", "grace") and k not in used} if cont else {}}
+          "shots": {**({k: v for k, v in prev.items() if v.get("state") in ("stuck", "grace") and k not in used} if cont else {}),
+                    **stopped}}
     save_state(d, st)
     import images as I
     if not c.get("enabled", True) or R < 1:
@@ -398,7 +401,7 @@ def run(pid, check_path, recheck, log=None, allowance=None, cont=False):
                         | set(s_ for s_ in shots_in if verdict_by.get(s_) in ("FIX", "REDO")))
         if paused:
             break
-    stuck = []
+    stuck = sorted(set(stopped) & shots_in)
     for sid in active:
         e = st["shots"].get(sid) or {}
         if e.get("state") in ("grace", "paused", "fixed"):

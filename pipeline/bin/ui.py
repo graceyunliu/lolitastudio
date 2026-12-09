@@ -213,8 +213,13 @@ def stills_job(pid, body):
     if not path:
         return {"ok": False, "msg": "No still could go into a job; nothing was written.", "skipped": skipped, "notes": [plain_msg(n) for n in notes]}
     mac = SJ.to_mac(path) or path
+    try:
+        requests = json.loads(Path(path + ".requests.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        requests = {}
     notes = [plain_msg(n) for n in notes] + (["Made the project's empty inbox folder (media/inbox), where ChatGPT saves the stills."] if made_inbox else [])
-    return {"ok": True, "path": mac, "local": path, "paste": SJ.paste_line(mac), "included": included, "skipped": skipped, "notes": notes}
+    return {"ok": True, "path": mac, "local": path, "paste": SJ.paste_line(mac), "included": included, "skipped": skipped,
+            "notes": notes, "requests": requests}
 
 
 def start_stills_codex(pid, body):
@@ -274,7 +279,8 @@ def start_stills_codex(pid, body):
                         messages.append("The project version changed. These images are in the inbox.")
                         notice = messages[-1]
                     else:
-                        filed = ingest(pid, None, ready_files={key + ".png" for key in made})
+                        request_log = {"requests": job["requests"]} if job.get("requests") else {}
+                        filed = ingest(pid, None, ready_files={key + ".png" for key in made}, **request_log)
                         messages.append(("Ready to review: " if filed["ok"] else "Saved in the inbox: ") + ", ".join(made) + ".")
                         if not filed["ok"]:
                             notice = messages[-1]
@@ -425,8 +431,13 @@ def _chain_last(d, p, media, ch, shots):
 
 
 def state(pid):
+    import stillscheck
+
     loaded = lgc.load(pid)
     d, p, shots, edit, takes, media = loaded
+    exact_checks = stillscheck.image_checks(d)
+    room_scenes = scene_rooms(d, p, shots, media)
+    rooms_by_scene = {str(scene["id"]): {room["id"]: room for room in scene["rooms"]} for scene in room_scenes}
     pr = p.get("project", {})
     PG = lgc.progress(p, shots, d)          # stages from the files (cached per evidence fingerprint); clicked gates still count
     ph = PG["phase"]
@@ -483,7 +494,8 @@ def state(pid):
         end_from = lgc.end_from(s, shots) if not t2v_ else None
         end_state = lgc.chain_end_state(s, shots, stills, verd.get(s["id"]), rej)[0] if not t2v_ else None
         end_shot = next((x for x in shots if x.get("id") == end_from), {}) if end_from else {}
-        live_stills = lgc.after_refs(p, d, s, lgc.stills_to_check(s, stills, rej)) if not t2v_ and not ks and s.get("status") != "cut" and chain is None else []
+        live_stills = lgc.after_refs(p, d, s, lgc.stills_to_check(s, stills, rej)) if not t2v_ and s.get("status") != "cut" and chain is None else []
+        image_checks = {f: stillscheck.image_verdict(exact_checks, s["id"], f) for f in stills}
         out_shots.append(dict(
             id=s["id"], beat=s.get("beat"), lyric=s.get("lyric"), time=s.get("time"), tier=s.get("tier"),
             model=model, model_src=model_src, shot_model=s.get("model"),
@@ -491,16 +503,19 @@ def state(pid):
             composition=s.get("composition"), camera=s.get("camera"), action=s.get("subject_action"),
             motion_prompt=s.get("motion_prompt"), start_frame=s.get("start_frame"), end_frame=s.get("end_frame"),
             set=s.get("set"), notes=s.get("notes"), review_note=s.get("review_note"), risk_tags=s.get("risk_tags") or [],
-            scene=s.get("scene"), camera_setup=s.get("camera_setup"), intent=(s.get("intent") or "").strip(), intent_by=s.get("intent_by"), mood_on=s.get("mood_line") is not False, hints=hints.get(s["id"], []),
+            scene=s.get("scene"), room=rooms_by_scene.get(str(s.get("scene")), {}).get(str(s.get("room"))),
+            camera_setup=s.get("camera_setup"), intent=(s.get("intent") or "").strip(), intent_by=s.get("intent_by"), mood_on=s.get("mood_line") is not False, hints=hints.get(s["id"], []),
             keeper_still=ks, end_frame_file=end_file, keeper_clip=kc,
             thumb=ks or next((f for f in stills if f != end_file and os.path.basename(f) not in rej), None), ref_image=_abs(d, p, media, s.get("ref_image")), stills=stills, clips=clips, flags=flags.get(s["id"], []),
             rejected=[f for f in stills + clips if os.path.basename(f) in rej and f not in (ks, kc, end_file)],
             jobs=[dict({k: j.get(k) for k in ("state", "model", "provider", "duration", "est_cost", "file", "version", "submitted", "sent", "pid", "poll_error", "error")},
                        canvas=(j.get("request") or {}).get("canvas") if isinstance(j.get("request"), dict) else None)
                   for j in jobs if j.get("shot") == s["id"]],
-            check=checks.get(s["id"]), end_planned=lgc._end_still_named(s), end_needed=lgc.end_needed(s),
+            check=checks.get(s["id"]), image_checks=image_checks,
+            end_planned=lgc._end_still_named(s), end_needed=lgc.end_needed(s),
             chain_from=chain, chain_last=_chain_last(d, p, media, chain, shots),
-            check_needed=(bool(live_stills) and not lgc.check_covers(verd.get(s["id"]), live_stills))
+            check_needed=any(f not in (ks, end_file) and image_checks.get(f) is None
+                             for f in live_stills)
                          or (not t2v_ and not ks and s.get("status") != "cut" and end_state == "check"),
             end_from=end_from, end_from_file=_abs(d, p, media, end_shot.get("end_frame_file")), end_state=end_state,
             clips_latest=clips,
@@ -552,6 +567,7 @@ def state(pid):
     except Exception:
         claude_window = None
     return dict(
+        room_scenes=room_scenes,
         claude_window=claude_window,
         id=pid, title=pr.get("title"), format=pr.get("format"), modules=list(pr.get("modules") or []),
         module_info=[{"id": k, "label": v[0], "adds": v[1]} for k, v in MODULES.items()], target=pr.get("target_seconds"), phase=ph,
@@ -1345,6 +1361,10 @@ def set_gate(pid, body):
         return {"ok": False, "msg": "unknown stage or state"}
     if st == "waived" and not note:
         return {"ok": False, "msg": "Say why it's skipped (it goes in the project record)."}
+    if st == "done" and gate in ("produce", "edit", "release", "learn"):
+        directory, project, shots, *_ = lgc.load(pid)
+        if reason := lgc.production_prerequisite(directory, project, shots):
+            return {"ok": False, "msg": reason}
     f = os.path.join(lgc.PROJ, pid, "project.yaml")
     with LOCK:
         t = open(f, encoding="utf-8").read()
@@ -1382,10 +1402,25 @@ def open_render_review(pid, body):
     return {"ok": True, "msg": "Review is available on this render."}
 
 
+def cut_approval_blockers(d, p, shots, file):
+    prior = lgc.production_prerequisite(d, p, shots)
+    check = "" if lgc.cut_release_ready(d, p, file) else "This exact render needs a passing export check, Editor review and your approval."
+    return [reason for reason in (prior, check) if reason]
+
+
+def is_saved_render(p, file):
+    render_folder = os.path.join(p.get("_vroot") or p["_media"], "renders")
+    return (os.path.splitext(file)[1].lower() in autoedit.VIDEO
+            and os.path.dirname(os.path.realpath(file)) == os.path.realpath(render_folder))
+
+
 def cut_verdict_card(pid, file):
-    d, p, *_ = lgc.load(pid)
-    if not file or not allowed_path(pid, file) or not lgc.cut_release_ready(d, p, file):
-        return {"ok": False, "msg": "This render still needs a passing export check, Editor review and your approval."}
+    d, p, shots, *_ = lgc.load(pid)
+    if not file or not is_saved_render(p, file) or not allowed_path(pid, file):
+        return {"ok": False, "msg": "Choose a saved render from this project."}
+    blockers = cut_approval_blockers(d, p, shots, file)
+    if blockers:
+        return {"ok": True, "cards": [], "blockers": blockers}
     deck = autoedit.deck()
     round_, snapshot = autoedit.round_for_file(d, p, file)
     snapshot = snapshot or {}
@@ -1465,15 +1500,17 @@ def nudge_technique(pid, body):
 
 def lock_cut(pid, body):
     """Records a saved compile as THE final cut for this version and marks the edit stage done."""
-    d, p, *_ = lgc.load(pid)
+    d, p, shots, *_ = lgc.load(pid)
     f = body.get("file")
     if body.get("unlock"):
         _review_write(d, p.get("_version"), "_cut", {"final": None})
         return {"ok": True}
-    if not f or not os.path.exists(f) or not allowed_path(pid, f):
+    if not f or not is_saved_render(p, f) or not os.path.isfile(f) or not allowed_path(pid, f):
         return {"ok": False, "msg": "file not found"}
-    if not lgc.cut_release_ready(d, p, f):
-        return {"ok": False, "msg": "This exact render needs a passing export check, Editor review and your approval."}
+    blockers = cut_approval_blockers(d, p, shots, f)
+    override = str(body.get("override_reason") or "").strip()[:1000]
+    if blockers and not override:
+        return {"ok": False, "msg": " ".join(blockers), "approval_blocked": True}
     if body.get("verdicts"):
         deck = autoedit.deck()
         used = {card["id"] for card in edit_learning.cards_used(autoedit.round_for_file(d, p, f)[1], deck)}
@@ -1484,8 +1521,11 @@ def lock_cut(pid, body):
         except (OSError, ValueError) as exc:
             return {"ok": False, "msg": str(exc)}
     m = re.search(r"-compile-(shots|beats|both|edit)-v\d+", os.path.basename(f))
-    _review_write(d, p.get("_version"), "_cut", {"final": {"file": os.path.basename(f), "method": m.group(1) if m else None,
-                                                             "locked": datetime.datetime.now().isoformat(timespec="minutes")}})
+    final = {"file": os.path.basename(f), "method": m.group(1) if m else None,
+             "locked": datetime.datetime.now().isoformat(timespec="minutes")}
+    if blockers:
+        final["override"] = {"reason": override, "checks": blockers, "sha1": lgc._sha1(f)}
+    _review_write(d, p.get("_version"), "_cut", {"final": final})
     return {"ok": True}
 
 
@@ -1731,6 +1771,8 @@ def beat_review(pid, body):
     v, gid, act = p.get("_version"), body["beat"], body["action"]
     name = os.path.basename(body.get("file") or "")
     if act == "keep":
+        if reason := lgc.production_prerequisite(d, p, shots):
+            return {"ok": False, "msg": reason}
         review = _take_reviews(d).get(name) or {}
         if not review.get("ready"):
             return {"ok": False, "msg": "This take needs a completed independent review with timestamped evidence before it can be kept."}
@@ -1860,7 +1902,24 @@ def shot_detail(pid, sid):
         seeds = _clip_seeds(d, p, sid)
     except Exception:
         seeds = {}
-    rows = [dict(t, seed=(seeds.get(os.path.basename(t.get("file") or "")) or {}).get("seed")) for t in takes if t.get("shot") == sid]
+    rows = [dict(t, seed=(seeds.get(os.path.basename(t.get("file") or "")) or {}).get("seed")) for t in takes
+            if t.get("shot") == sid or (t.get("type") == "still" and t.get("shot") in (f"{sid}_start", f"{sid}_end"))]
+    import videogen
+    retakes = {job["file"]: job["autofix"].get("reason") for job in videogen.read_jobs(d)
+               if job.get("shot") == sid and job.get("file") and isinstance(job.get("autofix"), dict)}
+    for row in rows:
+        if row.get("type") != "still":
+            continue
+        still = _abs(d, p, media, row.get("file"))
+        if not still:
+            continue
+        try:
+            record = json.loads(Path(os.path.splitext(still)[0] + ".json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(record, dict):
+            row["request"] = {key: record.get(key) for key in ("prompt", "references", "refs", "retake_reason")}
+            row["request"]["retake_reason"] = row["request"]["retake_reason"] or retakes.get(row.get("file"))
     ms = []
     try:                                   # B8 (Grace 02:21): which masters the shot is sent with, and why each
         import videogen as V
@@ -1965,20 +2024,40 @@ def review(pid, body):
         name = os.path.relpath(os.path.realpath(f), os.path.realpath(d))   # e.g. a scene image in masters/ used as the frame
     st = s.get("status", "planned")
     moved = None
+    override = {}
+    if act in ("start", "end"):
+        import stillscheck
+
+        path = _abs(d, p, media, f)
+        if (not path or os.path.splitext(path)[1].lower() not in lgc.IMGX
+                or not allowed_path(pid, path, (d, p, shots, edit, takes, media))):
+            return {"ok": False, "msg": "Choose an image from this project."}
+        chain = lgc.chain_from(s, shots)
+        chained_frame = _chain_last(d, p, media, chain, shots) if act == "start" and chain is not None else None
+        if not chained_frame or os.path.realpath(path) != os.path.realpath(chained_frame):
+            verdict = stillscheck.image_verdict(stillscheck.image_checks(d), sid, path)
+            if verdict != "KEEP":
+                reason = str(body.get("override_reason") or "").strip()
+                if not reason:
+                    message = "This image did not pass its stills check." if verdict else "Run a stills check on this exact image first."
+                    return {"ok": False, "msg": message, "still_check_blocked": True}
+                override[f"{act}_check_override"] = {"file": name, "sha1": lgc._sha1(path), "reason": reason[:1000]}
+        override.setdefault(f"{act}_check_override", None)
+        override[f"{act}_image_sha1"] = lgc._sha1(path)
     if act == "start":
         # any still can be the start, whatever its name (B4, Grace 02:07); the still that is now the end moves to the start
         fields = {"keeper_still": name, "status": "stills_approved" if st in ("planned", "stills_ready", "framed", "idea") else st}
         if s.get("end_frame_file") and os.path.basename(str(s["end_frame_file"])) == os.path.basename(name or ""):
-            fields["end_frame_file"], moved = None, "end"
-        _review_write(d, v, sid, fields)
+            fields["end_frame_file"], fields["end_image_sha1"], moved = None, None, "end"
+        _review_write(d, v, sid, {**fields, **override})
         _takes_mark(d, name, keeper="yes", version=v)
         _beat_legacy_clear(d, shots, sid, "start")
     elif act == "end":
         fields = {"end_frame_file": name}
         if s.get("keeper_still") and os.path.basename(str(s["keeper_still"])) == os.path.basename(name or ""):
-            fields["keeper_still"], moved = None, "start"
+            fields["keeper_still"], fields["start_image_sha1"], moved = None, None, "start"
             fields["status"] = _status_after(d, p, media, s, cleared="keeper_still")
-        _review_write(d, v, sid, fields)
+        _review_write(d, v, sid, {**fields, **override})
         _takes_mark(d, name, keeper="yes", version=v)
         _beat_legacy_clear(d, shots, sid, "end")
         if re.match(r"none\b", str(s.get("end_frame") or "").strip(), re.I):   # the plan said start only: it wants this end now
@@ -1986,6 +2065,8 @@ def review(pid, body):
     elif act == "start_only":
         return start_only(pid, s, bool(body.get("on", True)))
     elif act == "clip":
+        if reason := lgc.production_prerequisite(d, p, shots):
+            return {"ok": False, "msg": reason}
         _review_write(d, v, sid, {"keeper_clip": name, "status": "keeper"})
         _takes_mark(d, name, keeper="yes", version=v)
         _measure_soon(pid, name)
@@ -2067,14 +2148,14 @@ def bridge_prompt(pid, key):
     return {"ok": True, "text": text, "attach": attach, "inbox": inbox}
 
 
-def ingest(pid, key, by_name=True, ready_files=None):
+def ingest(pid, key, by_name=True, ready_files=None, requests=None):
     """File the inbox: each image by its own name (S03_start.png -> S03_start); images whose name says nothing go under `key`.
     Planned shots become stills_ready (frames to review)."""
     d, p, shots, edit, takes, media = lgc.load(pid)
     keys = list((lgc._prompts_yaml(d).get("prompts") or {}).keys()) + [str(m.get("id")) for m in p.get("masters") or [] if isinstance(m, dict)]
     with LOCK:
         ok, out, _ = _run(lgc._imgs().cmd_ingest, d, p, media, key or None, os.path.join(d, "takes.csv"), shot_ids=[x["id"] for x in shots],
-                          shots=shots, keys=keys, by_name=by_name, ready_files=ready_files)
+                          shots=shots, keys=keys, by_name=by_name, ready_files=ready_files, requests=requests)
     return {"ok": ok, "msg": out.strip()}
 
 
@@ -2527,6 +2608,110 @@ def generated_sheets(pid, shots=None):
                     "html": path, "updated": datetime.datetime.fromtimestamp(os.path.getmtime(path)).strftime("%b %d, %H:%M"),
                     "shots": [s["id"] for s in shots if s.get("scene") == scene], "rows": [], "refs": [], "cands": [], "md": "", "master": None})
     return out
+
+
+def scene_rooms(d, p, shots, media):
+    """Room views exist even before a scene sheet has been drawn."""
+    import geography
+
+    path = os.path.join(d, "scenes.yaml")
+    if not os.path.isfile(path):
+        return []
+    out = []
+    for scene in (lgc.yload(path) or {}).get("scenes") or []:
+        if "id" not in scene:
+            continue
+        rooms, _ = geography.plan(scene)
+        views = []
+        for key, row in rooms.items():
+            master = row.get("master")
+            plate = master if isinstance(master, dict) else {}
+            shot = next((s for s in shots if str(s["id"]) == str(master)
+                         and str(s.get("scene")) == str(scene["id"]) and str(s.get("room")) == key), {})
+            image = _abs(d, p, media, plate.get("file") or shot.get("keeper_still"))
+            views.append({"id": key, "name": row.get("name") or key, "look": row.get("look") or "",
+                          "master_shot": master if isinstance(master, str) else "", "image": image,
+                          "plate": bool(plate), "approved": bool(image and (plate.get("approved") is True or shot.get("keeper_still")))})
+        out.append({"id": scene["id"], "title": scene.get("title") or scene.get("location") or str(scene["id"]),
+                    "rooms": views, "doors": (scene.get("floor_plan") or {}).get("doors") or [],
+                    "shots": [{"id": s["id"], "room": s.get("room")} for s in shots
+                              if str(s.get("scene")) == str(scene["id"]) and s.get("status") != "cut" and not s.get("make")]})
+    return out
+
+
+def edit_room_plan(pid, body, raw=None):
+    """Edit the room data used by both stills paths."""
+    if raw is not None:
+        import io
+        from PIL import Image
+
+        if not raw or len(raw) > 24 * 1024 * 1024:
+            return {"ok": False, "msg": "Choose an image under 24 MB."}
+        try:
+            with Image.open(io.BytesIO(raw)) as image:
+                ext = {"PNG": ".png", "JPEG": ".jpg", "WEBP": ".webp"}.get(image.format)
+                image.verify()
+        except (OSError, ValueError, Image.DecompressionBombError):
+            ext = None
+        if not ext:
+            return {"ok": False, "msg": "Choose a readable PNG, JPEG or WebP."}
+
+    with LOCK:
+        d, p, shots, _, _, media = lgc.load(pid)
+        path = os.path.join(d, "scenes.yaml")
+        doc = lgc.yload(path) or {} if os.path.isfile(path) else {}
+        scene = next((s for s in doc.get("scenes") or [] if str(s.get("id")) == str(body.get("scene"))), None)
+        if scene is None:
+            return {"ok": False, "msg": "Choose a scene first."}
+        plan = scene.setdefault("floor_plan", {})
+        rooms = plan.setdefault("rooms", [])
+        doors = plan.setdefault("doors", [])
+        key = str(body.get("room") or "")
+        room = next((r for r in rooms if str(r.get("id")) == key), None)
+        action = body.get("action")
+        if action == "save_room":
+            name = str(body.get("name") or "").strip()
+            look = str(body.get("look") or "").strip()
+            if not name or not look:
+                return {"ok": False, "msg": "Give the room a name and describe its look."}
+            if room is None:
+                if key:
+                    return {"ok": False, "msg": "This room no longer exists."}
+                room = {"id": f"room-{os.urandom(5).hex()}"}
+                rooms.append(room)
+            room.update(name=name[:160], look=look[:4000])
+        elif action in ("save_door", "remove_door"):
+            a, b = str(body.get("a") or ""), str(body.get("b") or "")
+            ids = {str(r["id"]) for r in rooms}
+            if a == b or not {a, b} <= ids:
+                return {"ok": False, "msg": "Choose two different rooms in this scene."}
+            doors[:] = [door for door in doors if {str(door["a"]), str(door["b"])} != {a, b}]
+            if action == "save_door":
+                doors.append({"a": a, "b": b, "via": str(body.get("via") or "").strip()[:500]})
+        elif room is None:
+            return {"ok": False, "msg": "Choose a room first."}
+        elif action == "master_shot":
+            selected = str(body.get("shot") or "")
+            if not any(str(s["id"]) == selected and s.get("status") != "cut" and not s.get("make")
+                       and str(s.get("scene")) == str(scene["id"]) and str(s.get("room")) == key for s in shots):
+                return {"ok": False, "msg": "Choose a camera shot from this room."}
+            room["master"] = selected
+        elif action == "upload_plate" and raw is not None:
+            rel = "masters/room-" + hashlib.sha256(raw).hexdigest() + ext
+            dest = os.path.join(d, rel)
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            atomic_write(dest, raw)
+            room["master"] = {"file": rel, "approved": False}
+        elif action == "approve_plate":
+            plate = room.get("master")
+            image = _abs(d, p, media, plate.get("file")) if isinstance(plate, dict) else None
+            if not image or image != body.get("file"):
+                return {"ok": False, "msg": "The room plate changed. Review the current image first."}
+            plate["approved"] = True
+        else:
+            return {"ok": False, "msg": "Choose a room edit."}
+        atomic_write(path, yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), recover=True)
+    return {"ok": True, "msg": "Room plan saved."}
 
 
 def scenes_info(pid, loaded=None):
@@ -4380,6 +4565,10 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, scene_master(self.pid, json.loads(raw or b"{}")))
             if u.path == "/api/scene/approve":
                 return self._send(200, scene_approve(self.pid, json.loads(raw or b"{}")))
+            if u.path == "/api/scene/rooms":
+                return self._send(200, edit_room_plan(self.pid, json.loads(raw or b"{}")))
+            if u.path == "/api/scene/room-plate":
+                return self._send(200, edit_room_plan(self.pid, {**q, "action": "upload_plate"}, raw))
             if u.path == "/api/shotlist":
                 return self._send(200, save_shotlist(self.pid, q.get("name", ""), raw))
             if u.path == "/api/beatsrequest":

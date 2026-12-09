@@ -131,7 +131,8 @@ def main():
     after = snapshot()
     new = sorted(set(after) - set(before))
     changed = sorted(k for k in before if before[k] != after.get(k))
-    check("nothing but the job file is written in the project", new == ["structure/" + name] and not changed, (new, changed))
+    check("only the job and its request record are written", set(new) == {
+        "structure/" + name, "structure/" + name + ".requests.json"} and not changed, (new, changed))
     mac_job = f"{MAC}/pipeline/projects/jiuweihu3/structure/{name}"
     check("prints the job's Mac path and the paste line", f"Job file: {mac_job}" in out and f"Open the job file {mac_job}" in out, out)
     text = open(js[0], encoding="utf-8").read()

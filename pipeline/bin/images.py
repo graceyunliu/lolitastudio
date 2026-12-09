@@ -406,7 +406,7 @@ def _status_to_stills_ready(d, p, shots, sids):
     return todo
 
 
-def cmd_ingest(d, p, media, key, takes_csv, shot_ids=None, shots=None, keys=None, by_name=None, ready_files=None):
+def cmd_ingest(d, p, media, key, takes_csv, shot_ids=None, shots=None, keys=None, by_name=None, ready_files=None, requests=None):
     """File inbox images. No key: each image by its own name (name_key); names Studio can't read stay in the inbox.
     A key: every image under that key (the old one-key use). by_name=True with a key: by name first, the rest under the key.
     Files changed in the last SETTLE_S seconds are left for the next run. Shots that were planned become stills_ready."""
@@ -451,6 +451,9 @@ def cmd_ingest(d, p, media, key, takes_csv, shot_ids=None, shots=None, keys=None
         ext = os.path.splitext(f)[1].lower()
         dst = os.path.join(sd, f"{k}_gpt{n}{ext}")
         shutil.move(os.path.join(inbox, f), dst)
+        if (requests or {}).get(k):
+            from studio_files import write_text
+            write_text(os.path.splitext(dst)[0] + ".json", json.dumps(requests[k], ensure_ascii=False, indent=2) + "\n")
         with take_lock(takes_csv), open(takes_csv, "a", encoding="utf-8", newline="") as fh:
             csv.writer(fh).writerow([datetime.date.today().isoformat(), k, "still", "chatgpt-desktop", "chatgpt image (Plus)",
                                      f"ingested from inbox ({f})", "0", "", "candidate", "", os.path.basename(dst), p.get("_version") or ""])
@@ -820,31 +823,58 @@ def openai_masters(d, shot_id):
 LAST_SENT = []          # [(path, label)] of the last frame_plan, in attach order: what the frames window shows (2026-11-28)
 
 
+def room_reference(d, p, media, shot, shots, which, *, editing=False):
+    import blocking
+    import geography
+
+    if not shot:
+        if geography.required(p):
+            raise geography.RoomMasterError("Choose a shot and room before editing this still.")
+        return None
+    scene = blocking.load_scenes(d).get(shot.get("scene"))
+    return geography.room_master_reference(p, scene, shot, shots, which,
+                                           lambda file: resolve(d, os.path.join(media, "stills"), file),
+                                           editing=editing)
+
+
 def frame_plan(d, p, P, shots, media, shot, shot_id, which, fix, provider, dry=False):
     """-> (refs, prompt, base): what a frame or fix sends, in attach order. Shared by every still provider; only where the
     masters come from differs (OpenAI: the Dreamina rule, a missing master skips the shot)."""
     sd = os.path.join(media, "stills")
+    import geography
+    try:
+        room = room_reference(d, p, media, shot, shots, which, editing=bool(fix))
+    except geography.RoomMasterError as error:
+        raise SystemExit(str(error)) from error
     if fix:
         src, instruction = fix[0], fix[1]
         extra = [resolve(d, sd, r) for r in (fix[2] if len(fix) > 2 else []) or []]
         extra = [r for r in extra if os.path.isfile(r)]
         srcp = resolve(d, sd, src)
         prompt = instruction.rstrip(". ") + ". Change nothing else: same people, positions, framing, light and style."
+        if room:
+            extra = [room[0]] + [path for path in extra if path != room[0] and path != srcp]
+            prompt += " Match the approved room master for the set layout and light."
         if extra:          # the stills check's references (auto-fix): the first image is the one to edit
             prompt += " Edit the first attached image; the other attached images are references only (faces, hair, costume, place)."
-        LAST_SENT[:] = [(srcp, "the still to edit")] + [(r_, "reference") for r_ in extra]
+        LAST_SENT[:] = [(srcp, "the still to edit")] + [(r_, room[1] if room and r_ == room[0] else "reference") for r_ in extra]
         return [srcp] + extra, prompt, os.path.splitext(os.path.basename(srcp))[0] + "_fix"
     line, cl = layout_for(d, shot)
     refs, lab = [], {}
+    if room:
+        refs.append(room[0])
+        lab[room[0]] = room[1]
     if provider == "openai":
         for r_, note in openai_masters(d, shot_id):
-            refs.append(r_)
-            lab[r_] = note
+            if r_ not in refs:
+                refs.append(r_)
+                lab[r_] = note
     else:
         for m in masters_for(p, shot_ref_ids(p, shot)):
             r_ = resolve(d, sd, m["file"])
-            refs.append(r_)
-            lab[r_] = master_label(m)
+            if r_ not in refs:
+                refs.append(r_)
+                lab[r_] = master_label(m)
     src_id = None
     if which == "end":
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -943,7 +973,9 @@ def cmd_frames(d, p, P, shots, media, shot_id, which, n, env, budget_left, takes
         out = os.path.join(out_dir, f"{base}_c{k}.png")
         save_still(item, out)
         log_still(d, takes_csv, shot_id, sm, spec, size, item, out, p.get("_version"), each,
-                  {"prompt": prompt, "refs": [os.path.basename(r) for r in refs]})
+                  {"prompt": prompt, "refs": [os.path.basename(r) for r in refs],
+                   "references": [{"path": path, "role": dict(LAST_SENT).get(path, "reference")} for path in refs],
+                   **({"retake_reason": fix[1]} if fix else {})})
         if prov == "openai":
             print(f"cost ${item['cost']:.4f} ({'from OpenAI usage' if item['cost_src'] == 'usage' else 'estimated, no usage in the answer'}; "
                   f"{_tok_text(item.get('usage'))})")

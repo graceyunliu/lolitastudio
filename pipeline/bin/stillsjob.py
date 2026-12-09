@@ -470,6 +470,11 @@ def build_still(ctx, key):
     shot = next((s for s in shots if s.get("id") == sid), None)
     if not shot:
         return None, f"{key}: no shot {sid} in shots.yaml"
+    import geography as geo
+    try:
+        room = I.room_reference(d, p, media, shot, shots, which)
+    except geo.RoomMasterError as error:
+        return None, f"{key}: {str(error).removeprefix(sid + ': ')}"
     if which == "start":
         import lgc
         ch = lgc.chain_from(shot, shots)
@@ -527,29 +532,10 @@ def build_still(ctx, key):
             notes.append(f"{key}: layout guide not attached: {why}.")
     elif which == "start" and sec and not sec["guide"]:
         notes.append(f"{key}: no layout guide, as the kit says for this shot.")
-    # the set master: the approved still of this scene's wide, so every later still of the scene is the same room
-    try:
-        import geography as geo
-        scn = (ctx.get("scenes") or {}).get(shot.get("scene")) if isinstance(ctx.get("scenes"), dict) else None
-        if scn is None:
-            import blocking as _Bk
-            scn = _Bk.load_scenes(d).get(shot.get("scene"))
-        mid_shot = geo.master_shot(scn, shots) if scn else None
-        mshot = next((x for x in shots if str(x.get("id")) == str(mid_shot)), None) if mid_shot else None
-        if which == "start" and mshot and mshot is not shot and mshot.get("keeper_still") and (shot.get("room") and geo.plan(scn)[0]):
-            mp = I.resolve(d, os.path.join(media, "stills"), mshot["keeper_still"])
-            if os.path.isfile(mp):
-                refs.append((mp, f"the room (set master, shot {mshot['id']}): same room, same walls, ceiling, windows, floor and light; "
-                                 "only the camera angle and the people change. Do not use its people or its framing"))
-            else:
-                notes.append(f"{key}: the set master {mshot['id']} has no approved still on disk yet, so the room is not attached.")
-        elif which == "start" and mshot and mshot is not shot and not mshot.get("keeper_still") and shot.get("room") and geo.plan(scn)[0]:
-            notes.append(f"{key}: the set master {mshot['id']} is not approved yet; approve it first so this still can match its room.")
-    except Exception as exc:
-        notes.append(f"{key}: set master not attached ({exc}).")
+    if room:
+        refs.append(room)
     # the camera setup's reference: the approved still of an earlier shot from this same setup (same camera, distance, room)
     try:
-        import geography as geo
         sref = geo.setup_reference(shot, shots) if which == "start" else None
         if sref:
             rp = I.resolve(d, os.path.join(media, "stills"), sref["keeper_still"])
@@ -668,11 +654,15 @@ def build_job(pid, keys, out=None):
     shape = "16:9 (wide)" if wide else "9:16"
     shape_long = "wide 16:9 (for example 1672 x 941 or 1920 x 1080)," if wide else "tall 9:16 (for example 941 x 1672 or 1080 x 1920),"
     L = [f"# Stills job from Studio: {title}", "", HEADER.format(shape=shape), "", HEADER2.format(shape_long=shape_long), ""]
+    requests = {}
     if stills:
         L += [f"Stills in this job: {len(stills)}. Output files: " + ", ".join(os.path.basename(s["out"]) for s in stills) + ".", ""]
         look = fixed_look(kit, P, signatures(d, ctx["shot_ids"]), any(s["guide"] for s in stills), ctx["shot_ids"])
         L += ["## The fixed look (read once; it applies to every still below)", "", look, ""]
         for i, s in enumerate(stills, 1):
+            requests[s["key"]] = {"prompt": look + "\n\n" + s["card"],
+                                  "references": [{"path": path, "role": role} for path, role in s["refs"]],
+                                  "request_source": "ChatGPT stills job"}
             L += [f"## Still {i} of {len(stills)}", "", f"Output path: {s['out']}", "",
                   "Reference images (open each from disk, in this order):"]
             L += [f"{j}. {mac} : {role}" for j, (mac, role) in enumerate(s["refs"], 1)] or ["(none)"]
@@ -695,6 +685,9 @@ def build_job(pid, keys, out=None):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
+    from studio_files import write_text
+    import json
+    write_text(path + ".requests.json", json.dumps(requests, ensure_ascii=False, indent=2) + "\n")
     return path, text, warns, notes, d
 
 

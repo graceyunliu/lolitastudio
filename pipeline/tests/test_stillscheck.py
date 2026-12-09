@@ -47,7 +47,7 @@ for sid, block in shots:
         v = "KEEP"
         if sid == "S01" and "start" in part:
             v = "FIX"
-        rows.append(f"| {sid} | {part} | 9:16 | on the left third | sun left | on model | cut works | **{v}** |")
+        rows.append(f"| {sid} | {os.path.basename(f)} | 9:16 | on the left third | sun left | on model | cut works | **{v}** |")
 if mode == "extra":
     rows.append("| S99 | start gpt1 | x | x | x | x | x | **REDO** |")
 md = ("# Stills check: test (2026-11-28)\n\nChecked by the stand-in. Nothing was changed or approved.\n\n## Verdicts\n\n"
@@ -236,7 +236,7 @@ def main():
     check("check file: S01's worst verdict (FIX on the start) is the one Studio reads", V["S01"]["verdict"] == "FIX", V.get("S01"))
     sc = ui.stills_check(d, (os.path.join(d, "media", "stills"),))
     check("check file: the drawer's verdict names the stills, start and end apart when they differ",
-          "start gpt1" in sc["S01"]["still"] and sc["S01"]["by_kind"].get("start") == "FIX" and sc["S01"]["stale"] is False, sc.get("S01"))
+          "S01_start_gpt1.png" in sc["S01"]["still"] and sc["S01"]["by_kind"].get("start") == "FIX" and sc["S01"]["stale"] is False, sc.get("S01"))
     mf = path[:-3] + ".stills.json"
     man = json.load(open(mf, encoding="utf-8")) if os.path.exists(mf) else {}
     check("run: a manifest of the stills it was given (name, size, sha1) sits next to the check",
@@ -298,6 +298,26 @@ def main():
     check("Jobs: the task is done with the file named and the counts", jt.get("state") == "done" and "stills-check-" in jt.get("msg", "") and "KEEP" in jt.get("msg", ""), jt)
     check("run route: nothing due means nothing starts", not ui.stills_check_run("jiuweihu4", {}).get("ok"))
     check("changfengyao plan: S10 is not offered", "S10" not in ui.stills_check_plan("changfengyao")["shots"])
+
+    # The approval endpoint needs a KEEP for the exact current bytes, even when a file keeps its name.
+    failed = ui.review("jiuweihu4", {"shot": "S01", "action": "start", "file": s01["stills"][0]})
+    check("a FIX cannot be approved", failed.get("still_check_blocked") and "did not pass" in failed["msg"], failed)
+    body = {"shot": "S06", "action": "start", "file": os.path.join(st, "S06_start_gpt2.png")}
+    check("an exact KEEP can be approved", ui.review("jiuweihu4", body)["ok"])
+    with open(body["file"], "ab") as image:
+        image.write(b"replacement")
+    stale = ui.review("jiuweihu4", body)
+    check("a replacement with the same name needs its own check", stale.get("still_check_blocked") and "exact image" in stale["msg"], stale)
+    loaded = lgc.load("jiuweihu4")
+    replacement = next(shot for shot in loaded[2] if shot["id"] == "S06")
+    check("a replaced approved still is no longer an upstream approval",
+          replacement.get("stale_frame_approvals") == ["start"] and not replacement.get("keeper_still")
+          and "S06" in lgc.production_prerequisite(loaded[0], loaded[1], loaded[2]), replacement)
+    check("Grace can override with a reason", ui.review("jiuweihu4", {**body, "override_reason": "Approved as a test."})["ok"])
+    review = lgc.yload(os.path.join(d, "review.yaml"))
+    check("the override records its reason and image digest",
+          any(row.get("S06", {}).get("start_check_override", {}).get("sha1") == lgc._sha1(body["file"])
+              and row["S06"]["start_check_override"]["reason"] == "Approved as a test." for row in review.values()))
 
     # ---- the page
     html = open(os.path.join(PIPE, "bin", "ui.html"), encoding="utf-8").read()

@@ -2,6 +2,19 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-09 Room editing and continuity approval in Studio
+
+- Scenes edits rooms and doors and approves a room's reference plate or master shot. The shot drawer shows the room master beside the still.
+- Studio saves the prompt and references beside API and Studio-run ChatGPT stills. The room check opens the same approved plate the generator used. Upstream failures stop later approvals, and automatic retakes stop after two unsuccessful rounds.
+
+## 2026-12-09 Still approvals require a check of that image
+
+- Each new stills-check result names the image and records its input digest. The drawer and approval route require a current KEEP or a reasoned override.
+
+## 2026-12-09 A room's approved master goes to both stills paths
+
+- ChatGPT and API stills share room-master selection and stop when approval is missing. A room can use a designated shot or an approved reference plate. A failed geography check keeps the plan stage open.
+
 ## 2026-12-08 Story review before video generation
 
 - Studio checks saved structured outlines and pauses video generation when the current review is missing or flags a story issue. Findings include the reason, proposed fix, and responsible stage.
