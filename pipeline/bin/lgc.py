@@ -1830,6 +1830,10 @@ def cmd_group(a):
     gi = group_info(d, p, shots, g, groups)
     if a.show:
         print(gi["full"]); return
+    if not a.dry_run:
+        from story_review import blocker
+        if reason := blocker(d, p):
+            sys.exit(reason)
     model = a.model or gi["model"]
     lo, hi = V.DURATION.get(model, (3, 10))
     dur = int(a.duration or max(lo, clip_seconds(gi["duration"])))
@@ -2068,6 +2072,10 @@ def cmd_video(a):
     sys.path.insert(0, HERE)
     import videogen as V
     d, p, shots, edit, takes, media = load(a.id)
+    if not a.dry_run:
+        from story_review import blocker
+        if reason := blocker(d, p):
+            sys.exit(reason)
     E = env()
     cap = p.get("project", {}).get("budget_cap_usd")
     ids = a.batch.split(",") if a.batch else [a.shot]

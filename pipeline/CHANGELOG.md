@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-08 Story review before video generation
+
+- Studio checks saved structured outlines and pauses video generation when the current review is missing or flags a story issue. Findings include the reason, proposed fix, and responsible stage.
+- The reviewer response requires one answer per question. Single and batch video requests show the same Story link when blocked.
+
 ## 2026-12-08 21:28: every Studio tab passes the UX budget
 
 - Jobs shows failed and active work first with human labels, a concise reason and Fix input; Room folds team setup and usage; Story folds the full check; Scenes leads with the map; Cut asks for the edit plan before Build.

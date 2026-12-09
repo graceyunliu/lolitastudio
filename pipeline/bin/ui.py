@@ -42,6 +42,7 @@ import capability_runner  # noqa: E402
 import knowledge_feedback  # noqa: E402
 import knowledge_health_service  # noqa: E402
 import reference_study  # noqa: E402
+import story_review  # noqa: E402
 import studio_routes  # noqa: E402
 import studio_preproduction_routes  # noqa: F401,E402 (registers modular routes)
 from studio_files import append_jsonl, atomic_write, take_lock  # noqa: E402
@@ -566,6 +567,7 @@ def state(pid):
         formats=formats, rubric=rub, character_bibles=bible_view(d, p), audience_test=audience_tests.project_state(p),
         story_check=open(scf, encoding="utf-8").read() if os.path.exists(scf) else None,
         story_check_date=datetime.date.fromtimestamp(os.path.getmtime(scf)).isoformat() if os.path.exists(scf) else None,
+        outline_review=story_review.state(d, p),
         style=pr.get("style"), style_stages=pr.get("style_stages"),
         song={"lines": song.get("lines") or [], "beat_grid": song.get("beat_grid")} if song else None,
         masters=[{**m, "path": _abs(d, p, media, m.get("file"))} for m in p.get("masters") or []],
@@ -3275,6 +3277,10 @@ def _total_text(items):
 
 def estimate(pid, body):
     d, p, shots, edit, takes, media = lgc.load(pid)
+    if body["kind"] in ("beat", "clips"):
+        reason = story_review.blocker(d, p)
+        if reason:
+            return {"ok": False, "msg": reason, "errors": [reason], "story_blocked": True}
     left = _left(d, p, takes)
     items, errors = [], []
     mc = None
@@ -3494,6 +3500,11 @@ def spend_now(pid, body):
         if not exp or exp[1] != _sig(body) or exp[2] != pid:
             return {"ok": False, "msg": "This confirmation expired or doesn't match this project and request. Check the cost again."}
         TOKENS.pop(tok)
+    if body["kind"] in ("beat", "clips"):
+        directory, project, *_ = lgc.load(pid)
+        reason = story_review.blocker(directory, project)
+        if reason:
+            return {"ok": False, "msg": reason}
     if body["kind"] == "frames":
         n = int(body.get("n") or 1)
         try:
@@ -4059,7 +4070,7 @@ def fingerprint(pid):
     h = hashlib.md5()
     sroot = os.path.join(d, "scenes")
     sdirs = [os.path.join(sroot, x) for x in os.listdir(sroot)] if os.path.isdir(sroot) else []
-    for root in [d, p.get("_media"), p.get("_vroot"), p.get("_stills_v"), p.get("_clips"), os.path.join(p.get("_media") or d, "stills"),
+    for root in [d, os.path.join(d, "source"), p.get("_media"), p.get("_vroot"), p.get("_stills_v"), p.get("_clips"), os.path.join(p.get("_media") or d, "stills"),
                  os.path.join(p.get("_media") or d, "inbox"), sroot] + sdirs:
         if root and os.path.isdir(root):
             for f in sorted(os.listdir(root)):
@@ -4394,6 +4405,8 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, set_format(self.pid, body["format"]))
             if u.path == "/api/modules":
                 return self._send(200, set_modules(self.pid, [str(x) for x in body.get("modules") or []]))
+            if u.path == "/api/outline-review":
+                return self._send(200, queue_outline_review(self.pid, json.loads(raw or b"{}")))
             if u.path == "/api/storycheck":
                 return self._send(200, storycheck_packet(self.pid))
             if u.path == "/api/beat":
@@ -4596,6 +4609,32 @@ def _waiting_for_limit(task, now):
 
 
 _LIMIT_RETRIED = set()
+
+
+_OUTLINE_REVIEWS = {}
+
+
+def queue_outline_review(pid, body):
+    directory, project, *_ = lgc.load(pid)
+    snapshot = story_review.inputs(directory, project)
+    if not snapshot or body.get("revision") != snapshot[0]:
+        return {"ok": False, "msg": "The outline changed. Reload Story and try again."}
+    with LOCK:
+        current = story_review.state(directory, project)
+        previous = _OUTLINE_REVIEWS.get(pid)
+        if not current or current["revision"] != snapshot[0]:
+            return {"ok": False, "msg": "The outline changed. Reload Story and try again."}
+        if current["status"] != "pending":
+            return {"ok": True, "msg": current["message"]}
+        if previous and (previous["task"]["state"] == "running" or
+                         previous["revision"] == snapshot[0] and not body.get("retry")):
+            task = previous["task"]
+            return {"ok": True, "task": task["id"], "msg": task["msg"],
+                    "busy": previous["revision"] != snapshot[0]}
+        task = _task(pid, "story", "capability", "Check the story", 0,
+                     lambda: story_review.run(directory, project, snapshot))
+        _OUTLINE_REVIEWS[pid] = dict(revision=snapshot[0], task=task)
+        return {"ok": True, "task": task["id"], "msg": "Checking the current outline."}
 
 
 def auto_retry_prompts(once=False):

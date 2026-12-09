@@ -734,6 +734,7 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
       <summary>Character bibles</summary><div id="character-bible-cards"></div>
     </details>
     <section class="panel" id="project-audience-test" hidden style="margin-bottom:14px"></section>
+    <section class="panel" id="outline-review" hidden></section>
     <details class="panel" id="screport" hidden></details>
   </section>
   <section id="tab-scenes" hidden>
@@ -1502,8 +1503,42 @@ function renderStory(){
   renderDev();
   renderCharacterBibles();
   renderProjectAudienceTest();
+  renderOutlineReview();
+  requestOutlineReview();
   $("#screport").hidden=!S.story_check;
   $("#screport").innerHTML=S.story_check?`<summary><b>Story check</b> <span class="meta">${esc(S.story_check_date||"")} · open full review</span></summary><div class="md" style="margin-top:12px">${md(S.story_check)}</div>`:"";
+}
+let outlineRequest = null;
+async function requestOutlineReview(retry=false){
+  const review=S?.outline_review;
+  if(review?.status!=="pending"||outlineRequest) return;
+  const key=S.id+"/"+review.revision;
+  if(!retry&&requestOutlineReview.sent===key) return;
+  const pending=api("/api/outline-review",{revision:review.revision,retry});
+  outlineRequest=pending;
+  try{
+    const reply=await pending;
+    if(reply.ok&&!reply.busy) requestOutlineReview.sent=key;
+    if(retry) toast(reply.msg);
+    if(!reply.busy) pollJobs();
+  }catch(error){
+    if(retry) toast("Could not start the story check. Try again.");
+  }finally{outlineRequest=null}
+}
+function renderOutlineReview(){
+  const panel=$("#outline-review"), review=S?.outline_review;
+  panel.hidden=!review;
+  if(!review) return;
+  const task=(typeof JTASKS==="undefined"?[]:JTASKS).find(t=>t.pid===S.id&&t.what==="Check the story");
+  const pending=review.status==="pending";
+  const message=pending&&task?.state==="failed"?"The check did not finish. Retry to continue."
+    :pending&&task?.state==="running"?"Checking the outline…":review.message;
+  const rows=review.rows||[];
+  panel.innerHTML=`<h3>Story check</h3><p>${esc(message)}</p>${pending&&task?.state!=="running"?'<button class="btn small" id="retry-outline-review">Run story check</button>':""}
+    ${rows.length?`<details><summary>Review findings</summary><ul>${rows.map(row=>`<li><b>${esc(row.question)}</b> · ${esc(row.status==="n/a"?"Not applicable":row.status==="flag"?"Flag":"Pass")}
+      ${row.status==="flag"?`<div>${esc(row.reason)}</div><div>${esc(row.fix)} · ${esc(row.stage)}</div>`:""}</li>`).join("")}</ul></details>`:""}`;
+  const retry=$("#retry-outline-review");
+  if(retry) retry.onclick=()=>requestOutlineReview(true);
 }
 // The shot drawer lives only on the tabs that open it (Shots; Beats opens it by switching to Shots). Any other tab closes
 // it, and coming back does not reopen it until a card is clicked (Grace, Nov 28 01:12: it covered the Room's side panel).
@@ -2377,6 +2412,7 @@ async function costFlow(body,after){
   const box=$("#mbox"); $("#modal").classList.add("on");
   box.classList.remove("costwin"); box.innerHTML=`<h3>Checking the cost…</h3><p class="meta">Nothing is spent yet.</p>`;
   const r=await api("/api/estimate",body);
+  if(r.story_blocked) return showStoryBlock(r.msg);
   const frames=body.kind==="frames";
   const beat=body.kind==="beat";
   const title=frames?`${body.end?"End frame":"Start frames"} for ${body.shot}`:beat?`Beat take for ${body.beat}`:(body.shots?`Clips for ${body.shots.length} shots`:`Clip for ${body.shot}`);
@@ -2548,8 +2584,16 @@ async function vpEditor(el,id,inDialog,restTo){
 let CAPT=[],JTASKS=[];   // the latest capability tasks and Studio tasks from /api/jobs (pollJobs)
 const promptBusy=id=>JTASKS.some(t=>t.kind==="capability"&&t.state==="running"&&t.shot===id)||CAPT.some(t=>["write_group_prompt","direct_group_prompt"].includes(t.capability)&&(t.scope||{}).group===id&&["prepared","running","needs_approval"].includes(t.status));
 // Dec 7: several beats with approved frames and prompts, one cost check for all of them, then each is sent in turn
-async function batchGenerate(ids,bt){bt.disabled=true;bt.textContent="Checking the cost…";const ok=[],bad=[];let total=0,unit="";
+function showStoryBlock(message){
+  $("#modal").classList.add("on");
+  const box=$("#mbox");
+  box.classList.remove("costwin");
+  box.innerHTML=`<h3>Story check</h3><p>${esc(message)}</p><button class="btn primary" id="open-outline-review">Open Story</button>`;
+  $("#open-outline-review").onclick=()=>{closeModal();tab("story");$("#outline-review").scrollIntoView()};
+}
+async function batchGenerate(ids,bt){const label=bt.textContent;bt.disabled=true;bt.textContent="Checking the cost…";const ok=[],bad=[];let total=0,unit="";
   for(const id of ids){const b=S.beats.find(x=>x.id===id);const body=clipBodyDefault(S,{kind:"beat",beat:id,model:b.model});const r=await api("/api/estimate",body);
+    if(r.story_blocked){bt.disabled=false;bt.textContent=label;return showStoryBlock(r.msg)}
     if(r.token&&r.ok!==false&&!r.needs_model_ok){ok.push({body,token:r.token,cost:r.total_text||""});total+=+(r.total||0)}else bad.push(`${id}: ${plainMsg((r.errors||[])[0]||r.msg||"not ready")}`)}
   const box=$("#mbox");$("#modal").classList.add("on");
   box.innerHTML=`<h3>Generate ${ok.length} beat${ok.length===1?"":"s"}</h3><p>${esc(ok.map(x=>x.body.beat+(x.cost?" ("+x.cost+")":"")).join(", "))}</p>
@@ -3490,6 +3534,8 @@ async function stillsViaApi(ids,b){let made=0,cost=0,fail=[];b.disabled=true;
 async function pollJobs(){
   let J; try{J=await api("/api/jobs")}catch(e){return}
   CAPT=J.capability_tasks||[];JTASKS=J.tasks||[];
+  if(curTab()==="story"&&S?.outline_review?.status==="pending") renderOutlineReview();
+  if(S?.outline_review?.status==="pending") requestOutlineReview();
   {const sig=JSON.stringify(CAPT.map(x=>[x.id,x.status]));if(sig!==window._capSig){window._capSig=sig;if(S&&S.beats&&typeof renderBeats==="function"&&$("#beats"))try{renderBeats()}catch(e){}}}
   stillsPending=J.tasks.filter(t=>t.kind==="stills_codex"&&t.state==="running").flatMap(t=>t.keys||[]);
   paintStillsRun();

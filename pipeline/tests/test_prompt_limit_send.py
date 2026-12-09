@@ -2,6 +2,7 @@
 """A beat whose approved prompt is over the provider's limit is not sent; Studio hands it back to the Seedance engineer
 (Dec 7, 罗真与杨也 G10: a 4,977-character prompt went to Dreamina, which takes 4,000, and failed). No paid call, no Claude call."""
 import os, sys, tempfile, time
+from unittest.mock import patch
 import yaml
 
 BIN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bin")
@@ -32,7 +33,9 @@ def main():
     def spend(beat):
         body = {"kind": "beat", "beat": beat, "model": "seedance_dreamina", "token": "tok" + beat}
         ui.TOKENS["tok" + beat] = (time.time() + 60, ui._sig(body), pid, 0)
-        return ui.spend_now(pid, body)
+        # This fixture exercises prompt limits after the story check has passed.
+        with patch.object(ui.story_review, "blocker", return_value=""):
+            return ui.spend_now(pid, body)
     r = spend("G1")
     check("an over-limit prompt is not sent", not r["ok"] and not sent, r)
     check("the refusal says why and what happens next", "4977" in r["msg"] and "4000" in r["msg"] and "Seedance engineer" in r["msg"], r["msg"])
