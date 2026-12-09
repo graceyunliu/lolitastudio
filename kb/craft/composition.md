@@ -37,6 +37,7 @@ So: default to the three rules, and break them only when the emotion asks for it
 - **First-person / 梦女 POV shots:** there is no shoulder to shoot over; the viewer is the hero. The POV version of rule 1 is a foreground element of "your" body (sleeve edge, hand, fan, teacup) soft in the frame, with the other character on a third looking at the lens. See `pov-and-seams.md`.
 - **Palace and court scenes:** centered symmetry is correct for power (the throne, a ceremony). Save it for those moments so it keeps its weight; use thirds everywhere else.
 - **Landscape establishing shots** (楚汉 battlefield, 大明宫): low horizon for the sky and scale before a battle; high horizon for an army or road stretching away.
+- **Establish a city from the street, looking up** (Grace, Dec 8; establishing shots, 仙侠 cities too). Put the camera at a walker's height and tilt up into a world layered in height: bridges stacked over bridges, a rail line, things flying overhead, trees and one lit shop at street level. Slow push or tilt, about 4 s a shot. For a 仙侠 city: stacked 廊桥 and 飞阁, boats or 御剑 figures overhead, a lit 茶肆 below. Production designer writes the layers into the set line. *From: `sources/20261208_dreamora-scifi-city-streetlevel*` (AI, Instagram). Seen once.*
 - **Shot ledger:** add a `composition` field per shot (thirds L/R, center-by-intent, OTS, lead room direction, horizon high/low) so QC can check it.
 
 ## Eastern composition: 三远, Northern vs Southern Song, three layouts
@@ -61,7 +62,10 @@ So: default to the three rules, and break them only when the emotion asks for it
 
 Prompt phrasing: `Southern Song cropped composition, a single cliff corner on the left third, a lone boat, vast empty misty water filling the right, ink wash` · `Northern Song panoramic composition, monumental central peak, layered mountains rising to the top of the frame, tiny travelers at the bottom`.
 
-## Sets that tell a story (game concept art)
+## Game concept art (three posts by 耿嘉辉 / 灯光狮)
+Three 小红书 posts by one game concept artist, studied Nov 21 to Dec 7. They apply to any film. One check covers all three: the squint test (in "Shape relationships" below).
+
+### Sets that tell a story
 *From: 小红书 耿嘉辉 / 灯光狮 "游戏美术原画拆解（十三）", 2026-11-21 (172 likes, 70 saves). Five annotated concept paintings from Cyberpunk 2077: Phantom Liberty (Marthe Jonkers, Alexander Dudar, CD PROJEKT RED) and The Last of Us Part II (Naughty Dog, One Pixel Brush). Sources: `sources/20261129_dengguangshi_changjing13_01.jpg` to `_06.jpg`. Untested. The account posts a numbered series; later issues may be worth a look.*
 
 1. **Ruin is structure, not dirt (环境叙事).** Show the roof broken open to the sky, cables sagging across the view, plants grown in from outside. Draw how it broke and what grew in first; add grime last.
@@ -70,21 +74,85 @@ Prompt phrasing: `Southern Song cropped composition, a single cliff corner on th
 4. **Frame the ruin, leave a bright gap (框景构图).** Dark trunks and walls close in the sides, a fallen bridge sits overhead like a heavy door frame, and the light opens in the middle where the person stands.
 5. **A small warm accent wins (色彩焦点).** A grey-green city, a little orange fire, and heavy smoke wrapped around it: the distant fire still pulls the eye because it is the only warm color. Don't paint the whole city orange.
 
-How to check a still: blur it and turn it grey; the path, the frame and the bright gap should still read.
+Check: the squint test below; the path, the frame and the bright gap should still read.
 
 Prompt phrasing: `collapsed concrete bridge overhead framing the view like a heavy doorway, dark walls closing in on both sides, a bright open gap in the middle where a small figure stands` · `vast grey-green ruined city, one small orange fire in the distance wrapped in thick dark smoke, the only warm color in the frame`.
 
-## Light that shapes and leads (game concept art)
+### Light that shapes and leads
 *From: 耿嘉辉 / 灯光狮 "游戏美术原画拆解干货分享（十四）", 2026-11-29 (84 likes, 43 saves). Six annotated paintings from 007 First Light (Irene Andersen, Mees van Hout, Thomas Pulluelo). Sources: `sources/20261130_dengguangshi_changjing14_01.jpg` to `_07.jpg`. Untested. Same series as "Sets that tell a story" above.*
 
 1. **Three lights, three jobs (灯光塑形).** Key light from one side sets the form (where the bright side sits gives direction); fill only lifts the dark side to show detail without flipping light and dark; rim light draws an edge along the neck and back to separate the subject from the background.
 2. **Material decides the highlight (灯光与材质).** One lamp leaves three shapes: wet floor = a full mirror reflection; wall and fog = only a soft gradient; metal pipe = one narrow bright line. Set roughness per material: wet floor lowest, metal a narrow highlight, walls highest.
-3. **Brightness gap leads the eye (高光差).** Give the target the one brightest patch; keep the surroundings lower; leave one small secondary highlight. Check: turn it grey; the center must still read brightest.
+3. **Brightness gap leads the eye (高光差).** Give the target the one brightest patch; keep the surroundings lower; leave one small secondary highlight. Check: the squint test below; the centre must read brightest.
 4. **Rim light separates (轮廓光).** When subject and background are close in brightness they blur together: in front of a bright background make the subject a dark silhouette; in front of a dark background add a narrow back rim only on the outline.
 5. **Indoor soft light (室内柔光).** Soft light comes from a large source: long transitions, not a brighter room. Texture shows through relief, grilles and inlay; drop the floor roughness a little to keep one bright reflection so the soft light does not go grey.
 6. **Ambient light has a direction (环境光).** Light enters from one side and falls off across the room; the middle ground carries the falloff; the shadow side stays dark but the foreground outline still reads. Don't fill evenly with skylight.
 
 Prompt phrasing: `single key light from the left shaping the form, low fill on the shadow side, thin rim light along the shoulders separating him from the dark background` · `wet stone floor mirroring the lantern, matte walls with only a soft gradient, a single narrow highlight on the bronze` · `soft daylight entering from one side of the hall and falling off toward the back, the far side dark but the foreground silhouette still readable`.
+
+### Shape relationships (构成关系)
+*From: 耿嘉辉 / 灯光狮 "详解游戏美术中的构成关系", 小红书, 2026-11-17 (309 likes, 257 saves). 20 pages; examples from Control and Control Resonant (Remedy) and other concept art. Sources: `sources/20261207_dengguangshi_goucheng_01.jpg` to `_20.jpg`. Same author as the two parts above; general for any film (Grace, Dec 7). Untested on our generators. Where it repeats a rule above, it is marked "confirms".*
+
+The point: two frames with the same detail and quality, and the one people pick first is the one that reads at a glance. The difference is not how well things are drawn but how the shapes relate.
+
+1. **The squint test, with numbers.** Blur the frame, drop the colour, squeeze it to four grey levels. A good frame still reads as three or four big blocks of brightness and the brightest block is where the eye should go; a frame that breaks into many small pieces was never organized, and more detail will not save it. (This is the one check for all three posts; it replaces the separate blur-and-grey checks they had.)
+2. **Point, line, area.** A lamp, a person or a window is a point; edges, roads and cables are lines; walls, sky and ground are areas. What a thing is in the frame depends on its share of the frame, not its real size: the same person is a point far away and an area up close.
+3. **Big, medium, small (6:3:1).** Three equal shapes leave the eye bouncing with nowhere to start. Make one big, one medium, one small, by area roughly 6:3:1 (the same idea as 60-30-10 in interior colour): the big one sets the structure, the medium one the zones, the small one carries detail. The smallest is often the focus: size and importance are not the same thing.
+4. **Light and dark first.** Brightness is read before colour and detail, so plan the frame in black, white and grey before colour (photographers call it 看影调). Light comes after composition: it strengthens the light and dark blocks you already have; it cannot rescue a frame without them. (Confirms "a small warm accent wins".)
+5. **Busy and quiet (疏密).** Detail spread evenly reads as noise. Pack detail at the focus and leave rest areas elsewhere: big plain walls, ground, sky (疏可走马，密不透风).
+6. **One direction.** Every line (perspective, roofs, roads, cables, how props lie) points the eye somewhere; lines that point everywhere make the eye wander. Gather them on the focus or the path. (Confirms "Leave a path for the eye".)
+7. **Balance.** Symmetry reads stable and solemn: halls, gates, rituals, bosses. Off-balance, heavy near the pivot and light far out, reads natural and alive. Choose by what the viewer should feel.
+
+Named layouts from the post (options): **all lines to the centre** (a domed hall, cables like spokes, one bright cold point at the end: a boss room or an altar); **frame plus scale** (V-shaped cliff walls, the brightest light in the gap, tiny figures on a bridge); **symmetry with a heavy top** (the darkest mass hangs overhead on thin supports, details squeezed into one bright floor strip: pressure); **frame plus one curve** (all straight lines and one elliptical ring that becomes the skeleton); **one-point perspective plus frame within frame** (every line runs to a red-lit doorway); **one pillar splits the space** (a giant column halves the frame, repeated motifs climb it to a skylight).
+
+Its one-line summary: 大块先分，主次再定；疏密有致，方向归一；一处最强，其余让路。
+
+**For our pipeline:** block the composition in the still or the layout guide before the look prompt; run the squint test at the stills check (three or four blocks, the brightest on the focus); shrink a frame to thumbnail size and check it still reads (a phone viewer sees it small).
+
+## Framing that carries the plot (seen Dec 7; Grace keeps the idea)
+Grace (Dec 7): camera choices should "resonate with the meaning of the plot", never be there "to make the video look more skillful". Before a framing or insert goes into the plan, answer: what does this tell us about the story right now? If the only answer is that it looks skilled, drop it.
+- **Outsider through a gap.** In 悍妻进门 the heroine who woke up in a stranger's life watches her new family through a gap in the door (11, 23.5, 51.5 s): she has not stepped in yet. Deck: `frame_in_frame`.
+- **Distance as an empty seat.** In 《徐徐赴新光-2》's back-seat wide (15 s) she sits against the far door holding funeral chrysanthemums, the empty middle seat between them; he faces her, she faces forward.
+- **Push in at the line that lands.** 《年下舅舅》: the camera pushes to his eyes as the child says her mother's name (4.5 to 6 s).
+- **The neglect nobody says.** 《年下舅舅》: the child's bare feet among broken bottles (28.5 s); the last crumbs in her palm (noodles part, 2 to 3 s); hands tight on a glass under a smile (44 s).
+- **Crowd geography.** In a crowd the hero crosses the screen one way from start to end; every camera and every face in the crowd points at her; one overhead wide re-establishes the whole crowd with her at the centre (the umbrella), then back to her level (《我的超级女星》 1 to 37 s; Grace picked it, Dec 8; `sources/narrative-refs/20261208_zhoutianyu-*`).
+- **Status gap in one wide.** He in rags and chains on the dark side of a wooden post, she in bright silk in the sunbeams on the other side; the post splits the frame (prisoner first sight, 0 and 10 s). Then his point of view at her through the bars. Deck: `frame_in_frame`.
+- **Contrast in one frame.** A man in a black suit with a row of bodyguards, praying with eyes closed before a golden Buddha: power and humility at once, before anything happens (CEO temple, 0 to 4 s; 83.9K likes). Grace (Dec 8) picked it.
+- **Height says the relationship.** He lands crouched on the railing right above her; she looks up at him (Boss Drama 20.5 to 23 s). Who is higher in the frame, and who looks up, shows the dynamic before a word.
+*Sources: `sources/narrative-refs/20261207_tinycinema-*`, `_tb1king-*`, `_axin-*`, `20261208_pinedrama-bossdrama-entrance*`, `_pinedrama-prisoner-first-sight*`, `_ceo-temple-first-sight*`. Each seen once.*
+
+## Showing a character's power: angle, light and the face (options; seen Dec 8)
+*From: Boss Drama (PineDrama AI 短剧 ad, `sources/narrative-refs/20261208_pinedrama-bossdrama-entrance*`). Seen once. Grace (Dec 8) picked the light and the camera angles. **Use when** a character should read as powerful or arrive as a hero; any genre.*
+- **Camera below her almost the whole way:** boots at ground level, torso and face from below, the bow and the knife against the sky.
+- **One light per section, and the light touches the eye:** a gold ring of light sweeps behind her profile and crosses her eye (3.5 s); cold blue god rays in the forest; a sunburst straight behind the drawn bow. Write the light's path and where it hits the face into the prompt, not only its colour.
+- **The biggest hero frame sits on the music drop** (bow into the sun at 9.8 s). Confirms `editing.md`: only the three or four biggest cuts on a beat. Deck: `music_build_reveal`.
+- **A power wakes on the face, in macro** (any power awakening, hero or villain; Grace, Dec 8). The mark on the forehead ignites and settles into an ornament as he smiles (6.5 to 10.5 s); his hands cross over his face and pull away to reveal it, then hold a pose (20.5 to 25 s). Keep the effect on the face, not around the body. Deck: `mark_ignites`, `hands_reveal_face`. *From: a live-action 仙侠 fan edit, `sources/narrative-refs/20261208_veilofshadows-face-awakening*` (28.5K likes, 2,705 saves).*
+- **A look into the lens, on purpose.** For a villain or a power awakening a seat may propose the character staring into the lens, marked as a choice (Grace, Dec 8; an exception to L079, which still holds everywhere else). Deck: `look_into_lens`.
+
+## 仙侠 / 武侠 music videos and story fights (scoped; Dec 7, each seen once)
+**Applies to: 仙侠 / 武侠 music videos and story fights only** (Grace, Dec 7: not for other video types such as dialogue 短剧 or 现实题材). Sources: `sources/fight-refs/20261207_suifeng-wukong-buddha-cinematic*` (R28), `sources/20261207_zetian-jiumen-mv30*`.
+- **A witness for the fight.** Cut to a watching face when a hit must mean something (孙悟空: the monk at 0.6, 38.3, 87.2 s).
+- **Eyes are the hero's will.** Plan open, shut and relit as beats; an eye closing or opening can mark each chapter (孙悟空 3.0, 13.6, 29.0, 42.4, 85.3 s; 武则天 7.4, 14.2, 20.4 s). Deck: `eye_chapter_mark`.
+- **Eyes ignite on the line.** Time the eyes lighting up to the exact moment a key line or caption appears (孙悟空 无相: 应众生去 at 21 to 23 s; Grace picked it, Dec 8, 仙侠 / 武侠 only; `sources/fight-refs/20261208_suifeng-wukong-wuxiang*`). Use sometimes, not as a habit (taste profile).
+- **Every beat has one face close-up and one very wide frame; the face sits on the turn** (武则天: six close-ups, 20% of the runtime).
+- **Power by size in frame.** Small under something huge when weak; at the vanishing point with rows facing her when strong (武则天 1.2 s against 4.7 s).
+- **Wonders: a tiny figure under something enormous** (a dragon in the clouds, a whirlpool sea, a phoenix, a giant demon, lightning wings). In the effects compilation Grace saved (Dec 8, `sources/20261208_xianxia-fx-showcase*`, live-action, 20.5K likes, 3,474 saves) nearly every shot is built this way; she picked the wonders and the scale. Inside a story film use a short wonder stretch, not a standalone showcase (Grace, Dec 8). Deck: `wonder_stretch`.
+- **Before every attempt, one wide of the speck against the giant (0.7 to 1.7 s), then straight to the face** (孙悟空 8.6, 22.0, 27.5, 97.3, 122.8 s; second sighting of "Wide, then close" in `action-principles.md` rule 13).
+
+## Intimate moments: inserts or one take (seen Dec 6 and 7; options)
+- **Inserts between faces** make it poetic: kiss close-ups of 1 to 2 s with a water drop and a white lotus cut between (青梧阙 ep 7). Deck: `cutaway`.
+- **One unbroken take** makes it feel real: a couple on a sofa, she laughs, hides her face in her sweater, glances back (小酒儿, 15 s; one 0.2 s black blink hides a join, deck `black_blink`).
+- **Restraint.** No confession, no touching; a look carries it (the 戏中人 opera short; Grace likes it, Dec 7). Fits 罗真与杨也.
+Choose per scene. *Sources: `sources/narrative-refs/20261206_qingwuque-*`, `_xiaojiuer-*`, `20261207_mingxingnadianshi-*`.*
+
+## No dead areas
+
+Every large area of the frame needs texture or motion, unless the stillness is planned and has a job (`action-principles.md` rule 6). A big region that is one flat colour and does not move reads as pasted in, and it makes a moving shot look like a still: sky inside a gate, a plain wall, an empty floor. Give it something that lives: cloud drifting through the opening, wind on water, mist, dust, cloth, a reflection that moves.
+
+Write it into the prompt for any frame-within-a-frame (gates, windows, doors, rings): say what moves inside the opening. After a take, the measured check flags regions that stay unchanged for too long (AGE-408, not built yet); look at each flag and keep it only if the stillness was planned.
+
+Examples (each one is a sighting, not a rule of its own):
+- 九重天 take 1, Dec 6: in take B the first gate held a flat dark-blue disc of sky, and Grace said the opening "looks like a still"; take A filled the same ring with moving cloud and read as alive. Seen once.
 
 ## Test log
 

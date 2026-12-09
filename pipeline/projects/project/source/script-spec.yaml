@@ -1,0 +1,228 @@
+logline: 《再见》第1集：分手那天两人把感情谈成了搬家手续——钥匙、干洗衣服，一句情话都没有；五年后西雅图展厅重逢，杨也看见了罗真，罗真没看见他——冷开场的"谁死了"换成了"他来了，她没看见"，这就是本集的落差与反转。
+sets:
+- 西雅图艺术展厅（日/内）— 白墙、安静、人不多
+- 公寓门口玄关（傍晚/内）— 灯亮，两个纸箱，一个未封露出财经书
+- 公寓客厅（傍晚/内，接上场）— 餐桌、钥匙圈
+characters:
+- 罗真（第1场约34岁／第2、3场约28岁；有旁白）
+- 杨也（同上）
+- 奶牛猫（同居多年所养，三处动作仍为【建议】未锁定）
+beats:
+- id: S1-B1
+  time: 0:00-0:02
+  scene: 1
+  purpose: 字幕叠印完成时间跳跃，预埋'五年后'这一信息差——这是导语要求的落差的起点（structure.md《Editor's short-drama
+    outline》Hook line 导语）
+  action: 白墙展厅空镜定场，字幕'五年后'淡入淡出
+  characters: []
+  location: 西雅图艺术展厅
+  dialogue: []
+- id: S1-B2
+  time: 0:02-0:08
+  scene: 1
+  purpose: 建立'她过得很好'的现在状态，为旁白1定全剧口吻（平静非怨）
+  action: 罗真站在一件作品前，长发放下，穿暖色大衣，神态松弛
+  characters:
+  - 罗真
+  location: 西雅图艺术展厅
+  dialogue:
+  - 【罗真旁白1：待写——功能：定全剧口吻，她现在怎么看那八年，平静不是怨；≤2句，读出声≤5秒，只说画面演不出的】
+- id: S1-B3
+  time: 0:08-0:12
+  scene: 1
+  purpose: 埋下本集反转：观众看见杨也在场，角色罗真不知——制造'他们怎么分开的/还会不会在一起'两个问题（structure.md《How this maps
+    to Studio》for a series）
+  action: 展厅入口，杨也停下脚步，看着她，没有走近；罗真没有回头
+  characters:
+  - 杨也
+  - 罗真
+  location: 西雅图艺术展厅
+  dialogue: []
+- id: S1-B4
+  time: 0:12-0:15
+  scene: 1
+  purpose: 硬切锁住落差（黑屏+字幕切换），把观众从'重逢'拉回'分手'，不让转场冲淡这个反转
+  action: 黑屏；字幕切为'五年前'
+  characters: []
+  location: —
+  dialogue: []
+- id: S2-B1
+  time: 0:15-0:20
+  scene: 2
+  purpose: 定场：搬家进行到最后，给出'体面分开'这一表面目标的物证
+  action: 玄关灯亮，门边叠两个纸箱（上箱未封露出几本财经书）；罗真靠墙，双手交叉胸前，精致妆遮黑眼圈
+  characters:
+  - 罗真
+  location: 公寓门口
+  dialogue: []
+- id: S2-B2
+  time: 0:20-0:25
+  scene: 2
+  purpose: 引入第三个角色——猫；目前为【建议】未锁定的表演设计
+  action: 杨也从里屋出来，高领毛衣牛仔裤，弯腰抱起两个箱子，箱子挡住半张脸，只露眼睛；【建议】奶牛猫从沙发跳下，跟到他脚边坐下
+  characters:
+  - 杨也
+  - 奶牛猫
+  location: 公寓门口
+  dialogue: []
+- id: S2-B3
+  time: 0:25-0:30
+  scene: 2
+  purpose: 对白保持'全是事务'的调性——钥匙交接，不说感情
+  action: 杨也抱箱而立，开口交代钥匙去向；罗真靠墙听着，不动
+  characters:
+  - 杨也
+  - 罗真
+  location: 公寓门口
+  dialogue:
+  - 杨也：就剩最后两个箱子，我一块搬下去，不用再跑一趟了。钥匙我放在餐桌上了。
+- id: S2-B4
+  time: 0:30-0:36
+  scene: 2
+  purpose: 第二件事务（干洗衣服）收口，罗真一个字'好'把八年压成一个应答；旁白2补上画面说不出的真相
+  action: 杨也交代干洗衣服处理；罗真应声
+  characters:
+  - 杨也
+  - 罗真
+  location: 公寓门口
+  dialogue:
+  - 杨也：有几件干洗的衣服，配送地址没来得及改，你收到了直接扔了吧。
+  - 罗真：好。
+  - 【罗真旁白2：待写——功能：说出这场告别的真相，他们早就不吵了，只剩事务；≤2句，≤5秒，不重复画面已演】
+- id: S2-B5
+  time: 0:36-0:39
+  scene: 2
+  purpose: 无台词的信息beat：钥匙圈成为未说出口情感的承载物，为第3场和第2集伏笔铺垫
+  action: 罗真的目光移到餐桌角的一个钥匙圈，无台词
+  characters:
+  - 罗真
+  location: 公寓门口（望向客厅餐桌方向）
+  dialogue: []
+- id: S2-B6
+  time: 0:39-0:45
+  scene: 2
+  purpose: 唯一一次杨也主动开口叫她的名字——全场情绪的最高点刚要冒头
+  action: 杨也侧身转头，露出整张脸（脸瘦，碎发垫额挡住浓眉，眼下发青），看着她，嘴唇动了一下
+  characters:
+  - 杨也
+  - 罗真
+  location: 公寓门口
+  dialogue:
+  - 杨也：罗真……
+- id: S2-B7
+  time: 0:45-0:49
+  scene: 2
+  purpose: 罗真用一个字接住、用停顿顶回去——冲突压在沉默里，不外显
+  action: 罗真转眼直视他，脸上没有一点波澜；之后是一个停顿
+  characters:
+  - 罗真
+  - 杨也
+  location: 公寓门口
+  dialogue:
+  - 罗真：嗯？
+- id: S2-B8
+  time: 0:49-0:58
+  scene: 2
+  purpose: 结果beat：两人体面地说完'再见'，这是本场的climax——没有外显爆发，只有停顿和对称的告别语；旁白3对应杨也的'没事'
+  action: 停顿后杨也退让，又一次停顿后道别；罗真回应
+  characters:
+  - 杨也
+  - 罗真
+  location: 公寓门口
+  dialogue:
+  - 杨也：没事。
+  - （停顿）
+  - 杨也：再见。
+  - 罗真：再见，杨也。
+  - 【罗真旁白3：待写——功能：说她此刻没说出口的话，和他的'没事'对应；≤2句，≤5秒】
+- id: S2-B9
+  time: 0:58-1:07
+  scene: 2
+  purpose: 杨也先走，不回头——动作上完成'分开'；猫是否跟出去是未锁定的表演选择
+  action: 杨也抬右脚把箱子重量压到右腿，腾出左手拉开门，走出去，没有回头；【建议】奶牛猫没有跟出去，留在门口
+  characters:
+  - 杨也
+  - 奶牛猫
+  location: 公寓门口
+  dialogue: []
+- id: S2-B10
+  time: 1:07-1:15
+  scene: 2
+  purpose: 门关上、脚步声渐远——用声音完成离场，不用台词或旁白收这一拍，把情绪留给沉默
+  action: 门慢慢关上；走廊里皮鞋踩在大理石上，啪嗒声渐远；【建议】猫仍坐在关闭的门前
+  characters:
+  - 奶牛猫
+  location: 公寓门口／走廊
+  dialogue: []
+- id: S3-B1
+  time: 1:15-1:20
+  scene: 3
+  purpose: 罗真的不动是她这场戏里唯一的外显反应；猫'留下看门'替她做了她不肯做的动作（如猫的blocking被采纳）
+  action: 罗真没有动；【建议】猫还坐在门口，看着那扇关上的门
+  characters:
+  - 罗真
+  - 奶牛猫
+  location: 公寓客厅
+  dialogue:
+  - 【罗真旁白4：待写——功能：把观众带进回忆，接第2集搬家当天的钥匙圈；≤2句，≤5秒】
+- id: S3-B2
+  time: 1:20-1:26
+  scene: 3
+  purpose: 钥匙圈从'她看见'（S2-B5）升级为'她靠近却不碰'——未说出口情感的最后一次外化动作
+  action: 罗真走到餐桌边，低头看着钥匙圈；【建议】她伸出手，停在半空，没有碰它
+  characters:
+  - 罗真
+  location: 公寓客厅
+  dialogue: []
+- id: S3-B3
+  time: 1:26-1:30
+  scene: 3
+  purpose: 本集收在钩子上：钥匙圈这一物件直接挂住第2集'搬家当天'的回忆线（structure.md《How this maps to Studio》'为系列写情节细纲，每集收在进入下一集的钩子上'）
+  action: 钥匙圈定格；画面渐黑；字幕'（第1集完）'
+  characters: []
+  location: 公寓客厅
+  dialogue: []
+dialogue_notes:
+- 用了哪些 structure.md 小节：《Editor's short-drama outline》里的 Hook line（导语，要求落差/猎奇/反常识）——本集的落差是'冷开场从谁死了换成他来了她没看见'；以及《How
+  this maps to Studio》'For a series, write the 情节细纲 per episode and end each on the
+  hook into the next'——S3-B3 的钥匙圈即收在这个钩子上。未开 concepts/ 下任何卡片：本次任务给定的知识包未包含 concepts/
+  目录文件，也未在 source-brief 中指明具体卡片，所以世界观/premise 这一项我没有引用卡片——如需我补充世界观卡片引用，需另外指派我打开 concepts/。
+- kb/craft/dialogue-scenes.md 已按本次任务要求重新打开，但 project.yaml 的 modules 只有 character_continuity，没有
+  dialogue——按 showrunner 卡片的门槛规则（'projects with dialogue in modules'才适用），我没有把 rule
+  1（每句台词标 face/over/vo）、rule 5/8/9（exposition as orders、false lead、end on the world）套用到这份结构化剧本上。这与
+  source-brief 第四部分的说明一致：'modules 没有 dialogue，这条规则不适用本集'。如果 Grace 后续决定给这个系列加 dialogue
+  模块，S2-B3 到 S2-B9 的每句台词需要在 plan gate 前补标 face/over/vo。
+- 四段旁白我没有代写文字，只固定了每段的功能、句数上限（≤2句）和时长上限（读出声≤5秒）——这是 idea.md 原文'留空由你来写'和 source-brief
+  自己标注的未决项（'由谁执笔、何时交'尚未定），我没有看到 Grace 对执笔人和截止点的拍板，所以不代为生成最终文字，避免抢占未决的创作决定。
+- 猫的三处动作（S2-B2跟到门口、S2-B9/S2-B10留下看门、S3-B1仍守在门口）在剧本里原样保留【建议】标记，因为 source-brief 的 open
+  questions 明确这是未拍板项，会影响 continuity 阶段的猫表演设计——我没有把它改成定稿，也没有删除，按原样过给下一阶段。
+- 时长分配严格按 idea.md 原文的 15/60/15 秒和旁白每段3-5秒执行，没有为了补台词而加长或删短任何一场；source-brief 提到的'干洗衣服换成猫疫苗两句台词'的备选未被采纳，因为这是一个尚待
+  Grace 拍板的开放项，不是已批准的选择。
+- 项目标题不一致（project.yaml 写'罗真李也'，idea.md 写'罗真与杨也'）未在本结构化剧本里解决——剧本内容沿用 idea.md 的'杨也'，但这处矛盾需要
+  Grace 确认系列定名后再往下游传，我在此只做标记，不替 Grace 做主。
+- 本集 fight 模块不适用（project.yaml modules 无 fight），因此未打开 action-principles.md / fight-rhythm.md，这点按卡片门槛规则是正确的跳过，非遗漏。
+provenance:
+  task: task_d64f07e46851
+  knowledge_pack:
+    name: script_development
+    sources:
+    - source: pipeline/team/cards/showrunner.md
+      path: pipeline/team/cards/showrunner.md
+      sha256: 107236d47dfe59fdc8c26fedc2fee114d617642a159fee076e77cd993636d50a
+    - source: kb/story/structure.md
+      path: kb/story/structure.md
+      sha256: 5f11de251ad78a07f8e5f2f9945d44253dcb649a50d9e281871f63db005242ab
+    - source: kb/craft/dialogue-scenes.md
+      path: kb/craft/dialogue-scenes.md
+      sha256: f8435fc83582388f7d44f67436711d023582f67d3878dfcf34ec4cb6c476e44a
+    - source: project.yaml
+      path: pipeline/projects/project/project.yaml
+      sha256: a50dac8b2f5e19eac2429653809d9c36b3e8e6649510a20ee1e340df35298820
+    - source: source/
+      path: pipeline/projects/project/source/idea.md
+      sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+    - source: source/
+      path: pipeline/projects/project/source/source-brief.md
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    missing: []
+    digest: 14e44549b09a0eca4ea124a15ece1269cbecd9a180e07a70667fb364e51a7332

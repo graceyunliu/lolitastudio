@@ -14,9 +14,12 @@ Each card starts with YAML metadata: a stable `id` matching its filename, `kind:
 | `faxiang.md` 法相 | 道教 / 佛教, 现代仙侠 | 云雾漫漫 无情道修歪了 |
 | `celestial-wedding.md` 天界大婚 | 现代仙侠 | 开心超人 修仙 ep 2 |
 | `sacrifice-shield.md` 舍身挡劫 | 现代仙侠 / 虐恋 | 拾趣漫剧 挡咒白头 |
+| `sacrifice-for-duty.md` 舍生取义 | 民国 / 家国 / 虐恋 | 煎饼果仔 & 夏天妹妹 戏中人 (Enemy) |
 | `promise-broken.md` 等我回来 | 古装 / 虐恋 | 《归来》; 《烨焖长月》 |
 | `rebirth-regret.md` 重生弥补 | 网文 / 重生 | 椰小鱼 许雾青 |
 | `flirt-fight.md` 打情骂俏 | 古装 / 武侠 / 甜宠 | 渔舟不唱晚 |
+| `double-envies-original.md` 真假之争 | 神话 / 西游, 仙侠 | 孙悟空 cinematic (R28) |
+| `return-of-the-sovereign.md` 归位 | 古装 / 宫廷, 仙侠 | 武则天 fan edit on 《辞·九门回忆》 |
 | `qiongqi.md` 穷奇 (lore card, older format) | 上古神话 / 山海经 | 穷奇 sect chats, Nov 9 (moved from `guzhuang/lore/`) |
 
 **Batch notes:** Grace's Dec 6 虐恋 batch shares four mechanisms: a promise that breaks, a token that comes back, a sacrifice learned too late, red against white snow.

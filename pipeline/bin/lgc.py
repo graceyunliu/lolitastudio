@@ -63,7 +63,7 @@ REQ = ["time", "beat", "tier", "framing", "composition", "camera", "subject_acti
 # once per version: the key is its size, mtime, ctime (ns) and inode, taken before the read, so any write gives a new key.
 # Callers get a deep copy and may change it freely. Writes never go through here.
 _PARSED = {}
-_PARSED_MAX = 600
+_PARSED_MAX = 6000   # was 600: a project with 800+ task files made a full scan evict every entry, so nothing was ever a hit (2026-12-08)
 _PARSED_LOCK = __import__("threading").Lock()
 
 
@@ -81,9 +81,12 @@ def _parsed(path, parse, copy_):
     return copy_(v)
 
 
+_YLOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)   # C parser when PyYAML has it: same result, much faster
+
+
 def _yparse(path):
     with open(path, encoding="utf-8") as fh:
-        return yaml.safe_load(fh)
+        return yaml.load(fh, Loader=_YLOADER)
 
 
 def yload(path):

@@ -22,3 +22,4 @@ origin: [daoist, buddhist, modern_xianxia]
 
 **Seen in**
 - @云雾漫漫 《夫君，你的无情道修歪了》 ep 1 teaser (Douyin, 22 s; `../../craft/sources/narrative-refs/20261206_yunwu-wuqingdao-faxiang-wolf*`): Grace likes the 法相 reveal and the music build.
+- A 孙悟空 cinematic (Dec 7; `../../craft/sources/fight-refs/20261207_suifeng-wukong-buddha-cinematic*`): a mountain-sized Buddha as the opposing form; a wide of the speck against the giant before every attempt.

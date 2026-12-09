@@ -1,0 +1,67 @@
+scenes:
+- scene: 1
+  name: 西雅图艺术展厅
+  time: 日／内
+  palette_ref: project_look.timeline_present_scene1
+  geometry:
+  - 1. 入口——杨也停下脚步的位置，离作品墙有足够纵深（中到大展厅深度），保证他能看见她而她察觉不到
+  - 2. 作品墙——罗真站立处，单件抽象画或雕塑作为她注视的对象，形体简洁、留白多
+  - 3. 背景次要墙面/零星观众——数量稀少、分布不规则，避免'人群贴图感'
+  anti_tiling: 展墙画作间距不规则，地面反光克制，避免生成图里常见的'无限重复画框'或'过于干净的CG白房'感——哑光墙、浅木地板的接缝和自然光斑要做出来
+  props_set_dressing: 一张长椅（可选，供背景呼吸），作品本身无文字可读（避免字体错误），灯光为柔和漫射天光，无硬阴影
+- scene: 2
+  name: 公寓门口玄关
+  time: 傍晚／内
+  palette_ref: project_look.timeline_past_scenes2_3
+  geometry:
+  - 1. 入户门——杨也最终拉开离场的门
+  - '2. 玄关墙——罗真靠墙位置，墙面材质要能托出她的侧脸轮廓（暖灰墙 #C9B1AD）'
+  - 3. 两个纸箱——紧贴门边叠放，上箱敞口露出几本财经书书脊（书脊颜色深浅不一，带轻微磨损，制造'真实收拾过'的质感，不需要可读文字）
+  - 4. 内室门（画外）——杨也'从里屋走出来'的出发点，不入镜但要在设计上确定其方位，保证他抱箱出来的动线合理
+  - 5. 与客厅餐桌的视觉连通——玄关墙和客厅餐桌之间不能有遮挡，保证罗真'目光移到餐桌角的钥匙圈'（S2-B5）在空间上站得住脚
+  lighting: 单一玄关暖色吊灯/壁灯为唯一实用光源（剧本'玄关的灯亮着'），门外走廊留一点冷色漏光做对比
+  props_set_dressing: 纸箱（牛皮纸色，封箱带略磨损）；玄关无多余装饰，墙上可留一枚空钉孔暗示'曾挂过东西现在摘下了'（细节，非文字化叙事，不构成新剧情点）
+- scene: 3
+  name: 公寓客厅（接上场）
+  time: 傍晚／内
+  palette_ref: project_look.timeline_past_scenes2_3
+  geometry:
+  - 4. 沙发——奶牛猫从沙发跳下的起点，沙发应在玄关门口视线范围内或刚好在视线边缘（保证猫跟到门口的动线合理）
+  - 5. 餐桌——罗真最终走到的位置，桌面近门一侧的角落放钥匙圈，这个角必须是从玄关墙位置就能看到的那一角（承接 S2-B5 的视觉逻辑）
+  - 6. 客厅窗——在沙发后方，透入一点冷暮色光，与玄关暖光形成全场唯一的冷暖对峙
+  lighting: 暖灯光主导（延续玄关），窗外暮色冷光仅做边缘点缀，不压过暖光主调
+  props_set_dressing: 餐桌上的钥匙圈——小号金属圈，挂2到3把钥匙和一个使用感明显的旧皮革挂件（边缘磨损、颜色变深，体现'用了很久'的质感，这是衔接第2集回忆的关键道具，细节要经得起特写）；沙发一角做出使用过的压痕（不是全新沙发），避免CG过干净的家具感
+provenance:
+  task: task_c649f2bee81b
+  knowledge_pack:
+    name: visual_development
+    sources:
+    - source: pipeline/team/cards/production_designer.md
+      path: pipeline/team/cards/production_designer.md
+      sha256: 5ce06e6d23520922d3a49983f1fc7bae48a0eb7771ff73162297ccb5353d2c38
+    - source: pipeline/team/cards/creative_director.md
+      path: pipeline/team/cards/creative_director.md
+      sha256: da6ac572d396d7f250de11bfe1aeb83d12c1f9c20c20d45433a75c327fdb74de
+    - source: kb/shenmei/palettes.md
+      path: kb/shenmei/palettes.md
+      sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+    - source: kb/guzhuang/formulas.md
+      path: kb/guzhuang/formulas.md
+      sha256: 371ebbe7d72729b111f79cd6f58f3de6546856dbb538e12ff69b06bf820dfd11
+    - source: project.yaml
+      path: pipeline/projects/project/project.yaml
+      sha256: a50dac8b2f5e19eac2429653809d9c36b3e8e6649510a20ee1e340df35298820
+    - source: source/
+      path: pipeline/projects/project/source/idea.md
+      sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+    - source: source/
+      path: pipeline/projects/project/source/script-spec.yaml
+      sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+    - source: source/
+      path: pipeline/projects/project/source/source-brief.md
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: structure/
+      path: pipeline/projects/project/structure/story.md
+      sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+    missing: []
+    digest: 356a38d5499322064d8a9bf3add84face964341502c208739a64480d1e1ab3b1

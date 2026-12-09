@@ -15,7 +15,11 @@
       "Read(**/_to_delete/**)",
       "Read(~/.codex/**)",
       "Read(//Users/graceliu/lolitagc/_to_delete/**)",
-      "Read(//Users/graceliu/lolitagc/pipeline/.env)"
+      "Read(//Users/graceliu/lolitagc/pipeline/.env)",
+      "Read(//sessions/rcw-01buvwxr2uwx26reycsmexmh/mnt/lolitagc/_to_delete/**)",
+      "Read(//sessions/rcw-01buvwxr2uwx26reycsmexmh/mnt/lolitagc/pipeline/.env)",
+      "Read(//sessions/rcw-01buvwxq3jnqhbzjv2m6xn89/mnt/lolitagc/_to_delete/**)",
+      "Read(//sessions/rcw-01buvwxq3jnqhbzjv2m6xn89/mnt/lolitagc/pipeline/.env)"
     ]
   },
   "disableAllHooks": true

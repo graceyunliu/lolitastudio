@@ -1,0 +1,25 @@
+sisi cat 《黄大仙》 ep 1 (TikTok; 1,708 likes, 199 saves), AI, 16:9
+Screen recording by Grace, Dec 7 2026.
+Length 57.4 s; 11 shots; median 4.83 s; under 1 s: 0; speech 57.5 s; tempo 99; cuts on beat 3/10 (about chance)
+Dialogue speed: slowest of the six, about 3.5 characters/s (voiceover 3.0, dialogue 3.7): measured, comic delivery over long held shots. Talk is continuous from start to end. (ASR merged segments, gaps not measured.)
+Cuts (s): 2.7, 6.83, 9.73, 11.6, 21.0, 26.47, 32.27, 37.1, 41.8, 51.17
+Loudness per second (dB): -20 -13 -9 -11 -13 -8 -9 -15 -21 -16 -16 -15 -10 -11 -12 -11 -12 -11 -11 -27 -10 -13 -13 -10 -11 -9 -10 -20 -11 -11 -23 -10 -13 -17 -16 -13 -10 -14 -26 -15 -13 -15 -15 -13 -12 -9 -12 -11 -16 -15 -10 -12 -17 -11 -9 -12 -9 -11
+
+Lines (ASR, checked against burned-in subtitles; names may be misheard):
+   0.0-  3.0  老湘 你看我像人还是像妖
+   3.0-  7.0  我靠 你一只黄鼠狼怎么还会说人话
+   7.0- 11.5  老湘 别害怕
+  11.5- 14.5  我修炼了六百年 今天只差你一句话
+  14.5- 17.5  只要你说我像人 这袋钱全是你的
+  17.5- 21.5  完了 这是碰上黄皮子讨证了
+  21.5- 24.5  说他像人 他就能化型
+  24.5- 26.5  可我要分出命格和气域
+  26.5- 30.5  说他像妖 他道行受损
+  30.5- 33.8  回头非缠死我不可
+  33.8- 39.5  老湘 你看我像人还是像妖
+  39.5- 42.5  这个嘛 让我想想
+  42.5- 45.5  别想了 只要你回答得让我满意
+  45.5- 47.5  这些钱就是你的
+  47.5- 51.5  这样吧 在回答你之前我先问你几个问题
+  51.5- 55.5  没问题 本大仙修炼六百年
+  55.5- 57.5  上知天文 下知地理

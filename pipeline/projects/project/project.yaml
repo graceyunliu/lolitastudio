@@ -1,7 +1,7 @@
 # lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
 project:
   id: project
-  title: "罗真李也"
+  title: "罗真与杨也"
   shelf: production             # production | inventory | parked (Projects menu; Done is worked out from the files)
   format: narrative_short            # music_video | narrative_short | pov_short | explainer
   modules: [dialogue, character_continuity]
@@ -31,7 +31,10 @@ gates:
 
 open_questions: []     # anything Grace must decide; blocks the next phase while not empty
 
-masters: []            # - {id: yuji, kind: character|set|prop, file: masters/yuji.png, approved: false}
+masters:
+  - {"id": "罗真", "kind": "character", "file": "masters/罗真_ref_c1.png", "approved": true}
+  - {"id": "杨也", "kind": "character", "file": "masters/杨也_ref_c1.png", "approved": true}
+  - {"id": "s_height_pair", "kind": "pair", "file": "masters/s_height_pair.jpg", "approved": true}
 
 sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
   - id: seq-01

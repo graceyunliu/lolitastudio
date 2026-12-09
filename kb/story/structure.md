@@ -56,6 +56,74 @@ What makes it work: a false lead who is guilty of something smaller (so the firs
 
 **Voiceover teaser, 85 s (《玄霜令》).** Five movements, each closed by a black frame: the gate and the wedding (0 to 22 s) · the blood and the edict (22 to 39 s) · violence in the hall (39 to 53 s) · the city and the army (53 to 63 s) · she walks out and makes her vow, then the title (63 to 85 s). One line per shot; the story is carried by objects. Concept card: `concepts/wedding-as-cage.md`.
 
+## Voiceover openings (seen Dec 7; Grace keeps two jobs)
+
+Use a first-person voiceover only where the picture can't do the job fast enough. Line rules for the script: `../craft/dialogue-scenes.md` rule 22.
+- **The premise in seconds.** 悍妻进门 opens: "我意外穿成了屠户的女儿，竟还倒贴嫁妆嫁了个猎户…", a 穿越 setup in 12 s. 我妈的闺蜜 Ep 3 opens on a role reversal over a montage ("而我每天下班只能盯着卡里冷冰冰的四十亿发呆"). The premise is the hook.
+- **The rules of the world, with the stakes.** 《黄大仙》: "这是碰上黄皮子讨封了。说他像人他就能化形…说他像妖他道行受损，回头非缠死我不可". The rule and the dilemma together, so the next question lands.
+- Not kept: introducing the cast one line per person (use name cards), narrating what we can see.
+*Sources: `../craft/sources/narrative-refs/20261207_tinycinema-*`, `_aixiaoshuo-*`, `_sisicat-*`.*
+
+**Settings Grace keeps picking:** a Chinese lead in an American setting, with English and Chinese subtitles (Stay invisible, the 《被裁掉的女孩2》 USC meet-cute; picked twice). Release side: `../craft/dialogue-scenes.md` rule 29.
+
+## 仙侠 / 武侠 music video, 30 s: a whole story on a song
+*From: a 武则天 fan edit on 《辞·九门回忆》 (TikTok, 19.7K likes; `../craft/sources/20261207_zetian-jiumen-mv30*`, measured by an evaluator agent) and a 孙悟空 cinematic (`../craft/sources/fight-refs/20261207_suifeng-wukong-buddha-cinematic*`, fight-rhythm R28). Each seen once. Grace (Dec 7): "I feel that I've experienced a story in a short time."*
+
+**Trigger:** a music video or story fight in a 仙侠 / 武侠 world; Showrunner at the structure gate. **Not** for dialogue 短剧, 现实题材, explainers, or mood-journey films (the 为你而来 series stays a mood journey unless Grace says otherwise).
+
+Two acts in two looks with one hard turn at about a third. Seconds per beat for 30 s:
+
+| Time | Share | Beat | Shots | Must contain |
+|---|---|---|---|---|
+| 0.0 to 1.5 | 5% | 困 who she is and what holds her | 1 | a face in close-up and the thing that holds her, both in frame 1; something crosses the foreground |
+| 1.5 to 4.0 | 8% | 入局 the world, her smallness, the rule | 2 or 3 | one very wide frame; one object that will come back |
+| 4.0 to 7.5 | 12% | 起 the rise | 3 | brightest, widest; ends with the world on her side |
+| 7.5 to 11.0 | 12% | 转 the turn | 3 | eyes; a break in the sound; the threat arrives from outside the frame; the longest shot of act 1 |
+| 11.0 to 18.0 | 23% | 劫 ordeal and cost | 10 to 13 | the opponent gets a face; one cause chain of 4 or 5 fragments; she is hit |
+| 18.0 to 21.0 | 10% | 坠 lowest point, decision | 3 or 4 | the slowest shot of act 2; a hand; her eye opens |
+| 21.0 to 28.5 | 25% | 归位 payoff | 9 to 11 | a face held about 1.3 s; one flash; one wide held; then short shots |
+| 28.5 to 30.0 | 5% | end image | 1 | back in the first look; composed to cut to frame 1 |
+
+- **Each beat states what changed for the lead.** Two beats in a row with the same opponent at the same intensity are one beat: merge them. (Matches the story check's opposition and stakes item.)
+- **One shot per life stage**, each in a new place and costume, 0.7 to 1.3 s; the costume carries the time jump (武则天 edit, 0 to 7.4 s: seven places).
+- **The hero loses first and pays on the body before the fight turns**; the price is a close-up, not a line (孙悟空: struck at 9.8 s, branded at 17.4 s, dead at 40 to 47 s). Fight shape: want, attempt, price, loss, return bigger, payoff. (Confirms `../craft/action-principles.md` rule 11.)
+- **A want line can be split across the struggle**: half before the first blow, half over the getting-up (孙悟空: 0 to 3.5 s and 22 to 31 s; 28 characters of speech in 132 s).
+- **A motif set up in act 1 comes back changed at the turn** (the 围棋 board at 3.2 and 8.9 s).
+- **Song:** choose the section before the beat map. It needs a break near the turn and sung lines that start near the section changes; pick lines that rhyme with the picture's meaning, three hits is enough ("满座衣冠皆老朽" over the rout).
+
+## Character portrait (situational: a piece that shows who one character is)
+*From: a 李白 fan edit of 王者荣耀 CG (TikTok, 55.1K likes, 7,368 saves; `../craft/sources/fight-refs/20261207_suifeng-libai-jianxian-portrait*`). Seen once. Grace (Dec 7): "it conveys the essence of li bai's character very well, along with the feelings that his character conveys." Second sighting: "Boss Drama" (PineDrama AI 短剧 ad, TikTok, 4,067 likes, 1,047 saves; `../craft/sources/narrative-refs/20261208_pinedrama-bossdrama-entrance*`), Grace's picks Dec 8: body before face, his entrance, their dynamic.*
+
+**Use when:** the goal of the piece is to show who a character is (a hero showcase, a character introduction for a series), not to tell a plot. **Not** a default: a story piece uses a story shape instead (Grace, Dec 7: situational, not universal).
+
+- Pick the three things that define the character and show only those (李白: the sword, the wine, the poetry).
+- Open by introducing the body angle by angle, slowly, and hold the full face back (李白: silhouette, eye, weapon, low-angle body, profile, about 0.9 s each; Boss Drama: boots, profile, a whirl, boots landing, torso, then the face at 8 s, about 2 s each). Seen twice.
+- **A second character enters the portrait (option).** Once the first is fully shown, the other arrives from far and high: a tiny figure crossing the sky, then landing close, crouched above the first, who looks up. The height between them tells their dynamic before anyone speaks (Boss Drama 19.9 to 23 s; Grace likes the entrance and the dynamic). Deck: `drop_in_entrance`.
+- Let the character's own words carry the sections: one couplet per section, the picture rhyming with the line (扶摇直上九万里 over the flight above the clouds; 杯莫停 over the drink).
+- A small habit of the hands can open the portrait before the face: she flicks a lighter open and shut, then her face appears behind her hand (white-haired heroine, 1 to 3.5 s; Grace picked it, Dec 8; `../craft/sources/narrative-refs/20261208_cory-baifa-danvzhu-power*`). Body before face, third sighting.
+- **Show the level with one move (option, inside a story film).** A strong rival attacks and is knocked flat in a single move, then cut straight back to the hero (white-haired heroine, 12.6 to 16 s, 241.5K likes; Grace picked it, Dec 8).
+- End on the character's habit, not a victory pose (the cup set down, the drink: the longest shot of the film).
+- Pace as bursts and rests (`../craft/editing.md` section 1, "Pacing fast action").
+
+## First sight in one gesture (any genre, 仙侠 too)
+*From: two AI 短剧 clips Grace saved Dec 8: the CEO at the temple (TikTok, 83.9K likes, 7,632 saves; `../craft/sources/narrative-refs/20261208_ceo-temple-first-sight*`) and the prisoner who sees the lady (PineDrama ad, 1,417 likes, 467 saves; `_pinedrama-prisoner-first-sight*`). Each seen once. Grace (Dec 8): use for any first sight, 仙侠 too.*
+
+**Use when:** one character notices the other for the first time (a meeting, a hook clip). The story is one look, with no lines.
+
+- **Few long shots.** The temple clip tells it in 5 shots held 3 to 5 s, still and slow; it is the most-liked reference so far.
+- **The contrast is in the first frame** (power and humility, rags and silk); see `../craft/composition.md`, "Framing that carries the plot".
+- **The other passes behind while the hero hasn't seen yet** (the schoolgirl with incense crosses behind him while his eyes are closed, 4 to 6.8 s). Deck: `pass_behind`.
+- **The turn is the eyes opening or lighting up,** in an extreme close-up held 2.5 to 3 s (7 to 10 s; prisoner 7.5 to 10 s). Deck: `eye_chapter_mark`, `see_react_eyes`.
+- **Then the head turns toward her,** the corner of a smile, and hold (10 to 15.5 s).
+- Variant, **see then react:** one eye peeks, his point of view at her through the bars, his eyes change, the wide again, her face (prisoner clip). A dark shape crossing the lens hides one cut (3 to 4 s). Deck: `see_react_eyes`, `occlusion_cut`.
+
+## The countdown essay (盘点), 4 to 8 min
+*From: 沉梦听雨 (TikTok), five essays read Dec 7 (恨海情天, 七场雪, 三段友情, 叠词, 小石潭记; `../craft/sources/narrative-refs/20261207_chenmengtingyu-*`). Seen in four of the five.*
+
+**Trigger:** a project that is an explainer, a process video (the 小红书 series) or a montage of short scenes under one theme; Showrunner at source and story review.
+
+The hook names every item in one line each before the first one starts ("one snow fell for four hundred years, one became a curse, one killed a person…"), then a one-line thesis. Each numbered item: the story in plain words, one classical line, then what it means. The close widens from the items to the viewer ("what is the one you can't forget?"). A single-text essay (小石潭记) runs the other way: one line read slowly, the writer's life laid under it, the meaning arriving at the last line. Fits Grace's 小红书 process series and any explainer; for a film it is a structure for a montage of short scenes under one theme.
+
 ## How this maps to Studio
 - The `structure` gate: a 30 s film still needs a 导语 (one line with 落差 or 猎奇) and one reversal. 为你而来's is "the fox takes the arrow meant for the hunter".
 - For a series, write the 情节细纲 per episode and end each on the hook into the next.

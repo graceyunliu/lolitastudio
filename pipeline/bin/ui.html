@@ -1196,7 +1196,8 @@ async function renderDrawer(id,keepScroll){
   // every shot with a kept clip shows it in the frames row (each branch marks the spot): frames, chained or text to video
   inuse=inuse.includes("<!--CLIP-->")?inuse.replace("<!--CLIP-->",clipRow):clipRow?`<div class="inuse" id="dinuse">${clipRow.replace('<span class="vsep"></span>',"")}</div>`:inuse;
   // B8 (Grace, 02:21): which masters the shot is sent with, and why each, folded
-  const mastHtml=!S.t2v&&MS.length?`<details class="dmast" id="dmast"><summary>Masters sent with it: ${esc(MS.map(m=>m.name).join(", "))}</summary>${MS.map(m=>`<div class="mrow">${m.path?`<img src="${T(m.path,120)}" data-z="${F(m.path)}" alt="">`:""}<div><b>${esc(m.name)}</b>${m.why?` <span class="meta">· ${esc(m.why)}</span>`:""}<br><span class="meta">${esc(m.missing?"not sent: "+m.missing:m.label)}</span></div></div>`).join("")}</details>`:"";
+  const POOL=(D&&D.masters_pool)||[];
+  const mastHtml=!S.t2v&&(MS.length||POOL.length)?`<details class="dmast" id="dmast"><summary>Masters sent with it: ${esc(MS.map(m=>m.name).join(", ")||"none")}</summary>${MS.map(m=>`<div class="mrow">${m.path?`<img src="${T(m.path,120)}" data-z="${F(m.path)}" alt="">`:""}<div><b>${esc(m.name)}</b>${m.why?` <span class="meta">· ${esc(m.why)}</span>`:""}<br><span class="meta">${esc(m.missing?"not sent: "+m.missing:m.label)}</span>${m.removable?` <button class="btn small ghost" data-a="shotref_rm" data-id="${esc(m.name)}">Take off this shot</button>`:""}</div></div>`).join("")}${POOL.length?`<div class="mrow" id="drefrow" style="gap:6px;flex-wrap:wrap;align-items:center"><span class="meta">Also send with this shot:</span><select id="drefsel" aria-label="Reference to add" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px">${POOL.map(m=>`<option value="${esc(m.id)}">${esc(m.id)} (${esc(m.kind)})</option>`).join("")}</select><input type="text" id="drefnote" placeholder="What it must match (optional)" style="flex:1 1 200px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px"><button class="btn small" id="drefadd">Add to this shot</button></div>`:""}</details>`:"";
   const ck=s.check;
   const verdict=ck&&!S.t2v?`<div class="verdict v-${esc(ck.verdict)}" id="dverdict" title="From ${esc(ck.file||"the stills check")}">Stills check: <b>${esc(ck.verdict)}</b>${ck.still?` on ${esc(ck.still)}`:""}${ck.by_kind&&Object.keys(ck.by_kind).length>1?` (start ${esc(ck.by_kind.start||"")}, end ${esc(ck.by_kind.end||"")})`:""}${ck.date?` · ${esc(ck.date)}`:""}${ck.stale?" · a newer still came in after the check":""}</div>`:"";
   // only the buttons that fit the step: no text-only clip before the stills are approved (unless the project is text to video)
@@ -1302,12 +1303,14 @@ async function renderDrawer(id,keepScroll){
   {const e_=$("#dbeatlink"); if(e_) e_.onclick=e=>{e.preventDefault();closeDrawer();tab("beats");const el=document.getElementById("beat-"+inBeat.id);if(el)el.scrollIntoView({behavior:"smooth"})}};
   {const go=()=>{if(s.has_motion===false&&!confirm(NOPROMPT_ASK(s.id)))return;costFlow({kind:"clips",shot:id,model:(s.keeper_still||TXT(s.model))?(s.model||null):"eigen_h3",again:s.clips.length>0||null})};
    ["#dclip","#dclip2"].forEach(q=>{const e_=$(q); if(e_) e_.onclick=go})};
+  {const e_=$("#drefadd"); if(e_) e_.onclick=async()=>{e_.disabled=true;const r=await api("/api/shot_refs",{shot:id,add:$("#drefsel").value,note:$("#drefnote").value});toast(r.msg||"Done");e_.disabled=false;if(r.ok)await load()}};
   const dsh=$("#dsheet"); if(dsh) dsh.onclick=()=>openSheet(s);
   const dm=$("#dmaps"); if(dm) dm.onclick=async()=>{dm.disabled=true;dm.textContent="Drawing…";const r=await api("/api/run",{args:["blocking","--maps"]});toast(r.ok?"Maps redrawn":r.msg);load()};
   $$("#drawer [data-z]").forEach(i=>i.onclick=()=>zoom(i.dataset.z));
   $$("#drawer [data-zv]").forEach(v=>v.onclick=()=>zoom(v.dataset.zv,true));
   $$("#drawer [data-a]").forEach(b=>b.onclick=async()=>{
     const a=b.dataset.a; let body={shot:id,action:a,file:b.dataset.f,field:b.dataset.field};
+    if(a==="shotref_rm"){const r=await api("/api/shot_refs",{shot:id,remove:b.dataset.id});toast(r.msg||"Done");if(r.ok)await load();return}
     if(a==="start_only"){body.on=b.dataset.on!=="0";const r=await api("/api/review",body);toast(r.ok?r.msg:(r.msg||"This needs the new Studio: restart it from the Dock."));if(r.ok)await load();return}
     if(a==="start"||a==="end"){const r=await api("/api/review",body);if(!r.ok){toast(r.msg);return}
       toast(r.moved?`${base(b.dataset.f)} is now the ${a} (it was the ${r.moved==="end"?"end":"start"})`:(a==="start"?"Start frame approved":"End frame approved"));await load();return}
@@ -1595,7 +1598,7 @@ function renderShotsEmpty(){
     copyText(r.text,"Request copied: paste it into the project's Claude chat")});
 }
 let refPending=[];
-const REF_KINDS=["character","set","prop","look"];
+const REF_KINDS=["character","set","prop","look","pair"];
 $("#refstudyfile").onchange=e=>$("#refstudyrun").disabled=!e.target.files[0];
 $("#refstudyrun").onclick=async()=>{const b=$("#refstudyrun"),f=$("#refstudyfile").files[0];if(!f)return;b.disabled=true;b.textContent="Uploading…";
   const why=$("#refstudywhy").value.trim(),url="/api/reference-study?name="+encodeURIComponent(f.name)+"&why="+encodeURIComponent(why);
@@ -1640,10 +1643,11 @@ function renderRefs(){
     cg.disabled=true;cg.textContent="Sending…";const r=await api("/api/charrefs",{run:true});toast(r.msg);pollJobs();setTimeout(load,1500)};
   $("#refs").innerHTML=S.masters.map(m=>`<div class="cand ${m.approved?"kept":""}">
     ${m.path?`<img src="${T(m.path,520)}" data-z="${F(m.path)}">`:`<div class="thumb" style="aspect-ratio:4/3">not made yet</div>`}
-    <div class="cf"><b>${esc(m.id)}</b> <span class="meta">${esc(m.kind||"")}</span>${m.approved?`<span class="badge">✓ approved</span>`:
+    <div class="cf"><b>${esc(m.id)}</b> <select data-kind="${esc(m.id)}" aria-label="Type" style="font:inherit;font-size:12px;padding:1px 4px;border:1px solid var(--line);border-radius:6px">${REF_KINDS.map(k=>`<option ${k===(m.kind||"character")?"selected":""}>${k}</option>`).join("")}</select>${m.approved?`<span class="badge">✓ approved</span>`:
       (m.path?`<button class="btn small primary" data-ap="${esc(m.id)}">Approve</button>`:`<button class="btn small primary" data-k="${esc(m.id)}">Make in ChatGPT</button>`)}
       <span style="flex:1"></span>${m.approved?`<button class="btn small ghost" data-un="${esc(m.id)}">Unapprove</button>`:""}<button class="btn small ghost" data-rm="${esc(m.id)}">Remove</button></div></div>`).join("")||`<p class="empty">No references yet.</p>`;
   $$("#refs [data-ap]").forEach(b=>b.onclick=async()=>{const r=await api("/api/refedit",{id:b.dataset.ap,approved:true});toast(r.msg);load()});
+  $$("#refs [data-kind]").forEach(s=>s.onchange=async()=>{const r=await api("/api/refedit",{id:s.dataset.kind,kind:s.value});toast(r.msg);load()});
   $$("#refs [data-un]").forEach(b=>b.onclick=async()=>{const r=await api("/api/refedit",{id:b.dataset.un,approved:false});toast(r.msg);load()});
   $$("#refs [data-rm]").forEach(b=>b.onclick=async()=>{if(!confirm(`Remove ${b.dataset.rm}? The file is kept in masters/_removed.`))return;const r=await api("/api/refedit",{id:b.dataset.rm,remove:true});toast(r.msg);load()});
   $$("#refs [data-z]").forEach(i=>i.onclick=()=>zoom(i.dataset.z));
@@ -2620,12 +2624,12 @@ function renderBeats(){
       return `<div class="meta" style="width:100%;display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:11px"><span>made from</span>${m.src_start?`${srcThumb(m.src_start_path)}<span style="font-family:var(--mono)">${esc(m.src_start)}</span>`:""}${m.src_end?`<span>to</span>${srcThumb(m.src_end_path)}<span style="font-family:var(--mono)">${esc(m.src_end)}</span>`:""}${old?`<span class="tag" style="color:var(--warn)">made from an earlier start frame</span>`:""}</div>`};
     // Dec 7 (rule 3): the Script Supervisor reviews every take on its own; its verdict sits on the take before Grace decides
     const takeReview=f=>{const rv=(metaOf(f)||{}).review;if(!rv)return `<div class="meta" style="width:100%">Script Supervisor review: queued</div>`;
-      if(!rv.recommendation)return `<div class="meta" style="width:100%">Script Supervisor review: ${esc(rv.status==="failed"?"did not finish":"working")}</div>`;
+      if(!rv.recommendation)return `<div class="meta" style="width:100%">Script Supervisor review: ${rv.status==="failed"?`did not finish. Keep stays off until it does. Press Ask Script Supervisor to try again.${rv.reason?` <span style="opacity:.7">(${esc(rv.reason.length>90?rv.reason.slice(0,90)+"…":rv.reason)})</span>`:""}`:"working"}</div>`;
       const col={keep:"var(--ok)",revise:"var(--warn)",reject:"var(--accent)"}[rv.recommendation]||"inherit";
       return `<div style="width:100%;font-size:12px;margin:4px 0"><b style="color:${col}">Script Supervisor: ${esc(rv.recommendation)}</b> · ${esc((s=>{const m=s.match(/^[\s\S]{10,}?[。！？.!?](?=\s|$|[^\w）)])/);return (m?m[0]:s).slice(0,120)+((m?m[0]:s).length>120?"…":"")})(String(rv.summary||"")))}<div class="meta">Checked by ${esc(rv.checker?.reviewer||"unknown")} · ${(rv.evidence||[]).map(e=>`${mmss(e.time)} ${esc(e.observation)}`).join(" · ")}</div>${rv.brief&&rv.recommendation!=="keep"?`<details><summary class="meta">What to change</summary><p class="meta">${esc(rv.brief)}</p></details>`:""}</div>`};
     const takeCard=(f)=>{const i=b.takes.indexOf(f);const k=f===b.keeper_take;
       return `<div class="cand ${k?"kept":""}"><video id="bv-${esc(b.id)}-${i}" src="${F(f)}" preload="metadata" controls playsinline></video>${segbar(b,`bv-${b.id}-${i}`)}
-        <div class="cf"><div class="fn">${esc(base(f))}</div>${takeSrc(f)}${takeReview(f)}${k?`<span class="badge">✓ kept</span><button class="btn small ghost" data-ba="unset" data-b="${esc(b.id)}">undo</button>`:
+        <div class="cf"><div class="fn">${esc(base(f))}${(!k&&!rejS.has(f)&&b.keeper_take&&i>b.takes.indexOf(b.keeper_take))?` <span class="tag" style="color:var(--warn)">new, waiting for your decision</span>`:""}</div>${takeSrc(f)}${takeReview(f)}${k?`<span class="badge">✓ kept</span><button class="btn small ghost" data-ba="unset" data-b="${esc(b.id)}">undo</button>`:
         rejS.has(f)?`<span class="meta">rejected</span><button class="btn small ghost" data-ba="keep" data-b="${esc(b.id)}" data-f="${esc(f)}" ${metaOf(f).review?.ready?"":"disabled title=\"Independent review required\""}>Keep instead</button>`:
         `<button class="btn small" data-coldread="${esc(f)}" data-b="${esc(b.id)}" title="A fresh viewer watches the frames with no plan, then a second check compares what they understood with what you meant">Cold read</button><button class="btn small" data-vreview="${esc(f)}" data-b="${esc(b.id)}">Ask Script Supervisor</button><button class="btn small ok" data-ba="keep" data-b="${esc(b.id)}" data-f="${esc(f)}" ${metaOf(f).review?.ready?"":"disabled title=\"Independent review required\""}>Keep</button><button class="btn small ghost" data-ba="reject" data-b="${esc(b.id)}" data-f="${esc(f)}">Reject</button>`}</div></div>`};
     const takes=(order.length?`<div class="btakes">${order.map(takeCard).join("")}</div>`:"")+

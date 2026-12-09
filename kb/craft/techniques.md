@@ -1,6 +1,6 @@
 # Technique deck (generated from techniques.yaml; edit the YAML, not this page)
 
-100 cards, camera and edit moves in one deck (Grace, Nov 29 2026). Deduped from the six lists that were in `camera-moves.md`, plus `editing.md` and the montage tool. `where` says if a move is written into the shot (prompt), done after (edit) or both. Styles not listed are untested. Run `python3 pipeline/tools/techniques.py` after any change: it refuses a second card for a name that already exists.
+112 cards, camera and edit moves in one deck (Grace, Nov 29 2026). Deduped from the six lists that were in `camera-moves.md`, plus `editing.md` and the montage tool. `where` says if a move is written into the shot (prompt), done after (edit) or both. Styles not listed are untested. Run `python3 pipeline/tools/techniques.py` after any change: it refuses a second card for a name that already exists.
 
 ## Index
 
@@ -65,6 +65,18 @@
 | 抽帧 Step print (Wong Kar-wai) | edit | edit | a marked moment, memory, dream | xianxia tried |
 | 变速 Speed ramp | edit | edit | energy, emphasis, time play, 震撼 | xianxia tried |
 | 冲击推近 Punch zoom | edit | edit | impact, hype, 震撼 | xianxia tried |
+| 物件连锁 Object chain (inserts that cause the climax) | edit | both | inevitability, dread, decision |  |
+| 凌空定格群击 Hero hang (held in the air while opponents strike in turn) | shot | both | endurance, the moment before the turn |  |
+| 披挂蒙太奇 Arming montage (the new form assembles piece by piece) | edit | both | resolve, return bigger |  |
+| 天降入场 Drop-in entrance (the second character arrives from the sky into the first's frame) | shot | prompt | a meeting, tension, the dynamic between two people |  |
+| 奇观段 Wonder stretch (a few shots of the world's wonders inside a story film) | edit | both | awe, scale, the size of the world |  |
+| 额印燃起 The forehead mark ignites (a power wakes on the face) | shot | prompt | a power waking, menace, a true form |  |
+| 双手掩面揭面 Hands cross over the face and pull away to reveal it | shot | prompt | a power waking, a mask coming off, a true face |  |
+| 身后擦肩 The other passes behind (the hero hasn't seen yet) | shot | prompt | anticipation, fate, a first sight about to happen |  |
+| 看见与眼神变化 See, then react (the look told through the eyes) | edit | both | first sight, longing, a heart moving |  |
+| 慢拔刀特写 Slow draw insert (hands drawing the blade, held between bursts) | shot | both | resolve, the calm before the strike |  |
+| 闭眼睁眼分章 Eye closes or opens to mark a chapter | edit | both | a decision, a new chapter |  |
+| 多角度连切 Angle cycle (one action seen from many angles, ending on a wide) | edit | both | mastery, the whole body at work |  |
 | 闪白 White flash | transition | edit | a jump in place or time, energy | xianxia tried |
 | 色散 Colour split | edit | edit | a glitch, a jolt | xianxia tried |
 | 碎片闪回 Fragment flashback | edit | edit | trauma, a twist, memory |  |
@@ -272,7 +284,8 @@ Edit: montage `punch`
 Camera anchor: contact_point  
 Fight phases: 击中  
 Repairs: background_drift  
-Sources: aigc12, c100, vocab
+Tested: 孙悟空 cinematic (R28): the crash push to his face carries the only two in-shot speed ramps (110.4, 116.6 s)  
+Sources: aigc12, c100, vocab, wukong1207
 
 ### 推拉变焦 Dolly zoom (Hitchcock)
 `dolly_zoom` · camera · where: prompt · risk: high  
@@ -464,7 +477,8 @@ Camera anchor: weapon_path
 Fight phases: 攻  
 Tested: 半盏月 《我有一剑》 ep 5 (R26): the camera rides the fire arrow from the bow into the army, and later across outer space; Grace (Dec 6) likes riding the arrow  
 Tested: fight refs R10, R15  
-Sources: alasai, liudajian
+Tested: 孙悟空 cinematic (R28): the thrown staff followed across cuts, 86.2 to 95.0 s  
+Sources: alasai, liudajian, wukong1207
 
 ### 主角动量跟随 Momentum follow (ACT view)
 `momentum_follow` · camera · where: prompt  
@@ -590,7 +604,8 @@ Feeling: power, threat, a strong entrance
 Use: From the ground up; a villain entrance, authority.  
 Fight phases: 亮相  
 Tested: 《烨焖长月》 ep 1 (Grace likes its camera and effects, Dec 6): ground-level shots carry the story: white paper money blowing across red 囍 cut-outs on the snow (4 to 5.5 s), hooves in deep snow (25.5 s), her red hem and embroidered shoes running (33.5 s)  
-Sources: yunjian, mj24, vocab, weiya
+Tested: shiyanpei 功夫 drill (live action, Dec 8): a very wide lens on the floor so kicks and leaps tower over the camera; Grace picked it as a move seats can propose for fights  
+Sources: yunjian, mj24, vocab, weiya, shiyanpei1208
 
 ### 压迫俯拍 High angle
 `high_angle` · shot · where: prompt  
@@ -621,7 +636,9 @@ Use: Open through parted bed curtains, a doorway or a lattice so the first image
 
 Tested: 《烨焖长月》 ep 1 (Grace likes its camera and effects, Dec 6): her point of view through the carriage window curtains to the coffin (10 to 11 s)  
 Tested: Eigen H3 lenggong L18 v2: lattice framed all four sides, snow in front; held still at the end  
-Sources: yunjian, ll3, xiaotudou
+Tested: 悍妻进门 (TinyCinema): the transmigrated heroine watches her new family through a gap in the door (11, 23.5, 51.5 s): she is still an outsider. Grace (Dec 7) likes camera that carries the plot  
+Tested: prisoner first sight (PineDrama AI ad): his point of view at her through wooden bars, 4.9 to 7.5 s; Grace (Dec 8) picked it  
+Sources: yunjian, ll3, xiaotudou, duanju1207
 
 ### 前景遮挡 Foreground drift
 `foreground_drift` · shot · where: prompt  
@@ -642,15 +659,73 @@ Sources: vocab
 `look_into_lens` · shot · where: prompt  
 Also listed as: vocab 定格凝视 · vocab 特写定格  
 Feeling: silent grief, a held moment  
-Use: The character looks into the lens and holds; or hold on a key prop or the lead in close-up.  
-Sources: vocab
+Use: The character looks into the lens and holds; or hold on a key prop or the lead in close-up. A seat may propose it on purpose for a villain or a power awakening, marked as a choice (Grace, Dec 8); everywhere else nobody looks at the camera (L079).  
+Tested: live-action 仙侠 fan edit (veilofshadows): he stares into the lens at 1.6, 12.3 and 28 s; Grace (Dec 8): allow it on purpose  
+Sources: vocab, veil1208
 
 ### 明暗转换 Light change as story
 `light_change` · shot · where: prompt  
 Also listed as: ll3 light change as story  
 Feeling: a turn, a secret  
 Use: Push from a bright corridor into a dark room (见不得光), or the reverse.  
-Sources: ll3
+Tested: 武则天 30 s edit: one hard change of light at the turn splits the film into two acts (11.13 s). 孙悟空 cinematic: his eyes relight at 85.3 s  
+Sources: ll3, zetian1207
+
+### 凌空定格群击 Hero hang (held in the air while opponents strike in turn)
+`hero_hang` · shot · where: both  
+Also listed as: mid-air hold · 凌空受击  
+Feeling: endurance, the moment before the turn  
+Use: Hold the hero nearly still in the air for about 3 s, in slow motion, while several opponents strike in turn, one colour of burst each. It is a consequence beat, not a contact: the strikes land at speed, the hero's body is what is slowed. 仙侠 / 武侠 music videos and story fights.  
+Needs: entered by a hard cut from a fast wide; a clear silhouette of the hero  
+Fight phases: 击中  
+Tested: 孙悟空 cinematic (R28): 107.42 to 110.43 s. Untested on Seedance  
+Sources: wukong1207
+
+### 天降入场 Drop-in entrance (the second character arrives from the sky into the first's frame)
+`drop_in_entrance` · shot · where: prompt  
+Also listed as: sky drop entrance · 从天而降  
+Feeling: a meeting, tension, the dynamic between two people  
+Use: After one character has been fully introduced, the other arrives from far and high: a wide from below with a tiny figure crossing the sky, then a cut to him landing close, crouched above her, while she looks up. The height between them states the dynamic. Option for a character entrance or a first meeting.  
+Needs: two shots: the wide from below (the leap) and the landing two-shot from her level; eyelines written  
+Tested: Boss Drama (PineDrama AI 短剧 ad): 19.9 to 23 s; Grace (Dec 8) likes the entrance and the dynamic. Untested in our films  
+Sources: bossdrama1208
+
+### 额印燃起 The forehead mark ignites (a power wakes on the face)
+`mark_ignites` · shot · where: prompt  
+Also listed as: 眉心印亮起 · 花钿发光 · awakening mark  
+Feeling: a power waking, menace, a true form  
+Use: Macro on the face: the mark or ornament on the forehead lights up as the power wakes, then settles to a small glow while the expression changes (a smile, a hardening). Any power awakening, hero or villain (Grace, Dec 8).  
+Needs: macro or close-up, face lit from the front or side; write how the light grows and settles and what the face does  
+Tested: live-action 仙侠 fan edit (veilofshadows): 6.5 to 10.5 s, a gold mark flares behind the staff and fades as he smiles; Grace (Dec 8) picked it. Untested on Seedance  
+Sources: veil1208
+
+### 双手掩面揭面 Hands cross over the face and pull away to reveal it
+`hands_reveal_face` · shot · where: prompt  
+Also listed as: hand reveal · 掩面一抹  
+Feeling: a power waking, a mask coming off, a true face  
+Use: Both hands cross over the face, then pull apart (a thread of light can follow the fingers) and the face is revealed changed; end on a held hand pose. Any power awakening (Grace, Dec 8).  
+Needs: front close-up; write each hand's path and where the eyes look at the end  
+Tested: live-action 仙侠 fan edit (veilofshadows): 20.5 to 25 s, hands cross, pull away with light, then an X pose; Grace (Dec 8) picked it. Untested on Seedance  
+Sources: veil1208
+
+### 身后擦肩 The other passes behind (the hero hasn't seen yet)
+`pass_behind` · shot · where: prompt  
+Also listed as: 擦肩而过 · 转身过人 · unseen pass  
+Feeling: anticipation, fate, a first sight about to happen  
+Use: The hero holds still in the foreground, eyes closed or turned away; the other person crosses behind in the background, in focus enough to read. The viewer sees her before he does. Next shot: his eyes open, then he turns. Any first sight, 仙侠 too (Grace, Dec 8).  
+Needs: foreground hero still, background path clear; both in one shot  
+Tested: CEO temple (AI 短剧, 83.9K likes): 4.0 to 6.8 s, a schoolgirl with incense passes behind his praying hands; Grace (Dec 8) picked it. Untested in our films  
+Sources: ceotemple1208
+
+### 慢拔刀特写 Slow draw insert (hands drawing the blade, held between bursts)
+`slow_draw_insert` · shot · where: both  
+Also listed as: 拔刀特写 · 出鞘特写 · draw close-up  
+Feeling: resolve, the calm before the strike  
+Use: A close hold, about 1.5 s, on the hands slowly drawing the blade out of the scabbard (the grip, the veins, the blade sliding out), placed between bursts of fast weapon work. The stillness makes the bursts around it feel faster.  
+Needs: a close shot of hands and hilt, the scabbard visible; the draw written as slow and the rest of the clip at speed  
+Fight phases: 起势  
+Tested: shiyanpei 功夫 drill (live action): 17.5 to 19 s between spinning-blade bursts; Grace (Dec 8) picked it. Untested on Seedance  
+Sources: shiyanpei1208
 
 ## Effects
 
@@ -799,13 +874,15 @@ Sources: yexiaoyu, mj15, mj24
 `white_flash` · transition · where: edit  
 Also listed as: fadewhite · flash · glow flash · 负片闪白 (yitao, final hit) · 全屏闪白鱼眼畸变 (jishiyanyu)  
 Feeling: a jump in place or time, energy  
-Use: Flash through white where the place jumps; quick flashes between hook hits.  
+Use: Flash through white where the place jumps; quick flashes between hook hits. No style prefers or avoids it (Grace, Dec 8 2026: there is no universal rule, it depends on the video); propose it where it fits and say why.  
 Edit: montage `flash_in`, `flash_out`; edit.yaml `fadewhite`  
 Styles: xianxia tried  
 Repairs: join_mismatch, scene_geometry, story_gap  
 Tested: 《烨焖长月》 ep 1 (Grace likes its camera and effects, Dec 6): a white flash (0.2 s) into the flashback, opening on her hand holding his letter (14 s)  
 Tested: jiuweihu4 v4 to v8  
-Sources: yunjian, grace
+Tested: 煎饼果仔 & 夏天妹妹 戏中人 fan cut (龙辰 Cuts): four white flashes (5, 27, 45.5, 60 s), each entering fire or the next stage of the climax, in a fast cut (median shot 1.1 s). Grace (Dec 7) likes the fast cuts with white flashes  
+Tested: 孙悟空 cinematic (R28): five whiteouts of 0.3 to 0.55 s carry the contacts at real speed; each is a door between sections and is followed by stillness, about one per 26 s. 武则天 30 s edit: two flashes, both inside the payoff (仙侠 / 武侠 music videos and story fights)  
+Sources: yunjian, grace, xizhongren, wukong1207
 
 ### 遮挡无缝转场 Occlusion transition
 `occlusion_cut` · transition · where: both  
@@ -822,7 +899,9 @@ Repairs: join_mismatch, hidden_jump, scene_geometry
 Tested: Dec 6 refs, seen (not ours), 7 times in 5 clips: cape whipped into the lens and the black wave filling the frame to black (R24 6.4 s, 10.3 s), dark fur filling the frame (R24 25 s), white hair sweeping over the 法相 wolf (yunwu 10.5 s), red silk across the frame into the 婚书 scroll (kaixin 5.8 s), a red sleeve over the light array (kaixin 24 s), the falling body swallowed by cloud (xiaojuchang 10.5 s)  
 Tested: jiuweihu4: the pine sweeping the lens in S05_v1 used as a join  
 Tested: fight ref R8 (Seedance 2.5): two occlusions written inside one 15 s generation, both done  
-Sources: leif, yunwu, kaixin, xiaojuchang, mj24, jijing, aigczyb
+Tested: 孙悟空 cinematic (R28): joins hidden by whatever is already flying: dust, an arm, the staff head, cloud (6.85, 7.8, 34.35, 120.3, 125.0 s)  
+Tested: prisoner first sight (PineDrama AI ad): a dark shape crosses the lens 3.0 to 4.0 s; Grace (Dec 8) wants seats able to propose it  
+Sources: leif, yunwu, kaixin, xiaojuchang, mj24, jijing, aigczyb, wukong1207
 
 ### 匹配剪辑转场 Match cut
 `match_cut` · transition · where: both  
@@ -833,7 +912,8 @@ Styles: xianxia tried
 Repairs: join_mismatch  
 Tested: jiuweihu4: S05_v2 last frame into the S06 ring  
 Tested: Grace, Nov 30: liked jiuweihu4 v13 (lab remake), where this was used  
-Sources: mj24, jijing
+Tested: 武则天 30 s edit: the same gesture by several versions of the character, 0.15 to 0.4 s each (25.43 to 26.24 s) (仙侠 / 武侠 music videos and story fights)  
+Sources: mj24, jijing, zetian1207
 
 ### 光效擦除转场 Light wipe
 `light_wipe` · transition · where: both  
@@ -1001,7 +1081,8 @@ Repairs: dead_stretch, contact_break, drift
 Tested: Dec 1 2026 finishing pass on the step 1 fight remake (finish_pass.py): Grace, 00:26: it looks much better; dull stretches at 1.4 to 1.7x, hits at 1x  
 Tested: jiuweihu4 v4 to v8 (every story segment)  
 Tested: Grace, Nov 30: jiuweihu3 lab remake (v4) is better than the posted version; used here  
-Sources: mj24
+Tested: 孙悟空 cinematic (R28): a ramp inside a shot only twice in 132 s, both when the camera itself crash-pushes to his face (110.4, 116.6 s); every other slow stretch is entered by a hard cut (仙侠 / 武侠 music videos and story fights)  
+Sources: mj24, wukong1207
 
 ### 冲击推近 Punch zoom
 `punch_zoom` · edit · where: edit  
@@ -1018,6 +1099,67 @@ Tested: jiuweihu4 v4 to v8: hook hits and the wings
 Tested: Grace, Nov 30: liked jiuweihu4 v13 (lab remake), where this was used  
 Tested: Grace, Nov 30: jiuweihu3 lab remake (v4) is better than the posted version; used here  
 Sources: grace
+
+### 物件连锁 Object chain (inserts that cause the climax)
+`object_chain` · edit · where: both  
+Also listed as: cause-and-effect inserts · 因果插入  
+Feeling: inevitability, dread, decision  
+Use: Show the climax as three to five close inserts of one object, each causing the next: the object in a hand, the hand letting go, the object hitting the floor, what it sets off. Each insert 0.5 to 1.5 s. The audience sees the decision before the result, so the climax feels chosen, not accidental. Plan the object early (seen in the scene before) so the chain pays it off.  
+Needs: the object established earlier; inserts in the same light as the scene  
+Tested: 煎饼果仔 & 夏天妹妹 戏中人 fan cut (龙辰 Cuts): the oil lamp in her hand (40 s), her hand opens (41 s), the glass breaks by her embroidered hem (42 s), fire runs up the hem (43.5 to 45 s), white flash into the pair standing in fire. Grace (Dec 7) likes it  
+Tested: 孙悟空 cinematic (R28): the staff carried across many cuts to cross a big space fast (86.2 to 95.0 s). 武则天 edit: a hit shown as its chain and its mark on the ground, the body never on screen (16.3 to 18.05 s)  
+Sources: xizhongren, wukong1207
+
+### 披挂蒙太奇 Arming montage (the new form assembles piece by piece)
+`arming_montage` · edit · where: both  
+Also listed as: suit-up montage · 披甲  
+Feeling: resolve, return bigger  
+Use: The turn shown on the body: the new form assembles in macro, about 5 shots of 1 to 3.5 s (bracer, shoulder, crown, weapon), ending on the eyes. Sits right after the loss and before the return. 仙侠 / 武侠 music videos and story fights.  
+Needs: each piece its own close insert in one light; the eyes last  
+Fight phases: 起势  
+Tested: 孙悟空 cinematic (R28): 74.58 to 86.22 s, five shots, ending on the eyes relighting. Untested in our own films  
+Sources: wukong1207
+
+### 奇观段 Wonder stretch (a few shots of the world's wonders inside a story film)
+`wonder_stretch` · edit · where: both  
+Also listed as: world showcase · 奇观蒙太奇 · spectacle montage  
+Feeling: awe, scale, the size of the world  
+Use: Three to eight short shots of the world's wonders (a dragon in the clouds, a whirlpool sea, a phoenix, a floating blossom branch), each a tiny figure under something enormous and the camera moving inside the shot. Sits inside a story film: at the open, or when the story enters a new realm. Not a standalone format (Grace, Dec 8).  
+Needs: one wonder per shot, a human for scale; short shots, so generate them grouped (one place and light per group)  
+Tested: 仙侠 effects compilation (live-action, TikTok, 20.5K likes): about 50 shots in 50 s, nearly all tiny figure vs huge; Grace (Dec 8) picked the wonders and the scale. Untested in our films  
+Sources: xxfx1208
+
+### 看见与眼神变化 See, then react (the look told through the eyes)
+`see_react_eyes` · edit · where: both  
+Also listed as: eyeline then reaction · 看到她 · eyes light up  
+Feeling: first sight, longing, a heart moving  
+Use: Three beats: an eye peeks or opens; his point of view at her (often through a frame: bars, lattice, a door); an extreme close-up of his eyes as they lift and catch the light, held 2.5 to 3 s. Then the wide or her face. Any first sight, 仙侠 too (Grace, Dec 8).  
+Needs: the eye close-up generated solo, the change written as physical action (lids lift, the catchlight grows); the POV shot from his height  
+Tested: prisoner first sight (PineDrama AI ad): 4.0 to 10.1 s; Grace (Dec 8) picked the see-react loop and his eyes lighting up.  
+Tested: 初见 T1 (Seedance 2.5, Dec 8): rendered, but the bright pupils, wide eyes and grin in a sideways extreme close-up read 猥琐 (Grace); see scope  
+Tested: 初见 eye test (Dec 8, 4 x 5 s): muscle wording (lazy lids, brow, eyes narrow, half smile) picked by Grace; light words leaked as light blobs on the cheeks  
+Sources: prisoner1208
+
+### 闭眼睁眼分章 Eye closes or opens to mark a chapter
+`eye_chapter_mark` · edit · where: both  
+Also listed as: eye open chapter mark · 睁眼转场  
+Feeling: a decision, a new chapter  
+Use: An extreme close-up of an eye closing or opening marks each chapter of a short story film; use it at most three times, on the turns. 仙侠 / 武侠 music videos and story fights.  
+Needs: the eye generated solo, with what the lid and pupil do written as physical action  
+Tested: 武则天 30 s edit: 7.43, 14.23, 20.35 s  
+Tested: 孙悟空 cinematic (R28): 13.6 shut, 29.0 open, 85.3 relit  
+Tested: CEO temple (AI 短剧): his eyes open as the turn of a first sight (6.8 to 10.1 s); Grace (Dec 8) picked 'eyes open on cue', for any first sight  
+Sources: zetian1207, wukong1207
+
+### 多角度连切 Angle cycle (one action seen from many angles, ending on a wide)
+`angle_cycle` · edit · where: both  
+Also listed as: multi-angle burst · 多机位连切  
+Feeling: mastery, the whole body at work  
+Use: Situational, not a default (Grace, Dec 7). Use when the point of the burst is the character's skill, not who wins: inside one burst cut through blade close-up, hand on the hilt, behind the back, face, low angle and top-down, 0.2 to 0.4 s each, and end by pulling out to a wide with the figure small. Skip it when the fight needs readable geography between two opponents.  
+Needs: the same action covered from several angles in one light; a wide to land on  
+Fight phases: 攻  
+Tested: 李白 portrait edit (R29): 28.3 to 32.4 s, 12 shots, ending on the wide with the sword raised; the first 8 s do the same slowly as an introduction  
+Sources: libai1207
 
 ### 色散 Colour split
 `colour_split` · edit · where: edit  
@@ -1075,7 +1217,8 @@ Styles: xianxia tried
 Repairs: join_mismatch, hidden_jump  
 Tested: R24, R25 (Dec 6): action cuts follow the movement, not the music beat (8 of 28 and 24 of 53 near a beat, about chance)  
 Tested: Grace, Nov 30: jiuweihu3 lab remake (v4) is better than the posted version; used here  
-Sources: leif, moonlit, gravestock, vlog_web
+Tested: 李白 portrait edit (R29): one combo continues across five places in 4.1 s (clouds, red ruin, sunset, snow peaks, bamboo); the body and the blade line carry over, the world changes on every cut. Grace (Dec 7): universal  
+Sources: leif, moonlit, gravestock, vlog_web, libai1207
 
 ### 剪掉问题段 Trim to the clean part
 `trim_to_clean` · edit · where: edit  
@@ -1111,7 +1254,8 @@ Repairs: hidden_jump, join_mismatch, scene_geometry, identity_change
 Tested: 《烨焖长月》 ep 1 (Grace likes its camera and effects, Dec 6): the pouch she gave him raised against the tiger head on his armour (39.5 s), held as the token insert  
 Tested: 青梧阙 ep 7: a water drop and a white lotus (0.3 to 1 s) cut between kiss close-ups; Grace (Dec 6) likes the inserts between faces  
 Tested: 《被裁掉的女孩2》 NYC reunion fan edit (@桃不掉衡): walk sign red then green, a traffic light turning green as he decides, the jacket pin, hands finding each other; ordinary objects of the place carry the feeling between 13 short lines. Grace (Dec 6) likes it  
-Sources: yunjian, qingwuque, grace, mj24, caidiao2
+Tested: 《徐徐赴新光-2》: 10 s with no words after 日子定在明天 (suitcase handle, funeral chrysanthemums, she smells them, gets in the car); 《年下舅舅》: 10 s after 舅舅马上就到 (bare feet among broken bottles, her hand in his, the mother's photo). Grace (Dec 7) keeps the wordless object stretch  
+Sources: yunjian, qingwuque, grace, mj24, caidiao2, duanju1207
 
 ### 台词压在反应镜头上 Line over the listener (off-screen line)
 `line_over_listener` · edit · where: both  
@@ -1126,7 +1270,8 @@ Needs: the line recorded or generated as audio on its own; a reaction, over-the-
 Formats: drama yes  
 Repairs: identity_change  
 Tested: 长安有妖 (ref, not Grace's): 20 of 90 sampled line moments on a front face close-up (dialogue-scenes.md rule 1)  
-Sources: changanyouyao
+Tested: 孙悟空 cinematic (R28): a witness (the monk) is cut to when a hit must mean something (0.6, 38.3, 87.2 s) (仙侠 / 武侠 music videos and story fights)  
+Sources: changanyouyao, wukong1207
 
 ### 径向模糊冲刺 Zoom-blur burst
 `zoom_blur_burst` · edit · where: edit  
@@ -1163,7 +1308,8 @@ Needs: a contact frame. The model cannot make it: video models compress about 4 
 Edit: finish_pass.py `HITS` (time, strength 1 to 3): frame gain 1 + 2.5a plus 0.6a white, a = 0.55, 0.8, 1.0  
 Fight phases: 击中  
 Tested: Dec 1 2026 finishing pass on the step 1 fight remake (finish_pass.py): Grace, 00:26: it looks much better; flash frames 5 to 12 (reference 16)  
-Sources: luckynearon, finish1201
+Tested: 孙悟空 cinematic (R28): whiteouts at 9.80, 36.08, 73.98 s hold the hit at real speed; the slow motion comes after, on the consequence  
+Sources: luckynearon, finish1201, wukong1207
 
 ### 胶片颗粒 Film grain and hard grade
 `film_grain` · edit · where: edit  
@@ -1202,17 +1348,20 @@ Use: Calligraphy writes itself in and fades out over a long held shot, so the te
 Edit: HyperFrames text animation over the clip  
 Tested: mv ref 5: one 14 s shot  
 Tested: fight ref R4: each move's name written on screen as the move lands (斩月, 秋风扫落叶, 燎原百斩)  
-Sources: mvrefs, fightrefs
+Tested: 李白 portrait edit (R29): calligraphy labels in the corners (谪仙, 凡间, 世间, 长安) mark the chapters; his own poem lines run as subtitles, one couplet per section  
+Sources: mvrefs, fightrefs, libai1207
 
 ### 片名卡 Title card
 `title_card` · edit · where: edit  
-Also listed as: glowing title · opening title · 片名  
+Also listed as: glowing title · opening title · 片名 · name card · 人物名卡 · character name on first appearance  
 Feeling: a promise, the series  
 Use: The title over the first shots (glowing letters in 6). Studio already makes these with `lgc.py card` (HyperFrames).  
 Edit: lgc.py card  
 Fight phases: 收势  
 Tested: mv ref 6  
-Sources: mvrefs
+Tested: 《年下舅舅》 and 我妈的闺蜜 (Dec 7): each character's name on screen at first appearance (李遇, 糖糖; 奖励哥, 惩罚哥) instead of a voiceover introduction; Grace keeps it  
+Tested: Dec 8: name cards with age or job (《冬屿来信》 陆时茵 28岁), role (《漂亮的恶意》 张知安 · 四川留学生) or role in two languages (《我的超级女星》 沈叙遥 超级巨星); Grace picked name cards for modern dramas  
+Sources: mvrefs, duanju1207
 
 ### 统一调色 One look per film
 `one_look_grade` · edit · where: edit  
@@ -1224,30 +1373,35 @@ Styles: xianxia tried
 Tested: mv refs 1 to 7  
 Tested: Grace, Nov 30: liked jiuweihu4 v13 (lab remake), where this was used  
 Tested: Grace, Nov 30: jiuweihu3 lab remake (v4) is better than the posted version; used here  
-Sources: mvrefs
+Tested: 武则天 30 s edit: the look changes once, on the turn (11.13 s, mean brightness 157 to 44), and the last shot returns to the first look (仙侠 / 武侠 music videos and story fights)  
+Sources: mvrefs, zetian1207
 
 ### 交叉剪辑 Cross-cutting (parallel action)
-`cross_cut` · edit · where: both
-Also listed as: parallel editing · 平行剪辑
-Feeling: dread, fate, two people apart
-Use: Alternate two places happening at once (one waits, one fights) so each makes the other worse. Plan both strands in the beat map; the cuts can rhyme by shape or colour.
-Tested: 《归来》 (豹裂漫元): her praying and embroidering cut against his last battle; Grace (Dec 6) likes the cross-cutting
-Tested: 《被裁掉的女孩2》 ep 25 (@菲菲飞): a garden photo shoot cut against her bedroom, tied by one object (the lipstick) that goes missing; Grace (Dec 6) likes it
-Sources: baolie, caidiao2
+`cross_cut` · edit · where: both  
+Also listed as: parallel editing · 平行剪辑  
+Feeling: dread, fate, two people apart  
+Use: Alternate two places happening at once (one waits, one fights) so each makes the other worse. Plan both strands in the beat map; the cuts can rhyme by shape or colour.  
+Tested: 《归来》 (豹裂漫元): her praying and embroidering cut against his last battle; Grace (Dec 6) likes the cross-cutting  
+Tested: 《被裁掉的女孩2》 ep 25 (@菲菲飞): a garden photo shoot cut against her bedroom, tied by one object (the lipstick) that goes missing; Grace (Dec 6) likes it  
+Tested: 《漂亮的恶意》 ep 3 (167.7万 likes): her walk through the mansion intercut with him swimming until they meet at 35 s; Grace (Dec 8) picked it for modern dramas  
+Tested: 地铁搭子 (@一颗薯糖, 12.3万 likes): a split screen of their two mornings (12 to 24 s) that merges when they board the same train; Grace (Dec 8) liked it as the hook  
+Sources: baolie, caidiao2, piaoliang1208
 
 ## Sound moves
 
 ### 音乐铺垫到揭示 Music builds to the reveal
-`music_build_reveal` · sound · where: edit
+`music_build_reveal` · sound · where: edit  
 Also listed as: sound: swell to reveal  
 Feeling: awe, a reveal  
 Use: Start near silence and let the score climb so its peak lands on the reveal (a 法相, a transformation, a first full view). Related to the planner rule that the first big effect lands on the music's entrance.  
 Edit: pick the music section by its loudness curve; place the reveal frame on the peak  
 Tested: 云雾漫漫 《夫君，你的无情道修歪了》 teaser: about -45 dB at 0 s rising to -8 dB as the spectral white wolf forms (8 to 10 s); Grace (Dec 6) likes the 法相 reveal and the music build  
-Sources: yunwu
+Tested: 孙悟空 cinematic (R28): the arming montage 74.6 to 86.2 s builds to the eyes  
+Tested: Boss Drama (PineDrama AI 短剧 ad): the build ends at 9.8 s on the bow drawn into a sunburst from a very low angle; Grace (Dec 8) picked it  
+Sources: yunwu, wukong1207, bossdrama1208
 
 ### 撞击后的静默 Silence after the impact
-`silence_after_impact` · sound · where: edit
+`silence_after_impact` · sound · where: edit  
 Also listed as: sound: music drop-out  
 Feeling: shock, comedy, the moment sinking in  
 Use: Drop the music for 2 to 5 s right after the decisive hit; keep only ambience; bring sound back with the next line or the narrator.  
@@ -1259,14 +1413,14 @@ Sources: maggie
 
 | Style | Prefer | Allow | Avoid |
 |---|---|---|---|
-| xianxia (seeded) | breathing_push, occlusion_cut, white_flash, step_print, time_freeze, ink_bleed, one_look_grade |  | colour_split, mirror_split |
-| wuxia (seeded) | cut_on_action, jump_cut, speed_ramp, whip, handheld | time_freeze, step_print, impact_burst, calligraphy_text, long_take, collision_lock, pair_center_track, body_parallel_truck, attack_path_follow, momentum_follow, reaction_follow, hit_stop | white_flash, memory_dissolve |
-| modern (seeded) | jump_cut, cut_on_action, punch_zoom, match_cut | whip, speed_ramp | white_flash, memory_dissolve |
+| xianxia (seeded) | breathing_push, occlusion_cut, step_print, time_freeze, ink_bleed, one_look_grade |  | colour_split, mirror_split |
+| wuxia (seeded) | cut_on_action, jump_cut, speed_ramp, whip, handheld | hero_hang, arming_montage, eye_chapter_mark, time_freeze, step_print, impact_burst, calligraphy_text, long_take, collision_lock, pair_center_track, body_parallel_truck, attack_path_follow, momentum_follow, reaction_follow, hit_stop | memory_dissolve |
+| modern (seeded) | jump_cut, cut_on_action, punch_zoom, match_cut | whip, speed_ramp | memory_dissolve |
 
-**xianxia.** Mostly slow and medium with one release; joins through mist and cloud (the style's world dissolves into cloud and mist); white flash only to enter a section; one marked moment per film (step print or freeze). Shake only at the one release. Never slow motion to hide a weak action.  
+**xianxia.** Mostly slow and medium with one release; joins through mist and cloud (the style's world dissolves into cloud and mist); one marked moment per film (step print or freeze). Shake only at the one release. Never slow motion to hide a weak action.  
 Evidence: kb style.md (stylized-cinematic-mythic-realism: restraint, mist, mood over detail); editing.md section 1 (quiet 古风 films); jiuweihu4 v8 (Grace liked the step print); viewer backlash in 2025 to 2026 against slow motion and 闪白 used to cover weak fight scenes
 
-**wuxia.** Build fights from short shots cut on the impact (constructive editing); jump cuts for speed; show the hit, don't stretch it. One freeze at most, on the decisive blow. Step printing has a 武侠 precedent (Wong Kar-wai's 东邪西毒 fights), so it is allowed, not preferred. Avoid long slow motion and white flashes that hide the action; viewers now call this out as covering weak fights. Fight refs (Nov 30): two modes, the cut montage (short shots, a burst on every hit) and the scale take (one wide take, small figures, one or two big bursts); see fight-rhythm.md. A burst inside the shot is the hit itself and is fine; the white flash between shots is still avoided. Batch 3 (Nov 30): every fight shot names its camera anchor (hero, receiver, pair centre, contact point, weapon path); see action-principles.md.  
+**wuxia.** Build fights from short shots cut on the impact (constructive editing); jump cuts for speed; show the hit, don't stretch it. One freeze at most, on the decisive blow. Step printing has a 武侠 precedent (Wong Kar-wai's 东邪西毒 fights), so it is allowed, not preferred. Never slow the contact itself, and never use slow motion or a flash to hide a weak action; viewers call this out. Slow motion on the consequence of a hit (the fall, the face, the last wind-up) is fine and may run long (Grace, Dec 7 2026; fight-rhythm.md phrase rule 4, R28). Fight refs (Nov 30): two modes, the cut montage (short shots, a burst on every hit) and the scale take (one wide take, small figures, one or two big bursts); see fight-rhythm.md. A burst inside the shot is the hit itself. Batch 3 (Nov 30): every fight shot names its camera anchor (hero, receiver, pair centre, contact point, weapon path); see action-principles.md.  
 Evidence: Gravestock 2011 thesis on Hong Kong wuxia editing; Bordwell on King Hu's jump cut; 2025 to 2026 Chinese viewer and press criticism of slow-motion fight scenes (雨霖铃 praised for real impact)
 
 **modern.** Vlogs: jump cuts to remove dead space, a small zoom on the cut for energy, cut on action or the downbeat. Transitions (whip, ramp, match) only when they follow real movement or the music, never as decoration.  
@@ -1291,6 +1445,13 @@ Order: trim first, then hide, then bridge.
 
 ## Sources
 
+- `piaoliang1208`: 《漂亮的恶意》 ep 3, @海底蟹黄堡 (Douyin, AI, 即梦), Dec 8 2026; narrative-refs/20261208_haidixie-piaoliangdeeyi-ep3
+- `shiyanpei1208`: shiyanpei0323 功夫 sabre-and-scabbard drill (Instagram, live action), Dec 8 2026; sources/fight-refs/20261208_shiyanpei-dao-qiao-drill
+- `veil1208`: live-action 仙侠 fan edit, #veilofshadows (TikTok), Dec 8 2026; narrative-refs/20261208_veilofshadows-face-awakening
+- `prisoner1208`: Boss Drama ad #2, prisoner first sight (PineDrama, TikTok, AI), Dec 8 2026; narrative-refs/20261208_pinedrama-prisoner-first-sight
+- `ceotemple1208`: CEO at the temple, #转身过人 (TikTok, AI, 83.9K likes), Dec 8 2026; narrative-refs/20261208_ceo-temple-first-sight
+- `bossdrama1208`: Boss Drama, PineDrama AI 短剧 ad (TikTok), Dec 8 2026; narrative-refs/20261208_pinedrama-bossdrama-entrance
+- `xxfx1208`: 仙侠 effects compilation (live-action drama VFX, TikTok, Tiểu tam thúi), Dec 8 2026; sources/20261208_xianxia-fx-showcase
 - `luckynearon`: @luckynearon (Douyin) 豆包 + skill 打戏, swordsman against monk in a red maple forest (seen Nov 30, 2026); reconstructed and remade with Grace's characters
 - `finish1201`: Finishing pass on the step 1 remake, Dec 1 2026: kb/craft/fx/finish_pass.py, editing.md section 7
 - `s16`: 16-move vocabulary, a 小红书/Douyin post Grace shared 2026-11-09
@@ -1328,6 +1489,11 @@ Order: trim first, then hide, then bridge.
 - `fightrefs`: 5 燕云十六声 fight clips Grace saved from TikTok (Nov 30, 2026; game trailer, gameplay and live-action cosplay, none AI); kb/craft/fight-rhythm.md, files in sources/fight-refs/
 - `changanyouyao`: @小夏和大明湖 (小红书) 长安有妖, AI 短剧 episode with its full 69-shot table and lines (saved by Grace Dec 1, 2026); kb/craft/dialogue-scenes.md, files in sources/narrative-refs/
 - `tiktok`: TikTok autocut of jiuweihu4 to 为你而来 (Grace, Nov 30 2026); analysis in projects/jiuweihu4/structure/tiktok-autocut-analysis.json
+- `xizhongren`: 煎饼果仔 & 夏天妹妹 民国 opera short (Enemy, 今我夫妻二人): 龙辰 Cuts fan cut and 明星那点事 commentary (TikTok), Dec 7 2026; narrative-refs
+- `duanju1207`: Six TikTok 短剧 (阿新 《年下舅舅》, TinyCinema 悍妻进门, sisi cat 《黄大仙》, Ai小说工作室 我妈的闺蜜, Tb1king 《徐徐赴新光-2》), Dec 7 2026; narrative-refs
+- `wukong1207`: 孙悟空 against the mountain Buddha, studio cinematic (TikTok repost by 随风起舞 SHAN), Dec 7 2026; fight-rhythm R28; measured by an evaluator agent
+- `zetian1207`: 武则天 30 s fan edit on 《辞·九门回忆》 (TikTok), Dec 7 2026; kb/craft/sources/20261207_zetian-jiumen-mv30*; measured by an evaluator agent
+- `libai1207`: 李白 character portrait, fan edit of 王者荣耀 CG (TikTok, 随风起舞 SHAN), Dec 7 2026; fight-rhythm R29
 - `leif`: @iam.leif.ai wolf shadow army (TikTok repost by saya afri), Dec 6 2026; fight-rhythm R24
 - `moonlit`: Moonlit Diary, AI K-drama school bike chase (TikTok), Dec 6 2026; fight-rhythm R25
 - `maggie`: Maggie, Stay invisible campus episode (TikTok), Dec 6 2026; dialogue-scenes 11 to 16

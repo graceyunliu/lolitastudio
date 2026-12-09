@@ -8,7 +8,7 @@ How to make the shots: camera, lens, POV, seams, prompting, styles, faces, text 
 | `techniques.yaml` | The technique deck: one card per camera or edit move (92 cards), with aliases, prompt examples, edit settings, formats, style status and tests. `techniques.md` is generated from it by `pipeline/tools/techniques.py` |
 | `camera-moves.md` | Camera rules, prompt order, speed words, lens table, shot sizes and the camera test log (the moves are cards in `techniques.yaml`) |
 | `flythrough.md` | One-take flythroughs (一镜到底) on Eigen: the recipe that worked, a checklist, results, vertical vs horizontal |
-| `dialogue-scenes.md` | Dialogue scenes in AI 短剧: where the lines land (face, over, vo), one coverage set per room, shot length by line, the shot-line format; from 长安有妖 (69 shots, every line) |
+| `dialogue-scenes.md` | Everything that only matters when people talk, one section per seat: Script (line marking, voiceover jobs, speech rate, pauses), Coverage and camera, Generation and prompts (lip sync, delivery), Cutting and sound, Release (subtitles, filters). Loaded for `dialogue` projects, like the fight files. General findings go to `composition.md`, `editing.md`, `seedance-prompting.md` or `../story/structure.md` instead |
 | `composition.md` | Where to put things in the frame: over-the-shoulder, lead room, horizon, and when to break them |
 | `camera-paths-no-3d.md` | Six ways to give a video model a camera path without building a 3D scene |
 | `pov-and-seams.md` | Seven descriptor layers for first-person video, and how to hide joins between clips |

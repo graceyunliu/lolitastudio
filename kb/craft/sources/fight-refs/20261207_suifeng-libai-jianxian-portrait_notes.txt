@@ -1,0 +1,20 @@
+随风起舞 SHAN (TikTok; 55.1K likes, 249 comments, 7,368 saves, 3,596 shares). Caption: 所有人，感受！这才是剑仙！ #李白 #王者荣耀 #HonorofKings. Screen recording by Grace, Dec 7 2026.
+A fan edit of official 王者荣耀 CG of 李白 (a game store page for 王者荣耀世界 is visible in the source at 17.5 to 22 s). Not AI. 2.35:1, 45.5 s. A character portrait, not a story.
+Grace: "it conveys the essence of li bai's character very well ... visually more 壮观, and mixes in fast 连招 actions with slower cuts like him drinking. Its 运镜 is 扎实, from close ups of his blade and his face, his body, many angles. And also pulls out to the full landscape."
+
+Numbers: 67 shots; median 0.63 s, mean 0.68 s; 58 under 1 s; none over 2.03 s. Music 108 BPM, loud and flat (-10 to -11 dB), a narrator's voice at the start; cuts on the beat 21 of 66 (32%, chance 29%).
+Motion per second (mean frame change): three waves, peaks 24 to 28 at 13 to 16 s, 25 to 27 at 29 to 30 s, 26 at 36 to 37 s; troughs 2.7 at 18 s, 0.9 at 27 s, 1.8 at 39 s.
+
+Timeline
+  0.0 to 8.0   Introduction, about 0.9 s a shot: silhouette, eye, blade, low-angle body, profile, a fan of blades. Narrator: 传闻剑仙李白 / 潇洒飘逸 不入凡尘 / 乃天下第一剑
+  8.0 to 13.4  Landscapes: flying over misty peaks, a sunset cliff, a sea of clouds. 大鹏一日同风起 / 扶摇直上九万里
+ 13.4 to 17.5  Burst 1: 13 shots of 0.2 to 0.4 s. One combo continues across white clouds, a red ruin, an orange sunset, snow peaks, a bamboo forest
+ 17.5 to 28.3  Rest: profile, eye, a hand with an ember, his face; shots 0.8 to 1.7 s; near-still profile 26.7 to 28.3. 君不见 黄河之水天上来 / 奔流到海不复回. Corner labels 谪仙, 凡间
+ 28.3 to 32.4  Burst 2: 12 shots of 0.23 to 0.37 s cycling blade, hand on hilt, behind his back, face, low angle, top-down; ends on a wide with the sword raised. 君不见 高堂明镜悲白发
+ 32.4 to 36.1  Rest: a huge wide, him tiny, 1.5 s. 朝如青丝暮成雪. Label 世间
+ 36.1 to 38.4  Burst 3: 6 shots. 莫使金樽
+ 38.4 to 41.0  Rest: a speck in a white expanse, 1.5 s. 空对月. Label 长安
+ 41.0 to 45.5  Ending: boots, a cup set on stone, the drink in profile (2.03 s, the longest shot), a last wide. 将进酒 杯莫停
+
+Look: near-monochrome ink grey and white; three warm bursts (sunset 10 to 11.5 s, red ruin 14.5 s, ember 19 to 20.5 s). His face stays calm in every close-up.
+Not measured: sound effects against music; the song is unidentified.

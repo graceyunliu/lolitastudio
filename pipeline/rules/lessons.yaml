@@ -607,7 +607,7 @@ lessons:
     evidence: repeated
     checked: 2026-12-03
   - id: L079
-    rule: "Say where every person looks, in every still and every clip, above all in held or still endings: at the opponent, along the blade, at the other person. Nobody looks at the camera unless the shot asks for it. Review a fight still or clip for action first (eyes, body and force toward the target) and for errors second."
+    rule: "Say where every person looks, in every still and every clip, above all in held or still endings: at the opponent, along the blade, at the other person. Nobody looks at the camera unless the shot asks for it (exception, Grace Dec 8: a look into the lens chosen on purpose for a villain or a power awakening, deck look_into_lens). Review a fight still or clip for action first (eyes, body and force toward the target) and for errors second."
     why: "Nov 30: Grace caught a Seedream storyboard frame where he looks into the lens (it had passed every error check); in the batch, S07_v1 and S10_v1 ended with both turned to the camera like a poster and her head turn to him was lost."
     trigger: {phase: produce}
     source: changfengyao
@@ -662,3 +662,19 @@ lessons:
     confirmed: false
     evidence: once
     checked: 2026-12-04
+  - id: L086
+    rule: "Modern dialogue drama, camera and pace: plan slow camera movement (drift, slow push) for most shots instead of locked frames; keep a shot locked only for a lip-synced face line or the one image a scene ends on. A calm scene still cuts about every 2.5 to 3 s; the calm comes from slow movement, quiet sound and held faces, not 6 to 9 s static holds. See kb/craft/dialogue-scenes.md rule 32."
+    why: "Five modern AI dramas Grace saved (Dec 8): about 85% of about 150 shots move slowly; median shot 2.8 s in 《冬屿来信》 (the mood reference for 罗真与杨也) and 2.5 s in 越禾医院. The 罗真与杨也 r2 cut has 13 cuts in 88 s and mostly static shots, including a 9 s static two-shot. Grace picked 'Camera and pace' as a rule."
+    trigger: {module: dialogue}
+    source: narrative-refs
+    confirmed: true
+    evidence: once
+    checked: 2026-12-08
+  - id: L087
+    rule: "Modern dialogue drama, words by job: voiceover for time jumps and stakes (the past under a first-person voice, the present spoken); backstory on a screen the character reads (texts) rather than in a voice; name cards for introductions; spoken lines stay in the present. Mark each line face, over, vo or text in the script. See kb/craft/dialogue-scenes.md rules 22 and 31."
+    why: "越禾医院 carries every flashback under voiceover and keeps dialogue at one lamp-lit wall; 《冬屿来信》 tells the backstory in the mother's texts; 《漂亮的恶意》 frames the world in one voiceover line. Grace picked 'Words by job' as a rule (Dec 8)."
+    trigger: {module: dialogue}
+    source: narrative-refs
+    confirmed: true
+    evidence: once
+    checked: 2026-12-08

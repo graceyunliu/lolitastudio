@@ -45,6 +45,8 @@ Full examples word for word: `fight-prompts.md`.
 
 **Evidence:** 长风谣 sword-dance test 1 (15 s, 11 beats, one generation: identity held, about 9 of 11 beats in order; L073); the spear remake (22 s, 17 beats, about 15 landed); Grace (Dec 2): "we had better luck doing one longer video of action that strings together a few shots". Against: 长风谣 S04's 15 s merged take broke when written as loose prose, so a group only works written as timed beats. Seedance 2.5 on Dreamina (baojun G02, Dec 4): 20 s, 21 timed beats of 0.3 to 1.6 s, two master sheets as the only references: all 21 shots came out in order as hard cuts, both armies stayed back, identity held; the file is 60 fps with 24 fps content. Dialogue: inferred from 长安有妖 (shots of 0.66 to 0.83 s inside a conversation, runs of 3 or 4 shots adding up to about 14 s); not tested on our own dialogue yet. Lesson L076.
 
+- **A montage of places is one group per place** (武则天 edit, Dec 7: seven places in 7.4 s). Budget for it: seven places at the 4 s minimum is 28 s generated for 7 s used. 仙侠 / 武侠 music videos.
+
 ## Other formats that work (fight refs batch 3)
 
 - **0.5 s beats, camera move first** (R10, Seedance 2.5): `a-bs，[named camera move]，[shot size]，[action with its physical feedback]`. The move's name is the first words of the beat.
@@ -65,9 +67,14 @@ Full examples word for word: `fight-prompts.md`.
 - **Objects and compositions land; motion often doesn't** (spear remake, Nov 30): crescents, domes, a spear in the ground, a planet all came out as written, but a ground-skimming rush, a slide and "bursts out toward camera" came out held or still. Put the camera move first in a motion beat and keep its verbs physical.
 - **Flash, smoke and other transition beats run long** (about 0.75 s for a 0.25 s window, Nov 30). Write them as short as possible and plan to trim in the edit.
 
-## Faces in fights (seen once)
+## Faces
 
-The model plays faces calm in fights (baojun G02, Dec 4: her close-ups barely change; the edit could only pick frames, editing.md 1b). Next test: write the expression as a physical action at a time inside the beat, not a mood: 咬紧牙关, 瞳孔骤缩, 眉头一压, 嘴角绷紧, 鼻翼翕动, 下颌收紧; and regenerate a close-up that must carry a feeling as its own short generation. baojun G03 (Dec 4) used this wording and the faces changed (takes.csv); one take, so confirm on the next.
+Face features and the fixed wording for a character's face: `faces.md`. How a face acts inside a clip:
+
+- **Write the expression as a physical action at a time, not a mood** (seen once, baojun G02 and G03, Dec 4). The model plays faces calm in fights: in G02 her close-ups barely changed and the edit could only pick frames (`editing.md` 1b). G03 wrote 咬紧牙关, 瞳孔骤缩, 眉头一压, 嘴角绷紧, 鼻翼翕动, 下颌收紧 at times inside the beat and the faces changed (takes.csv); one take, confirm on the next. A close-up that must carry a feeling is its own short generation.
+- **One face, several emotions** (seen once in live action; untested on Seedance). In the 戏中人 opera short one close-up of about 7 s carries 震惊 (a sudden freeze), 欣喜 (joy breaking in the eyes), 动容 (understanding what the other means), 决绝 (resolve). Grace likes it (Dec 7). To try: each step a timed beat inside one close-up, written as what the eyes and mouth do, enough seconds for all of them, generated alone. *Source: `sources/narrative-refs/20261207_mingxingnadianshi-*`.*
+- **Describe the muscles, not the image of the feeling** (principle, Grace Dec 8). The model draws whatever the words picture: a poetic image ("light in his eyes") becomes a literal effect on the face. Write the feeling as what the brows, lids, eyes, mouth and jaw physically do, at a time. Then read the result as the viewer would, between these two people and from where the camera sits: the same muscle change can read as charmed or as leering, brave or as cruel. Choose the actions that carry the meaning the story needs. *Seen: 初见 T1, a bright-pupils, wide-eyes-and-grin look from above read 猥琐 to Grace. Eye test the same day (four 5 s runs, one change each, `testing /chujian/eyetest/`): the light line did not bring the sparkle back, but in a calm face it put round light blobs on his cheeks, so light words leak as light somewhere; the muscle wording (lazy lids, brow lifts a little, eyes narrow slightly, half smile) read relaxed and amused and was Grace's pick ("C feels the best"); B, C and D all passed her bar. One run each.*
+- **Calm or straining follows the character** (situational, Grace Dec 7). A calm face in a fast combo reads as mastery and ease (李白 in R29: never strained; the speed is in the cutting); a straining face reads as cost and stakes. Choose per character and beat from the character bible; neither is the default.
 
 ## What broke in the last duel (baojun G02, Dec 4), so the next duel prompt handles it
 Seen in the take and the edit; each fix is untested until the next take is reviewed.
@@ -83,17 +90,20 @@ Seen in the take and the edit; each fix is untested until the next take is revie
 - One camera move per beat; the camera word from its card.
 - Check the cost line Studio or Dreamina shows against the cap.
 - Written or checked through the Seedance engineer card's five sources (L082).
-- Every person's eyeline is written, above all in a still or held ending (L079).
+- Every person's eyeline is written, above all in a still or held ending (L079). A look into the lens only when chosen on purpose for a villain or a power awakening (Grace, Dec 8; deck `look_into_lens`).
 - Two armed people: each weapon's shape and each scabbard's state written (L080).
 - Every reference image is one you want copied whole: its FX, props and grain come through (L078).
-- No two people swapping places inside one clip (L081).
-- Every move gets at least the length it was tested at (`fight-prompts.md` section 17); don't squeeze a multi-hit move into less.
+- No two people swapping places inside one clip (L081). Lock left and right in the shots where a swap is likely (the camera turns past them, they pass each other, an inverted dive); in the others name a dynamic camera angle (身后斜侧) and leave the staging free. Dec 7 A/B: the shots written as "机位在两人身后，女侠在画面左侧…" came out safe and flat; the free shots on the ring walls came out more original (Grace).
+- Every move gets about the length it was seen working at (`fight-prompts.md` section 17, rule 8: a reference, not a minimum).
+- Every opening in the frame (gate, window, door, ring) says what moves inside it; no large flat, still area unless the stillness is planned (`composition.md` "No dead areas").
 - One-off tests in a chat count too: same card, same list (L082).
 
 ## Self-check, then fix, then show (L082)
 
 After the draft, the engineer reads it against every rule it used, then:
+0. **Every fix names the failure it prevents in this shot.** A rule is a reason to check, not a reason to add a line: if the shot has no sign of that failure, leave it free. Added constraints cost originality (Dec 7 A/B: the checked prompt won overall, but the shots it over-specified lost what the first draft had; Grace: "absorb the good parts of version 1").
 1. **Fixes on its own** whatever a written rule already decides: a missing line, a rule used outside its scope, a move shorter than its tested length, two rules whose priority is written. Lists the fixes in one line under the prompt, for information, not for review.
+Reviewing a take checks quality, not only whether the prompt came through: body quality (day 1 or day 100: low centre, lean, force), whether each move is original, and the joins. One run per prompt cannot separate the prompt from the model's variance: the same unchanged shot can come out differently (Dec 7, the opening run).
 2. **Brings to Grace only** what no written rule decides: two rules that pull opposite ways with no priority written, something untested that changes the result, and spend.
 3. **Files her answer** as a scope or priority next to the rule it belongs to, so the same question never comes back.
 A prompt for a long or costly run (2.5, or over about 300 credits) is also read by a second agent that did not write it.

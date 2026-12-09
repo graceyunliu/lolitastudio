@@ -298,5 +298,17 @@ Bright, mean about 100 of 255. Sun behind the subject, flare and blown whites at
 | Flare | 逆光白 #FAF5F2 |
 | The one accent | 珊瑚唇 #D36B4D |
 
+## 林间橄榄 (olive in a sunlit forest)
+*From: Xi'an 古装 photoshoot film, thisischanganofficial (Instagram; 5,898 likes, 554 shares; `sources/20261208_changan-olive-forest-shoot*`). Grace likes the costume colour, the wind, the veiled parasol and the real light (Dec 8). Hex from k-means over 20 frames; robe sampled on three frames.*
+
+Mid-dark, almost all green. The costume is a deeper, yellower olive than the forest so she stays separate from it; sunlight comes through the leaves in patches; one white accent (a parasol with a sheer veil) is the only bright thing in the frame.
+
+| Role | Color |
+|---|---|
+| Forest shadow | 林荫 #2B321A · 墨绿 #101108 |
+| Leaves and light | 苔绿 #5E6847 · 鼠尾草 #878965 · 浅苔 #BBBEA1 |
+| The robe | 橄榄 #404B2B · 深橄榄 #353513 |
+| The one accent | 纱白 #F4F2F1 |
+
 ## Usage log
 (add: date · project · palette · result)

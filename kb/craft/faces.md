@@ -1,5 +1,7 @@
 # Face vocabulary
 
+How a face acts inside a clip (expressions written as physical actions, several emotions in one close-up, calm or straining by character): `seedance-prompting.md`, "Faces".
+
 Source: "describe the facial features of this girl" (2026-11-09), extended with common terms. Describe feature by feature; reuse the same wording every time a character appears. For a recurring character, the reference image does more than any wording; this vocabulary is for creating the master and checking likeness.
 
 | Feature | English prompt | 中文 |

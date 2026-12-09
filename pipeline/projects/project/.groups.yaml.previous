@@ -1,0 +1,3294 @@
+groups:
+- id: G01
+  title: 展厅空镜→罗真入画（scene1 open）
+  shots:
+  - S01
+  - S02
+  anchor: 罗真在展厅作品前的站位与造型（长发无刘海/旧金棕大衣）+柔和漫射天光板
+  solo: false
+  story_purpose: G01（S01+S02）是全片的"锚点态"：在S03揭晓"杨也在场、罗真不知道"这个反转之前，先用一个空镜加一次推镜，把"她现在过得很好"的假象立得又稳又真。S01（已KEEP）立下展厅的物理事实——哑光白墙、落地玻璃窗外西雅图天际线、一件简形雕塑在远景中心、天光经由顶窗漏成一道亮缝；S02要做的是把观众的视线顺着这道亮缝交给罗真本人：缓慢推镜，落在她凝视作品的侧颜上，不给任何多余的动作或表情信号。这组镜头不负责推进情节，只负责让旁白1落下的那句台词站得住：平静，不是怨——这样S03"他看见她/她没看见他"的落差才有落差可言。
+  viewer_feeling: 安稳、不赶、带着一点被允许旁观的好奇——观众该相信这份平静是真的，不是演的，所以愿意多留一秒看一个"什么都没发生"的女人站在画前；这份"过得很好"底下压着的，按情感词库的说法更接近"恨，义二：遗恨"——regret
+    that has nowhere to go, no one to blame，是时间本身造成的，不是谁的错，画面不能说出口，要靠克制的构图和她凝视不回头的姿态去带（kb/story/emotions.md
+    "Scenery as feeling"：越克制越深）。观众此刻不该觉得紧张或心酸，只该觉得"这个人，这个地方，都很安静"，紧张感留给S03去引爆。
+  non_negotiables:
+  - S01已是KEEP（stills-check-2026-12-07.md），不得重新生成或改动其已定事实：远景唯一的简形雕塑、落地玻璃窗外的西雅图天际线、柔和漫射天光、雨雾蓝阴影+霜白墙的低对比冷调——S02必须接续这个具体的展厅，不是另起一个'看起来差不多'的画廊（S03的REDO历史已证明这个错会连环发生）。
+  - '调色锁定''雨雾生香''（kb/shenmei/palettes.md，后劲 palettes）：雨雾蓝 #8199A9 · 旧金棕 #9F8A72 ·
+    霜白 #F7F5F0 · 石墨灰 #5C636B——全组只用冷漫射天光，不出现暖色主光或硬阴影，S01到S02的剪接要让人看不出调色变化。'
+  - 罗真在S02必须严格对上masters/罗真_ref_c1.png与shots.yaml的locks：长发无刘海、旧金棕大衣、signature_anchor（杏仁眼/外眼角微下垂/左下颌痣）、极简无饰品——这是她在本集唯一的'展厅造型'，S03要原样延续她在本镜结束时的站位与朝向，错不得。
+  - '''她过得很好''只能靠构图的从容表达，不能靠表情：不许微笑、不许眼神朝镜头方向发亮，她的视线全程落在作品上，松弛感是姿态和空间给的，不是脸给的。'
+  - 推镜结束时罗真的具体落点（画面右三分之一、侧身面朝作品墙）必须就是S03深焦长镜头里她'延续S02固定站位'所需要的那个精确位置——这是衔接S03反转镜头的硬性几何要求，不是风格建议。
+  - 运镜克制到底：S01全程静止，S02只有一次不中断的慢速推镜（抒情/从容的速度词，不加速不变速），落幅即停；组内不加切、不手持、画面里不出现第二个人、猫或任何多余道具——这组戏的全部任务就是从空镜平滑地交给她的脸。
+  - 构图遵循composition.md：S01是留白式负型空间（大片空、小主体、亮缝引路），S02切到偏置式（她落在右侧黄金点），两者都不能把她或雕塑居中摆放，留白是停顿不是空白，不能被填满。
+  - 画面里不出现任何文字；'五年后'字幕是叠加层（shots.yaml caption字段），不能画进生成的静帧本身。
+  direction_provenance:
+    task: task_6eead3b75621
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: 95e47a5308f935b4a6c2c015eb162ddb2b4f3ec0c6be01b556564cf3c0d6c9c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: deac05f09afcd4df1ab6e2a18205512c60b4aeedee324ff254267ade183ea26c
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: af2c7ec72e3c06eb2734d05561f663eb23c9e58970d64f729acf94724af4a59a
+  prompt: '图片1是本次生成的真实首帧：固定机位，35mm 宽景，哑光白墙展厅几乎留空，远景中心一件简形雕塑立于石台底座上，落地玻璃窗外隐约可见城市天际线，顶部天窗漏下一道柔和的亮缝斜切过地面，柔和漫射天光，没有硬阴影，没有人物，没有文字。严格保持图片1里的每一处事实，包括墙面材质与颜色、那件雕塑的具体形体与材质（石／金属质感，扭转凹面造型，石台底座）、天际线位置、亮缝角度——全片画面里永远只有这一件雕塑，不出现任何第二件作品，不论是出现在她身旁，还是出现在她身后更深处的背景里。
+
+
+    图片2是罗真的人物参考：脸部签名锚点与全身造型。全程不变脸、不换装、不改变身体比例，不加入图片2之外的任何人物、动物或道具。她是杏仁眼，外眼角微微下垂，读平静不读冷；自然平直的淡眉；左下颌一颗极小的痣。长发自然放下，松散波浪，无刘海。穿暖色直版大衣，内搭简洁高领或圆领针织，颜色收在霜白与石墨灰之间，不与大衣抢色。淡妆，眉形自然，唇色裸粉，不戴任何首饰。
+
+
+    色调全程只用柔和漫射天光：墙面阴影与空气是冷灰蓝，展厅墙面与天光本身是霜白，她的大衣是全画面唯一的暖色主体，背景次要墙面是中性石墨灰；不出现任何暖色主光，不出现任何硬阴影；从开场到结束，色温和光的方向保持绝对一致，看不出发生了变化。
+
+
+    【0到2秒】画面完全保持图片1的样子：固定机位，一动不动，没有推拉摇移。哑光白墙几乎留空，那一件简形雕塑独自立在远景中心的石台底座上，落地玻璃窗外的天际线隐约可见，顶窗的亮缝斜切地面。唯一的运动是光缝里极缓慢浮动的微尘，以及地面光斑极轻微的漂移；没有其他任何运动，没有人物入画，没有文字。
+
+
+    【2到8秒，硬切】画面硬切，罗真已经站在同一个展厅纵深处的那面作品墙前——那面墙上只挂着与图片1同一件简形雕塑，没有任何别的作品，她的周围、她的身后都不出现第二件挂件或雕塑。她落在画面右侧三分之一处，侧身面朝那件唯一的作品，呼吸空间留在她凝视的方向。镜头是一次缓慢、从容的推镜，不加速不变速：起幅是中景，她的站姿松弛，重心放松，双臂自然垂下，视线已经落在作品上；镜头沿她凝视的方向平稳推进，景别从中景过渡到近景侧脸，自然浅景深让背景柔化为白墙与天光的虚焦色块，那件雕塑的形体在背景虚焦中仍保持与图片1相同的轮廓，不出现第二个轮廓。她的脸没有任何表情信号：不微笑，眼神不偏向镜头也不发亮，视线全程钉在作品上，不回头，不转头。光线延续同一道柔和漫射天窗光，冷调不变。镜头的最后落幅停在她专注凝视作品的侧颜，固定不再移动：她仍在画面右侧三分之一，侧身面朝那面只有一件作品的墙，这个位置和朝向定住后不再有任何微小漂移或二次调整。
+
+
+    整段画面里：只有这一次不中断的推镜，硬切点之外没有其他切换，没有手持的晃动，没有第二个人、没有猫、没有任何多余道具；墙面材质、天光方向、那件雕塑本身的形体与材质、色温，在硬切前后保持绝对一致；画面中任何时刻都不出现文字或字幕。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-07T15:05:41-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: 39304647f4a5356a65d0c9a7bd2016d723366a9b031d8b023c7be73c1e7dd118
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 723291ac134c168c5ca9237daf5d12f333c55a5424cc1f7ad9865ee2dcec9b97
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: f9409dae276c3ae38b59bef44d5961cca655cf4bfa2038593e7f411aedfc5113
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: 994c50c528bab5df6790a496b6a9ac3b53ab317c8af86fb12d43c3a420e4005a
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 028730f74b34f563047704311fd96f6ba79a6818f9976627e5a91f6ce8a7a347
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: c9e4684cc0c3580d54416784b157aa2d0345067226d5e391dadc020d1647f060
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: 72d02f02a07350ab1c834212d1da2190012e5dca2579a17ba2821d67bfb791dd
+      missing: []
+      digest: bfb3179a3ff8fd9459ad724c131ed5c2f9e07efc8fd5107449d556d998bdb1f1
+      scope:
+        group: G01
+        shots_sha256: a733277048756388331f6ec6145e32f2bd1a3f3b213dbf6f3bd3b3d5e98e66e9
+    resolved_prompt_sha256: 5ade3e1ec147c7687148e88eda4fa0ca538c1a91936dd040063e59172ce1efd7
+    task: task_82d462a1af2e
+- id: G02
+  title: 杨也入口定格·深焦双人（scene1 reveal）
+  shots:
+  - S03
+  anchor: 入口与作品墙的深焦纵深关系，承载'他看见她/她没看见她'的核心反转
+  solo: true
+  reason: 两人首次同框且构图直接承载全集反转，深焦+固定长廊纵深对blocking精度要求高，不与其他镜合批，避免批量生成稀释构图控制
+  story_purpose: 这是全片唯一一次、也是最关键的一次把反转直接做进构图而不是剪辑里的镜头：它不靠蒙太奇告诉观众"他来了，她没看见"，而是用一个深焦长廊里的固定全景，让两条信息同时摆在同一帧——杨也在入口处站定，望着远处作品墙前的罗真；罗真仍侧对画作，没有回头。这一帧要单独扛起片名《再见》的第二层含义（对观众是"还会再见"），把冷开场从短剧惯用的"谁死了"换成"他来了，她没看见"，并在S04硬切到黑屏、字幕换成"五年前"之前，把这个悬念原封不动地交到观众手上，带着两个问题进入回忆线：他们是怎么分开的，还会不会在一起。"
+  viewer_feeling: 用情感词库里的"遗恨"（恨，meaning two：regret that has nowhere to go，欧阳修"人间自是有情痴，此恨不关风与月"一类，aimed
+    at time/fate，无仇可恨）——杨也望着她却不敢走近，不是因为谁做错了什么，是五年和一次体面分手之间再也补不回的距离；观众要跟杨也一起感到：近到能看见她，却已经没有资格走过去。同时罗真那一侧要读'不自知、平静'（不是冷），两种状态要在同一帧里同时成立，制造观众独有的、角色都没有的那一点悬着的酸。
+  non_negotiables:
+  - 一镜一帧，不拆正反打：杨也和罗真必须同时出现在这一个固定深焦长镜头里——不得因为"表演风险高"而拆成两人各自的反应镜头剪在一起；这个镜头的全部戏剧性就是"同一瞬间，一个人看见、一个人没看见"，拆开就没有反转，只剩两个人各自的空镜。
+  - 轴线锁定且不可翻转：杨也在画面左三分之一、近入口处、离机位更近；罗真在画面右三分之一、远处作品墙前。这与S07/S10/S11/S12全场的左右轴线是同一条线，翻转会让后面的正反打跳轴，也会让这一镜独立来看就读错谁先注意到谁。（stills-check已多次把两人左右互换判REDO，直到罗真/杨也
+    master批准后才在S03 start gpt2拿到KEEP——这条必须守住，不能在重做或换一版里再滑回去。）
+  - 罗真不能有任何'感觉到他'的痕跡：不回头、不停顿、不侧耳、肩线不绷紧——她的"不自知"必须是干净的不自知，读不出哪怕一丝被看见的预感；一旦她的身体语言暗示她察觉到了，整集的落差就塌了。
+  - 机位绝对静止，不做推拉摇移：距离本身（中间大段空旷展厅、那道'亮缝'）就是这场戏要讲的东西；任何朝向任一个人的运镜都等于替观众提前解决了"他会不会走过去"的悬念，这个悬念要留到黑屏之后才翻页。
+  - 光要公平、不偏爱任何一方：延续S01/S02柔和漫射天光，低对比、冷中性，两人所在的纵深层都要被同样干净地照到，不给杨也做逆光剪影式的'深情滤镜'——这场重逢要用展厅的平静天光讲，不能靠打光去替角色加戏。
+  - 造型与场景继承S01/S02的既定资产，不能另起一套：罗真沿用第1场长发无刘海、旧金棕大衣，站位接续S02结束帧；杨也穿第1场'先隐后显'的低调深色大衣（石墨灰/雾蓝灰）；画廊是S01定下的哑光白墙+一件简形抽象作品+柔光天窗，不能出现镀金画框、重复挂画或任何让这个空间看起来像另一个展厅的东西。
+  - 这一拍不给答案：杨也停步即止，画面里不能带任何暗示'他接下来会不会走近'的身体朝向或表情倾向——这个问题要完整地留给观众带到黑屏和'五年前'字幕之后。
+  direction_provenance:
+    task: task_e3e89d51b540
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: 95e47a5308f935b4a6c2c015eb162ddb2b4f3ec0c6be01b556564cf3c0d6c9c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: deac05f09afcd4df1ab6e2a18205512c60b4aeedee324ff254267ade183ea26c
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: af2c7ec72e3c06eb2734d05561f663eb23c9e58970d64f729acf94724af4a59a
+  prompt: '全景，深焦，35mm，与人眼平视。镜头从第一帧到最后一帧完全静止，不做任何推拉、摇移、环绕，不切换景别，不推近任何一个人物——全程只有这一个固定机位，构图与首帧完全一致：前景是入口拱门，中段是大片空旷的哑光白墙展厅地面，远处是一整片作品墙，顶部天窗漏下一道柔和的亮缝斜切过地面，引导视线望向纵深。
+
+
+    杨也站在画面左三分之一，入口内侧，离镜头更近，从第一帧起就已经站定在框内，不是从画外走入画面。他穿低调的深色大衣（石墨灰/雾蓝灰），浓眉、直鼻、下颌线略方，脸色饱满均匀，眼下没有青色。他的身体朝向画面右侧远处的女子，双脚落地，不再向前或向后移动，姿态只是停住望着她——不前倾、不后仰、不抬手，眉头既不皱紧也不放松。这个停驻的姿态从第一帧保持到最后一帧，没有任何变化。
+
+
+    罗真站在画面右三分之一，远处的作品墙前，侧身面对墙上那一件简洁的抽象画作，长发自然垂落、没有刘海，穿暖色大衣，杏仁眼、外眼角微微下垂、左下颌有一颗极小的痣。她的视线全程只落在面前的作品上，没有转头、没有停顿、没有侧耳倾听的动作，肩线保持松弛、重心没有任何转移——她完全不知道身后有人，姿态从第一帧到最后一帧都是同样放松而专注，没有一丝被看见的预感。
+
+
+    光线是柔和的漫射天光，从顶部天窗均匀洒落，冷中性、低对比，没有硬阴影；两人所在的两层纵深被同样干净地照亮——男子不出现逆光剪影,女子也不被额外的暖光加戏，两人始终被同一种平静的光对待。
+
+
+    全程两人始终同时留在画面里：没有哪一方被单独推近成特写，也没有任何一个瞬间画面里只剩一个人；两人的左右位置和各自的朝向从头到尾完全不变，绝不互换。最后一帧的构图与第一帧完全相同——仍是同一个固定的深焦宽景，两人都留在原来的位置，保持各自的姿态，没有人移动一步，也没有任何动作或表情暗示接下来会不会有人走近另一个人。画面中不出现任何文字或字幕。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-07T13:44:00-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: 39304647f4a5356a65d0c9a7bd2016d723366a9b031d8b023c7be73c1e7dd118
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 723291ac134c168c5ca9237daf5d12f333c55a5424cc1f7ad9865ee2dcec9b97
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: e54983a0f66e157252a5958f1cfb63050e89ab600585ae9494483cbececf3b09
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: eef488d2b0e7e442b1a0a95817b1f959a47d6fa9fd824403cdd9c76dbc5783fe
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 028730f74b34f563047704311fd96f6ba79a6818f9976627e5a91f6ce8a7a347
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: 06ef6e3667ef847d0ca07e4ac938fb87e04b4361e4917619c47371a6760e1942
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: de67fa6cff0923bbf5c5ef3b32b25f6d5dcb9a95b8b7e3fc2156788234592199
+      missing: []
+      digest: 08968871faf14a68925b9c967347c24dfdf9297772571e3e962ab56400769e50
+      scope:
+        group: G02
+        shots_sha256: 952392130fcd2cb480e268b0e5cef960ad565bf15065fee1029e886098da563c
+    resolved_prompt_sha256: ae56f4c27cdaf2e83007d672f0abed0aba0d38b51865248e79f32c920eae2506
+    task: task_99d8fcee10a9
+- id: G03
+  title: 黑场字幕切换（scene1 cut）
+  shots:
+  - S04
+  anchor: 字幕图层，无实拍机位
+  solo: true
+  reason: 纯黑场+字幕的图形/剪辑层资产，不经过摄影机生成，天然独立于任何实拍批次
+- id: G04
+  title: 玄关定场+杨也抱箱入画（scene2 entrance）
+  shots:
+  - S05
+  - S06
+  anchor: 玄关主灯（单一暖色吊灯）与纸箱/门的固定几何，罗真靠墙站位
+  solo: false
+  story_purpose: 'G04（S05+S06）是第2场"玄关告别"的开场物证：在任何一句台词出现之前，先用两个连续的静态/跟移镜头把"这场分手被当成一次搬家手续来办"的事实立住——一盏灯、两个纸箱（其中一箱未封、露出财经书）、一扇门，以及罗真早已靠墙站定、妆面精致、双臂交叉的姿态。这组镜头要一次性把房间的几何和轴线钉死：杨也从这里开始占据画面左侧，罗真占据右侧，这条左右关系要原样延续到S07/S08/S10/S11/S12，中途不能被任何一次重拍悄悄移位。S06还承担一个关键的叙事保留：杨也此刻必须被箱子挡住半张脸、只露眼睛——这不是构图意外，是为了保住S10"全片唯一一次完整正脸"的揭示效果；这张脸现在藏起来，后面才有得揭。
+
+
+    另外，S05的这张图（S05_start_gpt2.png）在Studio的stills-check里已经是全集唯一被判定KEEP且16:9的玄关版本（丸子头、雾玫粉针织#C9B1AD配燕麦阔腿裤、单一暖色吊灯、门居中、两个牛皮纸箱），而后续S09/S12/S13的检查反复出现箱子数量漂移（四个箱、公文包、拉杆箱）、灯具和门款式换了好几次——说明这组镜头此刻的产出不是普通的一组过场镜，而是整场戏道具和灯光的"原始母版"，错了会一路错下去。'
+  viewer_feeling: '观众此刻不该被"带入悲伤"——罗真的妆遮住了黑眼圈，唇彩在灯下很亮，双臂交叉是一种收起来的、体面的姿态；杨也弯腰吃力也只皱一下眉，没有任何外显的情绪爆发。这正是`kb/craft/composition.md`里"景语"层面的留白式构图该做的事：用纸箱、单一吊灯、门这几件"道具"把情绪载住，而不是靠表情——人物此时甚至脸都没完全露出来（罗真侧脸/杨也被箱子挡脸）。
+
+
+    往故事的大情感走向看，`kb/story/emotions.md`给出的确切词是"遗恨"（恨，meaning two：regret that has nowhere
+    to go——没有敌人，是时间、是选择造成的遗憾，无处可恨）：八年感情现在被压缩成钥匙和干洗衣物两件事务，谁都没有做错什么，这正是"遗恨"而非"怨恨"的质地。G04是这条情感线的起点而非顶点——此刻观众该感到的是一种过分干净、过分有序的平静（近似"一切景语皆情语"里说的"字字不提，字字如此"），一种"东西已经打包好了，人却还站在原地"的静止感，底下才慢慢渗出后面会在钥匙圈上兑现的那份"遗恨"。'
+  non_negotiables:
+  - S05_start_gpt2.png 是本场玄关的唯一母版：暖色吊灯（单一光源）、门的位置与款式、两个牛皮纸箱（上箱未封露财经书）、罗真的丸子头/雾玫粉针织#C9B1AD+燕麦阔腿裤+拖鞋——S06及以后每一镜都必须延续这张图的灯、门、箱子设计，不能重新发明（stills-check反复抓到门款式、箱子数量、光源在后续镜头里漂移）。
+  - 纸箱永远是同样的两个、同样的叠放方式（上箱未封、露财经书书脊），从S05立住到S06被杨也抱起，直到S07——数量和样式不可在任何一次重生成里增多或变成公文包/拉杆箱（这正是下游检查反复出现的错误）。
+  - 只用一个光源：玄关主灯（单一暖色吊灯），不额外加暖光或氛围光——这个场景要读得朴素、事务性，不是浪漫化的告别，光的克制本身就是情绪的一部分。
+  - S06里杨也的脸必须被纸箱挡住、只露眼睛，眉头微皱——这是为S10'全片唯一一次完整正脸'蓄力的叙事保留，不能在这一镜就提前露脸或情绪外显。
+  - 轴线在此锁定：杨也在玄关内走向门时落在画面左侧，罗真靠墙留在画面右侧——这个左右关系从G04开始，必须原样延续到S07、S08、S10、S11、S12，不能因为重新生成而左右互换（这是下游检查里最常见、最致命的错误）。
+  - 上箱里露出的财经书书脊必须清楚可读——这是埋下的角色细节（暗示杨也此刻的处境/选择），不是随意道具，S06里箱子被抱起时这个细节不能被遮没或替换成无标识的书。
+  - 猫（奶牛猫）跟到门边坐下这段表演仍是【建议】，不是定稿——是否采纳由Grace拍板；若采纳，S06作为猫的首次出场镜，必须严格按已锁定花色出现（左眼左耳黑罩、背部大黑斑、尾近全黑、右眼周白），不能像此前所有检查里反复出现的灰色虎斑猫顶替——这是一个会被后续镜头反复复用的角色资产，错的花色不能先上场。
+  direction_provenance:
+    task: task_dde31607f420
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: 95e47a5308f935b4a6c2c015eb162ddb2b4f3ec0c6be01b556564cf3c0d6c9c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: deac05f09afcd4df1ab6e2a18205512c60b4aeedee324ff254267ade183ea26c
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: af2c7ec72e3c06eb2734d05561f663eb23c9e58970d64f729acf94724af4a59a
+  prompt: '图片1是本次生成的真实首帧，画面须与它逐项一致，不作改动；图片2是罗真的人物参考，图片3是杨也的人物参考，全程用于保持两人的脸和体态，不改变骨相。
+
+
+    首帧（0秒）：公寓玄关，傍晚室内。居中的实木门前，贴着门边叠放着两个牛皮纸箱——这是此刻画面里唯一存在的两个纸箱，上面一箱敞口，露出几本深浅不一、带轻微磨损的财经类书籍书脊，清晰可读。头顶只有一盏暖色吊灯，是全场唯一光源，均匀洒在门、箱子和墙面上，没有窗、没有天际线、没有第二个光源。罗真靠在门右侧的暖灰色墙面上，高丸子头盘在头顶，几缕碎发垂在额角，身穿雾玫粉色针织上衣配燕麦色阔腿裤，脚踩居家拖鞋，双臂交叉抱在胸前，右腿微曲，脚跟贴墙，正面朝向门的方向。她妆面精致，遮瑕盖住眼下的暗沉，唇色是暖莓调，在灯光下明亮；杏仁眼，外眼角微微下垂，眉形自然平直，左下颌有一颗极小的痣，表情平静，没有任何波动。门外走廊透出一点点冷色的光，只勾出门缝的轮廓，不盖过室内暖光。
+
+
+    【0-5秒】镜头固定不动，35mm，机位略远，让罗真稳稳落在画面右三分之一处。这5秒里没有任何镜头运动：她不挪动站姿、不回头，脸上没有表情变化；门、吊灯、两个纸箱和财经书书脊的位置原样不动，箱子始终只有这两个，不多不少。
+
+
+    【5-10秒，硬切】硬切的第一帧必须同时看到两个人，画面任何一帧都不会同时缺席两个人物：罗真仍如上一镜一样靠墙站在画面右侧原位；与此同时杨也已经双臂怀抱着——正是刚才叠放在门边的那同一两个纸箱，此刻门边地面已经空了，不再有任何箱子留在地上，这两个纸箱从头到尾只有这一对，绝不出现第三个或第四个。杨也出现在画面左侧中段，正贴着门的方向匀速前行，怀中两箱已经齐平他的下颌线，彻底遮住他的鼻子和嘴，只露出双眼和微微皱起的眉头，是用力又克制的神情；这个遮挡高度和神情从他入画的第一帧保持到最后一帧，始终不变，中途没有弯腰、低头查看箱内或露出半张脸的动作。他浓眉、直鼻、下颌线略方（仅眼周轮廓可见），身穿炭灰色高领毛衣配牛仔裤。上面那一箱的敞口始终朝向镜头一侧，财经书书脊始终在景深以内、保持清晰对焦——无论手臂随步伐摆动还是身体重心起伏，书脊都不被遮挡、不被晃虚，字迹始终可读。镜头是侧面横移跟拍，中等速度/匀速移动，紧贴他的步伐同步跟随；构图上他始终落在画面左侧，罗真始终落在画面右侧原位靠墙，这条左右关系从硬切的第一帧到最后一帧没有一次松动或互换。他走到门边，脚步停止，箱子保持原位不再移动，书脊依然清晰可读，镜头随之停止横移。暖色吊灯是全程唯一光源，没有第二个光源，均匀照在他露出的双眼上，眼神不被阴影吞没；门外走廊那一点冷色的光依旧只是边缘的淡淡对比，没有盖过室内暖光。
+
+
+    整段画面中不出现字幕或文字；两个纸箱从头到尾是同样的两个、同样的叠放方式，不增多，不变成公文包或拉杆箱，门边地面在硬切后不会再出现任何箱子；只有一盏暖色吊灯，不额外加暖光或氛围光；罗真从头到尾保持原来的站姿和表情，没有参与杨也这段动作；画面中不出现猫或任何其他动物。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-07T19:16:16-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: 39304647f4a5356a65d0c9a7bd2016d723366a9b031d8b023c7be73c1e7dd118
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 723291ac134c168c5ca9237daf5d12f333c55a5424cc1f7ad9865ee2dcec9b97
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 101176ff21c76f257db8a9a6cb2e321e16bbc32eaa38fbe1f9e6f68e0f8b4fb1
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: d3bd2de050be61ce05070b7b8db14a6d2be44f01139e347fbe693c411e66899d
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 028730f74b34f563047704311fd96f6ba79a6818f9976627e5a91f6ce8a7a347
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: c9e4684cc0c3580d54416784b157aa2d0345067226d5e391dadc020d1647f060
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: 61037d552a2ebfd71ffdaa01a8aea6e591807e188c853df58d981a303c18ffb0
+      missing: []
+      digest: 67c1bed4403e3af66472a619e2019e6e948ecceb88a6a5ac7d2305eb76f358bb
+      scope:
+        group: G04
+        shots_sha256: 2e8855b22020ab64109be766ff4722f2dca07db0e7628b5b5533cff8e8c32dc4
+    resolved_prompt_sha256: c49470f7823209917d5f081cd17b1abeadaf9268d45ac5b78ad6eafd77387026
+    task: task_ad023a999c1a
+- id: G05
+  title: 过肩·钥匙与干洗两句事务台词
+  shots:
+  - S07
+  anchor: 杨也过肩镜头中连续两句台词的口型精度与罗真前景虚化肩发造型一致性
+  solo: true
+  reason: 承载两句台词的过肩镜头需要连续精确口型，且罗真前景虚化肩发必须对上后续特写发型，不可批量生成
+  story_purpose: 'G05 / S07 is the shot that proves the episode''s thesis in action,
+    not in voiceover: it is the first place the audience hears the breakup handled
+    as paperwork. In one unbroken over-the-shoulder take, 杨也 delivers both transactional
+    lines in a row — 钥匙放餐桌 and 干洗衣服直接扔 — with no cut between them, so the audience
+    experiences the two instructions exactly as 罗真 does: back to back, flat, procedural.
+    The shot''s second job is structural, not emotional: it is the first close framing
+    of scene 2''s locked axis (杨也 left third / 罗真 right, her shoulder and hair blurred
+    in foreground), and the frame that downstream checks have already begun using
+    as the reference image for her scene-2 look in every later shot (S08, S10, S11,
+    S12). This shot does not carry the scene''s feeling to a peak — S12''s "再见" and
+    S17''s hovering hand do that — it lays the flat, event-less floor the rest of
+    the scene''s silences will be measured against.'
+  viewer_feeling: '遗恨 (emotions.md, 恨 meaning two: regret with nowhere to go, nobody
+    to blame). The viewer should feel the specific ache of watching eight years get
+    handed over as a checklist — not sadness performed by either actor, but the audience''s
+    own realization, delivered through the plainness of the two sentences and the
+    static, unmoved camera, that this is what the end of a love actually sounds like
+    when nobody did anything wrong. Nothing in the shot may push toward sorrow, warmth,
+    or tenderness; the feeling belongs entirely to the gap between what is said (keys,
+    dry cleaning) and what both people are not saying.'
+  non_negotiables:
+  - Both lines (钥匙地点 + 干洗衣服) play in one continuous, uncut take — no cutaway or cut
+    between them. A mid-line cut would dramatize what must stay administratively flat;
+    the whole point of this beat is that the camera does nothing while the breakup
+    happens.
+  - 杨也's delivery stays 事务性、平淡 exactly as shots.yaml names it — no grief, no catch
+    in the voice, no softened eyes. If his face or line-reading signals sadness here,
+    the restraint that makes the later beats (S10 '罗真……', S12's '再见') land is spent
+    too early.
+  - '罗真''s foreground-blurred shoulder, hair and homewear (丸子头, dusty rose knit #C9B1AD
+    / beige #D8B39B) are not just ''close enough'' — this frame is already the de
+    facto reference plate for her scene-2 look across S08, S10, S11, S12 (confirmed
+    in the stills-check notes, where S07''s kept still is cited as the look anchor
+    to attach to later remakes). It must match the approved look exactly, not loosely.'
+  - The axis locked here (杨也 left third holding the boxes, 罗真 right, camera static
+    behind her shoulder) is the first instance of the axis that S08, S10, S11 and
+    S12 all depend on. It does not flip for this shot under any circumstance — reversing
+    it here breaks the geometry of every dialogue shot that follows in scene 2.
+  - He carries exactly two kraft boxes, top one open showing book spines — the count
+    already drifted to one, then four, then a suitcase across earlier batches (per
+    stills-check-4 and -7 notes); G05 is where the correct count must hold so it doesn't
+    drift further downstream.
+  - 'Palette and wardrobe for this shot pull from the project''s own locked 遗憾 palette
+    family (kb/shenmei/palettes.md, 遗憾 → 黄昏未完: #D8B39B · #C9B1AD · #A07B70 · #7C6668
+    — matching her knit/trousers and his charcoal turtleneck hex-for-hex already in
+    shots.yaml locks), never a filter added after the fact. This is a confirmation,
+    not a new choice: keep grading and any touch-up work inside those four hexes.'
+  direction_provenance:
+    task: task_40ddb5f6b79f
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: 95e47a5308f935b4a6c2c015eb162ddb2b4f3ec0c6be01b556564cf3c0d6c9c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: deac05f09afcd4df1ab6e2a18205512c60b4aeedee324ff254267ade183ea26c
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: af2c7ec72e3c06eb2734d05561f663eb23c9e58970d64f729acf94724af4a59a
+  prompt: '图片1是这一镜的真实首帧，构图已经成立，不需要重新构图：过肩视角固定在罗真肩后（50mm镜头，浅景深），她被虚化的肩膀、散落发丝和针织居家衫占据画面右侧前景；焦点清晰落在杨也身上，他侧身面向罗真，稳稳站在画面左三分之一，身体和怀里的纸箱都收在左侧安全区内，不越过画面中线。两人的身高体型差清楚可见：他的头顶比罗真丸子头顶端高出约一掌的距离，她丸子头顶端的位置大致对齐他的眉骨；他的肩线比她高出一掌、宽出三分之一；两人全程挺直站立，穿平底鞋，没有人弯腰、下蹲或歪头去改变这个比例；机位固定在罗真的视线高度，这让杨也在画面里始终显得更高大。从首帧起共8秒，机位完全不动——不推、不摇、不切——一直维持同一个过肩构图直到最后一帧，身高体型比例全程保持不变。
+
+
+    他怀里横抱着两个牛皮纸箱：下面一个完整封箱，封口带轻微磨损痕迹，箱体轮廓始终完整可见；上面一个箱子顶部纸板被撕开一个口子，几本深浅不一、带轻微磨损感的财经书书脊从这个撕开口里探出，书脊始终收在这个箱子自身轮廓以内，稳稳搭靠、嵌在下面封箱箱体上方——不是悬空堆叠在箱外，也不是松散地向外探出悬挂。两个箱子的数量、轮廓和这个叠放关系在全部8秒里始终清晰可数、保持不变。
+
+
+    玄关唯一的暖色吊灯从前侧照亮杨也的脸；他身后是同一面暖灰墙和那扇实木门；门缝与门框边缘只透出一点克制的冷色走廊光，与室内暖光的交界清晰而克制，不扩散成大片冷色区域，也不盖过暖光主调。
+
+
+    杨也的脸偏瘦，几缕碎发垫在额前遮住浓眉，直鼻、略方下颌，眼下有发青的痕迹，皮肤质感偏干、不均匀，带轻微油光；他穿深炭灰高领毛衣配牛仔裤。他的视线始终落在罗真身上，偶尔短暂垂眼看一下怀里的箱子再抬眼看她，全程不看镜头。
+
+
+    罗真全程背对镜头，只露出被虚化的肩背、发丝和居家针织衫：头发在头顶盘成一个高丸子头，碎发垫落在额角和鬓边；针织衫颜色落在暖灰玫#C9B1AD或米杏#D8B39B区间，下身是居家长裤。她的肩背线条保持安静，没有耸肩、没有发抖，头部朝向维持着转向杨也、在听他说话的角度，不转向镜头，呼吸均匀。
+
+
+    0.0–0.3秒：两人维持首帧的站位和姿态，杨也的嘴唇尚未张开，眼神落在罗真身上；罗真的肩背是静止倾听的姿态。
+
+
+    0.3–5.0秒：杨也开口，语速平稳、均匀、偏快，像在交代一份清单，逐字说出："就剩最后两个箱子，我一块搬下去，不用再跑一趟了。钥匙我放在餐桌上了。"嘴型随这句话的节奏走，语气不带哀伤，眉头不皱，眼神不发红；身体不动，两个纸箱稳稳横抱在怀里，轮廓和叠放关系清晰可数、不变；罗真的肩背保持静止倾听，没有任何情绪性身体反应。
+
+
+    5.0–5.4秒：两句话之间一个短促的自然停顿——不说话、不换姿势、不换表情，只有呼吸。
+
+
+    5.4–8.0秒：杨也接着说第二句，同样平淡、事务性，逐字说出："有几件干洗的衣服……你收到了直接扔了吧。"说完表情不额外加戏，眼神仍落在罗真身上；镜头仍固定在同一个过肩构图上，两人的身高体型比例与首帧保持一致，作为这一镜的结束画面。
+
+
+    全程只有室内环境的轻微底噪，不需要生成可辨认的清晰人声对白。画面里不出现猫，不出现纸箱和两人之外的第二个注意力焦点，不出现任何字幕或文字。两人左右位置全程不互换、不跨轴：杨也始终在左三分之一，罗真的肩背始终在右侧前景。整段画面只用四个颜色分工呈现：暖色#D8B39B（灯光与杨也皮肤受光、罗真针织衫的米杏区间）、暖灰玫#C9B1AD（玄关墙面材质、罗真针织衫的另一区间）、赭棕#A07B70（木门与家具质感、唇色基调）、灰调#7C6668（走廊暗角与杨也毛衣），不叠加任何额外滤镜或冷暖提亮。
+
+
+    图片2只用于核对两人的身高体型比例和衣服版型，不带入它自己的站姿或背景。图片3只用于核对杨也的脸部骨相与比例（浓眉、直鼻、略方下颌），不带入它自己的背景、光线或姿态。图片4只用于核对罗真的肩颈轮廓、发色和比例，不带入它自己的背景、光线或姿态。整段画面的质感和颗粒以图片1为准。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-08T16:22:39-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: f8a2d2096dbf7c94dece00274f89159b24f2534b617c285a79b00cb8f9a629e2
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 2ae77c8de31b79dedc7aa79c8170ce353d38c39b21f7ec59aac7dd15da0da7b5
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 7ede4ca59f2d03a47020cf7fa8783a170f38d4926951daf6276abc01842924bf
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 88c4df6ae3ab3ed4bd8e7ebbb18110401f15a2d458de7fb70275085af4001ca3
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: 45263dc4503a35bfc2215e8d1beb7c90277d9cfaa862aa0c7148bbb960e59339
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 6a746fd465497e3276a8ae9e0256ffe3a2d458342b16d41def646024e0dc60f1
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: a8adbb13dc01c6ef7b76c2768cdb4aec0a2b5f68a81345584a315520b86e24fc
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: abd2f16496b24dd622b549cd5f7089019dcb51f4a097d361d732c28c3ebf6141
+      missing: []
+      digest: 922c2759675b0a91970d05c5e91890b0f351eef51558751bacd9528a57390ade
+      scope:
+        group: G05
+        shots_sha256: d932000f86527341016b5454ec05f2bcc35d0b4b5a242bdcf5b8835f84fd224d
+        looks_sha256: 705b306dabccbc3cde1dd49caa9ab578d2d57b9f35260ad778cb570f9564d25b
+      scoped_files:
+      - source: pipeline/rules/models.yaml
+        path: pipeline/projects/project/tasks/task_cb15e7035acd/inputs/models.yaml
+        sha256: b2cb3ef00cc2ba366ba318e2a69beb60d85882f6dd74b168134c4ece99c42085
+        replaces: pipeline/rules/models.yaml
+      - source: shots.yaml
+        path: pipeline/projects/project/tasks/task_cb15e7035acd/inputs/shots.yaml
+        sha256: ef24e224f1dc20691e73f9bfdc7b4db149c55bf36c85993500cbd4ae3aec9c87
+        replaces: pipeline/projects/project/shots.yaml
+      - source: groups.yaml
+        path: pipeline/projects/project/tasks/task_cb15e7035acd/inputs/group.yaml
+        sha256: 63194bfa24f198c9536346d31b54ec66fb384ff1998ea2294d2d25a59bd8022a
+        replaces: pipeline/projects/project/groups.yaml
+      - source: scenes.yaml
+        path: pipeline/projects/project/tasks/task_cb15e7035acd/inputs/scenes.yaml
+        sha256: 695ad9a7ee9533823cd520d2b1e09b2c6442b40e062909ae3dee2b8dfb7bac64
+        replaces: pipeline/projects/project/scenes.yaml
+      - source: takes.csv
+        path: pipeline/projects/project/tasks/task_cb15e7035acd/inputs/takes.csv
+        sha256: 91d53d8d0090fe496241576e4ed26abc5d4242115d22104d812b3260be3935bf
+        replaces: pipeline/projects/project/takes.csv
+      - source: derived:neighbors.yaml
+        path: pipeline/projects/project/tasks/task_cb15e7035acd/inputs/neighbors.yaml
+        sha256: cd215cf4e7575f17acc1692619c67464c42ed0700dfe1153d4fd4872a082d948
+        replaces: null
+      - source: derived:looks.yaml
+        path: pipeline/projects/project/tasks/task_cb15e7035acd/inputs/looks.yaml
+        sha256: 705b306dabccbc3cde1dd49caa9ab578d2d57b9f35260ad778cb570f9564d25b
+        replaces: null
+      read_sources:
+      - pipeline/team/cards/seedance_engineer.md
+      - kb/craft/seedance-prompting.md
+      - kb/craft/camera-moves.md
+      - pipeline/projects/project/tasks/task_cb15e7035acd/inputs/models.yaml
+      - pipeline/projects/project/project.yaml
+      - pipeline/projects/project/tasks/task_cb15e7035acd/inputs/shots.yaml
+      - pipeline/projects/project/tasks/task_cb15e7035acd/inputs/group.yaml
+      - pipeline/projects/project/tasks/task_cb15e7035acd/inputs/scenes.yaml
+      - pipeline/projects/project/prompts.yaml
+      - pipeline/projects/project/bibles/characters.yaml
+      - pipeline/projects/project/bibles/project-look.yaml
+      - pipeline/projects/project/tasks/task_cb15e7035acd/inputs/takes.csv
+      - pipeline/projects/project/tasks/task_cb15e7035acd/inputs/neighbors.yaml
+      - pipeline/projects/project/tasks/task_cb15e7035acd/inputs/looks.yaml
+      scoped_group: G05
+    resolved_prompt_sha256: 6a09bcb97311c83d1863961406974d7bbc713248af09cc261d0f1a0c30ae9fb4
+    task: task_cb15e7035acd
+- id: G06
+  title: 罗真'好'的单字情绪压缩特写
+  shots:
+  - S08
+  anchor: 单字台词'好'承载全场压抑感的关键帧
+  solo: true
+  reason: 单字台词的微表情是全场压抑感的关键帧，口型与面部肌肉控制要求极高，必须单独生成反复核对
+  story_purpose: G06／S08（罗真应声说"好"的单字特写）是第2场的压缩关键帧：剧本的核心设计是"对白全是事务，感情靠停顿和沉默扛"——这一个字要替观众接住前面两句事务性交代（钥匙、干洗衣服），把八年感情压成一个毫无破绽的应答。它不是孤立的表情测试，而是整场戏情绪累积的第一个"顶点前兆"：紧接着S2-B6杨也叫出"罗真……"、S2-B7她反问"嗯？"、S2-B8"没事"／"再见"才是真正的climax——没有外显爆发，只有停顿和对称的告别语。如果S08这一帧的克制读不出"在用力才做到的平静"，后面那场没有爆发的告别就会读成"真的没事"，而不是"说出口的事务、没说出口的全部"——整集的落差（结构上靠冷开场重逢钩住）会从根上站不住。
+  viewer_feeling: 压抑、克制——这是shots.yaml／beat-map已经锁定的词，不是我新造的。对照kb/story/emotions.md，词库里没有"压抑"或"克制"的独立词条，但最贴的原理是"一切景语皆情语"条目下的"restraint
+    deepens it"：越克制、画面越平静，观众读到的暗伤越深，字字不提却字字都在；也呼应"遗恨"义二（对时间、对自己选择的悔，没有敌人可恨）——这是一场没有坏人的告别，恨不在场面上，但遗憾的底色在。观众该感觉到的不是"她什么都没感觉"，而是"她正在用意志把感觉按下去"——是一张在做工的脸，不是一张空白的脸。
+  non_negotiables:
+  - 这一帧的'无波动'必须是'按住'而不是'没有'：允许极细微的下颌/眼神张力，不能做成面无表情的空脸——这是G06独立成组、要求反复核对的唯一理由，技术上干净但情绪上空白＝失败。
+  - '''好''的语速要快而平，不要放慢、不要拖长（kb/craft/dialogue-scenes.md rule 23：语速快而平＝压住感情，慢＝郑重或喜剧）；这条要写进motion
+    prompt的delivery指示，不能交给模型默认的''读台词''式节奏。'
+  - 台词前不加停顿：'好'要紧贴杨也上一句话（dialogue-scenes.md rule 24：台词间隙0–0.4秒，长停顿留给改变场景走向的那句）。这场戏该花的停顿是之后S2-B5罗真无台词看向钥匙圈的沉默，不是'好'之前——提前铺停顿等于提前把情绪挑明。
+  - 画面语法不能被稀释：全画面只有她的脸是唯一清晰、唯一亮的主体（brightness-gap），延续S07的右三分之一轴线，85mm静止——不加猫、不加运镜、不加第二光源；这套'只留一张脸'的做法本身就是在替'压抑'说话，一旦让步，等于用画面解释了情绪。
+  - 一个悬而未决的构图分叉必须由Grace拍板，不是我或下游代定：当前已KEEP的起始静帧（gpt2）里杨也的虚焦肩膀留在画面左侧，与S07/S10/S11组成匹配反打对；但shots.yaml的blocking写的是'干净单人特写'。两种读法都成立但含义不同——'反打对话中的克制'vs'真正独自一人的克制'——S10、S11是同样的分叉，三镜必须一起定，不能各镜各自一套规则。
+  - 人物与造型锚定已核准的静帧不可漂移：低发髻带碎发、藕粉色针织衫、左下颌痣、暖色前侧光——这是stills-check-2026-12-07-4.md里已经KEEP过的版本，重做时只能纠正'按住/没按住'这一件事，不能连带把造型也重新生成出偏差。
+  direction_provenance:
+    task: task_11df4eb94647
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: 95e47a5308f935b4a6c2c015eb162ddb2b4f3ec0c6be01b556564cf3c0d6c9c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: deac05f09afcd4df1ab6e2a18205512c60b4aeedee324ff254267ade183ea26c
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: af2c7ec72e3c06eb2734d05561f663eb23c9e58970d64f729acf94724af4a59a
+  prompt: '图片1是本次生成的首帧：画面偏右三分之一是罗真的面部特写，暖吊灯与木门在她身后，画面左侧边缘是另一人虚焦的肩膀和衣料轮廓。构图、光源方向与左侧虚焦肩膀的位置严格按图片1原样开始，不重新构图、不重新发明。
+
+
+    图片2只用于核对罗真的身形比例（身高体型），不作为姿态、背景或构图的依据，画面中不会出现第二个人的正脸。
+
+
+    图片3只用于核对罗真的脸部身份（杏仁眼、外眼角微微下垂、左下颌一颗极小的痣、眉形），不用于姿态、背景、角度或光线。
+
+
+    身份：画面中唯一清晰可见的人物是罗真——高丸子头，发髻扎在头顶，几缕碎发垂落额角；藕粉色针织上衣（#C9B1AD）；左下颌一颗极小的痣；杏仁眼，外眼角微微下垂，读“平静”不读“冷”；精致遮瑕盖住黑眼圈；暖莓调唇彩在暖灯下偏亮。全程不变脸、不换装、不改变五官和身形比例，痣的位置不漂移。
+
+
+    画面基调：玄关暖灯下的黄昏未完色板——暖肤光#D8B39B、墙面与针织#C9B1AD、木门与唇色#A07B70、暗角#7C6668。单一玄关暖色吊灯是全场唯一光源，不出现第二光源或氛围光斑；门与墙保持图片1里的暖灰材质与几何原样。
+
+
+    镜头：特写，85mm，浅景深，16:9画幅。机位固定、静止，全程不推、不拉、不摇、不晃。构图偏置在画面右三分之一，罗真的脸是全画面唯一清晰、唯一最亮的主体；画面左侧边缘的虚焦肩膀和衣料保持在图片1的位置，始终不离开画面边缘、不变清晰、占比不变大。罗真的视线看向画面左侧，眼神方向明确，不看向镜头。
+
+
+    【0–4秒】罗真维持靠墙的站姿，视线看向左侧。几乎在镜头开始的瞬间，她开口说“好”——这一个字，语速快而平，像脱口而出的即时应答，不放慢、不拖长；口型吐字清楚干净，与“好”的发音精确对应，没有多余语气词或气音拖尾；说出这个字之前没有任何静默等待。说出“好”的同一瞬间，她的下颌出现一处极细微的收紧——不是咬紧牙关，是刚好能看出在控制的那种收紧；眼神在看向左侧和短暂失焦之间带一丝绷住的张力，眼眶周围肌肉有一点点不放松；呼吸几不可察地放缓，不是停顿也不是叹息。这层张力从说完“好”开始一直维持到镜头结束，不消退、不升级：不会放松成空白的表情，也不会发展成皱眉、泛红的眼眶或眼泪。整段时间只有这一层克制的张力，没有第二次表情变化，没有被放大的眨眼，没有泪光。镜头最后一刻维持同一个按住的表情和视线方向，构图、光线、左侧虚焦肩膀的位置都不变，画面停在这个状态上。
+
+
+    不变量：画面里只有一个人的脸清晰可见（罗真）；不出现猫；不出现第二个人的正脸；不出现第二光源；画面不出现字幕或文字。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-08T13:24:03-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: f8a2d2096dbf7c94dece00274f89159b24f2534b617c285a79b00cb8f9a629e2
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 2ae77c8de31b79dedc7aa79c8170ce353d38c39b21f7ec59aac7dd15da0da7b5
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 7ede4ca59f2d03a47020cf7fa8783a170f38d4926951daf6276abc01842924bf
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 0971f63150ebf68ec2c6d3e70d1210f57dc08921e9d95005ba8827293c71f2ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: ec8c0f46bda2e8b7537578d8b2a0305b63588a2027a8a9fe960648f69686a41f
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 22fa917c39331ee64bdf1d4ebf58858ce3ce46e22918b5e431bbdaa20686fc1c
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: a8adbb13dc01c6ef7b76c2768cdb4aec0a2b5f68a81345584a315520b86e24fc
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: 47c7d0e8390eea9778cc21cd26d5bdeb2407141c3f90f0f4030d1403a73c5eb4
+      missing: []
+      digest: 323fc95ba0ad3bda6ddc15147b1c83be6166bff6a1ef2b4647d03637d48fb9d8
+      scope:
+        group: G06
+        shots_sha256: d13d4e46eb3968a5aca56f3583e5d201282e97e04ceaa5310913cd0ca7d13a8c
+        looks_sha256: 43ecb509c3f9de8a050a334033644a0af3e50b16f7fb97f724ffa2bfb1c34984
+      scoped_files:
+      - source: pipeline/rules/models.yaml
+        path: pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/models.yaml
+        sha256: b2cb3ef00cc2ba366ba318e2a69beb60d85882f6dd74b168134c4ece99c42085
+        replaces: pipeline/rules/models.yaml
+      - source: shots.yaml
+        path: pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/shots.yaml
+        sha256: 509a74bddede3cd70f3b291fad65cd81dc762ddcd59fac249a4fcdaeb0b09784
+        replaces: pipeline/projects/project/shots.yaml
+      - source: groups.yaml
+        path: pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/group.yaml
+        sha256: e5946941fd8fd00df4e1a9ee03e0983b5b7e9950894e1cff412e5f43388930e9
+        replaces: pipeline/projects/project/groups.yaml
+      - source: scenes.yaml
+        path: pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/scenes.yaml
+        sha256: ca1b2ac059fb18b8d6ba971db25e85bd32bb39f447c28eed63ccafc7133318fc
+        replaces: pipeline/projects/project/scenes.yaml
+      - source: takes.csv
+        path: pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/takes.csv
+        sha256: cc6942110e5ec80757f364051afc4636df546540e2c07bbb6ad1a10878d9e033
+        replaces: pipeline/projects/project/takes.csv
+      - source: derived:neighbors.yaml
+        path: pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/neighbors.yaml
+        sha256: be5de24e01bfcac9313f6eb08c6581fec5fa59e9ea236509a011dd072a0043e0
+        replaces: null
+      - source: derived:looks.yaml
+        path: pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/looks.yaml
+        sha256: 43ecb509c3f9de8a050a334033644a0af3e50b16f7fb97f724ffa2bfb1c34984
+        replaces: null
+      read_sources:
+      - pipeline/team/cards/seedance_engineer.md
+      - kb/craft/seedance-prompting.md
+      - kb/craft/camera-moves.md
+      - pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/models.yaml
+      - pipeline/projects/project/project.yaml
+      - pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/shots.yaml
+      - pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/group.yaml
+      - pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/scenes.yaml
+      - pipeline/projects/project/prompts.yaml
+      - pipeline/projects/project/bibles/characters.yaml
+      - pipeline/projects/project/bibles/project-look.yaml
+      - pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/takes.csv
+      - pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/neighbors.yaml
+      - pipeline/projects/project/tasks/task_b795d4e01d1b/inputs/looks.yaml
+      scoped_group: G06
+    resolved_prompt_sha256: 71bebc3c46403cfc8dd46efbf5f7372150de63b5b7f0d2a5cd379d6825702c07
+    task: task_b795d4e01d1b
+- id: G07
+  title: 钥匙圈首次出场·rack focus
+  shots:
+  - S09
+  anchor: 钥匙圈首次出场的具体几何（金属圈+旧皮革挂件），现与她的脸位于同一视线延长线上
+  solo: true
+  reason: 该道具要在S17/S18及第2集反复对位复用，首次出场必须单独定稿几何，不能让批量生成产生随机变体
+  story_purpose: G07（S09）不是"拍一个好看的虚实转焦"，它是道具"钥匙圈"在全剧里的masters级首次定稿点。S2-B5是无台词beat：罗真的目光被餐桌角一个不起眼的钥匙圈勾住——这是八年感情被压成"钥匙、干洗衣服"两件事务之后，唯一一件没被说出口、却被她的眼神认下的东西。这件道具要在S17（手悬停不碰）、S18（定格渐黑收尾）及第2集"搬家当天"回忆线里被认出是同一件实物，暗线才能接得上。所以这一镜的任务是把钥匙圈的具体几何（金属圈的形状、旧皮革挂件的磨损、一道金属高光）当作一次独立定稿来锁死，供后面三次复用对位，不能让批量生成产生随机变体。
+  viewer_feeling: 用emotions.md的词：遗恨（"regret that has nowhere to go"——不是针对杨也的怨恨，是针对时间/选择本身的遗恨；该条目写"an
+    object that outlived the moment"，正是此刻钥匙圈的功能）。观众该感到的是一次极轻、几乎看不出来的"若有所动"：不是泪光，不是情绪外露，是她克制的表面被这件小物件轻轻顶开一条缝——这条缝此刻观众未必懂为什么，但第2集会回来兑现。情绪分量必须由"物"来扛，呼应emotions.md"scenery
+    as feeling"一条：字字不提，字字是情。
+  non_negotiables:
+  - 钥匙圈几何一次性锁死：银色开口圆环+两枚钥匙+一枚做旧深棕旧皮革挂件（矩圆形、可见缝线、一枚金属铆钉）——这是多轮stills-check里唯一被反复确认一致的版本（对比S09
+    gpt2/S17 gpt2/S18 gpt1），圆形金属吊牌、浅棕泪滴形挂件等变体一律判错；此几何须原样写入S17、S18及第2集的参照提示词。
+  - 虚实转焦必须起幅在她的脸上，不接受'背对镜头'的版本：camera/motion_prompt写的是起幅清晰在她转头望去的脸、落幅虚化她落清晰在钥匙圈——没有'脸'这个起点就没有rack
+    focus这个动作。此处矛盾已被Studio连续四轮（stills-check -2/-3/-4/-6）标注为未决，不能再悬着，G07生成前必须钉死为正面/半侧脸起幅。
+  - 光轴必须成立：机位—她的眼睛—钥匙圈三点落在同一视线延长线上（约3米处table_corner标记点）——这是'机位不动、只调焦'这个机位选择唯一站得住的前提，钥匙圈不能偏出这条线。
+  - 光逻辑延续project-look'黄昏未完'的单一暖色玄关灯：钥匙圈的金属只给一道窄亮线（材质决定高光，composition.md），她虚化的脸保持暖浊而非冷清；拒绝此前几轮里混入S09的夜景天际线/多光源版本。
+  - 表情克制到几乎不可见：'若有所动'只能是呼吸或眼神速度的微妙变化，不能读成含泪或明显皱眉——分量由钥匙圈这件物承担，不靠她的脸抢戏，呼应剧本'悄无声息的磨灭'的总基调。
+  - 无台词、无需要对口型的旁白：这是纯粹的'证物入焦'beat（dialogue-scenes.md的evidence insert），此beat上不叠加任何台词或旁白音轨。
+  - 画幅16:9横屏——project.yaml定的格式；此前多轮里S09曾被误生成9:16，这条要写进生成指令里，不留给模型猜。
+  direction_provenance:
+    task: task_656b442f7c4a
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: 95e47a5308f935b4a6c2c015eb162ddb2b4f3ec0c6be01b556564cf3c0d6c9c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: deac05f09afcd4df1ab6e2a18205512c60b4aeedee324ff254267ade183ea26c
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: af2c7ec72e3c06eb2734d05561f663eb23c9e58970d64f729acf94724af4a59a
+  prompt: '图片1是本镜已定稿的真实首帧：机位固定在她与餐桌角之间的同一视线延长线上，景别处于中近景到特写之间，50毫米镜头，浅景深，全程不变焦、不换焦段。罗真站在玄关内侧、靠墙的位置，身体朝向客厅方向，头部转向餐桌角，画面中清晰呈现她的半侧脸——眼睛、鼻梁、嘴唇的角度都看得见，不是背对镜头的后脑构图。她梳高丸子头，盘在头顶，几缕碎发垂落额角；身穿雾玫粉色针织上衣（#C9B1AD）。此刻画面焦点清晰落在她的脸上；餐桌角那枚银色开口圆环钥匙圈——圈上挂两枚素色钥匙，和一枚做旧深棕色圆角矩形旧皮革挂件，挂件边缘带一道清晰可见的缝线，正面只有一枚金属铆钉，边缘深浅不一的磨损清楚可见——此刻位于画面中段偏右，处于柔和虚焦。玄关那扇亮着的门留在更远的背景里；画面中没有纸箱，也没有其他堆叠道具。
+
+
+    图片2是罗真与杨也的身高体型对照参考，只用来核对罗真的体型比例与衣着松紧，不作为站位、背景或道具参考。图片3是罗真的脸部与比例参考，只用来核对她的杏仁眼、外眼角微微下垂、自然平直淡眉与左下颌那颗极小的痣，确保与图片1是同一张脸，不替换图片1里半侧脸转头望去的构图事实。
+
+
+    唯一光源是玄关那盏暖色吊灯，暖黄色调；没有窗、没有天际线、没有第二光源，罗真虚化的脸此刻保持暖浊的肤色，不发冷清。
+
+
+    从首帧那一刻开始，机位完全静止，整段画面里机位不发生任何位移——不推、不拉、不摇、不甩，只有镜头焦点本身在变化。焦点以极缓慢、不中断的速度，从她清晰的脸平稳转移向餐桌角的钥匙圈；随着焦点转移，她的脸逐渐软化为一团暖浊色调的虚焦色块，但仍完整留在画面左侧区域内，不被推出画面边缘，也不被裁切消失；餐桌角的钥匙圈则逐渐变得锐利清晰——银色圆环上浮现一道窄窄的暖色金属高光，皮革挂件边缘的缝线清晰可辨，正面那一枚金属铆钉清晰可数，深浅不一的磨损痕迹也看得清楚。焦点一旦完全落定在钥匙圈上，就不再有任何方向的二次虚实变化，机位始终保持静止。
+
+
+    在焦点还清晰于她脸上的最后一瞬，她的呼吸与眼神速度出现极轻微的变化，像是心里被轻轻碰了一下，但不含泪、不皱眉，表情始终克制、几乎不可见，分量留给钥匙圈本身承担。
+
+
+    全程没有台词，没有旁白，没有任何说话声，只有环境本身安静的氛围音；画面任何时候都不出现文字或字幕。
+
+
+    横屏16:9画幅，固定不可变为竖屏。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-08T16:22:47-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: f8a2d2096dbf7c94dece00274f89159b24f2534b617c285a79b00cb8f9a629e2
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 2ae77c8de31b79dedc7aa79c8170ce353d38c39b21f7ec59aac7dd15da0da7b5
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 7ede4ca59f2d03a47020cf7fa8783a170f38d4926951daf6276abc01842924bf
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 88c4df6ae3ab3ed4bd8e7ebbb18110401f15a2d458de7fb70275085af4001ca3
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: 45263dc4503a35bfc2215e8d1beb7c90277d9cfaa862aa0c7148bbb960e59339
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 6a746fd465497e3276a8ae9e0256ffe3a2d458342b16d41def646024e0dc60f1
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: a8adbb13dc01c6ef7b76c2768cdb4aec0a2b5f68a81345584a315520b86e24fc
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: abd2f16496b24dd622b549cd5f7089019dcb51f4a097d361d732c28c3ebf6141
+      missing: []
+      digest: 922c2759675b0a91970d05c5e91890b0f351eef51558751bacd9528a57390ade
+      scope:
+        group: G07
+        shots_sha256: 6f553f7e609565d619ad97b03c3391817dc2da603ce863af953e8cd759683d27
+        looks_sha256: 43ecb509c3f9de8a050a334033644a0af3e50b16f7fb97f724ffa2bfb1c34984
+      scoped_files:
+      - source: pipeline/rules/models.yaml
+        path: pipeline/projects/project/tasks/task_4165edc2221c/inputs/models.yaml
+        sha256: b2cb3ef00cc2ba366ba318e2a69beb60d85882f6dd74b168134c4ece99c42085
+        replaces: pipeline/rules/models.yaml
+      - source: shots.yaml
+        path: pipeline/projects/project/tasks/task_4165edc2221c/inputs/shots.yaml
+        sha256: 222af8f7307b2b0d90d8502d242f4b83daee6ea62933be1cbe9a413e37889733
+        replaces: pipeline/projects/project/shots.yaml
+      - source: groups.yaml
+        path: pipeline/projects/project/tasks/task_4165edc2221c/inputs/group.yaml
+        sha256: 123040b1edbe0ea9f14775ab0b6f0cd79a4393b0dbd3098796f94f9ae414a97e
+        replaces: pipeline/projects/project/groups.yaml
+      - source: scenes.yaml
+        path: pipeline/projects/project/tasks/task_4165edc2221c/inputs/scenes.yaml
+        sha256: 695ad9a7ee9533823cd520d2b1e09b2c6442b40e062909ae3dee2b8dfb7bac64
+        replaces: pipeline/projects/project/scenes.yaml
+      - source: takes.csv
+        path: pipeline/projects/project/tasks/task_4165edc2221c/inputs/takes.csv
+        sha256: ac3f22fe2a044313fc5467e2539bc9978ba6f13d4528981ea1fc872c1c74d9a9
+        replaces: pipeline/projects/project/takes.csv
+      - source: derived:neighbors.yaml
+        path: pipeline/projects/project/tasks/task_4165edc2221c/inputs/neighbors.yaml
+        sha256: 61914068f4b404b445340ba069717dae52b794ad92457e1069b385a7ab90ab87
+        replaces: null
+      - source: derived:looks.yaml
+        path: pipeline/projects/project/tasks/task_4165edc2221c/inputs/looks.yaml
+        sha256: 43ecb509c3f9de8a050a334033644a0af3e50b16f7fb97f724ffa2bfb1c34984
+        replaces: null
+      read_sources:
+      - pipeline/team/cards/seedance_engineer.md
+      - kb/craft/seedance-prompting.md
+      - kb/craft/camera-moves.md
+      - pipeline/projects/project/tasks/task_4165edc2221c/inputs/models.yaml
+      - pipeline/projects/project/project.yaml
+      - pipeline/projects/project/tasks/task_4165edc2221c/inputs/shots.yaml
+      - pipeline/projects/project/tasks/task_4165edc2221c/inputs/group.yaml
+      - pipeline/projects/project/tasks/task_4165edc2221c/inputs/scenes.yaml
+      - pipeline/projects/project/prompts.yaml
+      - pipeline/projects/project/bibles/characters.yaml
+      - pipeline/projects/project/bibles/project-look.yaml
+      - pipeline/projects/project/tasks/task_4165edc2221c/inputs/takes.csv
+      - pipeline/projects/project/tasks/task_4165edc2221c/inputs/neighbors.yaml
+      - pipeline/projects/project/tasks/task_4165edc2221c/inputs/looks.yaml
+      scoped_group: G07
+    resolved_prompt_sha256: e59e1e4bdb7062e6e2c50da16a83e96df2fa0d28b044fc292c5bb8ddbb8decc3
+    task: task_4165edc2221c
+- id: G08
+  title: 杨也全片唯一完整正脸·'罗真……'
+  shots:
+  - S10
+  anchor: 杨也全片唯一一次完整正脸+'罗真……'台词
+  solo: true
+  reason: 身份关键镜叠加台词口型，极慢推镜需要精确控制，风险最高不可批量
+  story_purpose: G08（S10）是全片结构与情感两条线同时交汇的那一帧：结构上，它是从 S06 起就刻意藏起来的'杨也完整正脸'唯一一次兑现——G04
+    明确写过，S06 让纸箱挡住他的脸只露眼睛，'这张脸现在藏起来，后面才有得揭'，G08 就是这个揭示的唯一出口，之后全片不会再有第二次完整正脸；情感上，它是'对白全是事务'这条克制主线里唯一一次情绪真正冒头的裂缝——他主动开口叫她的名字'罗真……'，这是八年感情在整场告别里唯一一次没有被压成事务用语的瞬间，但紧接着
+    S11 的'嗯?'和 S12 的'没事…再见'又把它重新按回克制里。G08 不负责把情绪释放出来，它负责让观众看到克制几乎要碎、却最终没有碎——这样 S12
+    的'再见'才读得出代价，而不是读成无事发生；也正因为这一瞬被按住没有说出口，才撑得住第1场西雅图重逢里'他看见她，她没看见他'的落差——这张脸、这句欲言又止，是五年后他仍停在原地看着她的理由。
+  viewer_feeling: 情感词库给出的确切词是'遗恨'（kb/story/emotions.md，恨，义二：regret that has nowhere
+    to go，没有敌人，是时间/选择造成的遗憾，无处可恨——与 G01/G04/G05 已定的全片情感主线词同一个词，G08 不是另开情绪，而是这条线第一次几乎要被说出口的那一瞬）。观众此刻该感到的不是悲伤被演出来，而是自己的呼吸被这一瞬间悬住：他叫了她的名字，镜头极慢推近到他完全暴露的脸——那一刻观众以为'真话要来了'，可下一拍就是'没事'。这正是
+    emotions.md 给'遗恨'的场景要求：'没有东西可以用来打——一次回去，一个空位，一个回不去的人'；这里'没有东西可打'的，是他自己把要说的话收回去的那只手。不该读成一方委屈或一方冷酷，杨也的脸此刻允许'欲言又止'，但不允许滑向外显的痛哭或恳求——情绪冒头，但被他自己按住，这份按住才是整场戏'悄无声息的磨灭'的证据，也是支撑第1场结局（她没看见他）成立的全部重量所在。
+  non_negotiables:
+  - 身份锁死：这是全片唯一一次杨也的完整正脸特写，必须逐一对上 masters/杨也_ref_c1.png 与 shots.yaml 的 locks——face_state（更瘦/碎发垫额遮浓眉/眼下发青）、signature_anchor（浓眉/直鼻/略方下颌）。这张脸从
+    S06（被纸箱挡住只露眼睛）起就被刻意藏起来蓄力，G08 是唯一一次兑现，不能在风格或光线上打折，也不能把这个'唯一'分薄给任何别的镜头。
+  - 轴线不可翻转：杨也维持画面左三分之一、望向画面右侧（罗真方向），延续 G04→S07→S08 一路钉死的左右关系；S11 要与本镜严格镜像反打，S12 的双人中景也要延续同一轴线。这条轴线在
+    stills-check 的历史记录里是最常被重生成悄悄打翻的一处，G08 绝不能让它翻。
+  - 推镜速度是情绪本身：Dolly in 必须是一个不中断、'极慢/仪式感'的单一连续推镜，起幅侧脸/碎发半遮、转头进行中，落幅正面特写并固定停在他的眼睛上——不能分镜头、不能变速、不能为批量生成而提速。这是唯一允许情绪冒头的镜头，节奏一旦被改快，后面'没事''再见'的克制就立不住。
+  - 台词与口型只到'罗真……'：嘴唇动一下、说出这三个字就停，不能多说、不能提前在转头完成前就动嘴型，也不能把他的表情推到外显的哭或红眼——'欲言又止'要卡在要说未说的那一瞬，情绪冒头但不能破。
+  - 脸的揭示要和光的揭示同步：玄关暖灯光只在他完全转正、脸完全露出的那一刻才正面打在脸上；转头过程中的侧光/半遮状态不能提前给他正面暖光，叙事上的'揭露'和画面上的'打亮'必须是同一个瞬间。
+  - 画面只留一件事：除罗真前景虚化的肩/发（已在 KEEP 定稿的 S10_start_gpt2 里确认，与 S11 构成严格的镜像正反打）外，不出现猫、纸箱清晰入焦或任何第二个注意力焦点——这是全片情绪的顶点镜头，不能被任何道具分走注意力。
+  - 调色留在本场已锁的'遗憾→黄昏未完'四色（kb/shenmei/palettes.md：#D8B39B·#C9B1AD·#A07B70·#7C6668）范围内，不为这一刻的情绪而额外加暖或加冷——克制要连调色一起扛住，不能靠滤镜去演那份快要破的情绪。
+  - '风险隔离：本镜同时压着身份定稿、精确口型台词、极慢速推镜三重风险（risk_tags: dialogue, slow_speed），任何一轮生成都必须单独核对，不能并入批量任务，也不能把未经逐帧核对的版本自动判定通过。'
+  direction_provenance:
+    task: task_9a225eece9dd
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: 95e47a5308f935b4a6c2c015eb162ddb2b4f3ec0c6be01b556564cf3c0d6c9c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: deac05f09afcd4df1ab6e2a18205512c60b4aeedee324ff254267ade183ea26c
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: af2c7ec72e3c06eb2734d05561f663eb23c9e58970d64f729acf94724af4a59a
+  prompt: '图片1是本镜头的开场首帧，运镜与台词都从这一帧的状态继续，不重新给出另一个起点：杨也特写镜头，85mm，浅景深，视线与机位齐平，稳稳占据画面左三分之一；此刻他的头仍侧向一边尚未转正，几缕碎发垫在额前，遮住大半张脸和浓眉，皮肤上只有冷灰色的环境光，玄关暖灯的光还没有照到他脸上；画面右侧前景是罗真虚化的肩线与她盘在头顶的高丸子头发丝轮廓，严重浅景深、完全不入焦，没有任何动作。图片2只用来核对两人的身高体型比例与衣服材质颜色——杨也比罗真高出约半个多头、肩更宽、体量更大；图片2里的站姿与背景不采用。图片3是杨也的正脸骨相参考——浓眉、直鼻、略方的下颌线，这个骨相从头到尾不变，不随脸变瘦、碎发遮眉、眼下发青而改变。
+
+
+    人物状态（与图片1一致，全程保持）：杨也脸比最初更瘦，几缕碎发垂额遮住浓眉，眼下发青；穿炭灰/深棕灰高领毛衣配牛仔裤。真人实景写实质感，皮肤纹理清晰，呈干燥、不均匀的哑光质感，没有湿亮或油光反射。配色严格收在四色之内，各管一处，不额外叠加暖色或冷色滤镜：暖光打在他脸与肌理上用#D8B39B；玄关墙面暖灰质感用#C9B1AD；木门与唇色基调用#A07B70；画面深处阴影与门外漏光的冷角用#7C6668。
+
+
+    从图片1这一帧开始，整段六秒是一个不中断、不分镜头、不变速的单一连续推镜，速度极慢、带仪式感：镜头持续向他的脸缓慢推近，他的头从侧向慢慢转正，脸逐渐完全暴露，碎发随转头自然轻微晃动，不是被撩开或梳理的动作；他始终稳稳留在画面左三分之一，望向画面右侧（罗真的方向），不被推到画面中央。画面右侧前景始终留着罗真虚化的肩线与她头顶的高丸子头发丝轮廓，不入焦、不做任何表演，一路延续到镜头停住的最后一帧仍清晰可读。头完全转正、正面对着镜头的那一刻，玄关暖色吊灯的光第一次正面打亮他的脸，这次光的变化与脸转正的那一帧完全同步；在转头进行中的侧脸/半遮状态里，绝不提前出现正面暖光。推进的幅度克制在中近特写范围内，脸完全转正的瞬间停住，固定在他的眼睛上，不再继续推成贴脸的大特写：停机画面里他的整张脸、发丝和下颌线完整入框，右侧前景罗真的虚化肩线与丸子头轮廓依然留在画面里，没有被推出画面。
+
+
+    他的嘴唇只在头已经基本转正、脸基本完全暴露之后才开始动：他说"罗真……"，语速放慢，带一次气息的停顿，像是把后面要说的话又收了回去；三个字说完即停，嘴唇随即恢复静止，不再多动；在转头没有完成之前嘴唇保持不动。表情停在要说未说的那一瞬：嘴角一瞬绷紧后松开，眼神专注地凝住不移开，眼眶带一点自然的湿润光泽、没有聚成泪光，没有哭腔或红眼，也没有恳求或委屈的神情。
+
+
+    画面里不出现猫、不出现清晰入焦的纸箱、不出现任何第二注意力焦点；背景的门与墙保持柔和暖色虚光，不留死寂的平面空白；全程不出现字幕或文字。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-08T16:24:19-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: f8a2d2096dbf7c94dece00274f89159b24f2534b617c285a79b00cb8f9a629e2
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 2ae77c8de31b79dedc7aa79c8170ce353d38c39b21f7ec59aac7dd15da0da7b5
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 7ede4ca59f2d03a47020cf7fa8783a170f38d4926951daf6276abc01842924bf
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 88c4df6ae3ab3ed4bd8e7ebbb18110401f15a2d458de7fb70275085af4001ca3
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: 45263dc4503a35bfc2215e8d1beb7c90277d9cfaa862aa0c7148bbb960e59339
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 6a746fd465497e3276a8ae9e0256ffe3a2d458342b16d41def646024e0dc60f1
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: a8adbb13dc01c6ef7b76c2768cdb4aec0a2b5f68a81345584a315520b86e24fc
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: abd2f16496b24dd622b549cd5f7089019dcb51f4a097d361d732c28c3ebf6141
+      missing: []
+      digest: 922c2759675b0a91970d05c5e91890b0f351eef51558751bacd9528a57390ade
+      scope:
+        group: G08
+        shots_sha256: 97321a2da97fd3d98efba3b0ab299341f97c683d4fe0d099830c0430876899c7
+        looks_sha256: 705b306dabccbc3cde1dd49caa9ab578d2d57b9f35260ad778cb570f9564d25b
+      scoped_files:
+      - source: pipeline/rules/models.yaml
+        path: pipeline/projects/project/tasks/task_c5495d1b9751/inputs/models.yaml
+        sha256: b2cb3ef00cc2ba366ba318e2a69beb60d85882f6dd74b168134c4ece99c42085
+        replaces: pipeline/rules/models.yaml
+      - source: shots.yaml
+        path: pipeline/projects/project/tasks/task_c5495d1b9751/inputs/shots.yaml
+        sha256: 072136ca88811d6f2ce86dd666fe56c70841ac3ded968e5794c2aef458766021
+        replaces: pipeline/projects/project/shots.yaml
+      - source: groups.yaml
+        path: pipeline/projects/project/tasks/task_c5495d1b9751/inputs/group.yaml
+        sha256: 0f7433253a72ca595e2566cb33de7cf50b6b4d43ccfe68945829cbb7ce58419b
+        replaces: pipeline/projects/project/groups.yaml
+      - source: scenes.yaml
+        path: pipeline/projects/project/tasks/task_c5495d1b9751/inputs/scenes.yaml
+        sha256: 695ad9a7ee9533823cd520d2b1e09b2c6442b40e062909ae3dee2b8dfb7bac64
+        replaces: pipeline/projects/project/scenes.yaml
+      - source: takes.csv
+        path: pipeline/projects/project/tasks/task_c5495d1b9751/inputs/takes.csv
+        sha256: dfe1b091797832f5d07c332798c941accb4189ea737539473c77a6231d8fefa0
+        replaces: pipeline/projects/project/takes.csv
+      - source: derived:neighbors.yaml
+        path: pipeline/projects/project/tasks/task_c5495d1b9751/inputs/neighbors.yaml
+        sha256: b37dfbe7b6fdbc1781146a4f4174c03522d268c34040a987c9b2f6164941f2bc
+        replaces: null
+      - source: derived:looks.yaml
+        path: pipeline/projects/project/tasks/task_c5495d1b9751/inputs/looks.yaml
+        sha256: 705b306dabccbc3cde1dd49caa9ab578d2d57b9f35260ad778cb570f9564d25b
+        replaces: null
+      read_sources:
+      - pipeline/team/cards/seedance_engineer.md
+      - kb/craft/seedance-prompting.md
+      - kb/craft/camera-moves.md
+      - pipeline/projects/project/tasks/task_c5495d1b9751/inputs/models.yaml
+      - pipeline/projects/project/project.yaml
+      - pipeline/projects/project/tasks/task_c5495d1b9751/inputs/shots.yaml
+      - pipeline/projects/project/tasks/task_c5495d1b9751/inputs/group.yaml
+      - pipeline/projects/project/tasks/task_c5495d1b9751/inputs/scenes.yaml
+      - pipeline/projects/project/prompts.yaml
+      - pipeline/projects/project/bibles/characters.yaml
+      - pipeline/projects/project/bibles/project-look.yaml
+      - pipeline/projects/project/tasks/task_c5495d1b9751/inputs/takes.csv
+      - pipeline/projects/project/tasks/task_c5495d1b9751/inputs/neighbors.yaml
+      - pipeline/projects/project/tasks/task_c5495d1b9751/inputs/looks.yaml
+      scoped_group: G08
+    resolved_prompt_sha256: 5d3e110ba274f97d894e2978516a614348c56208d69048f04c5ad25c2e872a2c
+    task: task_c5495d1b9751
+- id: G09
+  title: 罗真'嗯?'及停顿反打
+  shots:
+  - S11
+  anchor: 罗真克制表情与S10的严格轴线镜像
+  solo: true
+  reason: 微表情精度要求与S10同级，且要与S10形成严格轴线镜像，需单独核对
+  story_purpose: G09（S11）是S10的反打答案，也是把杨也唯一一次主动开口关回去的那一拍：S10让他松动——脸第一次完整露出，叫出她的名字；S11要让观众看着这道口子在她这边被原样合上——她用能量最小的回应（一个升调的'嗯?'）接住，然后用一个被镜头完整扛住的停顿，什么都不再给。这一镜自己不是全场的climax（climax是S12的'没事……再见……再见，杨也'），它的功能是把climax垫实：如果她在这里流露出一丝心软或追问，S12里杨也那句'没事'的退让和两人对称的告别语就立不住了——观众必须先在这一镜里确认：门，没有被她推开一寸。它和S10构成全片唯一一组严格轴线镜像的正反打，用构图本身（而不是剪辑技巧）讲'他给出一寸，她收回去'这件事。
+  viewer_feeling: kb/story/emotions.md 里'恨，meaning two：遗恨'（regret that has nowhere
+    to go, nobody to blame）——观众刚刚在S10看着杨也鼓起全片唯一一次勇气叫她的名字，带着一丝'他是不是还想说点什么'的期待跟进这一镜，然后看着罗真用一个字和一段沉默把这扇刚松动的门按原样关上。观众该感到的不是她冷血，也不是她在报复他——是欧阳修'此恨不关风与月'那种没有敌人、没处可去的遗憾：她也许不是真的毫无波动，但镜头和表演都不给观众那个答案，只给一个停顿，让观众自己悬在'她到底有没有一点点动摇'这个问题里，带着这份悬着的、说不清的酸，被硬切（不是淡出）推进S12的climax。
+  non_negotiables:
+  - 镜像而非近似：S11必须是S10的严格镜像反打——同一85mm、同一浅景深、同一头部在画面中的大小/视线高度，罗真落在画面右三分之一、视线朝向画面左侧（杨也方向），与S10（杨也左三分之一、视线朝右）构成真正可剪在一起的正反打；镜头距离、构图比例若与S10不对称，这一对反打在剪辑点上会跳轴、跳跳尺寸，反转的对称感就垮了。
+  - 运镜要反着来，不能抄S10：S10是'极其缓慢的推镜'——他主动靠近、情绪将起未起；S11必须是'彻底静止、固定不动'——她不往前也不往后退一步。这个运镜上的反差（他动/她不动）就是这两镜放在一起要讲的内容：他松动了一寸，她原地未动。若为了'呼应'而给S11也加一点推镜，等于把这个反转磨平。
+  - 停顿必须留在她脸上、不剪走：'嗯?'之后的停顿是beat的一部分（script-spec S2-B7），镜头要固定扛住这段沉默，不插反应镜头、不叠任何音效提示情绪、不提前切到S12——停顿本身就是她的回答，剪得太早等于替她说了她没说的话。
+  - 表情读'平静'，不读'冷漠'或'怨':杨也刚叫出她的名字——全场他唯一一次主动开口——她用一个字接住、直视他、脸上没有一点波澜；这必须读成shots.yaml
+    locks里写的'平静不读冷'，也就是kb/story/emotions.md里'遗恨'（恨，meaning two：regret that has nowhere
+    to go，没有敌人，不怪谁）的质地,不能滑向'怨恨'式的冷硬或嘲讽——她不是在惩罚他，是没有地方可以再谈下去。眼神要留在他身上、不躲闭、不噙泪、不冷笑，这个'平静'的分寸是这一镜唯一的表演任务。
+  - 造型、灯光、轴线原样延续S07/S08/S10立下的资产：丸子头、雾玫粉针织#C9B1AD/燕麦#D8B39B、signature_anchor（杏仁眼/外眼角微下垂/左下颌痣）、单一暖色玄关吊灯、杨也居左/罗真居右的轴线——这是她在S08'好'之后同一register里的延续，不是重新表演一个人，妆面和情绪强度都不能比S08更外显。
+  direction_provenance:
+    task: task_d79c6efb7039
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: 18779a902bde7760b48fd3e3c0925cef9b4f00782afe66dacd438bfd52417eee
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.md
+        sha256: c5dcc67814f100172350c442c60d84766ce7322902546310c98a3c86ecee4785
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.stills.json
+        sha256: e92a40ec8091c746971b54aed478eb7627221366d0b07cbbb8599290dcede8db
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: bfbf389d944d23ae6acd97b81aa69a1cb04699b68976d1d73f7fdd596caf41e2
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: bd759e9fdb358bd7a5728838465c5fcf532e48b46cc00b32c931cfb8ed80689a
+  prompt: '图片1为本镜头的首帧，构图为单人近景，须逐项保持：罗真的头肩落在画面右三分之一，85mm定焦、浅景深，视线望向画面左侧的画外方向；她身后是玄关墙面与一盏暖色吊灯，光线柔和，画面中只有她一人。图片2为罗真的人物参考，只用来核对她的脸部签名与身体比例，不作首帧使用，不从其中借用发型或服装。
+
+
+    她的造型从第一帧到最后一帧完全不变：高丸子头盘在头顶，几缕碎发垂落额角；上身雾玫粉至燕麦色系家居针织（#C9B1AD至#D8B39B）；精致遮瑕盖住眼下的黑眼圈；唇彩暖莓调（接近#A07B70），暖灯下显色但不艳。三处签名细节全程清晰、不被阴影或角度吞掉：杏仁眼，外眼角微微下垂；自然平直的淡眉；左下颌一颗极小的痣。她靠墙站立，身体不前倾、不后仰，脚跟不离开墙面。画面中只有她一人，不出现属于另一个人的任何身体部位（后脑、耳朵、肩膀或毛衣质感），不出现猫，不出现任何文字。
+
+
+    镜头与机位：85mm定焦，浅景深，取景范围与首帧一致——她落在画面右三分之一，视线朝向画面左侧画外。机位略高于她的眼睛水平线，镜头微微向下压着拍她；她的眼神线则相应地明显向上抬、望向左侧画外更高的方向。从第一帧到最后一帧机位彻底静止：不推、不拉、不摇、不移，连极轻微的推近也没有。
+
+
+    光与空间：同一玄关场景、同一盏暖色吊灯为唯一实用光源，光从前侧柔和落在她脸上，暖灰墙从侧后方托出她的脸部轮廓；色温统一在暖黄区间（#D8B39B暖肤光、#C9B1AD墙面、#A07B70唇与木质、#7C6668阴影角落），没有冷光，没有氛围光，没有新增道具。
+
+
+    【0–1秒】她的眼睛看向画面左侧画外、略向上抬，直视、不躲闭，口型对应说出一个字"嗯？"——升调、短促，语速快而平，不拖长不放慢；眉头不皱，嘴角保持平直放松，不上扬不下压；下颌线放松不绷紧。镜头一毫米不移动。
+
+
+    【1–4秒】她保持同一个直视姿态与表情：眼神持续落在画面左侧画外的上方，清亮、不含泪光，不躲闭、不低头、不眯眼；嘴角始终平直放松；全程最多一次自然缓慢的眨眼，不作为情绪信号；呼吸自然，肩线有极轻微的起伏，不是僵硬的定格姿势。镜头持续、完整地扛住这段沉默，直到第4秒末端，硬切结束，不做淡出，不插入任何反应镜头或转场。
+
+
+    声音：只生成她说"嗯？"这一字的同步语音；随后的停顿段落只保留环境声的自然安静，没有配乐提示，没有叹息声，没有被放大的呼吸声，情绪完全交给画面的停顿本身。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-08T16:25:40-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: f8a2d2096dbf7c94dece00274f89159b24f2534b617c285a79b00cb8f9a629e2
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 2ae77c8de31b79dedc7aa79c8170ce353d38c39b21f7ec59aac7dd15da0da7b5
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 7ede4ca59f2d03a47020cf7fa8783a170f38d4926951daf6276abc01842924bf
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 88c4df6ae3ab3ed4bd8e7ebbb18110401f15a2d458de7fb70275085af4001ca3
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: 45263dc4503a35bfc2215e8d1beb7c90277d9cfaa862aa0c7148bbb960e59339
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 6a746fd465497e3276a8ae9e0256ffe3a2d458342b16d41def646024e0dc60f1
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: a8adbb13dc01c6ef7b76c2768cdb4aec0a2b5f68a81345584a315520b86e24fc
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: abd2f16496b24dd622b549cd5f7089019dcb51f4a097d361d732c28c3ebf6141
+      missing: []
+      digest: 922c2759675b0a91970d05c5e91890b0f351eef51558751bacd9528a57390ade
+      scope:
+        group: G09
+        shots_sha256: e3e50e070e5e4a2bf00948f4db55e5392c810ce18f413070bd013ccbf8d954e9
+        looks_sha256: 9b5929b97faaa41318d010d35070714bed6b486aeae09d644c967d0b55bea6d8
+      scoped_files:
+      - source: pipeline/rules/models.yaml
+        path: pipeline/projects/project/tasks/task_02dc375a763f/inputs/models.yaml
+        sha256: b2cb3ef00cc2ba366ba318e2a69beb60d85882f6dd74b168134c4ece99c42085
+        replaces: pipeline/rules/models.yaml
+      - source: shots.yaml
+        path: pipeline/projects/project/tasks/task_02dc375a763f/inputs/shots.yaml
+        sha256: 7f219368349211ed53c6b3aaece2a0c4e8d1fafac26c8fc04931e9f53a0d505d
+        replaces: pipeline/projects/project/shots.yaml
+      - source: groups.yaml
+        path: pipeline/projects/project/tasks/task_02dc375a763f/inputs/group.yaml
+        sha256: f27a3ba05a56ab89e812817bec11173d236be78b168c0ac8dc48d85d21f38bdd
+        replaces: pipeline/projects/project/groups.yaml
+      - source: scenes.yaml
+        path: pipeline/projects/project/tasks/task_02dc375a763f/inputs/scenes.yaml
+        sha256: 695ad9a7ee9533823cd520d2b1e09b2c6442b40e062909ae3dee2b8dfb7bac64
+        replaces: pipeline/projects/project/scenes.yaml
+      - source: takes.csv
+        path: pipeline/projects/project/tasks/task_02dc375a763f/inputs/takes.csv
+        sha256: 2f04559ce374018012ee576b10fd2ba849bfbbf048aa57a0cfaf0f5a558a21e4
+        replaces: pipeline/projects/project/takes.csv
+      - source: derived:neighbors.yaml
+        path: pipeline/projects/project/tasks/task_02dc375a763f/inputs/neighbors.yaml
+        sha256: 2ed1419869cb7c0e8a6b4678f5355251f225a4a857ce8d1d97fffffc2f69f216
+        replaces: null
+      - source: derived:looks.yaml
+        path: pipeline/projects/project/tasks/task_02dc375a763f/inputs/looks.yaml
+        sha256: 9b5929b97faaa41318d010d35070714bed6b486aeae09d644c967d0b55bea6d8
+        replaces: null
+      read_sources:
+      - pipeline/team/cards/seedance_engineer.md
+      - kb/craft/seedance-prompting.md
+      - kb/craft/camera-moves.md
+      - pipeline/projects/project/tasks/task_02dc375a763f/inputs/models.yaml
+      - pipeline/projects/project/project.yaml
+      - pipeline/projects/project/tasks/task_02dc375a763f/inputs/shots.yaml
+      - pipeline/projects/project/tasks/task_02dc375a763f/inputs/group.yaml
+      - pipeline/projects/project/tasks/task_02dc375a763f/inputs/scenes.yaml
+      - pipeline/projects/project/prompts.yaml
+      - pipeline/projects/project/bibles/characters.yaml
+      - pipeline/projects/project/bibles/project-look.yaml
+      - pipeline/projects/project/tasks/task_02dc375a763f/inputs/takes.csv
+      - pipeline/projects/project/tasks/task_02dc375a763f/inputs/neighbors.yaml
+      - pipeline/projects/project/tasks/task_02dc375a763f/inputs/looks.yaml
+      scoped_group: G09
+    resolved_prompt_sha256: 6903b526302112a4a0bb42895d7ff2092346c85e6e09e185c9410d96317f7a76
+    task: task_02dc375a763f
+- id: G10
+  title: 9秒不切双人告别（本场climax）
+  shots:
+  - S12
+  anchor: 居中对称双人中景（机位拉远拉宽至35mm以稳住双人同框），承载四句台词+两次停顿
+  solo: true
+  reason: 全场唯一的长镜头climax，四句台词与两次停顿的节奏、居中对称构图都系于一镜，批量生成的随机性会破坏节奏；且是否保留一镜不切尚待Grace拍板
+  story_purpose: G10（S12，0:49–0:58，9秒）是全集情感的落点，不是过渡镜头。它要单独扛住第2场从S2-B6（杨也第一次主动叫"罗真……"）、S2-B7（罗真用"嗯?"顶回去）一路积攒上来的"情绪将起未起"的张力，并给出这场戏唯一的结果：两人把八年感情体面地谈成了三句对称的告别语——杨也"没事。"（停顿）杨也"再见。"／罗真"再见，杨也。"——中间没有一句感情话，没有外显崩溃。往前看，它是S2-B1到S2-B7全部"事务性"铺垫（钥匙、干洗衣服、钥匙圈）兑现的那一刻；往后看，它要把观众干净地交给S13/S14的沉默离场和S3段的钥匙圈收尾——这一镜如果读得"像演的"或被剪碎，前面积的克制和后面钥匙圈的留白都会跟着塌。它也是全片目前唯一一处：形式本身（一镜不切
+    vs. 正反打覆盖四句台词）还悬着没有拍板的镜头——这份方向稿的任务之一，就是把这个悬而未决的问题，变成一条可以交给Grace签字的具体建议。
+  viewer_feeling: 用`kb/story/emotions.md`里G01/G04/G12已经用过的同一个词，全片口吻保持一致——"恨，义二：遗恨"（regret
+    that has nowhere to go，无人可怪，是时间和已经做出的选择造成的；欧阳修"此恨不关风与月"一类）。观众此刻不该被推向悲伤的宣泄，也不该觉得这是"冷"：杨也的退让和罗真"对称的克制"是同一种遗恨的两面——没有人做错什么，只是一段八年的感情，被一次体面的分手磨成了两句对称的告别语。观众该感到的是一种屏住呼吸的平静：两次停顿里，观众比两位角色更清楚还有话没说出来，但画面不会给出来——这正是`kb/story/emotions.md`"Scenery
+    as feeling"一条说的，越克制越深，字字不提，字字如此。情绪的重量要落在停顿本身，不落在任何一方脸上的大幅度表情变化。
+  non_negotiables:
+  - 导演判断（提交Grace签字的建议）：保留一个连续9秒不切的长镜头，不改回正反打交替覆盖三句台词+两次停顿。依据`kb/craft/composition.md`："One
+    unbroken take makes it feel real"，紧接着的"Restraint. No confession, no touching;
+    a look carries it...Fits 罗真与杨也"——这条原则是写给这个项目本身的；切成正反打会把"事务性告别"重新剪辑成常规短剧的情绪剪法，读起来更像表演，丢掉S07/S10/S11一路建立的克制纪录感。
+  - 构图锁定为中轴式对称（composition.md：'中轴式 axial：symmetric, layered toward a center line /
+    庄重, 宏大, 正统'），刻意打破本场一路用的偏置式默认——因为这是一场讲究体面、仪式感的告别，纸箱必须留在二人中间，作为实体与情感的分界线。
+  - 轴线不可翻转：杨也居画面左、罗真居画面右，与S07/S10/S11共用同一条轴线——这是stills-check历史上出现次数最多、最致命的错误（c1/c2/c3多版都曾左右互换判REDO），G10的任何重拍都必须先核对这条轴线。
+  - 造型按已KEEP的'start gpt3 fix c1'版本与shots.yaml的decision行锁定：罗真穿第2场blush/雾玫粉居家针织+燕麦阔腿裤+低丸子头，不是第1场的旧金棕大衣和放下的长发（这个'滑回第1场造型'的错误在stills-check-8/9里反复出现）；杨也穿深棕/炭灰高领毛衣+牛仔裤，延续S07/S10/S11。
+  - 纸箱必须是S05/S06定下的同一组两个牛皮纸箱（上箱未封露财经书），不是一个大封箱、四个箱子或公文包/拉杆箱——道具数量漂移是stills-check里第二常见的错误。
+  - 机位绝对静止，不做任何推拉摇移；35mm，机位拉远拉宽到两人完整落在画面内，不出现任何一方被裁到画面边缘或脚部出框的问题（多个REDO版本都因此被打回）。
+  - 三句台词与两次停顿的节奏不能为凑够9秒而被压缩或抢速：'没事'之后的停顿是`kb/craft/dialogue-scenes.md`规则24说的'改变这场戏方向的那句话之后的长停顿'，这个停顿本身就是climax，不是可以剪掉的空镜；两人全程对白调性保持'事务性、平淡'，不升高音量、不加眼眶泛红或哽咽等外显情绪信号。
+  - 暖灯光延续本场唯一光源的设定，二人之间只允许极轻微的光斑浮动防止长时间静帧'像贴图'，不额外加逆光、不加任何一方的'深情滤镜'式侧光——光要公平，不替任何一方加戏。
+  - '全镜不出现触碰、拥抱或任何一方伸手靠近对方的动作——composition.md的''Restraint: no confession, no touching''原则在这里是硬约束：唯一允许的''靠近''动作留给S17罗真对钥匙圈的悬停不碰，这一镜不能提前把那个动作或情绪花掉。'
+  direction_provenance:
+    task: task_c84da8761274
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: e7db847b4e1e0caff541ffc2dd7c12c9b38c90a05d846510ea2c80ed014c5269
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-10.md
+        sha256: cc2a8b89d60a8240d39ea5760ec22118fe124ddf1b70885349cbfef30b1c638e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-10.stills.json
+        sha256: b69788b0b07bbb94b6a9ba019e8c152002161e518db083f70a74993de61ef66d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-11.md
+        sha256: eb1eb0397f872767fcf3cdfd64ec697ba16abd773a106e3579f11716c73b7f5d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-11.stills.json
+        sha256: 05434d336a363922935d9323a036edb66717629b572c09f0c5f9303d43d215f5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.md
+        sha256: c5dcc67814f100172350c442c60d84766ce7322902546310c98a3c86ecee4785
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.stills.json
+        sha256: e92a40ec8091c746971b54aed478eb7627221366d0b07cbbb8599290dcede8db
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-9.md
+        sha256: b0da7753e5199bb489a5194d348a6ce258f3656814e6f7fc796680402b2060ce
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-9.stills.json
+        sha256: 7c302a184f65e7f590621800f97f735efb9ced10668121ca46a84de4a26a56fc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: c60d2695f8d2f11730d0fcb21d32b595bff7a615994d31d249a89ffd022b181d
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: a97c517cb913e242aee50f73e910ed71a4397de399e03b6523087a28af1bf4cd
+  prompt: '图片1是本镜头真实的首帧，严格保持其构图、两人站位与朝向、玄关门与墙面几何、暖灯光的方向与强度，不作任何改动：杨也站在画面左侧门边，双手插在牛仔裤口袋里，怀里不抱任何东西；两个牛皮纸箱放在地面上，紧贴门边，立在两人正中间，上面一箱敞口露出几本财经书书脊，下面一箱封口完整；罗真站在画面右侧，靠墙。
+
+
+    图片2只用来标定两人的身高与体型比例，不参考其中的站姿、朝向或背景：杨也比罗真高15厘米，这个差距画成"一掌半"——他的头顶比她发髻顶高出整整一掌，她的发髻顶端大致落在他眉骨的高度；他的肩线比她的肩线高出一掌，肩宽比她宽出约三分之一。两人都在同一地面上完全直立站好，穿平底鞋，双脚与地面都清晰可见。这个身高体型差距要在全部9秒里保持不变，没有人踮脚、弯腰、下蹲或侧倾来放大或缩小它——只把这个比例套进图片1已定的站位里。
+
+
+    图片3是杨也的人物参考，图片4是罗真的人物参考，全程用来保持两人的脸和体态，不改变骨相、不换装、不混入画面之外的人物。
+
+
+    人物与造型：罗真（对齐图片4）杏仁眼，外眼角微微下垂，自然平直的淡眉，左下颌一颗极小的痣；高丸子头盘在头顶，几缕碎发垂落额角，发型全程保持这一个样子不变；雾玫粉色针织上衣配燕麦色阔腿裤，无首饰；遮瑕盖住眼下暗沉，唇色是暖莓调，在灯下偏亮。她站在画面右侧，靠墙，面朝杨也，姿态松弛、不前倾，双臂自然垂在身侧或轻叠，全程不伸手、不触碰对方、不靠近两个纸箱。
+
+
+    杨也（对齐图片3）浓眉，直鼻，下颌线略方，脸偏瘦，几缕碎发垂额前，眼下发青；深棕/炭灰色高领毛衣配牛仔裤，不穿大衣。他站在画面左侧门边，双手从头到尾插在裤子口袋里，全程不抱、不提、不碰任何箱子，怀里空无一物，面朝罗真，姿态克制、不前倾。
+
+
+    两个牛皮纸箱始终立在地面上，紧贴门边、摆在两人正中间，是二人之间唯一的实体分界线：全程永远只有这两个箱子，不多出第三个或第四个，没有人举起、抱起或搬动它们，它们从头到尾不离开地面、不改变位置。轴线固定：杨也始终在画面左侧，罗真始终在画面右侧，9秒全程不互换、不漂移。
+
+
+    光与色：唯一光源是头顶一盏暖色吊灯，均匀落在两人、纸箱和地面上——暖黄光落在两人受光的皮肤和纸箱纸色上，木门与罗真唇色是相近的暖棕调，杨也的毛衣颜色是整幅画面里最深、最冷的一块。门已关，没有冷色走廊漏光；不加逆光，不给任何一方额外的侧光或深情滤镜式的光——光公平地落在两人身上。两人之间只有极轻微、缓慢浮动的暖色光斑，不是人为追光。
+
+
+    机位：固定不动，眼平视角，35mm效果，中景偏广，机位拉远拉宽，使两人和地面上的两个纸箱完整落在画面内，任何时候都不出框、不裁到脚部或肩部；门、墙与纸箱的几何线条保持清晰。全程不推、不拉、不摇、不移、不环绕、不切——这是一个连续9秒不中断的长镜头，承载全部台词与两次停顿。
+
+
+    【0–1秒】画面延续首帧的构图：两人各自站定，杨也双手仍插在口袋里，呼吸自然，没有人开口，没有人移动位置，两人的眼神已经彼此交汇。
+
+
+    【1–2.5秒】杨也开口，说"没事。"——语速中等偏平、事务性语气，不升调。说完嘴唇自然合上，脸上没有额外的表情动作，身体不前倾不后退，双手仍在口袋里。
+
+
+    【2.5–5秒】长停顿：两人都不说话，不移动位置，没有人转移视线，没有人碰箱子。罗真和杨也都保持自然的呼吸起伏与极细微的身体晃动，不加眉头紧锁、不加眼眶泛红、不加哽咽的喉头动作——情绪的重量压在这段沉默里，不落在任何一方脸上的大幅表情变化。
+
+
+    【5–6.5秒】杨也说"再见。"——语速与第一句一致，平淡、事务性，不升高音量。说完不再有后续动作，视线仍留在罗真身上，双手仍在口袋里。
+
+
+    【6.5–7秒】短停顿：罗真没有立刻回答，一个短的呼吸间隙，眼神不躲闭、不低头，只是回答前的自然停顿。
+
+
+    【7–8.5秒】罗真说"再见，杨也。"——语速与杨也相近，同样平淡、事务性，不升高音量。说完嘴唇自然合上。
+
+
+    【8.5–9秒】两人维持说完最后一句话时的姿态，不再有任何新的动作或表情变化，镜头在此姿态上结束。
+
+
+    全程守则：两人左右位置和朝向从头到尾不互换、不漂移；杨也始终比罗真高15厘米（一掌半）——他头顶高出她发髻顶一掌、肩线高出她一掌、肩宽宽出约三分之一，两人全程完全直立、双脚踩实地面，这个比例在全部9秒里保持不变，没有人弯腰、下蹲或侧倾去改变它；全镜不出现触碰、拥抱或任何一方伸手靠近对方的动作；地面上的纸箱始终只有同一组两个，始终立在门边两人中间，不被捧起、抱起或搬动；杨也双手始终在裤子口袋里，怀里不出现任何箱子或物品；杨也全程不穿大衣；罗真全程保持高丸子头这一个发型；画面任何时候不出现文字或字幕；对白调性保持事务性、平淡，不升调、不哽咽、不眼眶泛红；停顿期间两人都有自然的呼吸起伏，不是定格僵硬。
+
+
+    避免：杨也怀里或手里抱着、提着箱子；画面出现第三个或第四个箱子；箱子被举起、搬动或离开地面；长大衣重新出现在杨也身上；任何推拉摇移或环绕机位；两人左右互换；停顿期间的定格僵硬；中途切出或切入其他机位；拥抱、牵手、伸手靠近箱子或对方；画面文字或字幕；音量升高或哽咽的喉部动作；身高或肩宽比例中途变化；任何一方弯腰、下蹲或侧倾。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-08T13:33:58-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: f8a2d2096dbf7c94dece00274f89159b24f2534b617c285a79b00cb8f9a629e2
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 2ae77c8de31b79dedc7aa79c8170ce353d38c39b21f7ec59aac7dd15da0da7b5
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 7ede4ca59f2d03a47020cf7fa8783a170f38d4926951daf6276abc01842924bf
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 0971f63150ebf68ec2c6d3e70d1210f57dc08921e9d95005ba8827293c71f2ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: ba65cb39ed4e29e60467f4aadd11acfd761944ebb27a008c62d234fc04248ec0
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 22fa917c39331ee64bdf1d4ebf58858ce3ce46e22918b5e431bbdaa20686fc1c
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: a8adbb13dc01c6ef7b76c2768cdb4aec0a2b5f68a81345584a315520b86e24fc
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: 47c7d0e8390eea9778cc21cd26d5bdeb2407141c3f90f0f4030d1403a73c5eb4
+      missing: []
+      digest: f6cd44cce66774b93c30288a4c9094aa2e94523b8686005eff640819ab3263fb
+      scope:
+        group: G10
+        shots_sha256: b48159f58505fc5a4fdf2ab1e0dfd07dab6c69a26d8d42b5a898306b7deac863
+        looks_sha256: 705b306dabccbc3cde1dd49caa9ab578d2d57b9f35260ad778cb570f9564d25b
+      scoped_files:
+      - source: pipeline/rules/models.yaml
+        path: pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/models.yaml
+        sha256: b2cb3ef00cc2ba366ba318e2a69beb60d85882f6dd74b168134c4ece99c42085
+        replaces: pipeline/rules/models.yaml
+      - source: shots.yaml
+        path: pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/shots.yaml
+        sha256: 2ce68349fbdfd129741ae1f549f484ffa418d89ff6d4627417a4b8a6bfd77d7e
+        replaces: pipeline/projects/project/shots.yaml
+      - source: groups.yaml
+        path: pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/group.yaml
+        sha256: 274d8fe52c56246d2355df0c09ec1d6b8ad1d233f70b7870d5875062da17404c
+        replaces: pipeline/projects/project/groups.yaml
+      - source: scenes.yaml
+        path: pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/scenes.yaml
+        sha256: ca1b2ac059fb18b8d6ba971db25e85bd32bb39f447c28eed63ccafc7133318fc
+        replaces: pipeline/projects/project/scenes.yaml
+      - source: takes.csv
+        path: pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/takes.csv
+        sha256: 077f3a9fd12a0c43203cdece1669dba0be6955fefe29e2ceeeaaf1d80ddb8b37
+        replaces: pipeline/projects/project/takes.csv
+      - source: derived:neighbors.yaml
+        path: pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/neighbors.yaml
+        sha256: 5b726b0996737265fbd0fadcb9049fa27f3b27c2e42077aea4f8864d5315dddd
+        replaces: null
+      - source: derived:looks.yaml
+        path: pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/looks.yaml
+        sha256: 705b306dabccbc3cde1dd49caa9ab578d2d57b9f35260ad778cb570f9564d25b
+        replaces: null
+      read_sources:
+      - pipeline/team/cards/seedance_engineer.md
+      - kb/craft/seedance-prompting.md
+      - kb/craft/camera-moves.md
+      - pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/models.yaml
+      - pipeline/projects/project/project.yaml
+      - pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/shots.yaml
+      - pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/group.yaml
+      - pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/scenes.yaml
+      - pipeline/projects/project/prompts.yaml
+      - pipeline/projects/project/bibles/characters.yaml
+      - pipeline/projects/project/bibles/project-look.yaml
+      - pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/takes.csv
+      - pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/neighbors.yaml
+      - pipeline/projects/project/tasks/task_be9cf4d092ee/inputs/looks.yaml
+      scoped_group: G10
+    resolved_prompt_sha256: 5ac81b939f4469df41282deeab0b228a819de202c476dedeaa59933cedeb0179
+    task: task_be9cf4d092ee
+- id: G11
+  title: 杨也离场·门关上（scene2 exit）
+  shots:
+  - S13
+  anchor: 入户门几何与冷暖光渗透
+  solo: false
+  story_purpose: G11（S13+S14）是第2场“玄关告别”从climax（S12的“再见，杨也”）滑向第3场之前的收尾动作段：它不再制造新的信息或新的反转——“分开”这件事已经在S12说完了——它只负责把这个决定变成一个不可逆的物理事实。S13用背后跟拍让杨也完成那个全集唯一的“决绝”动作：抱着两个纸箱，单脚顶重心，拉门，跨出去，不回头；镜头留在室内，故意不给任何“他会不会回头”的答案，这与G02（S03）“这一拍不给答案”的克制是同一条规矩的延续，只是现在轮到他来守住它。S14接棒，把动作交给声音和静止：门合上，皮鞋声渐远，画面只剩猫对着一扇关闭的门——这是全片第一次，房间里完全没有人类的身体在场，空间本身要替罗真把“他真的走了”这件事说出来。G11的任务很窄：不煮太多情绪，只确认分开已经发生、已经不可收回，为S15罗真“唯一外显反应是不动”打好一个干净、空荡的地基。
+  viewer_feeling: 延续全片已经点名的那个词——“遗恨”（kb/story/emotions.md，恨·义二：regret that has nowhere
+    to go，欧阳修“此恨不关风与月”一类：没有敌人，谁都没做错，是时间和已经做出的选择造成的遗憾）；但G11要把它具体兑现成这个词库里的另一个词——“孤独”，而且是“千万孤独”那一种：“一个人（此刻甚至不是人，是猫）对着一个已经没有谁的世界”，柳宗元“孤舟蓑笠翁，独钓寒江雪”式的、靠尺度和空旷本身讲的孤独，不许画面说出这个词。S13里观众该感到的是动作的重量和干脆——没有戏剧性的回头，没有迟疑的慢镜头，只有一个人把身体的重心一次性移出这个家；S14里，镜头给的那种大片留白必须让观众自己把“人走了”读出来，不能靠任何台词、旁白或表情去确认。两镜合起来，观众的情绪曲线是从“动作完成”平滑沉到“空间确认”，像composition.md里说的“一景语皆情语”：越克制、越不说，这份遗恨才越深。
+  non_negotiables:
+  - S13不给答案，S14不收答案：杨也全程不回头、没有任何回望或迟疑的身体语言（他走出画面之后镜头留在室内，不跟他到走廊）；S14同样不能加一个罗真的反应镜头或她的画外音——那个“不动”的反应是S15专属的，G11不能提前花掉它，否则S15就没有东西可演了。
+  - 轴线与资产严格继承G04/S12：杨也左、罗真右（S12已KEEP锁定）；同一扇门、同一对牛皮纸箱（两个，不多不少，不换成公文包或拉杆箱）、同一盏玄关暖色吊灯——S13的机位已修正为'camera
+    inside the apartment, behind him'且已在stills-check-9拿到KEEP，不要再按scenes.yaml里尚未更新的track_exit几何（面向门外、看他背对镜头走出）重新摆机位。
+  - 光的逻辑不能漂移：室内暖光 vs 门外走廊冷光渗透，这组唯一的叙事光信息——门打开瞬间冷暖对撞一次，门关上后冷光只能从门缝极轻微地渗，随脚步声渐远而渐弱；不额外加氛围光或追光，克制本身就是这场告别的调性（延续G04
+    non_negotiable：只用一个光源的朴素事务感）。
+  - S14严格遵守composition.md《No dead areas》和南宋截景式：门占主导、猫是角落小主体、四周大片留白——这片空必须被门缝光斑的极轻微变化或空气微尘'养活'，不能变成一张贴图式的死帧，但也不能用任何推拉摇移或剪辑切入去填满它，静止本身就是这一镜的全部工作。
+  - 全组无台词、无旁白：这一拍的情绪完全交给声音（皮鞋声渐远）和沉默来带，不写、不配旁白4在这里提前抢戏——旁白4的位置锚定在S15起，不是S13/S14。
+  - 猫的三处动作（跟到门边、不跟出、留下看门）仍是【建议】、未拍板项，G11不代Grace做这个决定；若Grace采纳，S14的猫必须是已锁定花色（左眼左耳黑罩、背部大黑斑、尾近全黑、右眼周白），不能用灰色虎斑猫顶替——这是会被第8集伏笔复用的角色资产，错的花色现在就埋雷。
+  direction_provenance:
+    task: task_5819e57431af
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: e7db847b4e1e0caff541ffc2dd7c12c9b38c90a05d846510ea2c80ed014c5269
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-10.md
+        sha256: cc2a8b89d60a8240d39ea5760ec22118fe124ddf1b70885349cbfef30b1c638e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-10.stills.json
+        sha256: b69788b0b07bbb94b6a9ba019e8c152002161e518db083f70a74993de61ef66d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-11.md
+        sha256: eb1eb0397f872767fcf3cdfd64ec697ba16abd773a106e3579f11716c73b7f5d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-11.stills.json
+        sha256: 05434d336a363922935d9323a036edb66717629b572c09f0c5f9303d43d215f5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.md
+        sha256: c5dcc67814f100172350c442c60d84766ce7322902546310c98a3c86ecee4785
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.stills.json
+        sha256: e92a40ec8091c746971b54aed478eb7627221366d0b07cbbb8599290dcede8db
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-9.md
+        sha256: b0da7753e5199bb489a5194d348a6ce258f3656814e6f7fc796680402b2060ce
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-9.stills.json
+        sha256: 7c302a184f65e7f590621800f97f735efb9ced10668121ca46a84de4a26a56fc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: c60d2695f8d2f11730d0fcb21d32b595bff7a615994d31d249a89ffd022b181d
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: a97c517cb913e242aee50f73e910ed71a4397de399e03b6523087a28af1bf4cd
+  prompt: '图片1是这一镜的真实首帧，严格按此刻的构图、人物姿态与光线继续，不改动已经定下的事实；图片2是杨也的人物参考，提供他的体型比例、发型侧影与服装细节——这一镜看不到他的正脸，这张图只用来核对身形与穿着是否一致。
+
+
+    玄关，傍晚，室内，一盏暖色吊灯是唯一的实用光源。镜头固定在室内，位于杨也身后偏侧、机位略低，贴近他的后背与肩线，过肩视角，35mm镜头，与人视线同高，画面居中。他已转身背对镜头，正跨过门槛：左手扶着已被拉开一截的胡桃色木门，两个牛皮纸箱叠放，稳稳夹在右手臂与身侧之间；右脚已落在门外，重心压向右腿。门在画面偏左，门外走廊在他身后展开，一道冷灰蓝色的光从门缝斜切进来，在门框边缘与室内暖光相接。他身后的墙是暖灰色，地面是暖色木地板，吊灯均匀照着这片空间。他的头、颈、肩线全部朝向门外走廊，没有一丝转向镜头或往回看的迹象。
+
+
+    【0–3秒】镜头以中等、匀速的速度紧贴他的后背与肩侧，跟随他向前移动很短的一段距离，距离和角度始终不变，不加速不减速，不晃动。他的脚步不停顿、不迟疑：右脚踏实落地，左脚随即跟上，身体继续朝走廊方向迈出。门被他的动作推得更开一些，冷灰蓝色的走廊光随之多渗进来一点，但始终只停留在门洞附近，没有扩散到室内深处，室内暖光始终占主导。他双臂仍稳稳夹着那两个牛皮纸箱，数量与叠放方式没有变化。
+
+
+    【3–6秒】他继续向前，身形被门框边缘逐渐遮住，一点一点消失在画面外；镜头到此停止跟随，留在刚才那个仍在室内的位置，不跨过门框，不朝门外摇摆或转向。他最后消失的瞬间，脖子和肩线仍没有任何转回镜头方向的动作。
+
+
+    【6–9秒】他已完全走出画面，门留在刚被推开的状态，带着余势极轻微地自己往回摆动，但没有完全合上；冷灰蓝色的走廊光仍从门洞边缘稳定照进来，与室内暖光的交界线不扩大也不消失。镜头在这个位置完全静止，画面里只剩空出来的门口、暖色吊灯照着的墙面与地面，没有第二个人出现，也没有任何人回到画面里。
+
+
+    全程没有人说话，没有旁白，没有配乐提示；能听到的只是他的脚步声从木地板踏到门外走廊地面，一步步变轻变远，门被推开和轻微摆动时木料发出的轻响，以及衣料随动作摆动的细微摩擦声。
+
+
+    不变量：镜头从头到尾都留在室内，没有一刻越过门框，没有跟到门外的走廊里；他从始至终没有一次转头或转身看向镜头；他的身形比例、发型的侧影轮廓、深棕灰色高领毛衣、牛仔裤与深色靴子全程保持不变；门的位置、款式与胡桃色木质材质，玄关暖色吊灯的位置与颜色，以及那两个牛皮纸箱（始终是两个，不多不少，不变成公文包或拉杆箱）全程保持一致；画面中任何时候都不出现文字或字幕。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-08T16:25:40-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: f8a2d2096dbf7c94dece00274f89159b24f2534b617c285a79b00cb8f9a629e2
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 2ae77c8de31b79dedc7aa79c8170ce353d38c39b21f7ec59aac7dd15da0da7b5
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 7ede4ca59f2d03a47020cf7fa8783a170f38d4926951daf6276abc01842924bf
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 88c4df6ae3ab3ed4bd8e7ebbb18110401f15a2d458de7fb70275085af4001ca3
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: 45263dc4503a35bfc2215e8d1beb7c90277d9cfaa862aa0c7148bbb960e59339
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 6a746fd465497e3276a8ae9e0256ffe3a2d458342b16d41def646024e0dc60f1
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: a8adbb13dc01c6ef7b76c2768cdb4aec0a2b5f68a81345584a315520b86e24fc
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: abd2f16496b24dd622b549cd5f7089019dcb51f4a097d361d732c28c3ebf6141
+      missing: []
+      digest: 922c2759675b0a91970d05c5e91890b0f351eef51558751bacd9528a57390ade
+      scope:
+        group: G11
+        shots_sha256: 448b4c2f485d908bd7549e9547f692e6f41fea8377691b417edf9b2cec54f9ea
+        looks_sha256: 172c3a746a9f241892cba487c312227465a1300b799bd87869c7c92416266541
+      scoped_files:
+      - source: pipeline/rules/models.yaml
+        path: pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/models.yaml
+        sha256: b2cb3ef00cc2ba366ba318e2a69beb60d85882f6dd74b168134c4ece99c42085
+        replaces: pipeline/rules/models.yaml
+      - source: shots.yaml
+        path: pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/shots.yaml
+        sha256: 1d7c0a4947a1a605df7fb65674b1da621e823daf83140bb0a17a5ff9a8bc3e18
+        replaces: pipeline/projects/project/shots.yaml
+      - source: groups.yaml
+        path: pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/group.yaml
+        sha256: 34550496ad41ff26b151ef281f5f0161be73060efb7046d42d3f604c23f5aff4
+        replaces: pipeline/projects/project/groups.yaml
+      - source: scenes.yaml
+        path: pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/scenes.yaml
+        sha256: 695ad9a7ee9533823cd520d2b1e09b2c6442b40e062909ae3dee2b8dfb7bac64
+        replaces: pipeline/projects/project/scenes.yaml
+      - source: takes.csv
+        path: pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/takes.csv
+        sha256: c43b476e244fa6301acd4e8829f6d8d41a80233d03d5510373413d7228b5a066
+        replaces: pipeline/projects/project/takes.csv
+      - source: derived:neighbors.yaml
+        path: pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/neighbors.yaml
+        sha256: d34c4d0cf76affbe38ca1168ba3015c193f28e948a727ca60eaa528aae838b07
+        replaces: null
+      - source: derived:looks.yaml
+        path: pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/looks.yaml
+        sha256: 172c3a746a9f241892cba487c312227465a1300b799bd87869c7c92416266541
+        replaces: null
+      read_sources:
+      - pipeline/team/cards/seedance_engineer.md
+      - kb/craft/seedance-prompting.md
+      - kb/craft/camera-moves.md
+      - pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/models.yaml
+      - pipeline/projects/project/project.yaml
+      - pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/shots.yaml
+      - pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/group.yaml
+      - pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/scenes.yaml
+      - pipeline/projects/project/prompts.yaml
+      - pipeline/projects/project/bibles/characters.yaml
+      - pipeline/projects/project/bibles/project-look.yaml
+      - pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/takes.csv
+      - pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/neighbors.yaml
+      - pipeline/projects/project/tasks/task_91ae3736e5f2/inputs/looks.yaml
+      scoped_group: G11
+    resolved_prompt_sha256: b759db9cbc2c0322b324050cc7061b9eda2813ef4e8a111ed3e2f0b206ea76e9
+    task: task_91ae3736e5f2
+- id: G11b
+  title: 门关上之后：奶牛猫独守关闭的门（scene2 exit，接 G11 的最后一帧）
+  shots:
+  - S14
+  anchor: S14
+  story_purpose: G11（S13+S14）是第2场“玄关告别”从climax（S12的“再见，杨也”）滑向第3场之前的收尾动作段：它不再制造新的信息或新的反转——“分开”这件事已经在S12说完了——它只负责把这个决定变成一个不可逆的物理事实。S13用背后跟拍让杨也完成那个全集唯一的“决绝”动作：抱着两个纸箱，单脚顶重心，拉门，跨出去，不回头；镜头留在室内，故意不给任何“他会不会回头”的答案，这与G02（S03）“这一拍不给答案”的克制是同一条规矩的延续，只是现在轮到他来守住它。S14接棒，把动作交给声音和静止：门合上，皮鞋声渐远，画面只剩猫对着一扇关闭的门——这是全片第一次，房间里完全没有人类的身体在场，空间本身要替罗真把“他真的走了”这件事说出来。G11的任务很窄：不煮太多情绪，只确认分开已经发生、已经不可收回，为S15罗真“唯一外显反应是不动”打好一个干净、空荡的地基。
+  viewer_feeling: 延续全片已经点名的那个词——“遗恨”（kb/story/emotions.md，恨·义二：regret that has nowhere
+    to go，欧阳修“此恨不关风与月”一类：没有敌人，谁都没做错，是时间和已经做出的选择造成的遗憾）；但G11要把它具体兑现成这个词库里的另一个词——“孤独”，而且是“千万孤独”那一种：“一个人（此刻甚至不是人，是猫）对着一个已经没有谁的世界”，柳宗元“孤舟蓑笠翁，独钓寒江雪”式的、靠尺度和空旷本身讲的孤独，不许画面说出这个词。S13里观众该感到的是动作的重量和干脆——没有戏剧性的回头，没有迟疑的慢镜头，只有一个人把身体的重心一次性移出这个家；S14里，镜头给的那种大片留白必须让观众自己把“人走了”读出来，不能靠任何台词、旁白或表情去确认。两镜合起来，观众的情绪曲线是从“动作完成”平滑沉到“空间确认”，像composition.md里说的“一景语皆情语”：越克制、越不说，这份遗恨才越深。
+  non_negotiables:
+  - S13不给答案，S14不收答案：杨也全程不回头、没有任何回望或迟疑的身体语言（他走出画面之后镜头留在室内，不跟他到走廊）；S14同样不能加一个罗真的反应镜头或她的画外音——那个“不动”的反应是S15专属的，G11不能提前花掉它，否则S15就没有东西可演了。
+  - 轴线与资产严格继承G04/S12：杨也左、罗真右（S12已KEEP锁定）；同一扇门、同一对牛皮纸箱（两个，不多不少，不换成公文包或拉杆箱）、同一盏玄关暖色吊灯——S13的机位已修正为'camera
+    inside the apartment, behind him'且已在stills-check-9拿到KEEP，不要再按scenes.yaml里尚未更新的track_exit几何（面向门外、看他背对镜头走出）重新摆机位。
+  - 光的逻辑不能漂移：室内暖光 vs 门外走廊冷光渗透，这组唯一的叙事光信息——门打开瞬间冷暖对撞一次，门关上后冷光只能从门缝极轻微地渗，随脚步声渐远而渐弱；不额外加氛围光或追光，克制本身就是这场告别的调性（延续G04
+    non_negotiable：只用一个光源的朴素事务感）。
+  - S14严格遵守composition.md《No dead areas》和南宋截景式：门占主导、猫是角落小主体、四周大片留白——这片空必须被门缝光斑的极轻微变化或空气微尘'养活'，不能变成一张贴图式的死帧，但也不能用任何推拉摇移或剪辑切入去填满它，静止本身就是这一镜的全部工作。
+  - 全组无台词、无旁白：这一拍的情绪完全交给声音（皮鞋声渐远）和沉默来带，不写、不配旁白4在这里提前抢戏——旁白4的位置锚定在S15起，不是S13/S14。
+  - 猫的三处动作（跟到门边、不跟出、留下看门）仍是【建议】、未拍板项，G11不代Grace做这个决定；若Grace采纳，S14的猫必须是已锁定花色（左眼左耳黑罩、背部大黑斑、尾近全黑、右眼周白），不能用灰色虎斑猫顶替——这是会被第8集伏笔复用的角色资产，错的花色现在就埋雷。
+  direction_provenance:
+    task: task_5819e57431af
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: e7db847b4e1e0caff541ffc2dd7c12c9b38c90a05d846510ea2c80ed014c5269
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-10.md
+        sha256: cc2a8b89d60a8240d39ea5760ec22118fe124ddf1b70885349cbfef30b1c638e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-10.stills.json
+        sha256: b69788b0b07bbb94b6a9ba019e8c152002161e518db083f70a74993de61ef66d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-11.md
+        sha256: eb1eb0397f872767fcf3cdfd64ec697ba16abd773a106e3579f11716c73b7f5d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-11.stills.json
+        sha256: 05434d336a363922935d9323a036edb66717629b572c09f0c5f9303d43d215f5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.md
+        sha256: c5dcc67814f100172350c442c60d84766ce7322902546310c98a3c86ecee4785
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.stills.json
+        sha256: e92a40ec8091c746971b54aed478eb7627221366d0b07cbbb8599290dcede8db
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-9.md
+        sha256: b0da7753e5199bb489a5194d348a6ce258f3656814e6f7fc796680402b2060ce
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-9.stills.json
+        sha256: 7c302a184f65e7f590621800f97f735efb9ced10668121ca46a84de4a26a56fc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: c60d2695f8d2f11730d0fcb21d32b595bff7a615994d31d249a89ffd022b181d
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: a97c517cb913e242aee50f73e910ed71a4397de399e03b6523087a28af1bf4cd
+  reason: G11 was 17 s, longer than Seedance on Dreamina allows (15 s); split, the
+    second half starts from the last frame of G11
+  prompt: '固定镜头，35mm镜头，水平视角，中近景偏中全景，画面深焦，门与猫同时清晰可辨。全程无镜头运动——不推、不拉、不摇、不环绕、不切镜：从首帧到落幅，机位与构图保持完全一致，静止本身就是这一镜唯一的工作。
+
+
+    首帧（严格对齐已定稿起幅，不改变其中任何一处）：画面以胡桃棕实木门为主体，门此刻已经完全合拢、门锁扣合，门把手与门上的猫眼清晰可见；门右侧墙角，一只黑白奶牛纹家猫侧身坐着，面朝紧闭的门，背对镜头，尾巴贴地垂落——它的花色是：白色为底色（脸颊、口鼻、胸腹、四爪全白），黑色大块斑分布在左眼与左耳整片（形成一侧完整的黑眼罩）、背部中段一大块、尾巴近乎全黑，右眼周围保留白色，眼睛黄绿色，短毛，写实家猫体型，不卡通化。门左侧是大片近乎空白的暖灰墙面，画面左边缘有一只矮柜，柜上一盏点亮的暖黄台灯和一只插着干花枝的陶瓶，是全场唯一的光源，光线从左侧斜切过墙面和地板，在猫的轮廓与木地板上投下一小片温暖光晕。门与墙角、地板与踢脚线，全部维持首帧原有的布局和光位，不作任何改动。
+
+
+    【开场，约0到2秒】门外走廊方向传来的皮鞋声仍在继续，一步、两步，踩在硬质地面上的声音逐渐变轻、变远，像是有人正沿着走廊往远处走去；与此同时，门缝最下方那道极细、几乎不可见的冷蓝灰色光线随脚步声同步变得更淡、更窄，但不被强调，也不会完全消失。除此之外，画面没有任何变化——墙面、门、猫的姿态与机位都维持首帧原状。
+
+
+    【约2秒到落幅】皮鞋声最终完全淡出，归于安静；门缝下那道冷光也稳定在一道极淡的细线上，不再有新的变化。此后，画面进入真正的静止：猫保持坐姿不动，目光一直钉在紧闭的门上，不叫、不起身、不走动，只有耳尖或尾巴尖偶尔做一个很小的自然抖动；暖灯光里能看到极细的浮尘在空气中缓慢漂浮、旋转，给这片大面积的留白一点呼吸感，不让它读成一张静止的贴图或死帧。墙面、门板、地板和台灯的光位全程保持首帧的样子，没有任何新的光源、氛围光或追光被加入，也没有任何推拉摇移或剪辑切入去填满这片空白。
+
+
+    全程没有任何人类身体出现在画面中；没有台词、没有旁白、没有画外音，也没有任何字幕或文字出现在画面里。真人实景写实质感，看得清门板木纹、墙面哑光质感和灯光洒在地板上的细节，不是插画化或过度干净的CG效果。
+
+
+    不变量：机位、镜头焦段与构图从首帧到落幅不变；门保持关闭、门的样式与位置不变；猫的黑白奶牛纹花色保持首帧既定分布，不更换成其他花色或品种的猫；台灯、矮柜、陶瓶与干花枝的位置和光照范围不变；全程只有这一个暖色光源加上门缝下极细的冷光残留，不额外增加任何氛围光或追光。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-07T13:53:51-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: 39304647f4a5356a65d0c9a7bd2016d723366a9b031d8b023c7be73c1e7dd118
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 723291ac134c168c5ca9237daf5d12f333c55a5424cc1f7ad9865ee2dcec9b97
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: e54983a0f66e157252a5958f1cfb63050e89ab600585ae9494483cbececf3b09
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: 69d8e474452cc1bb194749cb02c46b90e601c37c3a0a708b74283c371c43f307
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 028730f74b34f563047704311fd96f6ba79a6818f9976627e5a91f6ce8a7a347
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: 06ef6e3667ef847d0ca07e4ac938fb87e04b4361e4917619c47371a6760e1942
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: b7ec185f007c8d14c079235719f1c9bd1c187918174a1ce8e6aadc49e5dcb372
+      missing: []
+      digest: df4045ca87b16502ce7bb682ad8f03edb5dab84d28058d752f29ccdabf4a88b7
+      scope:
+        group: G11b
+        shots_sha256: 8cce91be4222a667a5debcac190bf55a124c6130fef8cbb5cc6a36d5d774caf6
+    resolved_prompt_sha256: 017176226d12c10d42dbfe00cdeed52d423b011e3b40975f99c328aa21cb2f7d
+    task: task_c62ad3460771
+- id: G12
+  title: 罗真走向餐桌（scene3 main）
+  shots:
+  - S15
+  - S16
+  anchor: 客厅暖光主导下罗真从原地到餐桌的行走连续性
+  solo: false
+  story_purpose: G12（S15+S16）是情绪谷底到最后一拍之间的过渡段，不负责推进情节、不揭示新信息——"分开"这件事已经由S12的"再见"和S13/S14的离场/关门完成了。这一组只做两件事：(1)
+    S15让罗真的"不动"成为她在这场戏里唯一的外显反应，什么都不新增；(2) S16把她从"原地冻住"带到"餐桌边停下"，为S17手悬停钥匙圈精准交棒——她停下的那个点，必须正是S17要用的那个点。这组镜头的任务是降速，不是造一个新的情绪高潮；它把观众从S12的克制climax和S13/14的沉默离场，缓缓送到钥匙圈这个全片收尾的物件跟前，中途不能抢戏。
+  viewer_feeling: 延续全片已经用到的那个词——"遗恨"（kb/story/emotions.md，恨·义二：regret that has nowhere
+    to go，欧阳修"此恨不关风与月"一类，对着时间和已经做出的选择，不对着人，无仇可报）。观众此刻该感到的是"人走后房间里剩下的那种静"：不是悲伤被演出来，而是没有人可以怪、没有事可以做的那种空。她走向餐桌不该读成"下了决心"或"要去做什么"，而更接近composition.md自己写的那句——"Restraint.
+    No confession, no touching; a look carries it... Fits 罗真与杨也"：她被一个小东西吸引过去，但这一组不能把S17要用的"悬停不碰"的张力提前花掉。情绪要稳在"若有所思"的克制里，留着劲给下一镜。
+  non_negotiables:
+  - S15的'不动'就是全部表演：不新增表情、不加叹气、不加任何释然或崩溃的信号——静止本身就是这场戏要的反应（story.md S3-B1的功能定义），不能被'演'得更多。
+  - S16的行走必须读成'被钥匙圈吸引过去'，不能读成'下定决心'或'准备做什么'——速度克制、不炫技，不能用慢镜头或抒情推轨把这一步垄升成新的情绪高点，抢了S12（climax）和S17（悬停）该有的份量。
+  - 灯光逻辑不变：客厅暖光（单一暖色灯具）主导，窗外只留一点暮色冷光做边缘点缀——不能像stills-check已经两次标出的S09/S15问题那样把窗外画成满城夜景；这是傍晚，不是夜晚。
+  - 调色留在已经锁定的'遗憾'色系家族内（kb/shenmei/palettes.md，遗憾→黄昏未完：#D8B39B·#C9B1AD·#A07B70·#7C6668，对应她的藕粉针织与他已锁定的高领毛衣色号）——这组不引入新颜色，只是延续。
+  - 她在餐桌边停下的具体落点，必须严格对上S09已经定稿、S17/S18还要继续用的那个桌角与视线几何——这组不能重新摆放餐桌或钥匙圈的位置，几何是别的镜头在吃它。
+  - 猫是否在场、做什么，仍是shots.yaml里标注的【建议】未拍板项，G12不代Grace做这个决定；若猫出现，必须是已锁定的奶牛纹样，且不能演出第二条情绪线来和罗真抢注意力。
+  - 这组没有台词；如果旁白4从S15起播，只能是纯画外音，遵循emotions.md'scenery as feeling'的克制原则——画面的慢和房间的静负责带出感觉，旁白不解释它。
+  direction_provenance:
+    task: task_da280d30e82f
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: 18779a902bde7760b48fd3e3c0925cef9b4f00782afe66dacd438bfd52417eee
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.md
+        sha256: c5dcc67814f100172350c442c60d84766ce7322902546310c98a3c86ecee4785
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.stills.json
+        sha256: e92a40ec8091c746971b54aed478eb7627221366d0b07cbbb8599290dcede8db
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: bfbf389d944d23ae6acd97b81aa69a1cb04699b68976d1d73f7fdd596caf41e2
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: bd759e9fdb358bd7a5728838465c5fcf532e48b46cc00b32c931cfb8ed80689a
+  prompt: '图片1为本镜头首帧：罗真站在客厅中段，身体呈四分之三侧向镜头，面朝画面左侧那扇已经关闭的入户门方向，双臂交叉抱在胸前；暖色灯具是画面唯一光源，光落在她与墙面上偏暖黄，窗外只透进一点冷暮色余光，贴着画面边缘，是渐暗的天色，看不到城市夜景或万家灯火。画面从图片1这一帧开始，她的站位、朝向、身体姿态、双臂交叉的姿势与灯光方向，全部严格延续图片1本身，不重新摆放、不重新构图。
+
+
+    图片2为罗真的人物参考，用来确认同一张脸与身形：杏仁眼，外眼角微微下垂，读平静不读冷；自然平直的淡眉；左下颌一颗极小的痣；高丸子头盘在头顶，碎发垂落额角；身穿藕粉色针织家居上衣与燕麦色阔腿裤，精致遮瑕盖住眼下的黑眼圈，唇彩是暖莓色。全程不变脸、不换装、不改变身体比例；画面中不出现图片2之外的任何人物、动物或道具。
+
+
+    真人实景质感，材质摄影级，不做插画化或过度干净的处理。色调全程只在已经锁定的"黄昏未完"色系家族内：暖灯光落在皮肤与墙面上偏#D8B39B，针织上衣与墙面质感在#C9B1AD附近，木质家具与唇色基调落在#A07B70，窗外暮色与阴影角落是#7C6668——不引入这个色系家族之外的新颜色。
+
+
+    【0–5秒】镜头机位完全静止，35–50mm中近景，不做任何推、拉、摇、移、切。罗真保持图片1里的姿态一动不动：双臂维持原来交叉的样子，不松开、不垂下；身体不转、脚不挪、不迈出一步；脸上没有任何新增的表情变化——不皱眉、不叹气、不流泪、不露出释然或崩溃的信号。她的静止本身就是这五秒里全部能看见的反应。画面里没有第二个人，没有猫或其他动物，没有任何其他动静打断这份静，一直稳稳撑到明确的硬切点。
+
+
+    （硬切）
+
+
+    【5–8秒】镜头换为缓慢的侧向跟随，中景，50mm，机位与她的步伐同速平移，不加速、不做抒情式推轨、不用慢镜头特效。她从刚才站定的原地抬脚起步，脚步平稳、不急不重、步幅不大，读起来像是被餐桌角那枚钥匙圈自然吸引过去，不是下定决心要去做什么。镜头跟着她走到餐桌边，中途不切、不换景别；她停下的位置正是已经定稿、与其他镜头共用的那一处桌角——桌子和桌角上那枚钥匙圈（小号金属圈，挂两三把钥匙和一个磨损明显的旧皮革挂件）的具体摆放角度不改变、不重新布置。她停下后头缓缓低下，视线落在钥匙圈上；手不抬、不伸向它，停留在"看"这个动作上；表情是若有所思的克制，不是惊喜，也不是决绝。镜头在她低头的这一瞬间停止跟随，定住，衔接下一个镜头。
+
+
+    全程不变量：她的发型、服装、唇色、左下颌的痣保持不变；桌子与钥匙圈的几何位置不重新摆放；暖光始终主导，窗外的冷光始终只做边缘点缀，不随她靠近窗户方向而增强；全程没有台词，没有口型；画面不出现任何字幕或文字。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-07T14:52:02-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: 39304647f4a5356a65d0c9a7bd2016d723366a9b031d8b023c7be73c1e7dd118
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 723291ac134c168c5ca9237daf5d12f333c55a5424cc1f7ad9865ee2dcec9b97
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: f9409dae276c3ae38b59bef44d5961cca655cf4bfa2038593e7f411aedfc5113
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: c8ac169fb89bb48772aa5166ed2ce3cefec34eed030b932c11b4fbbfd650c0ba
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 028730f74b34f563047704311fd96f6ba79a6818f9976627e5a91f6ce8a7a347
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: c9e4684cc0c3580d54416784b157aa2d0345067226d5e391dadc020d1647f060
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: 94a4b594d857b9fc5e1e1edeb54f231a6dc7497940d2c3b2e989222853b762ac
+      missing: []
+      digest: 08144fbebdd970fd4c776bedb7b9e61f17aacf57e7a1e69074c11f9a53399aa2
+      scope:
+        group: G12
+        shots_sha256: 0a3e0b04cb5ae13425b6dddcedeffa1fed5fba6a69adfe1b09ccaf1a9ad86776
+    resolved_prompt_sha256: af98b5c418a7aefd0f9a5efba42701602aaa109461517e041aee89e68cf11429
+    task: task_591dc008975a
+- id: G13
+  title: 手悬停钥匙圈·未触碰
+  shots:
+  - S17
+  anchor: 手悬停钥匙圈上方未触碰的间隙，情感外化的关键瞬间
+  solo: true
+  reason: 未触碰间隙的精确可读性+钥匙圈几何必须与S09严格一致，批量生成无法保证这个毫米级的留空
+  story_purpose: G13（S17）是全片"情感外化"主线在动作层面的最后一拍，也是本集与第2集钥匙圈伏笔线正式接榫的一帧。它把S2-B5（S09，罗真"看见"钥匙圈，脸虚焦让位给道具）升级为"她靠近却不碰"——这是罗真整场告别戏里唯一一次主动伸手、又在最后一刻收住的动作。idea.md的写作说明定了铁律："对白全是事务、八年感情靠停顿和沉默扛，不靠台词外显"；G13是这条铁律在肢体动作上的终点：这一镜不需要、也绝不允许任何表情来解释情感，悬停的手本身、那道看得见的间隙，就是全剧唯一一次把"没说出口的话"直接做成观众能在屏幕上读到的物理事实。它收在S18（钥匙圈独自定格、画面渐黑、字幕"（第1集完）"）前一拍，是整条钥匙圈线（S2-B5看见→S17靠近不碰→S18定格→第2集揭示搬家当天的回忆）的枢纽：她在这里若真的碰到钥匙圈，第2集的回忆钩子就提前兑现、整部剧靠"留白"撑住的落差就塌了——这正是groups.yaml里写明的理由：这个毫米级的留空，批量生成赌不起，必须solo单独盯。
+  viewer_feeling: 对应`kb/story/emotions.md`"恨，义二：遗恨"（regret that has nowhere to go，欧阳修"人间自是有情痴，此恨不关风与月"）——这不是对杨也的怨，没有可恨的对象，是对时间、对自己选择的一份无处安放的悔，和G01/G04/G06用的是同一个词，全片情感口吻统一。同时这一镜把该文件"一切景语皆情语"（restraint
+    deepens it）的原则推到了极限：连脸都不给，只给一只手和一道留白的间隙，情感全靠观众自己填进那道空隙。观众此刻该被悬住，不是"看她难过"，是被这只手离碰到只差一寸、却终究没有落下这一瞬本身悬住——这比任何表情都更安静，也更揪心；紧接着S18的渐黑和"（第1集完）"字幕要接住这份悬置，把它直接递给下一集的回忆线，不能让它在这里被说破或被安慰。
+  non_negotiables:
+  - 全程不露脸：画面只能出现她的右手与手腕，头部必须在画面上缘之外——一旦露脸，就是用表情替这个动作说话，'动作而非表情外化情感'的设计从根上失败（已KEEP的S17_start_gpt5_fix_c1.png正是靠这一条立住）。
+  - 悬停的间隙必须清晰可读、绝对不触碰：每个指尖与钥匙圈之间都要有看得见的空隙——这是G13唯一的戏剧机制，优先于任何构图或布光选择，之前多轮REDO（中景带脸、两个罗真重复、机位偏移）都是因为这条没守住。
+  - 机位绝对静止，桌面高度，不推不拉、不摇移——这不是靠运镜能加戏的地方，任何镜头运动都会把观众的注意力从'间隙'本身移开，与S09的静止rack focus、S18的定格保持同一套'机位不动、让道具自己说话'的语法。
+  - 钥匙圈几何必须与S09、S18严格是同一具体物件（金属圈+两到三把钥匙+一个使用痕迹明显的深色皮革挂件）——这是接续第2集'搬家当天'回忆线的关键道具，stills-check已记录S17/S18/S09三镜之间挂件形状仍在漂移，此处是三者中最贴合scenes.yaml书面设定的一版，应作为道具定稿参照，不能在这组里再退回更粗糙的版本。
+  - 布光延续'一处暖台灯、其余近黑'：手与钥匙圈是全画面唯一最亮点，金属圈上一道窄亮高光，皮革挂件保持哑光——这道brightness-gap本身就是情绪的视觉对等物，不能加第二光源稀释，不能让房间背景被点亮到能看清陈设。
+  - 她的袖口与裸手（藕粉色针织袖口#C9B1AD、无任何戒指手镯手表）必须对齐第2/3场既定造型，不能漂移成第1场西雅图的大衣造型或任何饰品——这是全场'极简无饰品'人物锁的延续。
+  - 画幅16:9、无文字、无字幕：之前反复出现的9:16竖版和'中景带脸'是仅被接受判REDO的两类错误，不能再犯；钥匙圈挂件具体形状若要与S18统一定稿，是道具主本的选择，需Grace拍板，不属于这组自行决定的范围。
+  direction_provenance:
+    task: task_7752c49099f1
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: 41fa4d10bf1ca441a0b0db5ea67c21c372e3de28b5b06a3b3fe0dbe218548480
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-10.md
+        sha256: cc2a8b89d60a8240d39ea5760ec22118fe124ddf1b70885349cbfef30b1c638e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-10.stills.json
+        sha256: b69788b0b07bbb94b6a9ba019e8c152002161e518db083f70a74993de61ef66d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-11.md
+        sha256: eb1eb0397f872767fcf3cdfd64ec697ba16abd773a106e3579f11716c73b7f5d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-11.stills.json
+        sha256: 05434d336a363922935d9323a036edb66717629b572c09f0c5f9303d43d215f5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-12.md
+        sha256: aea0ae4572aa4beab52b3cb293d5a8de260cbef488d901ed82360b3a21acd027
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-12.stills.json
+        sha256: 8fe181d10656ea674876fbcc92bdae392aa9954438bc36dbb38a33e5c1a3c9a3
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-13.md
+        sha256: 56c6c15f91e626b8bb39c9d568e12abf34f1c88ca89c411b37d41edc573c1efa
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-13.stills.json
+        sha256: daa05922eb6b05021ea44a517eb085045685a3fd3da6b5cd45854d1ffadc5627
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-14.md
+        sha256: 8f0e897d89ead4f32b0fc89e24173d21e7c22be3e891b4e54a448a540819af49
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-14.stills.json
+        sha256: 1a6214b7eaf31bd6530d6ef2be39e5154a526fb7d6ad7ef7c58b301ce5ca06cb
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-15.md
+        sha256: 6ec51ffd221c257f9b5a4c44dc19a66af07d9ff6b9efbf54bbc0860609b232d6
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-15.stills.json
+        sha256: 87f48c492bcc69d375ec36d55c2defea6b0c9fc6c3fd418678c8eb347d43ba28
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-16.md
+        sha256: d8f015533fe2dc77f25561d5d17561e4c6841e0d40b29c5968f5cf3957a2eec3
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-16.stills.json
+        sha256: f917383daf1ab7c159328047a9b56a91b1f6b3d7f0116df88f89a62125bef106
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.md
+        sha256: c5dcc67814f100172350c442c60d84766ce7322902546310c98a3c86ecee4785
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.stills.json
+        sha256: e92a40ec8091c746971b54aed478eb7627221366d0b07cbbb8599290dcede8db
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-9.md
+        sha256: b0da7753e5199bb489a5194d348a6ce258f3656814e6f7fc796680402b2060ce
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-9.stills.json
+        sha256: 7c302a184f65e7f590621800f97f735efb9ced10668121ca46a84de4a26a56fc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S09_start-S14_start.md
+        sha256: 9b31a969bfa0c53c8cc886077cf650ba21ef811a69aaeabe2c9e6cce75c3510e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S09_start.md
+        sha256: e4039c2b2026cc57f9c0124af99fd8b9a35fb3c389cb296faebd72b6a8b38a20
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S10_start.md
+        sha256: c187d134a7bf8edc952e412a03a9fc0a44bb63527f41a811042905d9286bb36c
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S17_start-2.md
+        sha256: 49cb3838f4105651216f37e5d44a58aed7ab949c518666b5eeeda6069ee44db9
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S17_start.md
+        sha256: 3b97cf63487d7bffda91ae692e40d40b33032419d54da7bb84ad925f825adaf5
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: e54983a0f66e157252a5958f1cfb63050e89ab600585ae9494483cbececf3b09
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: eef488d2b0e7e442b1a0a95817b1f959a47d6fa9fd824403cdd9c76dbc5783fe
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: 3680f3a2a4e9877dbde01ec021041a44b0d54e30da824eca5b055f0b4f62eccb
+      scope:
+        group: G13
+        shots_sha256: 659a9ac8b36614bc040fabb8660a238b2b02060611a723521e95a7058c7123e1
+  prompt: '图片1是本镜的首帧，画面构图、机位、光位与道具几何须与图片1逐一对齐，不得另起起幅：大特写insert，85mm，机位位于桌面高度（约0.9米），完全静止；画面里只有罗真的右手与手腕悬停在一枚深色旧皮革钥匙圈挂件正上方——金属split
+    ring，挂两把钥匙，挂件为磨旧深棕皮革、圆角矩形轮廓、可见缝线与一枚金属铆钉，边缘磨损明显；她的头部始终在画面上缘之外，全片不露脸、不露肩以上任何部位；她的袖口是藕粉色针织（#C9B1AD），裸手不戴任何戒指、手镯或手表。唯一光源是画面一侧的暖色台灯，低角度打在手与钥匙圈上：金属圈边缘有一道窄而亮的高光，皮革挂件保持哑光不反光，手与钥匙圈是全画面唯一最亮的区域；桌面以外的房间在几帧内已收束至近黑，始终看不清任何家具陈设，不出现第二处光源或任何冷色、彩色点缀。图片2是罗真的身份参考，仅用于核对这只手与手腕的皮肤光泽、质感与她28岁这一时间线（第2/3场）该有的状态一致，不从图片2引入她的脸、发型或任何其他造型元素。
+
+
+    机位从第一帧到最后一帧完全静止：不推、不拉、不摇、不移，不做任何呼吸式微动。悬停的手是全片唯一的动作：她的手腕与手指保持在图片1定下的同一高度、同一朝向、同一间隙宽度上，不下降、不后撤、不前移；只有极轻微、自然的细微颤动——腕部一丝若有若无的张力起伏，像是在最后一刻刚刚收住、还没有完全放松下来，手指关节偶有极细微的收紧又松开。这份颤动绝不能让任何一根指尖与钥匙圈或钥匙之间的可见空隙缩小、更不能让两者相触：每一帧里，指尖与金属圈、指尖与钥匙之间都必须留着看得清楚的空隙，这道空隙的清晰可读压倒其余一切构图或布光选择。钥匙圈本身与挂件不发生任何形状、角度或位置上的漂移。全程无台词、无旁白、无配乐提示，只留房间本身近乎无声的安静；到最后一帧，手仍停在与首帧几乎相同的悬停姿态与间隙宽度上，为随后的硬切做准备。
+
+
+    画幅16:9，画面中不出现任何文字、字幕或图标。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-07T13:54:11-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: 39304647f4a5356a65d0c9a7bd2016d723366a9b031d8b023c7be73c1e7dd118
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 723291ac134c168c5ca9237daf5d12f333c55a5424cc1f7ad9865ee2dcec9b97
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: e54983a0f66e157252a5958f1cfb63050e89ab600585ae9494483cbececf3b09
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: 69d8e474452cc1bb194749cb02c46b90e601c37c3a0a708b74283c371c43f307
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 028730f74b34f563047704311fd96f6ba79a6818f9976627e5a91f6ce8a7a347
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: 06ef6e3667ef847d0ca07e4ac938fb87e04b4361e4917619c47371a6760e1942
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: b7ec185f007c8d14c079235719f1c9bd1c187918174a1ce8e6aadc49e5dcb372
+      missing: []
+      digest: df4045ca87b16502ce7bb682ad8f03edb5dab84d28058d752f29ccdabf4a88b7
+      scope:
+        group: G13
+        shots_sha256: 659a9ac8b36614bc040fabb8660a238b2b02060611a723521e95a7058c7123e1
+    resolved_prompt_sha256: 4d3767b423d12a1f1a3e0ac22aa92491d0bc869fd4731b84fac3ec83f2fc849f
+    task: task_911583b90a35
+- id: G14
+  title: 钥匙圈定格渐黑（collection hook）
+  shots:
+  - S18
+  anchor: 钥匙圈定格渐黑，衔接第2集的关键道具参照帧
+  solo: true
+  reason: 全集最后一帧也是道具参照的最终定稿帧，直接影响第2集的物料一致性，必须单独核对并锁定
+  story_purpose: G14（S18）是全集的收尾帧，也是全系列第一个"跨集道具主控帧"。它不负责推进情绪的峰值——S12的"再见"和S17的手悬停已经把"未说出口"推到最满——它负责把那份情绪原样封存进一件物件里，再把钩子交给第2集。这一镜里不再有人：罗真的手在S17已经退开、没有碰到它；S18里连手都不在场了，只剩钥匙圈独自留在桌角，光收束成它一个亮点，四周近黑，随后画面渐黑接片尾字幕"（第1集完）"。它的叙事功能是双重的：（1）作为本集结构上的收尾钩子——story.md
+    S3-B3写明"钥匙圈这一物件直接挂住第2集'搬家当天'的回忆线"，这正是系列"每集收在进入下一集的钩子上"这条硬要求的落地点；（2）作为production层面的道具母版定稿帧——它必须和S09（首次出场·rack
+    focus）、S17（手悬停·未触碰）共用同一具体几何，否则第2集复用这件道具时无版本可循。两个功能必须在同一张图里同时成立：故事上它是"空镜独白"的收尾，技术上它是"prop
+    master"的锁定点。
+  viewer_feeling: 用kb/story/emotions.md给出的精确词：遗恨（恨，释义二：regret that has nowhere to
+    go, nobody to blame）。这不是S07到S12里"把分手谈成搬家手续"那种程序性克制，到S18这里，情绪已经没有人可以承担了——罗真不在镜头里，杨也更不在，只剩一个被留下的物件。emotions.md在"遗恨"条目的"Scene
+    needs"写得几乎是为S18量身定做的："nothing to strike at...an object that outlived the moment,
+    a person who cannot go back"——没有敌人可恨，没有事可以挽回，只有一件东西比这段感情活得更久，静静留在渐暗的房间里。观众此刻该感到的不是悲伤的外显（哭声、音乐涌起），而是一种"原来结束就是这样安静"的怅然——呼应G04已经为整场戏定下的同一个词，让S18成为这条情感线从头到尾唯一一次没有人声、没有面孔、只靠光的收束来说完的句子。渐黑本身也是情绪的一部分：光先收窄到钥匙圈，再收到无——这是"克制到极致"的视觉等价物，不能被任何额外的情绪化配乐提示或色彩点缀稀释。
+  non_negotiables:
+  - 钥匙圈几何是唯一且最高优先级的锁定项，必须与S09、S17已核准的版本逐一对上：金属split ring + 两把钥匙 + 一个磨旧深棕皮革挂件（圆角矩形、可见缝线、一枚金属铆钉）——不是S18早期草稿里出现过的圆形金属吊牌，也不是S17
+    gpt3里那种'只有挂件没有钥匙'的漂移版本；这是第2集要复用的唯一道具主控帧，错的几何一旦在这里定稿，会一路错进下一集。
+  - 画面里绝对不能出现任何人——不是'手退出画外'，是从构图设计上就不留手、不留任何人体部分；S17已经完成了'手悬停不碰'的情感外化，S18的任务是证明她真的没有碰，物件被彻底独自留下。
+  - 唯一光源是落在钥匙圈上的一小团暖光，四周收束至近黑负空间；不得加第二光源、不得加任何冷色或彩色点缀打破这个'唯一亮点引向全黑'的逻辑——这道光收束本身就是渐黑转场的起点，不是渐黑之后才开始的事。
+  - 机位完全静止，纯定格，不做任何推拉摇移或呼吸式微动——这是全集唯一一个'纯停格'镜头，任何可见的镜头漂移都会被读成生成瑕疵，而不是刻意的停顿。
+  - 转场必须是dissolve（渐黑），不是硬切——全集其余转场多用硬切制造反转的利落感（S01/S04），但这一镜是情绪的收束而非反转，必须用溶解到黑把安静留满，再接片尾字幕；字幕'（第1集完）'是叠加层，不能画进生成的静帧本身。
+  - 这一帧的最终版本即第2集'搬家当天'回忆线要复用的道具参照——一旦Grace批准，金属色温、皮革质感、挂件形状在第2集里不能再有任何微调或'看起来差不多'的替代。
+  direction_provenance:
+    task: task_399396142db1
+    knowledge_pack:
+      name: prompt_direction
+      sources:
+      - source: pipeline/team/cards/creative_director.md
+        path: pipeline/team/cards/creative_director.md
+        sha256: ce89dd47ff2c6a84464773b9fec759af43fd72c6581c26534fe4f4bd6d0c622f
+      - source: kb/shenmei/palettes.md
+        path: kb/shenmei/palettes.md
+        sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+      - source: kb/craft/README.md
+        path: kb/craft/README.md
+        sha256: 2bd8d17909c7356020b4f1b1a030f3a5a784c7de3f47a273651094643efbf5fa
+      - source: kb/story/emotions.md
+        path: kb/story/emotions.md
+        sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: source/
+        path: pipeline/projects/project/source/idea.md
+        sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+      - source: source/
+        path: pipeline/projects/project/source/script-spec.yaml
+        sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+      - source: source/
+        path: pipeline/projects/project/source/source-brief.md
+        sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+      - source: structure/
+        path: pipeline/projects/project/structure/autofix.json
+        sha256: 18779a902bde7760b48fd3e3c0925cef9b4f00782afe66dacd438bfd52417eee
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.md
+        sha256: de7f27cba1000dc152ad0a5354e137df8935739be34a5a633eeea7a7ca095753
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-2.stills.json
+        sha256: dea6fe883956b8d4c54411ea566771f9390c0e2e9ac922240a3fe166bbcb6836
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.md
+        sha256: 35643dfe651b4f4471993be64985b52860708f30870bc9f04d0b5aeb618ccfd0
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-3.stills.json
+        sha256: 0100107098820c5c6d9ec4e98c03a5e5874ca33807c292e9be8ba03c3151d9a4
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.md
+        sha256: 25806b84173d17c428069e6d3037688bcef0bdf8dfd4832bed0c490fa478fe1d
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-4.stills.json
+        sha256: 10bc12085b40042146558c88dbbc8cc96bf0755eac5fcfb29675c1af7a5847b8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.md
+        sha256: 891b1a70b63ed0a415ca25eab517d3da52db3d6cae44717fb6e123322700ca73
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-5.stills.json
+        sha256: 4d9c93d91342f74970dd56aa64d72e5d75498c75724a5fa480e4ab85eda268c8
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.md
+        sha256: 30f8429025a36ea6487d50057fd631eef065edb617c7efc8b59bf62af9b27887
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-6.stills.json
+        sha256: 1f8bbf903f4a728ebd5f8d2fb3689c05e6399384404c477ce38359601d7d777b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.md
+        sha256: a1ca2227db2c69a43bd6ca832241db9777edd683e60658fc5b2ed19cc58e9589
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-7.stills.json
+        sha256: 26b9352d9d8522303b293ef32391e391ce7cfb43d57cb721bb058a7e5b7ad0bc
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.md
+        sha256: c5dcc67814f100172350c442c60d84766ce7322902546310c98a3c86ecee4785
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07-8.stills.json
+        sha256: e92a40ec8091c746971b54aed478eb7627221366d0b07cbbb8599290dcede8db
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.md
+        sha256: cf84eb764feccd69f79a3fae211efe58387dcbfb0d4af87060a5c804bac1237e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-check-2026-12-07.stills.json
+        sha256: 5b7e72d94004e539b090220e42aae6d4a7d4efafa75686dd85a0c5ad5aa4a27f
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more-2.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S01_start-and-12-more.md
+        sha256: 4c61c0c88595f18e4dbad838f6f563a30aca9089f9325ff389503cf186283cc5
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-10-more.md
+        sha256: 0cb16c57590e2dc1e611f6dd64e6cfb3bce4b6fbeb0fd1d1b55034154139239b
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S03_start-and-11-more.md
+        sha256: d32d6427e63979a1d9ac742261c1b4fed63144a2c6a17573562fc989d67e5f1e
+      - source: structure/
+        path: pipeline/projects/project/structure/stills-job-2026-12-07-S12_start-S13_start-S17_start.md
+        sha256: bbddb71e23750fb0a99f71a3164781b7bac1076eac78f7c982922c10b21f1093
+      - source: structure/
+        path: pipeline/projects/project/structure/story.md
+        sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: bfbf389d944d23ae6acd97b81aa69a1cb04699b68976d1d73f7fdd596caf41e2
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      missing: []
+      digest: bd759e9fdb358bd7a5728838465c5fcf532e48b46cc00b32c931cfb8ed80689a
+  prompt: '## G14 · S18 — 钥匙圈定格渐黑（collection hook）
+
+    model = `seedance_dreamina`（Dreamina CLI，DREAMINA_MODEL 未设时默认 `Seedance 2.0 Pro`，17
+    credits/秒，`rules/models.yaml`）
+
+    时长：4 秒（shots.yaml S18 time [86,90]＝4s，正好落在 2.0 档 4–15s 的下限，不需补帧或裁剪）
+
+    画幅：16:9，1920×1080（project.yaml 权威定义；scenes.yaml scene 3 的相机卡 `insert_hand` 仍标
+    `aspect: ''9:16''`，是已知未更新项，按 G01/G02 先例不采用，仍以 16:9 生成）
+
+    独立生成（solo，按 groups.yaml G14：全集最后一帧+跨集道具主控帧，QC 精度要求使它不能并入任何批量批次）
+
+    预估成本：4s × 17 credits/s = 68 credits ≈ $0.102（usd_per_credit 0.0015），远低于 project.yaml
+    budget_cap_usd 20.0 与默认 400-credit 单次上限
+
+
+    ---
+
+
+    ### 参考图（Omni reference，编号即上传顺序，按职责写死；两张图的职责不同，不互相替代）
+
+
+    - 图片1 = `S09_start_c1_fix_c1.png`（takes.csv keeper=yes；G07 已锁死的钥匙圈几何母版）。**用作钥匙圈本体几何的唯一权威参考，不作首帧**：只取图中那一枚钥匙圈的具体形状——银色开口圆环（split
+    ring）+ 两枚钥匙 + 一枚做旧深棕色皮革挂件（圆角矩形、可见缝线、一枚金属铆钉）；不取这张图的人物、焦段、环境光方向、机位。
+
+
+    - 图片2 = `S18_start_gpt1.png`（takes.csv keeper=yes；当前唯一的 S18 构图草稿）。**用作构图与光收束的参考，不作钥匙圈几何的参考**：只取其留白式负空间比例、唯一暖光落在桌角的大致范围、近黑背景的收束程度；**不要复制**这张图里钥匙圈本体的具体形状——G14
+    的 non-negotiables 明确点名过"S18 早期草稿里出现过的圆形金属吊牌"这一已知偏差，图片2 很可能就是那张早期草稿，所以它的构图可以参考，它的道具形状一律不采信，以图片1
+    + 下方文字几何为准。
+
+
+    ---
+
+
+    ### 道具几何锁定（先于任何构图描述，全镜唯一主体）
+
+
+    画面里只有一件物体：一枚银色开口圆环（split ring）钥匙圈，圈上挂两枚钥匙，再挂一枚磨旧深棕色皮革挂件——挂件为圆角矩形、带一道清晰可见的缝线、一枚金属铆钉。这是
+    S09（首次出场·rack focus）与 S17（手悬停·未触碰）已核准几何的原样延续，也是第2集"搬家当天"回忆线要复用的道具主控帧，**不接受任何变体**：不是圆形金属吊牌，不是浅棕泪滴形挂件，不是"只有挂件没有钥匙"的漂移版本（S17
+    gpt3 的已知错误）。钥匙圈停在客厅餐桌桌角——同一张桌子、同一个角，与 S09/S16/S17 共用的那个 `keyring` 标记点（scenes.yaml
+    scene 3），摆放角度不作任何调整。
+
+
+    ### 画面里没有人
+
+
+    不是"手退出画外"，是从构图设计的起点就不含任何人体部分：不入镜任何手、手臂、衣袖或影子；S17 已经完成"手悬停不碰"的情感外化，这一镜要证明她真的没有碰，物件被彻底独自留下。
+
+
+    ### 镜头（scale→angle→lens→depth of field→direction→speed→framing→light→invariants）
+
+
+    大特写（extreme close-up），平视角度，85mm，浅景深——延续 S17 insert_hand 机位的桌面高度与焦段，同一张桌角、同一条视轴，仿佛手从画面里退出后机位原地未动。方向与速度：无（这是全集唯一一个纯定格镜头）——机位绝对静止，整整4秒不做任何推拉摇移或呼吸式微动，任何可见的镜头漂移都会被读成生成瑕疵而不是刻意的停顿。起幅＝落幅：钥匙圈停在画面略偏中心而非死中的位置（brightness-gap
+    引导，呼应 S09/S17 的构图逻辑），四周已经是近黑的负空间——这个"近黑"状态从第一帧就成立，不是在4秒里逐渐暗下去才到达的终点（渐变节奏留给剪辑层做真正的
+    dip to black，模型内只需稳稳生成这个终态，避免 beat 内微渐变不可靠的已知限制）。
+
+
+    光：唯一光源是落在钥匙圈上的一小团暖色高光（材质决定高光：金属圆环一道窄亮线，皮革挂件表面哑光、缝线和铆钉在暖光边缘可辨），光斑之外迅速收束到近乎全黑的负空间。不得出现第二光源，不得出现任何冷色或彩色点缀——这道光收束本身就是渐黑转场的起点，不是渐黑之后才开始的事。
+
+
+    ### 守门句（全程不变）
+
+
+    4秒单镜，无切；画面中不出现任何人、手、动物或多余道具；不出现第二光源或冷/彩色点缀；机位零移动；钥匙圈几何、摆放位置、桌角材质全程不变；画面中不出现任何文字或字幕——"（第1集完）"是后期叠加层，不画入生成画面；不需要任何台词、旁白、音乐涌起或环境音升起，声音留白，交给剪辑的溶解转场去接片尾字幕。
+
+
+    ### Negative / 避免
+
+
+    圆形金属吊牌；浅棕泪滴形挂件；只有挂件没有钥匙的版本；任何手/人体部分入镜；第二光源；冷色或彩色点缀；镜头推拉摇移或可见漂移；画面文字/字幕；画面内的渐变动画式转场（转场效果本身在剪辑层做，不在生成里做）。
+
+
+    ### 技术页脚
+
+
+    Provider=dreamina；dreamina_model="Seedance 2.0 Pro"；4s × 17 credits/s ≈ 68 credits
+    ≈ $0.102，在预算内；若要更高保真可切 Seedance 2.5（37 credits/s ≈ 148 credits ≈ $0.222），未在 approved
+    决策中指定，留给 Grace 选择。生成结果落地后，剪辑层负责：真正的 dissolve-to-black 延伸、叠加"（第1集完）"字幕。
+
+
+    ### Self-check（L082，一行列出已自行修正的点）
+
+
+    已自行修正：把图片2（S18_start_gpt1.png）从"钥匙圈几何参考"降级为"构图/光参考"，并明确排除其道具形状，因为 non-negotiables
+    点名的"S18 早期草稿圆形金属吊牌"极可能就是这张图本身；把"光收束到近黑"写成生成即成立的终态而非镜内渐变，避免撞上 seedance-prompting.md「What
+    it won''t do」里 beat 内微渐变不可靠的已知限制，真正的渐黑转场交回剪辑层（这与 shots.yaml 本镜 `transition_out:
+    dissolve` 和 `caption` 是叠加层的既有设计一致，不是新增限制）；机位沿用 S17 insert_hand 的桌面高度/85mm 而非另起新机位，保持两镜物理连续性。
+
+
+    ### 本次读过的文件
+
+
+    pipeline/team/cards/seedance_engineer.md · kb/craft/seedance-prompting.md · kb/craft/camera-moves.md
+    · pipeline/rules/models.yaml · pipeline/projects/project/project.yaml · pipeline/projects/project/shots.yaml（S09/S17/S18行）·
+    pipeline/projects/project/groups.yaml（G07/G13/G14条目）· pipeline/projects/project/scenes.yaml（scene
+    3 几何/相机卡片）· pipeline/projects/project/prompts.yaml · pipeline/projects/project/bibles/characters.yaml
+    · pipeline/projects/project/bibles/project-look.yaml · pipeline/projects/project/takes.csv。'
+  prompt_provenance:
+    author: studio:seedance_engineer
+    authored_at: '2026-12-07T08:49:16-05:00'
+    knowledge_pack:
+      name: group_prompt
+      sources:
+      - source: pipeline/team/cards/seedance_engineer.md
+        path: pipeline/team/cards/seedance_engineer.md
+        sha256: 39304647f4a5356a65d0c9a7bd2016d723366a9b031d8b023c7be73c1e7dd118
+      - source: kb/craft/seedance-prompting.md
+        path: kb/craft/seedance-prompting.md
+        sha256: 723291ac134c168c5ca9237daf5d12f333c55a5424cc1f7ad9865ee2dcec9b97
+      - source: kb/craft/camera-moves.md
+        path: kb/craft/camera-moves.md
+        sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+      - source: pipeline/rules/models.yaml
+        path: pipeline/rules/models.yaml
+        sha256: 8ce89502d6cc0e07f8e18ee8d56a453876df898a3276fb8344e5aedf2b84fa3c
+      - source: project.yaml
+        path: pipeline/projects/project/project.yaml
+        sha256: 31be237be9c2013aed3865d784cafc347207e334408038f18627be838a214eee
+      - source: shots.yaml
+        path: pipeline/projects/project/shots.yaml
+        sha256: 77b194c3d28ed41a88a1e8071d509f3677fd3e3db80b4c7d99f35c0e021ab5ba
+      - source: groups.yaml
+        path: pipeline/projects/project/groups.yaml
+        sha256: c60d2695f8d2f11730d0fcb21d32b595bff7a615994d31d249a89ffd022b181d
+      - source: scenes.yaml
+        path: pipeline/projects/project/scenes.yaml
+        sha256: 028730f74b34f563047704311fd96f6ba79a6818f9976627e5a91f6ce8a7a347
+      - source: prompts.yaml
+        path: pipeline/projects/project/prompts.yaml
+        sha256: 32ad662c613b525e851a28269d5cb088864f96421d17cdaf84a334ef2a2fc28a
+      - source: bibles/
+        path: pipeline/projects/project/bibles/characters.yaml
+        sha256: 06ef6e3667ef847d0ca07e4ac938fb87e04b4361e4917619c47371a6760e1942
+      - source: bibles/
+        path: pipeline/projects/project/bibles/project-look.yaml
+        sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+      - source: takes.csv
+        path: pipeline/projects/project/takes.csv
+        sha256: f4934ed5faf0fc950dfc7bdee0114b10ce1dc78cf95d787015aba98fffcf93fa
+      missing: []
+      digest: 36898d8eb7e55bc48adfa4ba758f839b4c2017f3dd6ce3d2415174e3859a1cb0
+    resolved_prompt_sha256: 220a3212d5d5b58b219bcb1dd80bb8ca7cbf1e328f30c16012245105bbe31d69
+    task: task_898d4d46abd6

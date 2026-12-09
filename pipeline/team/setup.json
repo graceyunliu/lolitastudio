@@ -25,7 +25,7 @@
   "warnings": [],
   "version": "2.1.261",
   "path": "/Users/graceliu/.local/bin/claude",
-  "checked": "2026-12-05T23:19:12-05:00",
+  "checked": "2026-12-08T15:52:55-05:00",
   "fix": null,
   "auth_fields": [
     "analyticsDisabled",
@@ -42,7 +42,7 @@
     "apiKeySource": "none",
     "model": "claude-sonnet-5",
     "claude_code_version": "2.1.261",
-    "permissionMode": "default",
+    "permissionMode": "dontAsk",
     "output_style": "default",
     "cwd": "/Users/graceliu/lolitagc/pipeline/team",
     "fields": [
@@ -72,22 +72,13 @@
       "uuid"
     ],
     "tools": [],
-    "mcp_servers": [
-      {
-        "name": "plugin:slack:slack",
-        "status": "needs-auth"
-      },
-      {
-        "name": "plugin:vercel:vercel",
-        "status": "needs-auth"
-      }
-    ],
+    "mcp_servers": [],
     "plugins": [
       {
         "name": "slack",
-        "path": "/Users/graceliu/.claude/plugins/cache/claude-plugins-official/slack/1.4.1",
+        "path": "/Users/graceliu/.claude/plugins/cache/claude-plugins-official/slack/1.9.0",
         "source": "slack@claude-plugins-official",
-        "version": "1.4.1"
+        "version": "1.9.0"
       },
       {
         "name": "vercel",

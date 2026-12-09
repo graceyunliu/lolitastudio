@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>罗真与杨也 · scene sheet · 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a working call sheet. Narrow reading column, sketch first, wide table, prompt block last. */
+:root {
+  --paper: #f4f2f7;
+  --card: #ffffff;
+  --ink: #1d1a26;
+  --muted: #5e5a6d;
+  --line: #d6d2e0;
+  --ivy: #6b3fa0;
+  --men: #a04a2a;
+  --cam: #0b7a86;
+  --warm: #c98a1b;
+  --floor: #e7e3ef;
+  --wall: #c9c3d6;
+  --him: #4a5b73;
+  --water: #9fc3d6;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, "PingFang SC", "Noto Sans CJK SC", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14121b; --card: #1c1927; --ink: #ece9f4; --muted: #a29db4; --line: #38334a;
+    --ivy: #b48cf0; --men: #e08b62; --cam: #4cc3d1; --warm: #e8b04a; --floor: #211e2e; --wall: #2f2a40;
+    --him: #a7b6cc; --water: #2c4656;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14121b; --card: #1c1927; --ink: #ece9f4; --muted: #a29db4; --line: #38334a;
+  --ivy: #b48cf0; --men: #e08b62; --cam: #4cc3d1; --warm: #e8b04a; --floor: #211e2e; --wall: #2f2a40;
+  --him: #a7b6cc; --water: #2c4656;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 36px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+h1 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: 24px; margin: 0 0 4px; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); max-width: 68ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.decide { border-left: 4px solid var(--warm); }
+.decide ol { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.decide li { max-width: 72ch; }
+.sketchwrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .sketchwrap { grid-template-columns: 1fr; } }
+.sketch { padding: 10px; }
+.sketch svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.legend h3 { font-family: var(--font-display); font-size: 17px; margin: 0; }
+.legend ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+/* svg styling through tokens */
+.floor { fill: var(--floor); }
+.wall { fill: var(--wall); }
+.street { fill: var(--warm); opacity: .35; }
+.lbl { font: 600 12px var(--font-body); fill: var(--muted); letter-spacing: .05em; }
+.small { font: 500 12px var(--font-body); fill: var(--muted); }
+.prop { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.lamp { fill: var(--warm); }
+.lampglow { fill: var(--warm); opacity: .16; }
+.scale { stroke: var(--muted); stroke-width: 2; }
+.ink { fill: var(--muted); }
+.axis { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; opacity: .55; }
+.axis2 { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 6; opacity: .35; }
+.fov { fill: var(--cam); opacity: .10; stroke: var(--cam); stroke-width: 1; stroke-opacity: .55; }
+.fov.dashed { stroke-dasharray: 5 4; opacity: .07; }
+.cam { fill: var(--card); stroke: var(--cam); stroke-width: 2.5; }
+.camhi { stroke-dasharray: 4 3; }
+.camt { font: 700 15px var(--font-mono); fill: var(--cam); }
+.ivy { fill: var(--ivy); }
+.man { fill: var(--men); }
+.face { opacity: .95; }
+.ivyf { fill: var(--ivy); }
+.manf { fill: var(--men); }
+.pt { font: 700 15px var(--font-mono); fill: #fff; }
+.ghost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ghostt { font: 600 12px var(--font-mono); fill: var(--muted); }
+.push { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.fov.pov { fill: var(--warm); stroke: var(--warm); opacity: .12; stroke-dasharray: 2 3; }
+.povt { font: 700 12px var(--font-mono); fill: var(--warm); }
+.girl { fill: var(--warm); }
+.girlarrow { stroke: var(--warm); stroke-width: 2; }
+.path { fill: none; stroke: var(--men); stroke-width: 2; stroke-dasharray: 5 4; }
+/* table */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 1000px; font-size: 14.5px; }
+td:nth-child(3), td:nth-child(5), td:nth-child(6) { min-width: 190px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: color-mix(in srgb, var(--card) 85%, var(--line)); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+td.shot { font-family: var(--font-mono); font-weight: 500; font-size: 16px; white-space: nowrap; }
+td.spot { font-family: var(--font-mono); font-weight: 500; color: var(--cam); min-width: 150px; max-width: 170px; }
+td.spot small { font-family: var(--font-body); font-weight: 400; }
+td:nth-child(4) { min-width: 170px; }
+td small { display: block; color: var(--muted); margin-top: 4px; font-size: 13px; }
+td.feel { min-width: 130px; background-image: repeating-linear-gradient(transparent 0 25px, var(--line) 25px 26px); }
+.note { color: var(--muted); font-size: 14.5px; max-width: 80ch; }
+/* prompt */
+.refs { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-mono); font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.promptbox { position: relative; }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.6; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 18px; }
+button { font: 600 14px var(--font-body); color: var(--paper); background: var(--ink); border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; align-self: flex-start; }
+button:hover { background: var(--cam); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; }
+.check { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+#status { font-size: 14px; color: var(--muted); }
+/* ---- additions for Studio's generated sheets (lgc.py scenesheet): per-person colours, highlight on click ---- */
+.her { fill: var(--ivy); } .herf { fill: var(--ivy); }
+.him { fill: var(--him); } .himf { fill: var(--him); }
+.foe { fill: var(--men); } .foef { fill: var(--men); }
+.oth { fill: var(--warm); } .othf { fill: var(--warm); }
+.ghost.g-her { stroke: var(--ivy); } .ghost.g-him { stroke: var(--him); } .ghost.g-foe { stroke: var(--men); } .ghost.g-oth { stroke: var(--warm); }
+.ghostt.t-her { fill: var(--ivy); } .ghostt.t-him { fill: var(--him); } .ghostt.t-foe { fill: var(--men); } .ghostt.t-oth { fill: var(--warm); }
+.path.p-her { stroke: var(--ivy); } .path.p-him { stroke: var(--him); } .path.p-foe { stroke: var(--men); } .path.p-oth { stroke: var(--warm); }
+.pt.pts { font-size: 12px; }
+.water { fill: var(--water); opacity: .6; }
+.small.who { fill: var(--ink); font-weight: 600; }
+.camoff { stroke-dasharray: 2 2; }
+.camg.box { cursor: pointer; }
+.camlead { stroke: var(--cam); stroke-width: 1.2; opacity: .8; }
+.camdot { fill: var(--cam); }
+svg.many .fov { opacity: 1; fill-opacity: .045; }
+svg.many .fov.dashed { fill-opacity: .03; }
+.fov.nostroke { stroke: none; }
+.fovedge { fill: none; stroke: var(--cam); stroke-width: 1; stroke-opacity: .55; }
+.fovedge.dashed { stroke-dasharray: 5 4; }
+svg.many .fovedge { stroke-opacity: .35; }
+svg.focus .camg.cone:not(.hi) .fovedge { stroke-opacity: .08; }
+.camg.cone.hi .fovedge { stroke-opacity: .9; stroke-width: 2; }
+.camg.box:focus-visible rect { outline: none; stroke: var(--warm); }
+svg.focus .camg.cone:not(.hi) .fov { opacity: 1; fill-opacity: .012; stroke-opacity: .10; }
+.camg.cone.hi .fov { opacity: 1; fill-opacity: .28; stroke-width: 2; stroke-opacity: .9; }
+.camg.box.hi .cam { fill: var(--cam); }
+.camg.box.hi .camt { fill: var(--card); }
+tr[data-cam] { cursor: pointer; }
+tr[data-cam].hi td { background-color: color-mix(in srgb, var(--cam) 12%, var(--card)); }
+tr[data-cam]:focus-visible { outline: 3px solid var(--warm); outline-offset: -3px; }
+.legend code, .note code, .decide code { font-family: var(--font-mono); font-size: .9em; }
+.pblock { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.pblock h3 { font-family: var(--font-display); font-size: 18px; margin: 8px 0 0; }
+.pblock h4 { font-family: var(--font-display); font-size: 15px; margin: 4px 0 0; }
+.cstatus, #camstatus { font-size: 14px; color: var(--muted); }
+.err { color: var(--men); font-weight: 600; }
+/* one shot at a time (Nov 26): the sketch shows one L-shot layer; "Show all cameras" shows the L-all layer instead */
+.sketch svg .L-shot { display: none; }
+.sketch svg.mode-shot .L-all { display: none; }
+.sketch svg.mode-shot .L-shot.on { display: inline; }
+.outframe { opacity: .45; }
+.shotcap { fill: var(--cam); font-size: 13px; }
+.stepper { margin: 0 0 12px; }
+.shnow { font: 600 15px var(--font-body); color: var(--ink); min-width: 15ch; }
+button.ghostbtn { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+button.ghostbtn[aria-pressed="true"] { background: var(--cam); color: var(--paper); box-shadow: none; }
+tr[data-shot].cur td { background-color: color-mix(in srgb, var(--cam) 16%, var(--card)); }
+tr[data-shot].cur td.shot { box-shadow: inset 4px 0 0 var(--cam); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="eyebrow">罗真与杨也 · scene sheet · 3 · shots S15 to S18 · 16:9</div><h1>3</h1><p class="lede">4 shots in one place, 3 camera spots, 1 people or groups. Drawn from scenes.yaml and shots.yaml by <code>lgc.py scenesheet</code> on 2026-12-08. Who is in frame and their left-to-right order come from the camera projection in blocking.py, not typed by hand: change the blocking, then run it again.</p></header>
+<section class="card decide" aria-labelledby="decide-h"><h2 id="decide-h">Decisions</h2><ol><li><strong>The line.</strong> Settled. It runs from (0, 0) to (-1, 0.5), and all 3 cameras stay on the south-west side. So from every camera (0, 0) is screen right of (-1, 0.5).</li><li><strong>Sun or key light.</strong> Open. No <code>sun</code> in scenes.yaml for this scene.</li><li><strong>Blocking flags.</strong> Settled. None open.</li><li><strong>Feelings.</strong> Still open. The last column of the shot table is empty on purpose, for you to fill in (Studio's feeling line on each shot).</li><li><strong>Geography.</strong> Only marks, 0 props and the cameras are in the data; no walls or ground are drawn rather than guessed.</li></ol></section>
+<section aria-labelledby="sk-h"><h2 id="sk-h">1. Top-down sketch</h2><div class="stepper row" role="group" aria-label="Step through the shots"><button type="button" id="shprev" aria-label="Previous shot">&#8592; Previous</button><span id="shnow" class="shnow" role="status" aria-live="polite"></span><button type="button" id="shnext" aria-label="Next shot">Next &#8594;</button><button type="button" id="shall" class="ghostbtn" aria-pressed="false">Show all cameras</button><span class="note">Arrow keys step through the shots.</span></div><div class="sketchwrap"><div class="card sketch"><svg viewBox="0 0 760 717" role="img" aria-labelledby="sk-t sk-d" xmlns="http://www.w3.org/2000/svg">
+<title id="sk-t">Top-down sketch of 3</title><desc id="sk-d">Top-down sketch of 3, north up. 3 camera spots lettered in shot order, 1 people.</desc>
+<defs><clipPath id="vclip"><rect x="34.0" y="46.0" width="692.0" height="600.9"/></clipPath>
+<marker id="ah-her" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="herf"/></marker>
+<marker id="ah-him" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="himf"/></marker>
+<marker id="ah-foe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="foef"/></marker>
+<marker id="ah-oth" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="othf"/></marker>
+</defs>
+<rect x="34.0" y="46.0" width="692.0" height="600.9" class="floor"/>
+<g clip-path="url(#vclip)">
+<line x1="726.0" y1="314.6" x2="188.8" y2="46.0" class="axis"/>
+</g>
+<g clip-path="url(#vclip)" class="L-all">
+<g class="camg cone" data-cam="static_frozen"><polygon points="152.4,346.5 610.5,267.6 397.1,-48.7" class="fov nostroke"/><path d="M 610.5 267.6 L 152.4 346.5 L 397.1 -48.7" class="fovedge"/></g>
+<g class="camg cone" data-cam="table_track"><polygon points="516.6,437.5 588.3,22.3 307.2,71.8" class="fov nostroke"/><path d="M 588.3 22.3 L 516.6 437.5 L 307.2 71.8" class="fovedge"/></g>
+<g class="camg cone" data-cam="insert_hand"><polygon points="607.6,528.6 700.4,224.4 569.1,212.9" class="fov nostroke"/><path d="M 700.4 224.4 L 607.6 528.6 L 569.1 212.9" class="fovedge"/></g>
+</g>
+<g clip-path="url(#vclip)" class="L-all">
+<path d="M 437.5 176.4 L 598.4 337.3" class="path p-oth" marker-end="url(#ah-oth)"/>
+</g>
+<g class="L-all">
+<g class="camg box" data-cam="static_frozen" tabindex="0" role="button" aria-label="Camera A, static_frozen"><rect x="139.4" y="333.5" width="26" height="26" rx="6" class="cam"/><text x="152.4" y="352.0" class="camt" text-anchor="middle">A</text></g>
+<g class="camg box" data-cam="table_track" tabindex="0" role="button" aria-label="Camera B, table_track"><rect x="503.6" y="424.5" width="26" height="26" rx="6" class="cam"/><text x="516.6" y="443.0" class="camt" text-anchor="middle">B</text></g>
+<g class="camg box" data-cam="insert_hand" tabindex="0" role="button" aria-label="Camera C, insert_hand"><rect x="594.6" y="515.6" width="26" height="26" rx="6" class="cam"/><text x="607.6" y="534.1" class="camt" text-anchor="middle">C</text></g>
+<polygon points="622.6,356.5 614.1,354.8 617.8,349.3" class="face othf"/>
+<circle cx="607.6" cy="346.5" r="11" class="ghost g-oth"/><text x="607.6" y="350.5" class="ghostt" text-anchor="middle">1</text>
+<polygon points="402.4,150.5 415.5,151.9 409.8,161.4" class="face othf"/>
+<circle cx="425.5" cy="164.4" r="16" class="oth"/><text x="425.5" y="169.4" class="pt" text-anchor="middle">1</text>
+<text x="446.5" y="168.4" class="small who" text-anchor="start">罗真 · S15</text>
+<text x="623.6" y="350.5" class="ghostt t-oth" text-anchor="start">S16 end, S17</text>
+<text x="524.6" y="259.4" class="ghostt t-oth" text-anchor="start">S16</text>
+</g>
+<g class="L-shot" data-shot="S15"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="static_frozen"><polygon points="152.4,346.5 610.5,267.6 397.1,-48.7" class="fov nostroke"/><path d="M 610.5 267.6 L 152.4 346.5 L 397.1 -48.7" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="402.4,150.5 415.5,151.9 409.8,161.4" class="face othf"/><circle cx="425.5" cy="164.4" r="16" class="oth"/><text x="425.5" y="169.4" class="pt" text-anchor="middle">1</text><g class="camg box hi" data-cam="static_frozen"><rect x="139.4" y="333.5" width="26" height="26" rx="6" class="cam"/><text x="152.4" y="352.0" class="camt" text-anchor="middle">A</text></g><text x="446.5" y="168.4" class="small who" text-anchor="start">罗真</text><text x="42.0" y="636.9" class="lbl shotcap">S15 · camera A · static_frozen · MS-WS</text></g>
+<g class="L-shot" data-shot="S16"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="table_track"><polygon points="516.6,437.5 588.3,22.3 307.2,71.8" class="fov nostroke"/><path d="M 588.3 22.3 L 516.6 437.5 L 307.2 71.8" class="fovedge"/></g></g><g clip-path="url(#vclip)"><path d="M 437.5 176.4 L 598.4 337.3" class="path p-oth" marker-end="url(#ah-oth)"/></g><circle cx="607.6" cy="346.5" r="11" class="ghost g-oth"/><text x="607.6" y="350.5" class="ghostt" text-anchor="middle">1</text><polygon points="445.0,183.0 432.6,178.7 440.2,170.8" class="face othf"/><circle cx="425.5" cy="164.4" r="16" class="oth"/><text x="425.5" y="169.4" class="pt" text-anchor="middle">1</text><g class="camg box hi" data-cam="table_track"><rect x="503.6" y="424.5" width="26" height="26" rx="6" class="cam"/><text x="516.6" y="443.0" class="camt" text-anchor="middle">B</text></g><text x="446.5" y="168.4" class="small who" text-anchor="start">罗真</text><text x="623.6" y="350.5" class="small who" text-anchor="start">ends here</text><text x="42.0" y="636.9" class="lbl shotcap">S16 · camera B · table_track · MS</text></g>
+<g class="L-shot" data-shot="S17"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="insert_hand"><polygon points="607.6,528.6 700.4,224.4 569.1,212.9" class="fov nostroke"/><path d="M 700.4 224.4 L 607.6 528.6 L 569.1 212.9" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><polygon points="630.1,361.5 617.1,359.4 623.2,350.2" class="face othf"/><circle cx="607.6" cy="346.5" r="16" class="oth"/><text x="607.6" y="351.5" class="pt" text-anchor="middle">1</text><g class="camg box hi" data-cam="insert_hand"><rect x="594.6" y="515.6" width="26" height="26" rx="6" class="cam"/><text x="607.6" y="534.1" class="camt" text-anchor="middle">C</text></g><text x="628.6" y="350.5" class="small who" text-anchor="start">罗真</text><text x="42.0" y="636.9" class="lbl shotcap">S17 · camera C · insert_hand · 特写/大特写 insert</text></g>
+<g class="L-shot" data-shot="S18"><g clip-path="url(#vclip)"><g class="camg cone hi" data-cam="insert_hand"><polygon points="607.6,528.6 700.4,224.4 569.1,212.9" class="fov nostroke"/><path d="M 700.4 224.4 L 607.6 528.6 L 569.1 212.9" class="fovedge"/></g></g><g clip-path="url(#vclip)"></g><g class="camg box hi" data-cam="insert_hand"><rect x="594.6" y="515.6" width="26" height="26" rx="6" class="cam"/><text x="607.6" y="534.1" class="camt" text-anchor="middle">C</text></g><text x="42.0" y="636.9" class="lbl shotcap">S18 · camera C · insert_hand · 大特写定格</text></g>
+<text x="380.0" y="664.9" class="lbl" text-anchor="middle">SOUTH END, camera side</text>
+<text x="380.0" y="36.0" class="lbl" text-anchor="middle">NORTH</text>
+<text x="238.0" y="59.0" class="small" text-anchor="start">line of action: (0.0, 0.0) to (-1.0, 0.5)</text>
+<text x="225.5" y="84.0" class="lbl" text-anchor="end">cameras stay on this side</text>
+<line x1="38.0" y1="690.9" x2="129.1" y2="690.9" class="scale"/>
+<text x="83.5" y="682.9" class="small" text-anchor="middle">1 m</text>
+<g transform="translate(712.0 678.9)"><line x1="0" y1="14" x2="0" y2="-12" class="scale"/><polygon points="0,-20 -6,-6 6,-6" class="ink"/><text x="0" y="30" class="small" text-anchor="middle">N</text></g>
+</svg></div><div class="card legend"><h3>How to read it</h3><ul><li><span class="sw" style="background:var(--warm)"></span><strong>1 罗真</strong>. First at the <code>living_room_center</code> mark in S15. Moves in S16 (living room center to dining table).</li><li><span class="sw" style="background:transparent;border:1.5px dashed var(--muted)"></span>The solid dot is where each person is first; dashed circles with the same number are their later marks, labelled with the shots. The small triangle shows where they face. Dashed arrows are moves inside a shot.</li><li><span class="sw" style="background:var(--cam)"></span>The dashed line is the line of action, from <code>[0, 0]</code> to <code>[-1, 0.5]</code>. All 3 cameras are on the south-west side. So from every camera (0, 0) is screen right of (-1, 0.5).</li></ul><h3>Camera spots</h3><ul><li><strong>A</strong> <code>static_frozen</code> · 40mm, 1.5 m high, facing north-east. Shot S15.</li><li><strong>B</strong> <code>table_track</code> · 50mm, 1.5 m high, facing north. Shot S16.</li><li><strong>C</strong> <code>insert_hand</code> · 85mm, 0.9 m high, facing north. Shots S17, S18.</li></ul><p class="note">scenes.yaml has marks, props and cameras for this scene but no shapes for the ground, walls or water, so none are drawn. Props are a centre and a radius only, so they are dashed circles. Add a <code>shapes</code> list to the scene to draw them. Cones show the lens width for 16:9; their length stops just past the farthest person that camera sees.</p><p class="note">The sketch shows one shot at a time: its camera and cone, and where each person stands in that shot. Use the arrow keys or click a shot row to step through the shots; "Show all cameras" puts every spot and mark on one view.</p></div></div></section>
+<section aria-labelledby="st-h"><h2 id="st-h">2. Shot table</h2><p class="note">Click a row to show that shot on the sketch. <span id="camstatus" role="status" aria-live="polite"></span></p><div class="tablewrap" tabindex="0" role="region" aria-label="Shot table, scrolls sideways on small screens"><table><thead><tr><th>Shot</th><th>Spot</th><th>In frame, and which side</th><th>Looking at</th><th>Starts with</th><th>Ends with</th><th>Feeling (you)</th></tr></thead><tbody><tr data-cam="static_frozen" data-shot="S15" tabindex="0"><td class="shot">S15</td><td class="spot">A<small>static_frozen · MS-WS, 35-50mm · camera Static，固定不动，完全交给她的&#x27;不动&#x27;作为唯一外显反应。 · 5 s</small></td><td>罗真 at center, mid-ground.<small>Shot list says: 偏置+被阻断的呼吸空间（composition.md counterpoint：留白被阻断=困住/无处可去，正合罗真此刻的&#x27;不动&#x27;）；猫在框内呼应望向玄关方向（画外）</small></td><td>罗真: toward the door direction ref mark; three-quarter, looking toward frame left.<small>Emotion: 罗真 冻结、克制</small></td><td>罗真站在客厅原地，没有动；【建议】猫仍望着关闭的门方向<small>Marks: 罗真 at living_room_center.</small></td><td>罗真站在客厅原地，没有动；【建议】猫仍望着关闭的门方向</td><td class="feel"></td></tr>
+<tr data-cam="table_track" data-shot="S16" tabindex="0"><td class="shot">S16</td><td class="spot">B<small>table_track · MS, 50mm · camera Tracking/truck缓慢跟随，缓慢速度，起幅：她在客厅原地站立，稳稳入框；落幅：她走到餐桌边，低头看向钥匙圈（衔接下一镜CU起幅）。 · 3 s</small></td><td>罗真 on the left third, mid-ground, exits frame right by the end.<small>Shot list says: 视线通路清晰可达餐桌，呼吸空间在她行走方向前方，机位朝向微调使她起幅稳稳入框</small></td><td>罗真: toward the keyring mark; facing camera.<small>Emotion: 罗真 若有所思</small></td><td>罗真走到餐桌边，低头看着钥匙圈<small>Marks: 罗真 at living_room_center.</small></td><td>罗真走到餐桌边，低头看着钥匙圈<small>Ends on: 罗真 at dining_table.</small></td><td class="feel"></td></tr>
+<tr data-cam="insert_hand" data-shot="S17" tabindex="0"><td class="shot">S17</td><td class="spot">C<small>insert_hand · 特写/大特写 insert, 85mm · camera Static，完全固定，无任何推拉——手停在半空本身就是全部重点；机位略后退、略降至桌面高度以让手与钥匙圈都稳稳入框。 · 3 s</small></td><td>罗真 on the left third, close to camera.<small>Shot list says: brightness-gap引导：她悬停的手与钥匙圈是画面唯一亮点，略偏中心而非死中，材质决定高光（金属窄亮线+皮革挂件低哑光）</small></td><td>罗真: toward the keyring mark; three-quarter, looking toward frame right.<small>Emotion: 罗真 未说出口的情感外化</small></td><td>罗真伸出手，停在钥匙圈上方半空，没有碰到它<small>Marks: 罗真 at dining_table.</small></td><td>罗真伸出手，停在钥匙圈上方半空，没有碰到它</td><td class="feel"></td></tr>
+<tr data-cam="insert_hand" data-shot="S18" tabindex="0"><td class="shot">S18</td><td class="spot">C<small>insert_hand · 大特写定格, 85mm · camera Static，定格保持，随后渐黑过渡到片尾字幕——dip to black。 · 4 s</small></td><td>Nobody in frame.<small>Shot list says: 留白式：钥匙圈为唯一清晰主体，四周渐暗至近黑负空间，光仅聚焦在钥匙圈上（brightest patch leads，直接引出黑场）</small></td><td>Nobody in frame.</td><td>钥匙圈定格不动，无人物在镜；随后画面渐黑</td><td>钥匙圈定格不动，无人物在镜；随后画面渐黑</td><td class="feel"></td></tr></tbody></table></div></section>
+<section aria-labelledby="pr-h"><h2 id="pr-h">3. Prompt blocks</h2><p>The layout line for each still comes from the same projection as the table. Paste it into the still prompt with the references shown.</p><div class="pblock"><h3>S15 · spot A · S3-B1</h3><div class="promptbox"><pre id="lay-S15">Layout: 罗真 on the center, mid-ground, three-quarter, looking toward frame left. Camera eye level, 40mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S15">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S15">Medium-wide static shot, 35-50mm. 罗真 stands motionless in the living room, warm lamp light dominant, a touch of cool dusk light from the window behind. The cat sits in frame, still facing the direction of the closed door off-screen. Nothing moves.</pre></div><div class="row"><button type="button" data-copy="mo-S15">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>罗真 is at center, mid-ground, three-quarter, looking toward frame left.</li></ul></div>
+<div class="pblock"><h3>S16 · spot B · S3-B2</h3><div class="promptbox"><pre id="lay-S16">Layout: 罗真 on the left third, mid-ground, facing camera, exiting frame right by the end. Camera eye level, 50mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S16">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S16">Medium shot, 50mm, slow tracking follow as 罗真 walks from her spot to the dining table, ending with her head lowering to look at the keyring on the table corner — same corner established in S09.</pre></div><div class="row"><button type="button" data-copy="mo-S16">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>罗真 is on the left third, mid-ground, facing camera.</li></ul></div>
+<div class="pblock"><h3>S17 · spot C · S3-B2</h3><div class="promptbox"><pre id="lay-S17">Layout: 罗真 on the left third, close to camera, three-quarter, looking toward frame right. Camera low angle, 85mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S17">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S17">Extreme close-up insert, 85mm, completely static, camera at table height. Her hand hovers just above the keyring, a visible gap, not touching. The keyring and her hand carry the single brightest warm highlight in the frame.</pre></div><div class="row"><button type="button" data-copy="mo-S17">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div><h4>Approve the still when</h4><ul class="check"><li>罗真 is on the left third, close to camera, three-quarter, looking toward frame right.</li></ul></div>
+<div class="pblock"><h3>S18 · spot C · S3-B3</h3><div class="promptbox"><pre id="lay-S18">Layout: . Camera low angle, 85mm. Everyone holds these positions.</pre></div><div class="row"><button type="button" data-copy="lay-S18">Copy layout line</button><span class="cstatus" role="status" aria-live="polite"></span></div><div class="promptbox"><pre id="mo-S18">Extreme close-up, 85mm, static freeze on the keyring, the only lit object as the room falls into near-dark around it, then dip to black.</pre></div><div class="row"><button type="button" data-copy="mo-S18">Copy video prompt</button><span class="cstatus" role="status" aria-live="polite"></span></div></div></section>
+<section class="card" aria-labelledby="cc-h"><h2 id="cc-h">Continuity checks</h2><p class="note">From <code>blocking.py</code>, the same check as <code>lgc.py blocking</code>: mark jumps, crossing the line, screen-side flips, people out of frame, first appearances too far away.</p><ul class="check"><li>No flags.</li></ul></section>
+</div>
+<script>
+(function () {
+  var svg = document.querySelector(".sketch svg");
+  var status = document.getElementById("camstatus");
+  var on = "";
+  function pick(cam, letter) {
+    on = (on === cam) ? "" : cam;
+    if (svg) {
+      svg.classList.toggle("focus", !!on);
+      svg.querySelectorAll(".camg").forEach(function (g) { g.classList.toggle("hi", g.getAttribute("data-cam") === on); });
+    }
+    document.querySelectorAll("tr[data-cam]").forEach(function (r) { r.classList.toggle("hi", r.getAttribute("data-cam") === on); });
+    if (status) status.textContent = on ? ("Camera " + letter + " (" + on + ") is lit on the sketch.") : "";
+  }
+  function letterOf(cam) {
+    var t = svg && svg.querySelector('.camg.box[data-cam="' + cam + '"] text');
+    return t ? t.textContent : "";
+  }
+  // one shot at a time: arrow keys, the buttons and the table rows step through the shots; #S03 opens at S03
+  var rows = Array.prototype.slice.call(document.querySelectorAll("tr[data-shot]"));
+  var ids = rows.map(function (r) { return r.getAttribute("data-shot"); });
+  var cur = -1, all = false;
+  var now = document.getElementById("shnow"), allb = document.getElementById("shall");
+  function show(i, fromHash) {
+    if (!ids.length || !svg) return;
+    cur = (i + ids.length) % ids.length; all = false;
+    svg.classList.add("mode-shot");
+    svg.querySelectorAll(".L-shot").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-shot") === ids[cur]); });
+    rows.forEach(function (r, j) { r.classList.toggle("cur", j === cur); });
+    var cam = rows[cur].getAttribute("data-cam");
+    if (now) now.textContent = ids[cur] + " · camera " + letterOf(cam) + " · " + (cur + 1) + " of " + ids.length;
+    if (allb) allb.setAttribute("aria-pressed", "false");
+    if (!fromHash && history.replaceState) history.replaceState(null, "", "#" + ids[cur]);
+  }
+  function showAll() {
+    if (!svg) return;
+    all = !all;
+    if (!all) { show(cur < 0 ? 0 : cur); return; }
+    svg.classList.remove("mode-shot");
+    rows.forEach(function (r) { r.classList.remove("cur"); });
+    if (now) now.textContent = "All " + ids.length + " shots, every camera";
+    if (allb) allb.setAttribute("aria-pressed", "true");
+  }
+  function fromHash() {
+    var h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+    var j = ids.indexOf(h);
+    if (j < 0) j = ids.map(function (x) { return x.toUpperCase(); }).indexOf(h.toUpperCase());
+    show(j < 0 ? (cur < 0 ? 0 : cur) : j, true);
+  }
+  window.addEventListener("hashchange", fromHash);
+  document.addEventListener("keydown", function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); show(all ? cur : cur + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); show(all ? cur : cur - 1); }
+  });
+  var pv = document.getElementById("shprev"), nx = document.getElementById("shnext");
+  if (pv) pv.addEventListener("click", function () { show(cur - 1); });
+  if (nx) nx.addEventListener("click", function () { show(cur + 1); });
+  if (allb) allb.addEventListener("click", showAll);
+  rows.forEach(function (r, j) {
+    var cam = r.getAttribute("data-cam");
+    r.addEventListener("click", function () { if (all) pick(cam, letterOf(cam)); else show(j); });
+    r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (all) pick(cam, letterOf(cam)); else show(j); } });
+  });
+  fromHash();
+  if (svg) svg.querySelectorAll(".camg.box").forEach(function (g) {
+    var cam = g.getAttribute("data-cam");
+    g.addEventListener("click", function () { pick(cam, letterOf(cam)); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(cam, letterOf(cam)); } });
+  });
+  document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+    var st = btn.parentNode.querySelector(".cstatus");
+    btn.addEventListener("click", function () {
+      var text = document.getElementById(btn.getAttribute("data-copy")).innerText;
+      function done(msg) { if (st) { st.textContent = msg; setTimeout(function () { st.textContent = ""; }, 3000); } }
+      try {
+        navigator.clipboard.writeText(text).then(function () { done("Copied."); }, function () { done("Copy was blocked. Select the text and copy it by hand."); });
+      } catch (e) { done("Copy was blocked. Select the text and copy it by hand."); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

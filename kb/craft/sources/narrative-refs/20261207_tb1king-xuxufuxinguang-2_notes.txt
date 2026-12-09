@@ -1,0 +1,24 @@
+Tb1king 《徐徐赴新光-2》 (TikTok, Sep 1; 9 likes), realistic look, vertical
+Screen recording by Grace, Dec 7 2026.
+Length 42.5 s; 41 shots; median 0.4 s; under 1 s: 28; speech 20.6 s; tempo 134; cuts on beat 16/40 (about chance)
+Dialogue speed: fastest, about 7.2 characters/s, delivered flat and quick, which reads as holding feelings back; median gap 0.4 s. After 日子定在明天 there is a 10.1 s wordless stretch (4 to 14 s: suitcase, flowers, getting into the car) with the music low (about -20 dB); the quietest moment is at 11 s. Music dips again under the last beat (41 s).
+Cuts (s): 3.17, 5.4, 6.07, 6.4, 6.73, 7.07, 7.4, 7.7, 7.97, 8.33, 8.73, 9.07, 9.47, 9.8, 10.07, 10.4, 10.73, 11.07, 11.47, 11.73, 12.67, 14.93, 16.3, 19.03, 23.87, 24.93, 26.97, 27.4, 27.67, 30.87, 32.87, 35.0, 35.77, 36.7, 39.33, 40.87, 41.13, 41.47, 41.73, 42.07
+Loudness per second (dB): -13 -12 -8 -12 -17 -20 -21 -21 -21 -20 -18 -17 -22 -21 -12 -16 -13 -10 -12 -14 -10 -11 -11 -14 -16 -11 -12 -19 -10 -13 -13 -17 -19 -12 -9 -15 -12 -10 -12 -14 -18 -20 -17
+
+Lines (ASR, checked against burned-in subtitles; names may be misheard):
+   0.0-  0.8  上车吧 徐徐
+   1.2-  2.8  你爸的碱骨仪式我已经安排好了
+   3.2-  4.0  日子定在明天
+  14.1- 16.3  你的房间我没动
+  16.5- 17.7  我说的是江家别墅
+  18.1- 19.1  你从小长大的地方
+  19.3- 20.5  每周都有人过去打扫
+  21.1- 22.7  你以前养的那盆规备主还活着
+  23.1- 24.1  已经换过两次盘了
+  25.1- 26.7  老宅那边老爷子让你回去一趟
+  27.7- 29.7  碱骨仪式之后你要是实在不想回
+  30.1- 32.9  我帮你
+  32.9- 33.3  不用
+  33.9- 34.7  我自己会处理
+  37.2- 37.8  还有
+  38.2- 39.2  我住酒店

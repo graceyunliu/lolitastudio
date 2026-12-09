@@ -1,0 +1,67 @@
+{
+ "S01_start_c1.png": {
+  "sha1": "74b688294b770ced123541ffb59d8204d9a55155",
+  "shot": "S01",
+  "size": 2506323
+ },
+ "S03_start_c1.png": {
+  "sha1": "bd4fdcd89bd3eea226972c18928b4c8ab21690cb",
+  "shot": "S03",
+  "size": 2404183
+ },
+ "S05_start_c1.png": {
+  "sha1": "2673309a35a9d844f4051a51c0b42f69b98f4eb6",
+  "shot": "S05",
+  "size": 2372305
+ },
+ "S07_start_c1.png": {
+  "sha1": "ca791cc1f06b3f6df9ddfee276a6dfee3613b6f2",
+  "shot": "S07",
+  "size": 2543787
+ },
+ "S08_start_c1.png": {
+  "sha1": "b29e28204a81b6977d6627ef9ab6a9cab9f80e6c",
+  "shot": "S08",
+  "size": 2664819
+ },
+ "S09_start_c1.png": {
+  "sha1": "cd9d41f56f0b4173d5bc1042919040c3e5c8a872",
+  "shot": "S09",
+  "size": 2212531
+ },
+ "S10_start_c1.png": {
+  "sha1": "f864ac01cdcc155970a13796a75841c0b925ea50",
+  "shot": "S10",
+  "size": 2623069
+ },
+ "S11_start_c1.png": {
+  "sha1": "5d3034dabf35cae57d6763469297209859ad0842",
+  "shot": "S11",
+  "size": 2597148
+ },
+ "S12_start_c1.png": {
+  "sha1": "840bd47090950ec872ee547dacfd1e221195d2ed",
+  "shot": "S12",
+  "size": 2667929
+ },
+ "S13_start_c1.png": {
+  "sha1": "6a887f81987143348e65d832809c40a6ba08497d",
+  "shot": "S13",
+  "size": 2606917
+ },
+ "S15_start_c1.png": {
+  "sha1": "2333703e37eeba9187f646283a8fe963ef1dec0c",
+  "shot": "S15",
+  "size": 2416083
+ },
+ "S17_start_c1.png": {
+  "sha1": "24b461fabe923d9f48acf7c6f31f6c4ba6309e40",
+  "shot": "S17",
+  "size": 2558406
+ },
+ "S18_start_c1.png": {
+  "sha1": "e447f378273bf87a4d1175e4af98dc5f2dc00c44",
+  "shot": "S18",
+  "size": 1649929
+ }
+}

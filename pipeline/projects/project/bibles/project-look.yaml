@@ -1,0 +1,69 @@
+project_look:
+  note: 现代现实题材情感短剧（非古装/无朝代场景），guzhuang/formulas.md 的 F1–F23（古装服饰/发型/朝代规则）、vocab.md、eras.md、architecture.md
+    在本集不适用，已确认跳过，不强行套用；masters 与 look 的权威来自 shenmei/templates.md（四视图角色设定、动物系脸型 modern
+    casting sheet、Realism check）与 shenmei/palettes.md（配色）。
+  medium: 16:9 横屏，真人实景写实短剧质感（非国漫CG、非古风绘本），材质摄影级而非插画级
+  structure_device: 用色温的冷暖对立，把片名《再见》的双层含义（重逢/告别）做进场景设计本身，不只靠剪辑字幕：'现在'（第1场）冷静通透，'过去'（第2、3场）暖黄未解
+  timeline_present_scene1:
+    where: 西雅图艺术展厅，日，内
+    palette_name: 雨雾生香（kb/shenmei/palettes.md 后劲 palettes）
+    palette:
+    - '雨雾蓝 #8199A9（墙面阴影、空气感）'
+    - '旧金棕 #9F8A72（罗真大衣暖色主体）'
+    - '霜白 #F7F5F0（展厅墙、天光）'
+    - '石墨灰 #5C636B（人群、杨也的衣着，让他先隐入背景）'
+    light_logic: 柔和漫射天光（天窗/间接照明），冷中性白墙，色温偏冷，低对比——她'过得很好'的平静感要靠光的干净，不是靠表情
+    material_note: 墙面哑光石膏，地面浅色哑光石材或浅橡木，无反光地砖（避免廉价CG感）；一件抽象画或雕塑作为罗真注视的作品，形体简洁、留白多，呼应'平静不是怨'的旁白基调
+  timeline_past_scenes2_3:
+    where: 公寓玄关 + 客厅，傍晚，内，时间连续
+    palette_name: 黄昏未完（kb/shenmei/palettes.md 遗憾 palettes）— 名字本身就是'傍晚未完成的事'，直接对应这场戏的情绪
+    palette:
+    - '#D8B39B（玄关灯暖光、皮肤受光）'
+    - '#C9B1AD（墙面、纸箱纸色）'
+    - '#A07B70（木门、家具、唇色基调）'
+    - '#7C6668（客厅窗外暮色、阴影角落）'
+    light_logic: 单一玄关暖色筒灯/吊灯为唯一实用光源，客厅沙发后的窗子透进一点冷暮色——暖（事务、灯）和冷（窗外、即将天黑）两种光在同一空间里对峙，不靠台词，靠光讲'悄无声息的磨灭'
+    material_note: 墙面暖灰（#C9B1AD），地面暖橡木，门为中等胡桃色实木；两个牛皮纸纸箱，封箱带略有磨损、上箱敞口露出几本财经书书脊（书脊不需可读文字，只需书脊厚度和颜色差异制造'真实翻找过'的质感）
+  kb_files_opened:
+  - shenmei/palettes.md
+  - shenmei/formulas.md 的来源 kb/guzhuang/formulas.md（确认不适用后跳过套用，仅核对格式思路）
+  - shenmei/templates.md（四视图角色设定 + 动物系脸型 casting sheet + Realism check）
+  open_questions:
+  - 猫（奶牛猫）在 S2-B2 / S2-B9 / S2-B10 / S3-B1 的三处动作仍标【建议】未锁定——这直接决定我把客厅沙发、门口地垫的'猫标记位'放在哪，建议
+    Grace 先拍板这三处动作是否采纳，再锁 continuity 阶段的猫的 master 和走位。
+  - 本项目 project.yaml 的 style/universe 均为 null，尚无已选定的项目 look——以上'冷/暖双时间线'配色是我按剧本情绪给出的候选方案（来源
+    kb/shenmei/palettes.md 后劲+遗憾），需 Grace 确认是否作为本项目定稿的 look，一旦批准即写入 masters 的生成提示词。
+provenance:
+  task: task_c649f2bee81b
+  knowledge_pack:
+    name: visual_development
+    sources:
+    - source: pipeline/team/cards/production_designer.md
+      path: pipeline/team/cards/production_designer.md
+      sha256: 5ce06e6d23520922d3a49983f1fc7bae48a0eb7771ff73162297ccb5353d2c38
+    - source: pipeline/team/cards/creative_director.md
+      path: pipeline/team/cards/creative_director.md
+      sha256: da6ac572d396d7f250de11bfe1aeb83d12c1f9c20c20d45433a75c327fdb74de
+    - source: kb/shenmei/palettes.md
+      path: kb/shenmei/palettes.md
+      sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+    - source: kb/guzhuang/formulas.md
+      path: kb/guzhuang/formulas.md
+      sha256: 371ebbe7d72729b111f79cd6f58f3de6546856dbb538e12ff69b06bf820dfd11
+    - source: project.yaml
+      path: pipeline/projects/project/project.yaml
+      sha256: a50dac8b2f5e19eac2429653809d9c36b3e8e6649510a20ee1e340df35298820
+    - source: source/
+      path: pipeline/projects/project/source/idea.md
+      sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+    - source: source/
+      path: pipeline/projects/project/source/script-spec.yaml
+      sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+    - source: source/
+      path: pipeline/projects/project/source/source-brief.md
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: structure/
+      path: pipeline/projects/project/structure/story.md
+      sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+    missing: []
+    digest: 356a38d5499322064d8a9bf3add84face964341502c208739a64480d1e1ab3b1

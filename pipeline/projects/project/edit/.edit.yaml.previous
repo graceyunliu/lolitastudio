@@ -1,0 +1,124 @@
+# Studio's edit file (auto-edit, Nov 30 2026). The Cut tab, compile, lgc.py render and tools/montage.py render from it
+# (bin/edit_engine.py). Hand-editable; keys in bin/edit_engine.py. source says where this cut came from.
+base: montage
+source: {kind: plan, style: null}
+size: [1920, 1080]
+fps: 30
+grade: {contrast: 1.05, saturation: 1.0, grain: 4}
+fade_out_s: 1.0
+end_t: 87.7
+segments:
+- clip: G01_v2_seedance_dreamina.mp4
+  shot: S01
+  pieces:
+  - [0.0, 8.0, 1.0]
+  note: S1-B1
+  moves: []
+- clip: G02_v2_seedance_dreamina.mp4
+  shot: S03
+  pieces:
+  - [0.0, 4.0, 1.0]
+  note: S1-B3
+  land_t: 8.0
+  moves: [cut_on_action]
+- clip: S04_card.mp4
+  shot: S04
+  pieces:
+  - [0.0, 3.0, 1.0]
+  note: S1-B4
+  land_t: 12.0
+  moves: [cut_on_action]
+- clip: G04_v4_seedance_dreamina.mp4
+  shot: S05
+  pieces:
+  - [0.0, 10.1, 1.0]
+  note: S2-B1
+  land_t: 15.0
+  xfade_in: 0.8
+  xfade_type: fade
+  moves: [shape_dissolve]
+- clip: G05_v4_seedance_dreamina.mp4
+  shot: S07
+  pieces:
+  - [0.0, 8.0, 1.0]
+  note: S2-B3
+  land_t: 24.3
+  moves: [cut_on_action]
+- clip: G06_v1_seedance_dreamina.mp4
+  shot: S08
+  pieces:
+  - [0.1, 3.1, 1.0]
+  note: S2-B4
+  land_t: 32.3
+  moves: [cut_on_action]
+- clip: G07_v5_seedance_dreamina.mp4
+  shot: S09
+  pieces:
+  - [0.1, 3.1, 1.0]
+  note: S2-B5
+  land_t: 35.3
+  flash_in: 0.12
+  moves: [white_flash]
+- clip: G08_v3_seedance_dreamina.mp4
+  shot: S10
+  pieces:
+  - [0.0, 6.0, 1.0]
+  note: S2-B6
+  land_t: 38.3
+  moves: [cut_on_action]
+- clip: G09_v3_seedance_dreamina.mp4
+  shot: S11
+  pieces:
+  - [0.0, 4.0, 1.0]
+  note: S2-B7
+  land_t: 44.3
+  moves: [cut_on_action]
+- clip: G10_v2_seedance_dreamina.mp4
+  shot: S12
+  pieces:
+  - [0.0, 9.0, 1.0]
+  note: S2-B8
+  land_t: 48.3
+  moves: [cut_on_action]
+- clip: G11_v1_seedance_dreamina.mp4
+  shot: S13
+  pieces:
+  - [0.0, 9.0, 1.0]
+  note: S2-B9
+  land_t: 57.3
+  moves: [cut_on_action]
+- clip: G11b_v1_seedance_dreamina.mp4
+  shot: S14
+  pieces:
+  - [0.0, 8.0, 1.0]
+  note: S2-B10
+  land_t: 66.3
+  moves: [cut_on_action]
+- clip: G12_v2_seedance_dreamina.mp4
+  shot: S15
+  pieces:
+  - [0.0, 8.0, 1.0]
+  note: S3-B1
+  land_t: 74.3
+  xfade_in: 0.8
+  xfade_type: fade
+  step_print: {at: 4.4, dur: 0.75, fps: 8, smear: 6}
+  moves: [step_print, shape_dissolve]
+- clip: G13_v1_seedance_dreamina.mp4
+  shot: S17
+  pieces:
+  - [0.1, 3.1, 1.0]
+  note: S3-B2
+  land_t: 81.5
+  moves: [cut_on_action]
+- clip: G14_v1_seedance_dreamina.mp4
+  shot: S18
+  pieces:
+  - [0.0, 4.0, 1.0]
+  note: S3-B3
+  land_t: 84.5
+  xfade_in: 0.8
+  xfade_type: fade
+  light_wipe_in: 0.8
+  moves: [light_leak]
+provenance: {edit_plan: edit/plan.md}

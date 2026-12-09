@@ -51,7 +51,9 @@ IMG = (".png", ".jpg", ".jpeg", ".webp")
 
 def code_sig():
     """Newest change to the pipeline code; Studio.app restarts the server when this moves."""
-    fs = [os.path.join(HERE, f) for f in os.listdir(HERE) if f.endswith(".py")] + [os.path.join(lgc.ROOT, "rules", f) for f in os.listdir(os.path.join(lgc.ROOT, "rules"))]
+    # Dec 8: only the program files. rules/*.yaml are read from disk on each call, and another chat editing a rule used to flag
+    # the server stale, so the Dock restarted it in the middle of a running task ("interrupted: Studio restarted while it was working").
+    fs = [os.path.join(HERE, f) for f in os.listdir(HERE) if f.endswith(".py")]
     return max(os.path.getmtime(f) for f in fs)
 
 
@@ -1597,6 +1599,8 @@ def _take_reviews(d):
                 continue
             f = str((x.get("scope") or {}).get("take") or "")
             row = {"task": x.get("id"), "status": x.get("status")}
+            if x.get("status") == "failed" and x.get("detail"):
+                row["reason"] = str(x.get("detail"))[:200]
             ap = (x.get("artifact") or {}).get("path")
             if ap and os.path.isfile(os.path.join(d, ap)):
                 a = yaml.safe_load(open(os.path.join(d, ap), encoding="utf-8")) or {}
@@ -1860,12 +1864,15 @@ def shot_detail(pid, sid):
         import videogen as V
         why = V.shot_master_reasons(d, sid)
         refs, missing = V.shot_masters(d, sid)
-        ms = [{"name": n, "path": pth, "label": note, "why": why.get(n, "")} for pth, note, n in refs] \
-            + [{"name": n, "path": None, "label": "", "why": why.get(n, ""), "missing": w} for n, w in missing]
+        on_refs = {str(x).partition(":")[0].strip() for x in (s.get("refs") or [])}
+        ms = [{"name": n, "path": pth, "label": note, "why": why.get(n, ""), "removable": n in on_refs} for pth, note, n in refs] \
+            + [{"name": n, "path": None, "label": "", "why": why.get(n, ""), "missing": w, "removable": n in on_refs} for n, w in missing]
     except Exception:
         ms = []
     return dict(layout=line, map=mp if os.path.exists(mp) else None, view=vw if os.path.exists(vw) else None, takes=rows, seeds=seeds,
-                has_blocking=bool(s.get("scene") and s.get("camera_setup") and s.get("blocking")), masters=ms)
+                has_blocking=bool(s.get("scene") and s.get("camera_setup") and s.get("blocking")), masters=ms,
+                masters_pool=[{"id": str(m.get("id")), "kind": m.get("kind") or "character"} for m in (lgc.yload(os.path.join(d, "project.yaml")) or {}).get("masters") or []
+                              if isinstance(m, dict) and m.get("approved") is True and str(m.get("id")) not in {x["name"] for x in ms}])
 
 
 # ---------------------------------------------------------------- writes
@@ -2697,7 +2704,7 @@ def _yaml_block(t, key, items):
     return t.replace("\ngates:", "\n" + body + "\ngates:", 1) if "\ngates:" in t else t + "\n" + body
 
 
-REF_KINDS = ("character", "set", "prop", "look")
+REF_KINDS = ("character", "set", "prop", "look", "pair")   # pair: a height and build chart of two people
 IMG_EXT = (".png", ".jpg", ".jpeg", ".webp")
 
 
@@ -2799,6 +2806,11 @@ def edit_ref(pid, b):
             _ref_set_aside(d, m["file"])
         ms = [x for x in ms if x is not m]
         msg = f"{m['id']} removed (file kept in masters/_removed)"
+    elif b.get("kind"):
+        if b["kind"] not in REF_KINDS:
+            return {"ok": False, "msg": "unknown type"}
+        m["kind"] = b["kind"]
+        msg = f"{m['id']} is now type {m['kind']}"
     else:
         m["approved"] = bool(b.get("approved"))
         msg = f"{m['id']} {'approved' if m['approved'] else 'not approved'}"
@@ -3728,6 +3740,44 @@ def set_shot_field(pid, sid, field, value, after="subject_action"):
     return True
 
 
+def shot_refs_set(pid, body):
+    """Attach or detach a reference (an approved master) on one shot: shots.yaml `refs:`, as 'id: what it must match'.
+    body: shot, add (master id), note (optional), remove (master id). Only approved masters can be attached."""
+    d = os.path.join(lgc.PROJ, pid)
+    sid = body.get("shot")
+    row = next((x for x in lgc.load(pid)[2] if x.get("id") == sid), None)
+    if not row:
+        return {"ok": False, "msg": f"no shot {sid}"}
+    refs = [str(x) for x in (row.get("refs") or [])]
+    p = lgc.yload(os.path.join(d, "project.yaml")) or {}
+    ms = {str(m.get("id")): m for m in p.get("masters") or [] if isinstance(m, dict)}
+    if body.get("remove"):
+        gone = str(body["remove"])
+        refs = [x for x in refs if x.partition(":")[0].strip() != gone]
+        msg = f"{gone} taken off {sid}"
+    elif body.get("add"):
+        mid = str(body["add"])
+        m = ms.get(mid)
+        if not m:
+            return {"ok": False, "msg": f"no reference called {mid}"}
+        if m.get("approved") is not True:
+            return {"ok": False, "msg": f"{mid} is not approved yet. Approve it on the References tab first."}
+        if any(x.partition(":")[0].strip() == mid for x in refs):
+            return {"ok": True, "msg": f"{mid} is already on {sid}", **shot_refs_state(pid, sid)}
+        note = " ".join(str(body.get("note") or "").split())
+        refs.append(f"{mid}: {note}" if note else mid)
+        msg = f"{mid} added to {sid}"
+    else:
+        return {"ok": False, "msg": "nothing to change"}
+    if not set_shot_field(pid, sid, "refs", refs or None, after="set"):
+        return {"ok": False, "msg": "Studio could not save this change to the shot"}
+    return {"ok": True, "msg": msg, **shot_refs_state(pid, sid)}
+
+
+def shot_refs_state(pid, sid):
+    return {"shot": sid}
+
+
 def set_look(pid, body):
     """mode project: rewrite prompts.yaml video_suffix (every shot that uses the project look).
        mode shot: this shot gets its own look (video_look). mode none: no look line for this shot. mode default: back to the project look."""
@@ -4332,6 +4382,8 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, review(self.pid, body))
             if u.path == "/api/video_seed":
                 return self._send(200, set_video_seed(self.pid, body.get("seed")))
+            if u.path == "/api/shot_refs":
+                return self._send(200, shot_refs_set(self.pid, body))
             if u.path == "/api/shot_remove":
                 return self._send(200, remove_shot(self.pid, body["shot"]))
             if u.path == "/api/prompt":
@@ -4601,9 +4653,16 @@ def auto_review_takes(once=False):
                 if pid.startswith("_") or not os.path.isfile(os.path.join(d, "source", "script-spec.yaml")):
                     continue
                 now = datetime.datetime.now().astimezone()
-                reviewed = {str((x.get("scope") or {}).get("take")) for x in capability_tasks.list_tasks(pid)
-                            if x.get("capability") == "review_video" and (x.get("status") != "failed"      # a failed review is tried again,
-                                                                          or _waiting_for_limit(x, now))}  # but not while the Claude limit still holds
+                _rt = [x for x in capability_tasks.list_tasks(pid) if x.get("capability") == "review_video"]
+                _fails = {}
+                for x in _rt:
+                    if x.get("status") == "failed" and not _waiting_for_limit(x, now):
+                        k = str((x.get("scope") or {}).get("take"))
+                        _fails[k] = _fails.get(k, 0) + 1
+                # a failed review is tried again, but not while the Claude limit still holds, and at most twice: G07 failed the same
+                # way 8 times in an hour on Dec 8 ("agent skipped required knowledge"), each try spending Claude time
+                reviewed = {str((x.get("scope") or {}).get("take")) for x in _rt if x.get("status") != "failed" or _waiting_for_limit(x, now)} \
+                    | {k for k, n in _fails.items() if n >= 2}
                 queued = {t["what"] for t in TASKS if t.get("pid") == pid and t.get("kind") == "capability" and t.get("state") == "running"}
                 groups = {str(g.get("id")) for g in lgc.load_groups(d)}
                 for f, gid in take_review_candidates(d):

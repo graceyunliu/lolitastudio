@@ -1,0 +1,73 @@
+use_in_video_prompt: false
+characters:
+  罗真:
+    height_cm: 168
+    build: 身形纤细匀称，肩窄于杨也（Grace 2026-12-08）
+    signature_anchor_locked_every_shot: 杏仁眼、外眼角微微下垂（读'平静'不读'冷'）；自然平直的淡眉；左下颌一颗极小的痣——五年跨度和两套妆发都要保住这三处，确保同一张脸被认出来（原则来自
+      kb/guzhuang/formulas.md F14'一人一个签名，每镜保留'，本集改为现代、非古装场景套用同一原则，不套用其古装配饰写法）
+    age_34_scene1:
+      hair: 长发自然放下，松散波浪，无刘海
+      wardrobe: '暖色直版大衣（旧金棕 #9F8A72），内搭简洁高领或圆领针织，颜色收在霜白/石墨灰区间，不与大衣抢色'
+      makeup: 淡妆，眉形自然，唇色裸粉
+      jewelry: 极简，无夸张饰品——'过得很好'靠松弛感，不靠装饰堆叠
+      posture_note: 站姿松弛，重心放松，呼应剧本'神态松弛'
+    age_28_scenes2_3:
+      hair: 高丸子头，盘在头顶（现代家居风，碎发可垂落额角）
+      never: [低位丸子头, 低丸子头, 低髻, low bun, bun at the nape, 披发, long loose hair]   # Grace 2026-12-07: the bun is on top of her head; Studio refuses any prompt for these scenes that says otherwise
+      wardrobe: '家居风上衣（针织或棉质，颜色落在黄昏未完色板的 #C9B1AD/#D8B39B 区间），下身居家长裤，整体比大衣更''松懈但精致'''
+      makeup: '精致遮瑕盖黑眼圈（剧本明确），唇彩在暖灯下偏亮——选用暖莓调（接近 #A07B70 加亮，避免冷色唇在暖光里发灰）'
+      pose_note: 靠墙，双手交叉胸前，右腿微曲脚跟贴墙（剧本原文姿态，设计上保证墙面材质能托出她的轮廓，不被纸箱挡住主光脸侧）
+    realism_check_note: 两个年龄段的骨相（颧骨、下颌线）必须是同一结构；28岁用更紧绷的皮肤光泽和眼下偏青的暗沉表现疲惫，34岁用更松弛的肌理和均匀光泽表现'养回来了'——差异靠皮肤质感和光，不靠改骨相（依据
+      shenmei/templates.md Realism check：skin with light passing into it and uneven
+      shine, bone structure cast for the role）
+  杨也:
+    height_cm: 183
+    build: 比罗真高15cm（约2/3个头），肩更宽、体量更大、胸背更厚（Grace 2026-12-08）；同框站直时他的眼睛约在她发际线/额头，肩线比她高约一掌
+    signature_anchor_locked_every_shot: 浓眉（剧本明确提及）、直鼻、略方的下颌线——五年跨度中骨相不变，脸的'瘦/饱满'靠皮下脂肪和皮肤状态的差异表现，不改变骨架
+    age_34_scene1:
+      wardrobe: '低调收敛的深色大衣或高领针织，颜色落在展厅冷色板（石墨灰 #5C636B / 雾蓝灰）区间，目的是让他在人群和墙色中先''隐''后''显''——镜头找到他之前他不抢眼'
+      face_state: 脸型比五年前更饱满、气色更均匀，眼下无明显青色——读'他也缓过来了，但没走近'
+      note: 剧本未写明他第1场的具体穿着，以上为production design的合理补全，非剧情改写
+    age_28_scenes2_3:
+      wardrobe: 高领毛衣 + 牛仔裤（剧本原文），毛衣颜色落在黄昏未完色板的深调（#7C6668 或炭灰），与罗真的暖色形成'他冷她暖'的轻微对比而非强对立
+      face_state: 脸瘦，几缕碎发垂额前遮浓眉，眼下发青（剧本原文）——皮肤光泽做得更干、更不均匀，体现疲惫状态（Realism check：uneven
+        micro-roughness, faint dryness）
+  奶牛猫:
+    fixed_pattern_for_continuity: 黑白'奶牛纹'家猫：白色为底色（脸颊、口鼻、胸腹、四爪全白如穿'白靴'），黑色大块斑分布在：左眼及左耳整片（形成一侧'黑眼罩'）、背部中段一大块、尾巴近全黑，右眼周围保留白色——这个具体分布一旦定稿，后续所有镇头都必须保持一致，不可每次重新生成随机斑纹
+    eyes: 黄绿色
+    coat: 短毛，家猫体型，不额外设计服装或配饰（猫不是舞台化角色，写实家猫质感）
+    note: 猫的三处表演动作（跟到门口/留下看门/第3场仍守门）由 showrunner/Grace 拍板后再最终锁定其在空间中的'标记点'，见 project_look.open_questions
+provenance:
+  task: task_c649f2bee81b
+  knowledge_pack:
+    name: visual_development
+    sources:
+    - source: pipeline/team/cards/production_designer.md
+      path: pipeline/team/cards/production_designer.md
+      sha256: 5ce06e6d23520922d3a49983f1fc7bae48a0eb7771ff73162297ccb5353d2c38
+    - source: pipeline/team/cards/creative_director.md
+      path: pipeline/team/cards/creative_director.md
+      sha256: da6ac572d396d7f250de11bfe1aeb83d12c1f9c20c20d45433a75c327fdb74de
+    - source: kb/shenmei/palettes.md
+      path: kb/shenmei/palettes.md
+      sha256: 7f2e0f0c88c649cbc256a1e4729bcbbdbdbdc16a03d14c048ea8a39fcf5b92e9
+    - source: kb/guzhuang/formulas.md
+      path: kb/guzhuang/formulas.md
+      sha256: 371ebbe7d72729b111f79cd6f58f3de6546856dbb538e12ff69b06bf820dfd11
+    - source: project.yaml
+      path: pipeline/projects/project/project.yaml
+      sha256: a50dac8b2f5e19eac2429653809d9c36b3e8e6649510a20ee1e340df35298820
+    - source: source/
+      path: pipeline/projects/project/source/idea.md
+      sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+    - source: source/
+      path: pipeline/projects/project/source/script-spec.yaml
+      sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+    - source: source/
+      path: pipeline/projects/project/source/source-brief.md
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: structure/
+      path: pipeline/projects/project/structure/story.md
+      sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+    missing: []
+    digest: 356a38d5499322064d8a9bf3add84face964341502c208739a64480d1e1ab3b1

@@ -26,7 +26,7 @@ The Editor writes `structure/edit-plan.md` before any `edit.yaml` or `montage.ya
 
 1. **Story.** Read the treatment and the beat map. One line: what the film is about and what the viewer should feel at the end. Where the peak is (the song's peak).
 2. **Material.** Watch every keeper frame by frame (a contact sheet every 0.5 s). Per clip: the usable range, the best moment (with its time), the dead parts, joins already inside the clip (occlusion, match), and flags (missing shots, story gaps).
-3. **Feeling per section.** Name the feeling of each section and pick its recipe from section 1.
+3. **Feeling per section.** Name the feeling of each section and pick its recipe from section 1. Take the word from the beat map, where the Showrunner named it from the 情感词库 (`kb/story/emotions.md`), and read that entry before choosing tempo: the six recipes are starting points, and the entry says what this exact feeling is (Grace, Dec 7: pace, cut and line speed are decided late, in the edit, so the feeling must reach the edit). Two questions turn the entry into rhythm: is the feeling aimed at someone or at nothing (a target lets hits land and cuts push toward it; no target wants holds and space), and does it break out or hold back (release or restraint, and where the one release goes). Write the word and your answer to both in the plan's feeling line, so Grace can argue with it.
 4. **Edit style and signature.** Pick the style (straight and painterly with section 2's rules, or a montage) and say why. Pick **one signature move** for this film; check the edit log below and do not reuse the last film's signature. List the techniques per section with the reason for each, and the techniques ruled out.
 5. **Gaps.** What the material cannot do. Send it back to the beat plan or ask for clips; do not paper over it with effects.
 6. **Length and sound.** Target length, the song section, the tempo.
@@ -77,6 +77,32 @@ Write each repair on the segment (`repair:` in montage.yaml: the flaw and what w
 
 For Grace's quiet 古风 films: mostly slow and medium, one release per film, empty shots and silence for sorrow, and the peak earned by a held shot before it.
 
+### Pacing fast action (any film)
+*Grace, Dec 7: "these are universal".* From a 李白 portrait edit, `sources/fight-refs/20261207_suifeng-libai-jianxian-portrait*` (R29); the first also holds in R28.
+- **Burst, then rest.** A burst of fast action runs at most about 4 s, in shots of 0.2 to 0.4 s, and is followed by a hold of at least 1.5 s (a face, a wide with the figure small, a still pose). In R29: three bursts (13 shots in 4.1 s, 12 in 4.1 s, 6 in 2.3 s), each followed by a rest; the motion per second swings from about 26 down to under 3. Fast the whole way reads as noise; the rest is what makes the burst feel fast. Seen again Dec 8: the white-haired heroine (241.5K likes, 45K saves) joins 0.7 to 1.5 s shots with motion-blur whips and white flashes inside each burst and rests on a calm close-up; Grace picked "pace and flashes" as what pulled her in (`sources/narrative-refs/20261208_cory-baifa-danvzhu-power*`). Deck: `whip`, `white_flash`.
+- **One move across many places.** A single action can continue across cuts while the place changes on every shot: the body, the direction of travel and the weapon's line carry over, the world behind does not (R29, 13.4 to 17.5 s: white clouds, a red ruin, an orange sunset, snow peaks, a bamboo forest, one combo). It reads as one unbroken move through the whole world, and it is where the sense of scale comes from. Cost note: for AI generation this is one generation per place. Deck: `cut_on_action`.
+- **Speeding up 轻功 and travel, and when blur helps.** 轻功 should read as a flash, not a jog: 2 to 2.5x on travel and leaps, while faces, hits and the ending stay at real speed so the fast parts feel fast by contrast. Motion blur reads as speed only on a shot long enough for the eye to follow the movement (about 1 s or more after the speed-up); on a half-second shot it reads as a broken frame. When you add blur, average the source frames each output frame skips (a shutter blur), not stacked ghost copies, and leave it off faces. When a clip already cuts too hard between places, cut those pieces out rather than trying to rescue them in the edit. Proven on 初见 (Grace, Dec 8: v2's smear was "too much"; v3 with these rules kept), `testing /chujian/edit/edit-plan-combo-v1.md`.
+
+### Inserts and objects that carry the feeling (options, any film)
+*From the 短剧, 现实题材 and opera references Grace kept (Dec 6 and 7); each seen once or twice, options not defaults.*
+- **Wordless object stretch.** About 10 s with no words right after the line that changes everything, carried by objects: suitcase handle, funeral chrysanthemums, she smells them, gets in the car, music low (《徐徐赴新光-2》 4 to 14 s); bare feet, a small hand in his, the mother's photo, music up (《年下舅舅》 21.8 to 31.9 s). Deck: `cutaway`.
+- **Object cutaways carry the feeling** between few lines: a walk sign red then green, a traffic light turning as he decides, the jacket pin, hands finding each other (《被裁掉的女孩2》 NYC fan edit, 13 lines in 92 s).
+- **Fast daily-life inserts** keep a quiet scene moving: shoes in the grass, lipstick, a phone screen, bare feet on a wooden floor (《被裁掉的女孩2》 ep 25: median shot 1.0 s; the pace comes from the inserts, not the music).
+- **Cross-cut two places tied by one object** (garden shoot and bedroom, linked by a lipstick that goes missing and becomes the hook). Deck: `cross_cut`.
+- **Name cards on first appearance** introduce people without voiceover (《年下舅舅》, 我妈的闺蜜). Deck: `title_card`.
+- **Object chain to the climax** and **white flashes into each stage of the fire** (戏中人 fan cut). Deck: `object_chain`, `white_flash`.
+- **Character details between the big shots.** In a character entrance, cut to small things that belong to her: the nape and an earring as she turns away, a knife spinning in a gloved hand against the sky, tattoos on the forearm (Boss Drama 7.4, 12.7 to 18 s; Grace picked these, Dec 8). Deck: `cutaway`.
+For scenes with talking, the dialogue cutting and sound rules are in `dialogue-scenes.md`, "Cutting and sound". *Sources: `sources/narrative-refs/20261206_*`, `20261207_*`.*
+
+### 仙侠 / 武侠 music videos and story fights: budget and slow motion
+(Dec 7; `sources/fight-refs/20261207_suifeng-wukong-buddha-cinematic*` (R28), `sources/20261207_zetian-jiumen-mv30*`; measured by evaluator agents, each seen once). **Applies to: 仙侠 / 武侠 music videos and story fights only** (Grace, Dec 7: not for other video types such as dialogue 短剧 or 现实题材).
+- **Budget before effects.** A story fight runs about a third fast action, a quarter slow or held, the rest story beats (R28: 35 / 26 / 38%); each fast stretch follows "burst, then rest" above, and the longest quiet follows the biggest collision. (Adds numbers to "never fast the whole way".)
+- **The lowest point gets the slowest shot of the second act, right before the peak; the payoff gets about a quarter of the runtime.** (Confirms "the peak earned by a held shot before it".)
+- **Slow motion goes on the consequence, never on the contact** (rule and numbers: `fight-rhythm.md` phrase rule 4). Enter with a hard cut on the impact's flash or from a fast wide, leave with a hard cut into speed; ramp inside a shot only when the camera itself travels (R28: 62.5, 107.4 s; ramps at 110.4, 116.6 s).
+- **White flash as a door (an option, seen in both).** Where these films use one, it opens a new section and stillness follows it, never more action: about one per 26 s in R28, two inside the payoff of the 30 s edit. Whether a film uses it at all is per video (Grace, Dec 8).
+- **Fit the song by sections, not beats.** Section changes sit on sung line starts (within 0.35 s in the 武则天 edit) or on the song's dips (R28: six dips, each 0.3 to 2.9 s before a section change). Cuts on the beat ran at or below chance in both. Put only the three or four biggest cuts on a beat. Choose the song before the cut.
+- **Repeat a shot design with a bigger result each time.** (Confirms "repetition" above and `fight-rhythm.md` phrase rule 2.)
+
 ## 1b. Faces the model played flat (proven once, Dec 4)
 *From: baojun desert duel v1 to v3. Grace, 05:36: "her expressions look kind of dull... feels slow every time it's zoomed on her". Lesson L084.*
 
@@ -84,7 +110,7 @@ For Grace's quiet 古风 films: mostly slow and medium, one release per film, em
 - Watch each close-up at 8 frames a second and mark the frames where the face changes. Keep those; drop the rest even if the shot gets very short.
 - No slow push (`breathing_push`) on a flat face: it stretches the dead frames and reads as slow. Instead freeze on the changed frame (`time_freeze`, clip sound out) and release with a punch or a hard cut into the next action.
 - End once, on the strongest image. A quiet face after the payoff is a second ending.
-- If the face is still flat, it goes back to production: regenerate the close-up solo with the expression written as physical action (seedance-prompting.md, Faces in fights).
+- If the face is still flat, it goes back to production: regenerate the close-up solo with the expression written as physical action (seedance-prompting.md, "Faces").
 
 ## 2. Joins between clips (proven)
 Straight cut by default. Blend (dissolve, or fade through white when both sides are bright or misty) only where place, time or shot size jumps and no person is the same size in both frames. Never blend a continuation, two shots of one person at similar size, or a look answered by a look. Fade to black only at the end. No wipes, slides, zooms, shakes or flashes on a calm painterly film. An effect between clips can't land on an event inside a clip. Full rule and the jiuweihu2 numbers: lessons.yaml (joins rule, 2026-11-23). Check joins with `lgc.py joins` before cutting.

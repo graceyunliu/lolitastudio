@@ -2,14 +2,142 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-08 Take review no longer fails on the video file
+- capability_tasks.execution_receipt: .mp4 and .mov are not required reads (frame sheets are).
+- Beats take card: failed review shows the reason and what to press; newer takes are tagged "new, waiting for your decision".
+
 ## 2026-12-08 19:55: Dreamina browser downloads enter Studio automatically
 
 - Studio now watches `~/Downloads` as the real browser-generation inbox, matches untouched Dreamina filenames to known prompts/groups, records the take, and sends imported takes through the same independent checker as Studio-generated takes.
+
+## 2026-12-08 19:49: two more modern references (今天别走, 地铁搭子)
+
+- dialogue-scenes rules 37 to 39; cross_cut tested line; 罗真与杨也 revision note updated.
+
+## 2026-12-08 19:32: modern drama references (罗真与杨也 revision)
+
+- dialogue-scenes rules 31 to 36; lessons L086, L087 (dialogue module); crowd geography in composition.md; tested lines on cross_cut and title_card.
+- Project note with the r2 cut's breaks; code ask AGE-440 (set masters per scene, automatic set, eyeline and prop checks).
+
+## 2026-12-08 19:16: editing principle for speeding up 轻功 and motion blur
+
+- editing.md (Pacing fast action): 轻功 at 2 to 2.5x, blur only on shots of 1 s or more, shutter blur not ghosts, none on faces, cut over-abrupt pieces. From the 初见 combined cut.
+
+## 2026-12-08 blocking flags and scene edit cards
+- blocking.py: flags for shot-list side vs blocking, missing camera setup, back-to-camera close-up, facing text vs follow from behind.
+- roomapply.py: Apply cards can edit scenes.yaml cameras and marks and set a shot's camera_setup; house-rules.md lists the args. Reason: placement flags had no UI fix path (AGE-419, AGE-420).
+- blocking.py: a thirds flag now names the exact camera turn that fixes it (reason: seats guessed angles and flipped other shots).
 
 ## 2026-12-08 14:46: independent evidence checks for every take and edit round
 
 - A maker can no longer grade its own output. Take reviews inspect every time-coded frame sheet; edit rounds run a separate checker after the Editor. Both fail closed without successful frame reads and valid timestamps, and Studio shows the reviewer, evidence and verdict before Grace approves.
 - Added deterministic tests for role separation, evidence reads, timestamps and cut gating.
+
+## 2026-12-08 13:40: two tutorial moves planned for the next 露娜 fight
+
+- 外腕花 and 转身弓步刺剑 marked in moves-to-try.md for the next 露娜 fight.
+
+## 2026-12-08 13:20: references filed (street-level city, 功夫 drill, sword tutorial, olive forest shoot)
+
+- Only Grace's picks filed: composition (city from the street, looking up), moves-to-try Weapon section (5 moves), `slow_draw_insert` card (112 cards), `low_angle` tested line, palette 林间橄榄, realism check reference.
+
+## 2026-12-08 13:20: scene sheets build again
+- scenesheet.py: a scene `line:` may be two (x, y) points as well as two mark names (human, LN, line-of-action label). Backup: _backup_2026-12-08-ui/scenesheet.py. Reason: Scenes tab was empty for every project with a point-based line.
+
+## 2026-12-08 13:05: beat takes its shots' refs, review retry cap, no restart on rule edits
+- videogen.shot_master_names: a beat includes `refs:` of its shots.
+- ui.py: take review retried at most twice; code_sig ignores rules/*.yaml; refedit can change a reference's type. Backups: _backup_2026-12-08-ui/.
+
+## 2026-12-08 12:56: fight prompt pack back to the default budget
+
+- Temporary 280 KB `core_budget_bytes` removed from `group_prompt_fight` (now 199,929 bytes).
+
+## 2026-12-08 12:56: fight-prompts.md split
+
+- Loaded file keeps the anatomy, one example, tests and the move dictionary plus an index; 15 other prompts moved word for word to `kb/craft/sources/fight-refs/fight-prompts-library.md` (not loaded). Section numbers kept.
+
+## 2026-12-08 12:56: fights kb merged and trimmed
+
+- action-principles.md, fight-rhythm.md and fight-prompts.md section 17: duplicates merged to one home each, wording tightened, stale status and answered questions removed; rule numbers kept; prompts and study table untouched. group_prompt_fight now 254,075 bytes.
+
+## 2026-12-08 12:55: per-shot reference picker, pair reference type, launcher dialog
+- ui.py/ui.html: `/api/shot_refs`, "Also send with this shot" and "Take off this shot" in the shot drawer; `masters_pool` in shot detail.
+- New reference kind `pair` (masterroles.py, videogen.py, images.py, ui).
+- Studio.app launcher: dialogs time out after 15 s. Backups: _backup_2026-12-08-ui/.
+
+## 2026-12-08 12:51: temporary size budget for the fight prompt pack
+
+- `group_prompt_fight` core_budget_bytes 286720 (280 KB), with Grace's yes, until AGE-409. It was 262,894 of 262,144 and failed repository policy.
+
+## 2026-12-08 12:50: references filed (power promo, 无相, chibi sword girl)
+
+- Only Grace's picks filed: portrait hand habit and one-move level (structure.md), burst-then-rest confirmation (editing.md), eyes ignite on the line (composition.md), to-try rows 19 and 20 for a chibi side series.
+- group_prompt_fight is over its size budget after the 12:22 change in another chat (262,894 of 262,144); nothing from this batch was added to that pack. See AGE-409.
+
+## 2026-12-08 12:47: eye test result
+
+- Faces principle and `see_react_eyes` record the 初见 eye test: light words leak as light; muscle wording picked by Grace.
+
+## 2026-12-08 12:22: see_react_eyes scope
+
+- `seedance-prompting.md` Faces: new principle, describe the muscles, not the image of the feeling, then read the look between the two people. `techniques.yaml` see_react_eyes scope points to it; 初见 T1 result added.
+- Backup: `_to_delete/see-react-scope-2026-12-08/`.
+
+## 2026-12-08 12:10: Studio hang fix (state cache, launcher)
+
+- `/api/state` took 24 s with 860 task files because the 600-entry parse cache thrashed; cache is 6000, YAML C loader when present, `capability_tasks._load` cached by mtime. state 24 s to 1.2 s warm.
+- `Studio.app` launcher: 5 s health check and kills the port holder, so a busy server is restarted instead of crashing a second one. Dialog hang still open. Details: `docs/usability/redo-video-2026-12-08.md`. Backup: `_backup_2026-12-08-statecache/`.
+
+## 2026-12-08 11:50: taste profile and taste eval round 1
+
+- `kb/shenmei/taste-profile.md` (confirmed by Grace) loaded in nine packs; seat cards rank proposals by it, never as defaults.
+- Taste eval round 1: profile options won 1 of 3 blind picks (meeting and awakening went to the warm, classic-genre options). Grace: depends on story; profile unchanged. Round 2 to use seat-generated options on a real film.
+- Lifecycle record for the profile not added (pilot is fixed); a Studio decision.
+
+## 2026-12-08 06:05: C03 moves marked tested
+
+- moves-to-try.md: seven moves marked tested from chenglou C03; new rows 醉剑 and 扬灰成墙.
+- Backup: `_to_delete/moves-tested-chenglou-c03-2026-12-08/`.
+
+## 2026-12-08 04:55: chenglou C03 first cut
+
+- Edit plan `structure/edit-plan-c03.md`, edit file `edit/c03.yaml`, render `chenglou-c03-v1.mp4` (25.4 s, 720x1280, -14 LUFS).
+- Project sound pass `edit/c03_sound.py`: the signature silence, clip sound under the step print, loudness.
+- Engine gap, not fixed here: a montage segment without `keep_sound` still plays its source sound when any other segment keeps it; a step-printed segment goes silent.
+
+## 2026-12-08 04:45: references filed (first sight, power awakening)
+
+- Three clips studied; only Grace's picks filed. `structure.md`: First sight in one gesture. `composition.md`: status gap, contrast in one frame, power on the face, lens stare on purpose.
+- `techniques.yaml`: `mark_ignites`, `hands_reveal_face`, `pass_behind`, `see_react_eyes` (111 cards); to-try rows 15 to 18.
+- L079 exception: a look into the lens chosen on purpose for a villain or power awakening.
+- `to-try.md` removed from the group_prompt pack: group_prompt_fight was over its size budget (266,025 of 262,144); now 261,177.
+- Backup: `_to_delete/refs-firstsight-awakening-2026-12-08/`.
+
+## 2026-12-08 04:20: references filed (character entrance, 仙侠 wonders)
+
+- Boss Drama (AI 短剧 ad) and a live-action 仙侠 effects compilation studied; only Grace's picks filed.
+- `structure.md` character portrait: second sighting, second-character entrance option. `composition.md`: height says the relationship; showing power by angle and light; wonders as tiny figure vs huge. `editing.md`: character-detail inserts.
+- `techniques.yaml`: new `drop_in_entrance`, `wonder_stretch` (107 cards); to-try rows 13 and 14.
+- Backup: `_to_delete/refs-entrance-showcase-2026-12-08/`.
+
+## 2026-12-08 03:10: untested lists wired into the knowledge packs
+
+- `to-try.md` (camera, edit, look) now loads at source_development, story_review, shot_planning, storyboard_planning, prompt_direction, group_prompt, eigen_prompt, fight_planning and edit_planning.
+- `moves-to-try.md` loads for fight projects at source_development, story_review, shot_planning, storyboard_planning, fight_planning and group_prompt_fight.
+- `to-try.md`: the "one new technique per video" rule is replaced; seats propose fitting rows unasked, marked untested with what to watch. Editor and Creative director cards point at it.
+- Why: the seat cards pointed at the lists but no pack loaded them (Grace, Dec 8). Backup: `_to_delete/to-try-wiring-2026-12-08/`.
+
+## 2026-12-08 02:50 (kb, creative chat)
+
+White flash removed from the style leans (no prefer, no avoid); card and editing.md line say it is per video. No code changed. Backup: _to_delete/white-flash-2026-12-08/.
+
+## 2026-12-08 02:40 (moves tested from 九尾狐 part 5)
+
+Nine moves from 九尾狐 part 5 take 1 are now tested: their wording and what came out went into fight-prompts.md section 17, and moves-to-try.md marks them; 狐影 did not render. Reason: Grace, Dec 8, the moves in the take all look ok (AGE-417 loop). Backup: _to_delete/moves-tested-jiuweihu5-2026-12-08/.
+
+## 2026-12-08 02:40 (kb, creative chat)
+
+kb cleanup of the Dec 6 to 7 additions (editing section 1 subsections, composition game-art merge, one Faces section, to-try pointers, cross-references). No meaning changed, no code changed. Backup: _to_delete/kb-cleanup-2026-12-08/.
 
 ## 2026-12-08 02:23 (retrieval confidence)
 

@@ -90,3 +90,11 @@ records:
     owners: [showrunner]
     evidence: {projects: [], approved_uses: 0, rejected_uses: 0}
     reviewed_at: 2026-12-06
+  - id: vocab:emotions
+    target: kb/story/emotions.md
+    item: emotions
+    status: candidate
+    enforced_by: {kind: judgment}
+    owners: [showrunner, copywriter, creative_director]
+    evidence: {projects: [], approved_uses: 0, rejected_uses: 0}
+    reviewed_at: 2026-12-07

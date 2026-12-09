@@ -1,0 +1,1332 @@
+{
+ "status": "approved",
+ "made": "2026-12-07T21:12",
+ "approved": "2026-12-07 21:14",
+ "changes": [
+  {
+   "text": "This is a quiet two-person dialogue drama, so keep the cut invisible: plain cuts on action or on the line, and a short plain dissolve only where the place changes. No white flash, no step print, no light leak, no shape dissolve, no punch zoom. Keep every spoken line whole and never cut inside a pause. Keep the S04 title card as it is.",
+   "date": "2026-12-07 20:28"
+  }
+ ],
+ "project": "project",
+ "title": "罗真与杨也",
+ "story": "S1-B1 → S3-B3",
+ "direction": "",
+ "style": null,
+ "style_words": "",
+ "mode": "seconds",
+ "mode_line": "No beat grid: shots follow their planned length.",
+ "direction_echo": "No direction set: the style's defaults apply.",
+ "review": [],
+ "offers": [
+  {
+   "shot": "S08",
+   "spare": 1.0,
+   "text": "S08 has 1.0 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S09",
+   "spare": 1.0,
+   "text": "S09 has 1.0 s more clean picture than planned. Use Change to ask for the extra time."
+  },
+  {
+   "shot": "S17",
+   "spare": 1.0,
+   "text": "S17 has 1.0 s more clean picture than planned. Use Change to ask for the extra time."
+  }
+ ],
+ "song": null,
+ "song_length": null,
+ "placeholder": false,
+ "hook": false,
+ "opening": "Opens on the story: S01, S1-B1 (no hook; your direction does not ask for one)",
+ "peak": {
+  "shot": "S09",
+  "words": "S2-B5",
+  "start": 35.3,
+  "end": 38.3,
+  "loudest": null
+ },
+ "sections": [
+  {
+   "scene": 1,
+   "name": "S1-B1",
+   "feeling": "",
+   "start": 0.0,
+   "end": 15.0,
+   "shots": [
+    {
+     "shot": "S01",
+     "label": "S01",
+     "clip": "G01_v2_seedance_dreamina.mp4",
+     "words": "S1-B1",
+     "feeling": "",
+     "bucket": "steady",
+     "start": 0.0,
+     "land": 0.0,
+     "end": 8.0,
+     "land_beat": null,
+     "beats": null,
+     "length": 8.0,
+     "pieces": [
+      [
+       0.0,
+       8.0,
+       1.0
+      ]
+     ],
+     "transition_in": null,
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S03",
+     "label": "S03",
+     "clip": "G02_v2_seedance_dreamina.mp4",
+     "words": "S1-B3",
+     "feeling": "杨也: 犹豫、不敢走近; 罗真: 不自知、平静",
+     "bucket": "steady",
+     "start": 8.0,
+     "land": 8.0,
+     "end": 12.0,
+     "land_beat": null,
+     "beats": null,
+     "length": 4.0,
+     "pieces": [
+      [
+       0.0,
+       4.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S04",
+     "label": "S04",
+     "clip": "S04_card.mp4",
+     "words": "S1-B4",
+     "feeling": "",
+     "bucket": "steady",
+     "start": 12.0,
+     "land": 12.0,
+     "end": 15.0,
+     "land_beat": null,
+     "beats": null,
+     "length": 3.0,
+     "pieces": [
+      [
+       0.0,
+       3.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    }
+   ],
+   "peak": false
+  },
+  {
+   "scene": 2,
+   "name": "S2-B1",
+   "feeling": "罗真: 克制、疲惫但妆面精致",
+   "start": 14.2,
+   "end": 35.3,
+   "shots": [
+    {
+     "shot": "S05",
+     "label": "S05",
+     "clip": "G04_v4_seedance_dreamina.mp4",
+     "words": "S2-B1",
+     "feeling": "罗真: 克制、疲惫但妆面精致",
+     "bucket": "steady",
+     "start": 14.2,
+     "land": 15.0,
+     "end": 24.3,
+     "land_beat": null,
+     "beats": null,
+     "length": 9.3,
+     "pieces": [
+      [
+       0.0,
+       10.1,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "shape_dissolve",
+      "zh": "形变叠化",
+      "en": "Shape dissolve (beat-locked)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "a change of place: the shapes dissolve into each other over 2 beats, starting on a beat",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S07",
+     "label": "S07",
+     "clip": "G05_v4_seedance_dreamina.mp4",
+     "words": "S2-B3",
+     "feeling": "杨也: 事务性、平淡; 罗真: 倾听、不动",
+     "bucket": "steady",
+     "start": 24.3,
+     "land": 24.3,
+     "end": 32.3,
+     "land_beat": null,
+     "beats": null,
+     "length": 8.0,
+     "pieces": [
+      [
+       0.0,
+       8.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S08",
+     "label": "S08",
+     "clip": "G06_v1_seedance_dreamina.mp4",
+     "words": "S2-B4",
+     "feeling": "罗真: 压抑、克制",
+     "bucket": "steady",
+     "start": 32.3,
+     "land": 32.3,
+     "end": 35.3,
+     "land_beat": null,
+     "beats": null,
+     "length": 3.0,
+     "pieces": [
+      [
+       0.1,
+       3.1,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    }
+   ],
+   "peak": false
+  },
+  {
+   "scene": 2,
+   "name": "S2-B5",
+   "feeling": "罗真: 若有所动",
+   "start": 35.3,
+   "end": 38.3,
+   "shots": [
+    {
+     "shot": "S09",
+     "label": "S09",
+     "clip": "G07_v5_seedance_dreamina.mp4",
+     "words": "S2-B5",
+     "feeling": "罗真: 若有所动",
+     "bucket": "steady",
+     "start": 35.3,
+     "land": 35.3,
+     "end": 38.3,
+     "land_beat": null,
+     "beats": null,
+     "length": 3.0,
+     "pieces": [
+      [
+       0.1,
+       3.1,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "white_flash",
+      "zh": "闪白",
+      "en": "White flash",
+      "label": "unsure",
+      "by": "rule",
+      "why": "enters the peak section: the one white flash, on the landing beat",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": true
+    }
+   ],
+   "peak": true
+  },
+  {
+   "scene": 2,
+   "name": "S2-B6",
+   "feeling": "杨也: 欲言又止",
+   "start": 38.3,
+   "end": 74.3,
+   "shots": [
+    {
+     "shot": "S10",
+     "label": "S10",
+     "clip": "G08_v3_seedance_dreamina.mp4",
+     "words": "S2-B6",
+     "feeling": "杨也: 欲言又止",
+     "bucket": "steady",
+     "start": 38.3,
+     "land": 38.3,
+     "end": 44.3,
+     "land_beat": null,
+     "beats": null,
+     "length": 6.0,
+     "pieces": [
+      [
+       0.0,
+       6.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S11",
+     "label": "S11",
+     "clip": "G09_v3_seedance_dreamina.mp4",
+     "words": "S2-B7",
+     "feeling": "罗真: 冷静、克制",
+     "bucket": "steady",
+     "start": 44.3,
+     "land": 44.3,
+     "end": 48.3,
+     "land_beat": null,
+     "beats": null,
+     "length": 4.0,
+     "pieces": [
+      [
+       0.0,
+       4.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S12",
+     "label": "S12",
+     "clip": "G10_v2_seedance_dreamina.mp4",
+     "words": "S2-B8",
+     "feeling": "杨也: 退让、克制; 罗真: 对称的克制",
+     "bucket": "steady",
+     "start": 48.3,
+     "land": 48.3,
+     "end": 57.3,
+     "land_beat": null,
+     "beats": null,
+     "length": 9.0,
+     "pieces": [
+      [
+       0.0,
+       9.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S13",
+     "label": "S13",
+     "clip": "G11_v1_seedance_dreamina.mp4",
+     "words": "S2-B9",
+     "feeling": "杨也: 决绝、不回头",
+     "bucket": "steady",
+     "start": 57.3,
+     "land": 57.3,
+     "end": 66.3,
+     "land_beat": null,
+     "beats": null,
+     "length": 9.0,
+     "pieces": [
+      [
+       0.0,
+       9.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S14",
+     "label": "S14",
+     "clip": "G11b_v1_seedance_dreamina.mp4",
+     "words": "S2-B10",
+     "feeling": "",
+     "bucket": "steady",
+     "start": 66.3,
+     "land": 66.3,
+     "end": 74.3,
+     "land_beat": null,
+     "beats": null,
+     "length": 8.0,
+     "pieces": [
+      [
+       0.0,
+       8.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    }
+   ],
+   "peak": false
+  },
+  {
+   "scene": 3,
+   "name": "S3-B1",
+   "feeling": "罗真: 冻结、克制",
+   "start": 73.5,
+   "end": 87.7,
+   "shots": [
+    {
+     "shot": "S15",
+     "label": "S15",
+     "clip": "G12_v2_seedance_dreamina.mp4",
+     "words": "S3-B1",
+     "feeling": "罗真: 冻结、克制",
+     "bucket": "steady",
+     "start": 73.5,
+     "land": 74.3,
+     "end": 81.5,
+     "land_beat": null,
+     "beats": null,
+     "length": 7.2,
+     "pieces": [
+      [
+       0.0,
+       8.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "shape_dissolve",
+      "zh": "形变叠化",
+      "en": "Shape dissolve (beat-locked)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "a change of place: the shapes dissolve into each other over 2 beats, starting on a beat",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [
+      {
+       "card": "step_print",
+       "zh": "抽帧",
+       "en": "Step print (Wong Kar-wai)",
+       "label": "unsure",
+       "by": "signature",
+       "why": "the film's signature, once: the marked moment on her power",
+       "tried": false
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S17",
+     "label": "S17",
+     "clip": "G13_v1_seedance_dreamina.mp4",
+     "words": "S3-B2",
+     "feeling": "罗真: 未说出口的情感外化",
+     "bucket": "steady",
+     "start": 81.5,
+     "land": 81.5,
+     "end": 84.5,
+     "land_beat": null,
+     "beats": null,
+     "length": 3.0,
+     "pieces": [
+      [
+       0.1,
+       3.1,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": false
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S18",
+     "label": "S18",
+     "clip": "G14_v1_seedance_dreamina.mp4",
+     "words": "S3-B3",
+     "feeling": "",
+     "bucket": "steady",
+     "start": 83.7,
+     "land": 84.5,
+     "end": 87.7,
+     "land_beat": null,
+     "beats": null,
+     "length": 3.2,
+     "pieces": [
+      [
+       0.0,
+       4.0,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "light_leak",
+      "zh": "漏光转场",
+      "en": "Light leak dissolve",
+      "label": "unsure",
+      "by": "exploration",
+      "why": "the arrival: light carries the ride into the last place, over 2 beats",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    }
+   ],
+   "peak": false
+  }
+ ],
+ "signature": {
+  "card": "step_print",
+  "zh": "抽帧",
+  "en": "Step print (Wong Kar-wai)",
+  "shot": "S15",
+  "words": "S3-B1",
+  "why": "one marked moment per film"
+ },
+ "exploration": {
+  "card": "light_leak",
+  "zh": "漏光转场",
+  "en": "Light leak dissolve",
+  "shot": "S18",
+  "why": "never tried in ; it fits the arrival"
+ },
+ "repairs": [],
+ "gaps": [],
+ "notes": [
+  "S05 has 10.1 s of picture, the plan wanted 10.0 s plus 0.8 s under the dissolve, so it is shortened to 9.3 s. Make a longer S05 to restore it.",
+  "S15 has 8.0 s of picture, the plan wanted 8.0 s plus 0.8 s under the dissolve, so it is shortened to 7.2 s. Make a longer S15 to restore it.",
+  "S18 has 4.0 s of picture, the plan wanted 4.0 s plus 0.8 s under the dissolve, so it is shortened to 3.2 s. Make a longer S18 to restore it.",
+  "Round 2: Editor suggestion at 35.30 s. Removed flash in.",
+  "Round 3: Editor suggestion at 83.70 s. Removed light wipe in."
+ ],
+ "length": 87.7,
+ "draft_edit": {
+  "base": "montage",
+  "source": {
+   "kind": "plan",
+   "style": null
+  },
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": 30,
+  "grade": {
+   "contrast": 1.05,
+   "saturation": 1.0,
+   "grain": 4
+  },
+  "fade_out_s": 1.0,
+  "end_t": 87.7,
+  "segments": [
+   {
+    "clip": "G01_v2_seedance_dreamina.mp4",
+    "shot": "S01",
+    "pieces": [
+     [
+      0.0,
+      8.0,
+      1.0
+     ]
+    ],
+    "note": "S1-B1",
+    "moves": []
+   },
+   {
+    "clip": "G02_v2_seedance_dreamina.mp4",
+    "shot": "S03",
+    "pieces": [
+     [
+      0.0,
+      4.0,
+      1.0
+     ]
+    ],
+    "note": "S1-B3",
+    "land_t": 8.0,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "S04_card.mp4",
+    "shot": "S04",
+    "pieces": [
+     [
+      0.0,
+      3.0,
+      1.0
+     ]
+    ],
+    "note": "S1-B4",
+    "land_t": 12.0,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G04_v4_seedance_dreamina.mp4",
+    "shot": "S05",
+    "pieces": [
+     [
+      0.0,
+      10.1,
+      1.0
+     ]
+    ],
+    "note": "S2-B1",
+    "land_t": 15.0,
+    "xfade_in": 0.8,
+    "xfade_type": "fade",
+    "moves": [
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "G05_v4_seedance_dreamina.mp4",
+    "shot": "S07",
+    "pieces": [
+     [
+      0.0,
+      8.0,
+      1.0
+     ]
+    ],
+    "note": "S2-B3",
+    "land_t": 24.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G06_v1_seedance_dreamina.mp4",
+    "shot": "S08",
+    "pieces": [
+     [
+      0.1,
+      3.1,
+      1.0
+     ]
+    ],
+    "note": "S2-B4",
+    "land_t": 32.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G07_v5_seedance_dreamina.mp4",
+    "shot": "S09",
+    "pieces": [
+     [
+      0.1,
+      3.1,
+      1.0
+     ]
+    ],
+    "note": "S2-B5",
+    "land_t": 35.3,
+    "flash_in": 0.12,
+    "moves": [
+     "white_flash"
+    ]
+   },
+   {
+    "clip": "G08_v3_seedance_dreamina.mp4",
+    "shot": "S10",
+    "pieces": [
+     [
+      0.0,
+      6.0,
+      1.0
+     ]
+    ],
+    "note": "S2-B6",
+    "land_t": 38.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G09_v3_seedance_dreamina.mp4",
+    "shot": "S11",
+    "pieces": [
+     [
+      0.0,
+      4.0,
+      1.0
+     ]
+    ],
+    "note": "S2-B7",
+    "land_t": 44.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G10_v2_seedance_dreamina.mp4",
+    "shot": "S12",
+    "pieces": [
+     [
+      0.0,
+      9.0,
+      1.0
+     ]
+    ],
+    "note": "S2-B8",
+    "land_t": 48.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G11_v1_seedance_dreamina.mp4",
+    "shot": "S13",
+    "pieces": [
+     [
+      0.0,
+      9.0,
+      1.0
+     ]
+    ],
+    "note": "S2-B9",
+    "land_t": 57.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G11b_v1_seedance_dreamina.mp4",
+    "shot": "S14",
+    "pieces": [
+     [
+      0.0,
+      8.0,
+      1.0
+     ]
+    ],
+    "note": "S2-B10",
+    "land_t": 66.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G12_v2_seedance_dreamina.mp4",
+    "shot": "S15",
+    "pieces": [
+     [
+      0.0,
+      8.0,
+      1.0
+     ]
+    ],
+    "note": "S3-B1",
+    "land_t": 74.3,
+    "xfade_in": 0.8,
+    "xfade_type": "fade",
+    "step_print": {
+     "at": 4.4,
+     "dur": 0.75,
+     "fps": 8,
+     "smear": 6
+    },
+    "moves": [
+     "step_print",
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "G13_v1_seedance_dreamina.mp4",
+    "shot": "S17",
+    "pieces": [
+     [
+      0.1,
+      3.1,
+      1.0
+     ]
+    ],
+    "note": "S3-B2",
+    "land_t": 81.5,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G14_v1_seedance_dreamina.mp4",
+    "shot": "S18",
+    "pieces": [
+     [
+      0.0,
+      4.0,
+      1.0
+     ]
+    ],
+    "note": "S3-B3",
+    "land_t": 84.5,
+    "xfade_in": 0.8,
+    "xfade_type": "fade",
+    "light_wipe_in": 0.8,
+    "moves": [
+     "light_leak"
+    ]
+   }
+  ]
+ },
+ "direction_from": null,
+ "style_from": null,
+ "measured": {
+  "ran": 0,
+  "reused": 15
+ },
+ "sources_read": [
+  "pipeline/team/cards/editor.md",
+  "kb/craft/editing.md",
+  "kb/craft/techniques.yaml"
+ ],
+ "sheets": [
+  {
+   "kind": "join",
+   "between": [
+    "S01",
+    "S03"
+   ],
+   "file": "sheets/join-S01-G02_v2.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S03",
+    "S04"
+   ],
+   "file": "sheets/join-S03-S04_ca.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S05",
+    "S07"
+   ],
+   "file": "sheets/join-S05-G05_v4.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S07",
+    "S08"
+   ],
+   "file": "sheets/join-S07-G06_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S08",
+    "S09"
+   ],
+   "file": "sheets/join-S08-G07_v5.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S09",
+    "S10"
+   ],
+   "file": "sheets/join-S09-G08_v3.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S10",
+    "S11"
+   ],
+   "file": "sheets/join-S10-G09_v3.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S11",
+    "S12"
+   ],
+   "file": "sheets/join-S11-G10_v2.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S12",
+    "S13"
+   ],
+   "file": "sheets/join-S12-G11_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S13",
+    "S14"
+   ],
+   "file": "sheets/join-S13-G11b_v.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S15",
+    "S17"
+   ],
+   "file": "sheets/join-S15-G13_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S17",
+    "S18"
+   ],
+   "file": "sheets/join-S17-G14_v1.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S01",
+   "file": "sheets/end-G01_v2.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S05",
+   "file": "sheets/end-G04_v4.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S07",
+   "file": "sheets/end-G05_v4.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S10",
+   "file": "sheets/end-G08_v3.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S12",
+   "file": "sheets/end-G10_v2.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S13",
+   "file": "sheets/end-G11_v1.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S14",
+   "file": "sheets/end-G11b_v.jpg"
+  },
+  {
+   "kind": "end",
+   "shot": "S15",
+   "file": "sheets/end-G12_v2.jpg"
+  }
+ ],
+ "preview_edit": {
+  "base": "montage",
+  "source": {
+   "kind": "plan",
+   "style": null
+  },
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": 30,
+  "grade": {
+   "contrast": 1.05,
+   "saturation": 1.0,
+   "grain": 4
+  },
+  "fade_out_s": 1.0,
+  "end_t": 87.7,
+  "segments": [
+   {
+    "clip": "G01_v2_seedance_dreamina.mp4",
+    "shot": "S01",
+    "pieces": [
+     [
+      0.0,
+      8.0,
+      1.0
+     ]
+    ],
+    "note": "S1-B1",
+    "moves": []
+   },
+   {
+    "clip": "G02_v2_seedance_dreamina.mp4",
+    "shot": "S03",
+    "pieces": [
+     [
+      0.0,
+      4.0,
+      1.0
+     ]
+    ],
+    "note": "S1-B3",
+    "land_t": 8.0,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "S04_card.mp4",
+    "shot": "S04",
+    "pieces": [
+     [
+      0.0,
+      3.0,
+      1.0
+     ]
+    ],
+    "note": "S1-B4",
+    "land_t": 12.0,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G04_v4_seedance_dreamina.mp4",
+    "shot": "S05",
+    "pieces": [
+     [
+      0.0,
+      10.1,
+      1.0
+     ]
+    ],
+    "note": "S2-B1",
+    "land_t": 15.0,
+    "xfade_in": 0.8,
+    "xfade_type": "fade",
+    "moves": [
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "G05_v4_seedance_dreamina.mp4",
+    "shot": "S07",
+    "pieces": [
+     [
+      0.0,
+      8.0,
+      1.0
+     ]
+    ],
+    "note": "S2-B3",
+    "land_t": 24.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G06_v1_seedance_dreamina.mp4",
+    "shot": "S08",
+    "pieces": [
+     [
+      0.1,
+      3.1,
+      1.0
+     ]
+    ],
+    "note": "S2-B4",
+    "land_t": 32.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G07_v5_seedance_dreamina.mp4",
+    "shot": "S09",
+    "pieces": [
+     [
+      0.1,
+      3.1,
+      1.0
+     ]
+    ],
+    "note": "S2-B5",
+    "land_t": 35.3,
+    "moves": []
+   },
+   {
+    "clip": "G08_v3_seedance_dreamina.mp4",
+    "shot": "S10",
+    "pieces": [
+     [
+      0.0,
+      6.0,
+      1.0
+     ]
+    ],
+    "note": "S2-B6",
+    "land_t": 38.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G09_v3_seedance_dreamina.mp4",
+    "shot": "S11",
+    "pieces": [
+     [
+      0.0,
+      4.0,
+      1.0
+     ]
+    ],
+    "note": "S2-B7",
+    "land_t": 44.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G10_v2_seedance_dreamina.mp4",
+    "shot": "S12",
+    "pieces": [
+     [
+      0.0,
+      9.0,
+      1.0
+     ]
+    ],
+    "note": "S2-B8",
+    "land_t": 48.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G11_v1_seedance_dreamina.mp4",
+    "shot": "S13",
+    "pieces": [
+     [
+      0.0,
+      9.0,
+      1.0
+     ]
+    ],
+    "note": "S2-B9",
+    "land_t": 57.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G11b_v1_seedance_dreamina.mp4",
+    "shot": "S14",
+    "pieces": [
+     [
+      0.0,
+      8.0,
+      1.0
+     ]
+    ],
+    "note": "S2-B10",
+    "land_t": 66.3,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G12_v2_seedance_dreamina.mp4",
+    "shot": "S15",
+    "pieces": [
+     [
+      0.0,
+      8.0,
+      1.0
+     ]
+    ],
+    "note": "S3-B1",
+    "land_t": 74.3,
+    "xfade_in": 0.8,
+    "xfade_type": "fade",
+    "step_print": {
+     "at": 4.4,
+     "dur": 0.75,
+     "fps": 8,
+     "smear": 6
+    },
+    "moves": [
+     "step_print",
+     "shape_dissolve"
+    ]
+   },
+   {
+    "clip": "G13_v1_seedance_dreamina.mp4",
+    "shot": "S17",
+    "pieces": [
+     [
+      0.1,
+      3.1,
+      1.0
+     ]
+    ],
+    "note": "S3-B2",
+    "land_t": 81.5,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "G14_v1_seedance_dreamina.mp4",
+    "shot": "S18",
+    "pieces": [
+     [
+      0.0,
+      4.0,
+      1.0
+     ]
+    ],
+    "note": "S3-B3",
+    "land_t": 84.5,
+    "xfade_in": 0.8,
+    "xfade_type": "fade",
+    "moves": []
+   }
+  ],
+  "provenance": {
+   "edit_plan": "edit/plan.md"
+  },
+  "keep_sound": true
+ }
+}

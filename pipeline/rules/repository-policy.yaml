@@ -8,7 +8,7 @@ knowledge:
 
 lifecycle:
   registry: pipeline/rules/knowledge-lifecycle.yaml
-  pilot_count: 10
+  pilot_count: 11  # 11th record vocab:emotions added Dec 7 with Grace's yes
   statuses: [candidate, library, core, retired]
   enforcement_kinds: [check, judgment]
   check_refs:

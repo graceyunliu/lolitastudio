@@ -1,0 +1,22 @@
+{
+ "S10_start_gpt1.png": {
+  "sha1": "510baabce8d9009fd1d31558502457c370489bcc",
+  "shot": "S10",
+  "size": 2032621
+ },
+ "S10_start_gpt2.png": {
+  "sha1": "9ce6907e2db06c32ca54c02e106c917eeb609021",
+  "shot": "S10",
+  "size": 1779813
+ },
+ "S10_start_gpt3.png": {
+  "sha1": "21048b7d7cbf632e0e4aef85678241da466fe15b",
+  "shot": "S10",
+  "size": 1829228
+ },
+ "S10_start_gpt4.png": {
+  "sha1": "8fe38cbc016a8f1dc7bc97e1e8dd1a78ff455f04",
+  "shot": "S10",
+  "size": 1888146
+ }
+}

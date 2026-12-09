@@ -70,6 +70,7 @@ AI defaults to idealised average beauty: poreless skin, perfect symmetry, even l
 - **Skin:** light should enter the skin at ears, nostrils and edges under side light (subsurface scattering); roughness and shine must vary across the face (dry patches, a little oil, soft highlights), not one even sheen; weathering that tells the life (sun, cold, age). More pores alone still reads as silicone.
 - **Bone structure by role:** cast the face for the story (a worn father: deep-set eyes, hard weathered jaw, imperfect features); avoid strong expressions on a master sheet; lock it with a three-view sheet before video.
 - **Cloth and props:** fabric falls by its weight; props show contact and use (worn handles, stains where hands go).
+- **A real photoshoot as the reference** (Grace, Dec 8: "real, natural light"): sunlight through leaves in patches, a real place with real ground, loose cloth and hair moving in wind (slow motion helps), shallow depth of field, one white accent. Source: `sources/20261208_changan-olive-forest-shoot*` (live action). Palette `palettes.md` 林间橄榄.
 - **Reference beats adjectives:** a short prompt with one well-chosen film still usually beats a long prompt of "more real, more detail".
 
 Prompt phrasing: `natural skin with subtle subsurface scattering at the ears and nose under side light, uneven micro-roughness, faint dryness on the cheeks, no airbrushed smoothness`.

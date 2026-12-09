@@ -1,0 +1,67 @@
+{
+ "S12_start_c2.png": {
+  "sha1": "d501c2e84da63ae38b3c0b69929c1cdf2eb8e985",
+  "shot": "S12",
+  "size": 2861449
+ },
+ "S12_start_c3.png": {
+  "sha1": "75a1ff452748940c898a7556656887003ce264ed",
+  "shot": "S12",
+  "size": 2846182
+ },
+ "S12_start_gpt1.png": {
+  "sha1": "d4aa6a3651a964bca25bdd079d0c653a0898534b",
+  "shot": "S12",
+  "size": 2010589
+ },
+ "S12_start_gpt2.png": {
+  "sha1": "ac2978192f751f9da654d35e7d455bfcc5e30303",
+  "shot": "S12",
+  "size": 1784616
+ },
+ "S12_start_gpt3.png": {
+  "sha1": "5ee82f49c606b3f83b2c91025eaaf6afdde3ad7a",
+  "shot": "S12",
+  "size": 2151630
+ },
+ "S13_start_c2.png": {
+  "sha1": "a6338bffc40611e95e0e746fdfdb1e91c8530274",
+  "shot": "S13",
+  "size": 2570956
+ },
+ "S13_start_c3.png": {
+  "sha1": "e41e1fefcb7faa6d963fc431bd50630d473454f0",
+  "shot": "S13",
+  "size": 2589237
+ },
+ "S13_start_gpt1.png": {
+  "sha1": "4b88a37d7be57df2cf362cb86900089a21ebeb18",
+  "shot": "S13",
+  "size": 1950711
+ },
+ "S13_start_gpt2.png": {
+  "sha1": "fb1e564718b81657f45972fab3ef696b8ac17e1e",
+  "shot": "S13",
+  "size": 1709069
+ },
+ "S13_start_gpt3.png": {
+  "sha1": "670add184478848457ffcd834354e7836b4867cd",
+  "shot": "S13",
+  "size": 1978483
+ },
+ "S17_start_gpt1.png": {
+  "sha1": "cf5e9f01695276b583cddf1470ff41892c4f1cf9",
+  "shot": "S17",
+  "size": 1594119
+ },
+ "S17_start_gpt2.png": {
+  "sha1": "6447944309eafd3a505b6d7d9696dc903b6614d6",
+  "shot": "S17",
+  "size": 1885626
+ },
+ "S17_start_gpt3.png": {
+  "sha1": "be6c699677a71bc1852e4294b033577ea3b7f4fa",
+  "shot": "S17",
+  "size": 1719628
+ }
+}

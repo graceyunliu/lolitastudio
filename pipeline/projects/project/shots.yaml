@@ -1,33 +1,630 @@
-# Shot ledger: the single source of truth for prompts, file names, QC and the edit.
-# One entry per shot. Fields marked (req) must be filled before the plan gate closes.
-# Copy the example and delete it.
-shots: []
-
-# Field reference:
-# shots:
-#   - id: S01                      # (req) also the file-name prefix: S01_start.png, S01_v1.mp4
-#     sequence: seq-01
-#     time: [0.0, 3.0]             # (req) in/out on the music timeline, seconds
-#     beat: ""                     # (req) story beat in a few words
-#     lyric: ""                    # line under this shot (music_video)
-#     tier: B                      # (req) A = code only | B = still + parallax/effects | C = generated video
-#     framing: ""                  # (req) e.g. "MCU, 85mm"
-#     composition: ""              # (req) thirds L/R | center by intent (say why) | OTS | lead room L/R | horizon high/low
-#     camera: ""                   # (req) one move from kb/craft/camera-moves.md, or static
-#     subject_action: ""           # (req) one action only
-#     emotion: {}                  # (req) {character: emotion} for everyone visible
-#     set: ""                      # (req) room/set setup: location, light, weather, props in frame
-#     sfx: ""                      # sound effects or ambience (music-only projects: "none")
-#     start_frame: ""              # (req for C) description or file of the first frame
-#     end_frame: ""                # (req for C moving shots) last frame; chain to next shot's start when cutting on action
-#     motion_prompt: ""            # what moves, how, and what the camera does (one action)
-#     model: ""                    # leave empty: the project's video_model is used. Set only for a shot that must use another model, with model_by
-#     model_by: ""                 # who chose this shot's model (grace, or a seat). Without it, a template-default model (wan3, kling4) yields to video_model
-#     transition_out: hard_cut     # (req) hard_cut | cut_on_action | dissolve | wipe(object) | match_cut
-#     locks: []                    # what must not change: identity, costume, prop geometry, hand
-#     risk_tags: []                # contact_pose | far_pullback | slow_speed | still_over_1s | reverse_needed | recurring_prop | crowd | dialogue | over_5s
-#     status: planned              # planned | stills_ready | stills_approved | motion_ready | keeper | cut
-#     keeper_still: null
-#     keeper_clip: null
-#     usable: null                 # [in, out] seconds inside the keeper clip
-#     notes: ""
+shots:
+- id: S01
+  sequence: seq-01
+  scene: 1
+  time:
+  - 0
+  - 2
+  beat: S1-B1
+  tier: C
+  framing: WS 全景, 35mm, 静帧构图
+  composition: '留白式负型空间：白墙展厅几乎留空，远处一件简形雕塑/画作作为唯一视线落点，顶光天窗漏下一道亮缝引导视线前移（sets-that-tell-a-story:
+    path for the eye + bright gap）'
+  camera: Static（固定镜头）。无角色入镜，唯一的'动'是字幕淡入淡出与天光里极缓慢浮动的微尘；速度词：极其缓慢。
+  camera_setup: "gallery_wide"   # edited in Studio 2026-12-08
+  subject_action: 空镜，无人物
+  emotion: {}
+  set: 西雅图艺术展厅，日/内，哑光白墙，浅木/浅石地面，柔和漫射天光，低对比，雨雾蓝阴影+霜白墙
+  transition_out: hard_cut
+  motion_prompt: Static wide shot, 35mm, soft diffused skylight, cool neutral white
+    walls, one simple abstract sculpture far center, a thin bright gap of light drifting
+    faintly across the floor, extremely slow ambient motion only, nothing else moves.
+  locks:
+  - 画作/雕塑造型（后续S02/S03要对上）
+  - 字幕字体与S04一致
+  risk_tags: []
+  notes: 字幕'五年后'淡入淡出叠在此镜。emotion为空（纯环境空镜），不需camera_setup/blocking。属生成组G01（与S02合批，同场同光，环境板先行）。
+  caption: 五年后
+- id: S02
+  sequence: seq-01
+  scene: 1
+  time:
+  - 2
+  - 8
+  beat: S1-B2
+  tier: C
+  framing: MS→CU, 50mm→85mm 效果（推镜中改变景别）
+  composition: 偏置式：罗真置于右侧偏移（展厅深景走廊中，她站在作品墙，相对入口呈画面纵深右侧），呼吸空间留在她凝视的方向——'她过得很好'的松弛感靠构图的从容，不靠表情
+  camera: Dolly in（推镜）。缓慢速度/慢慢移动（抒情、从容），从中景缓慢推至她侧脸近景，结束停在她专注凝视作品的侧颜。
+  subject_action: 罗真站在作品前，长发放下，暖色大衣，神态松弛地注视画作
+  emotion:
+    罗真: 平静、松弛
+  camera_setup: artwork_push
+  blocking:
+    罗真:
+      start: 罗真_mark
+      facing: artwork_mark
+  set: 同S01展厅，罗真站立处为她在本场的固定标记点，天光柔和无硬阴影
+  transition_out: hard_cut
+  motion_prompt: Medium shot of 罗真 standing before a simple abstract artwork, 50mm,
+    shallow depth of field. Camera moves slowly forward at a gentle pace to a close
+    three-quarter profile of her face, then holds. Her face stays evenly lit by soft
+    diffused skylight. Loose wavy hair, warm tan coat unchanged.
+  locks:
+  - signature_anchor（杏仁眼/外眼角微下垂/左下颌痣）
+  - 长发无刘海
+  - 旧金棕大衣
+  - 极简无饰品
+  risk_tags:
+  - slow_speed
+  notes: 旁白1在此镜播放，画外音，不需口型同步。属生成组G01。
+- id: S03
+  sequence: seq-01
+  scene: 1
+  time:
+  - 8
+  - 12
+  beat: S1-B3
+  tier: C
+  framing: WS 深焦全景, 35mm
+  composition: 三远之'深远'：层层递进的展厅纵深；杨也在左三分之一、极近景入口处（修正：原'入口画外'改为入口内一小步，确保开场即入框），罗真在右三分之一（画作墙，远景），中间大片空旷展厅作为'亮缝'——一个镜头同时装下'他看见她/她没看见他'，不靠正反打
+  camera: Static（固定镜头，深焦）。他在入口处已入框站定，望向远处的罗真后突然停步不前（原设计'从画外走入'改为'入口内即停'，因静止深焦机位无法让他从画外合理入画）；速度词：静止/无运镜。
+  subject_action: 杨也在入口附近站定望向罗真；罗真仍侧对画作，没有回头
+  emotion:
+    杨也: 犹豫、不敢走近
+    罗真: 不自知、平静
+  camera_setup: gallery_wide
+  blocking:
+    杨也:
+      start: entrance_mark
+      end: 杨也_mark
+      facing: 罗真
+    罗真:
+      start: 罗真_mark
+      facing: artwork_mark
+  set: "同S01展厅：固定机位35mm深焦，哑光白墙，浅木地板，远景中心同一件简形石质雕塑立于石台底座，墙面一侧为落地玻璃窗，窗外隐约可见西雅图天际线，顶窗漏下一道柔和亮缝，柔和漫射天光，低对比，雨雾蓝阴影+霜白墙，无挂画，入口拱门为前景层，延续S02她的固定站位。"   # edited in Studio 2026-12-08
+  transition_out: hard_cut
+  motion_prompt: Wide deep-focus shot, 35mm, looking down the length of the gallery.
+    杨也 is already standing just inside the entrance arch on the left third, close
+    to camera, looking toward 罗真 who stands far away on the right third by the artwork
+    wall, deep layered space between them. Camera stays completely static throughout.
+    Daylight even across all depth layers, no backlight blur on either face.
+  locks:
+  - 两人signature_anchor
+  - 杨也第1场低调深色大衣（石墨灰/雾蓝灰）
+  - 罗真站位与S02结束帧一致
+  risk_tags:
+  - far_pullback
+  - continuity
+  notes: 轴线：杨也居左/罗真居右（本场内部一致，与第2场的轴线无关，场地不同）。机位几何已修正（Studio gate反馈）：杨也起始标记点entrance_mark及杨也_mark均重新定位，确保他在镜头开始即在框内左三分之一，不再标注'画外'。独立成组G02（solo）：两人首次同框且承载全集反转，深焦+固定长廊纵深构图精度要求高，不与他镜合批。
+- id: S04
+  sequence: seq-01
+  scene: 1
+  time:
+  - 12
+  - 15
+  beat: S1-B4
+  tier: A
+  framing: 满屏黑场，无实拍机位
+  composition: center-by-intent：字幕居中，正式图形惯例
+  camera: 无（黑场+字幕，code-only，不涉及实拍镜头）
+  subject_action: 无
+  emotion: {}
+  set: 无（纯图形/剪辑层）
+  transition_out: hard_cut
+  motion_prompt: ''
+  locks:
+  - 字幕字体与S01'五年后'一致
+  risk_tags: []
+  notes: 字幕切为'五年前'。硬切锁住落差，不用溶解/擦除冲淡反转。emotion为空，无camera_setup/blocking。独立成组G03（solo）：纯图形资产，不经摄影机生成。
+  make: edit
+  caption: 五年前
+- id: S05
+  sequence: seq-01
+  scene: 2
+  time:
+  - 15
+  - 20
+  beat: S2-B1
+  tier: C
+  framing: WS 全景主镜, 35mm
+  composition: 偏置式：罗真靠墙站在右三分之一（与S07起锁定的'杨也居左/罗真居右'轴线保持一致，master机位在轴线同侧，故她在此镜也落在画面右侧），纸箱堆在门边，中间留出一条可视通路直到门——master
+    shot先立整体空间与走位
+  camera: Static 主镜，固定不动，机位拉远以让她稳稳落在框内右侧，先把整个玄关空间、人物和道具位置立住。
+  subject_action: 罗真靠墙，双手交叉胸前，右腿微曲脚跟贴墙；玄关灯亮，两个纸箱叠放门边
+  emotion:
+    罗真: 克制、疲惫但妆面精致
+  camera_setup: master_wide
+  blocking:
+    罗真:
+      start: 罗真_wall
+      facing: door
+  set: 公寓玄关，傍晚/内，单一暖色玄关灯为唯一光源，上箱未封露财经书书脊
+  transition_out: hard_cut
+  motion_prompt: Wide static master shot, 35mm, warm single ceiling lamp as the only
+    practical light. 罗真 leans against the wall, comfortably inside the frame on the
+    right third, arms crossed, heel against the wall. Two kraft-paper boxes stacked
+    by the door, the top one open showing book spines. Nothing moves.
+  locks:
+  - 罗真age28 signature_anchor
+  - 丸子头
+  - 家居风上衣#C9B1AD/#D8B39B
+  - 精致遮瑕唇彩
+  - 纸箱/封箱带磨损细节
+  risk_tags:
+  - recurring_prop
+  notes: 机位几何已修正（Studio gate反馈）：master_wide机位后移，确保罗真起始站位稳稳在框内右三分之一，不再贴出右边界。属生成组G04（与S06合批，连续、同场同光）；不与S13/S14合批——中间隔着整段对白镜头，不算连续（L076）。
+  decision: "罗真 leans on the right wall, arms crossed, hair in a high bun on top. The two stacked boxes by the door are the only boxes, nothing else is stacked or leaning anywhere. 杨也 is not in frame. One warm ceiling lamp only, no window, no skyline."   # edited in Studio 2026-12-07
+  decision_at: "2026-12-07T19:06:35"   # edited in Studio 2026-12-07
+- id: S06
+  sequence: seq-01
+  scene: 2
+  time:
+  - 20
+  - 25
+  beat: S2-B2
+  tier: C
+  framing: MS 中全景, 35mm
+  composition: 呼吸空间：杨也朝门方向行进，前方留出空间（移动留白规则）；猫作为中景/近地第二层动作加深景深层次
+  camera: Truck（侧面横移）。中等速度/匀速移动，贴着他行走的速度侧向跟移，起幅：他抱箱从内室方向走出，正对机位入框（只露眼睛）；落幅：他走到门边停住，猫落地跟到他脚边坐下。
+  subject_action: 杨也弯腰抱起两个纸箱（箱子挡住半张脸，只露眼睛，眉头微皱）；【建议】奶牛猫从沙发跳下跟到他脚边坐下
+  emotion:
+    杨也: 吃力、克制
+  camera_setup: truck_entry
+  blocking:
+    杨也:
+      start: inner_room
+      end: door
+      facing: door
+  set: 玄关往内室方向的动线，延续S05光线与道具位置
+  transition_out: hard_cut
+  motion_prompt: 'Medium wide shot, 35mm, truck move at his walking pace alongside
+    him, three depth layers: boxes near-foreground, 杨也 midground centered in frame,
+    the cat and floor background. He carries two boxes covering half his face, only
+    his eyes visible, brows slightly knit. The cat jumps down and follows to his feet,
+    sitting. Warm lamp light stays on his visible eyes.'
+  locks:
+  - 杨也age28高领毛衣#7C6668/炭灰+牛仔裤
+  - 猫奶牛纹固定分布（左眼左耳黑罩/背部大黑斑/尾近全黑/右眼周白）
+  risk_tags:
+  - recurring_prop
+  notes: 机位几何已修正（Studio gate反馈）：truck_entry机位朝向重新对准inner_room起始点，他起幅时不再落在机位正后方（之前'背后'问题）。猫动作为【建议】未锁定——见open_questions。属生成组G04。
+- id: S07
+  sequence: seq-01
+  scene: 2
+  time:
+  - 25
+  - 33
+  beat: S2-B3
+  tier: C
+  framing: 过肩OTS, 50mm, 浅景深
+  composition: composition.md对白规则：罗真肩部/发丝虚化前景（画面右侧，轻度偏移），焦点落在杨也身上，置于左三分之一——本场轴线锚定：杨也居左/罗真居右，后续S08/S10/S11/S12延续同一左右关系，不跨轴
+  camera: Static（口型对白镜头按规则保持固定）。连续承载两句台词（钥匙去向+干洗衣服），中途不切，因为构图不变没有切的理由。
+  subject_action: 杨也怀抱纸箱侧身面向罗真，说'就剩最后两个箱子……钥匙我放在餐桌上了'，接着说'有几件干洗的衣服……你收到了直接扔了吧'
+  emotion:
+    杨也: 事务性、平淡
+    罗真: 倾听、不动
+  camera_setup: ots_from_luozhen
+  blocking:
+    杨也:
+      start: door
+      facing: 罗真
+    罗真:
+      start: 罗真_wall
+      facing: 杨也
+  set: 玄关，纸箱在二人之间，暖灯光从前侧照亮杨也露出的脸部
+  refs: ["s_height_pair: 图规定两人的身高和体型:杨也比罗真高约半个多头,肩更宽。只用于身高体型和衣服,不用其站姿和背景"]   # edited in Studio 2026-12-08
+  transition_out: hard_cut
+  motion_prompt: Over-the-shoulder shot from behind 罗真, her shoulder and loose hair
+    blurred in the foreground on the right, focus on 杨也 placed on the left third,
+    holding the boxes, shallow depth of field, 50mm. Camera static throughout both
+    lines. Warm key light on his face from the front.
+  locks:
+  - 台词原文逐字一致
+  - 杨也signature_anchor+wardrobe
+  - 罗真被虚化的肩/发需与其既定造型一致
+  risk_tags:
+  - dialogue
+  notes: 机位几何已修正（Studio gate反馈）：ots_from_luozhen朝向微调，杨也现稳稳落在左三分之一、罗真肩部稳稳落在右侧框内，两者均不再出框。dialogue-scenes.md：两句台词按'over'处理（焦点在杨也但非严格正面特写，景深+OTS保证时长覆盖台词）。独立成组G05（solo）：连续两句台词口型精度+前景虚化造型一致性，不可批量。
+  decision: "Over her shoulder from behind her, 杨也 on the left holding two boxes with the books nested in the torn top flap, her back and high bun on the right foreground, a plain warm wall and the open door behind him, no window, no city skyline, no outdoor light, one warm wall lamp only. Height: 杨也 is 183 cm and 罗真 168 cm, so the top of his head sits clearly above her bun (about 15 cm), his shoulders are visibly wider than hers; the camera is at her eye level so he looms slightly over her."   # edited in Studio 2026-12-08
+  decision_at: "2026-12-07T18:54:49"   # edited in Studio 2026-12-07
+- id: S08
+  sequence: seq-01
+  scene: 2
+  time:
+  - 33
+  - 36
+  beat: S2-B4
+  tier: C
+  framing: CU 特写, 85mm
+  composition: '偏置右三分之一，与S07的轴线呼应（她此刻从''被虚化的肩''升级为正面特写），她的脸作为画面唯一清晰主体——brightness-gap:
+    她的脸是全画面唯一亮点'
+  camera: Static（口型对白，单字'好'的情绪压缩，要求固定不晃）。
+  subject_action: 罗真应声说'好'，脸上没有波动
+  decision: "Height: she looks slightly up at him; he is 15 cm taller, so his chin height is at her forehead; camera at his chest height behind and beside him."   # edited in Studio 2026-12-08
+  emotion:
+    罗真: 压抑、克制
+  camera_setup: cu_luozhen
+  blocking:
+    罗真:
+      start: 罗真_wall
+      facing: 杨也
+  set: 同玄关，暖灯光
+  refs: ["s_height_pair: 图规定两人的身高和体型:杨也比罗真高约半个多头,肩更宽。只用于身高体型和衣服,不用其站姿和背景"]   # edited in Studio 2026-12-08
+  transition_out: hard_cut
+  motion_prompt: Close-up on 罗真's face, 85mm, shallow depth of field, static, warm
+    lamp light front-key. She says '好' with no visible emotional shift, holding.
+  locks:
+  - signature_anchor
+  - 台词'好'精确口型
+  risk_tags:
+  - dialogue
+  notes: dialogue-scenes.md rule1：严格的'face'台词，需独立口型CU。独立成组G06（solo）：单字情绪压缩镜，微表情精度要求最高。
+- id: S09
+  sequence: seq-01
+  scene: 2
+  time:
+  - 36
+  - 39
+  beat: S2-B5
+  tier: C
+  framing: CU→CU 虚实焦切换, 50mm（单一焦段，纯调焦不变焦）
+  composition: rack focus：焦点由她的脸（近景，软焦）转移到她视线正后方、同一轴线上更远处餐桌角的钥匙圈（清晰）——线索入焦、脸虚于后，材质决定高光（金属钥匙圈=一道窄亮线）
+  camera: Rack focus，缓慢速度，机位不动，起幅：罗真的脸清晰转向望去；落幅：焦点落定在她视线正后方餐桌角钥匙圈上，她的脸成为背景软焦。
+  subject_action: 罗真的目光移向餐桌角的钥匙圈，无台词
+  emotion:
+    罗真: 若有所动
+  camera_setup: rack_focus_table
+  blocking:
+    罗真:
+      start: 罗真_wall
+      facing: table_corner
+  set: 玄关与客厅餐桌的视觉连通处（无遮挡），延续暖灯光
+  refs: ["s_height_pair: 图规定两人的身高和体型:杨也比罗真高约半个多头,肩更宽。只用于身高体型和衣服,不用其站姿和背景"]   # edited in Studio 2026-12-08
+  transition_out: hard_cut
+  motion_prompt: 'Close-up rack focus, 50mm, camera static, starting sharp on 罗真''s
+    face turning her gaze, pulling slowly to settle sharp on a small keyring with
+    worn leather fob on the table corner directly along her sightline, her face now
+    a soft warm blur behind it. Material highlight: one narrow bright line on the
+    metal ring.'
+  locks:
+  - 钥匙圈道具几何（与S17/S18必须是同一具体物件，接第2集）
+  risk_tags:
+  - recurring_prop
+  notes: 机位几何已修正（Studio gate反馈）：table_corner标记点重新定位到与机位—罗真同一视线延长线上（约3米处），机位复用cu_luozhen同点位，她不再出框左侧，且桌角与她的脸在同一光轴上，真正做到'调焦不动机位'的rack
+    focus。dialogue-scenes.md rule4：'evidence insert'，线索入焦脸虚于后。独立成组G07（solo）：道具首次出场即定稿几何，供S17/S18及第2集复用参照，不可批量随机生成。
+  decision: "Over her shoulder from behind: her back and high bun on top fill the left foreground, soft; the dining table with the silver-ring key ring (two plain cut keys, dark brown rounded-rectangle leather tag with one rivet) lies sharp in the middle ground, the warm lit front door far behind it."   # edited in Studio 2026-12-07
+  decision_at: "2026-12-07T19:39:37"   # edited in Studio 2026-12-07
+- id: S10
+  sequence: seq-01
+  scene: 2
+  time:
+  - 39
+  - 45
+  beat: S2-B6
+  tier: C
+  framing: CU, 85mm, 浅景深
+  composition: 偏置左三分之一，承接S07轴线（杨也居左），望向画面右侧（罗真方向）留出呼吸空间——本集唯一一次他主动开口，情绪将起未起
+  camera: "Dolly in（推镜），极慢速度/极其缓慢（仪式感），起幅：侧脸/碎发半遮，转头中；落幅：正面特写，固定停在他的眼睛上；机位略低于他的视线水平、镜头微微上仰，眼神线明显向下压向罗真，带出他比她高出约15cm的俯视角。"   # edited in Studio 2026-12-08
+  subject_action: 杨也侧身转头露出整张脸（脸瘦，碎发垫额挡浓眉，眼下发青），说'罗真……'
+  emotion:
+    杨也: 欲言又止
+  camera_setup: cu_yangye_push
+  blocking:
+    杨也:
+      start: door
+      facing: 罗真
+  set: 玄关，暖灯光前侧打在他完全露出的脸上
+  refs: ["s_height_pair: 图规定两人的身高和体型:杨也比罗真高约半个多头,肩更宽。只用于身高体型和衣服,不用其站姿和背景"]   # edited in Studio 2026-12-08
+  transition_out: hard_cut
+  motion_prompt: Close-up, 85mm, shallow depth of field. Camera pushes in extremely
+    slowly as he turns his head to reveal his full face, thin, a few strands of hair
+    falling over his brows, dark circles under his eyes. Camera stops once his face
+    is fully frontal and centered on the left third, warm front light on his face.
+    He says '罗真……'.
+  locks:
+  - face_state（更瘦/碎发遮眉/眼下发青）
+  - signature_anchor（浓眉/直鼻/略方下颌）
+  risk_tags:
+  - dialogue
+  - slow_speed
+  notes: 全片他第一次完整正脸，身份关键镜，dialogue-scenes.md rule1严格face台词。独立成组G08（solo）：风险最高，不可批量。
+  decision: "The first moment of the reveal, in the same 玄关 with its single warm pendant lamp and no window: 杨也 in close-up on the left third at eye level, head still turned away in side profile, a few strands of hair over his brow; the lamp is behind him, so his face is in soft shadow with only a thin warm rim on his hair and ear (the lamp reaches his face only when he turns to camera); 罗真's shoulder in the dusty rose knit and her high bun on top of her head soft in the right foreground. Height: camera at her eye level looking slightly up at him, because he is 15 cm taller (183 vs 168 cm), so his face fills the frame from slightly below."   # edited in Studio 2026-12-08
+  decision_at: "2026-12-07T14:41:30"   # edited in Studio 2026-12-07
+- id: S11
+  sequence: seq-01
+  scene: 2
+  time:
+  - 45
+  - 49
+  beat: S2-B7
+  tier: C
+  framing: CU, 85mm
+  composition: 偏置右三分之一，与S10镜像对称，望向画面左侧（杨也方向）——同一轴线下的正反打
+  camera: "Static（口型对白，固定不动，承载停顿）；机位略高于她的视线水平、镜头微微下压拍她，眼神线明显向上抬看向杨也，与S10反打形成俯仰镜像。"   # edited in Studio 2026-12-08
+  subject_action: 罗真转眼直视杨也，脸上没有一点波澜，说'嗯?'，之后是一个停顿
+  emotion:
+    罗真: 冷静、克制
+  camera_setup: cu_luozhen_reverse
+  blocking:
+    罗真:
+      start: 罗真_wall
+      facing: 杨也
+  set: 同玄关
+  transition_out: hard_cut
+  motion_prompt: Close-up, 85mm, static. 罗真 turns her eyes to look directly at him,
+    face completely still, on the right third looking screen-left. She says '嗯?' then
+    holds through a pause.
+  locks:
+  - signature_anchor（杏仁眼读平静不读冷）
+  risk_tags:
+  - dialogue
+  notes: 与S10严格轴线镜像。独立成组G09（solo）：微表情精度要求高，需与S10逐帧核对对称关系。
+  decision: "A clean single close-up of 罗真 alone, 85mm, her head and shoulders on the right third, eyes looking off frame to the left toward 杨也; nobody else in frame at all, no back of a head, no shoulder or sweater in the foreground; the entry wall and the warm sconce behind her, soft. Height: camera is slightly above her eye line, looking a little down at her, because he is 15 cm taller than her."   # edited in Studio 2026-12-08
+  decision_at: "2026-12-07T14:07:46"   # edited in Studio 2026-12-07
+- id: S12
+  sequence: seq-01
+  scene: 2
+  time:
+  - 49
+  - 58
+  beat: S2-B8
+  tier: C
+  framing: 双人中景偏广（因室内宽度需拉远机位以稳住双人入框）, 35mm, 居中对称构图
+  composition: 中轴式（composition.md counterpoint）：刻意打破三分法默认，居中对称——杨也延续画面左侧/罗真延续画面右侧，纸箱在二人之间作为实体与情感的分界线；克制、仪式感的告别适合居中（庄重），机位略拉远拉宽使两人稳稳同框
+  camera: "Static，一个连续9秒不切的长镜头，承载全部四句对白和两次停顿，不做任何推拉或切换；两人同景深左右对称站位，杨也头顶比罗真发髻高约三分之二个头（183cm vs 168cm），暖灯光在他们之间的空隙里有极轻微的光斑浮动，避免长时间静帧'像是贴图'（composition.md）。"   # edited in Studio 2026-12-08
+  subject_action: 杨也：'没事。'（停顿）杨也：'再见。' 罗真：'再见，杨也。' 二人几乎不移动，仅面部微表情变化
+  emotion:
+    杨也: 退让、克制
+    罗真: 对称的克制
+  camera_setup: two_shot_center
+  blocking:
+    杨也:
+      start: door
+      facing: 罗真
+    罗真:
+      start: 罗真_wall
+      facing: 杨也
+  set: 玄关，纸箱居中分隔二人，暖灯光
+  refs: ["s_height_pair: 图规定两人的身高和体型:杨也比罗真高约半个多头,肩更宽。只用于身高体型和衣服,不用其站姿和背景"]   # edited in Studio 2026-12-08
+  transition_out: hard_cut
+  motion_prompt: Medium-wide two-shot, 35mm, perfectly static, one continuous take,
+    9 seconds, camera pulled back enough that both figures sit fully inside frame,
+    symmetric left/right. 杨也 on the left, 罗真 on the right, the boxes between them.
+    No camera movement at all. A faint warm light flicker drifts in the gap between
+    them so the stillness reads as planned. He says '没事', pauses, says '再见'; she answers
+    '再见，杨也'.
+  locks:
+  - 四句台词原文
+  - 两人signature_anchor+wardrobe
+  - 与S07/S10/S11相同左右轴线
+  risk_tags:
+  - dialogue
+  - over_5s
+  - still_over_1s
+  notes: 机位几何已修正（Studio gate反馈）：two_shot_center机位后移并改用35mm，确保杨也和罗真的起始站位都稳稳落在框内左右两侧，不再分别出框左/右。⚠️待Grace拍板：是否认可这个'一镜不切、居中对称'的处理，还是改回正反打交替covering四句台词（见open_questions）。独立成组G10（solo）：全场climax，四句台词+两次停顿的节奏全系于一镜，任何批量随机性都会破坏节奏。
+  decision: "Symmetric two shot, both mid-ground at the same distance: 杨也 on the left by the door with the last two boxes, 罗真 on the right by the wall, she wears the scene 2 pink loungewear and a high bun on top of her head, not the camel coat. Height: both full figures at the same depth and the same scale; the top of his head is a clear hand-width above the top of her bun, his shoulders are broader and his frame bigger than hers, same shoe sole height."   # edited in Studio 2026-12-08
+- id: S13
+  sequence: seq-01
+  scene: 2
+  time:
+  - 58
+  - 67
+  beat: S2-B9
+  tier: C
+  framing: MS 中景, 35-50mm, 低侧跟拍
+  composition: 呼吸空间：他前方留出空间直到门口（移动留白规则）；【建议】猫留在画面边缘不跟出
+  camera: 'Tracking（背后/侧向跟拍，anchor: hero=杨也）。中等速度，跟随他重心转移与开门动作，起幅：他仍在门边位置，稳稳入框中心；落幅：门开，他跨出门，没有回头。'
+  subject_action: 杨也抬右脚把箱子重量压到右腿，左手拉开门，走出去，没有回头
+  emotion:
+    杨也: 决绝、不回头
+  camera_setup: track_exit
+  blocking:
+    杨也:
+      start: door
+      end: hallway
+      facing: hallway
+  set: 玄关往门口的动线，延续S05/S06道具与灯光位置，门外走廊透出一点冷色漏光
+  transition_out: hard_cut
+  motion_prompt: Medium shot, 35mm, tracking from behind and slightly to the side
+    at his walking pace, following his weight shift and exit. He pivots his weight
+    onto his right leg, pulls the door open with his left hand, and steps out without
+    looking back. Warm interior light against cool hallway light bleeding in.
+  locks:
+  - 门/玄关几何与S05主镜一致
+  - 杨也wardrobe/signature_anchor
+  risk_tags:
+  - continuity
+  notes: 机位几何已修正（Studio gate反馈）：track_exit朝向重新对准门边起始点，他起幅时稳稳入框，不再出框左侧。猫动作（不跟出）为【建议】。属生成组G11（与S14合批，连续同场同光；不与S05/S06合批，因中间隔着整段对白镜头）。
+  decision: "Camera inside the apartment, behind him and to his side: we see his back and shoulder as he carries the two kraft boxes out through the open front door into the cool hallway, he does not look back; no suitcase."   # edited in Studio 2026-12-07
+- id: S14
+  sequence: seq-01
+  scene: 2
+  time:
+  - 67
+  - 75
+  beat: S2-B10
+  tier: C
+  framing: MS-WS静帧, 35mm
+  composition: 留白式：关闭的门占据主导，猫作为南宋式角落小主体，四周大片空旷传达孤独
+  camera: Static，长时间固定；门缝下极轻微的冷暖光渗透随脚步声渐远而微微变化，避免大面积死区（no-dead-area规则）。无台词无旁白，情绪完全交给沉默与声音。
+  subject_action: 门已慢慢关上；【建议】奶牛猫独自坐在关闭的门前；走廊皮鞋声通过音效渐远
+  emotion: {}
+  set: 玄关，门关闭，纸箱已随他离开，暖灯光
+  transition_out: hard_cut
+  motion_prompt: Medium-wide static shot, 35mm, held. The door has closed. The cat
+    sits alone facing it. A faint warm-cool light bleed under the door shifts almost
+    imperceptibly. No dialogue, no voiceover — footsteps on marble fading out carry
+    the emotion.
+  locks:
+  - 猫奶牛纹固定分布
+  risk_tags:
+  - still_over_1s
+  notes: 猫'留下看门'为【建议】未锁定。emotion为空（动物独处，按composition.md案例允许），无camera_setup/blocking。属生成组G11。
+- id: S15
+  sequence: seq-01
+  scene: 3
+  time:
+  - 75
+  - 80
+  beat: S3-B1
+  tier: C
+  framing: MS-WS, 35-50mm
+  composition: 偏置+被阻断的呼吸空间（composition.md counterpoint：留白被阻断=困住/无处可去，正合罗真此刻的'不动'）；猫在框内呼应望向玄关方向（画外）
+  camera: Static，固定不动，完全交给她的'不动'作为唯一外显反应。
+  subject_action: 罗真站在客厅原地，没有动；【建议】猫仍望着关闭的门方向
+  emotion:
+    罗真: 冻结、克制
+  camera_setup: static_frozen
+  blocking:
+    罗真:
+      start: living_room_center
+      facing: door_direction_ref
+  set: 公寓客厅，傍晚/内，暖灯光主导，窗外暮色冷光仅做边缘点缀
+  transition_out: hard_cut
+  motion_prompt: Medium-wide static shot, 35-50mm. 罗真 stands motionless in the living
+    room, warm lamp light dominant, a touch of cool dusk light from the window behind.
+    The cat sits in frame, still facing the direction of the closed door off-screen.
+    Nothing moves.
+  locks:
+  - 罗真signature_anchor+wardrobe延续第2场
+  - 猫纹样
+  risk_tags:
+  - still_over_1s
+  notes: 猫'仍守在门口方向'为【建议】。若旁白4在此起，画外音，不需口型。属生成组G12（与S16合批，连续同场同光）。
+- id: S16
+  sequence: seq-01
+  scene: 3
+  time:
+  - 80
+  - 83
+  beat: S3-B2
+  tier: C
+  framing: MS, 50mm
+  composition: 视线通路清晰可达餐桌，呼吸空间在她行走方向前方，机位朝向微调使她起幅稳稳入框
+  camera: Tracking/truck缓慢跟随，缓慢速度，起幅：她在客厅原地站立，稳稳入框；落幅：她走到餐桌边，低头看向钥匙圈（衔接下一镜CU起幅）。
+  subject_action: 罗真走到餐桌边，低头看着钥匙圈
+  emotion:
+    罗真: 若有所思
+  camera_setup: table_track
+  blocking:
+    罗真:
+      start: living_room_center
+      end: dining_table
+      facing: keyring
+  set: 客厅餐桌区，延续暖灯光
+  transition_out: cut_on_action
+  motion_prompt: Medium shot, 50mm, slow tracking follow as 罗真 walks from her spot
+    to the dining table, ending with her head lowering to look at the keyring on the
+    table corner — same corner established in S09.
+  locks:
+  - 餐桌/钥匙圈位置与S09一致
+  risk_tags:
+  - continuity
+  notes: 机位几何已修正（Studio gate反馈）：table_track朝向微调，她起始站位稳稳入框，不再出框左侧。落幅接下一镜CU起幅（cut on
+    action）。属生成组G12。
+- id: S17
+  sequence: seq-01
+  scene: 3
+  time:
+  - 83
+  - 86
+  beat: S3-B2
+  tier: C
+  framing: 特写/大特写 insert, 85mm
+  composition: brightness-gap引导：她悬停的手与钥匙圈是画面唯一亮点，略偏中心而非死中，材质决定高光（金属窄亮线+皮革挂件低哑光）
+  camera: Static，完全固定，无任何推拉——手停在半空本身就是全部重点；机位略后退、略降至桌面高度以让手与钥匙圈都稳稳入框。
+  subject_action: 罗真伸出手，停在钥匙圈上方半空，没有碰到它
+  emotion:
+    罗真: 未说出口的情感外化
+  camera_setup: insert_hand
+  blocking:
+    罗真:
+      start: dining_table
+      facing: keyring
+  set: 同餐桌
+  transition_out: hard_cut
+  motion_prompt: Extreme close-up insert, 85mm, completely static, camera at table
+    height. Her hand hovers just above the keyring, a visible gap, not touching. The
+    keyring and her hand carry the single brightest warm highlight in the frame.
+  locks:
+  - 钥匙圈几何（与S09/S18必须同一物件）
+  - 手部无首饰
+  risk_tags:
+  - contact_pose
+  - recurring_prop
+  notes: 机位几何已修正（Studio gate反馈）：insert_hand机位后退并降至桌面高度，她起始站位（手/钥匙圈所在的dining_table点）不再出框左侧。独立成组G13（solo）：未触碰间隙必须清晰可读，且钥匙圈几何须严格对上S09，不可批量赌运气。
+  decision: "An extreme close insert at table height: only her right hand and wrist hovering over the worn dark leather keyring on the table corner, a clear gap, never touching; no face, her head is out of frame above the top edge; her sleeve is a dusty rose knit (#C9B1AD); warm evening lamp light from one side, the hand and keyring the only bright point, the room behind dark."   # edited in Studio 2026-12-07
+- id: S18
+  sequence: seq-01
+  scene: 3
+  time:
+  - 86
+  - 90
+  beat: S3-B3
+  tier: C
+  framing: 大特写定格, 85mm
+  composition: 留白式：钥匙圈为唯一清晰主体，四周渐暗至近黑负空间，光仅聚焦在钥匙圈上（brightest patch leads，直接引出黑场）
+  camera: Static，定格保持，随后渐黑过渡到片尾字幕——dip to black。
+  camera_setup: "insert_hand"   # edited in Studio 2026-12-08
+  subject_action: 钥匙圈定格不动，无人物在镜；随后画面渐黑
+  emotion: {}
+  set: 同餐桌角，光逐渐收束至仅剩钥匙圈
+  transition_out: dissolve
+  motion_prompt: Extreme close-up, 85mm, static freeze on the keyring, the only lit
+    object as the room falls into near-dark around it, then dip to black.
+  locks:
+  - 钥匙圈几何必须与S09/S17完全一致——第2集回忆线的关键道具
+  risk_tags:
+  - recurring_prop
+  notes: 字幕'（第1集完）'叠于黑场。emotion为空（纯道具定格），无camera_setup/blocking。独立成组G14（solo）：全集最后一帧+道具参照定稿帧，直接影响第2集物料一致性。
+  caption: （第1集完）
+provenance:
+  task: task_a98558be5216
+  knowledge_pack:
+    name: shot_planning
+    sources:
+    - source: pipeline/team/cards/cinematographer.md
+      path: pipeline/team/cards/cinematographer.md
+      sha256: ccb096bf740fb49100ebe246b73939974aa3407d83d0ecc40a15f8dc608b7f1b
+    - source: pipeline/team/cards/script_supervisor.md
+      path: pipeline/team/cards/script_supervisor.md
+      sha256: db99d1d1dd6ac43c6bd342bcf9e9043796bc0c99918ab82621094b11e6964bac
+    - source: kb/craft/camera-moves.md
+      path: kb/craft/camera-moves.md
+      sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+    - source: kb/craft/composition.md
+      path: kb/craft/composition.md
+      sha256: 749a26195a85f3f7d74e32c4b5b4a7a08a240540ab07da50be69ea9563f4e2ba
+    - source: project.yaml
+      path: pipeline/projects/project/project.yaml
+      sha256: bc4e38db3766effe723dd58ad3dda4fe92d9bfd8c0a376f6a3d1172a39161910
+    - source: source/
+      path: pipeline/projects/project/source/idea.md
+      sha256: d47594d038ed86f6e46a9700c4c757021010cbdbd49b1c9f1aa70b8913a6ea8a
+    - source: source/
+      path: pipeline/projects/project/source/script-spec.yaml
+      sha256: f079846361e8aee5cd6a571b3770799b428c4199ef60a959f116735f4ee3f8ed
+    - source: source/
+      path: pipeline/projects/project/source/source-brief.md
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: structure/
+      path: pipeline/projects/project/structure/story.md
+      sha256: c593d303ca2cfd49f1fa6c565577bdf50873f1842b541c2e8d86aff3ac0be300
+    - source: bibles/
+      path: pipeline/projects/project/bibles/characters.yaml
+      sha256: 06ef6e3667ef847d0ca07e4ac938fb87e04b4361e4917619c47371a6760e1942
+    - source: bibles/
+      path: pipeline/projects/project/bibles/project-look.yaml
+      sha256: 1f663415763c143fbebaee91b6c6de44399bf1f11b6e3c88e7ab781dd46fa450
+    - source: scenes.yaml
+      path: pipeline/projects/project/scenes.yaml
+      sha256: 5f543a775272d62b3613423ac1cf777f9ee106324ae5ad88bb73753c60f26da1
+    - source: shots.yaml
+      path: pipeline/projects/project/shots.yaml
+      sha256: 137d50ce9972463e18a85dd5f4447d72dbbc345c7f21683d66e645d3972fd14a
+    - source: kb/craft/dialogue-scenes.md
+      path: kb/craft/dialogue-scenes.md
+      sha256: 91623968851fd1052c7a44d1407a76530f089920cdec09666db1909777f2d37d
+    missing: []
+    digest: d25a561eb5532a2d43f00b59f4c8627c4de365d9a6250cefeb9f257739c471e9

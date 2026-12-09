@@ -1,0 +1,17 @@
+{
+ "run": {
+  "state": "done",
+  "started": "2026-12-07T14:58:04",
+  "spent": 0.0,
+  "max": 1.0,
+  "model": "openai_flare",
+  "rounds": 2,
+  "check": "structure/stills-check-2026-12-07-20.md",
+  "checks": [
+   "structure/stills-check-2026-12-07-20.md"
+  ],
+  "msg": "Auto-fix done: 0 stills sent, $0.00. Nothing was approved.",
+  "finished": "2026-12-07T14:58:04"
+ },
+ "shots": {}
+}

@@ -70,7 +70,8 @@ def style_suffix(P, stage="still"):
 
 ROLE = {"character": "keep this person's face, hair and costume exactly", "set": "keep this place's look and layout",
         "prop": "keep this object exactly", "reference": "reference for the look only",
-        "look": "reference for the look only (light, colour, mood)"}
+        "look": "reference for the look only (light, colour, mood)",
+        "pair": "height, build and clothes only: keep how tall each person is next to the other, their build and what they wear; not their faces, pose or the background"}
 
 
 def ref_legend(refs, lab):

@@ -1,0 +1,93 @@
+# Flaws found in this project's clips (auto-edit repair pass). Kept per clip, so every plan starts from them.
+# window: source seconds the viewer must not see. fix: trim | hide | bridge | regenerate. confirmed: false = look here.
+flaws:
+- clip: G01_v2_seedance_dreamina.mp4
+  shot: G01
+  flaw: hidden_jump
+  window:
+  - 2.2
+  - 2.6
+  fix: hide
+  words: 'a sudden change at 2.4 s: the model may have cut inside the clip'
+  found_by: measure
+  confirmed: false
+- clip: G01_v2_seedance_dreamina.mp4
+  shot: G01
+  flaw: drift
+  window:
+  - 6.1
+  - 8.1
+  fix: trim
+  words: 'the last 2 s of a long clip, where drift collects: check faces, costumes and positions after 6.1 s'
+  found_by: measure
+  confirmed: false
+- clip: G04_v4_seedance_dreamina.mp4
+  shot: G04
+  flaw: drift
+  window:
+  - 8.1
+  - 10.1
+  fix: trim
+  words: 'the last 2 s of a long clip, where drift collects: check faces, costumes and positions after 8.1 s'
+  found_by: measure
+  confirmed: false
+- clip: G05_v4_seedance_dreamina.mp4
+  shot: G05
+  flaw: drift
+  window:
+  - 6.0
+  - 8.0
+  fix: trim
+  words: 'the last 2 s of a long clip, where drift collects: check faces, costumes and positions after 6.0 s'
+  found_by: measure
+  confirmed: false
+- clip: G10_v2_seedance_dreamina.mp4
+  shot: G10
+  flaw: drift
+  window:
+  - 7.0
+  - 9.0
+  fix: trim
+  words: 'the last 2 s of a long clip, where drift collects: check faces, costumes and positions after 7.0 s'
+  found_by: measure
+  confirmed: false
+- clip: G11_v1_seedance_dreamina.mp4
+  shot: G11
+  flaw: drift
+  window:
+  - 7.0
+  - 9.0
+  fix: trim
+  words: 'the last 2 s of a long clip, where drift collects: check faces, costumes and positions after 7.0 s'
+  found_by: measure
+  confirmed: false
+- clip: G11b_v1_seedance_dreamina.mp4
+  shot: G11b
+  flaw: drift
+  window:
+  - 6.0
+  - 8.0
+  fix: trim
+  words: 'the last 2 s of a long clip, where drift collects: check faces, costumes and positions after 6.0 s'
+  found_by: measure
+  confirmed: false
+- clip: G12_v2_seedance_dreamina.mp4
+  shot: G12
+  flaw: hidden_jump
+  window:
+  - 2.4
+  - 2.8
+  fix: hide
+  words: 'a sudden change at 2.6 s: the model may have cut inside the clip'
+  found_by: measure
+  confirmed: false
+- clip: G12_v2_seedance_dreamina.mp4
+  shot: G12
+  flaw: drift
+  window:
+  - 6.0
+  - 8.0
+  fix: trim
+  words: 'the last 2 s of a long clip, where drift collects: check faces, costumes and positions after 6.0 s'
+  found_by: measure
+  confirmed: false

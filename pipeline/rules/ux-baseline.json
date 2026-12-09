@@ -1,0 +1,60 @@
+{
+ "cut": {
+  "pass": true,
+  "words_above_fold": 99,
+  "primary": 1,
+  "fails": []
+ },
+ "room": {
+  "pass": true,
+  "words_above_fold": 54,
+  "primary": 0,
+  "fails": []
+ },
+ "story": {
+  "pass": false,
+  "words_above_fold": 151,
+  "primary": 1,
+  "fails": [
+   "151 words on the first screen (max 150)"
+  ]
+ },
+ "refs": {
+  "pass": true,
+  "words_above_fold": 94,
+  "primary": 0,
+  "fails": []
+ },
+ "scenes": {
+  "pass": true,
+  "words_above_fold": 56,
+  "primary": 0,
+  "fails": []
+ },
+ "shots": {
+  "pass": true,
+  "words_above_fold": 140,
+  "primary": 0,
+  "fails": []
+ },
+ "beats": {
+  "pass": true,
+  "words_above_fold": 98,
+  "primary": 0,
+  "fails": []
+ },
+ "bridge": {
+  "pass": true,
+  "words_above_fold": 143,
+  "primary": 1,
+  "fails": []
+ },
+ "jobs": {
+  "pass": false,
+  "words_above_fold": 325,
+  "primary": 0,
+  "fails": [
+   "325 words on the first screen (max 150)"
+  ]
+ }
+}

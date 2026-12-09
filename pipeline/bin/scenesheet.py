@@ -78,6 +78,8 @@ def obj(label):
 
 
 def human(mark):
+    if isinstance(mark, (list, tuple)):
+        return "(%s, %s)" % (mark[0], mark[1])
     return str(mark).replace("_", " ")
 
 
@@ -444,7 +446,7 @@ def build_scene(p, scene, shots, all_scenes, aspect, today=None):
 
     def LN(m):
         """A line end in words: the person who stands on that mark, else the mark's name."""
-        ow = mark_owner.get(m)
+        ow = None if isinstance(m, (list, tuple)) else mark_owner.get(m)
         return "%s (%s)" % (labels.get(ow, ow), human(m)) if ow and human(m) != labels.get(ow, ow) else human(m)
     people_pts = []
     for ch, ent in track.items():
@@ -755,7 +757,7 @@ def build_scene(p, scene, shots, all_scenes, aspect, today=None):
             def an_for(vx):
                 return "start" if vx > 0.35 else "end" if vx < -0.35 else "middle"
             g = 14
-            lab_svg.append(P.place("line of action: %s to %s" % (labels.get(mark_owner.get(line[0]), human(line[0])), labels.get(mark_owner.get(line[1]), human(line[1]))), q[0], q[1], "small",
+            lab_svg.append(P.place("line of action: %s to %s" % tuple((labels.get(mark_owner.get(e_), human(e_)) if not isinstance(e_, (list, tuple)) else "(%s, %s)" % (_num(e_[0]), _num(e_[1]))) for e_ in (line[0], line[1])), q[0], q[1], "small",
                                    cands=[(-nx * g * s_, -ny * g * s_ + 4, an_for(-nx)) for s_ in (1, 2, 3)]))
             lab_svg.append(P.place("cameras stay on this side", q[0], q[1], "lbl",
                                    cands=[(nx * g * s_, ny * g * s_ + 4, an_for(nx)) for s_ in (1, 2, 3, 4)]))
@@ -1159,7 +1161,7 @@ def sheets_for(d, p, shots, scene=None, today=None):
 
 
 def out_path(d, sid):
-    return os.path.join(d, "structure", "scene-sheet-%s.html" % re.sub(r"[^A-Za-z0-9_.-]+", "-", sid))
+    return os.path.join(d, "structure", "scene-sheet-%s.html" % re.sub(r"[^A-Za-z0-9_.-]+", "-", str(sid)))
 
 
 # ---------------------------------------------------------------- page template: the QIONGQI sheet's CSS, unchanged, plus a marked block of additions

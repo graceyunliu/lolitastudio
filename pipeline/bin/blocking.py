@@ -180,13 +180,89 @@ def prompt_line(c, lay):
     return f'Layout: {"; ".join(parts)}. Camera {ang}, {c.get("lens", 35)}mm. Everyone holds these positions.'
 
 
+_CN_SIDE = {"左三分之一": "left third", "居左": "left third", "右三分之一": "right third", "居右": "right third",
+            "居中": "center", "正中": "center", "中轴": "center"}
+_CN_RX = "|".join(sorted(_CN_SIDE, key=len, reverse=True))
+
+
+def wanted_side(comp, name, n_people):
+    """Which side the shot list asks for, read from Chinese or English text. None when it does not say."""
+    if not comp:
+        return None
+    m = re.search(re.escape(name) + r"[^。；;\n]{0,14}?(" + _CN_RX + ")", comp)
+    if m:
+        return _CN_SIDE[m.group(1)]
+    low = comp.lower()
+    if n_people == 1:
+        hits = {_CN_SIDE[k] for k in re.findall(_CN_RX, comp)}
+        if re.search(r"left third|thirds?\s*l\b", low): hits.add("left third")
+        if re.search(r"right third|thirds?\s*r\b", low): hits.add("right third")
+        if len(hits) == 1:
+            return hits.pop()
+    return None
+
+
+def shot_flags(s, lay, c):
+    """Plain-words reasons this shot disagrees with its own blocking. [(who, text)]"""
+    out = []
+    comp = str(s.get("composition") or "")
+    framing = str(s.get("framing") or "")
+    wants = {L["name"]: wanted_side(comp, L["name"], len(lay)) for L in lay}
+    def _turn():
+        # smallest camera turn (degrees, + is counter-clockwise) that puts everyone with a wanted side there
+        if not any(wants.values()) or c.get("facing") is None:
+            return None
+        for d in sorted(range(-60, 61), key=abs):
+            c2 = dict(c, facing=c["facing"] + d)
+            ok = True
+            for L in lay:
+                u = project(c2, L["start"])[0]
+                if wants[L["name"]] and (u is None or side(u) != wants[L["name"]]):
+                    ok = False; break
+            if ok:
+                return d
+        return None
+    cam_txt = str(s.get("camera") or "") + " " + str(s.get("subject_action") or "")
+    ots = bool(re.search(r"OTS|过肩", framing + comp))
+    for L in lay:
+        if ots and L["depth"] < 2.5 and L["facing"] and "back to camera" in L["facing"]:
+            continue  # the shoulder in the foreground of an over-the-shoulder shot
+        want = wanted_side(comp, L["name"], len(lay))
+        if want and L["u"] is not None and L["side"] != want:
+            d = _turn()
+            hint = "" if d is None else (f'; turning the camera {abs(d)} degrees {"left (counter-clockwise)" if d > 0 else "right (clockwise)"}, to facing {c["facing"] + d:g}, puts everyone where the shot list wants' if d else "")
+            if d is None:
+                hint = "; no camera turn alone fixes both people, so move a mark or the camera position"
+            out.append((L["name"], f'shot list wants {L["name"]} on the {want}; the blocking puts them {L["side"]}{hint}'))
+    is_cu = bool(re.search(r"CU|特写", framing))
+    for L in lay:
+        f = L["facing"] or ""
+        if is_cu and len(lay) == 1 and "back to camera" in f:
+            _f = L.get("facing_deg"); _p = L["start"]
+            _h = ""
+            if _f is not None:
+                _x, _y = _p[0] + 2.2 * math.cos(math.radians(_f)), _p[1] + 2.2 * math.sin(math.radians(_f))
+                _h = f'; a camera at [{_x:.1f}, {_y:.1f}] facing {(_f + 180) % 360:.0f} sees their face (check it stays on the camera side of the 180-degree line)'
+            out.append((L["name"], f'close-up of {L["name"]} but they have their back to camera; face the mark or move the camera{_h}'))
+        if "facing camera" in f and re.search(r"背后|背面|从后|over the shoulder", cam_txt):
+            out.append((L["name"], f'{L["name"]} faces the camera, but the shot text follows them from behind'))
+    if len(lay) == 2 and re.search(r"对称|同景深|居中对称", comp):
+        gap = abs(lay[0]["depth"] - lay[1]["depth"])
+        if gap > 3:
+            out.append(("both", f'shot list asks for a symmetric two-shot but {lay[0]["name"]} and {lay[1]["name"]} are {gap:.0f} m apart in depth; put them at the same depth'))
+    return out
+
+
 def check(scene_by_id, shots, names):
     issues = []
     last = {}  # char -> (scene, end pos, shot id, u_end)
     prev = None
     seen = set()
     for s in shots:
-        if s.get("status") == "cut" or not s.get("scene") or not s.get("camera_setup"):
+        if s.get("status") == "cut" or not s.get("scene"):
+            continue
+        if not s.get("camera_setup"):
+            issues.append((s["id"], "no camera setup, so its place, height and the 180-degree line cannot be checked; add one in the scene"))
             continue
         sc = scene_by_id.get(s["scene"])
         if not sc:
@@ -195,6 +271,8 @@ def check(scene_by_id, shots, names):
             c, lay = shot_layout(sc, s, names)
         except KeyError as e:
             issues.append((s["id"], str(e))); continue
+        for _who, _txt in shot_flags(s, lay, c):
+            issues.append((s["id"], _txt))
         tr_in = (prev or {}).get("transition_out", "hard_cut") if prev else None
         comp = str(s.get("composition") or "").lower()
         want = "left third" if re.search(r"thirds?\s*l\b|left third", comp) else "right third" if re.search(r"thirds?\s*r\b|right third", comp) else "center" if "center" in comp or "centre" in comp else None

@@ -1,0 +1,77 @@
+{
+ "1 First sight": {
+  "setup": "A young immortal general returns to the heavens and sees, for the first time, the palace maid who once saved him.",
+  "order": [
+   {
+    "label": "Collision",
+    "arm": "B",
+    "text": "Fast cuts on the beat: the palace, the crowd, she runs and collides with him, the tray falls, close-ups of both surprised faces."
+   },
+   {
+    "label": "Still and slow",
+    "arm": "T",
+    "text": "He kneels in the hall, eyes closed; she passes behind him carrying lanterns. Extreme close-up: his eyes open. He turns his head toward her and holds. Four long shots, no lines."
+   },
+   {
+    "label": "Bridge meeting",
+    "arm": "B",
+    "text": "A slow push-in across the cloud palace; they meet on a bridge. Medium two-shot, shallow focus, falling petals, soft celestial light; they smile."
+   },
+   {
+    "label": "Seen in pieces",
+    "arm": "T",
+    "text": "Her hem, her hand on the lantern, one eye. His view of her through a lattice. Backlight crosses her face as she looks up; the look between them holds."
+   }
+  ]
+ },
+ "2 Awakening": {
+  "setup": "The quiet maid's hidden power wakes when he is struck down in front of her.",
+  "order": [
+   {
+    "label": "She rises",
+    "arm": "B",
+    "text": "Medium shot: she rises into the air, a glowing aura, slow-motion hair, enemies thrown back by a shockwave."
+   },
+   {
+    "label": "Mark on the face",
+    "arm": "T",
+    "text": "Macro: the mark on her forehead ignites and settles as her face hardens. The camera drops low; she stares straight into the lens."
+   },
+   {
+    "label": "Hands and sun",
+    "arm": "T",
+    "text": "Her hands cross over her face and pull away, light following her fingers; she is changed. Camera below her, a sunburst behind."
+   },
+   {
+    "label": "Energy burst",
+    "arm": "B",
+    "text": "Wide: golden energy explodes around her body, the camera spins 360 degrees around her, wind and debris, the music swells."
+   }
+  ]
+ },
+ "3 Sacrifice": {
+  "setup": "He takes the heavenly punishment meant for her.",
+  "order": [
+   {
+    "label": "Rain goodbye",
+    "arm": "B",
+    "text": "Rainy night, slow pull-back as they say goodbye; tears, a close-up of trembling lips, sad music."
+   },
+   {
+    "label": "Full speed",
+    "arm": "T",
+    "text": "He steps in front of her; the blow lands at full speed. Slow motion only as he falls. Her face, no scream, held while the light leaves him."
+   },
+   {
+    "label": "No words",
+    "arm": "T",
+    "text": "He looks back at her once and says nothing, then turns into the punishment. We stay on her face; the strike lands off screen, only its sound."
+   },
+   {
+    "label": "Dies in her arms",
+    "arm": "B",
+    "text": "Slow-motion embrace on the execution platform; she screams his name, he dies in her arms, a white flash."
+   }
+  ]
+ }
+}

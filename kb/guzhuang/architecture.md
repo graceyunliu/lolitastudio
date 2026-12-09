@@ -39,3 +39,12 @@ Ming and Qing palaces with all-yellow glazed roofs are the model's default "Chin
 
 ## Location bible (F23)
 *From: cards/20261127_qiyue_yaowanggu.* For a recurring place, draw overview map, building plan, interior plan and eye-level scene cards with shared numbers before writing scene sheets. Example set: 药王谷 (仙侠 medicine valley: bamboo maze, spirit waterfall and pool, three-courtyard main hall, herb terraces, pill furnace, clinic).
+
+## Place list for 仙侠 / 古装 worlds (options, not a template)
+*From: cards/20261207_dingdian_xuanhuan45 (45 places in five zones, each with shot size, what is in frame and a mood word). The render there is AI illustration; we take the places, not the look.*
+
+When a story needs more places (a 30 s 仙侠 / 武侠 music video wants four or more, `../story/structure.md`), pick from the five zones so each place reads as a different world: 山川秘境 (cliff above cloud, waterfall gorge, bridge over a chasm, snow pass, cave lake, cliff plank road, bamboo after rain, twin peaks in a storm), 古城街巷 (gate, morning market, rain lane, teahouse, night market, ridge above the city, river landing, lantern street, wall), 宫廷殿宇 (golden hall, long corridor, garden, study, banquet hall, underground palace, star terrace, 冷宫, palace gate), 江湖驿途 (mountain path, tea shed, inn, ferry, arch bridge, post station, frontier gate, bamboo path, snow road home), 仙门宗派 (sect gate, cloud stairs, training ground, library, spirit pool, alchemy room, floating palace, forbidden ground, sword platform).
+- Write each set line in the card's order: shot size, what is in frame, one mood word.
+- Some places carry a beat by themselves (冷宫 a fall from favour, 风雪归途 going home, 雷雨双峰 a standoff, 禁地 a rule, 问剑台 a test): offer them to the Showrunner when a beat needs a place.
+- Overlap: the 仙门宗派 zone covers the same kind of places as the 药王谷 sect valley (cards/20261127_qiyue_yaowanggu: scripture pavilion, spirit pool, pill furnace, forbidden ground). For a place that recurs across a series, build it as a location bible (formulas.md F23) rather than picking single shots from this list.
+- Rules 1 to 10 above still apply: one era per shot, single named things, no famous real place names.

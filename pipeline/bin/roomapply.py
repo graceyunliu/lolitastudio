@@ -19,9 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # field -> the words a card uses (ux-spec v2). Nothing else is ever written from a card.
 EDIT_FIELDS = {"motion_prompt": "motion prompt", "camera": "camera", "framing": "framing", "composition": "composition",
-               "subject_action": "action", "start_frame": "start frame text", "end_frame": "end frame text", "emotion": "feeling",
+               "subject_action": "action", "camera_setup": "camera setup", "start_frame": "start frame text", "end_frame": "end frame text", "emotion": "feeling",
                "set": "set", "sfx": "sound", "beat": "beat title", "lyric": "lyric", "notes": "notes"}
-ORDER = ["beat", "lyric", "framing", "composition", "camera", "subject_action", "emotion", "set", "sfx", "start_frame", "end_frame",
+ORDER = ["beat", "lyric", "framing", "composition", "camera", "camera_setup", "subject_action", "emotion", "set", "sfx", "start_frame", "end_frame",
          "motion_prompt", "notes"]
 FIELD_ALIAS = {"motion": "motion_prompt", "prompt": "motion_prompt", "motion_text": "motion_prompt", "video_prompt": "motion_prompt",
                "camera_line": "camera", "camera_move": "camera", "action": "subject_action", "start": "start_frame",
@@ -111,8 +111,73 @@ def _safe_file(d, rel):
     return f, None
 
 
+# Dec 8 (AGE-420): a card can also change one camera or mark of scenes.yaml, make a new camera, or give a shot its camera setup.
+SCENE_FIELDS = {"at": "position", "facing": "facing", "height": "height", "lens": "lens", "setup": "whole camera"}
+
+
+def _scene_doc(d):
+    import yaml
+    try:
+        return yaml.safe_load(open(os.path.join(d, "scenes.yaml"), encoding="utf-8")) or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _scene_obj(doc, sid):
+    return next((x for x in (doc.get("scenes") or []) if isinstance(x, dict) and str(x.get("id")) == str(sid)), None)
+
+
+def _scene_current(d, tg):
+    """The JSON text of the camera field / mark / camera now, '' when it is not there yet, None when the scene is gone."""
+    sc = _scene_obj(_scene_doc(d), tg["scene"])
+    if sc is None:
+        return None
+    if tg.get("mark"):
+        v = (sc.get("marks") or {}).get(tg["mark"])
+    else:
+        cam = (sc.get("cameras") or {}).get(tg["camera"])
+        v = cam if tg["field"] == "setup" else (cam or {}).get(tg["field"])
+    return "" if v is None else json.dumps(v, ensure_ascii=False)
+
+
+def _scene_parse(field, text):
+    """-> (normalized JSON text, None) or (None, reason). field 'mark' is an [x, y] mark."""
+    try:
+        v = json.loads(text) if isinstance(text, str) else text
+    except ValueError:
+        return None, "the value must be JSON, for example [1.5, -2] or 1.55"
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    pt = lambda x: isinstance(x, list) and len(x) == 2 and all(num(y) and abs(y) <= 60 for y in x)
+    if field in ("at", "mark"):
+        if not pt(v):
+            return None, "a position is two numbers in metres, like [1.5, -2]"
+    elif field == "facing":
+        if not (num(v) and -360 <= v <= 720):
+            return None, "facing is an angle in degrees (0 = east, counter-clockwise)"
+    elif field == "height":
+        if not (num(v) and 0.2 <= v <= 6):
+            return None, "camera height is metres, 0.2 to 6"
+    elif field == "lens":
+        if not (num(v) and 12 <= v <= 300):
+            return None, "lens is millimetres, 12 to 300"
+    elif field == "setup":
+        if not (isinstance(v, dict) and pt(v.get("at")) and num(v.get("facing")) and num(v.get("height")) and num(v.get("lens"))):
+            return None, "a new camera needs at [x, y], facing, height and lens"
+        v = {k: v[k] for k in ("at", "facing", "height", "lens")}
+    else:
+        return None, f"{field} cannot be changed from the Room"
+    return json.dumps(v, ensure_ascii=False), None
+
+
+def _is_field(tg):
+    return bool(tg.get("shot")) or tg.get("scene") is not None
+
+
 def label_for(card):
     pk, tg = card["pkind"], card["target"]
+    if pk == "edit" and tg.get("scene") is not None:
+        what = f"mark {tg['mark']}" if tg.get("mark") else f"camera {tg['camera']} {SCENE_FIELDS[tg['field']]}"
+        return f"Scene {tg['scene']} · {what}"
     if pk == "edit":
         return f"{tg['shot']} · {EDIT_FIELDS[tg['field']]}" if tg.get("shot") else f"{os.path.basename(tg['file'])} · passage"
     if pk == "frames":
@@ -154,7 +219,28 @@ def check(pid, p, shots=None, *, cut=None, seat=None):
             return None, "no new text given"
         if len(text) > MAX_TEXT:
             return None, f"the new text is over {MAX_TEXT} characters"
-        if a.get("file"):
+        if a.get("scene") is not None:
+            sc = _scene_obj(_scene_doc(d), a["scene"])
+            if sc is None:
+                return None, f"scene {a['scene']} does not exist"
+            mark, camn = str(a.get("mark") or "").strip(), str(a.get("camera") or "").strip()
+            if bool(mark) == bool(camn):
+                return None, "name one camera or one mark"
+            fld = "mark" if mark else str(a.get("field") or ("setup" if camn not in (sc.get("cameras") or {}) else "")).strip()
+            if mark and mark not in (sc.get("marks") or {}):
+                return None, f"mark {mark} is not in scene {a['scene']}"
+            if camn and fld != "setup" and camn not in (sc.get("cameras") or {}):
+                return None, f"camera {camn} is not in scene {a['scene']}; use field setup to make it"
+            val, why = _scene_parse(fld, text)
+            if why:
+                return None, why
+            tg = {"scene": str(a["scene"]), "field": "at" if mark else fld}
+            tg["mark" if mark else "camera"] = mark or camn
+            cur = _scene_current(d, tg)
+            if cur is not None and flat(cur) == flat(val):
+                return None, "it already says that"
+            card.update(target=tg, text=val, base=cur or "")
+        elif a.get("file"):
             f, why = _safe_file(d, a["file"])
             if not f:
                 return None, why
@@ -178,6 +264,11 @@ def check(pid, p, shots=None, *, cut=None, seat=None):
                 return None, f"shot {sid} does not exist"
             if fld not in EDIT_FIELDS:
                 return None, f"{fld or 'that field'} cannot be changed from the Room"
+            if fld == "camera_setup":
+                shot_ = next(s for s in shots if s.get("id") == sid)
+                sc_ = _scene_obj(_scene_doc(d), shot_.get("scene"))
+                if sc_ is None or text.strip() not in (sc_.get("cameras") or {}):
+                    return None, f"{text.strip()} is not a camera of scene {shot_.get('scene')}; make it first"
             cur = next(s for s in shots if s.get("id") == sid).get(fld)
             if cur is not None and not isinstance(cur, str):
                 return None, f"{sid} {EDIT_FIELDS[fld]} is not plain text"
@@ -257,6 +348,8 @@ def _current(pid, card):
     """The text in the file now for an edit card, or None when the passage is gone (a file edit)."""
     d = _proj(pid)
     tg = card["target"]
+    if tg.get("scene") is not None:
+        return _scene_current(d, tg)
     if tg.get("shot"):
         s = next((x for x in _raw_shots(d) if x.get("id") == tg["shot"]), None)
         if s is None:
@@ -274,7 +367,7 @@ def _is_now(pid, card, text):
     cur = _current(pid, card)
     if cur is None:
         return False
-    if card["target"].get("shot"):
+    if _is_field(card["target"]):
         return flat(cur) == flat(text)
     return cur.count(text) == 1
 
@@ -305,7 +398,7 @@ def states(room_id, lines=None):
         try:
             if st["state"] in ("new", "failed"):
                 cur = _current(room_id, c)
-                if c["target"].get("shot"):
+                if _is_field(c["target"]):
                     stale = flat(cur) != flat(c.get("base"))
                     now = cur
                 else:
@@ -350,6 +443,8 @@ def _changes_row(room_id, what, who, why, backup, verb="Applied"):
 
 def _target_file(pid, card):
     d = _proj(pid)
+    if card["target"].get("scene") is not None:
+        return os.path.join(d, "scenes.yaml")
     return os.path.join(d, "shots.yaml") if card["target"].get("shot") else os.path.realpath(os.path.join(d, card["target"]["file"]))
 
 
@@ -368,6 +463,36 @@ def _backup(room_id, pid_, f):
 def _write(pid, card, text, W):
     """Write `text` into the card's target through the drawer's functions; -> (ok, msg)."""
     tg = card["target"]
+    if tg.get("scene") is not None:
+        import yaml
+        f = os.path.join(_proj(pid), "scenes.yaml")
+        doc = yaml.safe_load(open(f, encoding="utf-8")) or {}
+        sc = _scene_obj(doc, tg["scene"])
+        if sc is None:
+            return False, f"scene {tg['scene']} was not found in scenes.yaml"
+        val = json.loads(text) if text != "" else None
+        if tg.get("mark"):
+            sc.setdefault("marks", {})[tg["mark"]] = val
+        else:
+            cams = sc.setdefault("cameras", {})
+            if tg["field"] == "setup":
+                if val is None:
+                    cams.pop(tg["camera"], None)
+                else:
+                    cams[tg["camera"]] = dict(val, aspect=(cams.get(tg["camera"]) or {}).get("aspect", next((c.get("aspect") for c in cams.values() if c.get("aspect")), "16:9")))
+            else:
+                cams[tg["camera"]][tg["field"]] = val
+        tmp = f + ".tmp"
+        open(tmp, "w", encoding="utf-8").write(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=1000))
+        os.replace(tmp, f)
+        try:
+            import blocking
+            blocking.load_scenes(_proj(pid))
+        except Exception as e:
+            return False, f"scenes.yaml no longer reads ({type(e).__name__})"
+        if not _is_now(pid, card, text) and not (text == "" and flat(_current(pid, card)) == ""):
+            return False, "scenes.yaml did not read back the new value"
+        return True, None
     if tg.get("shot"):
         if tg["field"] == "motion_prompt":
             r = W["motion"](pid, tg["shot"], text)
@@ -407,14 +532,14 @@ def _do(room_id, line, to_text, from_text, force, W, verb):
     f = _target_file(room_id, card)
     with W["lock"]:
         cur = _current(room_id, card)
-        if card["target"].get("shot"):
+        if _is_field(card["target"]):
             same = cur is not None and flat(cur) == flat(from_text)
         else:
             same = cur is not None and cur.count(from_text) == 1
         if not same and not force:
             return {"id": pid_, "ok": False, "state": "stale", "now": cur, "msg": "Changed since this was proposed." if verb == "Applied"
                     else "Changed since it was applied: undo not possible."}
-        if not card["target"].get("shot") and (cur is None or cur.count(from_text) != 1):
+        if not _is_field(card["target"]) and (cur is None or cur.count(from_text) != 1):
             return {"id": pid_, "ok": False, "state": "stale", "now": cur, "msg": "The passage is no longer there."}
         b = _backup(room_id, pid_, f)
         card["_from"] = from_text

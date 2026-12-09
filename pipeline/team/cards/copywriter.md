@@ -28,7 +28,7 @@ You can read `/Users/graceliu/lolitagc/kb/guzhuang/`. Open only:
 
 ## Dialogue (projects with `dialogue` in modules)
 
-Open the release note in `/Users/graceliu/lolitagc/kb/craft/dialogue-scenes.md`: words the platform may filter (药 as YAO in 长安有妖) and the film-plus-shot-table process format.
+For titles and captions that name a feeling, use the precise word and its classical line from `/Users/graceliu/lolitagc/kb/story/emotions.md` instead of a stock phrase. Open the "Release" section of `/Users/graceliu/lolitagc/kb/craft/dialogue-scenes.md` (rules 29 and 30): bilingual subtitles for the English-speaking audience, and words the platform may filter (药 as YAO). The film-plus-shot-table process format is under its References (长安有妖).
 
 ## How you speak
 

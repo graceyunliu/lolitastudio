@@ -1,0 +1,27 @@
+{
+ "prompt": "Character reference for 杨也: the same person shown twice side by side, a head-and-shoulders portrait facing camera and a full-length standing view, neutral expression, plain light grey studio background, soft even light, photoreal film still, East Asian contemporary adult. Follow this character bible exactly (face anchors first; where it lists looks for different scenes, use the look for the most scenes):\nsignature_anchor_locked_every_shot: 浓眉（剧本明确提及）、直鼻、略方的下颌线——五年跨度中骨相不变，脸的'瘦/饱满'靠皮下脂肪和皮肤状态的差异表现，不改变骨架\nage_34_scene1:\n  wardrobe: '低调收敛的深色大衣或高领针织，颜色落在展厅冷色板（石墨灰 #5C636B / 雾蓝灰）区间，目的是让他在人群和墙色中先''隐''后''显''——镜头找到他之前他不抢眼'\n  face_state: 脸型比五年前更饱满、气色更均匀，眼下无明显青色——读'他也缓过来了，但没走近'\n  note: 剧本未写明他第1场的具体穿着，以上为production design的合理补全，非剧情改写\nage_28_scenes2_3:\n  wardrobe: 高领毛衣 + 牛仔裤（剧本原文），毛衣颜色落在黄昏未完色板的深调（#7C6668 或炭灰），与罗真的暖色形成'他冷她暖'的轻微对比而非强对立\n  face_state: 脸瘦，几缕碎发垂额前遮浓眉，眼下发青（剧本原文）——皮肤光泽做得更干、更不均匀，体现疲惫状态（Realism check：uneven\n    micro-roughness, faint dryness）\n\nFraming Wide 16:9 landscape frame. No text, no labels, no captions.",
+ "refs": [],
+ "model": "gpt-image-2.5-flare",
+ "still_model": "openai_flare",
+ "provider": "openai",
+ "size": "2048x1152",
+ "quality": "high",
+ "prediction": "openai-1796641047-1",
+ "est_cost": 0.1508,
+ "cost_usd": 0.04475,
+ "cost_src": "usage",
+ "usage": {
+  "input_tokens": 472,
+  "input_tokens_details": {
+   "image_tokens": 0,
+   "text_tokens": 472
+  },
+  "output_tokens": 1413,
+  "output_tokens_details": {
+   "image_tokens": 1413,
+   "text_tokens": 0
+  },
+  "total_tokens": 1885
+ },
+ "usage_images_in_call": 1
+}

@@ -1,92 +1,92 @@
-# Dialogue scenes in AI 短剧
+# Dialogue scenes
 
-How a short drama with spoken lines is covered, timed and prompted. Each rule says where it was seen. Seen once = a hypothesis; test it in a Studio project before treating it as proven.
+How a scene where people speak is written, covered, generated, cut and released. One file for every seat, used only when the project has `dialogue` in its modules (like the fight files for `fight`). Each seat reads its own section below.
 
-Main reference: 长安有妖 (@小夏和大明湖, Dec 1, 2026; `sources/narrative-refs/20261201_xiaoxia_changanyouyao_*`). 318.5 s, 69 shots, about 96 subtitle lines, 4 sets.
+**What goes in this file:** a rule that only matters when people talk (or a voice speaks). A rule that is true for any film goes in the general file that seat already reads: framing and staging in `composition.md`, cutting and rhythm in `editing.md`, prompts in `seedance-prompting.md`, story shapes in `../story/structure.md`, moves in `techniques.yaml`, colour in `../shenmei/palettes.md`, story ideas in `../story/concepts/`.
 
-## The numbers (长安有妖)
+Rule numbers are stable IDs (seat cards and lesson L075 cite them); new rules get the next number, wherever they sit. Each rule says where it was seen; seen once is a hypothesis until a Studio project proves it. The references and their numbers are at the end.
 
-| Measure | Value |
-|---|---|
-| Shots | 69 in 318.5 s; mean 4.6 s, median 4.4 s, shortest 0.7 s, longest 13.0 s |
-| Shots that carry a line | 43, median 5.3 s |
-| Shots with no line | 26, median 2.7 s (inserts, stakeout, world shots) |
-| Under 2 s / over 8 s | 11 / 8 (the 8 long ones are group tables, the room wide, two confessions and the alley establishing shot) |
-| Where the lines land (90 sampled line moments) | 20 on a front close-up of a face, 44 on wides, group shots and over-the-shoulder shots, 6 on hand or prop details, 20 on other shots (moving, half-face, door) |
-| Light words in the 69 descriptions | 暖 19, 烛 12, 冷 3; every description names a light source or a depth layer (前景, 虚化, 焦外) |
+## Script (Showrunner, Script supervisor)
 
-## Rules
+1. **Mark every line `face`, `over` or `vo`.** Most lines do not sit on a talking face: in 长安有妖 only about one line in five lands on a front close-up; the rest play over the listener's reaction, an over-the-shoulder from behind the speaker, the group, or a hand (shot 064: four lines of a confession over a hand at the sleeve). Only `face` lines get a lip-synced close-up; `over` and `vo` lines are dubbed over shots where no mouth has to match. This is the main defence against bad lip sync. *Seen: 长安有妖; Stay invisible (rule 15). Lesson L075. Studio's warnings "lip sync in a wide shot" and "speaker not in frame" should accept a line marked `over`.*
+5. **Exposition as orders over pictures, then trust silence.** The cold open lays out the case in five lines spoken as instructions ("阿墨你去盯着刘老板 / 他有什么异常直接拿下") over two establishing shots, then 43 s and 12 shots pass with no line. *Seen: 长安有妖.*
+8. **Comedy from a character lowering himself.** The suspect bargains, blusters, then lies small ("我上茅房不行吗"), each answered by an officer's reaction close-up. *Seen: 长安有妖.*
+9. **End on the world, not the case.** After "终于结案了", four short shots of ordinary life and the two officers walking into the crowd. *Seen: 长安有妖.*
+13. **The narrator lands the joke over someone else's held reaction.** "That afternoon, I did two things. First, I assaulted the soccer captain. Second, I made an enemy for life." plays over the captain's bruised eye (2 to 4 s holds), not over her face. The counted list times the punchline. *Seen: Stay invisible.*
+16. **End on other people talking about her.** Unseen students' lines ("I heard she broke his nose") over her walking down the hall; the world reacts and hooks the next episode. *Seen: Stay invisible.*
+18. **A voiceover line rhymes with the image instead of describing it.** "可红烛照不暖夜色" over an extreme close-up of her eye; "有些门，走进去是囚笼" over candles, then blood on the hall floor. Objects carry the story. *Seen: 《玄霜令》.*
+22. **Voiceover only where the picture can't do the job.** Two jobs Grace keeps: the premise in the first seconds, and the rules of the world with their stakes (shapes in `../story/structure.md`, "Voiceover openings"). Not kept: introducing the cast one line per person (it plays like a slideshow; use name cards, `editing.md`), or asides that narrate what we can see. Voiceover is popular in AI 短剧 partly because it needs no lip sync and covers stiff shots; that is a cost reason, not a quality one. Grace (Dec 7) is not sure voiceover is better in general. *Seen: 悍妻进门, 我妈的闺蜜 Ep 3, 《黄大仙》.*
+23. **Plan speech rate per character.** Measured 3.5 to 7.2 Chinese characters per second; most dialogue sits at 4.7 to 5.7. Slow (about 3.5) reads measured or comic (《黄大仙》); fast and flat (about 7) reads as holding feelings back (《徐徐赴新光》); a child speaks slowest in her scene (《年下舅舅》). Write who rushes and who holds back into the script, and the Seedance engineer writes it into the delivery (rule 26). *Seen: six 短剧, Dec 7.*
+24. **Lines butt together; the long pause goes right after the line that changes the scene.** The median gap between lines is 0 to 0.4 s. Pauses over 1 s are rare and placed: a joke beat after each suitor's line, and about 10 s with no words right after "日子定在明天" (《徐徐赴新光》) and "舅舅马上就到" (《年下舅舅》), filled with objects (`editing.md`, "Wordless object stretch"). *Seen: six 短剧, Dec 7. Grace keeps the wordless object stretch.*
+31. **Words by job (modern drama; Grace picked it as a rule, Dec 8).** Voiceover carries the time jumps and the stakes: a first-person voice over the past while the present keeps the spoken lines (越禾医院: the 拉萨 snow, the 仓央嘉措 poem, the airport kiss all under voiceover; the conversation at the lamp-lit wall spoken); one voiceover line frames the world before anyone speaks and a second turns it (《漂亮的恶意》: 是一场早就写好输赢的游戏 / 直到这天，出现了一个不知道自己该输的人). Backstory goes on a screen the character reads, not in a voice (《冬屿来信》: the mother's texts in the car). People are introduced by name cards (rule 22). Spoken lines stay in the present, about 4 to 4.5 characters a second in a calm piece. *Seen: `sources/narrative-refs/20261208_yuexiashuwu-*`, `_haidixie-*`, `_songlu-*`.*
+37. **Tender small talk carries the feeling.** Everyday lines about work, the phone's sound, the laptop on the sofa (怕吵你啊 / 小点就行，我想听的 / 顺手就过来了) say what nobody says outright; short lines at about 4.7 characters a second with 0.3 to 1 s gaps. The same technique turned around is 罗真与杨也's 事务 dialogue hiding the break-up. Grace picked it (Dec 8). *Seen: `sources/narrative-refs/20261208_xiaoyuchuan-*`.*
+38. **Let the world say the line.** A station announcement closes the scene and does the romantic beat (下一站缘分路站, 本次列车开往幸福路方向); a first-person voiceover sets up the habit (只要在他身旁站上三站，就能继承他的座位). Grace picked both (Dec 8). *Seen: `sources/narrative-refs/20261208_yikeshutang-*`.*
 
-1. **Most lines do not sit on a talking face.** Only about one line in five lands on a front close-up. The rest play over the listener's reaction, an over-the-shoulder from behind the speaker, the group around the table, or a hand on the table (shot 064: four lines of the culprit's confession over 青衣袖口的手). For AI this is the main defence against bad lip sync: only the lines that need a face get a lip-synced close-up; the others are dubbed over shots where no mouth has to match. Plan it per line in the script: `face` (lip sync), `over` (off-screen or back to camera) or `vo`. *Seen: 长安有妖. Matches the Studio warnings "lip sync in a wide shot" and "speaker not in frame", which should accept a line marked `over`.*
-2. **Shot length follows the line.** A shot that carries a line runs about as long as the line plus a beat (median 5.3 s); shots without lines are short (median 2.7 s). Long holds (8 to 13 s) go to scenes where several people talk around one table and to the two confessions. *Seen: 长安有妖.*
-3. **One coverage set per dialogue room, reused.** The interrogation (shots 016 to 044) is built from the same six setups: room wide (016, 035), answerer front close (026, 031, 033), over the questioner's shoulder (023, 025), the officers as a group (027, 034), reaction close-ups (019, 032), and evidence inserts (017, 024, 028). Re-establish with a wide when the scene turns (035 after the confession, 044 when everyone stands). For Studio: one `scenes.yaml` entry with these camera spots, each shot picks one. *Seen: 长安有妖.*
-4. **The lie lives in the prop.** The fake medicine is shown as a tied paper parcel in focus with the suspect's face a warm blur behind (028 纸包与焦外人脸), and as a hand reaching for it by the candle (009). A clue gets its own insert with focus on the object. *Seen: 长安有妖. Card: `rack_focus`.*
-5. **Let exposition be orders over pictures, then trust silence.** The cold open lays out the case in five lines spoken as instructions ("一个为药跟他吵过 / 一个跟他有货物往来 / 一个刚从他铺子里抓了药出来 / 阿墨你去盯着刘老板 / 他有什么异常直接拿下") over two establishing shots. Then 43 s and 12 shots pass with no line at all (the night stakeout, a cat paw on tiles, one green eye in the dark) before the first spoken line of the capture. *Seen: 长安有妖.*
-6. **Each set has one light idea, and every shot says it.** Interrogation: candle, warm red on one side of the face, corners pressed dark. Strategy table: a cold blue lattice window behind, one candle on the paper in the middle. Market: daylight through the street, steam, stalls. Night stakeout: blue sky, red lantern bokeh, one warm door light. Every shot description names the light and what sits in front or behind. *Seen: 长安有妖. Fits `composition.md` light rules.*
-7. **The shot line format: a title plus one sentence.** Title = who and what, 4 to 9 characters (门边的面部近景, 纸包与焦外人脸). Sentence = framing, what is in front and behind, and the light (把焦点落到系绳纸包上，后方人脸只留一团暖色). It is short enough to sit in a shot table and specific enough to brief a still. The creator calls the column 画面提示词. *Seen: 长安有妖.*
-8. **Comedy comes from the suspect lowering himself.** The first suspect bargains ("好汉饶命 / 要多少钱我都给"), blusters ("我上边也是有人的"), then lies small ("我上茅房不行吗", "我是去私会小情人的"), each answered by a reaction close-up of an officer (032 黑猫的正面反应). *Seen: 长安有妖.*
-9. **End on the world, not the case.** After "终于结案了 / 是啊 能休息几天了", four short shots of ordinary 妖 life (a rabbit father and child at a pancake stall, a deer porter, a fish stall) and the two officers walking toward the camera into the crowd. The series promise is the world. *Seen: 长安有妖.*
+## Coverage and camera (Cinematographer, Script supervisor)
 
-10. **A short exchange is one generation; a face line is its own.** Generate the shots of one room as one timed-beat generation (2.0 up to 15 s; 2.5 up to 30 s) (over-the-shoulder, reactions, inserts, with `over` lines dubbed in), and generate a `face` line's close-up alone. One generation keeps the room, the light and the voices consistent across the cuts. Lines can also ride inside a fight generation, written with their delivery and marked off-screen (师姐画外拖长轻笑"来了啊，师妹", 《枫桥决》, `fight-prompts.md` 13). *Seen: inferred from 长安有妖 (sub-second shots mid-conversation, runs of shots adding to about 14 s); the same rule held for action in our own tests. See `seedance-prompting.md`, "Group shots into one generation".*
+3. **One coverage set per dialogue room, reused.** The interrogation (shots 016 to 044) uses six setups: room wide, answerer front close, over the questioner's shoulder, the officers as a group, reaction close-ups, evidence inserts. Re-establish with a wide when the scene turns. In Studio: one `scenes.yaml` entry with these camera spots; each shot picks one. *Seen: 长安有妖.*
+4. **The lie lives in the prop.** The fake medicine in focus with the suspect's face a warm blur behind. A clue gets its own insert with focus on the object. *Seen: 长安有妖. Card: `rack_focus`.*
+6. **Each set has one light idea, and every shot says it** (candle on one side of the face; cold window, one candle on the table; daylight and steam; blue night, red lantern bokeh). *Seen: 长安有妖. Light rules in `composition.md`.*
+7. **The shot line format: a title plus one sentence.** Title: who and what, 4 to 9 characters (纸包与焦外人脸). Sentence: framing, what is in front and behind, the light. The creator calls the column 画面提示词. *Seen: 长安有妖.*
+12. **Show the thing being named.** On "stay away from the soccer team" the cut goes to the field for that one line, then back. An insert answers the line. *Seen: Stay invisible.*
+15. **Lines sit on two-shots and backs; few front close-ups** (confirms rule 1 for live-action-styled AI with English dialogue). *Seen: Stay invisible.*
+25. **Banter coverage: friends introduce, then leave, then singles.** The group three-shot carries the introductions; on "I'll leave you guys to it" the coverage drops to singles over the shoulder for the flirting. *Seen: 《被裁掉的女孩2》 USC meet-cute.*
 
-## Second reference: Stay invisible (campus, English, TikTok)
+Framing that carries the plot (door gaps, the empty seat between two people) is not dialogue-only: `composition.md`, "Framing that carries the plot".
+32. **Calm is slow movement, not locked holds (modern drama; Grace picked it as a rule, Dec 8).** In five modern AI dramas (Dec 8) only about 15% of about 150 shots were locked; the rest drift or push slowly, even in the calmest one. Median shot 2.8 s (《冬屿来信》) and 2.5 s (越禾医院) in calm pieces, 1.1 to 1.2 s in upbeat ones. The calm comes from slow camera movement, quiet sound and held faces, not from 6 to 9 s static frames. Keep a shot locked only where a rule needs it (a lip-synced `face` line, rule 10) or for one held image the scene ends on. *Measured by phase correlation at 6 fps; `sources/narrative-refs/20261208_*_notes.txt`.*
+33. **One place, one light for a whole conversation** (confirms rule 6). The present-day talk in 越禾医院 happens at one lamp-lit wall: she on the left facing right, he on the right facing left, the street lamp behind him in every reverse. Grace picked it (Dec 8). *Seen: `sources/narrative-refs/20261208_yuexiashuwu-*` 36 to 60 s.*
+34. **Past and present each get their own look.** Past: snow, daylight, open sky (拉萨, 贡嘎机场). Present: warm lamplight at night. The viewer knows which time it is before the voiceover says it. Grace picked it (Dec 8). *Seen: 越禾医院.*
+35. **Establish a location from outside in, once (an option seats can propose).** Road, car, door, hall, the room with its window and fireplace; every later arrival repeats that path, so the map is learned once (《冬屿来信》 0 to 51 s). Grace picked it (Dec 8); the mood reference for 罗真与杨也. For intercutting two people until they meet (《漂亮的恶意》), deck `cross_cut`.
+36. **Grief in a long front close-up when nobody speaks** (the counterpart of rule 15). The wife's and the mother's faces held 2 to 4 s with no line (Republic-era divorce drama, 20 to 22, 30 to 38 s). Grace picked the face close-ups (Dec 8). *Seen: `sources/narrative-refs/20261208_mienman-*`.*
+39. **One depth shot holds the whole map, and one master wide comes back at every turn** (Grace picked both for 罗真与杨也 and the kb, Dec 8). The first shot puts both people and the apartment in one frame in depth: her at the shoe bench in front, the hallway, him at the table by the window behind. The living room has one master wide (sofa left, desk and lamp right, window behind) returned to three times, and the next morning is the same master in daylight: time changes, the map does not. She stays frame left, he frame right, in every two-shot and reverse. In Studio this master is the scene's set master (AGE-440). *Seen: `sources/narrative-refs/20261208_xiaoyuchuan-*` 0 to 3, 13 to 16, 24 to 26, 32 to 41 s.*
 
-From: `sources/narrative-refs/20261206_maggie-stay-invisible-ep*` (Maggie, "Post 2 | Trying to make an American-style campus TV show", playlist Offside; 90 s; 372K likes, 90.5K saves, 17K shares). A 17-year-old who just moved from China wants to stay invisible and on her fourth day kicks a soccer ball into the captain's face. English dialogue, English and Chinese subtitles burned in. What Grace likes (Dec 6): the dialogue cutting, and a Chinese girl in an American school for an English-speaking audience.
+## Generation and prompts (Seedance engineer)
 
-| Measure | Value |
-|---|---|
-| Shots | 52 in 90 s; median 1.2 s, mean 1.7 s |
-| Shots that carry a line | 31, median 1.8 s |
-| Shots with no line | 21, median 0.9 s |
-| Lines | 32 (subtitles read every 0.5 s; `_lines.txt`) |
-| Stretches | talk 0 to 21 s (6 shots of 2 to 6 s carry 11 lines); the ball 21 to 44 s (about 25 shots, most under 1 s, 4 short lines); aftermath 44 to 50 s (no music); voiceover punchline 50 to 68 s; exchange 68 to 81 s (4 shots of 3 to 4 s); hallway 81 to 90 s |
+10. **A short exchange is one generation; a `face` line is its own.** Generate one room's shots as one timed-beat generation (2.0 up to 15 s; 2.5 up to 30 s), with `over` lines dubbed in, and each `face` close-up alone. One generation keeps the room, light and voices consistent. Lines can ride inside a fight generation, written with their delivery and marked off-screen (`fight-prompts.md` 13). *Inferred from 长安有妖; held for action in our tests. See `seedance-prompting.md`, "Group shots into one generation".*
+26. **Write the delivery, not only the words.** Each spoken line in a prompt carries its speed and manner from the script (rule 23): 语速快而平 for held-back feeling, 慢 for measured or comic, plus where the pause falls. *From the Dec 7 measurements; untested as a prompt instruction.*
 
-Rules (each seen once):
+A face that moves through several emotions in one close-up is not dialogue-only: `seedance-prompting.md`, "Faces".
 
-11. **Talk slow, action fast, in one episode.** Talk stretches hold 2 to 6 s per shot; the action between them drops under a second. Same shape as rule 2 at about a third of 长安有妖's lengths: the TikTok tempo.
-12. **Show the thing being named.** On "stay away from the soccer team" the cut goes to the field for that one line, then back to the two-shot. An insert answers the line.
-13. **The narrator lands the joke over someone else's held reaction.** "That afternoon, I did two things. / First, I assaulted the soccer captain. / Second, I made an enemy for life." plays over the captain holding a bruised eye (2 to 4 s holds), not over her face. The counted list (two things, first, second) times the punchline.
-14. **Silence after the hit.** The music drops out for about 5 s right after the ball strikes (44 to 49 s: ambience only), then comes back under the voiceover. The quiet is the beat that sells the accident.
-15. **Lines sit on two-shots and backs; few front close-ups.** Confirms rule 1 for live-action-styled AI with English dialogue.
-16. **End on other people talking about her.** Four unseen students' lines ("That's her", "I heard she broke his nose", "My friend said she used to do martial arts in China") over her walking down the hallway. The world reacts; it hooks the next episode.
+## Cutting and sound (Editor)
 
-## Voiceover trailer: 《玄霜令》
+2. **Shot length follows the line.** A shot that carries a line runs about the line plus a beat (median 5.3 s in 长安有妖); shots without lines are short (2.7 s). Long holds go to tables where several people talk and to confessions. *Seen: 长安有妖.*
+11. **Talk slow, action fast, in one episode.** Talk holds 2 to 6 s a shot; the action between drops under a second (the TikTok tempo, about a third of 长安有妖's lengths). *Seen: Stay invisible.*
+14. **Silence after the hit.** The music drops out for about 5 s right after the ball strikes (ambience only), then returns under the voiceover. *Seen: Stay invisible.*
+17. **Voiceover pieces: one line per shot or pair, then silence.** Each line 1 to 3 s of speech, then 1 to 3 s with none; shots held 2 to 5 s. *Seen: 《玄霜令》.*
+19. **Black frames as breaths between movements**, each with a dip in loudness. *Seen: 《玄霜令》.*
+20. **Last line, then the title.** The vow over the snowy plaza; black; the title fades in. *Seen: 《玄霜令》.*
+21. **A voice over a low drone.** Deep bass (25 to 45% of the energy below 120 Hz), few onsets, no beat to cut on. *Seen: 《玄霜令》.*
+27. **Very fast dialogue cutting.** Median shot 0.4 s (《徐徐赴新光》) and 0.65 s (《年下舅舅》) even in calm talk: reaction close-ups and hand or object inserts between lines. Cuts follow the lines, not the music (on the beat at about chance in all six Dec 7 clips). The opposite pole is rule 2's line-plus-a-beat; choose per scene. *Seen: six 短剧, Dec 7. Grace keeps it.*
+28. **A music bed under the dialogue, 3 to 8 dB under the voice**, in four of six Dec 7 clips; one ran on room tone only. Drop to near silence one beat before a reveal (我妈的闺蜜: silence at 58 s, the male lead at 59 s). *Seen: six 短剧, Dec 7.*
 
-From: `sources/narrative-refs/20261206_hansong-xuanshuangling-trailer*` (Han松, 小红书, "个人原创ai短片《玄霜令》先行预告片"; 85 s; 121 likes, 67 saves at study time). A forced palace wedding that is a trap, told by the bride in voiceover. What Grace likes (Dec 6): the mood and palette, the poetic voiceover, the palace-intrigue story and the symbolic objects.
+The wordless object stretch after a line, name cards, cross-cutting and object cutaways are not dialogue-only: `editing.md`, section 1.
 
-17. **One voiceover line per shot or per pair, then silence.** 20 lines in 85 s; each line 1 to 3 s of speech followed by 1 to 3 s with none; shots held 2 to 5 s (about 37 shots, mean 2.3 s).
-18. **The line rhymes with the image instead of describing it.** "可红烛照不暖夜色" over an extreme close-up of her eye; "命运早已替我写好了另一种名字" over a bronze ritual bowl; "有些门，走进去是囚笼" over candles, then a hall with blood on the floor. Objects carry the story: the edict, the cup on its side in blood, the hanging bells, the red curtain.
-19. **Black frames are breaths between movements** (6.5, 22, 39 and 83.5 s), each with a dip in loudness.
-20. **Last line, then the title.** "若雪终将落满这座皇城 / 我愿做第一个不再沉默的人" over the snowy plaza and crowd; black; the title 玄霜令 fades in.
-21. **Sound: a low drone under a female voice.** Deep sub bass (25 to 45% of the energy below 120 Hz), very few onsets, no beat to cut on. Subtitles Chinese over English, small, lower third.
+## Release (Copywriter)
 
-## Intimate moments without dialogue (seen; options, not rules)
+29. **Bilingual subtitles for an English-speaking audience.** English dialogue with Chinese above English (Stay invisible, the USC meet-cute), or Chinese dialogue with English below (悍妻进门). The Stay invisible post had the strongest numbers of the Dec 6 batch (372K likes, 90.5K saves). Grace picked a Chinese lead in a US setting with two subtitle lines twice. Compare with our caption formats before the next English release.
+30. **Word filters.** The subtitles write 药 as "YAO" where it means a drug ("我就是个卖YAO的"); likely a 小红书 filter workaround. Check before posting any script about medicine or poison.
 
-From two Douyin 漫剧 clips (Dec 6; `sources/narrative-refs/20261206_qingwuque-*`, `_xiaojiuer-*`). Grace likes the romantic intimacy and the inserts between faces (青梧阙), and the natural chemistry in one unbroken take (小酒儿).
+## References and numbers
 
-- **Inserts between faces.** 青梧阙 ep 7 (9.6 s, 8 shots): kiss close-ups of 1 to 2 s with a water drop and a white lotus (0.3 to 1 s) cut between them; it opens and closes on the drop. Deck: `cutaway`.
-- **One take for chemistry.** 小酒儿 (15 s): a couple on a sofa, no cut; she laughs, hides her face in her sweater, glances back; he watches her. The small, unposed actions carry it. One 0.2 s black blink with the music cut hides a join (deck: `black_blink`).
-- Which to use is a choice per scene: the inserts make the moment poetic, the one take makes it feel real.
+**长安有妖** (@小夏和大明湖, 小红书, Dec 1; `sources/narrative-refs/20261201_xiaoxia_changanyouyao_*`): 318.5 s, 69 shots, mean 4.6 s, median 4.4 s; 43 shots carry a line (median 5.3 s), 26 don't (2.7 s); of 90 sampled line moments, 20 on a front face close-up, 44 on wides, groups and over-the-shoulders, 6 on hands or props, 20 other; light words 暖 19, 烛 12, 冷 3. The post format (film on top, the shot table scrolling underneath) got 25 saves on 16 likes: a candidate format for the 小红书 process series.
 
-## 现实题材: 《被裁掉的女孩2》 (seen; options, not rules)
+**Stay invisible** (Maggie, TikTok; `20261206_maggie-stay-invisible-ep*`): 90 s, 52 shots, median 1.2 s; 31 shots with a line (1.8 s), 21 without (0.9 s); 32 lines. Talk 0 to 21 s · the ball 21 to 44 s · silence 44 to 50 s · voiceover punchline 50 to 68 s · exchange 68 to 81 s · hallway 81 to 90 s. Grace likes the dialogue cutting and a Chinese girl in an American school.
 
-From three Douyin clips (Dec 6; `sources/narrative-refs/20261206_taobudiaoheng-*`, `_feifeifei-*`), photoreal AI in a live-action look, set in New York and Los Angeles. Grace's picks per clip are below; what she did not pick is not filed as a lesson.
+**《玄霜令》 teaser** (Han松, 小红书; `20261206_hansong-xuanshuangling-trailer*`): 85 s, 20 voiceover lines, about 37 shots, mean 2.3 s; black frames at 6.5, 22, 39, 83.5 s. Grace likes the mood, palette, poetic voiceover and symbolic objects.
 
-- **Object cutaways carry the feeling** (NYC reunion fan edit; Grace likes it). 92 s, 29 shots, median 2.5 s, only 13 short lines. Between the lines the cutaways do the talking: the jacket pin on her dress, her hand at her side, a walk sign turning red, then green, then a traffic light going green as he decides to follow her, and their hands finding each other at the end. Ordinary objects in the place, not symbols brought in. Deck: `cutaway`.
-- **Night city look and faces** (same clip; Grace likes it). Warm shop windows against a cold blue street, natural skin, faces never glossy. Palette: `../shenmei/palettes.md` "纽约夜窗".
-- **Fast daily-life cutting** (ep 25; Grace likes it). 63 s, 45 shots, median 1.0 s, 22 shots under 1 s: shoes in the grass, lipstick, a phone screen, bare feet on a wooden floor, a makeup kit. The inserts keep it moving without action. Cuts on the beat at chance level, so the pace comes from the inserts, not the music.
-- **Cross-cut two places** (ep 25; Grace likes it). The garden shoot (she is the model) and her bedroom (getting ready, a selfie) alternate, tied together by one object, the lipstick, which goes missing and ends the episode on "是不是家里进贼了呀". The title card lands at 51 s over the bedroom lipstick shot. Deck: `cross_cut`.
-- **Golden backlight** (ep 25; Grace likes it). Sun behind the subject, flare through flowers, warm wood interiors. Palette: `../shenmei/palettes.md` "逆光金".
-- **Chinese lead in a US setting** (USC meet-cute; Grace likes it). A real-looking campus, mixed American extras and friends; she fits in without the story explaining it. Same pick as Stay invisible above; seen twice now.
-- **English banter with two subtitle lines** (USC meet-cute; Grace likes it). English dialogue, Chinese line above English line. The flirt lines dodge the question: "Am I special or just lucky?" "Do I have to pick?" 21 shots, median 2.3 s; the friends introduce them, then leave ("I'll leave you guys to it") and the coverage drops to singles over the shoulder. Seen twice now (Stay invisible, this clip).
+**《被裁掉的女孩2》 USC meet-cute** (@桃不掉衡; `20261206_taobudiaoheng-usc-meetcute*`): 57 s, 21 shots, median 2.3 s.
 
-## Release note
+**Six 短剧, Dec 7** (TikTok; `20261207_axin-*`, `_tinycinema-*`, `_sisicat-*`, `_aixiaoshuo-*`, `_tb1king-*`; each `_notes.txt` has cuts, loudness, speech rate and lines):
 
-- The subtitles write 药 as "YAO" wherever it means a drug ("我就是个卖YAO的"); 药 stays in Chinese only in neutral uses. Likely a platform word filter workaround on 小红书; check before posting any script about medicine or poison.
-- The post format (film on top, the shot table scrolling underneath in sync) is a process post: 25 saves on 16 likes. Reference posts get saved more than liked (see `../guzhuang/formulas.md` F6, F16). A candidate format for Grace's 小红书 process series.
-
-- Stay invisible: English dialogue with burned-in English and Chinese subtitles, a Chinese lead in an American school; the strongest numbers of the Dec 6 batch (372K likes, 90.5K saves). Grace's interest is her English-speaking audience. Copywriter and Growth: compare with our caption formats before the next English release.
+| Clip | Shots / median | Speech | Characters/s | Voiceover |
+|---|---|---|---|---|
+| 《年下舅舅》 call | 40 / 0.65 s | 19 of 33 s | 5.7 | no |
+| 《年下舅舅》 noodles | 45 / 1.2 s | 60 of 64 s | 4.7 | no |
+| 悍妻进门 | 38 / 1.3 s | 55 of 55 s | 5.0 | first 24 s, end |
+| 《黄大仙》 | 11 / 4.8 s | 57 of 57 s | 3.5 | 17 to 34 s |
+| 我妈的闺蜜 Ep 3 | 35 / 0.67 s | 58 of 69 s | 5.4 | open and close |
+| 《徐徐赴新光-2》 | 41 / 0.4 s | 21 of 43 s | 7.2 | no |
 
 ## Where this is used
 
-Showrunner (rules 5, 8, 9, 13, 16 and the shapes in `../story/structure.md`), Cinematographer (3, 4, 6, 7, 12, 18), Script supervisor (1, 2, 10, 15), Seedance engineer (1, 10), Editor (2, 5, 11, 13, 14, 17, 19 to 21), Copywriter (release note); Cinematographer and Editor (现实题材 picks). Lesson L075 in `pipeline/rules/lessons.yaml`.
+Loaded at the script step today (Showrunner). Seat cards point to their sections: Showrunner and Script supervisor (Script), Cinematographer and Script supervisor (Coverage and camera), Seedance engineer (Generation and prompts), Editor (Cutting and sound), Copywriter (Release). Lesson L075 (rule 1). Wiring it into shot planning, prompting, edit planning and release for `dialogue` projects is Linear AGE-396; setting the module is AGE-392 and AGE-393.

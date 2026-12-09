@@ -1,0 +1,17 @@
+{
+ "S11_start_gpt1.png": {
+  "sha1": "dbebe0bc1432cbec316baa949222890ce96a3917",
+  "shot": "S11",
+  "size": 2288369
+ },
+ "S11_start_gpt2.png": {
+  "sha1": "ef219eff98ce6c484cafff863365313d0dc7b716",
+  "shot": "S11",
+  "size": 1755881
+ },
+ "S11_start_gpt3.png": {
+  "sha1": "9ccd0ac353409316126c06681628f73d62b89205",
+  "shot": "S11",
+  "size": 1949951
+ }
+}

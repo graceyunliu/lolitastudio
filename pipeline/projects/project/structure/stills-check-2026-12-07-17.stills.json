@@ -1,0 +1,42 @@
+{
+ "S09_start_c1_fix_c1.png": {
+  "sha1": "6b1e34ab9c725b29bf61c3cd0b450deb752fde9b",
+  "shot": "S09",
+  "size": 2433586
+ },
+ "S09_start_gpt1.png": {
+  "sha1": "f59c56638d7d35b6fe9f2df4e2e0fcfd850a0e45",
+  "shot": "S09",
+  "size": 1533180
+ },
+ "S09_start_gpt2.png": {
+  "sha1": "7128ad07dafbdc9a178362edf5dd100a8dd6de96",
+  "shot": "S09",
+  "size": 1538844
+ },
+ "S09_start_gpt4.png": {
+  "sha1": "8f4c28ff12bba13568b925ba0319488969789caf",
+  "shot": "S09",
+  "size": 2025883
+ },
+ "S10_start_gpt1.png": {
+  "sha1": "510baabce8d9009fd1d31558502457c370489bcc",
+  "shot": "S10",
+  "size": 2032621
+ },
+ "S10_start_gpt2.png": {
+  "sha1": "9ce6907e2db06c32ca54c02e106c917eeb609021",
+  "shot": "S10",
+  "size": 1779813
+ },
+ "S10_start_gpt3.png": {
+  "sha1": "21048b7d7cbf632e0e4aef85678241da466fe15b",
+  "shot": "S10",
+  "size": 1829228
+ },
+ "S14_start_gpt1.png": {
+  "sha1": "7af8daca650a56c5088b3197367b6880e8f0673c",
+  "shot": "S14",
+  "size": 1910301
+ }
+}

@@ -1,0 +1,26 @@
+龙辰 Cuts (TikTok, May 4; 24.6K likes, 182 comments, 2,750 saves, 860 shares). Caption: 忠烈之血，可镇一方邪祟 "今我夫妻二人，立咒于此堂" "以此身、此魂…". Searched as "enemy 2021 chinese drama". Screen recording by Grace, Dec 7 2026.
+Fan cut of the climax of 煎饼果仔 and 夏天妹妹's 民国 opera short (same work as 20261207_mingxingnadianshi-*). Live action with a few stylized fire posters cut in. Vertical, 67.6 s.
+
+Numbers: 34 cuts; median shot 1.1 s, mean 1.9 s, 16 shots under 1 s; one music track throughout, tempo about 110; cuts on the beat 14 of 34 (about chance).
+
+Story, with times (subtitles by OCR; there is no clean speech for ASR, it is sung or under music):
+  0.0  his close-up, blood at the mouth: 今我夫妻二人
+  5.0  white flash; wide of the theater: 立咒于此堂
+  8.0  her close-up: 以此身; his close-up: 此魂
+ 11.5  镇压……等罪人 (the oath is a curse on the enemy)
+ 18.5  stylized fire posters of the couple (18.5 to 24.5)
+ 25.0  her close-up; 27.0 white flash
+ 28.5  his close-up: 陈桥头 ... 前来领死 (they lure the enemy to the theater)
+ 33.0  her close-up beside the oil lamp: 陈巷口 前来领死
+ 40.0  OBJECT CHAIN: the lamp in her hand (40.0), her hand opens and lets go (41.0), the lamp hits the floor and the glass breaks by her embroidered hem (42.0), fire runs up the hem (43.5 to 45.0)
+ 45.5  white flash into the pair standing in fire
+ 49.0  立于尸山之上，死不倒地
+ 51.0  顾大人点燃火药，烈焰冲天 ... 与敌同尽
+ 54.5  快回来 / 师傅肯教我们了 (others call to them)
+ 56.5  百姓传这叫英魂镇关
+ 59.0  忠烈之血可镇一方邪祟
+ 60.0  white flash; the theater burning
+ 60.5  我们以后有机会，也拍一张这样的
+ 66.0  end poster: the pair standing in fire
+
+White flashes at 5.0, 27.0, 45.5, 60.0 s: each one enters fire or a new stage of the climax.

@@ -17,6 +17,7 @@ PERSON_ROLE = "keep this person's face, hair and costume exactly"
 GROUP_ROLE = "keep these people's faces, hair, costumes and how big they are next to each other exactly"
 GROUP_WORDS = {"couple", "pair", "group", "two", "trio", "family", "duo"}
 CREATURE_ROLE = "keep this creature's look exactly"
+PAIR_ROLE = "height, build and clothes only: keep how tall each person is next to the other, their build and what they wear; not their faces, pose or the background"   # kind: pair (a height and build chart, 2026-12-08)
 
 
 def is_creature(m):
@@ -52,6 +53,8 @@ def role(m, table):
     """The role words for master m from a kind table (character, set, prop, reference, look); a creature gets
     CREATURE_ROLE, or table["creature"] when the table has its own."""
     kind = str((m or {}).get("kind") or "character").strip().lower()
+    if kind == "pair":
+        return table.get("pair") or PAIR_ROLE
     if is_creature(m):
         return table.get("creature") or CREATURE_ROLE
     if kind == "character" and any(set(re.split(r"[^a-z0-9]+", os.path.splitext(os.path.basename(str((m or {}).get(k) or "")))[0].lower())) & GROUP_WORDS

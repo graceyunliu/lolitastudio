@@ -12,6 +12,11 @@ packs:
       - pipeline/team/cards/showrunner.md
       - kb/story/structure.md
       - kb/story/emotions.md
+      - kb/craft/to-try.md
+      - kb/shenmei/taste-profile.md
+    conditional:
+      fight:
+        - kb/craft/moves-to-try.md
     project_inputs: [project.yaml]
     optional_project_inputs: [source/]
 
@@ -21,6 +26,11 @@ packs:
       - pipeline/team/cards/creative_director.md
       - kb/story/structure.md
       - kb/story/emotions.md
+      - kb/craft/to-try.md
+      - kb/shenmei/taste-profile.md
+    conditional:
+      fight:
+        - kb/craft/moves-to-try.md
     project_inputs: [project.yaml, source/, structure/]
 
   visual_development:
@@ -29,6 +39,7 @@ packs:
       - pipeline/team/cards/creative_director.md
       - kb/shenmei/palettes.md
       - kb/guzhuang/formulas.md
+      - kb/shenmei/taste-profile.md
     project_inputs: [project.yaml, source/, structure/]
 
   shot_planning:
@@ -44,10 +55,13 @@ packs:
       - kb/guzhuang/architecture.md
       - kb/shenmei/templates.md
       - kb/shenmei/palettes.md
+      - kb/craft/to-try.md
+      - kb/shenmei/taste-profile.md
     conditional:
       dialogue:
         - kb/craft/dialogue-scenes.md
       fight:
+        - kb/craft/moves-to-try.md
         - kb/craft/action-principles.md
     project_inputs: [project.yaml, source/, structure/, bibles/, scenes.yaml, shots.yaml]
 
@@ -75,6 +89,9 @@ packs:
       - kb/craft/action-principles.md
       - kb/craft/fight-rhythm.md
       - kb/craft/techniques.yaml
+      - kb/craft/to-try.md
+      - kb/craft/moves-to-try.md
+      - kb/shenmei/taste-profile.md
     project_inputs: [project.yaml, source/, structure/beat-map.md, shots.yaml]
 
   demand_research:
@@ -87,6 +104,7 @@ packs:
     required:
       - pipeline/team/cards/creative_director.md
       - pipeline/team/cards/research_strategist.md
+      - kb/shenmei/taste-profile.md
     project_inputs: []
 
   script_development:
@@ -105,6 +123,11 @@ packs:
       - pipeline/team/cards/script_supervisor.md
       - kb/craft/camera-moves.md
       - kb/craft/composition.md
+      - kb/craft/to-try.md
+      - kb/shenmei/taste-profile.md
+    conditional:
+      fight:
+        - kb/craft/moves-to-try.md
     project_inputs:
       - project.yaml
       - source/
@@ -133,6 +156,8 @@ packs:
       - kb/shenmei/palettes.md
       - kb/craft/README.md
       - kb/story/emotions.md
+      - kb/craft/to-try.md
+      - kb/shenmei/taste-profile.md
     project_inputs:
       - project.yaml
       - source/
@@ -148,6 +173,7 @@ packs:
       - kb/craft/fight-prompts.md
       - kb/craft/fight-rhythm.md
       - kb/craft/techniques.yaml
+      - kb/craft/moves-to-try.md
     project_inputs:
       - structure/beat-map.md
 
@@ -157,6 +183,7 @@ packs:
       - kb/craft/camera-moves.md
       - kb/craft/flythrough.md
       - pipeline/rules/models.yaml
+      - kb/craft/to-try.md
     project_inputs:
       - project.yaml
       - shots.yaml
@@ -194,6 +221,8 @@ packs:
       - kb/craft/editing.md
       - kb/craft/techniques.yaml
       - kb/story/emotions.md
+      - kb/craft/to-try.md
+      - kb/shenmei/taste-profile.md
     conditional:
       fight:
         - kb/craft/fight-rhythm.md

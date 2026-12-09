@@ -1,0 +1,27 @@
+{
+ "prompt": "Character reference for 罗真: the same person shown twice side by side, a head-and-shoulders portrait facing camera and a full-length standing view, neutral expression, plain light grey studio background, soft even light, photoreal film still, East Asian contemporary adult. Follow this character bible exactly (face anchors first; where it lists looks for different scenes, use the look for the most scenes):\nsignature_anchor_locked_every_shot: 杏仁眼、外眼角微微下垂（读'平静'不读'冷'）；自然平直的淡眉；左下颌一颗极小的痣——五年跨度和两套妆发都要保住这三处，确保同一张脸被认出来（原则来自\n  kb/guzhuang/formulas.md F14'一人一个签名，每镜保留'，本集改为现代、非古装场景套用同一原则，不套用其古装配饰写法）\nage_34_scene1:\n  hair: 长发自然放下，松散波浪，无刘海\n  wardrobe: '暖色直版大衣（旧金棕 #9F8A72），内搭简洁高领或圆领针织，颜色收在霜白/石墨灰区间，不与大衣抢色'\n  makeup: 淡妆，眉形自然，唇色裸粉\n  jewelry: 极简，无夸张饰品——'过得很好'靠松弛感，不靠装饰堆叠\n  posture_note: 站姿松弛，重心放松，呼应剧本'神态松弛'\nage_28_scenes2_3:\n  hair: 丸子头（低位，非古装发髻，现代家居风，碎发可垂落额角）\n  wardrobe: '家居风上衣（针织或棉质，颜色落在黄昏未完色板的 #C9B1AD/#D8B39B 区间），下身居家长裤，整体比大衣更''松懈但精致'''\n  makeup: '精致遮瑕盖黑眼圈（剧本明确），唇彩在暖灯下偏亮——选用暖莓调（接近 #A07B70 加亮，避免冷色唇在暖光里发灰）'\n  pose_note: 靠墙，双手交叉胸前，右腿微曲脚跟贴墙（剧本原文姿态，设计上保证墙面材质能托出她的轮廓，不被纸箱挡住主光脸侧）\nrealism_check_note: 两个年龄段的骨相（颧骨、下颌线）必须是同一结构；28岁用更紧绷的皮肤光泽和眼下偏青的暗沉表现疲惫，34岁用更松弛的肌理和均匀光泽表现'养回来了'——差异靠皮肤质感和光，不靠改骨相（依据\n  shenmei/templates.md Realism check：skin with light passing into it and uneven shine,\n  bone structure cast for the role）\n\nFraming Wide 16:9 landscape frame. No text, no labels, no captions.",
+ "refs": [],
+ "model": "gpt-image-2.5-flare",
+ "still_model": "openai_flare",
+ "provider": "openai",
+ "size": "2048x1152",
+ "quality": "high",
+ "prediction": "openai-1796641047-1",
+ "est_cost": 0.1515,
+ "cost_usd": 0.04602,
+ "cost_src": "usage",
+ "usage": {
+  "input_tokens": 726,
+  "input_tokens_details": {
+   "image_tokens": 0,
+   "text_tokens": 726
+  },
+  "output_tokens": 1413,
+  "output_tokens_details": {
+   "image_tokens": 1413,
+   "text_tokens": 0
+  },
+  "total_tokens": 2139
+ },
+ "usage_images_in_call": 1
+}

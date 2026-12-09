@@ -5,6 +5,7 @@ This module is deliberately executor-neutral. A task is prepared before a model,
 provider or deterministic script runs, and completed only after its artifact passes
 validation. Events live in each project so restarts do not erase task history.
 """
+import copy
 import datetime
 import hashlib
 import json
@@ -25,9 +26,19 @@ class CapabilityTaskError(ValueError):
     pass
 
 
+_CACHE = {}   # path -> (size, mtime_ns, ctime_ns, ino, parsed); a task folder with hundreds of files was re-parsed on every /api/state
+
+
 def _load(path):
+    st = os.stat(path)
+    key = (st.st_size, st.st_mtime_ns, st.st_ctime_ns, st.st_ino)
+    hit = _CACHE.get(path)
+    if hit is not None and hit[0] == key:
+        return copy.deepcopy(hit[1])
     with open(path, encoding="utf-8") as fh:
-        return yaml.safe_load(fh) or {}
+        v = yaml.load(fh, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+    _CACHE[path] = (key, v)
+    return copy.deepcopy(v)
 
 
 def catalog(pipe=PIPE):
@@ -266,6 +277,9 @@ def execution_receipt(project, task_id, tool_evidence, *, injected_sources=None,
     kp = task.get("knowledge_pack") or {}
     required = set(kp["read_sources"]) if kp.get("read_sources") else {row["path"] for row in kp.get("sources") or []}
     required.update(_evidence_path(path, directory, root) for path in (required_sources or []))
+    # a video cannot be read as text: the reviewer looks at the frame sheets cut from it (those stay required), so the clip itself is not
+    # a required read. Without this every video review failed on Dec 8 ("agent skipped required knowledge: ...mp4") and Keep stayed off.
+    required = {r for r in required if not str(r).lower().endswith((".mp4", ".mov"))}
     missing = sorted(required - read_paths - injected)
     tools = sorted({row["tool"] for row in observed})
     receipt = {"task": task_id, "required_sources": sorted(required), "injected_sources": sorted(injected),

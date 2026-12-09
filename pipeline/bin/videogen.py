@@ -419,7 +419,8 @@ REF_MODES = ("m2v", "multimodal", "multi_modal", "reference", "omni")   # Dreami
 LGC_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # .../lolitagc (bin -> pipeline -> lolitagc)
 MASTER_ROLE = {"character": "keep this person's face, hair and costume exactly", "set": "keep this place's look and layout",
                "prop": "keep this object exactly", "reference": "reference for the look only",
-               "look": "reference for the look only (light, colour, mood)"}   # same words as images.ROLE (stills)
+               "look": "reference for the look only (light, colour, mood)",
+               "pair": "height, build and clothes only: keep how tall each person is next to the other, their build and what they wear; not their faces, pose or the background"}   # same words as images.ROLE (stills)
 
 
 class MissingMasters(RuntimeError):
@@ -514,6 +515,12 @@ def shot_master_names(d, shot, row=None):
         for sid in row["shots"]:
             srow = _shot_row(d, sid) if sid != shot else {}
             if srow and srow is not row and not srow.get("shots"):
+                for x in srow.get("refs") or []:      # Dec 8: a beat also takes its shots' own `refs:` (the height pair on S07 never reached G05)
+                    name, _, note = str(x).partition(":")
+                    name = name.strip()
+                    if name and name not in seen:
+                        seen.add(name)
+                        out.append((name, note.strip()))
                 for k in (() if is_insert(srow) else ("blocking", "emotion")):
                     if isinstance(srow.get(k), dict):
                         extra += list(srow[k].keys())

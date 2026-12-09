@@ -1,0 +1,34 @@
+# Studio edit file for the burning city wall duel take C03 (30 s, Seedance 2.5, Style B). Dec 8 2026.
+# From structure/edit-plan-c03.md. Written for this take (L083). No music: Grace picks it on TikTok.
+# Night rule (editing.md 4): no look, saturation 1.0, light grain, no vignette, 720x1280 like the source.
+# Signature: silence_after_impact (sound out from the sword's thud to the end wide). Exploration: step print on the fall close-up.
+base: montage
+provenance: {edit_plan: structure/edit-plan-c03.md}
+source: {kind: hand, file: edit/c03.yaml, version: 1}
+version: 1
+size: [720, 1280]
+fps: 30
+grade: {contrast: 1.0, saturation: 1.0, grain: 2}
+fade_out_s: 0.5
+segments:
+- {clip: C03_take1.mp4, pieces: [[0.00, 0.70, 1.5], [0.70, 2.00, 1.0]], keep_sound: true, note: '定场: drinking, the fire tower swells'}
+- {clip: C03_take1.mp4, pieces: [[2.70, 4.02, 1.0]], keep_sound: true, note: '起势: 梯云纵 up the wall'}
+- {clip: C03_take1.mp4, pieces: [[4.06, 5.00, 1.25], [5.00, 5.42, 1.0]], keep_sound: true, hits: [{at: 1.0, strength: 1}], skip_hit_effects: [impact_frame], note: '攻: 八卦走圈 top-down, contact 5.25'}
+- {clip: C03_take1.mp4, pieces: [[5.50, 7.62, 1.0]], keep_sound: true, hits: [{at: 1.05, strength: 1}, {at: 1.63, strength: 2}], skip_hit_effects: [impact_frame], note: '挡: 醉剑 dodges, contacts 6.55, 7.13'}
+- {clip: C03_take1.mp4, pieces: [[7.70, 8.58, 1.0]], keep_sound: true, note: 'insert: gourd and the wine drop (弹指神通)'}
+- {clip: C03_take1.mp4, pieces: [[8.66, 10.86, 1.0]], keep_sound: true, hits: [{at: 1.32, strength: 3}, {at: 1.65, strength: 1}], skip_hit_effects: [impact_frame], note: '攻: symmetrical gate tunnel, contacts 9.98 (big), 10.31'}
+- {clip: C03_take1.mp4, pieces: [[10.90, 11.70, 1.0]], keep_sound: true, hits: [{at: 0.06, strength: 2}], skip_hit_effects: [impact_frame], note: 'blade lock, short (straight blades)'}
+- {clip: C03_take1.mp4, pieces: [[12.35, 13.30, 1.0]], keep_sound: true, note: '亮相: her face, changed frames only (L084)'}
+- {clip: C03_take1.mp4, pieces: [[13.60, 14.00, 1.25], [14.00, 14.65, 1.0]], keep_sound: true, hits: [{at: 0.53, strength: 3}], skip_hit_effects: [impact_frame], note: '击中: 移花接木, crash through the burning fence 14.21'}
+- {clip: C03_take1.mp4, pieces: [[14.70, 15.20, 1.25], [15.20, 16.66, 1.0]], keep_sound: true, hits: [{at: 1.52, strength: 2}], skip_hit_effects: [impact_frame], note: 'gate roof: ash wall, 鹞子翻身, pushed off 16.32'}
+- {clip: C03_take1.mp4, pieces: [[16.70, 17.58, 1.0]], keep_sound: true, note: 'wide: she falls past the burning gate (rest)'}
+- {clip: C03_take1.mp4, pieces: [[17.64, 18.68, 1.0]], keep_sound: true, step_print: {at: 0.05, dur: 0.95, fps: 8, smear: 6}, note: 'close fall, eyes up; to-try #3 step print (untested)'}
+- {clip: C03_take1.mp4, pieces: [[18.73, 19.20, 1.0], [19.20, 20.02, 1.25]], keep_sound: true, hits: [{at: 0.17, strength: 2}], skip_hit_effects: [impact_frame], note: '收势: landing 18.90, slide, he drops down'}
+- {clip: C03_take1.mp4, pieces: [[20.06, 22.80, 1.0]], keep_sound: true, hits: [{at: 0.33, strength: 1}, {at: 0.70, strength: 1}, {at: 1.09, strength: 1}, {at: 1.51, strength: 1}, {at: 1.98, strength: 1}], skip_hit_effects: [impact_frame], note: '攻: 神行百变 dashes, 海底针'}
+- {clip: C03_take1.mp4, pieces: [[22.85, 23.17, 1.0]], keep_sound: true, hits: [{at: 0.15, strength: 3}], skip_hit_effects: [impact_frame], note: '击中: the disarm, contact 23.00'}
+- {clip: C03_take1.mp4, pieces: [[23.20, 23.65, 1.0]], keep_sound: true, note: 'his sword spins in the sky'}
+- {clip: C03_take1.mp4, pieces: [[23.70, 24.02, 1.0]], keep_sound: true, hits: [{at: 0.29, strength: 2}], skip_hit_effects: [impact_frame, hit_stop], note: 'sword lands in the mud, thud 23.99: signature starts'}
+- {clip: C03_take1.mp4, pieces: [[24.02, 24.40, 1.0]], note: 'signature: silence, the sword in the mud'}
+- {clip: C03_take1.mp4, pieces: [[24.45, 25.55, 1.0]], note: 'silence: the blade stops at his throat'}
+- {clip: C03_take1.mp4, pieces: [[26.75, 27.75, 1.0]], note: 'silence: her face, tears'}
+- {clip: C03_take1.mp4, pieces: [[28.05, 29.75, 1.0]], keep_sound: true, note: '收势: end wide, the fire comes back, end once'}
