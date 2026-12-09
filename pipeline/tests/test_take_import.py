@@ -1,7 +1,9 @@
 """Takes made on the Dreamina website come into Studio (AGE-403): matched by prompt opening and length, never twice."""
 import os, sys, tempfile, unittest
+from unittest.mock import patch
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bin"))
 import take_import as ti
+import ui
 
 PROMPTS = {"p1": {"hashes": {}, "prompts": [
     {"group": "G01", "prompt_ref": "structure/a.txt", "text": "使用图片1作为女侠的全身、服装和脸部参考：30s duel", "seconds": 30},
@@ -55,6 +57,19 @@ class TakeImport(unittest.TestCase):
         self.assertIn("G02_take2.mp4", rows[1])
         self.assertIn("dreamina-web", rows[1])
         self.assertNotIn(",yes,", rows[1])   # never marked a keeper
+
+    def test_downloads_is_the_default_inbox(self):
+        downloads = os.path.join(self.tmp, "Downloads")
+        os.makedirs(downloads)
+        with patch.object(ti.os.path, "expanduser", return_value=self.tmp):
+            self.assertEqual(ti.default_dirs()[0], downloads)
+
+    def test_browser_import_crosses_into_take_review(self):
+        takes = os.path.join(self.tmp, "takes.csv")
+        open(takes, "w").write("date,shot,type,tool,model,prompt_ref,cost_usd,credits,keeper,failure_reasons,file,version\n"
+                               "2026-12-08,G02,video,dreamina-web,x,p.txt,,,,,G02_take1.mp4,\n")
+        with patch("videogen.read_jobs", return_value=[]):
+            self.assertEqual(ui.take_review_candidates(self.tmp), [("G02_take1.mp4", "G02")])
 
 
 if __name__ == "__main__":

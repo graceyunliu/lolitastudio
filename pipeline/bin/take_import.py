@@ -181,7 +181,10 @@ def import_take(download, project, group, prompt_ref, seconds=None):
 
 
 def default_dirs():
-    return sorted(p for p in glob.glob(os.path.join(LGC, "testing*")) if os.path.isdir(p))
+    """The real browser download crossing, plus legacy testing folders used during rollout."""
+    downloads = os.path.join(os.path.expanduser("~"), "Downloads")
+    return ([downloads] if os.path.isdir(downloads) else []) + \
+           sorted(p for p in glob.glob(os.path.join(LGC, "testing*")) if os.path.isdir(p))
 
 
 def scan(dirs=None, project=None, apply=False):

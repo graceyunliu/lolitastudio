@@ -4580,6 +4580,15 @@ def auto_retry_prompts(once=False):
         time.sleep(60)
 
 
+def take_review_candidates(d):
+    """Downloaded Studio jobs and browser imports cross the same checker boundary."""
+    import videogen as V
+    rows = [(j.get("file"), str(j.get("shot") or "")) for j in V.read_jobs(d) if j.get("state") == "downloaded"]
+    rows += [(str(row.get("file") or ""), str(row.get("shot") or ""))
+             for row in lgc.read_csv(os.path.join(d, "takes.csv")) if str(row.get("tool") or "") == "dreamina-web"]
+    return list(dict.fromkeys((f, gid) for f, gid in rows if f and gid))
+
+
 def auto_review_takes(once=False):
     """Rule 3 (Dec 6, "the builder never grades"): every beat take Dreamina hands back goes to the Script Supervisor for a
     review before Grace looks at it. Every minute: downloaded beat takes in Studio-native projects (with a structured
@@ -4589,7 +4598,7 @@ def auto_review_takes(once=False):
         try:
             for pid in sorted(os.listdir(lgc.PROJ)):
                 d = os.path.join(lgc.PROJ, pid)
-                if pid.startswith("_") or not os.path.isfile(os.path.join(d, "source", "script-spec.yaml")) or not os.path.isfile(os.path.join(d, "jobs.jsonl")):
+                if pid.startswith("_") or not os.path.isfile(os.path.join(d, "source", "script-spec.yaml")):
                     continue
                 now = datetime.datetime.now().astimezone()
                 reviewed = {str((x.get("scope") or {}).get("take")) for x in capability_tasks.list_tasks(pid)
@@ -4597,9 +4606,8 @@ def auto_review_takes(once=False):
                                                                           or _waiting_for_limit(x, now))}  # but not while the Claude limit still holds
                 queued = {t["what"] for t in TASKS if t.get("pid") == pid and t.get("kind") == "capability" and t.get("state") == "running"}
                 groups = {str(g.get("id")) for g in lgc.load_groups(d)}
-                for j in V.read_jobs(d):
-                    f, gid = j.get("file"), str(j.get("shot") or "")
-                    if j.get("state") != "downloaded" or not f or gid not in groups or f in reviewed:
+                for f, gid in take_review_candidates(d):
+                    if not f or gid not in groups or f in reviewed:
                         continue
                     what = f"specialist review of {f}"
                     if what in queued or not os.path.isfile(os.path.join(d, "media", "clips", f)):

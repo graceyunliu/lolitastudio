@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-08 19:55: Dreamina browser downloads enter Studio automatically
+
+- Studio now watches `~/Downloads` as the real browser-generation inbox, matches untouched Dreamina filenames to known prompts/groups, records the take, and sends imported takes through the same independent checker as Studio-generated takes.
+
 ## 2026-12-08 14:46: independent evidence checks for every take and edit round
 
 - A maker can no longer grade its own output. Take reviews inspect every time-coded frame sheet; edit rounds run a separate checker after the Editor. Both fail closed without successful frame reads and valid timestamps, and Studio shows the reviewer, evidence and verdict before Grace approves.

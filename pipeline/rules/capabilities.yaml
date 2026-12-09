@@ -263,7 +263,7 @@ capabilities:
     bypass: seedance_engineer_infers_creative_direction
 
   import_browser_take:
-    status: proposed
+    status: implemented
     phase: make
     unit: group_or_shot
     owner: producer
@@ -272,8 +272,8 @@ capabilities:
     output: [job_row, take_row, generation_sidecar]
     approval: recorded_grace_spend_approval
     runners: [studio_importer]
-    crossing: Not implemented; current takes.csv import is manual
-    bypass: browser_generation_not_imported
+    crossing: Studio watches Downloads, matches the untouched Dreamina filename to the exact known prompt and group, records provenance, and queues the independent take checker
+    bypass: ambiguous_or_unmatched_download_requires_one_manual_choice
 
   still_review:
     status: implemented
