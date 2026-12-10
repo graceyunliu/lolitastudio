@@ -102,7 +102,81 @@ def check_room_master_paths():
             assert images.room_reference(directory, project, directory, source, shots, "start") is None
 
 
+def check_recurring_prop_paths():
+    from PIL import Image
+    import yaml
+    import images
+    import prop_refs
+    import stillsjob
+    import videogen
+
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "inbox").mkdir()
+        ring = root / "ring.png"
+        Image.new("RGB", (4, 4), "gray").save(ring)
+        scene = {"id": 1, "recurring_props": [
+            {"id": "key_ring", "description": "steel ring", "room": "entry", "aliases": ["key ring", "钥匙圈"]},
+        ]}
+        project = {"project": {"aspect_ratio": "16:9"}}
+        shots = [{"id": "S01", "scene": 1, "subject_action": "Her hand pauses over the 钥匙圈"},
+                 {"id": "S02", "scene": 1, "refs": ["key_ring: use the same ring"], "subject_action": "Close-up"},
+                 {"id": "S03", "scene": 1, "subject_action": "An empty doorway", "set": "the key ring is on the table out of frame", "offscreen_props": ["key_ring"]}]
+        for name, data in (("scenes", {"scenes": [scene]}), ("project", project), ("shots", {"shots": shots}),
+                           ("groups", {"groups": [{"id": "G01", "shots": ["S03", "S01"]}]})):
+            (root / (name + ".yaml")).write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+        ctx = dict(d=directory, p=project, P={}, shots=shots, media=directory, kit=None, roles={}, shot_ids=[])
+        with patch.object(stillsjob, "to_mac", side_effect=lambda value: value), \
+             patch.object(stillsjob, "written_card", return_value="The ring on the table."), \
+             patch.object(images, "layout_for", return_value=("", None)):
+            still, error = stillsjob.build_still(ctx, "S01_start")
+            assert still is None and "key_ring" in error, error
+            try:
+                videogen.video_prop_refs(directory, "G01")
+            except prop_refs.PropReferenceError as error:
+                assert "key_ring" in str(error)
+            else:
+                raise AssertionError("The grouped video accepted a prop with no reference")
+            path = prop_refs.set_reference(directory, "1", "key_ring", ring, approved=False)
+            assert stillsjob.build_still(ctx, "S01_start")[0] is None
+            record = yaml.safe_load((root / "scenes.yaml").read_text())["scenes"][0]["recurring_props"][0]["master"]
+            prop_refs.set_reference(directory, "1", "key_ring", path, approved=True, expected=record)
+            for s in shots[:2]:
+                for provider in ("atlas", "openai"):
+                    refs, prompt, _ = images.frame_plan(directory, project, {}, shots, directory, s,
+                                                         s["id"], "start", None, provider)
+                    assert refs == [path] and "approved recurring prop" in prompt
+                still, error = stillsjob.build_still(ctx, s["id"] + "_start")
+                assert not error and [r[0] for r in still["refs"]] == [path]
+            assert stillsjob.build_still(ctx, "S03_start")[0]["refs"] == []
+            assert [r[0] for r in videogen.dreamina_refs(directory, "G01")] == [path]
+            assert videogen.sent_list(directory, "G01", "dreamina", None, None)[0]["path"] == path
+            try:
+                videogen.submit(directory, "G01", "wan3", "atlas", None, None, "A shot", 5, "720p", None,
+                                {}, None, None, dry=True)
+            except SystemExit as error:
+                assert "cannot attach recurring prop references" in str(error)
+            else:
+                raise AssertionError("A video route without references accepted the prop")
+            start = str(root / "start.png")
+            Image.new("RGB", (4, 4), "white").save(start)
+            with patch.object(videogen, "keys", return_value={"dreamina": ("bin", "seedance", 0.003, 400)}), \
+                 patch.object(videogen, "dreamina_ready"), patch.object(videogen, "dreamina_rate", return_value=("Seedance", 0, 0.003)), \
+                 patch.object(videogen, "dreamina_submit", return_value=("mock-prediction", {})) as send:
+                videogen.submit(directory, "G01", "seedance_dreamina", "dreamina", start, None,
+                                "The ring stays on the table.", 5, "720p", None, {}, None, None)
+            assert [r[0] for r in send.call_args.kwargs["refs"]] == [path]
+            job = next(row for row in videogen.read_jobs(directory) if row["pid"] == "mock-prediction")
+            assert job["sent"][1]["path"] == path
+            prop_refs.record_links(directory, {"S01": ["key_ring"], "S03": []})
+            saved = yaml.safe_load((root / "shots.yaml").read_text())["shots"]
+            assert saved[0]["prop_links"] == ["key_ring"] and "prop_links" not in saved[2]
+            Image.new("RGB", (4, 4), "red").save(path)
+            assert stillsjob.build_still(ctx, "S01_start")[0] is None
+
+
 def main():
+    check_recurring_prop_paths()
     check_room_master_paths()
     check_room_editor()
     scenes = {1: HOME, 2: ONE}

@@ -973,7 +973,7 @@ def video_review_references(directory, group, clip):
                 word in role.lower() for word in ("prop", "weapon")):
             continue
         master = prop_files.get(os.path.basename(file), {})
-        path = images.resolve(directory, os.path.join(directory, "masters"), master.get("file") or file)
+        path = images.resolve(directory, os.path.join(directory, "masters"), sent.get("path") or master.get("file") or file)
         if not os.path.isfile(path):
             raise tasks.CapabilityTaskError(f"Recorded review reference is missing: {file}")
         refs[path] = role or "Recorded prop reference"

@@ -471,9 +471,10 @@ def build_still(ctx, key):
     if not shot:
         return None, f"{key}: no shot {sid} in shots.yaml"
     import geography as geo
+    import prop_refs
     try:
-        room = I.room_reference(d, p, media, shot, shots, which)
-    except geo.RoomMasterError as error:
+        shot_refs = I.still_references(d, p, media, shot, shots, which)
+    except (geo.RoomMasterError, prop_refs.PropReferenceError) as error:
         return None, f"{key}: {str(error).removeprefix(sid + ': ')}"
     if which == "start":
         import lgc
@@ -532,18 +533,9 @@ def build_still(ctx, key):
             notes.append(f"{key}: layout guide not attached: {why}.")
     elif which == "start" and sec and not sec["guide"]:
         notes.append(f"{key}: no layout guide, as the kit says for this shot.")
-    if room:
-        refs.append(room)
-    # the camera setup's reference: the approved still of an earlier shot from this same setup (same camera, distance, room)
-    try:
-        sref = geo.setup_reference(shot, shots) if which == "start" else None
-        if sref:
-            rp = I.resolve(d, os.path.join(media, "stills"), sref["keeper_still"])
-            if os.path.isfile(rp) and not any(os.path.abspath(rp) == os.path.abspath(r[0]) for r in refs):
-                refs.append((rp, f"the same camera setup ({shot['camera_setup']}, shot {sref['id']}): same camera position, lens, distance "
-                                 "between the people, room and furniture; only the moment (pose, expression, what is in their hands) changes as the card says"))
-    except Exception as exc:
-        notes.append(f"{key}: setup reference not attached ({exc}).")
+    for path, role in shot_refs:
+        if not any(os.path.abspath(path) == os.path.abspath(ref[0]) for ref in refs):
+            refs.append((path, role))
     # masters: the kit's list for this still when it has one (mapped to project.yaml masters by content), then the
     # shot's set masters; with no kit section, every master the shot needs. Required ones were checked above.
     chosen = []
@@ -566,7 +558,10 @@ def build_still(ctx, key):
         chosen = [name for _, _, name in req if name in ms]
         chosen.sort(key=lambda i: 0 if (ms[i].get("kind") or "character") == "character" else 1)
     looks = []
+    prop_names = prop_refs.registered_names(prop_refs.scene_for(d, shot))
     for mid in chosen:
+        if mid.casefold() in prop_names:
+            continue
         mm = ms[mid]
         path, why = V._master_file(d, mm.get("file"))
         if not path or mm.get("approved") is not True:
@@ -598,10 +593,10 @@ def build_still(ctx, key):
     st = style_suffix(P)
     if st and st[:60] not in card:
         card = card.rstrip() + " Style: " + st
-    wide = (p.get("_aspect") or (p.get("project") or {}).get("aspect_ratio") or "9:16") == "16:9"
-    card = re.sub(r"\s*vertical 9:16, no text\.?\s*$", "", card, flags=re.I) if wide else card
-    if not re.search(r"(vertical 9:16|wide 16:9), no text\.?\s*$", card, re.I):
-        card = card.rstrip() + (" Wide 16:9, no text." if wide else " Vertical 9:16, no text.")
+    aspect = p.get("_aspect") or (p.get("project") or {}).get("aspect_ratio") or "9:16"
+    card = re.sub(r"\s*(?:vertical 9:16|(?:wide )?16:9(?: landscape frame)?), no text\.?\s*$",
+                  "", card, flags=re.I)
+    card = card.rstrip() + " " + I.still_frame_line(shot, aspect, which)
     if has_label(card, ctx["shot_ids"]):
         bad = [s for s in sentences(card) if has_label(s, ctx["shot_ids"])]
         return None, f"{key}: the card still carries an internal label ({bad[0][:80]}...). Left out of this job."
@@ -649,6 +644,11 @@ def build_job(pid, keys, out=None):
             notes += s["notes"]
         else:
             warns.append(w)
+    if stills:
+        import prop_refs
+        included = {s["key"].rsplit("_", 1)[0] for s in stills}
+        prop_refs.record_links(d, {s["id"]: prop_refs.links_for(prop_refs.scene_for(d, s), s)
+                                   for s in shots if s["id"] in included})
     title = (p.get("project") or {}).get("title") or pid
     wide = (p.get("_aspect") or (p.get("project") or {}).get("aspect_ratio") or "9:16") == "16:9"
     shape = "16:9 (wide)" if wide else "9:16"

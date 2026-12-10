@@ -99,7 +99,7 @@ def room_master_reference(project, scene, shot, shots, which, resolve, *, editin
     if not path or not os.path.isfile(path):
         raise RoomMasterError(f"{shot_id}: approve a master for {name} in Scenes before making this still.")
     return path, (f"approved room master for {name}: keep the room layout, walls, windows, furniture and light. "
-                  "Use the shot's own framing and people.")
+                  "Follow the shot's framing.")
 
 
 def setup_reference(shot, shots):

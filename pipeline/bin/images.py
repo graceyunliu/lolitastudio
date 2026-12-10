@@ -42,6 +42,18 @@ def framing_words(aspect):
     return "Vertical 9:16, headroom above heads" if aspect == "9:16" else "Wide 16:9 landscape frame" if aspect == "16:9" else f"{aspect} frame"
 
 
+def still_frame_line(shot, aspect, which):
+    frame = shot.get("end_frame") if which == "end" else shot.get("start_frame")
+    description = " ".join(str(value or "") for value in (
+        frame, shot.get("composition"), shot.get("subject_action") if which == "start" else None,
+    ))
+    empty = re.search(r"\bempty (?:[\w-]+ ){0,2}(?:gallery|room|space|hall|corridor|set)\b|\bno people\b",
+                      description, re.I)
+    people = "No people. " if empty and not shot_people(shot) else ""
+    shape = {"9:16": "Vertical 9:16", "16:9": "16:9 landscape frame"}.get(aspect, f"{aspect} frame")
+    return f"{people}{shape}, no text."
+
+
 # ---------- prompt building ----------
 _VSTILLS = None   # active version's stills folder, set by callers
 
@@ -245,7 +257,7 @@ def shot_prompt(p, P, shot, layout_line=None, which="start", aspect="9:16"):
         parts.append("This is the END frame of the shot: same place, same light, same people; only what the action changed is different.")
         if shot.get("end_frame") and not re.search(r"\.(png|jpe?g|webp)$", str(shot["end_frame"]), re.I):
             pass
-    parts.append(framing_words(aspect) + ", no text.")
+    parts.append(still_frame_line(shot, aspect, which))
     sfx = style_suffix(P)
     if aspect != "9:16":
         sfx = sfx.replace("9:16 vertical", aspect + " landscape").replace("Vertical 9:16", aspect)
@@ -837,14 +849,36 @@ def room_reference(d, p, media, shot, shots, which, *, editing=False):
                                            editing=editing)
 
 
+def still_references(d, p, media, shot, shots, which, *, editing=False, props_only=False):
+    """Resolve registered scene references for generation."""
+    import geography
+    import prop_refs
+
+    props = prop_refs.resolve_props(d, prop_refs.scene_for(d, shot), shot) if shot else []
+    if props_only:
+        return props
+
+    room = room_reference(d, p, media, shot, shots, which, editing=editing)
+    refs = ([room] if room else []) + props
+    source = geography.setup_reference(shot, shots) if shot and which == "start" and not editing else None
+    if source:
+        path = resolve(d, os.path.join(media, "stills"), source["keeper_still"])
+        if path and os.path.isfile(path) and not any(os.path.abspath(path) == os.path.abspath(r[0]) for r in refs):
+            role = (f"the same camera setup ({shot['camera_setup']}, shot {source['id']}): same camera position, lens, distance "
+                    "between the people, room and furniture; only the moment (pose, expression, what is in their hands) changes as the card says")
+            refs.append((path, role))
+    return refs
+
+
 def frame_plan(d, p, P, shots, media, shot, shot_id, which, fix, provider, dry=False):
     """-> (refs, prompt, base): what a frame or fix sends, in attach order. Shared by every still provider; only where the
     masters come from differs (OpenAI: the Dreamina rule, a missing master skips the shot)."""
     sd = os.path.join(media, "stills")
     import geography
+    import prop_refs
     try:
-        room = room_reference(d, p, media, shot, shots, which, editing=bool(fix))
-    except geography.RoomMasterError as error:
+        shot_refs = still_references(d, p, media, shot, shots, which, editing=bool(fix))
+    except (geography.RoomMasterError, prop_refs.PropReferenceError) as error:
         raise SystemExit(str(error)) from error
     if fix:
         src, instruction = fix[0], fix[1]
@@ -852,25 +886,26 @@ def frame_plan(d, p, P, shots, media, shot, shot_id, which, fix, provider, dry=F
         extra = [r for r in extra if os.path.isfile(r)]
         srcp = resolve(d, sd, src)
         prompt = instruction.rstrip(". ") + ". Change nothing else: same people, positions, framing, light and style."
-        if room:
-            extra = [room[0]] + [path for path in extra if path != room[0] and path != srcp]
-            prompt += " Match the approved room master for the set layout and light."
+        labels = dict(shot_refs)
+        extra = list(dict.fromkeys(path for path in [*labels, *extra] if path != srcp))
+        if labels:
+            prompt += ref_legend([srcp, *extra], {srcp: "the still to edit", **labels})
         if extra:          # the stills check's references (auto-fix): the first image is the one to edit
             prompt += " Edit the first attached image; the other attached images are references only (faces, hair, costume, place)."
-        LAST_SENT[:] = [(srcp, "the still to edit")] + [(r_, room[1] if room and r_ == room[0] else "reference") for r_ in extra]
+        LAST_SENT[:] = [(srcp, "the still to edit")] + [(r_, labels.get(r_, "reference")) for r_ in extra]
         return [srcp] + extra, prompt, os.path.splitext(os.path.basename(srcp))[0] + "_fix"
     line, cl = layout_for(d, shot)
-    refs, lab = [], {}
-    if room:
-        refs.append(room[0])
-        lab[room[0]] = room[1]
+    lab = dict(shot_refs)
+    refs = list(lab)
     if provider == "openai":
         for r_, note in openai_masters(d, shot_id):
             if r_ not in refs:
                 refs.append(r_)
                 lab[r_] = note
     else:
-        for m in masters_for(p, shot_ref_ids(p, shot)):
+        prop_names = prop_refs.registered_names(prop_refs.scene_for(d, shot))
+        ids = [mid for mid in shot_ref_ids(p, shot) if str(mid).casefold() not in prop_names]
+        for m in masters_for(p, ids):
             r_ = resolve(d, sd, m["file"])
             if r_ not in refs:
                 refs.append(r_)
@@ -947,6 +982,9 @@ def cmd_frames(d, p, P, shots, media, shot_id, which, n, env, budget_left, takes
     if prov == "atlas" and not refs:
         raise SystemExit("frames need at least one approved reference image (approve a master first)")
     if len(refs) > 16:
+        import prop_refs
+        if any(prop_refs.is_prop_reference(dict(LAST_SENT).get(path)) for path in refs[16:]):
+            raise SystemExit(f"{shot_id}: the API reference limit would drop an approved recurring prop. Nothing was sent.")
         print(f"note: {len(refs)} images to attach, the API takes 16; the last {len(refs) - 16} are left out")
         refs = refs[:16]
     size = still_size(spec, active_aspect(d, p))
@@ -965,6 +1003,9 @@ def cmd_frames(d, p, P, shots, media, shot_id, which, n, env, budget_left, takes
         print(f"refs: {[os.path.basename(r) for r in refs]}\nprompt: {prompt}")
         print("sent: " + json.dumps([{"file": os.path.basename(r), "path": r, "label": lab_.get(r, "reference")} for r in refs], ensure_ascii=False))
         return
+    if shot:
+        import prop_refs
+        prop_refs.record_links(d, {shot_id: prop_refs.links_for(prop_refs.scene_for(d, shot), shot)})
     made = make_stills(sm, spec, env, prompt, refs, size, n, each)
     for item in made:
         k = 1

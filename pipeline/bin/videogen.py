@@ -533,6 +533,30 @@ def shot_master_names(d, shot, row=None):
     return out
 
 
+def prop_shots(d, unit, row=None, *, include_group_refs=False):
+    """Resolve the shot rows affected by a single shot or grouped request."""
+    row = row if row is not None else _shot_row(d, unit)
+    ids = row.get("shots") or []
+    if not ids:
+        return [row] if row else []
+    import lgc
+    path = os.path.join(d, "shots.yaml")
+    doc = lgc.yload(path) or {} if os.path.isfile(path) else {}
+    selected = [s for s in doc.get("shots") or [] if s.get("id") in ids]
+    if include_group_refs and row.get("refs"):
+        return [dict(s, refs=list(s.get("refs") or []) + list(row["refs"])) for s in selected]
+    return selected
+
+
+def video_prop_refs(d, unit):
+    import images
+    rows = prop_shots(d, unit, include_group_refs=True)
+    refs = {}
+    for shot in rows:
+        refs.update(images.still_references(d, {}, os.path.join(d, "media"), shot, rows, "start", props_only=True))
+    return list(refs.items())
+
+
 def shot_masters(d, shot, row=None):
     """The reference images a shot or beat must be sent with, from project.yaml `masters:` (id -> file, approved).
     A name that is a master id (or the file name of a master) uses that master's file, which must exist and be approved.
@@ -549,8 +573,13 @@ def shot_masters(d, shot, row=None):
     for m in ms:
         for c in ([m.get("cast")] if isinstance(m.get("cast"), str) else (m.get("cast") or [])):
             by_id.setdefault(str(c), m)
+    import prop_refs
+    registered_names = {name for s in prop_shots(d, shot, row, include_group_refs=True)
+                        for name in prop_refs.registered_names(prop_refs.scene_for(d, s))}
     refs, missing, used = [], [], set()
     for name, note in shot_master_names(d, shot, row):
+        if name.casefold() in registered_names:
+            continue
         m = by_id.get(name) or by_file.get(name) or by_file.get(os.path.basename(name))
         if m:
             if m.get("approved") is not True:
@@ -589,12 +618,17 @@ def record_skip(d, shot, model, provider, missing, version=""):
                                      at=datetime.datetime.now().isoformat(timespec="seconds")), ensure_ascii=False) + "\n")
 
 
-def dreamina_refs(d, shot):
+def dreamina_refs(d, shot, props=None):
     """Reference images for a shot or beat -> [(path, note)]. Raises MissingMasters when one it needs is missing."""
     refs, missing = shot_masters(d, shot)
     if missing:
         raise MissingMasters(shot, missing)
-    return [(p, n) for p, n, _ in refs]
+    if props is None:
+        props = video_prop_refs(d, shot)
+    combined = dict(props)
+    for path, role, _ in refs:
+        combined.setdefault(path, role)
+    return list(combined.items())
 
 
 def _mroles():
@@ -625,13 +659,13 @@ def dreamina_prompt(prompt, start, refs, end=None):
     return " ".join(out) + " " + prompt
 
 
-def sent_list(d, shot, provider, start, end):
+def sent_list(d, shot, provider, start, end, refs=None):
     """What a clip sends, in upload order, for the Make clip window, jobs.jsonl and the clip's sidecar (2026-11-28,
     Grace 02:21: "how do I see what's sent in as references?"). Dreamina: dreamina_images(), the same list the upload
     loop and the prompt's Image k labels use. Every other provider: the start and end frames. -> [{file, path, label}]"""
     if provider == "dreamina":
         try:
-            refs = [(p_, n_) for p_, n_, _ in shot_masters(d, shot)[0]]
+            refs = refs if refs is not None else dreamina_refs(d, shot)
         except Exception:
             refs = []
         imgs = dreamina_images(start, end, refs)
@@ -680,11 +714,11 @@ def dreamina_frames_note(start, end, refs):
     return "start + end frames" if start and end else ("start frame only" if start else "text only")
 
 
-def dreamina_plan(d, shot, prompt, start, end, duration, res, aspect, ceiling, env=None):
+def dreamina_plan(d, shot, prompt, start, end, duration, res, aspect, ceiling, env=None, *, refs=None):
     """What dreamina_submit would send, worked out with no network and no CLI call (the dry run's --payload).
     The CLI picks the exact model and snaps the length to an allowed value only when sent; both are said here."""
     env = env or {}
-    refs = dreamina_refs(d, shot)
+    refs = dreamina_refs(d, shot) if refs is None else refs
     name, cps, upc = dreamina_rate(env)
     want = (env.get("DREAMINA_MODEL") or "").strip() or None
     cr = cps * duration if cps else None
@@ -701,10 +735,10 @@ def dreamina_plan(d, shot, prompt, start, end, duration, res, aspect, ceiling, e
             "est_credits": cr, "est_usd": round(cr * upc, 3) if cr is not None else None, "usd_per_credit": upc}
 
 
-def dreamina_submit(cred, d, shot, prompt, start, end, duration, res, aspect, ceiling):
+def dreamina_submit(cred, d, shot, prompt, start, end, duration, res, aspect, ceiling, *, refs=None):
     import uuid
     b = cred[0]
-    refs = dreamina_refs(d, shot)                    # first: a missing master stops here, before any Dreamina call
+    refs = dreamina_refs(d, shot) if refs is None else refs
     cv = dreamina_canvas(cred, d)
     proj = cv["projectId"]
     if refs:                                         # several reference images: the start frame becomes image 1, the references follow
@@ -1145,15 +1179,23 @@ def submit(d, shot, model, provider, start, end, prompt, duration, res, seed, en
     provider = provider or cheapest(model, K) or next(iter(MODELS[model]))
     if provider not in MODELS[model]:
         raise SystemExit(f"{model} is not available on {provider} (only: {', '.join(MODELS[model])})")
-    if provider == "dreamina":                     # masters first, from project.yaml: a shot missing one is skipped, never sent without it
+    import prop_refs
+    try:
+        props = video_prop_refs(d, shot)
+    except prop_refs.PropReferenceError as error:
+        raise SystemExit(str(error)) from error
+    if props and provider != "dreamina":
+        raise SystemExit(f"{shot}: {provider} cannot attach recurring prop references. Choose Dreamina. Nothing was sent.")
+    refs = None
+    if provider == "dreamina":
         try:
-            dreamina_refs(d, shot)
+            refs = dreamina_refs(d, shot, props)
         except MissingMasters as e:
             if not dry:
                 record_skip(d, shot, model, provider, e.missing, version)
             raise SystemExit(str(e))
-        except Exception as e:                     # an unreadable shots.yaml or project.yaml: never send without knowing the masters
-            raise SystemExit(f"SKIPPED {shot}: couldn't read its masters ({type(e).__name__}: {e}). Nothing was sent.")
+        except (OSError, ValueError) as exc:
+            raise SystemExit(f"{shot}: could not read reference images: {exc}. Nothing was sent.") from exc
     if provider == "dreamina":                     # checked on the dry run too, so the cost dialog says what's missing before anything is pressed
         try:
             dreamina_ready(K.get(provider))
@@ -1169,6 +1211,8 @@ def submit(d, shot, model, provider, start, end, prompt, duration, res, seed, en
         model_id = T2V[model][provider]
     est = estimate(model, provider, duration, res)
     sig = f"{version}|{shot}|{model}|{provider}|{os.path.basename(start or '')}|{os.path.basename(end or '')}|{duration}|{res}|{int(bool(audio))}|{hashlib.sha1(prompt.encode()).hexdigest()[:10]}"
+    if props:
+        sig += "|" + hashlib.sha256(repr(props).encode()).hexdigest()[:12]
     if provider == "eigen" and K.get("eigen") and K["eigen"][4]:
         sig += "|expand"          # the same prompt with expansion on is a different job from the one with it off
     _check_duplicate(read_jobs(d), sig, shot, again)
@@ -1186,12 +1230,8 @@ def submit(d, shot, model, provider, start, end, prompt, duration, res, seed, en
             dm_note = f" Dreamina {name} at {cps:g} credits/s: {dreamina_cost_text(cr, est)}; quoted when sent, at most {dm_cap} credits per clip"
         else:
             dm_note = f" Dreamina {name}: {dreamina_cost_text(None, 0)}; quoted when sent, at most {dm_cap} credits per clip (about ${dm_cap * upc:.2f})"
-    if provider == "dreamina":                     # what the clip sends (2026-11-28): start + references, never the end in reference mode
-        try:
-            _refs = [(p_, n_) for p_, n_, _ in shot_masters(d, shot)[0]]
-        except Exception:
-            _refs = []
-        dm_note += f" · sends {dreamina_frames_note(start, end, _refs)}"
+    if provider == "dreamina":
+        dm_note += f" · sends {dreamina_frames_note(start, end, refs)}"
     plan = f"{shot}: {model} on {provider} ({model_id}), {duration}s {res}{' +audio' if audio and model == 'wan3' else ''}{dm_note}, est ${est:.2f}{' (text-to-video, no start frame)' if not start else ''}"
     if max_cost is not None and est > max_cost:
         raise SystemExit(f"REFUSED {plan}: above --max-cost ${max_cost}")
@@ -1199,10 +1239,14 @@ def submit(d, shot, model, provider, start, end, prompt, duration, res, seed, en
         raise SystemExit(f"REFUSED {plan}: only ${budget_left:.2f} left in the project budget")
     if dry:
         if payload and provider == "dreamina":     # what would be sent, worked out offline (no CLI call, no network)
-            pl = dreamina_plan(d, shot, prompt, start, end, duration, res, aspect, dm_cap, env)
+            pl = dreamina_plan(d, shot, prompt, start, end, duration, res, aspect, dm_cap, env, refs=refs)
             return plan + "  [dry run, nothing submitted]\nPAYLOAD " + json.dumps(pl, ensure_ascii=False, indent=1)
         return plan + "  [dry run, nothing submitted]"
-    sent = sent_list(d, shot, provider, start, end)
+    # Persist the links after cost and dry-run checks. Clear stale links as shots change.
+    if props or os.path.isfile(os.path.join(d, "shots.yaml")):
+        rows = prop_shots(d, shot)
+        prop_refs.record_links(d, {s["id"]: prop_refs.links_for(prop_refs.scene_for(d, s), s) for s in rows})
+    sent = sent_list(d, shot, provider, start, end, refs=refs)
     end_sent = any(x["path"] == end for x in sent) if end else False
     reservation = _reserve_submission(
         d, sig, shot, again, {"model": model, "provider": provider, "type": jtype, "version": version,
@@ -1214,7 +1258,7 @@ def submit(d, shot, model, provider, start, end, prompt, duration, res, seed, en
             pid, body = fal_submit(K[provider], model_id, prompt, start, end, duration, res, seed, audio, aspect)
         elif provider == "dreamina":
             try:
-                pid, body = dreamina_submit(K[provider], d, shot, prompt, start, end, duration, res, aspect, dm_cap)
+                pid, body = dreamina_submit(K[provider], d, shot, prompt, start, end, duration, res, aspect, dm_cap, refs=refs)
             except MissingMasters as e:
                 update_job(d, reservation, state="failed", error=str(e), est_cost=0)
                 record_skip(d, shot, model, provider, e.missing, version)
@@ -1231,7 +1275,7 @@ def submit(d, shot, model, provider, start, end, prompt, duration, res, seed, en
             billed = {"credits": body["credits_quoted"]}
             plan += f" (quoted {body['credits_quoted']} credits, about ${est:.2f})"
         fields = dict(shot=shot, model=model, provider=provider, model_id=model_id, pid=pid, state="submitted", type=jtype, version=version, **billed,
-                         sent=[{"file": x["file"], "label": x["label"]} for x in sent],
+                         sent=[{"file": x["file"], "label": x["label"], **({"path": x["path"]} if prop_refs.is_prop_reference(x["label"]) else {})} for x in sent],
                          start=os.path.basename(start) if start else None, end=os.path.basename(end) if end and end_sent else None, prompt=prompt, duration=body.get("duration", duration) if provider == "dreamina" else duration,
                          res=res, seed=seed, est_cost=est, sig=sig, submitted=datetime.datetime.now().isoformat(timespec="seconds"),
                          request={k: v for k, v in body.items() if k not in ("image", "last_image")})
