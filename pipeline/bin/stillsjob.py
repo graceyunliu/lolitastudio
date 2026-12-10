@@ -372,9 +372,13 @@ def written_card(d, p, P, shot, which, shot_ids):
             parts.append("End frame: " + ef)
     else:
         if c:
-            h = float(c.get("height", 1.6))
-            ang = "low, below eye level" if h < 1.0 else "high above the ground" if h > 3.0 else "at eye level"
-            tilt = float(c.get("tilt", 0) or 0)
+            lay = None                                   # AGE-421: the angle is judged against the people in frame, same as the layout line
+            try:
+                names = {k: v for one in B.load_scenes(d).values() for k, v in (one.get("cast") or {}).items()}
+                lay = B.shot_layout(scene, shot, names)[1] if shot.get("blocking") else None
+            except (KeyError, TypeError, ValueError):
+                lay = None
+            ang, h, tilt = B.camera_angle(c, lay)
             tw = f", tilted down about {abs(tilt):.0f} degrees" if tilt < -5 else f", tilted up about {tilt:.0f} degrees" if tilt > 5 else ", level"
             parts.append(f"Camera: about {h:.1f} metres above the ground ({ang}){tw}, {c.get('lens', 35)}mm lens.")
         if shot.get("framing"):

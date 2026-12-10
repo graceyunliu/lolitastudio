@@ -160,6 +160,48 @@ def shot_layout(scene, shot, names):
     return c, out
 
 
+EYE_HEIGHT = 1.55   # metres, a standing adult's eyes; a person's blocking `elevation` is added to it
+
+
+def camera_angle(c, lay=None):
+    """-> (angle word, height in metres, tilt in degrees) for one camera setup.
+    AGE-421: the angle used to be read from the height alone, in three wide bands (under 1.0 m low, over 3.0 m high,
+    anything between "eye level"), so 80 of the 105 cameras in the projects folder said "eye level", among them a 1.0 m
+    camera looking up at a standing person and a 2.2 m one looking down. The angle is now measured against the eyes of
+    the nearest person in frame (their elevation counts), and the tilt is reported too."""
+    h = float(c.get("height", 1.6) or 0)
+    tilt = float(c.get("tilt", 0) or 0)
+    seen = [L for L in (lay or []) if L.get("u") is not None and abs(L["u"]) <= 1 and L.get("depth") is not None]
+    elev = float((min(seen, key=lambda L: L["depth"]).get("elev") or 0)) if seen else 0.0
+    d = h - (EYE_HEIGHT + elev)
+    if tilt <= -60 and d > 2:
+        word = "overhead"
+    elif d <= -0.45:
+        word = "low angle"
+    elif d < -0.2:
+        word = "slightly below eye level"
+    elif d <= 0.2:
+        word = "eye level"
+    elif d <= 0.9:
+        word = "slightly above eye level"
+    else:
+        word = "high angle"
+    return word, h, tilt
+
+
+def camera_words(c, lay=None):
+    """The camera's height and tilt in a few words for a prompt. A level eye-height camera stays just "eye level"."""
+    word, h, tilt = camera_angle(c, lay)
+    out = word if word == "eye level" else f"{word}, about {h:g} m off the ground"
+    if word == "overhead":
+        return out + ", looking straight down"
+    if tilt > 5:
+        out += ", tilted up"
+    elif tilt < -5:
+        out += ", tilted down"
+    return out
+
+
 def prompt_line(c, lay):
     parts = []
     for L in sorted(lay, key=lambda x: (x["u"] if x["u"] is not None else 9)):
@@ -176,9 +218,7 @@ def prompt_line(c, lay):
             bits.append(f'exiting {se.replace("out of frame ", "frame ")} by the end' if se.startswith("out of") else
                         "moving behind the camera by the end" if se.startswith("behind") else f'moving to the {se} by the end')
         parts.append(", ".join(bits))
-    cam_h = c.get("height", 1.6)
-    ang = "low angle" if cam_h < 1.0 else "high angle" if cam_h > 3.0 else "eye level"
-    return f'Layout: {"; ".join(parts)}. Camera {ang}, {c.get("lens", 35)}mm. Everyone holds these positions.'
+    return f'Layout: {"; ".join(parts)}. Camera {camera_words(c, lay)}, {c.get("lens", 35)}mm. Everyone holds these positions.'
 
 
 _CN_SIDE = {"左三分之一": "left third", "居左": "left third", "右三分之一": "right third", "居右": "right third",
