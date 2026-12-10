@@ -1,0 +1,29 @@
+name: YouTube comment study
+
+# Manual only. Pulls comments for the slots in pipeline/research/yt-comments/study.json.
+# Public repo: results go to a 1-day artifact and are never committed. No commenter data is kept.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Pull comments
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          OUT_DIR: yt-study-out
+        run: python3 pipeline/research/yt-comments/yt_comment_study.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yt-comment-study
+          path: yt-study-out/out.json
+          retention-days: 1

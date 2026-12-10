@@ -1,0 +1,15 @@
+{
+  "note": "Slots for the 2026-12-10 短剧 comment study. Edit queries here for a new study.",
+  "named": [
+    {"slot": "1 霍去病", "query": "霍去病 AI短剧", "terms": ["霍去病"], "known_ids": ["u6Gt-5WhVwY"]},
+    {"slot": "2 被裁掉的女孩", "query": "被裁掉的女孩 AI短剧", "terms": ["被裁掉的女孩"], "known_ids": ["0Imgwg95EUc"]},
+    {"slot": "3 The Mother's Monster", "query": "The Mother's Monster MYTHRA AI", "terms": ["mother"], "known_ids": ["dqCGNrQ6N_o"]},
+    {"slot": "4 风水大师", "query": "风水大师 AI短剧", "terms": ["风水"], "known_ids": []},
+    {"slot": "5 兴安岭诡事", "query": "兴安岭诡事 AI短剧", "terms": ["兴安岭"], "known_ids": ["zy4PqmU1qC4"]},
+    {"slot": "6 三星堆", "query": "三星堆 未来往事 AI", "terms": ["三星堆"], "known_ids": []}
+  ],
+  "discover": [
+    {"query": "AI 仙侠短剧", "picks": 6},
+    {"query": "AI 古风短剧", "picks": 6}
+  ]
+}
