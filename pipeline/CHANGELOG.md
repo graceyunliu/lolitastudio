@@ -2,6 +2,24 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 11:25: Room cards replaced, kept-stills button, technique deck label (AGE-429, AGE-444)
+- AGE-429: applying a Room edit card closes older waiting cards for the same field as "dismissed: Replaced" (bin/roomapply.py). Newer cards and file passages are left alone. Written by another agent, reviewed and merged.
+- AGE-444: the "Approve N stills the check kept" button now approves the newest KEEP of every shot (new bin/kept_stills.py, sent by ui.py as kept_stills) and a chip lists the shots it skipped and why (ui.html). Not yet looked at in the browser.
+- tools/techniques.py now writes the library_setting: any label when it regenerates kb/craft/techniques.md. Without it the page lost its label and tests/test_story_modes.py failed (1 unlabelled card).
+
+## 2026-12-10 09:55: 仙侠 flight vs spell templates, lesson L088 (kb and lessons, no code)
+- From an AI search summary Grace screenshotted: two 仙侠 scene templates (flight: space tells it; spell: a drama arc) in composition.md, numbers marked as a rough guide; the energy path line in seedance-prompting "Before sending"; a 拉片 list.
+- New lesson L088 (trigger phase: plan, unconfirmed): the flight and spell failure checks.
+
+## 2026-12-10 09:40: Group formations filed (kb only, no code)
+- 君蛟Ai's four 站位 formations go into composition.md as options for story entrances, court and power scenes, fights and ambushes (Grace's picks); prompts kept word for word in kb/craft/sources/. to-try row 30.
+- Open and close loops (TikTok Tako summary) kept as a narrative-refs source note only; Grace is not sure yet where it applies.
+
+## 2026-12-10 04:13: Other agent's review packet filed (kb only, no code)
+- Grace's ticks from 11 clips (7 Douyin 武侠 AI clips, 4 TikTok 国风 mood clips) filed into loaded kb files: 19 deck cards, to-try rows 21 to 29, story shapes, an editing option for cutting on a steady pulse, a palette, a fight study row (R30). Only ticked items were filed; the packet is kept whole in kb/craft/sources/.
+- Taste profile changed with Grace's yes (Dec 10): standalone showcase posts allowed by format; tiny figure in a huge frame widened; standalone posts and mood pieces added.
+- Clips themselves are not filed (the packet came as notes only). Backup: _to_delete/packet-integration-2026-12-10/.
+
 ## 2026-12-10 04:06: Squint test, dead-area check, judge agreement, release record (AGE-416, 408, 431 first piece, 437)
 - New read-only measurements, no model, not wired into any screen: bin/squint.py (blocks of a four-grey-level frame, brightest block vs focus), bin/deadarea.py (regions flat and still across a take), tools/judge_agreement.py (stills check verdict vs Grace's decision, from takes.csv), tools/release_record.py <project> (what was made, cost, checks passed).
 - squint and deadarea are NOT calibrated on real material (thresholds are module constants); calibrate before showing their notes anywhere.
@@ -91,6 +109,9 @@ Save decision on a shot used to cut the text at 600 characters and still say Sav
 
 ## 2026-12-08 Shot plan no longer stops on scenes written as scene numbers
 - capability_runner._scene_rows: rows with scene but no id get id = scene and are saved.
+
+## 2026-12-08 Preproduction: approving a step starts the next
+- studio_preproduction_routes.py apply: after approve, the next unfinished step is queued; nothing is queued while another is working.
 
 ## 2026-12-08 Projects menu: Move to Done; clearer reference-name error
 - ui.py set_shelf accepts done (skips the release stage with a reason); ui.html adds Move to Done to the project menu.

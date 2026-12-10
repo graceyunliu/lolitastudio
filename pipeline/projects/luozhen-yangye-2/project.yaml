@@ -26,7 +26,7 @@ gates:
   plan: open          # shot ledger locked, joins planned, budget estimated
   produce: open       # all keeper stills and clips logged
   edit: open          # picture lock from edit.yaml, QC passed
-  release: open       # exported, posted, caption, disclosure
+  release: waived    # Closed from the Projects menu (Move to Done) (Grace, 2026-12-10) | was: exported, posted, caption, disclosure
   learn: open         # results logged, lessons promoted
 
 open_questions: []     # anything Grace must decide; blocks the next phase while not empty

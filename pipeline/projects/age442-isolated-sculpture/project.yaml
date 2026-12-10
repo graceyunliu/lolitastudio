@@ -1,0 +1,14 @@
+project:
+  title: AGE-442 prop continuity acceptance
+  format: narrative_short
+  geography: optional
+  target_seconds: 28
+  aspect_ratio: '16:9'
+  budget_cap_usd: 2
+  still_model: atlas_flare
+  setting: modern
+masters:
+- id: 罗真
+  kind: character
+  file: masters/罗真_ref_c1.png
+  approved: true

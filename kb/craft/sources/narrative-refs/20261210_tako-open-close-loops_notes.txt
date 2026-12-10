@@ -1,0 +1,5 @@
+Open and close loops (script hook chain). Seen Dec 10 2026 as a TikTok Tako AI summary of a TikTok video (a creator at a podcast mic); the video itself was not seen. Screenshot: 20261210_tako-open-close-loops.png.
+
+Summary as given: an open loop is a line that makes the viewer ask "wait, what?"; a close loop answers it, then adds another surprise that opens the next question. Example: "My brother went missing for two days" -> "we found his car at the airport" -> "he bought a one-way ticket to Vegas" -> "he flew there to marry that week." Each line gives a new question, so viewers stay until the end.
+
+Grace, Dec 10: not sure yet where it applies. Kept here only; not filed into any loaded file. Candidates if she decides: voiceover scripts (story/structure.md, Voiceover openings), dialogue 短剧 (craft/dialogue-scenes.md), captions and 小红书 post copy.

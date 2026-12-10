@@ -8,7 +8,7 @@ Four libraries: `craft/` (how to shoot, prompt and cut), `guzhuang/` (costume, h
 
 | Gate | Seat | Open |
 |---|---|---|
-| source | Creative director | `shenmei/palettes.md`, `shenmei/artists.md`, `shenmei/templates.md`; for a fight `craft/action-principles.md` rules 3, 6, 8 |
+| source | Creative director | `shenmei/palettes.md`, `shenmei/artists.md`, `shenmei/templates.md`; music video: `shenmei/songs.md` (Grace's TikTok favorites); for a fight `craft/action-principles.md` rules 3, 6, 8 |
 | structure | Showrunner, Claude | `story/structure.md`; the exact feeling of the story and each beat from `story/emotions.md` (情感词库); story concepts (one card per concept, what it can do in a story, how to shoot it) `story/concepts/README.md`; dialogue episode `craft/dialogue-scenes.md` rules 5, 8, 9; music video `craft/mv-edit-study-2026-11-30.md`; fight `craft/action-principles.md` rules 5 to 7 and `craft/fight-rhythm.md` (beat map with phases) |
 | continuity | Production designer | `guzhuang/vocab.md`, `formulas.md` (F1, F2, F11, F13, F14, F18, F22), `eras.md`, `lessons.md`; fight: breakable set (`craft/action-principles.md` rule 3); modern series (现代言情): `shenmei/templates.md` 动物系脸型 casting sheet |
 | plan | Cinematographer | `craft/composition.md`, `craft/techniques.yaml` (`tools/techniques.py plan`; fight cards by `phases:` and `anchor:`), `craft/camera-moves.md`; fight `craft/action-principles.md` rules 1, 4, 5 |

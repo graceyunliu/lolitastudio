@@ -1,0 +1,26 @@
+{
+ "prompt": "Medium wide. Medium wide. View the sculpture and plinth from closer in the same empty gallery. Keep the long skylight, pale floor and left windows. Seattle gallery with a single stone sculpture on a low plinth.  Attached images, in order: image 1: approved room master for Seattle gallery: keep the room layout, walls, windows, furniture and light. Follow the shot's framing.; image 2: approved recurring prop reference for prop_gallery_sculpture: use this image for object identity, shape, material and colour only. Physical size: About 1.2 m tall including the plinth. For position and orientation, follow the approved room master only. No people. 16:9 landscape frame, no text.",
+ "refs": [
+  "room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png",
+  "prop-76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60.png"
+ ],
+ "references": [
+  {
+   "path": "/Users/graceliu/lolitagc/pipeline/projects/age442-isolated-sculpture/masters/room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png",
+   "role": "approved room master for Seattle gallery: keep the room layout, walls, windows, furniture and light. Follow the shot's framing."
+  },
+  {
+   "path": "/Users/graceliu/lolitagc/pipeline/projects/age442-isolated-sculpture/masters/prop-76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60.png",
+   "role": "approved recurring prop reference for prop_gallery_sculpture: use this image for object identity, shape, material and colour only. Physical size: About 1.2 m tall including the plinth. For position and orientation, follow the approved room master only."
+  }
+ ],
+ "model": "openai/gpt-image-2.5-flare/edit",
+ "still_model": "atlas_flare",
+ "provider": "atlas",
+ "size": "2048x1152",
+ "quality": "high",
+ "prediction": "64fbdda1f4fa4e578dedf30a59d0dc6a",
+ "est_cost": 0.044,
+ "cost_usd": 0.044,
+ "cost_src": "flat"
+}

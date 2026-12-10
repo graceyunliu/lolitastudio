@@ -1,10 +1,9 @@
-# Every button clicked (2026-12-07 21:32)
+# Every button clicked (2026-12-10 08:13)
 
-Throwaway copy of jiuweihu4, 1512x793. 38 buttons clicked; 0 did nothing; 2 errored.
+Throwaway copy of jiuweihu4, 1512x793. 40 buttons clicked; 0 did nothing; 0 errored.
 
 | Tab | Button | What happened | Screenshot |
 |---|---|---|---|
-| room | Check now | showed a message |  |
 | story | Redo | changed the page |  |
 | story | Redo | changed the page |  |
 | story | Assign Visual bibles | showed a message |  |
@@ -14,8 +13,6 @@ Throwaway copy of jiuweihu4, 1512x793. 38 buttons clicked; 0 did nothing; 2 erro
 | refs | Remove | asked to confirm (cancelled by the test) |  |
 | refs | Unapprove | showed a message |  |
 | refs | Remove | asked to confirm (cancelled by the test) |  |
-| refs | Unapprove | could not click |  |
-| refs | Remove | asked to confirm (cancelled by the test) |  |
 | refs | Unapprove | showed a message |  |
 | refs | Remove | asked to confirm (cancelled by the test) |  |
 | refs | Unapprove | showed a message |  |
@@ -23,7 +20,9 @@ Throwaway copy of jiuweihu4, 1512x793. 38 buttons clicked; 0 did nothing; 2 erro
 | refs | Unapprove | showed a message |  |
 | refs | Remove | asked to confirm (cancelled by the test) |  |
 | refs | Unapprove | showed a message |  |
-| refs | Remove | could not click |  |
+| refs | Remove | asked to confirm (cancelled by the test) |  |
+| refs | Unapprove | showed a message |  |
+| refs | Remove | asked to confirm (cancelled by the test) |  |
 | shots | all 11 | changed the page |  |
 | shots | planned 1 | changed the page |  |
 | shots | frames to review 1 | sent a request |  |
@@ -38,7 +37,10 @@ Throwaway copy of jiuweihu4, 1512x793. 38 buttons clicked; 0 did nothing; 2 erro
 | cut | Create edit plan | showed a message |  |
 | bridge | Pick stills | opened a dialog |  |
 | bridge | Copy prompt | showed a message |  |
-| bridge | Open ChatGPT | sent a request |  |
+| bridge | Open ChatGPT | showed a message |  |
 | bridge | Show in Finder | showed a message |  |
 | bridge | Show inbox in Finder | showed a message |  |
-| jobs | Check for finished clips now | showed a message |  |
+| jobs | Check now | showed a message |  |
+| jobs | Fix input | changed tab or page |  |
+| jobs | Fix input | changed tab or page |  |
+| jobs | Fix input | changed tab or page |  |

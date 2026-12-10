@@ -90,6 +90,13 @@ Swaps from the post: 採茶, 曬穀, 染布, 製陶, 採蓮, 掃雪. The example
 
 **For Grace:** the "figure takes 2 to 5% of the frame, 40% warm white" rule is a strong establishing-shot recipe, and pairs with the `palettes.md` tables (pick a palette, then the season). Drop the text line for video stills; add titles in a template.
 
+## 闪金山水 (glitter shan shui, a world look)
+*From: 知意 云栖山亭 (`cards/20261210_zhiyi_yunqishanting.md`). Grace picked it as a look for a world (Dec 10). Untested by us.*
+
+A calm painted world: layered mountains in mist and fine rain, thick oil-like strokes, glitter and gold-leaf flecks on ridges, clouds and water, a small red pavilion, egrets in still water. Palette `palettes.md` 云栖闪金; layout 北宋 全景式 (`../craft/composition.md`). Made as dance backgrounds, so it suits slow, still or looping shots behind a figure.
+
+Prompt phrasing: `traditional Chinese shan shui painting in thick impasto, layered mountains stacked to the top of the frame in blush pink and slate blue, mist and fine rain, glitter and gold leaf flecks on the ridges and the water, a small red pavilion on a rocky shore, white egrets standing in still reflective water, calm, pale grey and warm white sky`.
+
 ## 电影风格复刻 (film-world still)
 *From: accounts/artillusio.md (STYLE LAB series; 2049 post 1,532 likes, 1,835 saves). Midjourney, prompt only, RAW + Stylize 100. Untested by Grace.*
 

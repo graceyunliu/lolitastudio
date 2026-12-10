@@ -50,7 +50,7 @@ So: default to the three rules, and break them only when the emotion asks for it
 **三远 (郭熙):** 高远 looking up at the peak (power, awe) · 深远 looking into layer behind layer (depth, mystery) · 平远 looking across level distance (calm, open). Choose one per shot.
 
 **Two Song framings:**
-- **北宋 全景式:** whole mountain, main peak centered, layers stacked to the top, tiny people. For establishing shots and scale.
+- **北宋 全景式:** whole mountain, main peak centered, layers stacked to the top, tiny people. For establishing shots and scale. Seen again Dec 10 in a glitter shan shui Grace likes (`../shenmei/cards/20261210_zhiyi_yunqishanting.md`): pavilion low on one side, egrets in the foreground water.
 - **南宋 截景式:** one corner of a cliff or shore, subject pushed to one side, the rest empty. For loneliness, longing, the end of a film.
 
 **Three layouts (严陵阿祖, slide 9):**
@@ -133,6 +133,33 @@ Grace (Dec 7): camera choices should "resonate with the meaning of the plot", ne
 - **A power wakes on the face, in macro** (any power awakening, hero or villain; Grace, Dec 8). The mark on the forehead ignites and settles into an ornament as he smiles (6.5 to 10.5 s); his hands cross over his face and pull away to reveal it, then hold a pose (20.5 to 25 s). Keep the effect on the face, not around the body. Deck: `mark_ignites`, `hands_reveal_face`. *From: a live-action 仙侠 fan edit, `sources/narrative-refs/20261208_veilofshadows-face-awakening*` (28.5K likes, 2,705 saves).*
 - **A look into the lens, on purpose.** For a villain or a power awakening a seat may propose the character staring into the lens, marked as a choice (Grace, Dec 8; an exception to L079, which still holds everywhere else). Deck: `look_into_lens`.
 
+## Group formations that tell power (options; seen Dec 10)
+*From: 君蛟Ai, AIGC 短剧站位提示词 (小红书 carousel, 23 likes, 39 saves; `sources/20261210_junjiao-zhanwei-formations.md`, with the four prompts word for word). Seen once, untested. Grace (Dec 10) picked all four: the formation tells power, and the top-down group shots. **Use when** a group shares the frame in a story entrance, a court or power scene, or a fight or ambush. Power and position stay one tool, not a habit (`../shenmei/taste-profile.md`).*
+- **Place the group so the layout says who protects, who commands and who is trapped,** and write the layout into the prompt and the blocking: who stands where, facing which way, how far apart. A named formation also keeps AI group shots from clumping.
+- **品字形护卫 (triangle guard).** The lead at the back centre, one close guard on each side, a vanguard in front. The lead is the calm one behind the shield: an escort, a noble or 太子 arriving, a sect leader's patrol, the 盟主 entering.
+- **环形防御阵 (rings of defence).** The lead or the precious object at the centre, two or three rings of guards round it, shot straight down or slightly above. The circle reads as siege and loyalty at once: guarding the master, a palace guard, a pill-refining array, a 镖 escort holding out.
+- **双龙出水夹击 (pincer).** Two wings sweep in on curved paths from left and right onto the target in the centre; the commander stands behind the middle. The target is trapped before anyone strikes: an ambush, closing on a traitor, 逼宫, two sects against one demon.
+- **一字长蛇阵 (long column).** One column, vanguard, guards, the lead just ahead of the middle, a rear guard. Shoot it from above, at a high diagonal or low and following from behind, so the line runs deep into the frame: a march, a caravan, a procession, a flying line of 御剑 cultivators.
+- Top-down suits the rings and the pincer best (Grace picked the top-down group shots); the column wants depth. The source prompts are 9:16 stills: rebuild them in our shot-line format rather than pasting them. Untested: `to-try.md` row 30. Deck: `top_down`.
+
+## 仙侠 scene types: flight vs spell (rough guide, untested; Dec 10)
+*From: an AI search answer on 小红书 summarising 15 posts (Grace's screenshots, `sources/20261210_xhs-ai-summary-xianxia-flight-spell.md`). Second-hand and unmeasured: the numbers are a rough guide to check on our first test, not targets (Grace, Dec 10). Grace picked the two templates, the energy path, the film study list and the failure checks (lesson L088).*
+
+Before planning a 仙侠 scene, ask which kind it is. They want different framing, length and sound.
+
+| | 御剑飞行 flight: space tells it | 法术爆发 spell: a drama arc |
+|---|---|---|
+| Feeling | freedom, smallness, the size of the world | force, pressure, impact; something is happening |
+| Figure's share of the frame | about 5 to 15% | about 30 to 60% |
+| Shot length | 3 to 8 s | 1 to 3 s; 3 or 4 shot sizes inside 10 s (wide, medium, close, extreme wide) |
+| The environment | the lead: cloud sea, bamboo sea, a mountain gate, a waterfall; its changes show distance and time | answers the spell (L074): the ground cracks, trees bend, water shakes, rocks fly |
+| Camera | slow, smooth, long: a one-take through a forest, an aerial dive in, FPV through cloud, top-down. Move with the flight, or against it for speed (she flies right, the camera trucks left) | fast: an orbit that shows the whole spell, a pull back from low with slow motion as the energy spreads, a crash push, fast cuts at the peak |
+| Sound | wind, robes, a far bell; no lines, little or no music | dense: blasts, breaking, low rumble |
+
+- **Spell beats:** charge, release, shockwave, aftermath (the summary gives 2 to 3, 1 to 2, 1 to 2 and 1 to 2 s), with a half beat of stillness before the next burst. In a video prompt keep the charge short (`fight-rhythm.md`, 起势: under 1 s or the model poses); a longer charge is built in the edit from inserts.
+- **The energy path is written, not "she casts a spell":** see `seedance-prompting.md`, "Before sending".
+- **To study (拉片) for how 仙侠 / 武侠 cinema should feel:** 《英雄》, 《十面埋伏》, 《刺客聂隐娘》, 《新龙门客栈》, 《卧虎藏龙》. Study for the instinct of which shot fits which moment, not to copy frames. 《英雄》's look is already a style file: `styles/zhang-yimou-ink/`.
+
 ## 仙侠 / 武侠 music videos and story fights (scoped; Dec 7, each seen once)
 **Applies to: 仙侠 / 武侠 music videos and story fights only** (Grace, Dec 7: not for other video types such as dialogue 短剧 or 现实题材). Sources: `sources/fight-refs/20261207_suifeng-wukong-buddha-cinematic*` (R28), `sources/20261207_zetian-jiumen-mv30*`.
 - **A witness for the fight.** Cut to a watching face when a hit must mean something (孙悟空: the monk at 0.6, 38.3, 87.2 s).
@@ -140,7 +167,8 @@ Grace (Dec 7): camera choices should "resonate with the meaning of the plot", ne
 - **Eyes ignite on the line.** Time the eyes lighting up to the exact moment a key line or caption appears (孙悟空 无相: 应众生去 at 21 to 23 s; Grace picked it, Dec 8, 仙侠 / 武侠 only; `sources/fight-refs/20261208_suifeng-wukong-wuxiang*`). Use sometimes, not as a habit (taste profile).
 - **Every beat has one face close-up and one very wide frame; the face sits on the turn** (武则天: six close-ups, 20% of the runtime).
 - **Power by size in frame.** Small under something huge when weak; at the vanishing point with rows facing her when strong (武则天 1.2 s against 4.7 s).
-- **Wonders: a tiny figure under something enormous** (a dragon in the clouds, a whirlpool sea, a phoenix, a giant demon, lightning wings). In the effects compilation Grace saved (Dec 8, `sources/20261208_xianxia-fx-showcase*`, live-action, 20.5K likes, 3,474 saves) nearly every shot is built this way; she picked the wonders and the scale. Inside a story film use a short wonder stretch, not a standalone showcase (Grace, Dec 8). Deck: `wonder_stretch`.
+- **Wonders: a tiny figure under something enormous** (a dragon in the clouds, a whirlpool sea, a phoenix, a giant demon, lightning wings). In the effects compilation Grace saved (Dec 8, `sources/20261208_xianxia-fx-showcase*`, live-action, 20.5K likes, 3,474 saves) nearly every shot is built this way; she picked the wonders and the scale. Inside a story film use a short wonder stretch; a standalone showcase post is fine too (Grace, Dec 10: both, by format). Seen again Dec 8 and 9: a tiny 哪吒 against a huge dragon (A2), and a cultivator before a black hole, a galaxy and a ring gate, cut from extreme close-ups of his eye and hands straight to tiny-figure wides (B4); Grace picked both, the cut from an extreme close-up for power showcases (`sources/20261209_review-packet-wuxia-and-guofeng-mood.md`). Deck: `wonder_stretch`.
+- **Surreal set pieces as set design (option).** The strange thing is built into the set, not laid on top: a ring of water spinning round the swordsman, a girl behind cracked glass, a moon-sized yin-yang disc behind two silhouettes (神雕侠侣 surreal, A5). Grace picked them (Dec 8) for wuxia adaptations, fantasy or dream sequences and standalone concept trailers. Untested: `to-try.md` row 21.
 - **Before every attempt, one wide of the speck against the giant (0.7 to 1.7 s), then straight to the face** (孙悟空 8.6, 22.0, 27.5, 97.3, 122.8 s; second sighting of "Wide, then close" in `action-principles.md` rule 13).
 
 ## Intimate moments: inserts or one take (seen Dec 6 and 7; options)

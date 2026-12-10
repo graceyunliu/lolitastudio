@@ -34,6 +34,7 @@ open_questions: []     # anything Grace must decide; blocks the next phase while
 masters:
   - {"id": "luozhen", "kind": "character", "file": "masters/luozhen.png", "approved": true}
   - {"id": "yangye", "kind": "character", "file": "masters/yangye.png", "approved": true}
+  - {"id": "height_pair", "kind": "pair", "file": "masters/height_pair.png", "approved": true}
 
 sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
   - id: seq-01

@@ -56,11 +56,12 @@ What makes it work: a false lead who is guilty of something smaller (so the firs
 
 **Voiceover teaser, 85 s (《玄霜令》).** Five movements, each closed by a black frame: the gate and the wedding (0 to 22 s) · the blood and the edict (22 to 39 s) · violence in the hall (39 to 53 s) · the city and the army (53 to 63 s) · she walks out and makes her vow, then the title (63 to 85 s). One line per shot; the story is carried by objects. Concept card: `concepts/wedding-as-cage.md`.
 
-## Voiceover openings (seen Dec 7; Grace keeps two jobs)
+## Voiceover openings (seen Dec 7 and 8; Grace keeps three jobs)
 
 Use a first-person voiceover only where the picture can't do the job fast enough. Line rules for the script: `../craft/dialogue-scenes.md` rule 22.
 - **The premise in seconds.** 悍妻进门 opens: "我意外穿成了屠户的女儿，竟还倒贴嫁妆嫁了个猎户…", a 穿越 setup in 12 s. 我妈的闺蜜 Ep 3 opens on a role reversal over a montage ("而我每天下班只能盯着卡里冷冰冰的四十亿发呆"). The premise is the hook.
 - **The rules of the world, with the stakes.** 《黄大仙》: "这是碰上黄皮子讨封了。说他像人他就能化形…说他像妖他道行受损，回头非缠死我不可". The rule and the dilemma together, so the next question lands.
+- **Where and when.** The desert caravan opens on one 10 s aerial take, descending to the station and tracking through the camp, over a date-and-place voiceover (豆包, 1,736 likes, 687 saves; Grace picked it Dec 8 for historical or wuxia openings and episode cold opens; `../craft/sources/20261209_review-packet-wuxia-and-guofeng-mood.md` A3).
 - Not kept: introducing the cast one line per person (use name cards), narrating what we can see.
 *Sources: `../craft/sources/narrative-refs/20261207_tinycinema-*`, `_aixiaoshuo-*`, `_sisicat-*`.*
 
@@ -102,6 +103,7 @@ Two acts in two looks with one hard turn at about a third. Seconds per beat for 
 - Let the character's own words carry the sections: one couplet per section, the picture rhyming with the line (扶摇直上九万里 over the flight above the clouds; 杯莫停 over the drink).
 - A small habit of the hands can open the portrait before the face: she flicks a lighter open and shut, then her face appears behind her hand (white-haired heroine, 1 to 3.5 s; Grace picked it, Dec 8; `../craft/sources/narrative-refs/20261208_cory-baifa-danvzhu-power*`). Body before face, third sighting.
 - **Show the level with one move (option, inside a story film).** A strong rival attacks and is knocked flat in a single move, then cut straight back to the hero (white-haired heroine, 12.6 to 16 s, 241.5K likes; Grace picked it, Dec 8).
+- **A pair: duel, then play (option).** Show the same two people twice: blades crossed and eyes locked at night, then sparring for fun in a flower field (神雕侠侣 MV, 23 to 41.5 s; Grace picked it Dec 8 for character MVs and flashbacks). A rescue pose can be the couple's image: he lands arms wide in front of her and she tucks in behind his shoulder (救郭芙 one take; Grace picked it for romance pairing clips). Concept: `concepts/flirt-fight.md`. Source: `../craft/sources/20261209_review-packet-wuxia-and-guofeng-mood.md` A4, A6.
 - End on the character's habit, not a victory pose (the cup set down, the drink: the longest shot of the film).
 - Pace as bursts and rests (`../craft/editing.md` section 1, "Pacing fast action").
 
@@ -116,6 +118,29 @@ Two acts in two looks with one hard turn at about a third. Seconds per beat for 
 - **The turn is the eyes opening or lighting up,** in an extreme close-up held 2.5 to 3 s (7 to 10 s; prisoner 7.5 to 10 s). Deck: `eye_chapter_mark`, `see_react_eyes`.
 - **Then the head turns toward her,** the corner of a smile, and hold (10 to 15.5 s).
 - Variant, **see then react:** one eye peeks, his point of view at her through the bars, his eyes change, the wide again, her face (prisoner clip). A dark shape crossing the lens hides one cut (3 to 4 s). Deck: `see_react_eyes`, `occlusion_cut`.
+
+## Montage open, then the title (option)
+*From: 神雕侠侣 with surreal scenes (@大西, Douyin, 2,395 likes, 554 saves; `../craft/sources/20261209_review-packet-wuxia-and-guofeng-mood.md` A5). Seen once. Grace picked the move (Dec 8) for wuxia adaptations, fantasy or dream sequences and standalone concept trailers.*
+
+- 25.5 s of striking images with no explanation (a falling scabbard, a crouch and draw, a ring of water round the swordsman, a girl behind cracked glass, a fight against a giant wheel, an eagle landing, a mask pulled off), then the title card (1.3 s), then a plain scene with ordinary coverage (close-up, reverse, two-shot, wide). The title is the hinge between the promise and the story. Deck: `title_card`; coverage: `../craft/dialogue-scenes.md` rule 3.
+
+## Mood piece, no plot (standalone posts)
+*From: the guofeng mood clips in the same packet (B1 to B3) and the 神雕侠侣 MV (A4). Grace ticked mood with no plot as the pull three times (Dec 9) and on Dec 10 put mood pieces and standalone posts in her taste profile.*
+
+**Use when:** a standalone post whose job is one feeling (rain and sadness, calm, a dreamlike place), or a quiet beat inside a story. No hook or turn is needed.
+- **Name one feeling and keep every shot inside it:** rain, quiet and sadness (B1); calm and peace (B2: 25.4K likes, 4,671 saves, shares almost equal to saves); dreamlike scenery (B3, 9,791 likes).
+- **Three shapes seen:** one flowing camera move of about 15 s that follows a small object (B1); locked-off extreme wides, one gentle scene each, hard cuts (B2); scenery cut to a guofeng song (B3; A4 is the same idea for one character, a colour world per chapter joined by dissolves).
+- A small figure in a big frame is welcome here (Grace, Dec 10: calm and healing posts, scenery lyric videos).
+- Not picked, so not rules: seamless loop points, even 5 s shot lengths, one accent colour per frame, where the lyrics sit.
+- Deck: `long_take`, `tracking`, `tilt`, `static`, `top_down`, `foreground_drift`. Untested rows: `../craft/to-try.md` 24, 26, 27.
+
+## Comedy of fake obedience (仙侠 / 武侠 comedy)
+*From: 炮灰 (@蘇合, Douyin, 9,343 likes, 1,539 saves; same packet, A1). Seen once. Grace (Dec 8) picked her face flipping moods and the comedy of fake obedience.*
+
+- She says yes with her face and no with everything else: obedience is a mask, and her mood flips on her face from one beat to the next.
+- **Hold on the face.** An 8 s hold on her smile (20 to 28 s) lets the mask crack; the joke is in the length.
+- **The punishment as a montage:** endless stairs and sweeping (28.3 to 35 s).
+- Moves picked: fly in from behind to the subject, fade through black to the payoff. Deck: `tracking`, `dip_to_black`.
 
 ## The countdown essay (盘点), 4 to 8 min
 *From: 沉梦听雨 (TikTok), five essays read Dec 7 (恨海情天, 七场雪, 三段友情, 叠词, 小石潭记; `../craft/sources/narrative-refs/20261207_chenmengtingyu-*`). Seen in four of the five.*

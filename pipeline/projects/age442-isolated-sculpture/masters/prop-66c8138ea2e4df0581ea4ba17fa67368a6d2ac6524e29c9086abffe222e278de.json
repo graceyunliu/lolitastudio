@@ -1,0 +1,27 @@
+{
+ "prompt": "One dedicated reference photograph of this object: A small plain metal ring holding two keys.. Show its full shape, material and colour clearly. No people, no text.",
+ "references": [],
+ "model": "gpt-image-2.5-flare",
+ "still_model": "openai_flare",
+ "provider": "openai",
+ "size": "2048x1152",
+ "quality": "high",
+ "prediction": "openai-1796880617-1",
+ "est_cost": 0.149,
+ "cost_usd": 0.042585,
+ "cost_src": "usage",
+ "usage": {
+  "input_tokens": 39,
+  "input_tokens_details": {
+   "image_tokens": 0,
+   "text_tokens": 39
+  },
+  "output_tokens": 1413,
+  "output_tokens_details": {
+   "image_tokens": 1413,
+   "text_tokens": 0
+  },
+  "total_tokens": 1452
+ },
+ "usage_images_in_call": 1
+}

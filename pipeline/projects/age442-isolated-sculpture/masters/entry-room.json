@@ -1,0 +1,27 @@
+{
+ "prompt": "A clean reference photograph of a modest contemporary Seattle apartment entry in late afternoon, muted natural visual tone. Worn pale oak console table beside an off-white front door. The full table and its near right-hand corner are visible. A warm ceramic lamp is at the far left of the console. The console is otherwise empty. No people, no keys, no text. Wide eye-level horizontal photo.",
+ "references": [],
+ "model": "gpt-image-2.5-flare",
+ "still_model": "openai_flare",
+ "provider": "openai",
+ "size": "2048x1152",
+ "quality": "high",
+ "prediction": "openai-1796880073-1",
+ "est_cost": 0.1495,
+ "cost_usd": 0.042815,
+ "cost_src": "usage",
+ "usage": {
+  "input_tokens": 85,
+  "input_tokens_details": {
+   "image_tokens": 0,
+   "text_tokens": 85
+  },
+  "output_tokens": 1413,
+  "output_tokens_details": {
+   "image_tokens": 1413,
+   "text_tokens": 0
+  },
+  "total_tokens": 1498
+ },
+ "usage_images_in_call": 1
+}

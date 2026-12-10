@@ -202,6 +202,10 @@ Organized by topic (re-sorted and deduplicated 2026-11-27). Each topic starts wi
 | Term | English | Prompt phrasing |
 |---|---|---|
 | 月白 | moon white (palest blue-white) | pale moon-white with a faint blue tint |
+| 雨过天晴 | rain-washed sky blue-grey (红楼梦 软烟罗) | pale rain-washed sky blue softened with grey (#ABADB3) |
+| 秋香色 | autumn-incense yellow-brown (红楼梦 软烟罗) | soft golden autumn-incense beige (#BD9D70) |
+| 松绿 | muted pine green (红楼梦 软烟罗) | muted grey-toned pine green (#7C7F6B) |
+| 银红 | silver-rose (红楼梦 软烟罗; as gauze, 霞影纱) | dusty silver-rose like rosy sunset haze (#BE867A) |
 | 鸦青 | crow blue-black | blue-black like a crow's wing |
 | 石青 | azurite blue | deep mineral azurite blue |
 | 黛青 / 黛蓝 | dark eyebrow-ink blue | dark blue-grey |
@@ -253,6 +257,7 @@ Organized by topic (re-sorted and deduplicated 2026-11-27). Each topic starts wi
 | 罗 | leno gauze | open-weave silk gauze |
 | 绢 | plain silk | fine plain silk |
 | 纱 | sheer gauze | sheer translucent silk |
+| 软烟罗 (霞影纱 in 银红) | 红楼梦's misty gauze, often taken for 蝉翼纱; soft, light and dense, misty from afar (cards/20261210_niannianyouli_ruanyanluo; Grace likes it, Dec 10) | layered sheer silk gauze, soft and light, translucent like drifting mist; write the light behind it and the layers |
 | 锦缎 | brocade | silk brocade |
 | 织金 | gold-woven | gold threads woven into the cloth |
 | 缂丝 | kesi tapestry silk | kesi tapestry-woven silk panel |

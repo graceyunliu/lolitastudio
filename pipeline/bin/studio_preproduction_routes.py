@@ -71,6 +71,20 @@ def apply_preproduction(context):
                 msg = (msg or "Approved.") + (" " if made.get("ok") else " No reference candidate was made: ") + made["msg"]
         except Exception:
             pass
+    # Dec 8: an approved step starts the next one by itself (Grace: stop only when something goes wrong).
+    # These four steps are text only and spend nothing; a failed step stops the chain and shows "Try again".
+    try:
+        state = capability_runner.preproduction_state(context["project"])
+        nxt = state.get("next")
+        busy = any(x.get("task") and x["task"].get("status") in ("prepared", "running", "needs_approval") for x in state.get("stages", []))
+        if nxt and not busy and (nxt not in SETTING_STAGES or state["setting"]):
+            def work(nxt=nxt):
+                r = capability_runner.run_preproduction(context["project"], nxt)
+                return r.get("status") == "needs_approval", r.get("detail") or r.get("status") or "Capability task finished."
+            context["enqueue"]("project", nxt.replace("_", " "), work)
+            msg = (msg or "Approved.") + " The next step has started."
+    except Exception:
+        pass
     return 200, {"ok": True, "task": task_id, "msg": msg}
 
 

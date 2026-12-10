@@ -1,0 +1,299 @@
+shots:
+- id: S01
+  scene: 1
+  room: gallery
+  time:
+  - 0
+  - 4
+  beat: Establish the gallery
+  framing: Wide
+  camera_setup: entrance
+  camera: Static at the entrance
+  camera_move: static
+  subject_action: Empty art gallery from the entrance, matching the master. Show the
+    left windows, skylight and distant sculpture together.
+  emotion: {}
+  composition: Wide
+  set: Seattle gallery with a single stone sculpture on a low plinth.
+  tier: C
+  transition_out: cut
+  motion_prompt: Empty art gallery from the entrance, matching the master. Show the
+    left windows, skylight and distant sculpture together.
+  locks:
+  - Keep approved room and prop.
+  risk_tags: []
+  notes: Scratch continuity test.
+  refs:
+  - prop_gallery_sculpture
+  prop_states:
+    prop_gallery_sculpture: Standing upright on the plinth, unchanged across these
+      shots.
+  prop_links:
+  - prop_gallery_sculpture
+- id: S02
+  scene: 1
+  room: gallery
+  time:
+  - 4
+  - 8
+  beat: Notice the sculpture
+  framing: Medium wide
+  camera: Static toward the plinth
+  camera_move: static
+  connection: same_room
+  subject_action: View the sculpture and plinth from closer in the same empty gallery.
+    Keep the long skylight, pale floor and left windows.
+  emotion: {}
+  composition: Medium wide
+  set: Seattle gallery with a single stone sculpture on a low plinth.
+  keeper_still: gallery-source.png
+  tier: C
+  transition_out: cut
+  motion_prompt: View the sculpture and plinth from closer in the same empty gallery.
+    Keep the long skylight, pale floor and left windows.
+  locks:
+  - Keep approved room and prop.
+  risk_tags: []
+  notes: Scratch continuity test.
+  refs:
+  - prop_gallery_sculpture
+  prop_states:
+    prop_gallery_sculpture: Standing upright on the plinth, unchanged across these
+      shots.
+  camera_setup: sculpture_medium
+  prop_links:
+  - prop_gallery_sculpture
+- id: S03
+  scene: 1
+  room: gallery
+  time:
+  - 8
+  - 12
+  beat: See the adjoining opening
+  framing: Medium wide
+  camera: Static facing the right opening
+  camera_move: static
+  connection: same_room
+  subject_action: Empty gallery from a position slightly to the left of the plinth,
+    looking diagonally toward the opening on the right. Maintain the same floor, walls
+    and cool window light.
+  emotion: {}
+  composition: Medium wide
+  set: Seattle gallery with a single stone sculpture on a low plinth.
+  tier: C
+  transition_out: cut
+  motion_prompt: Empty gallery from a position slightly to the left of the plinth,
+    looking diagonally toward the opening on the right. Maintain the same floor, walls
+    and cool window light.
+  locks:
+  - Keep approved room and prop.
+  risk_tags: []
+  notes: Scratch continuity test.
+  refs:
+  - prop_gallery_sculpture
+  prop_states:
+    prop_gallery_sculpture: Standing upright on the plinth, unchanged across these
+      shots.
+  camera_setup: gallery_diagonal
+  prop_links:
+  - prop_gallery_sculpture
+- id: S04
+  scene: 1
+  room: gallery
+  time:
+  - 12
+  - 16
+  beat: 罗真 studies the sculpture
+  framing: Medium close-up
+  camera_setup: entrance
+  camera: Same entrance viewpoint, tightly reframed on 罗真
+  camera_move: static
+  connection: same_room
+  subject_action: 罗真 stands in the foreground, looking toward the sculpture. Frame
+    her from chest up in three-quarter profile. Only a narrow section of the gallery
+    and the sculpture beyond her are visible. No other people.
+  emotion:
+    罗真: Quietly absorbed
+  composition: Medium close-up
+  set: Seattle gallery with a single stone sculpture on a low plinth.
+  tier: C
+  transition_out: cut
+  motion_prompt: 罗真 stands in the foreground, looking toward the sculpture. Frame
+    her from chest up in three-quarter profile. Only a narrow section of the gallery
+    and the sculpture beyond her are visible. No other people.
+  locks:
+  - Keep approved room and prop.
+  risk_tags: []
+  notes: Scratch continuity test.
+  blocking:
+    罗真:
+      start: look
+      facing: sight
+  refs:
+  - prop_gallery_sculpture
+  prop_states:
+    prop_gallery_sculpture: Standing upright on the plinth, unchanged across these
+      shots.
+  prop_links:
+  - prop_gallery_sculpture
+- id: S05
+  scene: 2
+  room: entry
+  time:
+  - 16
+  - 20
+  beat: An unoccupied apartment entry, a key ring lies at the front corner of the
+    oak console table beneath a lamp.
+  framing: Medium wide
+  composition: An unoccupied apartment entry, a key ring lies at the front corner
+    of the oak console table beneath a lamp.
+  camera: Static
+  camera_move: static
+  connection: scene_change
+  subject_action: An unoccupied apartment entry, a key ring lies at the front corner
+    of the oak console table beneath a lamp.
+  set: Apartment entry, oak console table with a warm ceramic lamp.
+  emotion: {}
+  tier: C
+  transition_out: cut
+  motion_prompt: An unoccupied apartment entry, a key ring lies at the front corner
+    of the oak console table beneath a lamp.
+  locks:
+  - Keep approved room and prop.
+  risk_tags: []
+  notes: Scratch continuity test.
+  refs:
+  - prop_entry_keyring
+  prop_states:
+    prop_entry_keyring: Resting at the front corner of the oak console table.
+  camera_setup: entry_table
+  prop_links:
+  - prop_entry_keyring
+- id: S06
+  scene: 2
+  room: entry
+  time:
+  - 20
+  - 24
+  beat: 罗真 holds the key ring in her hand above the same corner of the oak console
+    table.
+  framing: Medium close-up
+  composition: 罗真 holds the key ring in her hand above the same corner of the oak
+    console table.
+  camera: Static
+  camera_move: static
+  connection: same_room
+  subject_action: 罗真 holds the key ring in her hand above the same corner of the oak
+    console table.
+  set: Apartment entry, oak console table with a warm ceramic lamp.
+  emotion:
+    罗真: Quiet and thoughtful
+  tier: C
+  transition_out: cut
+  motion_prompt: 罗真 holds the key ring in her hand above the same corner of the oak
+    console table.
+  locks:
+  - Keep approved room and prop.
+  risk_tags: []
+  notes: Scratch continuity test.
+  camera_setup: entrance
+  blocking:
+    罗真:
+      start: look
+      facing: sight
+  refs:
+  - prop_entry_keyring
+  prop_states:
+    prop_entry_keyring: Held in 罗真's hand, lifted above the front corner of the oak
+      console table.
+  prop_links:
+  - prop_entry_keyring
+- id: S07
+  scene: 2
+  room: entry
+  time:
+  - 24
+  - 28
+  beat: Close-up insert of the key ring resting on the front corner of the oak console
+    table, no people visible.
+  framing: Close-up
+  composition: Close-up insert of the key ring resting on the front corner of the
+    oak console table, no people visible.
+  camera: Static
+  camera_move: static
+  connection: same_room
+  subject_action: Close-up insert of the key ring resting on the front corner of the
+    oak console table, no people visible.
+  set: Apartment entry, oak console table with a warm ceramic lamp.
+  emotion: {}
+  tier: C
+  transition_out: cut
+  motion_prompt: Close-up insert of the key ring resting on the front corner of the
+    oak console table, no people visible.
+  locks:
+  - Keep approved room and prop.
+  risk_tags: []
+  notes: Scratch continuity test.
+  refs:
+  - prop_entry_keyring
+  prop_states:
+    prop_entry_keyring: Resting at the front corner of the oak console table.
+  camera_setup: key_insert
+  prop_links:
+  - prop_entry_keyring
+provenance:
+  task: task_c25243a3f406
+  knowledge_pack:
+    name: shot_planning
+    sources:
+    - source: pipeline/team/cards/production_designer.md
+      path: pipeline/team/cards/production_designer.md
+      sha256: cc6ccb8c2be456bbc23eca5d25f05e1d4b3db8b1c4996bfa20db5176e0d19ac7
+    - source: pipeline/team/cards/cinematographer.md
+      path: pipeline/team/cards/cinematographer.md
+      sha256: f4e829001539a873fbd72241edddbb519cb995a40fcf8a149de1b6ba0bdcf27e
+    - source: pipeline/team/cards/script_supervisor.md
+      path: pipeline/team/cards/script_supervisor.md
+      sha256: 541d31d515d4dfaef25d67c8c3d8784fc2609711b665f32fea4505c9ac5827ec
+    - source: kb/craft/camera-moves.md
+      path: kb/craft/camera-moves.md
+      sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+    - source: kb/craft/composition.md
+      path: kb/craft/composition.md
+      sha256: ea2599bc2f31e6f434a9d45b61b0c6f9c54c814979fa99501db13323e23e35cb
+    - source: kb/shenmei/templates.md
+      path: kb/shenmei/templates.md
+      sha256: 452380d12f5c290cb25a1f14193440a6f64088ff6d847f70aed374f13240dd9c
+    - source: kb/shenmei/palettes.md
+      path: kb/shenmei/palettes.md
+      sha256: 6240bac82a6aa402cd142eb2516fe9fd40e77a44d544d2d818f662dc73e36669
+    - source: kb/craft/to-try.md
+      path: kb/craft/to-try.md
+      sha256: 6fcb6bec8a22f252da33b36afa91606558087f87c671f4dec45843262ddffc4f
+    - source: kb/shenmei/taste-profile.md
+      path: kb/shenmei/taste-profile.md
+      sha256: 4cd3cc06051de190f7fb7174410d8a6b74811f6bcd90025d5eb213d3de94ab05
+    - source: project.yaml
+      path: pipeline/projects/age442-acceptance-scratch/project.yaml
+      sha256: 92f8577dbf0b9d656fc74dff33fa26f5e815047edd48f90f5ad7b8d43ad68fce
+    - source: source/
+      path: pipeline/projects/age442-acceptance-scratch/source/idea.md
+      sha256: 5b586d10174b5354d45c400d9bc7655d2d937a20c6b5c57779c5c02a9033dfad
+    - source: structure/
+      path: pipeline/projects/age442-acceptance-scratch/structure/story.md
+      sha256: d0b16293cbf1881fc4ace0f4d6adff09b84cee93d326625e645fe305080f84d5
+    - source: bibles/
+      path: pipeline/projects/age442-acceptance-scratch/bibles/visual.md
+      sha256: df56e380827a6e7f1b5ef029b826d889b7df6429c74e6ddf6cee67fcdc84970e
+    - source: scenes.yaml
+      path: pipeline/projects/age442-acceptance-scratch/scenes.yaml
+      sha256: fe62110953ea6ed5bb16ae44b6be1dcbf8c1e8f6b5cd1e2ca3b5390c167a840b
+    - source: shots.yaml
+      path: pipeline/projects/age442-acceptance-scratch/shots.yaml
+      sha256: 3882c815bb4492513b8b9ecbe4b6785e7743f8d678d66faa96931c9cf96851bd
+    missing: []
+    digest: 0c5de035d4dc74d5367c4dc0bc0760b52fd1531bd3f8962c701614ca7feec634
+    trigger_context:
+      model: null
+      phase: plan
+      group: null

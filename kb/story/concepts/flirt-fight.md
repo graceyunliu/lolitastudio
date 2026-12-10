@@ -18,6 +18,7 @@ library_setting: period
 
 **How to shoot**
 - Choreography notes are in `../../craft/fight-rhythm.md` R27: play not threat (blades a hand's width from smiling faces), the weaker weapon held back on purpose (bamboo against a sword), the disarm shown as an insert of the sword on the floor, then a held kiss.
+- Seen again (神雕侠侣 MV, Dec 8): a night duel with blades crossed and eyes locked, then the same pair sparring for fun in a flower field. Grace picked "the pair: duel then play" for character MVs and flashbacks (`../../craft/sources/20261209_review-packet-wuxia-and-guofeng-mood.md` A4).
 - Our look stays live-action.
 
 **Seen in**

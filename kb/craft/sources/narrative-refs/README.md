@@ -4,6 +4,7 @@ Raw files for dialogue and story references. Rules drawn from them live in `../.
 
 | Key | Source | What | Files |
 |---|---|---|---|
+| 20261210_tako-open-close-loops | TikTok Tako AI summary of a TikTok video (video not seen) | Open and close loops: each line answers the last question and opens a new one. Grace (Dec 10): not sure yet where it applies, so not filed into any rule | `_notes.txt`, `.png` |
 | 20261208_xiaoyuchuan-jintian-biezou | @萧屿川 (Douyin; 11.2万 likes, 1.2万 saves; labelled 虚构演绎, looks AI) | 《今天别走，行吗?》 a couple's night and morning in one apartment: depth shot of the map, one master wide reused, tender small talk, sides held; 50 s, 2.35:1 | `.mp4`, `_1fps.jpg`, `_notes.txt` |
 | 20261208_yikeshutang-ditie-dazi | @一颗薯糖 (Douyin, AI; 12.3万 likes, 6,811 saves) | 地铁搭子: first-person voiceover, split-screen mornings, the sleeve moment, station announcements as lines; 43 s, 16:9 | same |
 | 20261208_songlu-dongyulaixin-ep01 | @松露 (Douyin, AI; 2,136 likes, 1,400 saves) | 《冬屿来信》 EP01 恋综 reunion: place built outside in, coat and shoes changed on screen, phone texts as backstory, name cards; 73 s, 16:9. Grace: closest in mood to 罗真与杨也 | `.mp4`, `_1fps.jpg`, `_notes.txt` |

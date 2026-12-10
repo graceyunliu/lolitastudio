@@ -29,3 +29,4 @@ File only what is new. Each post is triaged before writing:
 - **Skip:** off-topic, low quality, or nothing to learn. Not filed.
 
 Never repeat a term or list item that already exists, and file new items under their topic, not in dated sections at the end. Duplicates found later go to `kb/_to_delete/`.
+- `songs.md`: Grace's favorite TikTok songs, for proposing a music video's song at the source gate.

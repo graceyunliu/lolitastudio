@@ -310,5 +310,43 @@ Mid-dark, almost all green. The costume is a deeper, yellower olive than the for
 | The robe | 橄榄 #404B2B · 深橄榄 #353513 |
 | The one accent | 纱白 #F4F2F1 |
 
+## 软烟罗四色 (红楼梦's four gauzes)
+*From: 年年有鲤 (小红书; 150 likes, 106 saves; `../guzhuang/cards/20261210_niannianyouli_ruanyanluo.md`). Grace likes the colour names, the sheer layered fabric and the four colours together (Dec 10). Hex measured on the middle of each cloth.*
+
+Four soft, greyed colours with literary names, meant to be seen as sheer gauze with light behind it. Never saturated; they work together as one set.
+
+| Name | Color |
+|---|---|
+| 雨过天晴 | #ABADB3 |
+| 秋香色 | #BD9D70 |
+| 松绿 | #7C7F6B |
+| 银红 (霞影纱) | #BE867A |
+
+## 云栖闪金 (blush and slate shan shui with glitter)
+*From: 知意 云栖山亭 (小红书; `cards/20261210_zhiyi_yunqishanting.md`). Grace likes the glitter and gold texture, the palette, the layered composition and the calm (Dec 10). Hex from k-means over four images.*
+
+Pale and calm: most of the frame is grey and warm white; colour sits only on the peaks (blush) and the hills (slate); gold and white sparkle on ridges, clouds and water; one small vermilion accent (a pavilion).
+
+| Role | Color |
+|---|---|
+| Mist and sky | 烟灰 #D8D3D5 · 暖白 #EEEAE7 · 云白 #E3DEDD |
+| Peaks | 霞粉 #DCC6C2 · 晕粉 #C9B1AE |
+| Hills | 黛蓝 #848F9E · 远山青 #717C89 |
+| Accents | gold-leaf and white glitter; one vermilion |
+
+## 黑金银 (black, gold and silver: cosmic cultivation)
+*From: cultivator and the cosmos (@HH3D KIẾM LAI, TikTok, 5,117 likes, 1,041 saves; `../craft/sources/20261209_review-packet-wuxia-and-guofeng-mood.md` B4). The only look option Grace ticked across 11 clips (Dec 9). The hex values are starting values written from the description, not sampled: the clip is not filed yet.*
+
+Black ground; the only light comes from the power, in gold and silver-white, with cold blue as the one accent. Particles, light ribbons, rings of glowing script.
+
+| Role | Color |
+|---|---|
+| Ground | 玄黑 #0A0A0D |
+| The power | 赤金 #D4A64A · 淡金 #F0D58C |
+| Highlights | 银白 #E6EAF0 |
+| The one accent | 冷蓝 #5F8FD0 |
+
+Use: 仙侠 power showcases, trailers and titles, breakthrough scenes (Grace's uses, Dec 9).
+
 ## Usage log
 (add: date · project · palette · result)

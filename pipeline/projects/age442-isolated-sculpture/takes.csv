@@ -1,0 +1,10 @@
+date,shot,type,tool,model,prompt_ref,cost_usd,credits,keeper,failure_reasons,file,version
+2026-12-10,prop:prop_gallery_sculpture,still,openai,gpt-image-2.5-flare high 2048x1152,"prop-76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60.json openai-1796881500-1 tokens in 129 text + 1508 image, out 1413",0.055099,,candidate,,prop-76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60.png,
+2026-12-10,S02,still,atlas,gpt-image-2.5 high 2048x1152,S02_start_c1.json 64fbdda1f4fa,0.044,,candidate,,S02_start_c1.png,
+2026-12-10,S03,still,atlas,gpt-image-2.5 high 2048x1152,S03_start_c1.json f318118ef683,0.044,,candidate,,S03_start_c1.png,
+2026-12-10,S01,still,atlas,gpt-image-2.5 high 2048x1152,S01_start_c1.json 595e049575df,0.044,,candidate,,S01_start_c1.png,
+2026-12-10,S04,still,atlas,gpt-image-2.5 high 2048x1152,S04_start_c1.json 1a329804f6a1,0.044,,candidate,,S04_start_c1.png,
+2026-12-10,S01_start,still,chatgpt-desktop,chatgpt image (Plus),ingested from inbox (S01_start.png),0,,candidate,,S01_start_gpt1.png,
+2026-12-10,S02_start,still,chatgpt-desktop,chatgpt image (Plus),ingested from inbox (S02_start.png),0,,candidate,,S02_start_gpt1.png,
+2026-12-10,S03_start,still,chatgpt-desktop,chatgpt image (Plus),ingested from inbox (S03_start.png),0,,candidate,,S03_start_gpt1.png,
+2026-12-10,S04_start,still,chatgpt-desktop,chatgpt image (Plus),ingested from inbox (S04_start.png),0,,candidate,,S04_start_gpt1.png,

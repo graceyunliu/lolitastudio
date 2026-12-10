@@ -31,6 +31,18 @@ Each era gets its own visual grammar, not just a palette. Two stories 900 years 
 - **Costume codes:** heiress or returned student = Western pieces (lace high-collar dress, birdcage veil, brimmed hat, gloves, pearl ropes); wife or matriarch = black 旗袍 with silver fox stole; gentle girl = pastel or ink-blue 旗袍 with lace shawl; bride = lace veil and long gown.
 - **Not 古装:** keep 民国 out of 古风 prompts unless the story time-travels. Hair is short waves or low chignons, not buns with pins.
 
+## A place across eras: 武陵 / 常德 (周 to 三国)
+*From: cards/20261210_lingboweibu_changde (ink-wash map panels tied to 《山海经·中次十二经》). Grace (Dec 10): store the historical context; it fits a 山海经 world.*
+
+| Era | Who holds it, what it is called | What to show |
+|---|---|---|
+| 周 | 周成王 enfeoffs 熊绎 (great-grandson of 鬻熊) at 荆: the start of 楚 | a 周 court granting the fief; rice fields and a river below hills |
+| 秦 | 秦昭王 sends 白起 against 楚, takes the 蛮夷 land, sets up 黔中郡 | a 秦 army on the road, the 黔中郡 gate, stone boundary markers |
+| 汉 | 光武 建武二十四年 restores 武陵郡, seat at 临沅, governing 汉寿 and 索 | the walled 武陵郡 seat, 沅陵, a cave with stairs (武山石室); 《水经注》: the five streams (五溪) where the 五溪蛮 live |
+| 三国 | after 赤壁, 魏, 蜀 and 吴 split 荆州: north to 魏, west to 蜀, east to 吴; 武陵 is in the west | three walled cities with three banners on one river, war boats |
+
+Use as the era check for any story set here, and as world history for a 山海经 project placed in this region. Place names go into the story and captions, not into image prompts (architecture.md rule on real place names).
+
 ## Quick era check for 古风 references
 
 | Item | Belongs to |

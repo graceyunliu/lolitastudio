@@ -1,0 +1,36 @@
+{
+ "prompt": "Use the attached reference images for each character's face, hair and costume; keep them identical. People in frame: 罗真 and nobody else, not even the back of a head or a shoulder of anyone else. Medium close-up. Medium close-up. 罗真 stands in the foreground, looking toward the sculpture. Frame her from chest up in three-quarter profile. Only a narrow section of the gallery and the sculpture beyond her are visible. No other people. Seattle gallery with a single stone sculpture on a low plinth. Expressions: 罗真 Quietly absorbed. Layout: 罗真 on the center, close to camera, back to camera. Camera eye level, 50mm. Everyone holds these positions. The last attached image is a layout guide only: match where each person stands and how big they are, not its colors or shapes. Attached images, in order: image 1: approved room master for Seattle gallery: keep the room layout, walls, windows, furniture and light. Follow the shot's framing.; image 2: approved recurring prop reference for prop_gallery_sculpture: use this image for object identity, shape, material and colour only. Physical size: About 1.2 m tall including the plinth. For position and orientation, follow the approved room master only.; image 3: 罗真, keep this person's face, hair and costume exactly; image 4: layout guide only (where each person stands and how big they are; not its colors or shapes). 16:9 landscape frame, no text.",
+ "refs": [
+  "room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png",
+  "prop-76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60.png",
+  "罗真_ref_c1.png",
+  "S04_view.png"
+ ],
+ "references": [
+  {
+   "path": "/Users/graceliu/lolitagc/pipeline/projects/age442-isolated-sculpture/masters/room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png",
+   "role": "approved room master for Seattle gallery: keep the room layout, walls, windows, furniture and light. Follow the shot's framing."
+  },
+  {
+   "path": "/Users/graceliu/lolitagc/pipeline/projects/age442-isolated-sculpture/masters/prop-76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60.png",
+   "role": "approved recurring prop reference for prop_gallery_sculpture: use this image for object identity, shape, material and colour only. Physical size: About 1.2 m tall including the plinth. For position and orientation, follow the approved room master only."
+  },
+  {
+   "path": "/Users/graceliu/lolitagc/pipeline/projects/age442-isolated-sculpture/masters/罗真_ref_c1.png",
+   "role": "罗真, keep this person's face, hair and costume exactly"
+  },
+  {
+   "path": "/Users/graceliu/lolitagc/pipeline/projects/age442-isolated-sculpture/qc/blocking/S04_view.png",
+   "role": "layout guide only (where each person stands and how big they are; not its colors or shapes)"
+  }
+ ],
+ "model": "openai/gpt-image-2.5-flare/edit",
+ "still_model": "atlas_flare",
+ "provider": "atlas",
+ "size": "2048x1152",
+ "quality": "high",
+ "prediction": "1a329804f6a147f78461c775a9623ab9",
+ "est_cost": 0.044,
+ "cost_usd": 0.044,
+ "cost_src": "flat"
+}

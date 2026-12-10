@@ -648,3 +648,11 @@ lessons:
     confirmed: true
     evidence: once
     checked: 2026-12-08
+  - id: L088
+    rule: "仙侠 flight and spell shots, check before stills and before sending: flight, the figure is not too big (it reads as running in front of a green screen), the background is not plain, the camera does not fight the flight direction (dizzying); spell, nobody stands still and only glows, there is a charge before the burst, the environment answers the spell, and the particles don't fill the screen like a flashbang. See kb/craft/composition.md, 仙侠 scene types."
+    why: "An AI search answer on 小红书 summarising 15 posts lists these as the common failures (Dec 10). Grace picked the failure list as checks. Second-hand and untested."
+    trigger: {phase: plan}
+    source: craft
+    confirmed: false
+    evidence: kb
+    checked: 2026-12-10

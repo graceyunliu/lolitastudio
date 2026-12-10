@@ -1,0 +1,45 @@
+# lolitagc project file. One per production. Hand-editable; `lgc.py status` reads it.
+project:
+  id: luozhen-yangye-3
+  title: "罗真与杨也 · plan test"
+  shelf: production             # production | inventory | parked (Projects menu; Done is worked out from the files)
+  format: narrative_short            # music_video | narrative_short | pov_short | explainer
+  modules: [character_continuity, dialogue]
+  platform: tiktok
+  aspect_ratio: "16:9"
+  resolution: [1920, 1080]
+  target_seconds: 90
+  budget_cap_usd: 20.0
+  style: null                    # a folder in kb/craft/styles/, e.g. stylized-cinematic-mythic-realism
+  universe: null                 # shared world across projects, e.g. shanhaijing (九尾狐, 九万字)
+  new_universe: false
+  reference_route: chatgpt
+  video_model: seedance_dreamina   # every shot's video model unless a shot sets model (with model_by); from rules/models.yaml current_video at creation
+  still_model: openai_flare   # stills via API (rules/models.yaml images): openai_flare is written at creation only when OPENAI_API_KEY is in .env
+  media_root: media          # where stills, clips and renders live (absolute or relative to this file)
+  created: 2026-12-10
+
+# Eight phases (spec section 3.1). Each gate: open | done | waived (add a reason).
+gates:
+  intent: open        # audience, duration, budget, rights route
+  source: open        # song brief, lyric map, history vs legend, references
+  structure: open     # treatment chosen, beat map, hook, ending
+  continuity: open    # character, set and prop masters approved
+  plan: open          # shot ledger locked, joins planned, budget estimated
+  produce: open       # all keeper stills and clips logged
+  edit: open          # picture lock from edit.yaml, QC passed
+  release: open       # exported, posted, caption, disclosure
+  learn: open         # results logged, lessons promoted
+
+open_questions: []     # anything Grace must decide; blocks the next phase while not empty
+
+masters: []            # - {id: yuji, kind: character|set|prop, file: masters/yuji.png, approved: false}
+
+sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
+  - id: seq-01
+    shots: []
+    frames_approved: false
+    motion_locked: false
+    picture_lock: false
+
+notes: "第1集《再见》，三场戏，横屏约90秒。Planning test on Dec 10 after the room, props, rules and approval fixes. Plan only; no stills or video."

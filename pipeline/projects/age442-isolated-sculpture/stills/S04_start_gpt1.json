@@ -1,0 +1,18 @@
+{
+  "prompt": "\n\nCamera: about 1.5 metres above the ground (at eye level), level, 50mm lens. Framing: Medium close-up. People in frame: 罗真 and nobody else, not even the back of a head or a shoulder of anyone else. In frame: 罗真 on the center, close to camera, back to camera. Camera eye level, 50mm. Everyone holds these positions. Composition: Medium close-up. Frozen instant: the first moment of this action: 罗真 stands in the foreground, looking toward the sculpture. Frame her from chest up in three-quarter profile. Only a narrow section of the gallery and the sculpture beyond her are visible. No other people. Place: Seattle gallery with a single stone sculpture on a low plinth. Room: Seattle gallery. White gallery with polished pale floor, tall windows on the left, a longitudinal skylight, wall opening on the right, and a single sculpture on a low plinth. Expressions: 罗真 Quietly absorbed. 16:9 landscape frame, no text.",
+  "references": [
+    {
+      "path": "/Users/graceliu/lolitagc/pipeline/projects/age442-isolated-sculpture/masters/room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png",
+      "role": "approved room master for Seattle gallery: keep the room layout, walls, windows, furniture and light. Follow the shot's framing."
+    },
+    {
+      "path": "/Users/graceliu/lolitagc/pipeline/projects/age442-isolated-sculpture/masters/prop-76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60.png",
+      "role": "approved recurring prop reference for prop_gallery_sculpture: use this image for object identity, shape, material and colour only. Physical size: About 1.2 m tall including the plinth. For position and orientation, follow the approved room master only."
+    },
+    {
+      "path": "/Users/graceliu/lolitagc/pipeline/projects/age442-isolated-sculpture/masters/罗真_ref_c1.png",
+      "role": "keep this character's face, hair, costume and proportions exactly; one pose only, not the sheet's layout"
+    }
+  ],
+  "request_source": "ChatGPT stills job"
+}

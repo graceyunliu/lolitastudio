@@ -6,7 +6,8 @@
 
 ## Story
 
-- **Spectacle serves the story.** Wonders, effects and showcases go inside a story film, never as the whole film (Dec 8: wonders as a stretch inside a story).
+- **Spectacle: both, by format.** Inside a story film, wonders and effects are a short stretch that serves the story; a standalone showcase post (a power showcase, a fight clip, a concept trailer) is fine as its own format (Grace, Dec 10; was "never as the whole film", Dec 8).
+- **Mood pieces, no plot.** A post can be one feeling alone: rain and sadness, calm, a dreamlike place (Grace, Dec 10; picked three times in the Dec 9 batch; `story/structure.md`, "Mood piece").
 - **Sacrifice and 虐恋.** Love that costs something: one takes the blow meant for the other (为你而来: the fox takes the arrow; 九重天 premise B 他替她).
 - **Meaning and craft both count.** Prefer a move that says something about the story right now, but a move may also be there because it looks great. Don't cut a beautiful shot only because it carries no plot (Grace, Dec 8; softens the Dec 7 line in `craft/composition.md`, "Framing that carries the plot").
 - **Power and position is one tool, not a habit.** Height, light and status gaps between two people are an option when the scene is about power; not something to look for in every scene.
@@ -23,10 +24,11 @@
 
 - **Light that acts.** Light that moves and touches the face or eye: backlight, a sunburst behind the hero, a ring of light across the eye; palettes often come from how the light falls (`shenmei/palettes.md`).
 - **Low angles for power.** The camera below a character who should read as strong; the hero arrives as a hero.
-- **Tiny vs huge for wonders only.** Scale contrast is for world shots in 仙侠, not a taste to bring everywhere.
+- **Tiny figure in a huge frame, where it fits.** Wonders in 仙侠; calm and healing posts (a locked-off extreme wide); scenery lyric videos; and a cut from an extreme close-up straight to a tiny-figure wide in power showcases. Not a taste to bring to every scene (Grace, Dec 10; was wonders only).
 
 ## How to work for Grace
 
+- **Standalone posts welcome.** Short standalone posts (mood pieces, showcases, MVs) are a regular format, not only parts of a series (Grace, Dec 10; ticked in 9 of 11 clips in the Dec 8 and 9 packet).
 - **Options, not defaults.** Propose what fits this film and say why; no move is a default.
 - **Fresh over safe.** Untested is welcome (`craft/to-try.md`, `craft/moves-to-try.md`); don't repeat the same moves film after film.
 - **Scoped rules.** Say where a lesson applies; a music-video lesson does not automatically apply to a drama.

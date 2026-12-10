@@ -1,0 +1,76 @@
+use_in_video_prompt: false
+characters:
+  罗真:
+    年龄: 第1场约34岁（现在线），第2/3场约28岁（过去线）
+    基础脸部（两条时间线共用，仅状态微调）: 椭圆脸，颧骨有存在感但线条柔和，直鼻，眼形偏长、眼尾略微下沉（读作平静而非冷淡），嘴角自然放松，暖橄榄调皮肤，T区有细微自然油光，非一层平滑高光。过去线（28岁）脸部更松弛饱满；现在线（34岁）线条更收，眼下极轻的沉淀感——按
+      templates.md Realism check，master 上不给强烈表情。
+    画廊造型（现在线，第1场）:
+      发型: 长发完全放下，顺直，中背长度，无发饰。
+      服装: '单排扣羊毛大衣，驼陶色（陶土灰橘 #B9846A，取自 palettes.md『后劲』组 陶沙慢燃），过膝，敞开穿，内搭奶白色上衣；平底皮靴。'
+      色彩定位: 全展厅唯一的暖色——冷厅里的一个暖点，taste-profile.md『后劲』原则。
+      姿态签名: 站定，重心平均分配，双手自然垂落或轻叠，面朝作品，始终不转向入口方向、不转向镜头。
+    公寓造型（过去线，第2/3场，固定不变）:
+      发型: 高丸子头（绝非低丸子），利落，无碎发。
+      妆容: 精致完整妆，遮瑕盖住黑眼圈，唇彩在暖灯下有光泽。
+      服装: 合身长袖上衣，深莓红色（#6C2032，取自 palettes.md『秘密感』组 深莓红），高腰黑色长裤，赤脚居家（无鞋——一个小的生活化细节）；仅一对细金圈耳环，无其他首饰。
+      色彩定位: 落在『没寄出的信』家族里，不跳出暖灰调，让玄关唯一的暖光源（顶灯）保持唯一的暖点身份。
+      姿态签名-第2场: 靠在玄关暖灰墙上，双手交叠胸前，右腿微曲，脚跟贴墙，PLANNING NOTES 已锁定，全程不变直到她走向餐桌。
+      姿态签名-第3场: 从墙边走到餐桌，停在钥匙圈前，手抬起停在半空，不碰。
+  杨也:
+    年龄: 与罗真同（34/28）
+    基础脸部: 方中带圆的下颌线因消瘦而显利，浓眉，眼窝略深，直鼻，嘴唇常压紧（忍住未说的话时的习惯动作）。
+    画廊造型（现在线，第1场，首次设定）:
+      发型: 短发，往后梳整齐——与过去线的凌乱形成'愈合过的时间'的视觉标记。
+      服装: 炭灰色羊毛大衣敞穿，内搭浅灰圆领针织衫，深色长裤。
+      色彩定位: 留在冷厅的『迟到的月光』调子里，不带暖色——暖色这一集只属于罗真的大衣。
+    公寓造型（过去线，第2场，剧本已指定高领+牛仔裤，颜色由我定）:
+      发型: 略长，几缕垂在额前挡住眉毛，弯腰抱箱子时更明显散落。
+      服装: 高领针织衫，雾藕灰色（#B9A8A3，取自 palettes.md『后劲』组 杏雾迟甜），深蓝牛仔裤。
+      面部状态: 消瘦，眼下发青——story.md 已写明，美术按此执行写实细节，不新增。
+      姿态签名: B07起弯腰抱起两箱，脸被箱子挡住大半，只露眼睛和微皱的眉；B08-B20全程抱着箱子不放下；B21才把重量压到右腿、腾出左手开门，走出不回头。
+  奶牛猫:
+    身份: 罗真与杨也养了几年的猫，本集按 story.md 选定方向（D1-grounded）只作'字面意义上的宠物'出现，不暗示它日后的物件链/隐喻身份。
+    外观标记（固定，供全系列延续）: 短毛家猫，白色为底色，左眼和左耳整片黑斑如'眼罩'，背部一块黑色'鞍状'斑，尾尖纯黑；胸口、腹部、四足白色；黄绿色眼睛；成年中等体型。
+    姿态签名: B07从沙发跳下跟着杨也走到门口，在他脚边坐下；B21他出门后，猫留在原地坐着看门，不跟出去；B24仍坐在同一位置看着关上的门——它替罗真做了她不肯做的动作（story.md原文）。
+    成本备注: 暂不做完整四视图 master，只用上面的文字标记锁定外观一致性，待后续集数它成为剧情道具时再升级为正式 master（见 open_questions）。
+provenance:
+  task: task_18959a614c07
+  knowledge_pack:
+    name: visual_development
+    sources:
+    - source: pipeline/team/cards/production_designer.md
+      path: pipeline/team/cards/production_designer.md
+      sha256: cc6ccb8c2be456bbc23eca5d25f05e1d4b3db8b1c4996bfa20db5176e0d19ac7
+    - source: pipeline/team/cards/creative_director.md
+      path: pipeline/team/cards/creative_director.md
+      sha256: 7620caf9611048c7f7e3baadf05b1692e0808d2a09a50c951c15aedca2508746
+    - source: kb/shenmei/palettes.md
+      path: kb/shenmei/palettes.md
+      sha256: 6240bac82a6aa402cd142eb2516fe9fd40e77a44d544d2d818f662dc73e36669
+    - source: kb/shenmei/taste-profile.md
+      path: kb/shenmei/taste-profile.md
+      sha256: 4cd3cc06051de190f7fb7174410d8a6b74811f6bcd90025d5eb213d3de94ab05
+    - source: project.yaml
+      path: pipeline/projects/luozhen-yangye-3/project.yaml
+      sha256: 713046694ac5527704bc3d89b84890c27e9ebdb0478dce840f4bd0d6b6ee67ba
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-3/source/idea.md
+      sha256: 31910c55ab5a68d5e303834765e19791b573f332a30285b70917fc6d564570f9
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-3/source/script-spec.yaml
+      sha256: d7b5d8821cae082a79eae9d9524fa7567f3c3f2452159f06396a9ddea86e99d1
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-3/source/source-brief.md
+      sha256: 33086a36ee44019391ac54a3db524a49c92d03a37b5b298d83296d9eca8afab8
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-3/source/source-provenance.yaml
+      sha256: 34fbea344d4e2b25cd58d69fa1459d30acc924ee3555319f2c2959634db75a20
+    - source: structure/
+      path: pipeline/projects/luozhen-yangye-3/structure/story.md
+      sha256: 6accdc99d6b6266cebb05775eecfe9056b2d7296edb9627a836ef4afba284ec8
+    missing: []
+    digest: 6327721ab19d6d8048e73452c0c5d9388513698684da05c8ccd25524b5c6f63b
+    trigger_context:
+      model: null
+      phase: plan
+      group: null

@@ -132,7 +132,8 @@ Feeling: calm, observation
 Use: Let things move inside the frame. The default; lip-sync shots stay static or a very slow dolly in.  
 Fight phases: 定场, 亮相  
 Tested: Eigen lenggong v1: too many static and push/pull shots made the film read as static (L034)  
-Sources: s16
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): B2 storybook tableaux (TikTok, 25.4K likes, 4,671 saves, 4,329 shares): locked-off extreme wides, the person under about 5% of the frame height, a child with a gentle giant animal; Grace picked it (Dec 9) for healing or calm posts, children's stories or fables, standalone posts  
+Sources: s16, pkt1209
 
 ### 推镜 Dolly in
 `dolly_in` · camera · where: prompt · risk: safe  
@@ -164,11 +165,12 @@ Sources: s16, c100, vocab
 
 ### 倾斜 Tilt
 `tilt` · camera · where: prompt · risk: safe  
-Also listed as: s16 #4 倾斜 · c100 #2 俯仰摇镜 · 上摇 following a gaze  
+Also listed as: s16 #4 倾斜 · c100 #2 俯仰摇镜 · 上摇 following a gaze · 倒影俯仰 (tilt down to the reflection and back)  
 Feeling: presence, detail  
 Use: Up for presence, down for detail; tilt up following a gaze.  
 Tested: Eigen H3 linu K06 and lenggong L08 v2 kept (v1 barely moved)  
-Sources: s16, c100
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): B1 lotus pond, 9 to 12.5 s: the camera tilts down to her upside-down reflection where the petal lands and rings spread, then back up; Grace picked it (Dec 9) for guofeng mood loops, standalone posts, quiet beats in a story  
+Sources: s16, c100, pkt1209
 
 ### 平移 Truck (side move)
 `truck` · camera · where: prompt · risk: moderate  
@@ -183,7 +185,7 @@ Sources: s16, c100, vocab, weiya
 
 ### 跟拍 Tracking (follow)
 `tracking` · camera · where: prompt · risk: moderate  
-Also listed as: s16 #6 跟拍 · mj24 稳定跟拍 · vocab 跟 · vocab 跟随沉浸 · c100 #41 后方跟拍 · c100 #42 前方引拍 · c100 #43 侧向跟拍 · c100 #44 斜后方跟拍 · c100 #45 定点摇跟 · c100 #47 脚步跟拍 · c100 #48 手部跟拍 · c100 #49 追近转跟拍 · c100 #50 逐渐被甩开 · aigc12 反向跟随 · mj15 #1 疾速追尾镜 · 背后跟拍 · 侧面跟拍 · liudajian 正面后退跟拍 · yangyang 持续后退的跟踪长镜头 (Continuous Tracking Shot)  
+Also listed as: s16 #6 跟拍 · mj24 稳定跟拍 · vocab 跟 · vocab 跟随沉浸 · c100 #41 后方跟拍 · c100 #42 前方引拍 · c100 #43 侧向跟拍 · c100 #44 斜后方跟拍 · c100 #45 定点摇跟 · c100 #47 脚步跟拍 · c100 #48 手部跟拍 · c100 #49 追近转跟拍 · c100 #50 逐渐被甩开 · aigc12 反向跟随 · mj15 #1 疾速追尾镜 · 背后跟拍 · 侧面跟拍 · liudajian 正面后退跟拍 · yangyang 持续后退的跟踪长镜头 (Continuous Tracking Shot) · 跟随引导物 (follow a small object to the subject) · 身后飞近 (fly in from behind)  
 Feeling: immersion, travel, pursuit, chase  
 Use: Follow the lead; strongest immersion. Variants: from behind, leading from the front (反向跟随), from the side, diagonal behind, pan-follow from a fixed point, feet, hands, catch up then follow, the subject pulls away (逐渐被甩开). Fast chase: 疾速追尾镜. In a flythrough chase a small guide, not a big one (L049).
 
@@ -194,7 +196,8 @@ Camera anchor: hero
 Fight phases: 攻  
 Tested: Eigen H3 linu K01 side tracking kept; K02 from behind kept  
 Tested: Eigen H3 feixing F02 v2 and F06B: following a small guide (swallow, drifting boat) were the two best flythroughs; a big guide hogged the frame (L049)  
-Sources: s16, mj24, vocab, c100, aigc12, mj15
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A1 炮灰 comedy (Douyin, 9,343 likes, 1,539 saves): the camera flies in from behind to the subject; Grace picked it (Dec 8) for 仙侠 / 武侠 comedy. B1 lotus pond in rain (TikTok, 1,027 likes): a falling petal is followed down to her and guides the whole 15 s take; Grace picked it (Dec 9) for guofeng mood loops, standalone posts and quiet beats in a story  
+Sources: s16, mj24, vocab, c100, aigc12, mj15, pkt1209
 
 ### 升镜 Crane up (rise)
 `crane_up` · camera · where: prompt · risk: establishing  
@@ -231,7 +234,8 @@ Feeling: geography, epic scale
 Use: Geography, no faces. On Eigen describe the view, do not write 无人机 (L047).  
 Camera anchor: environment  
 Fight phases: 定场  
-Sources: s16, vocab
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A3 desert caravan (9:16, 豆包, 1,736 likes, 687 saves): an aerial descent to the station (0 to 9.8 s) runs into a sideways track through the camp; Grace picked it (Dec 8) for historical or wuxia openings and episode cold opens  
+Sources: s16, vocab, pkt1209
 
 ### 上帝视角 Top-down
 `top_down` · camera · where: prompt  
@@ -241,7 +245,9 @@ Use: Straight down 90°, people tiny; scale, crowds, a group or the aftermath; c
 Camera anchor: environment  
 Fight phases: 定场, 攻  
 Tested: 《烨焖长月》 ep 1 (Grace likes its camera and effects, Dec 6): opens straight down on a white funeral line and a red bridal line passing each other in the snow (0 to 2 s)  
-Sources: yunjian, mj24, vocab, c100
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A4 神雕侠侣 MV, 4.0 to 7.7 s: straight down on her spin, the white robe opening like a flower, a hard stare up into the lens; B3 blossom lyric video, 7.5 to 10.7 s: a top-down glide over a boat among koi. Grace picked both (Dec 8, 9) for character MVs, mood reels, flashbacks, guofeng lyric videos and scenery posts  
+Tested: 君蛟Ai 站位公式 (小红书, Dec 10): rings of guards round the lead and a pincer closing on a target, seen straight down or slightly above; Grace picked the top-down group shots for story entrances, court and power scenes, fights and ambushes (composition.md, Group formations)  
+Sources: yunjian, mj24, vocab, c100, pkt1209
 
 ### 环绕 Arc
 `arc` · camera · where: prompt · risk: high  
@@ -254,7 +260,8 @@ Use: Hero halo. Keep at or under 90° unless a side or reverse plate and an end 
 Camera anchor: subject  
 Fight phases: 攻, 亮相  
 Tested: Eigen H3 linu K09 kept; lenggong L19 v2: the arc barely showed in a close-up  
-Sources: s16, c100, mj24, vocab
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A6 救郭芙: from a blade close-up the camera swings round and pulls back into a waist-up two-shot; Grace picked it (Dec 8) for rescue or entrance beats and romance pairing clips  
+Sources: s16, c100, mj24, vocab, pkt1209
 
 ### 360°环绕 360° hero orbit
 `orbit_360` · camera · where: prompt · risk: high  
@@ -422,7 +429,8 @@ Use: Continuous movement with no cut. Split into segments: end frame of N = star
 
 Fight phases: 定场, 攻  
 Tested: fight refs R2, R3, R5 (gameplay, not AI): a whole fight in one wide take, small figures in a huge landscape. For AI keep fight takes to 3 to 5 s; 长风谣 S04's 15 s fight take broke (Nov 28)  
-Sources: aigc12, dir8, fightrefs
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A3: a 10 s one-take world tour (aerial descent into a sideways track); A6 救郭芙 (1,068 likes): a whole rescue beat in one 9.5 s take (her blade close with the rider far off, his leap and flip, the arms-wide landing, the army appearing behind); B1: one flowing 15 s move. Grace picked all three (Dec 8, 9): openings, wuxia rescue or entrance beats, romance pairing clips, short hooks, guofeng mood loops  
+Sources: aigc12, dir8, fightrefs, pkt1209
 
 ### 碰撞点锁焦 Contact-point lock
 `collision_lock` · camera · where: both  
@@ -628,7 +636,8 @@ Use: Focus pulls from foreground to background to reveal a key thing. In dialogu
 
 Formats: drama yes  
 Tested: 长安有妖 (ref, not Grace's): the fake medicine shown as a parcel in focus during the interrogation (dialogue-scenes.md rule 4)  
-Sources: mj24, vocab, changanyouyao
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A7 寻找大哥哥 (Douyin, 1.9万 likes, 3,901 saves, the most saved in the batch): two focus pulls tell the story, swords sharp then her face (23.5 to 24.5 s), fingers on the broken blade then her wet eyes (29.7 to 30.3 s); Grace picked both moments and the move (Dec 8) for wuxia epilogues and standalone emotional shorts  
+Sources: mj24, vocab, changanyouyao, pkt1209
 
 ### 框架式构图 Frame within a frame
 `frame_in_frame` · shot · where: prompt  
@@ -646,11 +655,12 @@ Sources: yunjian, ll3, xiaotudou, duanju1207
 
 ### 前景遮挡 Foreground drift
 `foreground_drift` · shot · where: prompt  
-Also listed as: ll3 something drifts through the foreground · vocab 前景遮挡 · liudajian 前景穿越  
+Also listed as: ll3 something drifts through the foreground · vocab 前景遮挡 · liudajian 前景穿越 · 前景框景 (blurred flowers framing a wide) · 道具前景 (prop close, deep background)  
 Feeling: depth, layering, a threat kept on screen  
 Use: Steam, smoke or petals drift through the foreground while the camera holds still: depth for free. Also the start of an occlusion transition.  
 Fight phases: 定场, 起势  
-Sources: ll3, vocab
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): Picked five times (Dec 8, 9), held still or drifting: a blurred candle in the foreground (A4), her blade close with the rider far behind (A6 0 to 1.9 s), blurred red flowers framing a wide (A7), blurred blossom in the foreground (B3 16.1 to 18.4 s), the girl behind cracked glass (A5). Uses Grace ticked: character MVs, rescue beats, emotional shorts, lyric videos  
+Sources: ll3, vocab, pkt1209
 
 ### 长焦压缩 Long-lens compression
 `lens_compression` · shot · where: prompt  
@@ -859,7 +869,8 @@ Formats: mv yes, drama yes, vlog yes
 Styles: xianxia tried  
 Repairs: join_mismatch, scene_geometry  
 Tested: jiuweihu4 v4 to v8: whip out of the dusk climb into the cliff (edit)  
-Sources: s16, c100, aigc12, mj24
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A4: a whip through white cloth (3.3 to 4.0 s); B4 cultivator and the cosmos (5,117 likes, 1,041 saves): whip blurs at 12.4, 22.4 and 47.5 s. Grace picked both (Dec 8, 9)  
+Sources: s16, c100, aigc12, mj24, pkt1209
 
 ### 记忆闪回镜 Memory dissolve
 `memory_dissolve` · transition · where: both  
@@ -886,7 +897,8 @@ Tested: 《烨焖长月》 ep 1 (Grace likes its camera and effects, Dec 6): a w
 Tested: jiuweihu4 v4 to v8  
 Tested: 煎饼果仔 & 夏天妹妹 戏中人 fan cut (龙辰 Cuts): four white flashes (5, 27, 45.5, 60 s), each entering fire or the next stage of the climax, in a fast cut (median shot 1.1 s). Grace (Dec 7) likes the fast cuts with white flashes  
 Tested: 孙悟空 cinematic (R28): five whiteouts of 0.3 to 0.55 s carry the contacts at real speed; each is a door between sections and is followed by stillness, about one per 26 s. 武则天 30 s edit: two flashes, both inside the payoff (仙侠 / 武侠 music videos and story fights)  
-Sources: yunjian, grace, xizhongren, wukong1207
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): B4 cultivator and the cosmos: flash frames at 4.8, 16.1 and 48.5 s between shots; Grace picked flash or whip between shots (Dec 9) for 仙侠 power showcases, trailers and titles, standalone posts, breakthrough scenes  
+Sources: yunjian, grace, xizhongren, wukong1207, pkt1209
 
 ### 遮挡无缝转场 Occlusion transition
 `occlusion_cut` · transition · where: both  
@@ -905,7 +917,8 @@ Tested: jiuweihu4: the pine sweeping the lens in S05_v1 used as a join
 Tested: fight ref R8 (Seedance 2.5): two occlusions written inside one 15 s generation, both done  
 Tested: 孙悟空 cinematic (R28): joins hidden by whatever is already flying: dust, an arm, the staff head, cloud (6.85, 7.8, 34.35, 120.3, 125.0 s)  
 Tested: prisoner first sight (PineDrama AI ad): a dark shape crosses the lens 3.0 to 4.0 s; Grace (Dec 8) wants seats able to propose it  
-Sources: leif, yunwu, kaixin, xiaojuchang, mj24, jijing, aigczyb, wukong1207
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A4 神雕侠侣 MV: a whip through white cloth hides the cut (3.3 to 4.0 s), and a cloth wipe carries her into the fall (about 20.3 s); Grace picked it (Dec 8)  
+Sources: leif, yunwu, kaixin, xiaojuchang, mj24, jijing, aigczyb, wukong1207, pkt1209
 
 ### 匹配剪辑转场 Match cut
 `match_cut` · transition · where: both  
@@ -984,7 +997,8 @@ Edit: xfade fadeblack, or a short black segment
 Repairs: join_mismatch, story_gap  
 Tested: 《玄霜令》 trailer: 10 dips to black between its movements, each with a dip in loudness (dialogue-scenes rule 19)  
 Tested: mv refs 1 and 6  
-Sources: hansong, mvrefs
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A1 炮灰 comedy: a fade through black to the payoff; Grace picked it (Dec 8) for 仙侠 / 武侠 comedy  
+Sources: hansong, mvrefs, pkt1209
 
 ### 风痕擦除 Wind wipe
 `wind_wipe` · transition · where: edit  
@@ -1016,7 +1030,8 @@ Use: Both shots blur through each other.
 Edit: xfade transition hblur  
 Repairs: join_mismatch, identity_change  
 Tested: lab Nov 30, ffmpeg 9.0  
-Sources: ffmpeg
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A4 神雕侠侣 MV (523 likes): four dissolves in 43 s, each opening a new colour chapter; Grace picked dissolves between chapters (Dec 8) for character MVs, mood reels and flashbacks inside a story  
+Sources: ffmpeg, pkt1209
 
 ### 褪色转场 Fade through grey
 `grey_fade` · transition · where: edit  
@@ -1054,7 +1069,8 @@ Use: A 0.1 to 0.3 s black frame with the music cut to silence for the same beat,
 Edit: a short black segment; mute the music under it  
 Repairs: join_mismatch, hidden_jump  
 Tested: 小酒儿 sofa clip 12.4 s, inside a 15 s 'one take'; Grace (Dec 6) likes the natural chemistry and the unbroken take  
-Sources: xiaojiuer
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A2 哪吒 vs a dragon (豆包, 792 likes): a black flash as a breath between bursts; Grace picked it (Dec 8) for myth or fantasy fights, standalone showcase clips and a climax inside a story  
+Sources: xiaojiuer, pkt1209
 
 ## Edit moves
 
@@ -1128,10 +1144,11 @@ Sources: wukong1207
 `wonder_stretch` · edit · where: both  
 Also listed as: world showcase · 奇观蒙太奇 · spectacle montage  
 Feeling: awe, scale, the size of the world  
-Use: Three to eight short shots of the world's wonders (a dragon in the clouds, a whirlpool sea, a phoenix, a floating blossom branch), each a tiny figure under something enormous and the camera moving inside the shot. Sits inside a story film: at the open, or when the story enters a new realm. Not a standalone format (Grace, Dec 8).  
+Use: Three to eight short shots of the world's wonders (a dragon in the clouds, a whirlpool sea, a phoenix, a floating blossom branch), each a tiny figure under something enormous and the camera moving inside the shot. Sits inside a story film: at the open, or when the story enters a new realm. Inside a story film keep it a stretch; a standalone showcase post is fine too (Grace, Dec 10: both, by format).  
 Needs: one wonder per shot, a human for scale; short shots, so generate them grouped (one place and light per group)  
 Tested: 仙侠 effects compilation (live-action, TikTok, 20.5K likes): about 50 shots in 50 s, nearly all tiny figure vs huge; Grace (Dec 8) picked the wonders and the scale. Untested in our films  
-Sources: xxfx1208
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A2: a tiny 哪吒 against a huge dragon; B4: a cultivator before a black hole, a galaxy and a ring gate, cut from extreme close-ups of his eye and hands straight to tiny-figure wides. Grace picked both (Dec 8, 9); on Dec 10 she allowed standalone showcase posts as well as stretches inside a story  
+Sources: xxfx1208, pkt1209
 
 ### 看见与眼神变化 See, then react (the look told through the eyes)
 `see_react_eyes` · edit · where: both  
@@ -1222,7 +1239,8 @@ Repairs: join_mismatch, hidden_jump
 Tested: R24, R25 (Dec 6): action cuts follow the movement, not the music beat (8 of 28 and 24 of 53 near a beat, about chance)  
 Tested: Grace, Nov 30: jiuweihu3 lab remake (v4) is better than the posted version; used here  
 Tested: 李白 portrait edit (R29): one combo continues across five places in 4.1 s (clouds, red ruin, sunset, snow peaks, bamboo); the body and the blade line carry over, the world changes on every cut. Grace (Dec 7): universal  
-Sources: leif, moonlit, gravestock, vlog_web, libai1207
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A2 哪吒 vs a dragon: about 37 shots, median 0.43 s, action cut in pieces under half a second; Grace picked it (Dec 8) for myth or fantasy fights, standalone showcase clips, a climax inside a story (fight-rhythm R30)  
+Sources: leif, moonlit, gravestock, vlog_web, libai1207, pkt1209
 
 ### 剪掉问题段 Trim to the clean part
 `trim_to_clean` · edit · where: edit  
@@ -1365,7 +1383,8 @@ Fight phases: 收势
 Tested: mv ref 6  
 Tested: 《年下舅舅》 and 我妈的闺蜜 (Dec 7): each character's name on screen at first appearance (李遇, 糖糖; 奖励哥, 惩罚哥) instead of a voiceover introduction; Grace keeps it  
 Tested: Dec 8: name cards with age or job (《冬屿来信》 陆时茵 28岁), role (《漂亮的恶意》 张知安 · 四川留学生) or role in two languages (《我的超级女星》 沈叙遥 超级巨星); Grace picked name cards for modern dramas  
-Sources: mvrefs, duanju1207
+Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A5 神雕侠侣 surreal (@大西, 2,395 likes, 554 saves): 25.5 s of images, then the title card as the hinge into a plain scene; Grace picked montage open before the title (Dec 8) for wuxia adaptations, fantasy or dream sequences, standalone concept trailers (`../story/structure.md`)  
+Sources: mvrefs, duanju1207, pkt1209
 
 ### 统一调色 One look per film
 `one_look_grade` · edit · where: edit  
@@ -1513,3 +1532,4 @@ Order: trim first, then hide, then bridge.
 - `baolie`: @豹裂漫元AIGC 《归来》 原创AI写实古偶短片 (Douyin, Mar 10), Dec 6 2026; narrative-refs
 - `caidiao2`: 《被裁掉的女孩2》 (@菲菲飞 ep 25, Aug 28; @桃不掉衡 fan edits), Douyin, Dec 6 2026; narrative-refs
 - `shiqu`: @拾趣漫剧 她纵身挡咒他一瞬白头 (Douyin, Nov 7), Dec 6 2026; narrative-refs
+- `pkt1209`: Other agent's review packet with Grace's ticks, 11 clips: 7 Douyin 武侠 AI clips (A1 to A7, Dec 8) and 4 TikTok 国风 mood clips (B1 to B4, Dec 9); clips not filed; craft/sources/20261209_review-packet-wuxia-and-guofeng-mood.md

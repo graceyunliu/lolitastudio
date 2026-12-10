@@ -1,0 +1,199 @@
+task: task_2ce65424ba24
+selected_direction: D1-grounded
+used:
+- path: kb/craft/dialogue-scenes.md
+  library: craft
+  why: 规则37把这个项目的『事务对话藏分手』点名为已验证手法，整部剧的对白法律就是：永远谈钥匙、箱子、疫苗，不谈感情；规则39已把本剧公寓的master wide与左右站位定为canon，续集每一集沿用，不重新谈机位。
+- path: kb/craft/editing.md
+  library: craft
+  why: 第1节的『温柔/悲伤』配方（慢切、留白、停顿、空镜、安静音乐）给出静默分手系列的剪辑语言；『物件链到高潮』与『无言物件停留』两个卡直接支撑把钥匙圈/箱子/猫做成贯穿八集的物件脊。
+- path: kb/craft/composition.md
+  library: craft
+  why: 『Framing that carries the plot』里的『用空位代表距离』『一个眼神就是爱情』，以及南宋截景式/留白式构图，给每集结尾的『回不去的角落』定了画面语法。
+- path: kb/shenmei/cards/20261127_chuanxing_songshanshui.md
+  library: shenmei
+  why: 南宋『截景式、偏置、简化留白、清逸空灵』专供孤独/遗憾的收尾镜头（钥匙圈、空展厅一角），北宋全景式则在本方向里刻意不用——全剧没有『恢弘』时刻，只有角落，这本身就是方向的态度。
+invented:
+- 把『这五年发生了什么』立为贯穿八集的悬念引擎（借悬疑事件型，但案件是感情，不是罪案）——idea.md只写了第1集，这是续作的结构发明。
+- 物件链作为系列签名：钥匙圈（1-2集）→配送单/干洗衣物（暗示）→猫的疫苗本→……→第8集收口的那件物——具体是哪几件、第8集收在什么物上，待定，需在故事审核阶段逐集定稿。
+- 四段【罗真旁白】的情绪方向建议（内容仍由Grace执笔，未代写台词）：旁白1='平静不是怨'；旁白4='钥匙圈把观众带进回忆'——这是idea.md自己写明的方向，这里只是确认延续，不是新发明。
+- 第2集的示例钩子（仅作示范，非定稿）：现在线罗真收到一件从旧公寓转寄来的包裹，过去线补全『最后两个箱子』之前的一场对话；集尾落在一件新物件上。
+remix_note: null
+setting: modern
+supplied:
+- path: kb/story/concepts/qiongqi.md
+  library: story
+  title: 穷奇 (Qiongqi) · lore card
+  tags:
+  - shanhaijing
+  - xianxia
+  matched:
+  - any
+  - are
+  - back
+  - both
+  - character
+  - chose
+  - cold
+  - covered
+  score: 457
+  confidence: strong
+  sha256: 2c60f3781d39d18751328dcb2a72e4ce4d2e29c847bd9bbd263ee674447b166a
+- path: kb/guzhuang/cards/20261207_dingdian_xuanhuan45.md
+  library: guzhuang
+  title: 45 个镜头，解锁AI东方玄幻场景 (45 places for an Eastern fantasy world)
+  tags: []
+  matched:
+  - above
+  - after
+  - any
+  - archway
+  - beat
+  - between
+  - beyond
+  - caption
+  score: 640
+  confidence: strong
+  sha256: ad65e177f1d3378f5a7c82e3405d486c14313a446b68e6a2869b815f0a09ab4d
+- path: kb/shenmei/cards/20261127_chuanxing_songshanshui.md
+  library: shenmei
+  title: 北宋与南宋的审美差异 (Northern vs Southern Song landscape)
+  tags: []
+  matched:
+  - all
+  - corner
+  - craft
+  - cut
+  - dark
+  - down
+  - empty
+  - format
+  score: 290
+  confidence: strong
+  sha256: 05d60f1f005003bd0ee90ab6b22cb23f330c7e7ae8b6d7c3e4a2d93922216e40
+- path: kb/craft/editing.md
+  library: craft
+  title: Editing (after the clips are generated)
+  tags: []
+  matched:
+  - above
+  - across
+  - add
+  - after
+  - again
+  - all
+  - already
+  - answer
+  score: 1830
+  confidence: strong
+  sha256: 8fbe048a480b0d73911231fbdcc4d980ca4b0a16e3f476d73ab0531788770f51
+- path: kb/craft/seedance-prompting.md
+  library: craft
+  title: Seedance prompting (Dreamina and Atlas)
+  tags: []
+  matched:
+  - above
+  - across
+  - add
+  - after
+  - all
+  - already
+  - answer
+  - are
+  score: 1740
+  confidence: strong
+  sha256: 09491482471bd8de1efee188ea2fc9988384ebff58e21b36692a8320750a5e85
+- path: kb/craft/composition.md
+  library: craft
+  title: Composition (构图)
+  tags: []
+  matched:
+  - above
+  - absolute
+  - across
+  - add
+  - after
+  - all
+  - already
+  - answer
+  score: 1700
+  confidence: strong
+  sha256: ea2599bc2f31e6f434a9d45b61b0c6f9c54c814979fa99501db13323e23e35cb
+- path: kb/craft/dialogue-scenes.md
+  library: craft
+  title: Dialogue scenes
+  tags: []
+  matched:
+  - above
+  - after
+  - all
+  - already
+  - any
+  - apartment
+  - are
+  - audience
+  score: 1690
+  confidence: strong
+  sha256: b000d7987d12099b4972f8be4fa6b774753ded74051f837dc14006f55b364ae6
+- path: kb/craft/fight-rhythm.md
+  library: craft
+  title: 'Fight rhythm (武打节奏): when and in what order'
+  tags: []
+  matched:
+  - above
+  - after
+  - all
+  - answer
+  - anything
+  - are
+  - back
+  - beat
+  score: 1630
+  confidence: strong
+  sha256: f642baba2bb4b58cb0b896ad40fbac2062b7892b55a9afc2dcbf39b138530cac
+- path: kb/craft/fight-prompts.md
+  library: craft
+  title: 'Fight prompts: how to write one, one example, our move dictionary'
+  tags: []
+  matched:
+  - above
+  - across
+  - add
+  - again
+  - all
+  - are
+  - back
+  - beat
+  score: 1450
+  confidence: strong
+  sha256: 05bafef323c212c116b3e6ea7c08ed4e84f92388390d8b9998ec0b2c3e6b750d
+knowledge_pack:
+  name: source_development
+  sources:
+  - source: pipeline/team/cards/showrunner.md
+    path: pipeline/team/cards/showrunner.md
+    sha256: 2e4c76374df6764382881190fda70fa1383af4f46e7d69a62f7efcfcbfe9b6e9
+  - source: kb/story/structure.md
+    path: kb/story/structure.md
+    sha256: 07888f80184035ff38500769294b7f218f21d2cd6dd46842d18dc2e2816854ad
+  - source: kb/story/emotions.md
+    path: kb/story/emotions.md
+    sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+  - source: kb/craft/to-try.md
+    path: kb/craft/to-try.md
+    sha256: 6fcb6bec8a22f252da33b36afa91606558087f87c671f4dec45843262ddffc4f
+  - source: kb/shenmei/taste-profile.md
+    path: kb/shenmei/taste-profile.md
+    sha256: 4cd3cc06051de190f7fb7174410d8a6b74811f6bcd90025d5eb213d3de94ab05
+  - source: project.yaml
+    path: pipeline/projects/luozhen-yangye-3/project.yaml
+    sha256: ea1f520df415c581b663493458decc802ead5095477beeb06ca71cbb316a12e6
+  - source: source/
+    path: pipeline/projects/luozhen-yangye-3/source/idea.md
+    sha256: 31910c55ab5a68d5e303834765e19791b573f332a30285b70917fc6d564570f9
+  missing: []
+  digest: ee85e855cb7614c4e589bb7047d7024ce0e07604cccc289277d3b76017cfad14
+  trigger_context:
+    model: null
+    phase: develop
+    group: null

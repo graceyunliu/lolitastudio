@@ -1,0 +1,10 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  S01:
+    status: stills_ready
+  S02:
+    status: stills_ready
+  S03:
+    status: stills_ready
+  S04:
+    status: stills_ready

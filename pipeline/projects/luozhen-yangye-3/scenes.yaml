@@ -1,0 +1,76 @@
+scenes:
+- scene: 第1场 · 画廊展厅（现在线，西雅图，日/内）
+  floor_plan:
+    房间数: 1
+    房间: 展厅
+    门: 近端为开放式入口门洞，无门扇，是唯一出入口。
+    look（每张该房间的静帧逐字重复）: 一条狭长的美术馆展厅：哑光白石膏墙面无可见接缝，浅色白橡木地板贯穿全长，天花板是一整条居中的连续凹入式天窗带，别无灯具痕迹。左墙三分之一处立一条无靠背浅木长凳；远端墙上孤挂一幅装裱作品，由一盏柔和聚光灯照亮；近端是无门的入口门洞。全场为漫射、无明显阴影的日光，略带冷白调。
+  props:
+  - 展品：一幅抽象水墨式大画布，灰蓝晕染，无人物无文字，细黑框，孤挂远墙正中（我决定，理由见 project_look）。
+  - 一条无靠背浅木长凳，左墙三分之一处，全场不移动。
+  costume_in_scene: 罗真：画廊造型（驼陶色大衣）。杨也：画廊造型（炭灰大衣+浅灰针织衫），仅在B03-B04的入口处出现，不走近。
+  palette: 迟到的月光（冷）＋罗真大衣的驼陶色暖点。
+  continuity: 本场唯一 master：展厅定机位全景（含远墙展品、左墙长凳、近端入口），其余静帧由此 master 派生，不得另起新机位的空间关系。
+  kb_citation: palettes.md『遗憾』组 迟到的月光；taste-profile.md『一个小暖点落在大片柔色场里』。
+  id: 第1场 · 画廊展厅（现在线，西雅图，日/内）
+- scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  floor_plan:
+    房间数: 3
+    房间列表与门:
+    - 玄关：深胡桃木色实木前门，黑色杠状把手，从室内看合页在左侧，向内开，连接玄关↔走廊。
+    - 客厅：与玄关之间是一个无门扇的宽拱洞，连接玄关↔客厅；拱洞位置使罗真靠墙站立时恰好能看到餐桌近角。客厅后墙有一扇素色内门，关闭，杨也在B07从这里走出来过一次。
+    - 走廊：建筑公共走廊，只在前门打开时入画，连接玄关↔走廊（即前门本身）。
+    look-玄关（逐字重复）: 一条窄玄关，身后是深胡桃木色实木前门，黑色杠状把手，从室内看合页在左侧、向内开。门右侧的墙是平整的暖灰色灰泥墙，由一盏暖白光的黄铜顶灯照亮；正对前门的一侧是一个无门扇的宽拱洞，拱洞外可以看到客厅餐桌的近角。
+    look-客厅（逐字重复）: 一个通过无门拱洞与玄关相连的开放客厅：一张圆角木质餐桌，近角朝向拱洞方向；再往里是一张低矮沙发，沙发后方一面窗，窗外是偏冷的蓝灰暮色光；后墙上有一扇关闭的素色内门，通向里屋。墙面与玄关同色暖灰灰泥，地板同款浅色木地板，天花板平整无装饰。
+    look-走廊（逐字重复）: 公寓前门外的建筑公共走廊：打磨过的灰色石材地面，正对前门的一面墙平整无特征，墙面是冷白色涂料，天花嵌入式灯具给出偏蓝白、扁平的光，没有窗。
+  props:
+  - 钥匙圈：一个小金属圈，两把钥匙，一块磨旧发暗的牛皮挂牌，固定在餐桌近角，全场不移动，罗真的手最终停在半空不碰。
+  - 两只牛皮纸箱：纸箱边角已磨软，封箱带有一次被拆开又粘回去的痕迹；上面一箱开口，露出几本财经书书脊（素色书脊，蓝灰调为主，不需要可读文字）；B07之前堆在前门左侧地上，杨也一次性抱起后不再落地，直到B21开门前才卸力换手。
+  - 前门：全场关闭，只在B21他出门时打开、又在他走后缓缓自动合上。
+  costume_in_scene: 罗真：公寓造型（深莓红上衣+高丸子头）。杨也：公寓造型（雾藕灰高领+牛仔裤），B13首次正面露出全脸。奶牛猫：固定标记见角色表，B07-B24全程在场。
+  palette: 玄关/客厅：没寄出的信（暖灰暗调，唯一暖源是顶灯）；走廊：雨停之前（冷、扁平）。
+  continuity: '两张 master：①玄关定机位广角（含前门、暖灰墙、拱洞、拱洞外的餐桌近角一并入镜——这是 dialogue-scenes 规则39已锁定的玄关
+    master，续集沿用，不重新谈机位），②客厅广角（含餐桌、沙发、窗、内门）。走廊只做非镜头参考图（我决定，见 project_look #8），用于校对B22的空间感而不浪费正式镜头成本。玄关与客厅必须读作同一套公寓：罗真在第2场贴墙的位置和第3场走向餐桌的路径，必须能在同一张客厅/玄关合并参考图上画出一条连续路线。'
+  kb_citation: palettes.md『遗憾』组 没寄出的信、雨停之前；templates.md Realism check（纸箱磨损、钥匙牌做旧、针织衫垂坠）；taste-profile.md『光做情绪的事』（顶灯是唯一暖源）。
+  id: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+provenance:
+  task: task_18959a614c07
+  knowledge_pack:
+    name: visual_development
+    sources:
+    - source: pipeline/team/cards/production_designer.md
+      path: pipeline/team/cards/production_designer.md
+      sha256: cc6ccb8c2be456bbc23eca5d25f05e1d4b3db8b1c4996bfa20db5176e0d19ac7
+    - source: pipeline/team/cards/creative_director.md
+      path: pipeline/team/cards/creative_director.md
+      sha256: 7620caf9611048c7f7e3baadf05b1692e0808d2a09a50c951c15aedca2508746
+    - source: kb/shenmei/palettes.md
+      path: kb/shenmei/palettes.md
+      sha256: 6240bac82a6aa402cd142eb2516fe9fd40e77a44d544d2d818f662dc73e36669
+    - source: kb/shenmei/taste-profile.md
+      path: kb/shenmei/taste-profile.md
+      sha256: 4cd3cc06051de190f7fb7174410d8a6b74811f6bcd90025d5eb213d3de94ab05
+    - source: project.yaml
+      path: pipeline/projects/luozhen-yangye-3/project.yaml
+      sha256: 713046694ac5527704bc3d89b84890c27e9ebdb0478dce840f4bd0d6b6ee67ba
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-3/source/idea.md
+      sha256: 31910c55ab5a68d5e303834765e19791b573f332a30285b70917fc6d564570f9
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-3/source/script-spec.yaml
+      sha256: d7b5d8821cae082a79eae9d9524fa7567f3c3f2452159f06396a9ddea86e99d1
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-3/source/source-brief.md
+      sha256: 33086a36ee44019391ac54a3db524a49c92d03a37b5b298d83296d9eca8afab8
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-3/source/source-provenance.yaml
+      sha256: 34fbea344d4e2b25cd58d69fa1459d30acc924ee3555319f2c2959634db75a20
+    - source: structure/
+      path: pipeline/projects/luozhen-yangye-3/structure/story.md
+      sha256: 6accdc99d6b6266cebb05775eecfe9056b2d7296edb9627a836ef4afba284ec8
+    missing: []
+    digest: 6327721ab19d6d8048e73452c0c5d9388513698684da05c8ccd25524b5c6f63b
+    trigger_context:
+      model: null
+      phase: plan
+      group: null

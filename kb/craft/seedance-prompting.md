@@ -100,6 +100,7 @@ Seen in the take and the edit; each fix is untested until the next take is revie
 - No two people swapping places inside one clip (L081). Lock left and right in the shots where a swap is likely (the camera turns past them, they pass each other, an inverted dive); in the others name a dynamic camera angle (身后斜侧) and leave the staging free. Dec 7 A/B: the shots written as "机位在两人身后，女侠在画面左侧…" came out safe and flat; the free shots on the ring walls came out more original (Grace).
 - Every move gets about the length it was seen working at (`fight-prompts.md` section 17, rule 8: a reference, not a minimum).
 - Every opening in the frame (gate, window, door, ring) says what moves inside it; no large flat, still area unless the stillness is planned (`composition.md` "No dead areas").
+- A spell or power shot writes the energy path: the starting pose, the continuous action, where the energy gathers, the path it travels, where it lands, and what the environment does in answer (an AI search summary, Dec 10, picked by Grace; untested; `composition.md`, "仙侠 scene types"). Not just "she casts a spell".
 - One-off tests in a chat count too: same card, same list (L082).
 
 ## Self-check, then fix, then show (L082)

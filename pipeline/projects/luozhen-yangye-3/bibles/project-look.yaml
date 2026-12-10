@@ -1,0 +1,67 @@
+project_look:
+  标题: 《罗真与杨也》第1集《再见》· 美术圣经
+  设定: 现代，西雅图；非古装项目，guzhuang/vocab.md、formulas.md、eras.md、architecture.md 不适用（本集无朝代、无服装等级制度），因此未开；modules
+    不含 fight，craft/action-principles.md 未开。
+  kb_files_opened: shenmei/palettes.md；shenmei/taste-profile.md；shenmei/templates.md（四视图模板
+    + Realism check）。这是本集唯一适用的两类 kb：现代项目的色彩与写实校验，不涉及古装继承/朝代规则。
+  全局调色:
+    来源: kb/shenmei/palettes.md『遗憾』组 — 该组原文定位即为'partings, memory, the ending of a sad
+      short'，与本剧锚定情绪『遗恨』（恨·义二，无人可恨的遗憾）直接对应，故选它而非古画/宋式等古装向色板。
+    现在线-画廊: '迟到的月光：冷月灰 #F2F3F1 · 雾蓝灰 #B7C3CF · 冷石灰 #C8C5C1 · 暮蓝灰 #7F8E9C。用于展厅：冷、净、克制。'
+    过去线-公寓室内（玄关/客厅）: '没寄出的信：旧纸白 #EEE7DE · 雾藕粉 #D9C8C3 · 暖灰棕 #A58F84 · 深灰棕 #7A6E68。用于玄关与客厅墙面/木地板；只有顶灯的暖光是唯一的暖源——这是
+      taste-profile.md『Light that acts：光来做情绪的事』与『后劲』组''一个小暖点落在大片柔色场里''的原则，光做工作，墙纸不做工作。'
+    过去线-走廊: '雨停之前：霜白 #F1F2EF · 冷蓝灰 #A9B5B7 · 石青灰 #8D9890 · 墨灰 #6F7877。走廊比室内更冷更平，门关上后它''活得比他久''（B22）。'
+    暖色的使用规则: 全片只允许两处暖色主动存在：画廊里罗真的大衣（冷厅里唯一的暖点），和玄关的顶灯（暖光源，不暖墙）。其余一切留在低饱和、灰调的'遗憾'家族里，这样暖色才稀有、才有重量——对应
+      taste-profile.md『后劲』一句小暖色进大片柔色场的方法。
+  写实校验: 所有角色 master 四视图在批准前必须过 shenmei/templates.md 的 Realism check：皮肤在耳缘/鼻翼处有侧光透光感，面部光泽不均匀（非一层平滑高光）；骨相按角色写（罗真：克制但不冷硬；杨也：消瘦、眼下发青，这是剧本/故事稿已写明的脆弱信号，不是我新加的）；布料按重量垂坠（呢大衣、针织高领、牛皮纸箱的真实折痕）；道具带使用痕迹（钥匙圈皮牌磨旧、纸箱封箱带被拆过一次又粘回去的痕迹）。
+  open_questions:
+  - 现在线/过去线的两套色板（迟到的月光 / 没寄出的信 / 雨停之前）是系列级的视觉承诺，后续每一集都会沿用——是否批准把它锁为全剧的 look，而不只是第1集？
+  - 奶牛猫的固定标记（白底、左眼/左耳整片黑斑如'眼罩'、黑色鞍斑、黑尾尖）现在就锁定为canon，但不做昂贵的四视图 master（只用文字描述延续，等第8集物件链用到它时再补正式
+    master）——这个省钱方案可以接受吗？
+  我自行决定的事项（PLANNING NOTES 的 open decisions，craft 范围内）:
+  - '#1 画廊的展品：一幅抽象水墨式大画布，灰蓝晕染、无人物无文字、细黑框，孤挂远墙——呼应『留白』的克制感，不抢罗真的焦点，不引入会被当作系列物件链的新符号。'
+  - '#8 客厅与走廊是否做非镜头参考图：是。客厅在B25-27是本集结尾最重要的空间，走廊虽然镜头短但决定B22的收尾质感，两者都先出参考图再出镜头图，保证空间一致。'
+  - '#4 公寓场是否均匀覆盖还是偏近她：不是我的管辖——按本岗位手册，我不审查摄影师的分镜，我只造空间；交给 Cinematographer。'
+  - '#7 运镜复杂度：同上，交给 Cinematographer。'
+  - '#5 箱子是否全程抱着：Showrunner 已在 story.md B21 定稿为''全程抱着，开门前才卸力换手''，美术按此执行（箱子不落地、门边不需要额外落脚点）。'
+provenance:
+  task: task_18959a614c07
+  knowledge_pack:
+    name: visual_development
+    sources:
+    - source: pipeline/team/cards/production_designer.md
+      path: pipeline/team/cards/production_designer.md
+      sha256: cc6ccb8c2be456bbc23eca5d25f05e1d4b3db8b1c4996bfa20db5176e0d19ac7
+    - source: pipeline/team/cards/creative_director.md
+      path: pipeline/team/cards/creative_director.md
+      sha256: 7620caf9611048c7f7e3baadf05b1692e0808d2a09a50c951c15aedca2508746
+    - source: kb/shenmei/palettes.md
+      path: kb/shenmei/palettes.md
+      sha256: 6240bac82a6aa402cd142eb2516fe9fd40e77a44d544d2d818f662dc73e36669
+    - source: kb/shenmei/taste-profile.md
+      path: kb/shenmei/taste-profile.md
+      sha256: 4cd3cc06051de190f7fb7174410d8a6b74811f6bcd90025d5eb213d3de94ab05
+    - source: project.yaml
+      path: pipeline/projects/luozhen-yangye-3/project.yaml
+      sha256: 713046694ac5527704bc3d89b84890c27e9ebdb0478dce840f4bd0d6b6ee67ba
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-3/source/idea.md
+      sha256: 31910c55ab5a68d5e303834765e19791b573f332a30285b70917fc6d564570f9
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-3/source/script-spec.yaml
+      sha256: d7b5d8821cae082a79eae9d9524fa7567f3c3f2452159f06396a9ddea86e99d1
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-3/source/source-brief.md
+      sha256: 33086a36ee44019391ac54a3db524a49c92d03a37b5b298d83296d9eca8afab8
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-3/source/source-provenance.yaml
+      sha256: 34fbea344d4e2b25cd58d69fa1459d30acc924ee3555319f2c2959634db75a20
+    - source: structure/
+      path: pipeline/projects/luozhen-yangye-3/structure/story.md
+      sha256: 6accdc99d6b6266cebb05775eecfe9056b2d7296edb9627a836ef4afba284ec8
+    missing: []
+    digest: 6327721ab19d6d8048e73452c0c5d9388513698684da05c8ccd25524b5c6f63b
+    trigger_context:
+      model: null
+      phase: plan
+      group: null

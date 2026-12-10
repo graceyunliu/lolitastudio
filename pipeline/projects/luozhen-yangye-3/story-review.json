@@ -1,0 +1,96 @@
+{
+  "revision": "43c5f2694e5e553f2ea8e6b1cd4b7cfcdf5c79364c7598f345caceb31dd50620",
+  "results": [
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "A stranger can track the shape without outside context: captions '五年后'/'五年前' mark the two time frames, the reversal (he sees her, she doesn't) reads clearly as a reunion, and the breakup mechanics (boxes, keys, dry-cleaning line) make the relationship's status legible through action alone. The key-ring insert planted at B11 closes the loop at B26-27. The unwritten VO lines are supplementary emotional colour per their stated directions (premise, the relationship's rule, answering his '没事', the Ep2 bridge), not load-bearing plot information the visuals don't already carry.",
+      "fix": "",
+      "id": "follow"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "The literal first 3 seconds (B01) are a slow, static wide with 罗真 small and distant — on a pure face/threat reading this is soft. But the burned-in caption 五年后 supplies the question hook ('five years after what?'), and B02 pushes into her face within the next 3 seconds, so the close face arrives almost immediately after the caption's question. The caption-plus-quick-push combination does the hook's job inside the opening beat, even though frame 1 alone is a slow wide rather than an instant face or threat.",
+      "fix": "",
+      "id": "hook"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "Every object and person that pays off is introduced before it's needed: the key ring is planted at B11 and is the object her hand almost touches at B26-27; the cat enters at B07 before its silent-witness beats at B21/B24; the boxes appear at B06 before the sustained-weight device that runs B07-B21. The outline also pre-empts the one real continuity risk itself — proving the key ring on the table is the same object across the entry/living-room cut by walking her through the archway in one unbroken move at B25 rather than cutting around it.",
+      "fix": "",
+      "id": "setup"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "Each turn's trigger is visible in action, not only in a caption: the reversal is caused by 杨也 physically stopping mid-step in frame when he spots her (B03); the near-confession turn builds visibly from the stacked silences and the key-ring insert rather than an off-screen event (B10-B13); the final goodbye follows directly on screen from his retreat into '没事' and the held pause after it (B17-19). No turn depends on text alone to explain why it happens.",
+      "fix": "",
+      "id": "cause"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "There is one clear reversal (he sees her, she doesn't turn, B03-04), and the episode lands on a purposeful, unresolved final image — her hand stopping short of the key ring, cut to black on '第1集完'. For a serialized opener this is the ending landing correctly: it closes this episode's live question (will she reach for it) while opening the next (the same key ring carries into Ep2's moving day), matching the stated per-episode hook requirement.",
+      "fix": "",
+      "id": "turn"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "Every beat is assigned a specific job and none repeats information another beat already delivered without adding something new — even the 1-second black transition (B05) and the corridor cutaway (B22) are doing distinct structural work (a scene break; ending the scene's public half on the world rather than a face). No beat reads as decorative filler.",
+      "fix": "",
+      "id": "earn"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "罗真 and 杨也's faces are on screen at the scene's live emotional exchanges: her flat '好' (B10), his bared face before 'Luo Zhen...' (B13-14), her '嗯?' (B15), and both faces cut together on the two '再见's (B19). The two moments that withhold a close face — her hand over the key ring (B26) and the key ring alone at black (B27) — are a deliberate, repeated device (echoing B22's corridor) to end private beats on an object instead of a face, not a coverage gap; the audience has already banked her face at the matching emotional pitch earlier in the same scene.",
+      "fix": "",
+      "id": "faces"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "All three named characters get a clear end state inside the episode: 杨也 exits without looking back right after 'goodbye' (B21-22); 罗真 ends alone at the table with her hand stopped short of the key ring (B26-27); 奶牛猫 stays seated at the closed door rather than following him out (B21, held through B24) — its own small resolution, choosing to stay and mirroring her.",
+      "fix": "",
+      "id": "arcs"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "Both time periods stay inside one consistent contemporary register — modern dress (high-neck sweater, jeans, a warm coat), modern objects (finance-book spines, dry-cleaning, a worn leather key tag), and plain contemporary Mandarin lines throughout. Nothing in the gallery or apartment settings breaks period or world consistency.",
+      "fix": "",
+      "id": "register"
+    },
+    {
+      "status": "n/a",
+      "stage": "",
+      "reason": "No English subtitle or voiceover text exists yet to judge. All four VO lines are explicitly placeholders ('Grace to write') with only a direction note, and the Chinese dialogue lines carry no accompanying English translation in this outline, so there is nothing to assess for natural phrasing or shot-fit at this stage.",
+      "fix": "",
+      "id": "english"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "The anchor feeling is named explicitly and held consistently across the beat map: 遗恨 (regret aimed at time/fate, with nobody to blame — 欧阳修's 此恨不关风与月), reinforced by 痴 at the two restraint-holding moments (B15, B26) and a crowded-loneliness beat at B24. The outline never substitutes a vaguer 'sad' for this, and keeps the word out of the dialogue itself, carried instead by the key-ring inserts as it states it intends to.",
+      "fix": "",
+      "id": "human_feeling"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "There is no external antagonist, and that is the intended shape of a 遗恨 scene (regret with nobody to blame, by the story's own anchor). The opposition in the breakup scene is each character's restraint against the urge to say the real thing: 杨也 risks composure's safety if he finishes 'Luo Zhen...' (B13-14), 罗真 risks the clean ending she's holding onto if her hand lands on the key ring (B26); the stake in both cases is the last honest word, which neither spends. The gallery bookend has no confrontation at all, but it functions as a one-shot tease, not a dramatic unit that needs its own opposition.",
+      "fix": "",
+      "id": "opposition_stakes"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "The opening doesn't just set mood — it opens on an asymmetric-awareness tension (he sees her, she doesn't, and we don't yet know why that matters), which is itself a live question. From there, every beat adds new information rather than restating the last: the time-cut reveals they were a couple, the boxes/cat/orders reveal the breakup's practical shape, the near-confession reveals what's suppressed, the goodbye reveals the chosen ending, and the key-ring beats reveal what's left behind — each a new fact building to the Ep2 hook.",
+      "fix": "",
+      "id": "opening_and_progression"
+    }
+  ]
+}

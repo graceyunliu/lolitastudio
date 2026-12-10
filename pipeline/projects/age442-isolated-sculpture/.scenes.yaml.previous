@@ -1,0 +1,130 @@
+scenes:
+- id: 1
+  location: Rainy Seattle art gallery
+  floor_plan:
+    rooms:
+    - id: gallery
+      name: Seattle gallery
+      look: White gallery with polished pale floor, tall windows on the left, a longitudinal
+        skylight, wall opening on the right, and a single sculpture on a low plinth.
+      master:
+        file: masters/room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png
+        approved: true
+    doors: []
+  cast:
+    罗真: 罗真
+  marks:
+    look:
+    - 2
+    - 0
+    sight:
+    - 3
+    - 0
+  cameras:
+    entrance:
+      at:
+      - 0
+      - 0
+      facing: 0
+      lens: 50
+      height: 1.5
+      aspect: '16:9'
+    sculpture_medium:
+      at:
+      - 1
+      - 0
+      facing: 0
+      lens: 50
+      height: 1.5
+      aspect: '16:9'
+    gallery_diagonal:
+      at:
+      - 1
+      - -2
+      facing: 45
+      lens: 35
+      height: 1.5
+      aspect: '16:9'
+  recurring_props:
+  - id: prop_gallery_sculpture
+    description: A vertical stone monolith carved from pale warm-grey stone, its outer
+      sides gently rounded, with one curved scooped cutout through the upper body,
+      standing on a low plinth.
+    aliases:
+    - the sculpture
+    - stone sculpture
+    - stone monolith
+    - the monolith
+    room: gallery
+    master:
+      file: masters/prop-76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60.png
+      approved: false
+      isolated: false
+      generated: true
+      sha256: 76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60
+    size: About 1.2 m tall including the plinth
+    fixed: true
+- id: 2
+  location: Apartment entry
+  floor_plan:
+    rooms:
+    - id: entry
+      name: Apartment entry
+      look: Warm lamp and a small oak console table next to the door
+      master:
+        file: masters/entry-room.png
+        approved: true
+    doors: []
+  cast:
+    罗真: 罗真
+  marks:
+    look:
+    - 2
+    - 0
+    sight:
+    - 3
+    - 0
+  cameras:
+    entrance:
+      at:
+      - 0
+      - 0
+      facing: 0
+      lens: 50
+      height: 1.5
+      aspect: '16:9'
+    entry_table:
+      at:
+      - 0
+      - -1
+      facing: 15
+      lens: 40
+      height: 1.5
+      aspect: '16:9'
+    key_insert:
+      at:
+      - 1.3
+      - 0.1
+      facing: 0
+      lens: 85
+      height: 1.5
+      aspect: '16:9'
+  recurring_props:
+  - id: prop_entry_keyring
+    description: A small plain metal ring holding two keys.
+    aliases:
+    - the key ring
+    - the keys
+    - ring of keys
+    room: entry
+    initial_state: Resting at the front corner of the oak console table.
+    state_changes:
+    - shot: S06
+      new_state: Held in 罗真's hand, lifted above the front corner of the oak console
+        table.
+    - shot: S07
+      new_state: Resting at the front corner of the oak console table.
+    master:
+      file: masters/prop-66c8138ea2e4df0581ea4ba17fa67368a6d2ac6524e29c9086abffe222e278de.png
+      approved: true
+      sha256: 66c8138ea2e4df0581ea4ba17fa67368a6d2ac6524e29c9086abffe222e278de

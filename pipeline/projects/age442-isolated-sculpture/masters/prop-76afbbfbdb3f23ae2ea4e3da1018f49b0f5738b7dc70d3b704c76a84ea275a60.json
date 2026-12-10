@@ -1,0 +1,32 @@
+{
+ "prompt": "Create a single isolated reference photograph of this object: A vertical stone monolith carved from pale warm-grey stone, its outer sides gently rounded, with one curved scooped cutout through the upper body, standing on a low plinth.. Physical size: About 1.2 m tall including the plinth. Show its complete shape, material and colour. Seamless plain light-grey studio background, with no room, furniture, scenery, people, text or other objects. If a source image is attached, use it for object identity only, removing its entire environment.",
+ "references": [
+  {
+   "path": "/Users/graceliu/lolitagc/pipeline/projects/age442-isolated-sculpture/masters/prop-fc15a5d0b1e5db8810f6ae06f80ef8fd9365c64bc5913c265fbc0d1ff516cfbc.png",
+   "role": "object identity source"
+  }
+ ],
+ "model": "gpt-image-2.5-flare",
+ "still_model": "openai_flare",
+ "provider": "openai",
+ "size": "2048x1152",
+ "quality": "high",
+ "prediction": "openai-1796881500-1",
+ "est_cost": 0.1658,
+ "cost_usd": 0.055099,
+ "cost_src": "usage",
+ "usage": {
+  "input_tokens": 1637,
+  "input_tokens_details": {
+   "image_tokens": 1508,
+   "text_tokens": 129
+  },
+  "output_tokens": 1413,
+  "output_tokens_details": {
+   "image_tokens": 1413,
+   "text_tokens": 0
+  },
+  "total_tokens": 3050
+ },
+ "usage_images_in_call": 1
+}

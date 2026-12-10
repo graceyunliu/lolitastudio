@@ -1,0 +1,42 @@
+{
+  "S01_start_c1.json": {
+    "sha256": "76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60",
+    "size": "About 1.2 m tall including the plinth",
+    "room_master": "room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png"
+  },
+  "S01_start_gpt1.json": {
+    "sha256": "76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60",
+    "size": "About 1.2 m tall including the plinth",
+    "room_master": "room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png"
+  },
+  "S02_start_c1.json": {
+    "sha256": "76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60",
+    "size": "About 1.2 m tall including the plinth",
+    "room_master": "room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png"
+  },
+  "S02_start_gpt1.json": {
+    "sha256": "76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60",
+    "size": "About 1.2 m tall including the plinth",
+    "room_master": "room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png"
+  },
+  "S03_start_c1.json": {
+    "sha256": "76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60",
+    "size": "About 1.2 m tall including the plinth",
+    "room_master": "room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png"
+  },
+  "S03_start_gpt1.json": {
+    "sha256": "76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60",
+    "size": "About 1.2 m tall including the plinth",
+    "room_master": "room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png"
+  },
+  "S04_start_c1.json": {
+    "sha256": "76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60",
+    "size": "About 1.2 m tall including the plinth",
+    "room_master": "room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png"
+  },
+  "S04_start_gpt1.json": {
+    "sha256": "76afbbfbdb3f23ae2ea4e3da1018f49b0f5738b7dc70d3b704c76a84ea275a60",
+    "size": "About 1.2 m tall including the plinth",
+    "room_master": "room-cb2edb95d7b1302fc7d0df465b2b8fc6bdddaf09ee94b31fb3bf1b9f6219400d.png"
+  }
+}
