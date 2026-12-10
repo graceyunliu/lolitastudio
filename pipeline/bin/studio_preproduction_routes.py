@@ -42,7 +42,7 @@ def apply_preproduction(context):
     task = capability_tasks.load_task(context["project"], task_id)
     if task.get("capability") not in capability_runner.PREPRODUCTION:
         return None
-    result = capability_runner.approve(context["project"], task_id)
+    result = capability_runner.approve(context["project"], task_id, confirm_props=context["body"].get("confirm_props") is True)
     return 200, {"ok": True, "task": task_id, "msg": result.get("detail")}
 
 

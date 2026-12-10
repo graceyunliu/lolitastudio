@@ -75,6 +75,24 @@ def main():
         assert knowledge_feedback.project_health(root, tasks.PIPE)["survived"] == ["design_structure", "build_bibles", "plan_shots"]
         assert yaml.safe_load(open(os.path.join(root, "groups.yaml"), encoding="utf-8"))["groups"][0]["shots"] == ["S01"]
 
+        prop_plan = tasks._load(os.path.join(root, "shots.yaml"))
+        prop_plan["shots"][0]["refs"] = ["key_ring"]
+        prop_plan["groups"] = [{"id": "G01", "shots": ["S01"], "anchor": "S01"}]
+        prop_plan["recurring_props"] = [{"scene": "SC01", "props": [
+            {"id": "key_ring", "description": "Plain brass ring", "mark": "table"},
+        ]}]
+        staged = stage(root, "plan_shots", prop_plan)
+        try:
+            runner.approve(root, staged)
+        except tasks.CapabilityTaskError as exc:
+            assert "Confirm the proposed recurring props" in str(exc)
+        else:
+            raise AssertionError("Studio registered a prop without confirmation")
+        assert "recurring_props" not in open(os.path.join(root, "scenes.yaml"), encoding="utf-8").read()
+        runner.approve(root, staged, confirm_props=True)
+        assert "key_ring" in open(os.path.join(root, "scenes.yaml"), encoding="utf-8").read()
+        assert tasks._load(os.path.join(root, "shots.yaml"))["shots"][0]["prop_links"] == ["key_ring"]
+
         revise = stage(root, "develop_source", {"title": "Flood", "premise": "Cross before dawn", "source_brief": "Draft.", "creative_constraints": [], "open_questions": ["Red or blue coat?"]})
         original_run = runner.run_preproduction
         try:

@@ -178,6 +178,25 @@ def room_references(ctx, items):
     return masters
 
 
+def prop_evidence(ctx, items):
+    """Expected (image, prop) comparisons from the same references generation uses."""
+    import images
+    import prop_refs
+
+    by_id = {s["id"]: s for s in ctx["shots"]}
+    expected = {}
+    for item in items:
+        shot = by_id[item["shot"]]
+        ids = prop_refs.links_for(prop_refs.scene_for(ctx["d"], shot), shot)
+        if not ids:
+            continue
+        refs = images.still_references(ctx["d"], ctx["p"], ctx["media"], shot, ctx["shots"], "start", props_only=True)
+        for prop, (reference, _) in zip(ids, refs):
+            for file in item["stills"]:
+                expected[os.path.basename(file), prop] = reference
+    return expected
+
+
 def brief(ctx, items, day, out_path, crop_list, masters=None):
     """The run's brief: which shots and stills, the files to read, and the output name. The method comes first."""
     d, p, shots, media = ctx["d"], ctx["p"], ctx["shots"], ctx["media"]
@@ -327,7 +346,7 @@ def image_manifest(items):
     return man
 
 
-def write_manifest(out_path, items, *, snapshot=None, report=""):
+def write_manifest(out_path, items, *, snapshot=None, report="", expected_props=None):
     """Pair the review with the original image digest and its explicitly named verdict."""
     import json
     from studio_files import write_text
@@ -343,6 +362,9 @@ def write_manifest(out_path, items, *, snapshot=None, report=""):
         if len(names) == 1:
             entry = man[names[0]]
             entry["verdict"] = max(verdict, entry.get("verdict", "KEEP"), key=RANK.__getitem__)
+    if expected_props:
+        import prop_checks
+        prop_checks.still_findings(report, expected_props, man)
     mp = out_path[:-3] + ".stills.json" if out_path.endswith(".md") else out_path + ".stills.json"
     write_text(mp, json.dumps(man, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     return mp
@@ -398,8 +420,9 @@ def run(pid, log=None, holder=None, items=None):
     d, p = ctx["d"], ctx["p"]
     try:
         masters = room_references(ctx, items)
+        expected_props = prop_evidence(ctx, items)
     except (OSError, ValueError) as error:
-        return False, f"Room check could not run: {error}", None
+        return False, f"Reference check could not run: {error}", None
     day = datetime.date.today().isoformat()
     out_path = target(d, day)
     say(f"Cutting zoomed crops of the masters for {len(items)} shot(s)")
@@ -408,9 +431,17 @@ def run(pid, log=None, holder=None, items=None):
     say(f"Claude is checking {', '.join(i['shot'] for i in items)}")
     snapshot = image_manifest(items)
     text += "\n\nReturn a separate verdict row for every input still. Use its exact filename in the Still column."
+    if expected_props:
+        text += ("\n\n## Recurring props to inspect\n"
+                 "Open the approved reference and the exact still for each entry below. Is this the same object? "
+                 "Return one line per pair, outside code fences: | PROP | exact still filename | prop id | SAME, DIFFERENT or NOT VISIBLE | detail |. "
+                 "Use exactly one status. If different, say what differs in shape, material, colour or size relative to the room. "
+                 "A required prop that differs or is not visible must have a FIX or REDO verdict for that still.\n")
+        text += "\n".join(f"- {file} · {prop} · `{rel(d, reference)}`"
+                          for (file, prop), reference in expected_props.items())
     t0 = time.time()
     n = sum(len(i["stills"]) for i in items)
-    r = room.Proc(claude_args(max(60, 12 * n + 20), verify_reads=bool(masters)), text, d, max(900, 240 * n), holder).run()
+    r = room.Proc(claude_args(max(60, 12 * n + 20), verify_reads=bool(masters or expected_props)), text, d, max(900, 240 * n), holder).run()
     obj = room.parse_json_out(r.get("out"))
     res = str((obj or {}).get("result") or "")
     if r.get("cancelled"):
@@ -422,20 +453,28 @@ def run(pid, log=None, holder=None, items=None):
         if room.limit_hit(err):
             return False, "Your Claude plan's usage limit was reached; no check file was written. Try again when it resets.", None
         return False, "Claude did not finish; no check file was written. " + err, None
-    if masters:
-        required = list(masters.values()) + [path for item in items if item["shot"] in masters for path in item["stills"]]
+    if masters or expected_props:
+        prop_images = {name for name, _ in expected_props}
+        required = list(dict.fromkeys([
+            *masters.values(), *expected_props.values(),
+            *(path for item in items for path in item["stills"]
+              if item["shot"] in masters or os.path.basename(path) in prop_images),
+        ]))
         evidence = {"tool_evidence": room.tool_evidence(r["out"])}
         if room.missing_successful_reads(evidence, required, d):
-            return False, "The reviewer did not open every required room master and still. No verdict was saved.", None
+            return False, "The reviewer did not open every required reference and still. No verdict was saved.", None
     md, verdicts = tidy(res, items)
     if md is None:
         return False, f"No check file was written: {verdicts}.", None
     if os.path.exists(out_path):          # another check landed while Claude worked: take the next free name
         out_path = target(d, day)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    try:
+        write_manifest(out_path, items, snapshot=snapshot, report=md, expected_props=expected_props)
+    except ValueError as error:
+        return False, f"Prop check did not pass validation: {error}", None
     with open(out_path, "w", encoding="utf-8") as fh:
         fh.write(md)
-    write_manifest(out_path, items, snapshot=snapshot, report=md)
     missing = [os.path.basename(path) for item in items for path in item["stills"]
                if snapshot.get(os.path.basename(path), {}).get("verdict") not in RANK]
     if missing:

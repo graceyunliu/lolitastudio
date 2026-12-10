@@ -208,6 +208,13 @@ scene, transition_out, motion_prompt, locks, risk_tags, notes.
   still, clip or blocking. Put the card's words in caption.
 - caption: on-screen text the viewer reads over a shot (a time card such as 五年后, an episode end line); not dialogue.
 
+Recurring props: read the approved script and propose recurring_props as [{scene, props: [{id, description, aliases,
+room, mark, initial_state, state_changes: [{shot, new_state}]}]}]. Include objects visible in two or more planned
+shots or named in dialogue. Give each one a single description and a room when known, plus a mark if useful.
+On every shot in that room put the prop id in refs if visible, or offscreen_props if outside the frame. For a prop
+that changes state, set initial_state, record each change using the shot id, and put prop_states: {prop_id: state}
+on every shot showing it. Preserve approved prop ids. Never propose approval or a master file. Return [] when none.
+
 blocking_maps: one per set, the top-down plan the blocking refers to. Each map:
   {id: the same value the shots use as scene, cast: {character id: name}, line: [mark, mark] (the 180-degree line
   between the two people talking), marks: {name: [x, y] metres}, cameras: {name: {at: [x, y], facing: degrees
@@ -283,7 +290,11 @@ PREPRODUCTION = {
                 "shots": {"type": "array", "items": {"type": "object"}},
                 "groups": {"type": "array", "items": {"type": "object"}},
                 "blocking_maps": {"type": "array", "items": {"type": "object"}},
-            }, "required": ["shots", "groups", "blocking_maps"],
+                "recurring_props": {"type": "array", "items": {"type": "object", "properties": {
+                    "scene": {"type": ["integer", "string"]},
+                    "props": {"type": "array", "items": {"type": "object"}},
+                }, "required": ["scene", "props"]}},
+            }, "required": ["shots", "groups", "blocking_maps", "recurring_props"],
         },
         "instruction": PLAN_INSTRUCTION,
     },
@@ -362,6 +373,12 @@ def plan_problems(directory, artifact):
         scenes_doc = _load(os.path.join(directory, "scenes.yaml")) if os.path.isfile(os.path.join(directory, "scenes.yaml")) else {}
         merged = _merge_floor_plans(_merge_blocking_maps(scenes_doc, artifact.get("blocking_maps")), artifact.get("floor_plans"))
         import geography
+        import prop_checks
+        try:
+            merged = prop_checks.merge_proposals(merged, artifact.get("recurring_props") or [])
+            out.extend(prop_checks.plan_problems(merged, shots))
+        except ValueError as exc:
+            out.append(str(exc))
         if geography.required(p):
             all_by_id = {r["id"]: r for r in merged["scenes"] if r.get("id") is not None}
             for sid, msg in geography.lint(all_by_id, [s for s in shots if s.get("status") != "cut"]):
@@ -620,15 +637,19 @@ Script (for where people move):
 
 def _supervisor_review(project, task, directory, pipe, artifact):
     """The Script supervisor reads the finished shot list against the floor plans. -> {verdict, findings} or None."""
-    rows = [{k: s.get(k) for k in ("id", "scene", "room", "framing", "camera_move", "connection", "subject_action", "motion_prompt", "transition_out", "make") if s.get(k) is not None}
+    rows = [{k: s.get(k) for k in ("id", "scene", "room", "framing", "camera_move", "connection", "subject_action", "motion_prompt", "transition_out", "make", "refs", "offscreen_props", "prop_states") if s.get(k) is not None}
             for s in artifact.get("shots") or []]
     prompt = f"""{REVIEW_INSTRUCTION}
 
 Floor plans:
 {yaml.safe_dump(artifact.get('floor_plans') or [], allow_unicode=True, sort_keys=False)}
 
+Recurring prop proposals:
+{yaml.safe_dump(artifact.get('recurring_props') or [], allow_unicode=True, sort_keys=False)}
+
 Shot list in order:
 {yaml.safe_dump(rows, allow_unicode=True, sort_keys=False)}
+Flag any action that contradicts the declared prop state, including when the contradiction uses different words.
 """
     result = _sub_call(project, task, "script_supervisor", "review", prompt, REVIEW_SCHEMA, directory, pipe)
     if result.get("status") != "ok":
@@ -1151,14 +1172,14 @@ def approve_group_direction(project, task_id, pipe=tasks.PIPE):
     return tasks.transition(project, task_id, "completed", detail=f"Creative direction applied to group {group_id}; prompt authoring is now ready.", pipe=pipe)
 
 
-def approve(project, task_id, pipe=tasks.PIPE):
+def approve(project, task_id, pipe=tasks.PIPE, *, confirm_props=False):
     task = tasks.load_task(project, task_id, pipe)
     if task.get("capability") == "direct_group_prompt":
         return approve_group_direction(project, task_id, pipe)
     if task.get("capability") == "write_group_prompt":
         return approve_group_prompt(project, task_id, pipe)
     if task.get("capability") in PREPRODUCTION:
-        return approve_preproduction(project, task_id, pipe)
+        return approve_preproduction(project, task_id, pipe, confirm_props=confirm_props)
     if task.get("capability") == "review_video":
         return approve_video_review(project, task_id, pipe)
     if task.get("capability") == "study_craft_reference":
@@ -1280,7 +1301,7 @@ def _write_yaml(directory, relative, data):
         atomic_write(path, yaml.safe_dump(data, allow_unicode=True, sort_keys=False), recover=True)
 
 
-def approve_preproduction(project, task_id, pipe=tasks.PIPE):
+def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=False):
     directory = tasks.project_dir(project, pipe)
     task = tasks.load_task(project, task_id, pipe)
     capability = task.get("capability")
@@ -1333,6 +1354,30 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE):
         incomplete = [row["id"] for row in shots if any(not row.get(key) for key in required)]
         if incomplete:
             raise tasks.CapabilityTaskError("shots missing required production fields: " + ", ".join(incomplete))
+        import prop_checks
+        import prop_refs
+        proposals = artifact.get("recurring_props") or []
+        if any(isinstance(row, dict) and row.get("props") for row in proposals) and confirm_props is not True:
+            raise tasks.CapabilityTaskError("Confirm the proposed recurring props in the plan review.")
+        scenes_path = os.path.join(directory, "scenes.yaml")
+        current = _load(scenes_path) if os.path.isfile(scenes_path) else {}
+        current = _merge_floor_plans(_merge_blocking_maps(current, artifact.get("blocking_maps") or []),
+                                     artifact.get("floor_plans") or [])
+        try:
+            current = prop_checks.merge_proposals(current, proposals)
+        except ValueError as exc:
+            raise tasks.CapabilityTaskError(str(exc)) from exc
+        prop_problems = prop_checks.plan_problems(current, shots)
+        if prop_problems:
+            raise tasks.CapabilityTaskError("Fix the recurring prop or description checks before approval: " +
+                                            "; ".join(prop_problems[:4]))
+        by_scene = {str(row.get("id", row.get("scene"))): row for row in current.get("scenes") or []}
+        for shot in shots:
+            links = prop_refs.links_for(by_scene.get(str(shot.get("scene"))), shot)
+            if links:
+                shot["prop_links"] = links
+            else:
+                shot.pop("prop_links", None)
         for relative in ("shots.yaml", "groups.yaml", "scenes.yaml"):
             _archive(directory, relative, task_id, pipe)
         import geography
@@ -1343,11 +1388,8 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE):
                 [s for s in shots if s.get("status") != "cut"])]
             if geo:
                 raise tasks.CapabilityTaskError("the plan still has floor plan or connection problems; ask for a new draft: " + "; ".join(geo[:3]))
-        if artifact.get("blocking_maps") or artifact.get("floor_plans"):
-            scenes_path = os.path.join(directory, "scenes.yaml")
-            current = _load(scenes_path) if os.path.isfile(scenes_path) else {}
-            current = _merge_blocking_maps(current, artifact.get("blocking_maps") or [])
-            _write_yaml(directory, "scenes.yaml", _merge_floor_plans(current, artifact.get("floor_plans") or []))
+        if artifact.get("blocking_maps") or artifact.get("floor_plans") or proposals:
+            _write_yaml(directory, "scenes.yaml", current)
         _write_yaml(directory, "shots.yaml", {"shots": shots, "provenance": provenance})
         _write_yaml(directory, "groups.yaml", {"groups": groups, "provenance": provenance})
     if capability != "develop_source":

@@ -175,7 +175,64 @@ def check_recurring_prop_paths():
             assert stillsjob.build_still(ctx, "S01_start")[0] is None
 
 
+def check_recurring_prop_plan_and_verdicts():
+    import prop_checks
+    import stillscheck
+    from copy import deepcopy
+
+    scene = {"id": 1, "floor_plan": {"rooms": [{"id": "entry", "look": "White wall"}]}}
+    rows = [{"scene": 1, "props": [
+        {"id": "boxes", "room": "entry", "description": "Brown boxes", "initial_state": "on the floor",
+         "state_changes": [{"shot": "S02", "new_state": "carried by Yang"}],
+         "master": {"file": "invented.png", "approved": True}},
+    ]}]
+    scenes = prop_checks.merge_proposals({"scenes": [scene]}, rows)
+    assert "master" not in scene["recurring_props"][0], scene
+    scene["recurring_props"][0]["master"] = {"file": "locked.png", "approved": True}
+    prop_checks.merge_proposals(scenes, rows)
+    assert scene["recurring_props"][0]["master"]["file"] == "locked.png"
+    start = dict(id="S01", scene=1, room="entry", time=[0, 2], refs=["boxes"], prop_states={"boxes": "on the floor"})
+    move = dict(id="S02", scene=1, room="entry", time=[2, 4], refs=["boxes"], prop_states={"boxes": "carried by Yang"})
+    after = dict(id="S03", scene=1, room="entry", time=[4, 6], offscreen_props=["boxes"])
+    assert not prop_checks.plan_problems(scenes, [start, move, after])
+    assert "link recurring prop boxes or list it in offscreen_props" in " ".join(
+        prop_checks.plan_problems(scenes, [start, move, dict(after, offscreen_props=[])]))
+    bad = dict(after, refs=["boxes"], offscreen_props=[], prop_states={"boxes": "on the floor"})
+    assert "carried by Yang" in " ".join(prop_checks.plan_problems(scenes, [start, move, bad]))
+    bad.update(prop_states={"boxes": "carried by Yang"}, subject_action="The boxes are on the floor.")
+    assert "contradicts" in " ".join(prop_checks.plan_problems(scenes, [start, move, bad]))
+    alternate = deepcopy(scenes)
+    alternate["scenes"][0]["recurring_props"][0]["description"] = "a painting or a sculpture"
+    assert "choose one" in " ".join(prop_checks.plan_problems(alternate, [start, move, after]))
+
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        image = root / "S01_start.png"
+        image.write_bytes(b"exact-image-fixture")
+        inputs = [{"shot": "S01", "stills": [str(image)]}]
+        path = str(root / "report.md")
+        props = {("S01_start.png", "boxes"): str(root / "locked.png")}
+        for report in (
+            "| S01 | S01_start.png | evidence | KEEP |",
+            "| S01 | S01_start.png | evidence | KEEP |\n| PROP | S01_start.png | boxes | DIFFERENT | wood instead of cardboard |",
+            "| S01 | S01_start.png | evidence | FIX |\n| PROP | S01_start.png | boxes | DIFFERENT | - |",
+        ):
+            try:
+                stillscheck.write_manifest(path, inputs, report=report, expected_props=props)
+            except ValueError:
+                assert not (root / "report.stills.json").exists()
+            else:
+                raise AssertionError("Invalid prop verdict was saved")
+        stillscheck.write_manifest(path, inputs,
+                                   report="| S01 | S01_start.png | evidence | FIX |\n| PROP | S01_start.png | boxes | NOT VISIBLE | cropped out |",
+                                   expected_props=props)
+        import json
+        receipt = json.loads((root / "report.stills.json").read_text())
+        assert receipt["S01_start.png"]["props"]["boxes"]["verdict"] == "NOT VISIBLE"
+
+
 def main():
+    check_recurring_prop_plan_and_verdicts()
     check_recurring_prop_paths()
     check_room_master_paths()
     check_room_editor()
