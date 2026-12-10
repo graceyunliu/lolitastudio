@@ -32,6 +32,7 @@ seats:
   owns: [room, decision log, roster, execution]
   handbook: Chief of staff
 - id: operations_manager
+  hidden: true      # AGE-446: never called, wired to nothing; shown again once a preset names it
   name: Operations manager
   aliases: [operations, ops, ops manager, 运营]
   avatar: "🗂️"
@@ -222,6 +223,7 @@ seats:
   owns: [demand signals, comment mining]
   handbook: US demand researcher
 - id: china_scout
+  hidden: true      # AGE-446: never called, wired to nothing; shown again once a preset names it
   name: China scout
   aliases: [scout]
   avatar: "🔭"
@@ -236,6 +238,7 @@ seats:
   owns: [Chinese platform formats, Chinese AI tool scene, weekly note]
   handbook: China scout
 - id: us_voice
+  hidden: true      # AGE-446: never called, wired to nothing; shown again once a preset names it
   name: US voice
   aliases: []
   avatar: "🗣️"
@@ -250,6 +253,7 @@ seats:
   owns: [US audience read]
   handbook: US voice
 - id: brand
+  hidden: true      # AGE-446: never called, wired to nothing; shown again once a preset names it
   name: Brand
   aliases: [brand lead, 品牌]
   avatar: "🏷️"
@@ -264,6 +268,7 @@ seats:
   owns: [account identity, names, bios, series labels, AI disclosure wording]
   handbook: Brand
 - id: data_analyst
+  hidden: true      # AGE-446: never called, wired to nothing; shown again once a preset names it
   name: Data analyst
   aliases: [data, analyst, 数据, 数据分析, 数据分析师]
   avatar: "📊"
@@ -306,6 +311,7 @@ seats:
   owns: [storefronts, listings, tags, shop stats]
   handbook: Shop manager
 - id: client_work
+  hidden: true      # AGE-446: never called, wired to nothing; shown again once a preset names it
   name: Client work
   aliases: [upwork]
   avatar: "🤝"
@@ -362,6 +368,7 @@ seats:
   owns: [prompt formats, model limits, portability, reproducible seeds]
   handbook: Engineer
 - id: scientist
+  hidden: true      # AGE-446: never called, wired to nothing; shown again once a preset names it
   name: Scientist
   aliases: [科学家]
   avatar: "🔬"
@@ -390,6 +397,7 @@ seats:
   owns: [Studio UX]
   handbook: Not in the handbook; used in current work
 - id: lead_engineer
+  hidden: true      # AGE-446: never called, wired to nothing; shown again once a preset names it
   name: Lead engineer
   aliases: [lead engineer, 技术]
   avatar: "🛠️"

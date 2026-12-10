@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 14:35: Eight unused seats hidden from the team list (AGE-446)
+- team/roster.yaml: operations_manager, china_scout, us_voice, brand, data_analyst, client_work, scientist, lead_engineer carry `hidden: true`. bin/room.py _roster_public leaves them out of the list the page shows; cards stay, and a seat can still be called by name.
+- shop_manager (etsy preset) and professor (roundtable preset) are wired through team/presets.yaml, so they stay shown. A hidden seat comes back by itself once a preset names it.
+- New bin/seat_visibility.py (python3 bin/seat_visibility.py prints stale flags and shown seats never called) and tests/test_seat_visibility.py.
+
 ## 2026-12-10 12:35: Shot-plan repair rounds run at low effort (AGE-445 order step 1)
 - Why: the 罗真杨也 shot plan ran 29 minutes for the first pass, then repair round 1 took 22 minutes for 45 problems (6 shots, 2 scene maps). team/usage.jsonl shows the time is thinking: 147,655 output tokens on the first pass, 117,979 of them thinking.
 - room.claude_command, seat_args and call_seat take effort (low, medium, high) and pass --effort; the plan repair round (capability_runner._repair) uses the new team/settings.yaml key repair_effort (low). The first plan call is not changed. If an older claude command rejects --effort, call_seat runs again without it. The effort used is in the call's meta.

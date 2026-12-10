@@ -2903,7 +2903,9 @@ def _setup_public():
 
 
 def _roster_public():
-    return [{k: x.get(k) for k in ("id", "name", "avatar", "lead", "is_lead", "chair", "role", "language", "default")} for x in roster()]
+    import seat_visibility                # AGE-446: hidden seats (never called, wired to nothing) stay out of the list
+    seats = seat_visibility.visible(roster(), (_yaml(os.path.join(TEAM, "presets.yaml"), {}) or {}).get("presets") or {})
+    return [{k: x.get(k) for k in ("id", "name", "avatar", "lead", "is_lead", "chair", "role", "language", "default")} for x in seats]
 
 
 def room_state(room, after=None):
