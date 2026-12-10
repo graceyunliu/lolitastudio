@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10: Weekly moments spec v3, built on the existing pipeline
+- README.md and tech-spec.md: Make this runs the existing preproduction capabilities in order, stops at every review that stops today, starts the next step after each approval, and starts the stills job after plan_shots. The build never approves anything.
+- Matcher and seats run on the Claude plan (claude -p); plan-limit pause and resume; continues after a Studio restart.
+- Why: Lead engineer review; Grace: follow the existing pipeline, stop where it stops today.
+
 ## 2026-12-10 20:28: Staging step: the independent review's fixes (AGE-445)
 - bin/staging_step.py: Grace's decisions are written under a lock, and a one-scene redo that finishes after the step was approved changes nothing and says so; approving needs the step to still be waiting; every redo gets its own turn id (the counter never counted); the identity to approve with is required, not defaulted; applying keeps cast names already in scenes.yaml; a staged-once project whose scenes were rebuilt (Redo of the bibles) is no longer mistaken for an older project (marker staging-approved.yaml).
 - tests/test_staging_step.py: a change after approval is refused, rebuilt scenes need staging again, a run in flight beats a set-aside one on the step card, and the weak "waiting for staging" check now looks at the staging stage.

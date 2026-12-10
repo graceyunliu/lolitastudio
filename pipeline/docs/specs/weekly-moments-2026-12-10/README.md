@@ -15,13 +15,13 @@ Every Monday, demand comes to Grace instead of Grace hunting for it. She decides
 | Where the miner runs | GitHub Actions, Mondays 8 AM New York (`yt-topic-mining.yml`). Studio fetches the report itself. Artifact kept 14 days (merged Dec 10). |
 | Strip or list | One persistent list. "New" is a filter on it, not a separate strip. |
 | Separate backlog | No. A picked moment becomes a Video idea in `ideas.yaml`. `backlog.json` is retired. |
-| How far Studio builds alone | Story options, then **Grace picks the story**, then beats and stills with the stills check and auto-fix. It stops before any clip. |
+| How far Studio builds alone | Through stills on the existing preproduction pipeline, stopping at every review that stops today (story pick, script and beats, bibles, shots). It stops before any clip. |
 | Weak moments | Hidden from the list until they clear the bar. Their support still adds up across weeks. |
 
 ## Principles
 
 1. **One list; triage is a view of it.** Nothing ever disappears. "New" shows only what waits on her.
-2. **Two decisions before stills: Make this, then the story.** The build cap is a setting; it shows only if a build reaches it.
+2. **Follow the existing pipeline.** Every stop Grace has today stays; only the no-decision clicks between them are automated. The build cap is a setting; it shows only if a build reaches it.
 3. **One ideas list.** After Make this, the moment is also a Video idea, and the project lives in Projects.
 4. **Same evidence bar as Audience check.** A moment shows once at least 3 separate commenters ask for it, counted across weeks.
 5. **Short words on screen.** Two lines per row. Detail opens in place.
@@ -51,7 +51,7 @@ Picked moments appear as normal idea cards with a "from weekly moments" tag:
 
 | Card state | Card shows | Her action |
 |---|---|---|
-| Pick a story | "Story brief ready", three one-line story options as buttons, "Read the full options in Story" | Tap one |
+| Waiting for you | The step's name ("Pick a story", "Review the beats", "Review the bibles", "Review the shots"); for the story pick, the directions as one-line buttons | Open the review, or tap a story |
 | Building | Step and progress bar, spend against the cap | None |
 | Stills ready | "N stills passed the check · $X · Studio guessed N things" | Look at the stills |
 | Stopped | "Stopped at [step]: [plain reason]" | Try again |
@@ -70,21 +70,28 @@ Picked moments appear as normal idea cards with a "from weekly moments" tag:
 
 ### After Make this
 
-| Step | Who | Ends with |
-|---|---|---|
-| 1. Idea and project | Studio | A Video idea (source: weekly moments) and a real project, created the way Start as project does today |
-| 2. Story options | Showrunner | Story brief and up to three options written into the project's Story tab, passing the story check |
-| 3. **Grace picks** | Grace | She taps an option on the idea card (or picks it on the Story tab). This locks the story. |
-| 4. Beats | Showrunner, Cinematographer | Beats saved, plan checks pass |
-| 5. Stills | Studio | Stills made, stills check run, auto-fix rounds within the cap |
-| 6. Ready | Studio | Idea card: "Stills ready". Top-bar notice names it |
+The build follows Studio's existing preproduction pipeline (Grace, Dec 10: "follow the existing pipeline and not recreate anything new. If it stops today, do the same"). Nothing new is built for the steps themselves.
+
+| Step | Existing piece | Today | In a moment build |
+|---|---|---|---|
+| 1. Idea and project | `idea_edit`, `new_project` (Start as project) | Grace clicks Start as project and fills the form | Runs on its own. Folder name, format, length, budget and 9:16 are filled from the moment; each is a "Studio guessed" Room card |
+| 2. Story directions | develop_source (Showrunner) | Grace picks Keep my story or Suggest directions, then clicks Assign | Runs on its own in Suggest mode (a moment has no story of hers yet) |
+| 3. Review and pick a story | develop_source, needs approval | **Grace reviews and picks** | **Stops for Grace**, same review |
+| 4. Setting | Setting select | Grace chooses period or modern | **Stops for Grace** if the pipeline asks, prefilled from the lane (古风/仙侠 = period, 现实向文艺 = modern) |
+| 5. Script and beats | design_structure (Showrunner) | Assign, then **Grace reviews** | Starts on its own; **stops for Grace's review** |
+| 6. Bibles and references | build_bibles (Production designer) | Assign, then **Grace reviews** | Starts on its own; **stops for Grace's review** |
+| 7. Shots and blocking | plan_shots (Cinematographer) | Assign, then **Grace reviews** | Starts on its own; **stops for Grace's review** |
+| 8. Stills | Make stills with ChatGPT, stills check, auto-fix | Grace picks stills and starts the job | Starts on its own for every still in the plan; the stills check and auto-fix run as today, inside their own caps |
+| 9. Ready | | | Idea card: "Stills ready". Clips wait for Grace, as today |
+
+The rule: every review or approval that stops for Grace today stops for her here, in the same place and the same way. What the build removes is only the clicks that need no decision (Start as project, Assign, starting the stills job). When she approves a step, the next one starts without her.
 
 - Nothing is transferred: every step writes into the project's own files, the same ones she uses by hand.
-- **Look at the stills** opens the project on its Shots tab. Story and beats are on their usual tabs.
-- Anything a seat would normally ask her gets a reasonable guess. Each guess is a waiting card in the project's **Room**, so she confirms or changes it there.
-- A step that fails twice stops the build with a plain reason and **Try again**.
-- The build never passes its cap (default $3). At the cap it stops, keeps everything made, and offers Approve more.
-- No clips. Clips wait for her yes in the project, as today.
+- **Where she reviews:** the project's existing preproduction steps and Room, exactly as today. The idea card mirrors the state ("Waiting for you: review the beats") with a button that opens that review.
+- A step that fails twice stops with a plain reason and **Try again**, as the pipeline's own Try again does.
+- Seats run on Grace's Claude plan. If a plan limit is hit, the build pauses with the reset time and continues after it, without redoing finished steps.
+- The build only runs while Studio is open. When Studio restarts, it picks up where it stopped.
+- A build takes about one to two hours of seat time, plus however long each review waits for her.
 
 ### Across weeks
 
@@ -108,7 +115,7 @@ Picked moments appear as normal idea cards with a "from weekly moments" tag:
 
 - On a Monday, without touching anything, Grace opens Studio and sees this week's moments.
 - She can decide every row without leaving the page.
-- After Make this, Studio asks her exactly two things: which story, then "Stills ready".
+- After Make this, Studio asks her only what the pipeline asks today, and she never clicks a button that needs no decision.
 - How this was found shows four numbers for the last 8 weeks: moments shown, Make this, stills approved, posted.
 
 ## Not in this version

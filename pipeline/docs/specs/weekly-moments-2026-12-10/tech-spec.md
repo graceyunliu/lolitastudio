@@ -44,10 +44,10 @@ Evidence bar: `support_total >= 3` AND at least one sample, across all weeks, is
 
 ## 3. Matcher
 
-- One Claude call per new report (Haiku, low effort, tiny prompt): given the new moments' `title` + `want`, the open moments' `title` + `want`, the dismissed ones, and Video ideas' `title` + `note`, return for each new moment: `same_as: M0xx | idea: V0x | dismissed: M0xx | new`.
+- One seat call per new report through the existing `claude -p` path (Grace's Claude plan, low effort, tiny prompt): given the new moments' `title` + `want`, the open moments' `title` + `want`, the dismissed ones, and Video ideas' `title` + `note`, return for each new moment: `same_as: M0xx | idea: V0x | dismissed: M0xx | new`.
 - Studio checks each returned id exists. Unknown ids count as `new`.
 - `same_as`: append a week to that moment. `idea`: append the week to a moment in state `matched_idea` and set `+N this week` on the idea. `dismissed`: append the week, stay hidden.
-- Log the call's cost in the run file. Budget: under $0.05 a week.
+- Log the call in the run file. On a plan limit, retry after the reset (limit_retry); the new rows wait as unmatched until then.
 
 ## 4. UI
 
@@ -60,21 +60,25 @@ Evidence bar: `support_total >= 3` AND at least one sample, across all weeks, is
 
 ## 5. Make this
 
-`moments_build.py` runs as a background job with the existing capped-job pattern:
+`moments_build.py` drives the existing pipeline. It adds no new production step, schema or approval path.
 
 1. `idea_edit` op add with title, note (want + angle), `source: weekly_moments`, `moment_id`. Idempotent on `moment_id`.
-2. Start a project from the idea the way Start as project does (`new_project`).
-3. Story: Showrunner writes the brief and up to three options from the want, angle and lane, into the project's Story tab. Existing story check.
-4. **Stop: `pick_story`.** The idea card shows the options as one-line buttons. `POST /api/moments/pick-story` `{idea_id, option}` (or locking on the Story tab) locks the story, records who picked it, and resumes. An agent or script may not pick (house rule on approvals).
-5. Beats: existing beats request and plan checks.
-6. Stills: existing stills job, stills check, auto-fix inside the remaining cap.
-7. Write build state to the idea after each step; stop and notify on "pick_story", "ready", "stopped" or "cap reached".
+2. `new_project` with the idea id. Folder name from the title (pinyin or English slug), format from the lane, length from the angle, aspect 9:16, budget = `moments_build.max_usd`. Each guess becomes a Room card ("Studio guessed").
+3. Set story mode to `suggest` and run `capability_runner.run_preproduction(project, "develop_source")`.
+4. From then on, watch the project's preproduction state (`p.next`, each stage's task status):
+   - task `needs_approval`, or a choice the page asks for (setting): do nothing. The idea card shows "Waiting for you: <step>" and links to the existing Review. Grace approves there, as today.
+   - stage approved and `p.next` set: start `p.next` with the same call the Assign button makes.
+   - task `failed`: retry once with the same call as Try again; on a second failure stop with its plain reason.
+   - `p.complete`: build the stills job for every still in the plan (`stills_job` with all keys) and start it the way "Make stills with ChatGPT" does; the stills check and auto-fix run as they already do after stills arrive.
+5. Write the build state to the idea after each change; notify on "waiting for you", "ready", "stopped".
 
 Rules:
+- The build never approves anything. Every approval is Grace's, recorded as today.
+- Setting: prefill the select from the lane, but if the page asks, it waits for Grace like any other choice.
 - One build at a time; a second Make this queues with "Waiting for the build before it".
-- Every guess a seat makes where it would normally ask Grace becomes a waiting card in the project's Room (existing Room cards) and is listed in `studio_guessed: [{field, value, step}]`.
-- A step that fails twice stops the build with a plain reason. Try again resumes at that step.
-- The total spend across steps never passes `moments_build.max_usd`. At the cap: stop, keep everything made, state "cap reached".
+- Plan limit: use the `limit_retry` pause from AGE-443. Pause with the reset time, resume after it, never repeat a finished step.
+- Studio restart: on start, `moments_build` rereads every idea with an unfinished build and continues from the project's actual state. It keeps no separate copy of progress.
+- Image spend across the build never passes `moments_build.max_usd`. Stills through ChatGPT are free; the cap mainly limits auto-fix. At the cap: stop, keep everything, "cap reached".
 - No clip, no video model call, nothing posted.
 
 ## 6. Cleanup
@@ -97,11 +101,14 @@ In `yt-topic-mining.yml`, upload only `topic-mining-out/report.json` (drop `raw.
 | Matcher returns an unknown id | Treated as new |
 | Later, then new support next week | Back under New for that week; without new support it stays under Later |
 | Not for me with a reason, then a matching want next week | Hidden; reason counted in How found |
-| Make this, stand-in seats | Idea, project and story options; build waits at pick_story and spends nothing on stills |
-| Pick a story from the card | Story locked with who picked it; beats and stills follow; card ends "Stills ready" |
-| An agent tries to pick the story | Refused; build keeps waiting |
+| Make this, stand-in seats | Idea and project made; develop_source runs in suggest mode; build waits at its review |
+| Grace approves a stage | Next stage starts with no click; build waits at its review |
+| Every review in the pipeline | Build waits at each one; nothing is approved by the build (approval log shows only Grace) |
+| Plan limit during a stage | Paused with reset time; resumes after; no stage run twice |
+| Studio restarted mid-build | Continues from the project's state |
+| plan_shots approved | Stills job for all stills starts; stills check and auto-fix follow |
+| A stage failing twice | Stopped with its reason; Try again resumes there |
 | Dig deeper | New study with the brief filled; no collection without approval |
-| Make this with a step failing twice | Stopped at that step; Try again resumes there |
 | Build spend reaches the cap | Stops, keeps stills, "cap reached" |
 | Quotes older than 30 days | Text gone, counts and links kept |
 | Decisions | Every decision records who made it |
@@ -113,4 +120,3 @@ Every change gets a HISTORY.md row and a CHANGELOG.md entry with the reason (hou
 ## Open for Grace
 
 - Build cap per moment: $3.00 proposed (story options cost little; nearly all of it is stills).
-- Whether a picked moment's project starts in Grace's default style for its lane, or asks the Creative director to choose.
