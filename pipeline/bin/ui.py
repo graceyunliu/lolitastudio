@@ -595,7 +595,7 @@ def state(pid):
         style=pr.get("style"), style_stages=pr.get("style_stages"),
         song={"lines": song.get("lines") or [], "beat_grid": song.get("beat_grid")} if song else None,
         masters=[{**m, "path": _abs(d, p, media, m.get("file"))} for m in p.get("masters") or []],
-        refs_need=lgc.refs_needed(p, shots, d),
+        refs_need=lgc.refs_needed(p, shots, d), recurring_cast=sorted(lgc.recurring_cast(d)),
         shots=out_shots, beats=beats, beat_frames=1, cut_fill=1, room=1, cut=cut, cut_look=cut_look, final_cut=final_cut, edited=edited_cuts(d, p),
         gate_notes={g: _gate_note(d, g) for g in lgc.PHASES}, release_platforms=lgc.release_platforms(p),
         release_package=os.path.isfile(os.path.join(d, "release", "release-package.yaml")), release_record=p.get("release") if isinstance(p.get("release"), dict) else {},
@@ -3064,6 +3064,9 @@ def add_ref(pid, q, raw):
         _ref_set_aside(d, old["file"])
     open(os.path.join(d, fn), "wb").write(raw)
     entry = {"id": rid, "kind": kind, "file": fn, "approved": True}
+    who = str(q.get("character") or "").strip()      # Dec 10: an upload can be the reference for a bible character
+    if who and (who in lgc.bible_characters(d) or who in lgc.recurring_cast(d)):
+        entry["character"] = who
     ms = [entry if m is old else m for m in ms] if old else ms + [entry]
     _masters_write(d, ms)
     return {"ok": True, "msg": f"{rid} {'replaced' if old else 'added'}"}
@@ -3097,6 +3100,12 @@ def charrefs(pid, b):
     if not b.get("run"):
         return {"ok": True, "need": need, "each": round(each, 3), "total": round(each * len(need), 2), "model": spec.get("label") or sm}
     picked = [c for c in (b.get("chars") or need) if c in need]
+    if b.get("auto"):      # Dec 10: made by Studio on its own; a character with a candidate waiting for Grace is skipped
+        waiting = {str(m.get("id")) for m in p.get("masters") or [] if isinstance(m, dict) and m.get("approved") is not True
+                   and m.get("file") and os.path.exists(os.path.join(d, m["file"]))}
+        picked = [c for c in picked if c not in waiting]
+        if not picked:
+            return {"ok": True, "msg": "No new reference candidates needed."}
     if not picked:
         return {"ok": False, "msg": "Every character already has an approved reference."}
     left = _left(d, p, takes)
@@ -4850,7 +4859,8 @@ class H(BaseHTTPRequestHandler):
             if u.path == "/api/stillscheck":
                 return self._send(200, stills_check_run(self.pid, body))
             modular = studio_routes.dispatch_post(u.path, {"project": self.pid, "body": body,
-                "enqueue": lambda scope, what, fn: _task(self.pid, scope, "capability", what, 0, fn)})
+                "enqueue": lambda scope, what, fn: _task(self.pid, scope, "capability", what, 0, fn),
+                "charrefs": lambda: charrefs(self.pid, {"run": True, "auto": True})})
             if modular is not None:
                 status, payload = modular
                 return self._send(status, payload)

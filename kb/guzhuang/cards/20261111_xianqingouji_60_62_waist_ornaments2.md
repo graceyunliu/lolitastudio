@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古风女子腰间饰品 (#60) · 玉带悬腰侧 (男子腰饰, #62)
 
 - **#60 women** (2026-08-31, 48 likes, 43 saves) [link](https://www.xiaohongshu.com/explore/6a9519ac000000002501160c)

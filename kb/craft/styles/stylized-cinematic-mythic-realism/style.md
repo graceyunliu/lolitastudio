@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # Style B · 电影化国风幻想写实 (Stylized Cinematic Mythic Realism)
 
 House style for Grace's 山海经 mythic universe. Chosen 2026-11-12 from a three-way test (A photoreal live action, B stylized cinematic realism, C game-engine realism) across Wan and Kling, for 《九万字》. Continuous with the earlier 九尾狐 video (山水意境仙侠 CG, digital matte painting, soft painterly motion). Full test notes: `source-test-summary-zh.md`.

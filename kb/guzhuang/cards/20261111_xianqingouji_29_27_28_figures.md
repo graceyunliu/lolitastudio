@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # Figure series: 八位古代名将 (#29) · 八位上古男神 (#27) · 古代八大才女 (#28)
 
 Three posts that portray real or mythic figures, each with a vignette scene and a short bio. Same template: hero portrait, inset scene, title with era, 2-3 lines of deeds, closing verse.

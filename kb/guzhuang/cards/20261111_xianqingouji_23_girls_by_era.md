@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 八套古代女童穿搭 (girls' dress, Han to Ming)
 
 - **Account:** 闲情偶寄, post #23, 2026-10-12, [link](https://www.xiaohongshu.com/explore/6accdbf2000000001801115f)

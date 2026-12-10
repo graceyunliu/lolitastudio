@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 历代披肩总览 (#46) · 宋代女子肩披图鉴 (#63)
 
 - **#46 古代女子披肩图鉴** (2026-09-14, 176 likes, 127 saves) [link](https://www.xiaohongshu.com/explore/6aa793e80000000011035b04)

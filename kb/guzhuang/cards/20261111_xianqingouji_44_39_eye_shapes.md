@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古典眼型 (classical eye shapes): women (#44) and men (#39)
 
 - **#44 八种古典女子眼型** (2026-09-16, 597 likes, 453 saves, 76%, 51 comments) [link](https://www.xiaohongshu.com/explore/6aaa31ee000000000d024a58). Caption: "eight classical eye shapes, which are you?"

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 涨知识了！敦煌壁画里的树，到底是什么树？ (trees in Dunhuang murals)
 
 - **Account:** 敦煌美术研究所研究员 (小红书)

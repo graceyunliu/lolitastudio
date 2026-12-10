@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 最有温柔力量感的配色 (soft colors with strength)
 
 - **Account:** 像素与玫瑰 (小红书)

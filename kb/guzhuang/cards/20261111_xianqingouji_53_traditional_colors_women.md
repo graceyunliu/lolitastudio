@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 汉服传统色穿搭 (women, eight palettes)
 
 - **Account:** 闲情偶寄, post #53, 2026-09-06, [link](https://www.xiaohongshu.com/explore/6a9cf02800000000260142f3)

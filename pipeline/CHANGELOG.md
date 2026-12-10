@@ -2,6 +2,22 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 02:17: Grace's TikTok favorite songs saved to the kb
+
+- kb/shenmei/songs.md, read at the source gate of a music video.
+
+## 2026-12-10 Story directions follow Grace's story; recurring characters need a reference
+Fixes from the luozhen-yangye-3 plan test, where a finished modern script got a past-life fantasy direction.
+- Sending a story in is Grace's choice: Keep my story as written (one faithful brief and questions, no directions) or Suggest other directions too (her version is card 1; one or two Studio suggestions, each keeping her setting and genre and differing in point of view, structure, or what's shown or withheld). Studio checks setting and genre before she sees them.
+- Setting first: the Showrunner reads period or modern from the source before any lookup. Every library card is labelled period, modern or any (bin/library_labels.py, stored on the card; new cards are labelled by the Asset librarian when Studio first sees them). Retrieval only offers fitting cards, and the seed-one-from-every-library step is gone. Too few fitting cards: the suggestions invent and say so.
+- No repeats: the library items of the direction Grace picked in her last three projects are left out (same universe exempt).
+- The direction review shows the shelf (period, modern, any) and how many cards fit.
+- Anyone in two or more beats of the structured script, animals included, needs an approved reference picture before the shot plan can be approved. Studio makes candidates when the visual bibles are approved; an upload can be marked as being for a character. The bibles put questions in open_questions and plan costume per episode.
+
+## 2026-12-10 02:02: image references filed (软烟罗, 常德 maps, 云栖山亭)
+
+- Palettes 软烟罗四色 and 云栖闪金; vocab 软烟罗 and four colours; eras.md 武陵 / 常德 across four eras; templates.md 闪金山水 world look.
+
 ## 2026-12-09 decisions over 600 characters
 Save decision on a shot used to cut the text at 600 characters and still say Saved. It now says how long the text is and asks for a shorter one (bin/ui.py decide_shot).
 

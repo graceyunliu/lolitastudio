@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Action principles: what makes a fight read as high quality
 
 From references R1 to R29 (`fight-rhythm.md` study table, prompts in `fight-prompts.md`, clips in `sources/fight-refs/`). We take the rules, never the finished prompts, and apply them in our own worlds and styles (Grace, Nov 30). Brackets name where a rule was seen; a rule seen once is a hypothesis. When our films test a rule, add the result here.

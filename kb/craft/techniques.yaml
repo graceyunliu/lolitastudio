@@ -1,3 +1,4 @@
+library_setting: any  # library label: period | modern | any (initial labelling, Dec 10)
 # Technique deck: one card per move, camera and edit together (Grace, Nov 29 2026: one deck).
 # Deduped from camera-moves.md (six lists, about 120 entries), editing.md and the montage tool.
 # Every prompt example from the posts is kept word for word in `prompts`.

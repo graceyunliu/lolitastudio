@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 千年婚嫁，历朝婚服 (wedding dress by era)
 
 - **Account:** 闲情偶寄, post #25, 2026-10-08, [link](https://www.xiaohongshu.com/explore/6ac7662b0000000014039212)

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 偷一束云朵 · AI costume sheets (three posts)
 
 - **Account:** 偷一束云朵 (小红书). No captions, no tags.

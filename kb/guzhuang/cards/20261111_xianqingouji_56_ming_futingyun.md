@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 明制汉服之：傅庭芸的衣橱 (花开锦绣) · 明制汉服图鉴
 
 - **Account:** 闲情偶寄, post #56, 2026-09-02, [link](https://www.xiaohongshu.com/explore/6a9875d3000000001001ccdb)

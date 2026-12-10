@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 纹样 (patterns): women's (#71), men's (#70), classic motif sheets (#79, #80)
 
 - **#71 汉服经典纹样盘点** (2026-07-31, 104 likes, 97 saves) [link](https://www.xiaohongshu.com/explore/6a6c9a75000000000502ba51)

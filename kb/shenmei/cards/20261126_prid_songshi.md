@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 宋式美学配色 (Song-style palettes)
 
 - **Account:** 杜柏均 (小红书), slides branded PRID DESIGN (interior, architecture, lifestyle)

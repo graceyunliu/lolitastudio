@@ -2,6 +2,7 @@
 id: double-envies-original
 kind: story_concept
 origin: [classical_myth, xianxia]
+library_setting: period
 ---
 
 # 真假之争 (the double who envies the original)

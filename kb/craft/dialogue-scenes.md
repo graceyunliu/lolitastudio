@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Dialogue scenes
 
 How a scene where people speak is written, covered, generated, cut and released. One file for every seat, used only when the project has `dialogue` in its modules (like the fight files for `fight`). Each seat reads its own section below.

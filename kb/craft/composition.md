@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Composition (构图)
 
 Where to put things in the frame so the shot reads as cinema, not CCTV. Pairs with `camera-moves.md` (how the camera moves) and `pov-and-seams.md` (first-person shots).

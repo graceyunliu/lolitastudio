@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代男子头饰图鉴 · 玉冠高束
 
 - **Account:** 闲情偶寄, post #34, 2026-09-25, [link](https://www.xiaohongshu.com/explore/6ab6113d000000001303d678)

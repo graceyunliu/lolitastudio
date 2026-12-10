@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 云纹图鉴｜十八种经典云纹分享 (18 cloud patterns)
 
 - **Account:** 铜芯铜德 (小红书), a brass craft maker

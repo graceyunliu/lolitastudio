@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 北宋与南宋的审美差异 (Northern vs Southern Song landscape)
 
 - **Account:** 穿行 ("审美积累" series, no. 02)

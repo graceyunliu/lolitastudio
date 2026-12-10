@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 中式千金的顶级排面 (16 poetic hairpins, 古代女子绝美发簪)
 
 - **Account:** 小朴七分养｜养生美学 (小红书), a wellness account doing aesthetics crossover

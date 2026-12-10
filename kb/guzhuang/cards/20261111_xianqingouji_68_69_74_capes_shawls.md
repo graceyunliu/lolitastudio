@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代男子披风图鉴 (#68) · 唐代披肩图鉴 (#69) · 汉服披肩图鉴 (#74)
 
 - **#68 men's capes** (2026-08-04, 700 likes, 392 saves) [link](https://www.xiaohongshu.com/explore/6a717ee9000000002402fe20). Annotated infographic with callouts for each feature.

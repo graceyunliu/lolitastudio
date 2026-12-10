@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 宋朝女子怎么搞钱？9种正当职业图鉴 (nine jobs for Song women)
 
 - **Account:** 漫说靖江

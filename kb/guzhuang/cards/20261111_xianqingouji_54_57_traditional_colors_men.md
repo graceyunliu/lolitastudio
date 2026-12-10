@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 汉服传统色穿搭 (men, eight color sets): #54 and #57
 
 - **#54** (2026-09-05, 168 likes, **172 saves**, more saves than likes) [link](https://www.xiaohongshu.com/explore/6a9bec77000000002802f2af)

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # Ai留洋千金穿搭提示词 (returned-from-abroad heiress outfits)
 
 - **Account:** DD-拾光葵 (小红书)

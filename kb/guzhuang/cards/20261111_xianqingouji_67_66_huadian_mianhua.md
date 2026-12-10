@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代女子花钿图鉴 (#67) · 古代女子面花图鉴 (#66)
 
 - **#67 花钿可赏** (2026-08-11, 194 likes, 144 saves) [link](https://www.xiaohongshu.com/explore/6a7ac60a000000002203172f)

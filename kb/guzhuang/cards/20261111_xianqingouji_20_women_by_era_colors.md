@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 各朝代不同色系的汉服 (women's dress by era, with a color family each)
 
 - **Account:** 闲情偶寄, post #20, 2026-10-18, [link](https://www.xiaohongshu.com/explore/6ad499f9000000000c00cd4c)

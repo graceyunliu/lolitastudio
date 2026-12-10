@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 如果遗憾有颜色 (if regret had a color)
 
 - **Account:** 像素与玫瑰 (小红书). Sixth post from this account in the KB.

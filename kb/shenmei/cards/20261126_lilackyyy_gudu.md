@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 尝试一组情绪配色 · 孤独 (an emotion palette: loneliness)
 
 - **Account:** lilackyyy (小红书), also `_wenrunruyu`

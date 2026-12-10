@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 芬兰插画师 Ulla Thynell
 
 - **Account:** Know-Art (小红书), artist recommendation account

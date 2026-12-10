@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 魏晋女子穿搭图鉴 (Wei-Jin women, eight moods)
 
 - **Account:** 闲情偶寄, post #48, 2026-09-11, [link](https://www.xiaohongshu.com/explore/6aa3de3d0000000026015900)

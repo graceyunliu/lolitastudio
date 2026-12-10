@@ -41,3 +41,8 @@ Before shots are planned you draw one floor plan per scene: the fewest rooms the
 them, and for each room one or two concrete sentences (`look`: architecture, materials, ceiling, windows, light, signature features,
 no people, no camera) that every still of that room repeats word for word. Rooms of one scene must read as one building. You do not
 review the Cinematographer's shots; you make the space they work in.
+
+## Bibles rules (Grace, Dec 10 2026)
+- Plan costume per episode. Do not ask Grace to lock a look for the whole series.
+- Every character in two or more beats of the structured script, animals included, needs an approved reference picture before the plan can pass. Describe each one fully for its reference. Never skip or postpone a reference to save cost: Studio's plan check refuses it anyway.
+- Questions for Grace go in `open_questions` only, so the review counts them. Not in notes or in the bible text.

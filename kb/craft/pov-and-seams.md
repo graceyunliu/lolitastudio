@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # POV video and hidden seams
 
 Source: frame-by-frame breakdown of a viral xianxia POV TikTok (47 s, about 13 generated clips, 64.4K likes, 10.5K saves, labeled AI), 2026-11-09. Descriptors are reverse-engineered from the frames, written for Seedream (first frames) + H3 / Seedance (image-to-video). Chinese phrases included because ByteDance models take Chinese well.

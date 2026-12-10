@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 古代刺绣｜银针落素帛，一线绣尽山河 (ancient embroidery, step by step)
 
 - **Account:** 昙娘生活研究社 (小红书)

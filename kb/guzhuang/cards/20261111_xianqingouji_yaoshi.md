@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 假如你穿越到古代，你会选择穿哪件？ (腰饰 series)
 
 - **Account:** 闲情偶寄 (小红书), album 手稿类

@@ -18,6 +18,7 @@ import knowledge_gate
 import prompt_context
 import knowledge_retrieval
 import knowledge_feedback
+import library_labels
 import reference_study
 from studio_files import atomic_write, take_lock, write_text
 
@@ -242,6 +243,84 @@ its shots; everyone who appears in the group must be in that shot). Put any desc
 reason_for_group, not in anchor."""
 
 
+# Story directions (Grace, Dec 10 2026, after luozhen-yangye-3 turned a finished modern script into a past-life fantasy).
+# She chooses the mode when she sends a story in: keep it as written (one faithful brief, no directions), or also see
+# Studio's suggestions (her version is card 1; each suggestion keeps her setting and genre and differs in one way).
+STORY_MODES = ("keep", "suggest")
+STORY_LIBRARIES = ("story",)
+DIFFERS_BY = ("point_of_view", "structure", "shown_or_withheld")
+_TEXTS = {"type": "array", "items": {"type": "string"}}
+_USED = {"type": "array", "items": {"type": "object", "properties": {
+    "path": {"type": "string"}, "library": {"type": "string"}, "why": {"type": "string"}}, "required": ["path", "library", "why"]}}
+DEVELOP_KEEP_SCHEMA = {"type": "object", "properties": {
+    "title": {"type": "string"}, "premise": {"type": "string"}, "source_brief": {"type": "string"},
+    "creative_constraints": _TEXTS, "open_questions": _TEXTS},
+    "required": ["title", "premise", "source_brief", "creative_constraints", "open_questions"]}
+DEVELOP_KEEP_INSTRUCTION = """Grace chose: keep my story as written. Write one faithful source brief of her story exactly as written:
+the same plot, characters, ending, setting and genre. Do not propose directions or alternatives and do not add story
+events. Clarify and organise what production needs. Put anything the source leaves undecided that only she can settle
+in open_questions."""
+DEVELOP_SUGGEST_SCHEMA = {"type": "object", "properties": {
+    "title": {"type": "string"},
+    "source_setting": {"type": "string", "enum": ["period", "modern"]},
+    "source_genre": {"type": "string"},
+    "yours": {"type": "object", "properties": {"title": {"type": "string"}, "hook": {"type": "string"},
+              "premise": {"type": "string"}, "source_brief": {"type": "string"}}, "required": ["title", "hook", "premise", "source_brief"]},
+    "suggestions": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "object", "properties": {
+        "id": {"type": "string"}, "title": {"type": "string"}, "hook": {"type": "string"}, "premise": {"type": "string"},
+        "source_brief": {"type": "string"}, "setting": {"type": "string", "enum": ["period", "modern"]}, "genre": {"type": "string"},
+        "differs_by": {"type": "string", "enum": list(DIFFERS_BY)}, "difference": {"type": "string"},
+        "used": _USED, "invented": _TEXTS},
+        "required": ["id", "title", "hook", "premise", "source_brief", "setting", "genre", "differs_by", "difference", "used", "invented"]}},
+    "library_gap": {"type": "string"},
+    "creative_constraints": _TEXTS, "open_questions": _TEXTS},
+    "required": ["title", "source_setting", "source_genre", "yours", "suggestions", "library_gap", "creative_constraints", "open_questions"]}
+DEVELOP_SUGGEST_INSTRUCTION = """Grace chose: suggest other directions too.
+Card 1 is her story as written (yours): a faithful brief with nothing added.
+Then write one or two Studio suggestions. Every suggestion keeps her setting ({setting}) and her genre. Changing the
+setting or the genre is not a valid difference (for example turning a realist modern story into fantasy, past lives,
+rebirth or the supernatural, or moving it to another era). Give source_genre for her story and genre for each
+suggestion in the same words when they match.
+Each suggestion differs from her version and from the other suggestion in one of: point of view, structure, or what is
+shown or withheld (differs_by). Say how in one line (difference)."""
+
+
+def story_mode(config):
+    value = (config.get("project") or config).get("story_mode") if isinstance(config, dict) else None
+    return value if value in STORY_MODES else None
+
+
+def save_story_mode(project, mode, pipe=tasks.PIPE):
+    if mode not in STORY_MODES:
+        raise tasks.CapabilityTaskError("Choose Keep my story as written, or Suggest other directions too.")
+    path = os.path.join(tasks.project_dir(project, pipe), "project.yaml")
+    with take_lock(path):
+        with open(path, encoding="utf-8") as fh:
+            config = yaml.safe_load(fh) or {}
+        config.setdefault("project", {})["story_mode"] = mode
+        atomic_write(path, yaml.safe_dump(config, allow_unicode=True, sort_keys=False), recover=True)
+
+
+SETTING_SCHEMA = {"type": "object", "properties": {"setting": {"type": "string", "enum": ["period", "modern"]},
+                  "why": {"type": "string"}}, "required": ["setting", "why"]}
+
+
+def state_setting(project, directory, source_text, pipe=tasks.PIPE):
+    """The Showrunner reads the source and says period or modern, before Studio looks anything up (Dec 10)."""
+    seat = _seat("showrunner")
+    card = os.path.join(pipe, "team", seat["card"])
+    system = os.path.join(directory, "tasks", "setting-system.md")
+    os.makedirs(os.path.dirname(system), exist_ok=True)
+    _write_system(system, card, "Answer only with the structured result.")
+    prompt = ("Read Grace's source below. Is the story set in the past (period: 古装, historical, wuxia or xianxia worlds, "
+              "any earlier era) or in the present day (modern)? Judge the source as written; do not suggest changing it.\n\n"
+              + source_text[:20000])
+    result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn="state-setting", response_schema=SETTING_SCHEMA)
+    if result.get("status") != "ok":
+        raise tasks.CapabilityTaskError("The Showrunner could not read period or modern from the source. Try again.")
+    return result.get("artifact") or {}
+
+
 PREPRODUCTION = {
     "develop_source": {
         "seat": "showrunner",
@@ -282,9 +361,14 @@ PREPRODUCTION = {
                 "project_look": {"type": "object"},
                 "characters": {"type": "object"},
                 "scenes": {"type": "array", "items": {"type": "object"}},
-            }, "required": ["project_look", "characters", "scenes"],
+                "open_questions": {"type": "array", "items": {"type": "string"}},
+            }, "required": ["project_look", "characters", "scenes", "open_questions"],
         },
-        "instruction": "Build the visual production bibles from the approved script: project look, reusable character identity/costume prompt lines, and scene/set geography. Do not invent story beats.",
+        "instruction": ("Build the visual production bibles from the approved script: project look, reusable character identity/costume "
+                        "prompt lines, and scene/set geography. Do not invent story beats. Plan costume for this episode only; do not "
+                        "ask Grace to lock a look for a whole series. Every character in two or more beats, animals included, gets a "
+                        "full appearance description for its reference picture; never skip or postpone a reference to save cost. "
+                        "Any question for Grace goes in open_questions, nowhere else (Grace, Dec 10)."),
     },
     "plan_shots": {
         "seat": "cinematographer",
@@ -342,6 +426,21 @@ def _merge_floor_plans(scenes_doc, plans):
         row["floor_plan"] = {"rooms": rooms, "doors": fp.get("doors") or []}
     doc["scenes"] = rows
     return doc
+
+
+def missing_reference_problems(directory, config):
+    """Recurring characters without an approved reference picture (Grace, Dec 10): two or more beats of the
+    structured script, animals included. The plan fails on these and no seat can waive them for cost."""
+    import lgc
+    out = []
+    for name, n in lgc.recurring_without_reference(directory, config):
+        if lgc.in_bible(name, directory):
+            out.append(f"{name} appears in {n} beats and has no approved reference picture. Approve Studio's candidate on "
+                       f"References, or upload one for {name}.")
+        else:
+            out.append(f"{name} appears in {n} beats but is not in the character bible, so Studio can't make a reference. "
+                       f"Redo Visual bibles with {name} in it, or upload a picture for {name} on References.")
+    return out
 
 
 def plan_problems(directory, artifact):
@@ -660,21 +759,54 @@ Flag any action that contradicts the declared prop state, including when the con
     return result.get("artifact")
 
 
-def story_direction_problem(directions, candidates, retrieval):
-    """Return why source options are unsafe, or None when citations match retrieval confidence."""
+def _norm(text):
+    return " ".join(str(text or "").lower().replace("-", " ").split())
+
+
+def story_options_problem(artifact, candidates, retrieval, *, mode, setting):
+    """Why a staged source brief breaks Grace's Dec 10 rules, or None. Deterministic, run before she sees it."""
+    if mode == "keep":
+        if artifact.get("directions") or artifact.get("suggestions"):
+            return "Keep my story was chosen: return one faithful brief, no directions."
+        return None if str(artifact.get("source_brief") or "").strip() else "The faithful brief is empty."
+    yours = artifact.get("yours") or {}
+    if not str(yours.get("source_brief") or "").strip():
+        return "Card 1 must be Grace's own story as written."
+    suggestions = artifact.get("suggestions") or []
+    if not 1 <= len(suggestions) <= 2:
+        return "Suggest mode needs one or two Studio suggestions besides Grace's version."
+    if artifact.get("source_setting") and artifact.get("source_setting") != setting:
+        return f"The Showrunner read the source as {artifact.get('source_setting')}, but the project is {setting}. Run it again."
     allowed = {row["path"]: row["library"] for row in candidates or []}
-    if len(directions or []) not in (2, 3):
-        return "Story development must return two or three directions."
-    for direction in directions or []:
-        used = direction.get("used") or []
+    for row in suggestions:
+        name = row.get("title") or row.get("id")
+        if row.get("setting") != setting:
+            return f"Suggestion '{name}' changes the setting to {row.get('setting')}; it must stay {setting}."
+        if _norm(row.get("genre")) != _norm(artifact.get("source_genre")):
+            return f"Suggestion '{name}' changes the genre ({row.get('genre')} instead of {artifact.get('source_genre')}); that is not a valid difference."
+        if row.get("differs_by") not in DIFFERS_BY or not str(row.get("difference") or "").strip():
+            return f"Suggestion '{name}' must say in one line how it differs: point of view, structure, or what is shown or withheld."
+        used = row.get("used") or []
         if retrieval.get("status") == "matched":
-            if len(used) < 3 or len({row.get("library") for row in used}) < 2:
-                return "Story directions need three relevant cited items across two libraries."
-            if any(row.get("path") not in allowed or row.get("library") != allowed.get(row.get("path")) for row in used):
-                return "Story directions cited an item outside Studio's relevant retrieval set."
+            if len(used) < 2:
+                return f"Suggestion '{name}' must use at least two of the library cards Studio offered."
+            if any(item.get("path") not in allowed or item.get("library") != allowed.get(item.get("path")) for item in used):
+                return f"Suggestion '{name}' cited a card outside the ones that fit this project."
         elif used:
-            return "Story directions cited knowledge even though Studio found no sufficiently relevant library set."
+            return f"Suggestion '{name}' cited library cards although too few fit; it should invent instead."
+    if retrieval.get("status") != "matched" and not str(artifact.get("library_gap") or "").strip():
+        return "Too few library cards fit: say so in library_gap."
     return None
+
+
+def story_directions(artifact, setting):
+    """The cards Grace picks from: hers first, then Studio's suggestions, each labelled."""
+    yours = artifact.get("yours") or {}
+    cards = [{"id": "yours", "origin": "grace", "label": "Your story", "title": yours.get("title"), "hook": yours.get("hook"),
+              "premise": yours.get("premise"), "source_brief": yours.get("source_brief"), "setting": setting, "used": [], "invented": []}]
+    for i, row in enumerate(artifact.get("suggestions") or [], 1):      # Studio numbers them: never "yours", never twice
+        cards.append({**row, "id": f"studio-{i}", "origin": "studio", "label": "Studio's suggestion", "setting": setting})
+    return cards
 
 
 def run_preproduction(project, capability, pipe=tasks.PIPE, revision=None):
@@ -684,15 +816,46 @@ def run_preproduction(project, capability, pipe=tasks.PIPE, revision=None):
     directory = tasks.project_dir(project, pipe)
     task_inputs = {"project": str(project)}
     library_candidates = []
+    mode, setting = None, None
     if capability == "develop_source":
+        config = _load(os.path.join(directory, "project.yaml"))
+        mode = story_mode(config)
+        if not mode:
+            raise tasks.CapabilityTaskError("Choose Keep my story as written, or Suggest other directions too.")
         query_parts = []
-        for relative in ("project.yaml", "source/idea.md", "source/story.md"):
+        for relative in ("project.yaml", "source/idea.md", "source/story.md", "source/script.md", "source/script-text.txt"):
             path = os.path.join(directory, relative)
             if os.path.isfile(path):
                 query_parts.append(open(path, encoding="utf-8").read()[:20000])
-        library_candidates = knowledge_retrieval.retrieve(os.path.dirname(pipe), "\n".join(query_parts))
-        task_inputs["library_candidates"] = library_candidates
-        task_inputs["knowledge_retrieval"] = knowledge_retrieval.state(library_candidates)
+        # Dec 10: the setting comes first, from the source, before any retrieval
+        setting = tasks.project_setting(config)
+        if (config.get("project") or config).get("setting_by") == "showrunner":
+            setting = None                       # read again: the source may have changed since the last read
+        stated = {"setting": setting, "from": "project"} if setting else None
+        if not setting:
+            answer = state_setting(project, directory, "\n".join(query_parts[1:]) or "\n".join(query_parts), pipe)
+            setting = answer.get("setting")
+            if setting not in ("period", "modern"):
+                raise tasks.CapabilityTaskError("The Showrunner could not read period or modern from the source. Try again.")
+            save_project_setting(project, setting, pipe, by="showrunner")
+            stated = {"setting": setting, "from": "showrunner", "why": answer.get("why")}
+        task_inputs["story_mode"] = mode
+        task_inputs["setting"] = stated
+        if mode == "suggest":
+            root = os.path.dirname(pipe)
+            try:
+                if library_labels.unlabelled(root):      # a card nobody labelled yet gets its label before retrieval
+                    task_inputs["labelling"] = {k: v for k, v in library_labels.label(root).items() if k != "shelf"}
+            except Exception as exc:                     # an unlabelled card is not offered; the review shows how many
+                task_inputs["labelling"] = {"error": str(exc)[:300]}
+            excluded, recent = knowledge_feedback.recent_picked_sources(project, pipe)
+            # Dec 10: story directions draw on story concepts only; look and technique shelves shape later steps
+            library_candidates = knowledge_retrieval.retrieve(root, "\n".join(query_parts), setting=setting, exclude=excluded,
+                                                              libraries=STORY_LIBRARIES)
+            task_inputs["library_candidates"] = library_candidates
+            task_inputs["knowledge_retrieval"] = knowledge_retrieval.state(library_candidates, setting)
+            task_inputs["no_repeats"] = {"excluded": excluded, "from_projects": recent}
+            task_inputs["shelf"] = library_labels.shelf(root)
     if revision:
         task_inputs["revision"] = {"answers": revision.get("answers") or []}
     task = tasks.prepare(project, capability, scope={"project": str(project)}, inputs=task_inputs, runner="studio_seat_task", pipe=pipe)
@@ -716,12 +879,14 @@ Previous staged artifact:
 """
     library_note = ""
     retrieval = task_inputs.get("knowledge_retrieval") or {}
-    if retrieval.get("status") == "matched":
-        library_note = "For each direction, use at least three of these candidates across at least two libraries. Cite only paths from this list, explain why each shaped the direction, and put everything else in invented:\n" + yaml.safe_dump(library_candidates, allow_unicode=True, sort_keys=False)
-    elif capability == "develop_source":
-        library_note = ("Studio found too little relevant knowledge to ground these directions. Do not cite or force unrelated KB items. "
-                        "Return an empty used list for every direction and put your new creative work in invented. Retrieval status:\n"
-                        + yaml.safe_dump(retrieval, allow_unicode=True, sort_keys=False))
+    if capability == "develop_source" and mode == "suggest" and retrieval.get("status") == "matched":
+        library_note = ("For each Studio suggestion, use at least two of these library cards. They all fit a " + str(setting) + " story. "
+                        "Cite only paths from this list, explain why each shaped the suggestion, put everything else in invented, "
+                        "and leave library_gap empty:\n" + yaml.safe_dump(library_candidates, allow_unicode=True, sort_keys=False))
+    elif capability == "develop_source" and mode == "suggest":
+        library_note = ("Too few library cards fit a " + str(setting) + " story (" + str(retrieval.get("candidate_count", 0)) + " found). "
+                        "Do not cite or force unrelated cards. Return an empty used list for every suggestion, invent instead, "
+                        "and say so in library_gap in one sentence.")
     floor_plans, floor_note = None, ""
     if capability == "plan_shots":
         import geography
@@ -740,7 +905,11 @@ Previous staged artifact:
                            "needs it changed. Add room, camera_move and connection to every shot. Where two shots sit in different rooms or looks "
                            "with nothing joining them, fix it by the smallest change: put both in one room, or add the camera move that joins "
                            "them to the shot's motion_prompt, or add one bridging shot with a new id (for example S03b). Say in notes what you changed and why.")
-    prompt = f"""{spec['instruction']}
+    instruction, schema = spec["instruction"], spec["schema"]
+    if capability == "develop_source":
+        instruction, schema = ((DEVELOP_KEEP_INSTRUCTION, DEVELOP_KEEP_SCHEMA) if mode == "keep" else
+                               (DEVELOP_SUGGEST_INSTRUCTION.format(setting=setting), DEVELOP_SUGGEST_SCHEMA))
+    prompt = f"""{instruction}
 
 Studio selected and fingerprinted the complete knowledge pack below. Reopen every source now; earlier session reading does not count:
 {source_lines}
@@ -750,12 +919,12 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
 {library_note}
 {revision_note}{floor_note}
 """
-    result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=spec["schema"])
+    result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=schema)
     if result.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
     cited_sources = []
     if capability == "develop_source":
-        cited_sources = [row.get("path") for direction in (result.get("artifact") or {}).get("directions") or []
+        cited_sources = [row.get("path") for direction in (result.get("artifact") or {}).get("suggestions") or []
                          for row in direction.get("used") or [] if row.get("path")]
     failed = _verify_execution(project, task, result, card, pipe, required_sources=cited_sources)
     if failed:
@@ -804,13 +973,23 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
             if review:
                 result["artifact"]["supervisor_review"] = review
                 problems = problems + [f"Script supervisor, {f.get('shot')}: {f.get('problem')} Fix: {f.get('fix')}" for f in review.get("findings") or [] if f.get("blocker")]
+        # Dec 10: a missing reference picture is not something the plan's authors can repair; it waits for Grace
+        problems = problems + missing_reference_problems(directory, _load(os.path.join(directory, "project.yaml")))
         if problems:
             result["artifact"]["studio_check"] = problems
     if capability == "develop_source":
-        directions = result.get("artifact", {}).get("directions") or []
-        problem = story_direction_problem(directions, library_candidates, retrieval)
+        artifact = result.get("artifact") or {}
+        problem = story_options_problem(artifact, library_candidates, retrieval, mode=mode, setting=setting)
         if problem:
             return tasks.transition(project, task["id"], "failed", detail=problem, pipe=pipe)
+        artifact["story_mode"], artifact["setting_read"] = mode, task_inputs.get("setting")
+        if mode == "suggest":
+            artifact["directions"] = story_directions(artifact, setting)
+            artifact["library"] = {"shelf": task_inputs.get("shelf"), "fitting": len(library_candidates), "setting": setting,
+                                   "left_out_recent": len((task_inputs.get("no_repeats") or {}).get("excluded") or []),
+                                   "recent_projects": (task_inputs.get("no_repeats") or {}).get("from_projects") or [],
+                                   "gap": artifact.get("library_gap") or None}
+        result["artifact"] = artifact
     tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
     return tasks.transition(project, task["id"], "needs_approval", detail=f"{capability.replace('_', ' ')} staged for review; no canonical production files changed.", pipe=pipe)
 
@@ -850,7 +1029,8 @@ def preproduction_state(project, pipe=tasks.PIPE):
             latest[task["capability"]] = task
     setting = tasks.project_setting(_load(os.path.join(directory, "project.yaml")))
     return {"stages": [{"capability": name, "done": checks[name], "task": latest.get(name)} for name in order],
-            "next": next_capability, "complete": next_capability is None, "setting": setting}
+            "next": next_capability, "complete": next_capability is None, "setting": setting,
+            "story_mode": story_mode(_load(os.path.join(directory, "project.yaml")) if os.path.isfile(os.path.join(directory, "project.yaml")) else {})}
 
 
 def _has_rows(path, key):
@@ -1338,6 +1518,12 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
             atomic_write(path, story + f"\n\n<!-- Studio task: {task_id} -->\n", recover=True)
     elif capability == "build_bibles":
         characters = _require(artifact.get("characters"), "characters")
+        import lgc
+        aliases = {a for c in characters.values() if isinstance(c, dict) for a in c.get("aliases") or []} if isinstance(characters, dict) else set()
+        left_out = [f"{name} ({n} beats)" for name, n in lgc.recurring_cast(directory).items()
+                    if isinstance(characters, dict) and name not in characters and name not in aliases]
+        if left_out:     # Dec 10: animals included; the reference picture is made from this entry
+            raise tasks.CapabilityTaskError("The bibles leave out recurring characters: " + ", ".join(left_out) + ". Send them back to the Production designer.")
         scenes = _require(artifact.get("scenes"), "scenes")
         _write_yaml(directory, "bibles/project-look.yaml", {"project_look": artifact.get("project_look") or {}, "provenance": provenance})
         _write_yaml(directory, "bibles/characters.yaml", {"use_in_video_prompt": False, "characters": characters, "provenance": provenance})
@@ -1359,6 +1545,9 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
         incomplete = [row["id"] for row in shots if any(not row.get(key) for key in required)]
         if incomplete:
             raise tasks.CapabilityTaskError("shots missing required production fields: " + ", ".join(incomplete))
+        refs = missing_reference_problems(directory, _load(os.path.join(directory, "project.yaml")))
+        if refs:
+            raise tasks.CapabilityTaskError(" ".join(refs))
         import prop_checks
         import prop_refs
         proposals = artifact.get("recurring_props") or []
@@ -1402,7 +1591,7 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
     return tasks.transition(project, task_id, "completed", detail=f"Approved {capability.replace('_', ' ')} and wrote its canonical project artifacts.", pipe=pipe)
 
 
-def save_project_setting(project, setting, pipe=tasks.PIPE):
+def save_project_setting(project, setting, pipe=tasks.PIPE, by="grace"):
     if setting not in ("period", "modern"):
         raise tasks.CapabilityTaskError("Choose Period or Modern.")
     path = os.path.join(tasks.project_dir(project, pipe), "project.yaml")
@@ -1410,6 +1599,7 @@ def save_project_setting(project, setting, pipe=tasks.PIPE):
         with open(path, encoding="utf-8") as fh:
             config = yaml.safe_load(fh) or {}
         config.setdefault("project", {})["setting"] = setting
+        config["project"]["setting_by"] = by       # Dec 10: a setting Grace chose is kept; the Showrunner's is re-read each run
         atomic_write(path, yaml.safe_dump(config, allow_unicode=True, sort_keys=False), recover=True)
 
 
@@ -1437,7 +1627,7 @@ def approve_source_direction(project, task_id, direction_id, remix_note="", pipe
     with take_lock(source_path):
         write_text(source_path, text, recover=True)
     if setting:
-        save_project_setting(project, setting, pipe)
+        save_project_setting(project, setting, pipe, by="grace")
     provenance = {"task": task_id, "selected_direction": direction.get("id"), "used": direction.get("used") or [],
                   "invented": direction.get("invented") or [], "remix_note": note or None, "setting": setting,
                   "supplied": (task.get("inputs") or {}).get("library_candidates") or [],

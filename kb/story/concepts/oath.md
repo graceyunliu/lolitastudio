@@ -2,6 +2,7 @@
 id: oath
 kind: story_concept
 origin: [daoist_myth, modern_xianxia]
+library_setting: period
 ---
 
 # 誓约 (the oath that binds or severs)

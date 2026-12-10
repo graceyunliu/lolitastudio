@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # Ai种田文女主穿搭提示词来了！有喜欢种田的拿走！
 
 - **Account:** DD-拾光葵 (小红书)

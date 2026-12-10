@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 妆容 (makeup): 各朝代女子妆容图鉴 (#38) · 古典妆容美人面 (#31)
 
 - **#38 各朝代女子妆容** (2026-09-21, 83 likes, 65 saves) [link](https://www.xiaohongshu.com/explore/6ab0c4c8000000003401564e). `period`-leaning: every look cites a source.

@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Music video edit study: 7 reference edits Grace likes (Nov 30, 2026)
 
 Sources: 7 screen recordings of TikTok edits Grace saved (9 to 18 s each; landscape videos inside the phone frame, cropped for analysis). Sheets: `sources/20261130_mv_ref_1_sheet.png` to `_7_sheet.png` (a frame every 0.25 s). Sound and cuts: `sources/20261130_mv_refs_sound.png` (loudness, beats, cuts and transitions). Method: librosa for tempo, beats and loudness; frame-difference and colour cut detection on the cropped video; transitions checked by eye on the sheets. These are short excerpts, so they show how each edit moves, not whole structures.

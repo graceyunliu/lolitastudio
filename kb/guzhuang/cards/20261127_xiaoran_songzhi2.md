@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 宋式美学 ai宋制古装穿搭提示词 (eight more Song looks with prompts)
 
 - **Account:** 小燃玩AI (小红书), also `20261126_xiaoran_songzhi`, `20261125_xiaoran_zhongtian`

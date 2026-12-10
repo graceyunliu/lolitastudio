@@ -88,6 +88,36 @@ def project_health(project, pipe):
     }
 
 
+def recent_picked_sources(project, pipe, count=3):
+    """Library items behind the story direction Grace picked in her last `count` projects (Dec 10, no repeats).
+    Projects count in the order their direction was picked; projects with no pick don't use a slot. A project in
+    the same series (same universe) as this one is exempt: its items may come back. -> (paths, [project ids])"""
+    directory = _project_dir(project, pipe)
+    me = os.path.basename(os.path.normpath(directory))
+    def universe(d):
+        cfg = _read_yaml(os.path.join(d, "project.yaml"))
+        value = (cfg.get("project") or cfg).get("universe")
+        return str(value).strip() if value else ""
+    mine = universe(directory)
+    root = os.path.join(pipe, "projects")
+    picks = []
+    for name in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+        other = os.path.join(root, name)
+        if name == me or name.startswith(("_", ".")) or not os.path.isfile(os.path.join(other, "project.yaml")):
+            continue
+        chosen = [row for row in events(other, pipe) if row.get("event") == "selected" and row.get("capability") == "develop_source"]
+        if chosen:
+            picks.append((chosen[-1].get("at") or "", name, other, chosen[-1].get("sources") or []))
+    picks.sort(reverse=True)
+    paths, used = set(), []
+    for _at, name, other, sources in picks[:count]:
+        if mine and universe(other) == mine:
+            continue
+        paths.update(sources)
+        used.append(name)
+    return sorted(paths), used
+
+
 def aggregate(pipe):
     """Aggregate observed evidence without mutating the lifecycle registry."""
     projects = os.path.join(pipe, "projects")

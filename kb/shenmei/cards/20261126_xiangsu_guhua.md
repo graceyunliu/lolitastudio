@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 中国古画里的高级配色 (palettes from classical Chinese painting)
 
 - **Account:** 像素与玫瑰 (小红书). Third post from this account in the KB (also `_houjin`, `_macaron`).

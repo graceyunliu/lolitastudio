@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 老祖宗的头饰审美太绝了 (a guide to 汉服 head ornaments)
 
 - **Account:** 青也集 (小红书), a 新中式 hair accessory brand ("把东方审美，戴进日常细节里")

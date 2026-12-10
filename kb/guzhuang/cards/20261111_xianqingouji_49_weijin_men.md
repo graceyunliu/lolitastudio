@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 魏晋男子穿搭图鉴 (Wei-Jin men, eight archetypes)
 
 - **Account:** 闲情偶寄, post #49, 2026-09-11, [link](https://www.xiaohongshu.com/explore/6aa375d2000000001001cf07)

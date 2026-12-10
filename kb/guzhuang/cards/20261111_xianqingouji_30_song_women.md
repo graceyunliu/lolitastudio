@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 宋代女子穿搭图鉴 (Song women, eight occasions)
 
 - **Account:** 闲情偶寄, post #30, 2026-09-30, [link](https://www.xiaohongshu.com/explore/6abca0a6000000000b004a52)

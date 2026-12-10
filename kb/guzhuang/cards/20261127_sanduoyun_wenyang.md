@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 古代纹样有多美？一纹一意 (12 patterns and their meanings)
 
 - **Account:** 三朵云

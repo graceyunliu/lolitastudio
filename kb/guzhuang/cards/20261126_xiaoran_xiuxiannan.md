@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 超帅！古风修仙文男穿搭提示词分享 (eight 修仙 male leads)
 
 - **Account:** 小燃玩AI (小红书), third post in the KB (also `_zhongtian`, `_songzhi`)

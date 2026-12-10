@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 配色｜好看高级的配色公式（38） (watercolor bloom palettes)
 
 - **Account:** Wynne_雾屿 (小红书), a numbered palette series (this is #38)

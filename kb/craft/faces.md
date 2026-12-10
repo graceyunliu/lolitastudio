@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Face vocabulary
 
 How a face acts inside a clip (expressions written as physical actions, several emotions in one close-up, calm or straining by character): `seedance-prompting.md`, "Faces".

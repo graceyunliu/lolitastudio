@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 如果穿越到古代，你会选择哪套汉服？ (women's costume sheets)
 
 - **Account:** 闲情偶寄, post #10, 2026-11-01, [link](https://www.xiaohongshu.com/explore/6ae73124000000001802f7a5)

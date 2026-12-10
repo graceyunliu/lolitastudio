@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 配色灵感01 | 把石头变成色卡 (turning stones into palettes)
 
 - **Account:** 六感 (小红书)

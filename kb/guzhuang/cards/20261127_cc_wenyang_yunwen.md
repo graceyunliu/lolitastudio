@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 传统纹样的浪漫 (36 line patterns and 48 named clouds)
 
 - **Account:** 小红薯CC

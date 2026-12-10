@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 世界上最好看的马卡龙配色 (macaron palettes)
 
 - **Account:** 像素与玫瑰 (小红书), same as the 后劲 post

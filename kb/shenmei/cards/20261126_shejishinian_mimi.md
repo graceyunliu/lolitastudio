@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 世界上最有秘密感的配色 (the most secretive palettes)
 
 - **Account:** 我的设计十年 (小红书)

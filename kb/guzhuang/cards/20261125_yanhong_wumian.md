@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 谁能拒绝古风美人的五面人生 (five lives, five crafts)
 
 - **Account:** 嫣红一抹霞 (小红书)

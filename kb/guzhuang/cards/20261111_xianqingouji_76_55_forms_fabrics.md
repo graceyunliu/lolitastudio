@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 汉服的几种基本形制 (#76) · 盘点汉服的八大面料 (#55)
 
 - **#76** (2026-06-30, 254 likes, 190 saves, 75%) [link](https://www.xiaohongshu.com/explore/6a438dda0000000016025db5). Caption: "衣裳制 深衣制 襦裙制 袍服制 罩衫类".

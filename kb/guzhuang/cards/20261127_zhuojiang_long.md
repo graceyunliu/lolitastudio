@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 中国各朝代的龙，都有什么不同？ (the dragon by dynasty)
 
 - **Account:** 琢匠 (makes 唐玄甲-style metal pieces; post ends with their Tang dragon helmet)

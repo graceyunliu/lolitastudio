@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 落花流水：一个成语，怎么成了纹样名？
 
 - **Account:** 东方五境 (小红书), a pattern explainer series (next: 龟背纹)

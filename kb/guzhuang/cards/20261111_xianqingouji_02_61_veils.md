@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代女子面纱图鉴 (#2) · 罗纱轻覆面 (#61)
 
 - **#2** (2026-08-13, 1,822 likes, 1,050 saves, 58%) [link](https://www.xiaohongshu.com/explore/6a7defe3000000002403ce4f). Caption lists: 幂䍠｜帷帽｜透额罗｜素罗面衣｜珠络面纱｜合欢障面｜缣巾障面｜凤纹薄绡面障.

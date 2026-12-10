@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 漫剧里面最详细的法术大招提示词 (24 仙侠 spell effects)
 
 - **Account:** 西安幻象AIGC马老师 (小红书). 204 likes, 240 saves (118%). Posted 2026-07-28. Seen 2026-11-26

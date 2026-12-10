@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 宪宗后宫三十五妃 (35 consorts of the 宪宗 harem, game fan portraits)
 
 - **Account:** 不摸鱼了起床奋斗 (小红书)

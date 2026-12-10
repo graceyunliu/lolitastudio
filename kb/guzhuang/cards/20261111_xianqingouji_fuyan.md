@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 穿越到古代赴宴，你选择穿哪件呢？
 
 - **Account:** 闲情偶寄 (小红书); linked group 国风汉服交流分享

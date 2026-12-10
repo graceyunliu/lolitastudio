@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代女子头饰图鉴 (#65) · 中国女子头上花饰图鉴 (#75)
 
 - **#65 头饰** (2026-08-16, 66 likes, 41 saves) [link](https://www.xiaohongshu.com/explore/6a813ed700000000250075e9). Caption: "笄许成年，簪定同心；钗分两股，步摇生姿；华胜映娇颜，花钿点朱唇；梳篦藏青丝，凤冠许一生。"

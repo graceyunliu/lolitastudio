@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 唐代最华丽的配色 (the most lavish Tang palettes)
 
 - **Account:** 像素与玫瑰 (小红书). Fourth post from this account in the KB.

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代帷帽图鉴 | 帷帽垂，半掩眉
 
 - **Account:** 闲情偶寄, post #47, 2026-09-12, [link](https://www.xiaohongshu.com/explore/6aa56b8e0000000026017e3f)

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 分享特别貌美的披肩手稿 (shawl sheets by era)
 
 - **Account:** 闲情偶寄, post #8, 2026-11-03, [link](https://www.xiaohongshu.com/explore/6ae9628f00000000030047a4)

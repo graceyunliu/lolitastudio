@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 许兰香的衣橱 (兰香如故)
 
 - **Account:** 闲情偶寄, post #15, 2026-10-27, [link](https://www.xiaohongshu.com/explore/6ae02345000000001503a285)

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 中式珍宝图鉴 (Chinese treasure posters, with the prompt)
 
 - **Account:** 暮梨 (小红书)

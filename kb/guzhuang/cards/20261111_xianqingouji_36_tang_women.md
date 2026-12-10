@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 唐制汉服图鉴 (Tang women, eight looks)
 
 - **Account:** 闲情偶寄, post #36, 2026-09-23, [link](https://www.xiaohongshu.com/explore/6ab37691000000000b0049f4)

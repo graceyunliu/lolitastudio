@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Camera paths without 3D
 
 Source: a Douyin tutorial on Cinemap + TapNow (2026-11-11) and the reply in that chat. In that tutorial the 3D world only produces a **reference video of the camera path**; the real footage comes from a scene image plus that reference. So the question is how to get a path to the model. From easiest to most control:

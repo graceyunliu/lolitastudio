@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 四大名绣差在哪？答案在针上 (the four great embroideries)
 
 - **Account:** Top猫 (小红书). 6 likes, 5 saves. Posted 2026-11-26. Seen 2026-11-26

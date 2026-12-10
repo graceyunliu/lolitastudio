@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 十图看懂中国色｜秋天为什么这么好看 (autumn in five Chinese colors)
 
 - **Account:** 万象棱镜 (小红书), series 十图看懂中国色

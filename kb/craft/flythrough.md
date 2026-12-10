@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # One-take flythroughs (一镜到底) on Eigen
 
 Source: the `feixing` (Eigen 一镜到底) and `feixing169` (16:9) tests, Nov 23 2026. The cinematographer, production designer, creative director and research strategist each reviewed the work; their notes are in `pipeline/projects/feixing/source/`. Matching lessons: L042 and L044 to L054 in `pipeline/rules/lessons.yaml`.

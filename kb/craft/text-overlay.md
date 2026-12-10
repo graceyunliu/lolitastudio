@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Text on screen
 
 ## Video captions (魏娆 / 替嫁第一日 spec, EXP-002, 2026-11-06)

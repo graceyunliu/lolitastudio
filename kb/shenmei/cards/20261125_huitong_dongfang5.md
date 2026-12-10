@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 东方美学5种打开方式｜提示词直接抄 (five 新中式 looks with prompts)
 
 - **Account:** 汇同资源 (小红书)

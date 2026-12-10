@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 见过敦煌的云，才懂什么叫「行云流水」 (Dunhuang cloud patterns)
 
 - **Account:** 敦煌美术研究所研究员 (小红书)

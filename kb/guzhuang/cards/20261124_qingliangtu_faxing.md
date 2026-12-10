@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古装女主发型提示词 (45 heroine hairstyles as prompt words)
 
 - **Account:** 清凉兔 (小红书), AI art creator ("纯原创，禁止搬运")

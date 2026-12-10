@@ -2,6 +2,7 @@
 id: promise-broken
 kind: story_concept
 origin: [guzhuang, tragic_romance, frontier_war]
+library_setting: period
 ---
 
 # 等我回来 (the promise that breaks)

@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Camera moves (运镜): rules, prompt writing and the test log
 
 The moves themselves are cards in the technique deck: `techniques.yaml` (readable page `techniques.md`), one card per move with every alias and every prompt example from the posts. The six lists that used to be here (16-move vocabulary, eight director moves, AIGC advanced moves, 100 moves part 1, AI 漫剧 15 moves, 24 漫剧 moves) and the director's vocabulary were deduped into it on 2026-11-29 (59 cards from about 120 entries; the old page is in `lolitagc/_to_delete/kb-camera-dedupe-2026-11-29/`). Find a move: `python3 pipeline/tools/techniques.py find 甩镜`. **All moves are untested unless a card or the test log below says otherwise.**

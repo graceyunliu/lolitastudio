@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 每天一个超赞提示词｜东方美学海报绝了 (big color fields, tiny scene, again)
 
 - **Account:** 驼鹿画布

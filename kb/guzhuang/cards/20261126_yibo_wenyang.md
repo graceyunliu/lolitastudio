@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 老祖宗留下的东方纹样 (nine traditional patterns)
 
 - **Account:** 移博 (小红书), a museum-style gift brand (mirrors, bookmarks, tea cups)

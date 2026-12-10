@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 魏娆的衣橱（二）纯享版 (嫁金钗)
 
 - **Account:** 闲情偶寄, post #12, 2026-10-31, [link](https://www.xiaohongshu.com/explore/6ae5690e0000000016019329)

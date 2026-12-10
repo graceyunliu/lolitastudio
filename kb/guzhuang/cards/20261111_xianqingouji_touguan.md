@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代漂亮的头冠～ (古代头冠图鉴)
 
 - **Account:** 闲情偶寄 (小红书), album 古代女子的妆造，配饰

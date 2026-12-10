@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # Garment structure: sleeves (#77, #22), collars (#43), tops (#45)
 
 Four 图鉴 posts that name the parts of a garment. The most useful vocabulary on the account; feeds `vocab.md` directly.

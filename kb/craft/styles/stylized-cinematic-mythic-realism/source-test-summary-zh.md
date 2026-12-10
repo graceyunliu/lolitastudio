@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 ## 《九万字》视觉测试总结
 
 ### 最终选择：Style B — Stylized Cinematic Realism

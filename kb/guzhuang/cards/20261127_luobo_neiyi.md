@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古人女子的内衣演变 (women's underlayers by dynasty)
 
 - **Account:** 要活 100 岁的萝卜

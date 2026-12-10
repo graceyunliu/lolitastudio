@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 世界上最有后劲的配色 (palettes that grow on you)
 
 - **Account:** 像素与玫瑰 (小红书)

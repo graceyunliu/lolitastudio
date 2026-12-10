@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 7大类经典宋制汉服搭配 (a week of Song looks, 古风一周宋制LOOK)
 
 - **Account:** 古谷观古 (小红书), series 古人一周 (earlier episodes: 步摇, 禁步, rings, shoes)

@@ -2,6 +2,7 @@
 id: must-kill-the-beloved
 kind: story_concept
 origin: [modern_xianxia, tragic_romance]
+library_setting: period
 ---
 
 # 爱人必须死 (loving someone you have to kill)

@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 配色｜好看高级的配色公式（30） (crystal fantasy palettes)
 
 - **Account:** Wynne_雾屿 (小红书), same numbered series as #38

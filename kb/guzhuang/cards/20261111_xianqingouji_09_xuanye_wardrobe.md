@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 宣夜的衣橱 (无忧渡)
 
 - **Account:** 闲情偶寄, post #9, 2026-11-02, [link](https://www.xiaohongshu.com/explore/6ae84e98000000001802f550)

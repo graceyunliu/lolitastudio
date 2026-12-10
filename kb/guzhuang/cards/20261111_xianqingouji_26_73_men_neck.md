@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代男子颈饰 (#26) · 古风美男子颈饰图鉴 (#73)
 
 - **#26** (2026-10-05, 68 likes, 53 saves) [link](https://www.xiaohongshu.com/explore/6ac38ceb0000000018005fae). Marked "古风艺术设定" (art design, not history).

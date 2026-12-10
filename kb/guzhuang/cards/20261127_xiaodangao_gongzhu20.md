@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 历史上有名的20位公主 (twenty historical princesses, chibi)
 
 - **Account:** 小蛋糕🍰 (reposted; art signed 枳若)

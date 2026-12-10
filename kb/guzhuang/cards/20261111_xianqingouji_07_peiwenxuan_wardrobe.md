@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 裴文宣的衣橱 (度华年)
 
 - **Account:** 闲情偶寄, post #7, 2026-11-03, [link](https://www.xiaohongshu.com/explore/6ae9a3ae0000000003015527)

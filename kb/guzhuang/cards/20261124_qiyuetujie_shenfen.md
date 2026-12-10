@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代女子的十种身份 (ten identities of women in ancient China, 古风身份图鉴)
 
 - **Account:** 七月图解 (小红书), "图解历史·轻松讲懂"

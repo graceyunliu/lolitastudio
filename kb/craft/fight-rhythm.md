@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Fight rhythm (武打节奏): when and in what order
 
 The phases come from Peking opera percussion (锣鼓经: flurry, stop, pose) and the `wuxia` style lean in `techniques.yaml`, tested against references R1 to R29 (table below). Brackets such as [R1, R2] name the references that support a rule; "seed" means none has tested it yet.

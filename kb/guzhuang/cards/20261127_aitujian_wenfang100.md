@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 一百样文房，古人书桌多讲究 (100 scholar's desk objects)
 
 - **Account:** AI图鉴（全）

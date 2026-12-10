@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 那些12花令×非遗的搭配 (twelve flower-months paired with crafts)
 
 - **Account:** 画画的兔 (original illustrator; the post forbids copying, feeding to AI and reuse; keep as taste reference only)

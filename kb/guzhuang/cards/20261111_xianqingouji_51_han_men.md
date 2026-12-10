@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 汉代男子穿搭图鉴 (Han men, by role and occasion)
 
 - **Account:** 闲情偶寄, post #51, 2026-09-08, [link](https://www.xiaohongshu.com/explore/6a9f9af3000000002502ea93)

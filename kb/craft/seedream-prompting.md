@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Seedream prompting
 
 Sources: fal's Seedream 5 prompting guide, an aireiter Seedream 5 Pro guide, a Reddit thread on camera angles, Dreamina's camera-angle page (makeathon chat, 2026-11-10), plus lessons from the 魏娆 and EXP-003 productions. Seedream is prompted differently from Claude or Midjourney.

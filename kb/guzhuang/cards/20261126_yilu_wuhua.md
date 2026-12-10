@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 连环画丨佛门五朵圣花 (five sacred Buddhist flowers)
 
 - **Account:** 驿路拾遗 (小红书). 253 likes, 164 saves (65%), 8 comments. Posted 2026-11-23. Seen 2026-11-26

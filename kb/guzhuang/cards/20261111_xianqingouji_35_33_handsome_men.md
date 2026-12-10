@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代八位美男子 (一) 如切如磋 · (二) (sixteen famously handsome men)
 
 - **Account:** 闲情偶寄, posts #35 (2026-09-24, 238 likes, 103 saves) and #33 (2026-09-27, 120 likes, 72 saves). [#35](https://www.xiaohongshu.com/explore/6ab4cf2c000000001403b999) · [#33](https://www.xiaohongshu.com/explore/6ab8f9070000000018005509)

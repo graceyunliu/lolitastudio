@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 中国十大传世名画，你认识几幅？ (ten classic paintings)
 
 - **Account:** 图鉴事务所

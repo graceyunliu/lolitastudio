@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 汉朝女子穿搭 · 汉代穿搭图鉴 (Han women, eight looks)
 
 - **Account:** 闲情偶寄, post #52, 2026-09-07, [link](https://www.xiaohongshu.com/explore/6a9eb6c00000000025036878)

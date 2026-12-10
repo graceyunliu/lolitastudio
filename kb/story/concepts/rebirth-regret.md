@@ -2,6 +2,7 @@
 id: rebirth-regret
 kind: story_concept
 origin: [web_fiction, rebirth, modern_or_guzhuang]
+library_setting: any
 ---
 
 # 重生弥补 (a second life to undo a regret)

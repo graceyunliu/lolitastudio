@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Technique deck (generated from techniques.yaml; edit the YAML, not this page)
 
 112 cards, camera and edit moves in one deck (Grace, Nov 29 2026). Deduped from the six lists that were in `camera-moves.md`, plus `editing.md` and the montage tool. `where` says if a move is written into the shot (prompt), done after (edit) or both. Styles not listed are untested. Run `python3 pipeline/tools/techniques.py` after any change: it refuses a second card for a name that already exists.

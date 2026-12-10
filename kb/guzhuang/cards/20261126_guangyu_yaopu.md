@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 中国古代医药药铺图鉴 (an ancient pharmacy, three infographics)
 
 - **Account:** 光遇时来 (小红书). 4 likes, 1 save. Posted 2026-11-26. Seen 2026-11-26

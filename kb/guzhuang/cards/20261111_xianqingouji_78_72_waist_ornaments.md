@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代女子腰间佩饰大全 (#78) · 古风美男子腰饰图鉴 (#72)
 
 - **#78 women** (2026-06-13, 1,301 likes, 949 saves, 73%) [link](https://www.xiaohongshu.com/explore/6a2cf4d7000000001700a8c8). Caption: "so pretty, so ethereal."

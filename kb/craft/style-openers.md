@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Style openers and closers
 
 Source: 穷奇 poster style comparison (2026-11-09). To compare styles fairly, keep the subject paragraphs identical and change only the opener and closer. Same seed and aspect ratio for every version.

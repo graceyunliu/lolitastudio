@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古装女主发型提示词 (27 heroine hairstyles with role tags)
 
 - **Account:** 月亮🌜

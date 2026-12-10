@@ -2,6 +2,7 @@
 id: qiongqi
 kind: story_concept
 origin: [shanhaijing, xianxia]
+library_setting: period
 ---
 
 # 穷奇 (Qiongqi) · lore card

@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 宋代绝美配色 (marble ink palettes)
 
 - **Account:** 美图分享

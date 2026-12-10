@@ -12,7 +12,13 @@ LIBRARIES = {
     "shenmei": "kb/shenmei/cards",
     "craft": "kb/craft",
 }
-STOP = {"the", "and", "with", "from", "this", "that", "video", "project", "story", "about", "into", "for", "a", "an", "of", "to", "in"}
+STOP = {"the", "and", "with", "from", "this", "that", "video", "project", "story", "about", "into", "for", "a", "an", "of", "to", "in",
+        # Dec 10: filler words matched fight manuals to a breakup story; they carry no story meaning
+        "her", "his", "him", "she", "they", "them", "their", "you", "your", "our", "its", "are", "was", "were", "has", "have",
+        "had", "not", "but", "all", "one", "two", "who", "what", "when", "then", "than", "after", "again", "before", "over",
+        "out", "off", "just", "only", "also", "each", "every", "some", "more", "most", "very", "can", "will", "would", "should",
+        "things", "thing", "meet", "meets", "grace", "studio", "format", "title", "setting", "modern", "period", "short",
+        "narrative", "scene", "scenes", "shot", "shots", "beat", "beats", "line", "lines", "time", "first", "last", "here", "there"}
 
 
 def _tokens(text):
@@ -32,6 +38,18 @@ def _title(path, text):
     return match.group(1).strip() if match else os.path.splitext(os.path.basename(path))[0].replace("-", " ")
 
 
+LABELS = ("period", "modern", "any")
+
+
+def label(meta):
+    """A card's library label: `library_setting`, or a plain `setting` whose value is exactly a label (cards written
+    by other sessions use that); any other `setting` value is the card's own field, not a label."""
+    for key in ("library_setting", "setting"):
+        if (meta or {}).get(key) in LABELS:
+            return meta[key]
+    return None
+
+
 def index(root):
     rows = []
     for library, relative in LIBRARIES.items():
@@ -49,20 +67,31 @@ def index(root):
                 except (OSError, UnicodeDecodeError):
                     continue
                 meta = _frontmatter(text)
+                if name.endswith((".yaml", ".yml")):     # a YAML library file keeps its label as a top-level line
+                    found = re.search(r"(?m)^(?:library_)?setting:\s*([a-z]+)", text)
+                    meta = {**meta, "library_setting": found.group(1) if found else None}
                 tags = []
                 for key in ("origin", "feeling", "use", "tags"):
                     value = meta.get(key) or []
                     tags += value if isinstance(value, list) else [value]
                 rows.append({"path": os.path.relpath(path, root), "library": library, "title": _title(path, text),
+                             "setting": label(meta),
                              "tags": [str(value) for value in tags if value], "tokens": _tokens(text[:20000]),
                              "sha256": hashlib.sha256(text.encode()).hexdigest()})
     return rows
 
 
-def retrieve(root, query, limit=9):
+def retrieve(root, query, limit=9, *, setting=None, exclude=(), libraries=None):
+    """Library cards relevant to the query. With a setting, only cards labelled for it or for any setting are
+    offered (bin/library_labels.py); unlabelled cards are left out. `exclude` removes paths (no repeats, Dec 10)."""
     wanted = _tokens(query)
     ranked = []
+    skip = set(exclude or ())
     for row in index(root):
+        if row["path"] in skip or (libraries and row["library"] not in libraries):
+            continue
+        if setting and row.get("setting") not in (setting, "any"):
+            continue
         overlap = wanted & row["tokens"]
         tag_overlap = wanted & _tokens(" ".join(row["tags"]))
         relevance = len(overlap) * 10 + len(tag_overlap) * 5
@@ -74,25 +103,16 @@ def retrieve(root, query, limit=9):
         ranked.append((score, row["path"], {**row, "matched": sorted(overlap | tag_overlap)[:8],
                                              "score": score, "confidence": "strong" if score >= 20 else "possible"}))
     ranked.sort(key=lambda item: (-item[0], item[1]))
-    # Seed the result with several libraries, then fill by relevance. This keeps
-    # sparse one-line ideas from collapsing into one giant visual library.
-    chosen, used = [], set()
-    for library in LIBRARIES:
-        match = next((row for _score, _path, row in ranked if row["library"] == library), None)
-        if match and match["path"] not in used:
-            chosen.append(match); used.add(match["path"])
-    for _score, _path, row in ranked:
-        if len(chosen) >= limit:
-            break
-        if row["path"] not in used:
-            chosen.append(row); used.add(row["path"])
-    return [{key: row[key] for key in ("path", "library", "title", "tags", "matched", "score", "confidence", "sha256")}
-            for row in chosen[:limit]]
+    # Dec 10 (Grace): no more "one card from every library" seeding. It handed a finished modern script a guzhuang
+    # card just to fill a library slot. Cards are offered by relevance only, from the shelf that fits.
+    return [{key: row[key] for key in ("path", "library", "title", "tags", "setting", "matched", "score", "confidence", "sha256")}
+            for _score, _path, row in ranked[:limit]]
 
 
-def state(rows):
-    """Whether retrieval is broad enough to shape story options without forcing irrelevant references."""
+def state(rows, setting=None):
+    """Whether enough fitting cards were found to shape Studio's suggestions without forcing unrelated ones."""
     libraries = sorted({row.get("library") for row in rows or [] if row.get("library")})
-    usable = len(rows or []) >= 3 and len(libraries) >= 2
-    return {"status": "matched" if usable else "insufficient", "candidate_count": len(rows or []),
-            "libraries": libraries, "reason": None if usable else "fewer than three relevant items across two libraries"}
+    usable = len(rows or []) >= 3
+    where = f" for a {setting} story" if setting else ""
+    return {"status": "matched" if usable else "insufficient", "candidate_count": len(rows or []), "setting": setting,
+            "libraries": libraries, "reason": None if usable else f"fewer than three relevant library cards fit{where}"}

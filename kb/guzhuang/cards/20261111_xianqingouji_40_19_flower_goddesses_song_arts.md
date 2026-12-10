@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代十二花神图鉴 (#40) · 宋代四艺 (#19)
 
 - **#40 快来看看你的生辰花神是什么？** (2026-09-20, 347 likes, 201 saves, 38 shares) [link](https://www.xiaohongshu.com/explore/6aaf709f000000000d026f92). A "find your birth-month flower goddess" hook post.

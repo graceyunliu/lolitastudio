@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 好有韵味的东方美学 指令自取 (big color fields with tiny scenes)
 
 - **Account:** Doris (小红书)

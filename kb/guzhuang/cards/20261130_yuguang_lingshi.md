@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 仙侠灵饰图鉴 (six 仙侠 magic accessories)
 
 - **Account:** 与光教育AIGC (Chengdu AIGC course)

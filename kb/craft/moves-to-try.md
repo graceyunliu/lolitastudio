@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Moves to try (fight-move to-try list)
 
 Status: **untested** unless the Result column says otherwise. Started Dec 7, 2026 (Grace: "why do we keep using the same moves?", AGE-417). This is the fight side of `to-try.md` on the camera side. Every move here is welcome in a real prompt: mark it untested and say what to watch in the first take. Write each one in the house format from `fight-prompts.md` section 17: the name, then a description, with 起 / 出 / 收 for power moves and both fighters described in every exchange. Fit the move to the weapon, or to no weapon (rule 5).

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 谢征的衣橱 (逐玉)
 
 - **Account:** 闲情偶寄, post #11, 2026-11-01, [link](https://www.xiaohongshu.com/explore/6ae705a40000000006020822)

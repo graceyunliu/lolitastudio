@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 张艺谋水墨电影风格 (《影》) · prompt library
 
 Source: 小红书 X-Pem, "AI张艺谋水墨电影风格提示词skill", 中国导演美学 第四十二期 (12 slides, saved Nov 11, 2026). Prompts were written for Midjourney v8.2. Screenshots in `refs/`.

@@ -2,6 +2,7 @@
 id: wedding-as-cage
 kind: story_concept
 origin: [guzhuang, imperial_court, political_marriage]
+library_setting: period
 ---
 
 # 婚礼即囚笼 (a wedding that is a cage)

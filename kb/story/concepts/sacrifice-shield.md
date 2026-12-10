@@ -2,6 +2,7 @@
 id: sacrifice-shield
 kind: story_concept
 origin: [modern_xianxia, tragic_romance]
+library_setting: period
 ---
 
 # 舍身挡劫 (taking the blow meant for the other)

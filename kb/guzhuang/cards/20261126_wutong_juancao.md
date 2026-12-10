@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 一些卷草纹样结构 (scrolling vine structures)
 
 - **Account:** 梧桐 (小红书)

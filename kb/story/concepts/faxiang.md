@@ -2,6 +2,7 @@
 id: faxiang
 kind: story_concept
 origin: [daoist, buddhist, modern_xianxia]
+library_setting: period
 ---
 
 # 法相 (the spirit form rising behind a person)

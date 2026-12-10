@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 审美能力强的人的特征 (traits of people with strong taste)
 
 - **Account:** 麦克不白 (小红书)

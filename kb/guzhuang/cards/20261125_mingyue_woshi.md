@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 穿越回古代，你想住进哪间卧室 (which ancient bedroom would you live in)
 
 - **Account:** 明月迢迢 (小红书)

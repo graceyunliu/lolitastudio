@@ -2,6 +2,7 @@
 id: flirt-fight
 kind: story_concept
 origin: [guzhuang, wuxia, sweet_romance]
+library_setting: period
 ---
 
 # 打情骂俏 (a fight that is really flirting)

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 魏娆 | 君黛的发饰一览 (嫁金钗)
 
 - **Account:** 闲情偶寄, post #14, 2026-10-28, [link](https://www.xiaohongshu.com/explore/6ae1c76c0000000022034ff5)

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 去药王谷逛一逛 (a 仙侠 medicine-sect valley as a map set)
 
 - **Account:** 七月小猫咪 (web-novel author)

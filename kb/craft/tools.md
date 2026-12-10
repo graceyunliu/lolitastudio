@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Open-source video tools and agent skills (scouted, not installed)
 
 Repos people pair with Claude Code or Codex for generating and editing video. ffmpeg-skill and HyperFrames are wired into Studio (2026-11-27); the rest are not installed. Star counts checked with `gh search` on 2026-11-26.

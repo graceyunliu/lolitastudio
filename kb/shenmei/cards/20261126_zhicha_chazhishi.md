@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 喝茶小白直接抄 (tea guide infographics)
 
 - **Account:** 知茶的小茶站 (小红书)

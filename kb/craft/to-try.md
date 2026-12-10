@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # To try
 
 Every camera, edit and look technique saved but not yet tested. Untested is not a reason to leave something out (Grace, Dec 8: "We shouldn't keep them off the table just because they haven't been tested").

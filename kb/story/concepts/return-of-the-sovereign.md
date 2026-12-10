@@ -2,6 +2,7 @@
 id: return-of-the-sovereign
 kind: story_concept
 origin: [costume_court, xianxia]
+library_setting: period
 ---
 
 # 归位 (the fallen ruler who returns)

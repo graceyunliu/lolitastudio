@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 历代男子穿搭图鉴 (men's dress, era by era)
 
 - **Account:** 闲情偶寄, post #32, 2026-09-28, [link](https://www.xiaohongshu.com/explore/6aba194d0000000018010f91)

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 半夏的衣橱 (无忧渡)
 
 - **Account:** 闲情偶寄, post #13, 2026-10-30, [link](https://www.xiaohongshu.com/explore/6ae43e98000000001200aa1d)

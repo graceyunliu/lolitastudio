@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Fight prompts: how to write one, one example, our move dictionary
 
 What the prompt step needs: the anatomy of a good fight prompt, one full example word for word (section 1), our tests, and the move dictionary (section 17). Fifteen more prompts from saved posts are kept word for word in `sources/fight-refs/fight-prompts-library.md` (index below; not loaded). Rhythm: `fight-rhythm.md`. Rules: `action-principles.md`. Moves as cards: `techniques.yaml`. Transcription guesses are in square brackets with a question mark, like [地?].

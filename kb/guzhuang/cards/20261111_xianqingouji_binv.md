@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 明天要去赴宴，婢女帮你选了几套衣服，你打算穿哪件呢？
 
 - **Account:** 闲情偶寄 (小红书), album 手稿类, group 国风汉服交流分享

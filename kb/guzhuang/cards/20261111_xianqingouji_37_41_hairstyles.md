@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代男子经典发型 (#37) · 古代女子的经典发型 (#41)
 
 - **#37 men** (2026-09-22, 1,590 likes, 1,153 saves, 73%, 211 comments) [link](https://www.xiaohongshu.com/explore/6ab1efca0000000036029d56)

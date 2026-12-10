@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Editing (after the clips are generated)
 
 How to cut, pace, join, grade and check Grace's films. The Editor seat reads this at the edit gate. Rules marked **proven** come from Grace's own productions (and live in `pipeline/rules/lessons.yaml`); everything else is from saved posts and is **untested** until a test log line says otherwise.

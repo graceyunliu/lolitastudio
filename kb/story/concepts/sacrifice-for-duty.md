@@ -2,6 +2,7 @@
 id: sacrifice-for-duty
 kind: story_concept
 origin: [republican_era, tragic_romance, wuxia]
+library_setting: period
 ---
 
 # 舍生取义 (giving your life for what you must do)

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 翻开古籍才发现，古人护肤比我还讲究 (12 ancient beauty products)
 
 - **Account:** 小满中式生活图鉴 (also `20261127_xiaoman_shihe`)

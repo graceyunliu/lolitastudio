@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 魏娆 | 君黛的衣橱 (嫁金钗)
 
 - **Account:** 闲情偶寄 (小红书), post #17, 2026-10-25, [link](https://www.xiaohongshu.com/explore/6adde681000000002c0133dc)

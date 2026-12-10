@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 图腾 · 是信仰，也是流动的艺术 (Chinese totems)
 
 - **Account:** 春风有宴 (小红书). 14 likes, 9 saves. Posted 2026-11-21. Seen 2026-11-26

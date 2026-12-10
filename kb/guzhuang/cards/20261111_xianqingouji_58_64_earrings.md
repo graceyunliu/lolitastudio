@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 各朝代女子耳饰图鉴 (#58) · 古代女子耳饰图鉴 (#64)
 
 - **#58 by era** (2026-09-01, 40 likes, 41 saves) [link](https://www.xiaohongshu.com/explore/6a96e4c6000000000d02412a)

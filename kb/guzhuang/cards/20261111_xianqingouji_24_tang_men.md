@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 唐朝男子穿搭 (Tang men, eight types)
 
 - **Account:** 闲情偶寄, post #24, 2026-10-09, [link](https://www.xiaohongshu.com/explore/6ac8d1970000000014000f63)

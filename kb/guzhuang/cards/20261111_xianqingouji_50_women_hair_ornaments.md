@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代女子头饰 | 青丝缀玉，钗环映芳华
 
 - **Account:** 闲情偶寄, post #50, 2026-09-09, [link](https://www.xiaohongshu.com/explore/6aa11ec80000000011032550)

@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # What ffmpeg can do for our edits (research, Nov 30, 2026)
 
 Lead engineer, for Grace's request (03:27): inventory ffmpeg, test what matters on our clips, start with ink bleed and the zoom-blur burst from her music video references. Tested with ffmpeg 9.0 (the Mac has 9.1; the Linux VM's 4.4 lacks the newer transitions). 570 filters in 9.0; this page lists the ones that matter for Grace's films. Tested = rendered on jiuweihu4 clips and looked at; untested = exists and should work, recipe only.

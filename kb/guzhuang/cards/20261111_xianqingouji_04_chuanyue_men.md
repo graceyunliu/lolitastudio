@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 穿越到古代，你选择穿哪套衣服去赴宴呢？ (men's costume sheets)
 
 - **Account:** 闲情偶寄, post #4, 2026-11-07, [link](https://www.xiaohongshu.com/explore/6aeefe5100000000030237ad)

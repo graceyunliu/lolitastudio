@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 一些男款汉服手稿 (men's 汉服 costume sheets)
 
 - **Account:** 江月白 (小红书)

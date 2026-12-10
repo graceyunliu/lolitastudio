@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 宋代男子服饰 (Song men, eight types)
 
 - **Account:** 闲情偶寄, post #18, 2026-10-21, [link](https://www.xiaohongshu.com/explore/6ad8404e000000003101c8c8)

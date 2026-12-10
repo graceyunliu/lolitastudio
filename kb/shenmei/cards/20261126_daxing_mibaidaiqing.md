@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 米白与黛青，为什么越看越舒服 (rice white and indigo)
 
 - **Account:** 大形小象 (小红书), a small brand account

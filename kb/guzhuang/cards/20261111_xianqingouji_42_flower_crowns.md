@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古代女子花冠图鉴 · 花冠纯享版
 
 - **Account:** 闲情偶寄, post #42, 2026-09-18, [link](https://www.xiaohongshu.com/explore/6aad05c100000000110328d9)

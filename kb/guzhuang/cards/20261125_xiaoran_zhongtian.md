@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # Image2.6 种田文女主穿搭提示词 (farming-novel heroine outfits)
 
 - **Account:** 小燃玩AI (小红书)

@@ -2347,9 +2347,64 @@ def after_refs(p, d, s, files):
     return newer or files
 
 
+def cast_name(raw):
+    """'罗真 (background, unaware)', '罗真 <dash> lead', '罗真, lead', '罗真：主角' -> '罗真'."""
+    name = re.split(r"\s*[\u2014\u2013]\s*|\s+-\s+|[\uff08(,\uff0c:\uff1a\u3001/;\uff1b]", str(raw or ""), maxsplit=1)[0]
+    return name.strip()
+
+
+def recurring_cast(d):
+    """Everyone listed in two or more beats of the structured script (source/script-spec.yaml) -> {name: beats}."""
+    f = os.path.join(d, "source", "script-spec.yaml")
+    try:
+        beats = (yload(f) or {}).get("beats") or [] if os.path.exists(f) else []
+    except Exception:
+        beats = []
+    count = {}
+    for beat in beats:
+        if not isinstance(beat, dict):
+            continue
+        cast = beat.get("characters") or []
+        if isinstance(cast, str):        # "罗真、杨也" written as one string
+            cast = re.split(r"[,\uff0c\u3001/;\uff1b]", cast)
+        names = {cast_name(x) for x in cast if isinstance(x, str)}
+        for name in names:
+            if name:
+                count[name] = count.get(name, 0) + 1
+    return {name: n for name, n in count.items() if n >= 2}
+
+
+def reference_for(name, p, d):
+    """The approved reference picture for one character, or None. A picture counts when its id is the character's
+    name or a bible alias, when it was added for that character (character:), or when the bible card names it."""
+    cards = bible_characters(d)
+    card = cards.get(name)
+    if card is None:
+        card = next((c for c in cards.values() if isinstance(c, dict) and name in (c.get("aliases") or [])), None)
+        name = next((k for k, c in cards.items() if c is card), name) if card is not None else name
+    names = {str(x).lower() for x in {name} | set((card or {}).get("aliases") or [] if isinstance(card, dict) else [])}
+    linked = (card or {}).get("master") if isinstance(card, dict) else None
+    for m in p.get("masters") or []:
+        if isinstance(m, dict) and m.get("approved") is True and (str(m.get("id")).lower() in names or str(m.get("character") or "").lower() in names
+                                                                  or (linked and m.get("id") == linked)):
+            return m
+    return None
+
+
+def in_bible(name, d):
+    cards = bible_characters(d)
+    return name in cards or any(isinstance(c, dict) and name in (c.get("aliases") or []) for c in cards.values())
+
+
+def recurring_without_reference(d, p):
+    """Recurring characters (two or more beats, animals included) with no approved reference picture (Grace, Dec 10).
+    The plan cannot be approved while this list is not empty; nobody can waive it for cost."""
+    return [(name, n) for name, n in sorted(recurring_cast(d).items(), key=lambda kv: (-kv[1], kv[0])) if not reference_for(name, p, d)]
+
+
 def refs_needed(p, shots, d):
-    """Bible characters who appear in a live shot (emotion or blocking) and have no approved reference image."""
-    ms = {str(m.get("id")): m for m in (p.get("masters") or []) if isinstance(m, dict)}
+    """Bible characters who appear in a live shot (emotion or blocking), or in two or more beats of the structured
+    script, and have no approved reference image."""
     seen = []
     for s in shots:
         if s.get("status") == "cut" or edit_made(s):
@@ -2357,8 +2412,9 @@ def refs_needed(p, shots, d):
         for k in list((s.get("emotion") or {}) if isinstance(s.get("emotion"), dict) else []) + list((s.get("blocking") or {}) if isinstance(s.get("blocking"), dict) else []):
             if k not in seen:
                 seen.append(k)
+    seen += [name for name, _ in recurring_without_reference(d, p) if name not in seen]
     chars = bible_characters(d)
-    return [c for c in chars if c in seen and not (ms.get(c) or {}).get("approved")]
+    return [c for c in chars if c in seen and not reference_for(c, p, d)]
 
 
 def cmd_charref(a):

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # Ai非遗元素穿搭提示词来了！你缺衣服就找我，啥衣服都有！
 
 - **Account:** DD-拾光葵 (小红书); runs 拾光葵漫剧交流群 (9 groups, about 251 in group 9)

@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 陆濯的衣橱 (嫁金钗)
 
 - **Account:** 闲情偶寄, post #16, 2026-10-26, [link](https://www.xiaohongshu.com/explore/6adee83a000000001601b2e7)

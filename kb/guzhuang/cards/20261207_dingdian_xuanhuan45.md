@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 45 个镜头，解锁AI东方玄幻场景 (45 places for an Eastern fantasy world)
 
 - **Account:** 顶点AIGC就业培训（向旸）, an AIGC training course

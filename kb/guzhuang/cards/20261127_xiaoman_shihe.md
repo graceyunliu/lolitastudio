@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 古人带饭用什么？这9件文物精致得不像话 (nine museum food boxes)
 
 - **Account:** 小满中式生活图鉴

@@ -15,6 +15,12 @@ def run_preproduction(context):
         return None
     if capability in SETTING_STAGES and not capability_runner.preproduction_state(context["project"])["setting"]:
         return 400, {"ok": False, "msg": "Choose Period or Modern in Story before visual planning."}
+    if capability == "develop_source":      # Dec 10: Grace chooses how her story is treated; Studio never guesses it
+        mode = context["body"].get("story_mode")
+        if mode in capability_runner.STORY_MODES:
+            capability_runner.save_story_mode(context["project"], mode)
+        elif not capability_runner.preproduction_state(context["project"]).get("story_mode"):
+            return 400, {"ok": False, "msg": "Choose Keep my story as written, or Suggest other directions too."}
     note = " ".join(str(context["body"].get("note") or "").split())
     revision = None
     if note:            # Dec 7: Redo with what to change; the approved version goes along so only that changes
@@ -43,7 +49,17 @@ def apply_preproduction(context):
     if task.get("capability") not in capability_runner.PREPRODUCTION:
         return None
     result = capability_runner.approve(context["project"], task_id, confirm_props=context["body"].get("confirm_props") is True)
-    return 200, {"ok": True, "task": task_id, "msg": result.get("detail")}
+    msg = result.get("detail")
+    if task.get("capability") == "build_bibles" and context.get("charrefs"):
+        # Dec 10: recurring characters (animals included) get a reference candidate as soon as the bibles exist;
+        # Grace approves it or uploads her own. Made inside the project budget; nothing to click.
+        try:
+            made = context["charrefs"]()
+            if made.get("msg") and "No new" not in made["msg"]:
+                msg = (msg or "Approved.") + (" " if made.get("ok") else " No reference candidate was made: ") + made["msg"]
+        except Exception:
+            pass
+    return 200, {"ok": True, "task": task_id, "msg": msg}
 
 
 @post("/api/capability/revise")

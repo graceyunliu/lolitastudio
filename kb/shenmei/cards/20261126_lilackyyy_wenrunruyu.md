@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 优雅配色系列 · 温润如玉 (jade and sand pairs)
 
 - **Account:** lilackyyy (小红书)

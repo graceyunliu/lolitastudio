@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 凤冠图鉴 (phoenix and ceremonial crowns, pre-Qin to Qing)
 
 - **Account:** 闲情偶寄, post #59, 2026-08-31, [link](https://www.xiaohongshu.com/explore/6a959a4900000000110374d8)

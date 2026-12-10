@@ -2,6 +2,7 @@
 id: celestial-wedding
 kind: story_concept
 origin: [modern_xianxia, celestial_court]
+library_setting: period
 ---
 
 # 天界大婚 (a celestial wedding)

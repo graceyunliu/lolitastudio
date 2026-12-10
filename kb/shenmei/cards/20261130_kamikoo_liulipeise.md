@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # 配色灵感11｜自然界里的光学魔术师 (glass vessel palettes)
 
 - **Account:** Kamikoo ("配色灵感" series, no. 11)

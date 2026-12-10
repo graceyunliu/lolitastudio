@@ -1,3 +1,7 @@
+---
+library_setting: period
+---
+
 # 穿越到古代，你选择穿哪套衣服去赴宴呢？(men's version)
 
 - **Account:** 闲情偶寄 (小红书), see `accounts/xianqingouji.md`

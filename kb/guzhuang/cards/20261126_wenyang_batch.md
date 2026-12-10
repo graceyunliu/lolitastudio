@@ -1,3 +1,7 @@
+---
+library_setting: any
+---
+
 # Pattern posts, 2026-11-26 batch (three posts)
 
 ## A. 怀瑜 · 中国传统纹样素材
