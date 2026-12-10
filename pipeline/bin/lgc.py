@@ -1992,7 +1992,7 @@ def cmd_group(a):
         if reason := blocker(d, p):
             sys.exit(reason)
     model = a.model or gi["model"]
-    lo, hi = V.DURATION.get(model, (3, 10))
+    lo, hi = V.duration_range(model, env())
     dur = int(a.duration or max(lo, clip_seconds(gi["duration"])))
     if dur > hi:
         sys.exit(f"{gi['id']}: {gi['duration']:.1f} s is longer than {model} allows ({hi} s). Split the beat, or chain the second half (start: chain).")
@@ -2214,7 +2214,7 @@ def _video_one(a, d, p, shots, takes, media, V, E, shot_id, left):
     import knowledge_gate
     knowledge_gate.require_prompt(d, shot_id, prompt, s.get("prompt_provenance"))
     dur = a.duration or (clip_seconds(s["time"][1] - s["time"][0]) if isinstance(s.get("time"), list) and len(s["time"]) == 2 else 5)
-    lo, hi = V.DURATION.get(model, (3, 10))
+    lo, hi = V.duration_range(model, env())
     if a.duration and not (lo <= a.duration <= hi):
         raise SystemExit(f"{shot_id}: {model} takes {lo}-{hi} s, not {a.duration} s")
     dur = min(max(dur, lo), hi)

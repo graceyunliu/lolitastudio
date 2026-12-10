@@ -2,6 +2,26 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 03:05: Three failing test suites fixed and made automatic
+test_autofix, test_chain_end and test_drawer_fix had been failing unnoticed because no automatic check ran them. Grace: fix and add to the automatic check, or delete.
+- autofix.py (a real bug): when a fixed start makes the end wait, the end checked again is the one the check's fix line names; it was the newest by file date, and stills that arrive together tie, so the older end could be re-checked and never fixed. The FIX fallback breaks date ties by name too.
+- test_chain_end and test_drawer_fix: their test stills checks now write the .stills.json manifest AGE-440 requires before an approval (only where a test approves a still; the B3 cases still test reports without one). test_drawer_fix's source check accepts AGE-442's prop reference path.
+- All three are in the fast lane, which runs before every commit (about 9 s together).
+
+## 2026-12-10 02:55: No-repeat looks past same-series projects
+- knowledge_feedback.recent_picked_sources: a project in the same series no longer uses one of the "last three" slots; Studio looks back to the last three projects outside the series. Grace, Dec 10: "Same-series projects should not take a slot."
+
+## 2026-12-10 02:47: Shot plan step fixes from the Dec 10 plan test (luozhen-yangye-3)
+The step took 43 minutes and staged 38 problems under "Validated and ready". Receipts: floor plans 55 s, first plan 12 min, repair round 1 hit the 30-minute limit and was thrown away, round 2 and the Script supervisor never ran. 11 of the 38 came from room names (玄关, 客厅) written where the scene goes.
+- Take length follows the Dreamina model actually selected: videogen.duration_range (DREAMINA_MODEL in .env, else Seedance 2.0 at 15 s; Seedance 2.5 at 30 s), used by the plan check, lgc gen and the UI limits. The plan prompt states the limit and the message names the model.
+- New bin/plan_names.py: scene and room are fixed choices in the plan schema, built from this project's scenes.yaml and floor plans. Shot and prop ids are not fixed in the schema, because the same answer creates them (a bridging shot, a new prop) and a fixed list would refuse them; they are checked right after (aliases count), naming the valid ones. Wrong names are reported once per value with the names that exist and where a room belongs; the room, camera and prop checks wait until names are right; approval refuses wrong names.
+- Messages name the valid values: geography "no floor plan" lists the scenes that have one, blocking "unknown mark" lists the marks, prop state changes say which shot is in which scene.
+- Repair rounds are patches: only the failing rows and the valid names go out, no reading list, changed rows come back and are merged by id (also the Script supervisor's fixes). A patch that sends a scene's blocking map or props drops the entries filed under names that are not scenes (one map per room is replaced by one per scene). A round that does not finish is said in the review.
+- Review: never "Validated and ready" with open problems; the problem count is in the header, the status and open risks; every problem is listed, grouped by cause; beside Approve (the server still decides), "Run the shot plan again" sets the staged plan aside when the new run starts.
+- While the step runs, the Story tab shows which seat and round it is on (task progress, refreshed by the jobs poll).
+- Not done: planning scene by scene in parallel (see HISTORY).
+- Tests: test_plan_names (fast), test_plan_review_ui (browser, screenshots in docs/usability/plan-review-2026-12-10/), test_geography_flow now in the fast lane and checks the patch round, test_execution_enforcement checks a repair needs no reading list.
+
 ## 2026-12-10 02:17: Grace's TikTok favorite songs saved to the kb
 
 - kb/shenmei/songs.md, read at the source gate of a music video.

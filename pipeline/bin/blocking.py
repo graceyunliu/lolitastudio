@@ -59,7 +59,8 @@ def pos(scene, mark):
         return float(mark[0]), float(mark[1])
     m = (scene.get("marks") or {}).get(mark)
     if m is None:
-        raise KeyError(f"unknown mark '{mark}' in scene {scene['id']}")
+        known = ", ".join(list(scene.get("marks") or {})[:15]) or "none"
+        raise KeyError(f"unknown mark '{mark}' in scene {scene['id']}; its marks: {known}")
     return float(m[0]), float(m[1])
 
 

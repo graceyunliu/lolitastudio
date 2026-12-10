@@ -91,7 +91,8 @@ def project_health(project, pipe):
 def recent_picked_sources(project, pipe, count=3):
     """Library items behind the story direction Grace picked in her last `count` projects (Dec 10, no repeats).
     Projects count in the order their direction was picked; projects with no pick don't use a slot. A project in
-    the same series (same universe) as this one is exempt: its items may come back. -> (paths, [project ids])"""
+    the same series (same universe) as this one is exempt and does not use a slot: Studio looks back to the last `count`
+    projects outside the series (Grace, Dec 10). -> (paths, [project ids])"""
     directory = _project_dir(project, pipe)
     me = os.path.basename(os.path.normpath(directory))
     def universe(d):
@@ -110,9 +111,11 @@ def recent_picked_sources(project, pipe, count=3):
             picks.append((chosen[-1].get("at") or "", name, other, chosen[-1].get("sources") or []))
     picks.sort(reverse=True)
     paths, used = set(), []
-    for _at, name, other, sources in picks[:count]:
+    for _at, name, other, sources in picks:
         if mine and universe(other) == mine:
             continue
+        if len(used) == count:
+            break
         paths.update(sources)
         used.append(name)
     return sorted(paths), used

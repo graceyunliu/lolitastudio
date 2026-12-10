@@ -21,6 +21,14 @@ def run_preproduction(context):
             capability_runner.save_story_mode(context["project"], mode)
         elif not capability_runner.preproduction_state(context["project"]).get("story_mode"):
             return 400, {"ok": False, "msg": "Choose Keep my story as written, or Suggest other directions too."}
+    replace = context["body"].get("replace_task")
+    if replace:          # Dec 10: a staged plan Studio's check refuses can be set aside and run again from its review
+        try:
+            old = capability_tasks.load_task(context["project"], replace)
+        except capability_tasks.CapabilityTaskError:
+            old = {}
+        if old.get("capability") != capability or old.get("status") != "needs_approval":
+            return 400, {"ok": False, "msg": "Only the staged version of this step can be run again."}
     note = " ".join(str(context["body"].get("note") or "").split())
     revision = None
     if note:            # Dec 7: Redo with what to change; the approved version goes along so only that changes
@@ -34,6 +42,10 @@ def run_preproduction(context):
                 prev = yaml.safe_load(open(path, encoding="utf-8")) or {}
         revision = {"answers": [{"q": "What Grace wants changed in the approved version", "a": note}], "artifact": prev}
     def work():
+        if replace:      # set aside only when the new run starts; if it was approved meanwhile, nothing runs
+            if capability_tasks.load_task(context["project"], replace).get("status") != "needs_approval":
+                return False, "The staged plan was approved or changed before the new run started; nothing was run."
+            capability_tasks.transition(context["project"], replace, "rejected", detail="set aside by Grace: run again")
         result = capability_runner.run_preproduction(context["project"], capability, revision=revision)
         return result.get("status") == "needs_approval", result.get("detail") or result.get("status") or "Capability task finished."
     task = context["enqueue"]("project", capability.replace("_", " ") + (" (revision)" if note else ""), work)

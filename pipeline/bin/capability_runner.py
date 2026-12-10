@@ -13,6 +13,7 @@ import sys
 import yaml
 
 import capability_tasks as tasks
+import plan_names
 import room
 import knowledge_gate
 import prompt_context
@@ -450,6 +451,9 @@ def plan_problems(directory, artifact):
     out = []
     shots = artifact.get("shots") or []
     p = _load(os.path.join(directory, "project.yaml")) if os.path.isfile(os.path.join(directory, "project.yaml")) else {}
+    # Dec 10: a wrong scene or room name is reported once, with the names that exist; the room, camera and prop checks
+    # that would only repeat it wait until the names are right (in luozhen-yangye-3, 11 of 38 problems were one mix-up)
+    naming = plan_names.name_problems(artifact, project_names(directory, artifact))
     for s in shots:
         miss = lgc._missing(p, s)
         if miss:
@@ -460,17 +464,20 @@ def plan_problems(directory, artifact):
         import videogen
         model = ((p.get("project") or {}).get("video_model"))
         model = model[0] if isinstance(model, list) and model else model
-        hi = videogen.DURATION.get(str(model), (0, 999))[1]
+        hi = videogen.duration_range(model, default=(0, 999))[1]   # Dec 10: the selected Dreamina model decides
+        model_name = videogen.dreamina_selected() if str(model) == "seedance_dreamina" else str(model or "the video model")
     except Exception:
-        hi = 999
+        hi, model_name = 999, "the video model"
     by_shot = {str(s.get("id")): s for s in shots}
     for g in artifact.get("groups") or []:
         ts = [by_shot[str(i)].get("time") for i in g.get("shots") or [] if str(i) in by_shot]
         ts = [x for x in ts if isinstance(x, list) and len(x) == 2]
         if ts and max(x[1] for x in ts) - min(x[0] for x in ts) > hi:   # Dec 7: G11 (17 s) could not be sent to a 15 s model
-            out.append(f"group {g.get('id')}: {max(x[1] for x in ts) - min(x[0] for x in ts):g} s is longer than the video model allows ({hi} s); split it")
+            out.append(f"group {g.get('id')}: {max(x[1] for x in ts) - min(x[0] for x in ts):g} s is longer than the video model allows ({model_name}: {hi} s); split it")
         if str(g.get("anchor")) not in [str(x) for x in g.get("shots") or []]:
             out.append(f"group {g.get('id')}: anchor must be one of its shot ids, not {str(g.get('anchor'))[:40]!r}")
+    if naming:
+        return out + naming                # the room, camera and prop checks run once the names are right (the review says so)
     try:
         scenes_doc = _load(os.path.join(directory, "scenes.yaml")) if os.path.isfile(os.path.join(directory, "scenes.yaml")) else {}
         merged = _merge_floor_plans(_merge_blocking_maps(scenes_doc, artifact.get("blocking_maps")), artifact.get("floor_plans"))
@@ -512,6 +519,53 @@ def plan_problems(directory, artifact):
     except Exception as exc:
         out.append(f"blocking maps could not be checked: {exc}")
     return out
+
+
+def project_names(directory, artifact=None, floor_plans=None):
+    """The scene, room, prop and shot names this project's plan must use (from scenes.yaml, the floor plans, shots.yaml)."""
+    sp = os.path.join(directory, "shots.yaml")
+    return plan_names.names(_scene_rows(directory), floor_plans or (artifact or {}).get("floor_plans"), artifact,
+                            _load(sp) if os.path.isfile(sp) else {})
+
+
+def _plan_limit_line(directory):
+    """The longest generation group the selected video model takes, as one prompt line."""
+    try:
+        import videogen
+        pf = os.path.join(directory, "project.yaml")
+        model = ((_load(pf) if os.path.isfile(pf) else {}).get("project") or {}).get("video_model")
+        model = model[0] if isinstance(model, list) and model else model
+        if not model:
+            return ""
+        hi = videogen.duration_range(model)[1]
+        name = videogen.dreamina_selected() if str(model) == "seedance_dreamina" else str(model)
+        return f"Each generation group spans at most {hi} s from its first shot's start to its last shot's end (the selected model, {name}, takes {hi} s)."
+    except Exception:
+        return ""
+
+
+def _repair(project, task, seat, card, directory, pipe, artifact, problems, n, floor_plans, schema, tag):
+    """One repair round as a patch (Grace, Dec 10): only the failing rows go out, only changed rows come back, and they are
+    merged by id. No reading list: the seat reopening its whole pack is what ran the first repair round past 30 minutes.
+    -> (artifact, error or None)"""
+    want = plan_names.targets(problems, artifact)
+    prompt = plan_names.patch_prompt(problems, artifact, n, floor_plans, want,
+                                     lambda x: yaml.safe_dump(x, allow_unicode=True, sort_keys=False), _plan_limit_line(directory))
+    system = os.path.join(directory, task["artifact_dir"], f"system-{tag}.md")
+    _write_system(system, card, "This is a Studio repair round. Return only the patch the response schema asks for. Do not open or edit files.")
+    result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=f"{task['id']}-{tag}",
+                            response_schema=plan_names.patch_schema(schema))
+    tasks.write_yaml(os.path.join(directory, task["artifact_dir"], f"execution-{tag}.yaml"),
+                     {"task": task["id"], "round": tag, "status": result.get("status"), "problems_sent": len(problems),
+                      "rows_sent": want, "reading_list": "none: a repair carries everything it needs in the prompt"})
+    if result.get("status") != "ok":
+        return artifact, result.get("error") or result.get("status")
+    merged = plan_names.apply_patch(artifact, result.get("artifact") or {}, scenes=n["scenes"])
+    if (result.get("artifact") or {}).get("notes"):
+        merged.setdefault("repair_log", []).append({"round": tag, "notes": result["artifact"]["notes"]})
+    if floor_plans:
+        merged["floor_plans"] = floor_plans
+    return merged, None
 
 
 def s_flags_ok(shots, sid, msg):
@@ -724,6 +778,7 @@ Script (for where people move):
     note = ""
     plans = None
     for attempt in range(3):
+        tasks.set_progress(project, task["id"], f"Production designer · floor plans, try {attempt + 1} of 3", pipe=pipe)
         result = _sub_call(project, task, "production_designer", f"floor{attempt}", prompt + note, FLOOR_SCHEMA, directory, pipe)
         if result.get("status") != "ok":
             return None, f"the Production designer could not draw the floor plans: {result.get('error') or result.get('status')}"
@@ -753,6 +808,7 @@ Shot list in order:
 {yaml.safe_dump(rows, allow_unicode=True, sort_keys=False)}
 Flag any action that contradicts the declared prop state, including when the contradiction uses different words.
 """
+    tasks.set_progress(project, task["id"], "Script supervisor · reading the cuts", pipe=pipe)
     result = _sub_call(project, task, "script_supervisor", "review", prompt, REVIEW_SCHEMA, directory, pipe)
     if result.get("status") != "ok":
         return {"_error": result.get("error") or result.get("status") or "Script supervisor review failed"}
@@ -896,7 +952,13 @@ Previous staged artifact:
             if floor_err:
                 return tasks.transition(project, task["id"], "failed", detail=floor_err, pipe=pipe)
             floor_note = "\n\nFloor plans from the Production designer (use exactly these rooms and doors; set room on every camera shot from them):\n" + yaml.safe_dump(floor_plans, allow_unicode=True, sort_keys=False)
+    names = None
     if capability == "plan_shots":
+        # Dec 10: scene, room, prop and shot names are fixed choices built from this project's own files
+        names = project_names(directory, floor_plans=floor_plans)
+        floor_note += ("\n\nNames you must use. scene is always a scene id below, never a room; room is one of that scene's rooms; "
+                       "there is one blocking map per scene, covering all its rooms:\n" + plan_names.describe(names)
+                       + ("\n" + _plan_limit_line(directory) if _plan_limit_line(directory) else ""))
         sp = os.path.join(directory, "shots.yaml")
         have = (_load(sp).get("shots") if os.path.isfile(sp) else None) or []
         if len(have) >= 2:
@@ -906,6 +968,10 @@ Previous staged artifact:
                            "with nothing joining them, fix it by the smallest change: put both in one room, or add the camera move that joins "
                            "them to the shot's motion_prompt, or add one bridging shot with a new id (for example S03b). Say in notes what you changed and why.")
     instruction, schema = spec["instruction"], spec["schema"]
+    if capability == "plan_shots":
+        schema = plan_names.schema(schema, names, known_shots=len(names["shots"]) >= 2,
+                                   known_props=any(names["props"].values()))
+        tasks.set_progress(project, task["id"], "Cinematographer · first plan", pipe=pipe)
     if capability == "develop_source":
         instruction, schema = ((DEVELOP_KEEP_INSTRUCTION, DEVELOP_KEEP_SCHEMA) if mode == "keep" else
                                (DEVELOP_SUGGEST_INSTRUCTION.format(setting=setting), DEVELOP_SUGGEST_SCHEMA))
@@ -933,22 +999,22 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
         result["artifact"]["floor_plans"] = floor_plans
     if capability == "plan_shots":
         # Check the plan the way the plan gate will, and send it back to the seat before Grace sees it (rule 3: the
-        # builder never grades; Studio's own gate does). Two repair rounds, then stage with the remaining problems shown.
+        # builder never grades; Studio's own gate does). Two repair rounds, each a patch (Dec 10), then stage with every
+        # remaining problem shown.
+        artifact = result.get("artifact") or {}
+        repair_notes = []
         for attempt in range(2):
-            problems = plan_problems(directory, result.get("artifact") or {})
+            problems = plan_problems(directory, artifact)
             if not problems:
                 break
-            fix = prompt + "\n\nStudio checked your plan against its plan gate and found these problems. Return the complete corrected plan:\n- " + "\n- ".join(problems[:40]) + "\n\nYour previous plan:\n" + yaml.safe_dump(result.get("artifact") or {}, allow_unicode=True, sort_keys=False)
-            again = room.call_seat(seat, "task", fix, system, directory, room=str(project), turn=f"{task['id']}-fix{attempt + 1}", response_schema=spec["schema"])
-            if again.get("status") != "ok":
+            tasks.set_progress(project, task["id"], f"Cinematographer · repair round {attempt + 1} of 2 · {len(problems)} problem{'' if len(problems) == 1 else 's'}", pipe=pipe)
+            artifact, error = _repair(project, task, seat, card, directory, pipe, artifact, problems,
+                                      project_names(directory, artifact, floor_plans), floor_plans, schema, f"fix{attempt + 1}")
+            if error:
+                repair_notes.append(f"Repair round {attempt + 1} did not finish ({error}); these problems are from the plan before it.")
                 break
-            failed = _verify_execution(project, task, again, card, pipe, receipt_file=f"execution-fix{attempt + 1}.yaml")
-            if failed:
-                return failed
-            result = again
-            if floor_plans:
-                result["artifact"]["floor_plans"] = floor_plans
-        problems = plan_problems(directory, result.get("artifact") or {})
+        result["artifact"] = artifact
+        problems = plan_problems(directory, artifact)
         # Dec 7, 23:52: after Studio's own checks pass, the Script supervisor reads the cuts as a viewer would. One round of
         # blockers goes back to the Cinematographer; what is left is shown to Grace, and is never dropped.
         if floor_plans and not problems:
@@ -957,15 +1023,14 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
                 return tasks.transition(project, task["id"], "failed", detail=review["_error"], pipe=pipe)
             blockers = [f for f in (review or {}).get("findings") or [] if f.get("blocker")]
             if blockers:
-                lines = [f"{f.get('shot')}: {f.get('problem')} Fix: {f.get('fix')}" for f in blockers]
-                fix = prompt + "\n\nThe script supervisor reviewed your shot list and found cuts a viewer would not follow. Return the complete corrected plan:\n- " + "\n- ".join(lines[:20]) + "\n\nYour previous plan:\n" + yaml.safe_dump(result.get("artifact") or {}, allow_unicode=True, sort_keys=False)
-                again = room.call_seat(seat, "task", fix, system, directory, room=str(project), turn=f"{task['id']}-supfix", response_schema=spec["schema"])
-                if again.get("status") == "ok":
-                    failed = _verify_execution(project, task, again, card, pipe, receipt_file="execution-supfix.yaml")
-                    if failed:
-                        return failed
-                    result = again
-                    result["artifact"]["floor_plans"] = floor_plans
+                lines = [f"Script supervisor, {f.get('shot')}: {f.get('problem')} Fix: {f.get('fix')}" for f in blockers]
+                tasks.set_progress(project, task["id"], f"Cinematographer · fixing {len(lines)} cut{'' if len(lines) == 1 else 's'} the Script supervisor flagged", pipe=pipe)
+                fixed, error = _repair(project, task, seat, card, directory, pipe, result["artifact"], lines,
+                                       project_names(directory, result["artifact"], floor_plans), floor_plans, schema, "supfix")
+                if error:
+                    repair_notes.append(f"The Script supervisor's fixes did not finish ({error}).")
+                else:
+                    result["artifact"] = fixed
                     problems = plan_problems(directory, result["artifact"])
                     review = _supervisor_review(project, task, directory, pipe, result["artifact"]) if not problems else review
                     if (review or {}).get("_error"):
@@ -973,10 +1038,13 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
             if review:
                 result["artifact"]["supervisor_review"] = review
                 problems = problems + [f"Script supervisor, {f.get('shot')}: {f.get('problem')} Fix: {f.get('fix')}" for f in review.get("findings") or [] if f.get("blocker")]
+        if repair_notes:
+            result["artifact"]["repair_notes"] = repair_notes
         # Dec 10: a missing reference picture is not something the plan's authors can repair; it waits for Grace
-        problems = problems + missing_reference_problems(directory, _load(os.path.join(directory, "project.yaml")))
+        problems = problems + missing_reference_problems(directory, _load(os.path.join(directory, "project.yaml")) if os.path.isfile(os.path.join(directory, "project.yaml")) else {})
         if problems:
             result["artifact"]["studio_check"] = problems
+            result["artifact"]["studio_check_groups"] = plan_names.group_problems(problems)
     if capability == "develop_source":
         artifact = result.get("artifact") or {}
         problem = story_options_problem(artifact, library_candidates, retrieval, mode=mode, setting=setting)
@@ -1545,6 +1613,9 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
         incomplete = [row["id"] for row in shots if any(not row.get(key) for key in required)]
         if incomplete:
             raise tasks.CapabilityTaskError("shots missing required production fields: " + ", ".join(incomplete))
+        naming = plan_names.name_problems(artifact, project_names(directory, artifact))     # Dec 10
+        if naming:
+            raise tasks.CapabilityTaskError("Fix the scene and room names before approval: " + "; ".join(naming[:3]))
         refs = missing_reference_problems(directory, _load(os.path.join(directory, "project.yaml")))
         if refs:
             raise tasks.CapabilityTaskError(" ".join(refs))

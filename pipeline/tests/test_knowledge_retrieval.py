@@ -147,7 +147,11 @@ def check_no_repeats():
         project("p5")                                                   # no pick: takes no slot
         project("_scratch", picks=[("2026-12-05T00:00:00", ["kb/e.md"])])
         paths, used = knowledge_feedback.recent_picked_sources(me, pipe)
-        assert paths == ["kb/b.md", "kb/d.md"] and used == ["p4", "p2"], (paths, used)   # p3 same series: exempt; p1 is fourth
+        # Grace, Dec 10: p3 is in the same series, so it is exempt and takes no slot; the last three outside it are p4, p2, p1
+        assert paths == ["kb/a.md", "kb/b.md", "kb/d.md"] and used == ["p4", "p2", "p1"], (paths, used)
+        project("p0", picks=[("2026-11-30T00:00:00", ["kb/z.md"])])
+        paths, used = knowledge_feedback.recent_picked_sources(me, pipe)
+        assert "kb/z.md" not in paths and used == ["p4", "p2", "p1"], (paths, used)      # a fourth outside the series is not counted
 
 
 def main():

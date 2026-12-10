@@ -105,11 +105,23 @@ def setup():
     os.chdir(PIPE)
 
 
-def write_check(name, rows, d=None):
+def write_check(name, rows, d=None, manifest=False):
     d = d or PD
     f = os.path.join(d, "structure", name)
     os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, "w", encoding="utf-8").write("| Shot | Still | Notes | Verdict |\n|---|---|---|---|\n" + "".join(f"| {a} | {b} | x | **{c}** |\n" for a, b, c in rows))
+    if not manifest:                       # the B3 cases test reports written before manifests existed
+        return f
+    # Dec 9 (AGE-440): a verdict counts only for the exact image the check saw, named with its digest in the .stills.json
+    # beside the report; this test check looked at every still the shot had at that moment.
+    import hashlib
+    sd, man = os.path.join(d, "media", "stills"), {}
+    for sid, _, v in rows:
+        for fn in sorted(os.listdir(sd)) if os.path.isdir(sd) else []:
+            if fn.startswith(sid + "_") and fn.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+                data = open(os.path.join(sd, fn), "rb").read()
+                man[fn] = {"sha1": hashlib.sha1(data).hexdigest(), "size": len(data), "shot": sid, "verdict": v}
+    open(f[:-3] + ".stills.json", "w", encoding="utf-8").write(json.dumps(man, indent=1, sort_keys=True) + "\n")
     return f
 
 
@@ -223,6 +235,7 @@ def t_review():
     import ui, lgc, yaml
     sid = lambda i: next(s for s in lgc.load(PID)[2] if s["id"] == i)
     raw = lambda i: next(s for s in yaml.safe_load(open(os.path.join(PD, "shots.yaml"), encoding="utf-8"))["shots"] if s["id"] == i)
+    write_check("stills-check-2026-11-29.md", [("S03", "start gpt1", "KEEP"), ("S03", "end gpt1", "KEEP")], manifest=True)   # AGE-440: checked first
     r = ui.review(PID, {"shot": "S03", "action": "start", "file": os.path.join(ST, "S03_end_gpt1.png")})
     check("B4: an end-named still can be the start", r.get("ok") and sid("S03")["keeper_still"] == "S03_end_gpt1.png", (r, sid("S03").get("keeper_still")))
     ui.review(PID, {"shot": "S03", "action": "end", "file": os.path.join(ST, "S03_start_gpt1.png")})
@@ -302,7 +315,7 @@ def t_sent():
     why = V.shot_master_reasons(PD, "S01")
     check("B8: why each master is sent (refs, blocking)", why.get("girl") == "named in the shot's refs" and why.get("phoenix", "").startswith("in the shot's blocking"), why)
     vg = open(os.path.join(PIPE, "bin", "videogen.py"), encoding="utf-8").read()
-    check("B8: every take records what it was sent with (jobs.jsonl and the clip sidecar)", "sent=[{\"file\": x[\"file\"], \"label\": x[\"label\"]} for x in sent]" in vg)
+    check("B8: every take records what it was sent with (jobs.jsonl and the clip sidecar)", "sent=[{\"file\": x[\"file\"], \"label\": x[\"label\"]" in vg and "for x in sent]" in vg)   # AGE-442 adds the path of a prop reference
     import ui
     D = ui.shot_detail(PID, "S01")
     check("B8: the drawer gets the shot's masters with why", [m["name"] for m in D["masters"]] == ["girl", "phoenix"] and D["masters"][0]["why"], D.get("masters"))

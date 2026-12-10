@@ -318,7 +318,10 @@ def run(pid, check_path, recheck, log=None, allowance=None, cont=False):
                 if x["which"] == "start" and lgc.chain_from(s, shots) is not None:
                     continue                 # a chained shot never gets a start still
                 if x["which"] == "end" and fixing_start:
-                    old_end = sorted((f for f in files if _which(f) == "end"), key=os.path.getmtime)[-1:]
+                    # Dec 10: the end the check judged (its fix line names it); file dates tie when stills arrive together
+                    named = next((os.path.join(d, a) for a in x["attach"] if os.path.isfile(os.path.join(d, a))
+                                  and os.path.basename(a).startswith(sid) and _which(a) == "end"), None)
+                    old_end = [named] if named else sorted((f for f in files if _which(f) == "end"), key=lambda f: (os.path.getmtime(f), f))[-1:]
                     items.setdefault(sid, []).extend(old_end)
                     say(f"{sid} end waits for the fixed start; it is checked again beside it")
                     continue
@@ -339,7 +342,7 @@ def run(pid, check_path, recheck, log=None, allowance=None, cont=False):
                     src = next((a for a in x["attach"] if os.path.isfile(os.path.join(d, a)) and os.path.basename(a).startswith(sid)
                                 and _which(a) == x["which"]), None)
                     if not src:
-                        cand = sorted((f for f in files if _which(f) == x["which"]), key=os.path.getmtime)
+                        cand = sorted((f for f in files if _which(f) == x["which"]), key=lambda f: (os.path.getmtime(f), f))
                         src = os.path.relpath(cand[-1], d) if cand else None
                     if not src:
                         mark(sid, state="grace", reason=f"no {x['which']} still on disk to edit", round=used.get(sid, 0))

@@ -88,7 +88,10 @@ def plan_problems(scenes, shots):
                 change_shot = str(row.get("shot") or "")
                 value = str(row.get("new_state") or "").strip()
                 if change_shot not in shot_ids or not value or change_shot in changes:
-                    problems.append(f"Recurring prop {pid}: each state change needs a distinct shot in its scene and a new state.")
+                    why = (f"shot {change_shot or '(none)'} is not in scene {sid}" if change_shot not in shot_ids else
+                           f"shot {change_shot} has no new state" if not value else f"shot {change_shot} changes it twice")
+                    problems.append(f"Recurring prop {pid}: each state change needs a distinct shot in its scene and a new state; "
+                                    f"{why}. Shots in scene {sid}: {', '.join(sorted(shot_ids)) or 'none'}.")
                     continue
                 changes[change_shot] = value
             if changes:

@@ -31,22 +31,31 @@ class ExecutionEnforcementTest(unittest.TestCase):
             mock.patch.object(runner.room, "call_seat", side_effect=calls),
         )
 
-    def test_repair_without_reads_fails_instead_of_staging(self):
+    def test_first_plan_needs_reads_but_a_repair_does_not(self):
+        # Grace, Dec 10: a repair round sends only the failing rows and never makes the seat reopen its reading list
+        # (the luozhen-yangye-3 repair reopened everything, resent the whole plan, and ran out its 30 minutes).
         with tempfile.TemporaryDirectory() as root:
             os.makedirs(os.path.join(root, "tasks", "task_proof"))
             task = self.task(root)
-            calls = [
-                {"status": "ok", "artifact": {"shots": [], "groups": []}, "meta": {}},
-                {"status": "ok", "artifact": {"shots": [], "groups": []}, "meta": {}},
-            ]
+            prompts = []
+
+            def calls(seat, kind, prompt, *a, **k):
+                prompts.append(prompt)
+                if len(prompts) == 1:
+                    return {"status": "ok", "artifact": {"shots": [{"id": "S01", "time": [0, 3]}], "groups": []}, "meta": {}}
+                return {"status": "ok", "artifact": {"shots": [{"id": "S01", "time": [0, 4]}]}, "meta": {}}
             patches = self.base_patches(root, task, calls)
             with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6], \
-                    mock.patch.object(runner, "plan_problems", side_effect=[["repair me"], []]), \
-                    mock.patch.object(runner, "_verify_execution", side_effect=[None, {"status": "failed", "detail": "repair skipped knowledge"}]), \
+                    mock.patch.object(runner, "plan_problems", side_effect=[["S01: repair me"], [], []]), \
+                    mock.patch.object(runner, "_verify_execution", return_value=None) as verify, \
                     mock.patch.object(runner.tasks, "save_artifact") as save:
                 result = runner.run_preproduction(root, "plan_shots", pipe=os.path.join(root, "pipeline"))
-            self.assertEqual(result["status"], "failed")
-            save.assert_not_called()
+            self.assertEqual(result["status"], "needs_approval")
+            self.assertEqual(verify.call_count, 1)                       # the first plan proved its reads; the repair did not have to
+            self.assertIn("Reopen every source", prompts[0])
+            self.assertNotIn("Reopen every source", prompts[1])
+            self.assertIn("S01: repair me", prompts[1])
+            self.assertEqual(save.call_args[0][2]["shots"], [{"id": "S01", "time": [0, 4]}])
 
     def test_sub_call_missing_reads_returns_error(self):
         with tempfile.TemporaryDirectory() as root:

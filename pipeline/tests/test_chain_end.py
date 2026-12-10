@@ -120,6 +120,16 @@ def write_check(rows, when, pid="jiuweihu4", day="2026-11-28"):
     L = ["# Stills check (test)", "", "| Shot | Still | Notes | Verdict |", "|---|---|---|---|"]
     L += [f"| {sid} | {still} | test row | **{v}** |" for sid, still, v in rows]
     open(f, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    # Dec 9 (AGE-440): a verdict counts only for the exact image the check saw, named with its digest in the
+    # .stills.json beside the report. The test check looked at every still the shot had at that moment.
+    import hashlib, json
+    man, sd = {}, stills(pid)
+    for sid, _, v in rows:
+        for fn in sorted(os.listdir(sd)) if os.path.isdir(sd) else []:
+            if fn.startswith(sid + "_") and fn.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+                data = open(os.path.join(sd, fn), "rb").read()
+                man[fn] = {"sha1": hashlib.sha1(data).hexdigest(), "size": len(data), "shot": sid, "verdict": v}
+    open(f[:-3] + ".stills.json", "w", encoding="utf-8").write(json.dumps(man, indent=1, sort_keys=True) + "\n")
     os.utime(f, (when, when))
 
 

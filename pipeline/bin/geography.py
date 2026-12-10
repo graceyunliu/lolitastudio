@@ -160,6 +160,13 @@ def lint(scenes_by_id, shots):
         if n < 2 and not rooms:
             continue
         for msg in floor_problems(scene):
+            if not rooms:                  # Dec 10: say which scenes do have a plan, and whether this name is one of their rooms
+                planned = {k: list(plan(v)[0]) for k, v in scenes_by_id.items() if plan(v)[0]}
+                home = [k for k, rs in planned.items() if str(sc) in rs]
+                msg += (". Scenes with a floor plan: " + "; ".join(f"{k!r} (rooms {', '.join(rs)})" for k, rs in planned.items())
+                        if planned else ". No scene has a floor plan yet")
+                if home:
+                    msg += f". {sc!r} is a room of scene {home[0]!r}: use scene {home[0]!r}, room {sc!r}"
             out.append((f"scene {sc}", msg))
     # 2. every camera shot says where and how
     for s in cam:

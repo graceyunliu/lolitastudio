@@ -39,6 +39,31 @@ T2V = {"wan3": {"atlas": "alibaba/wan-3.0/text-to-video"},
        "seedance25": {"atlas": "bytedance/seedance-2.5/text-to-video"},
        "seedance_dreamina": {"dreamina": "dreamina-default"}}   # same CLI; dreamina_submit picks text2video when there is no start frame
 DURATION = {"wan3": (2, 10), "kling4": (3, 10), "seedance2": (4, 15), "seedance25": (4, 30), "eigen_h3": (5, 15), "eigen_h3_pro": (5, 15), "seedance_dreamina": (4, 15)}   # (min, max) seconds we allow; Eigen rounds up to its tiers 5/7/10/12/15
+
+# Dec 10 (Grace): seedance_dreamina is not one model. The longest take is the Dreamina model actually selected: DREAMINA_MODEL
+# in .env, else the CLI's Seedance 2.0 (DREAMINA_PREFER). Seedance 2.5 takes 30 s; Seedance 2.0 (Pro, Fast, Mini) takes 15 s.
+DREAMINA_MAX_SECONDS = ((r"seedance[\s_-]*2[.\-_ ]?5", 30), (r"seedance[\s_-]*2[.\-_ ]?0", 15), (r"seedance", 15))
+
+
+def dreamina_selected(env=None):
+    """The Dreamina model Studio will send to: DREAMINA_MODEL in .env, else Seedance 2.0 (what DREAMINA_PREFER picks)."""
+    if env is None:
+        try:
+            import lgc
+            env = lgc.env()
+        except Exception:
+            env = {}
+    return (env.get("DREAMINA_MODEL") or "").strip() or "Seedance 2.0"
+
+
+def duration_range(model, env=None, default=(3, 10)):
+    """(min, max) seconds for one take of this Studio model. For seedance_dreamina the max follows the selected Dreamina model."""
+    model = str(model or "")
+    lo, hi = DURATION.get(model, default)
+    if model == "seedance_dreamina":
+        name = dreamina_selected(env)
+        hi = next((n for pat, n in DREAMINA_MAX_SECONDS if re.search(pat, name, re.I)), hi)
+    return lo, hi
 RES_MULT = {"480p": 0.5, "720p": 1.0, "1080p": 2.0}  # fal Wan pricing shape; used only as a guard estimate
 
 

@@ -50,6 +50,7 @@ def main():
     for sub in ("source", "structure", "bibles"):
         write(os.path.join(root, sub, "x.yaml"), {"x": 1})
     calls = []
+    patches = []
     cin = {"n": 0}
     review = {"blockers": True}
 
@@ -61,11 +62,18 @@ def main():
             cin["n"] += 1
             if cin["n"] == 1:
                 assert "Floor plans from the Production designer" in prompt and "gallery" in prompt, "plan prompt lacks the floor plans"
+                shot_schema = response_schema["properties"]["shots"]["items"]["properties"]
+                assert shot_schema["scene"]["enum"] == [1, None] and shot_schema["room"]["enum"] == ["gallery", "hall", None], shot_schema
                 shots = JUMP
             else:
                 shots = FIXED
-                if "script supervisor reviewed" in prompt:
+                # Dec 10: a repair is a patch: no reading list, the valid names, only the rows the problems are about
+                assert "Reopen every source" not in prompt and "Return a patch" in prompt, prompt[:300]
+                assert "scene 1: rooms gallery, hall" in prompt.replace("'", ""), prompt
+                patches.append(response_schema)
+                if "Script supervisor, S02" in prompt:
                     review["blockers"] = False
+                return {"status": "ok", "artifact": {"shots": [shots[1]]}, "meta": {}}
             return {"status": "ok", "artifact": {"shots": shots, "groups": GROUPS, "blocking_maps": []}, "meta": {}}
         if seat["id"] == "script_supervisor":
             if review["blockers"]:
@@ -88,6 +96,8 @@ def main():
     assert [x.get("connection") for x in art["shots"]][1] == "follow", art["shots"]
     assert not art.get("studio_check"), art.get("studio_check")             # the supervisor's blocker was fixed in its round
     assert art["supervisor_review"]["verdict"] == "pass", art["supervisor_review"]
+    assert len(art["shots"]) == 2 and art["shots"][0] == JUMP[0], art["shots"]          # the patch replaced S02 only
+    assert patches and not patches[0].get("required"), patches                         # a patch need not carry the whole plan
 
     # a plan whose problems remain cannot be approved
     task2 = tasks.prepare(root, "plan_shots", scope={"project": root}, runner="test")

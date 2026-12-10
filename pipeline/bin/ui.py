@@ -1720,7 +1720,7 @@ def beats_state(d, p, shots, media, jobs):
             t = by.get(sid, {}).get("time")
             if isinstance(t, list) and len(t) == 2:
                 segs.append((sid, round(t[0] - gi["t0"], 2), round(t[1] - gi["t0"], 2)))
-        lo, hi = __import__("videogen").DURATION.get(gi["model"], (3, 10))
+        lo, hi = __import__("videogen").duration_range(gi["model"])
         src = {t_: _take_source(t_) for t_ in takes_}
         out.append(dict(gi, start=_abs(d, p, media, gi["start"]), end=_abs(d, p, media, gi["end"]), takes=takes_,
                         keeper_take=_abs(d, p, media, gi["keeper_clip"]), segments=segs, min_s=lo, max_s=hi,
@@ -3695,7 +3695,7 @@ def estimate(pid, body):
         tok = os.urandom(8).hex()
         TOKENS[tok] = (time.time() + 300, _sig(body), pid, total)
     import videogen as V
-    lim = {m: V.DURATION.get(m) for m in V.DURATION}
+    lim = {m: V.duration_range(m) for m in V.DURATION}
     feel = _feelings_for(pid, body) if body.get("kind") != "frames" else []
     fc = None
     if body.get("kind") == "clips" and body.get("shot"):

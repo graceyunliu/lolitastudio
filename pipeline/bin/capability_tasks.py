@@ -344,6 +344,21 @@ def transition(project, task_id, status, *, detail=None, pipe=PIPE):
     return record
 
 
+def set_progress(project, task_id, text, *, pipe=PIPE):
+    """Which seat and which round a running task is on (Grace, Dec 10: a 43-minute step showed only "working").
+    Written on the task record; not a status change and not an event."""
+    try:
+        path = task_path(project, task_id, pipe)
+        record = _load(path)
+    except (CapabilityTaskError, OSError):
+        return None                        # progress is a courtesy; it never stops the task
+    if record.get("status") != "running":
+        return record
+    record["progress"] = {"text": str(text), "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds")}
+    write_yaml(path, record)
+    return record
+
+
 def save_artifact(project, task_id, artifact, *, filename="artifact.yaml", pipe=PIPE):
     record = load_task(project, task_id, pipe)
     if record.get("status") != "running":
