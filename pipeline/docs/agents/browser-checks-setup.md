@@ -1,9 +1,17 @@
-# Browser checks: set up Playwright before you commit a screen change
+# Browser checks: when they run and how to set up Playwright
 
-Studio's commit check runs the browser suites (`pipeline/bin/check ui`) whenever a commit touches
-`bin/ui.html`, `bin/ui.py`, `bin/demand.html`, `bin/studio_routes.py` or `bin/studio_preproduction_routes.py`.
-If Playwright is missing, the hook prints "browser checks did not run" and lets the commit through.
-That is how screen regressions got into main on Dec 9. Do not rely on the skip: set it up first.
+Three tiers (Grace, Dec 9):
+
+| When | What runs | Time |
+|---|---|---|
+| Every commit with code, rules, tests or team files | `bin/check fast`, no browser | about 50 s |
+| A commit that changes a screen file | plus `tests/test_ui_tabs.py`, one browser smoke test | about 1 min more |
+| Before a big push, by hand | `pipeline/bin/check ui`, the full browser suite (7 suites) | about 4 min |
+
+Screen files: `bin/ui.html`, `bin/ui.py`, `bin/demand.html`, `bin/studio_routes.py`, `bin/studio_preproduction_routes.py`.
+The first two run in `tools/hooks/pre-commit`. The full suite is not automatic: run it before a big push
+(a feature that changes several screens, a batch of screen commits, or when Grace asks), and say in the
+last commit message that it ran.
 
 ## On Grace's Mac (Terminal, Codex CLI)
 
@@ -37,8 +45,6 @@ Keep those exports in the same shell when you run `pipeline/bin/check ui` and `g
 
 ## Rules
 
-- A commit that changes a screen file needs `pipeline/bin/check ui` passing, run in this session,
-  on the code being committed. Say in the commit message that it ran.
 - Never use `git commit --no-verify` to get past a failing check. Fix the code or the outdated test.
   If a test is truly outdated, update the test in its own commit and say which change made it outdated.
 - The tests read frozen fixtures (`tests/fixtures/projects-2026-11-29/`), not Grace's live projects.

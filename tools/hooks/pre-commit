@@ -15,18 +15,19 @@ if ! "$py" "$root/pipeline/bin/check" fast; then
   echo "Commit stopped: Studio's quick check failed. Fix the failing suite above, then commit again."
   exit 1
 fi
-# Screen changes: click every button and measure every tab in a real browser too (rule 2: use it like a person).
+# Screen changes: one quick browser smoke test (every tab opens, ~1 min). The full browser suite
+# (bin/check ui, ~4 min) is run by hand before a big push only (Grace, Dec 9).
 if git diff --cached --name-only | grep -qE '^pipeline/bin/(ui\.html|demand\.html|ui\.py|studio_routes\.py|studio_preproduction_routes\.py)$'; then
   pyui=""
   for c in "$py" python3; do "$c" -c "import playwright" 2>/dev/null && { pyui="$c"; break; }; done
   if [ -n "$pyui" ]; then
-    echo "Studio pre-commit: a screen changed, running the browser checks (bin/check ui)..."
-    if ! "$pyui" "$root/pipeline/bin/check" ui; then
+    echo "Studio pre-commit: a screen changed, running the browser smoke test (tests/test_ui_tabs.py)..."
+    if ! (cd "$root/pipeline" && "$pyui" tests/test_ui_tabs.py); then
       echo ""
-      echo "Commit stopped: a browser check failed. Evidence: pipeline/docs/usability/buttons/report.md and pipeline/docs/usability/ux-budget/."
+      echo "Commit stopped: the browser smoke test failed."
       exit 1
     fi
   else
-    echo "Studio pre-commit: a screen changed but Playwright is not installed here, so the browser checks did not run. Run pipeline/bin/check ui on the Mac before relying on this change."
+    echo "Studio pre-commit: a screen changed but Playwright is not installed here, so the smoke test did not run. Setup: pipeline/docs/agents/browser-checks-setup.md"
   fi
 fi
