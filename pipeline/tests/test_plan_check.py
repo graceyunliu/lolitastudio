@@ -47,11 +47,12 @@ def main():
     # a shot with people and no blocking is sent back
     problems = runner.plan_problems(root, {"shots": [EMPTY, PEOPLE], "blocking_maps": [], "floor_plans": FP})
     assert any("S02 has people" in p for p in problems), problems
-    assert not any(p.startswith("S01") for p in problems), problems
+    # Dec 8 (blocking.check): every shot with a scene needs a camera setup, empty shots too; nothing else is asked of S01
+    assert not any(p.startswith("S01") and "no camera setup" not in p for p in problems), problems
 
     # with a blocking map and blocking, the plan passes
     good = dict(PEOPLE, camera_setup="two", blocking={"luo": {"start": "luo_mark", "facing": "yang_mark"}})
-    problems = runner.plan_problems(root, {"shots": [EMPTY, good], "blocking_maps": [MAP], "floor_plans": FP})
+    problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="two"), good], "blocking_maps": [MAP], "floor_plans": FP})
     assert problems == [], problems
 
     # a camera that puts her behind the lens is caught

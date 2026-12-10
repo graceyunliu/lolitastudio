@@ -35,8 +35,8 @@ import lgc  # noqa: E402
 
 DEFAULTS = {"enabled": True, "max_usd": 1.00, "rounds": 2, "still_model": "atlas_flare"}
 BLOCK = re.compile(r"^[ \t]*(?:```|~~~)[ \t]*autofix[ \t]*\n(.*?)\n[ \t]*(?:```|~~~)[ \t]*$", re.S | re.M)
-LINE = re.compile(r"^\s*([A-Z]+\d+[a-z]?)\s+(start|end)(?:\s+([a-z]+\d*))?\s*\|\s*(FIX|REDO)\s*\|\s*(auto|needs\s+grace)\s*\|\s*([^|]*?)\s*\|\s*(.+?)\s*$", re.I)
-ROW = re.compile(r"^\|\s*([A-Z]+\d+[a-z]?)\s*\|\s*([^|]*?)\s*\|.*\|\s*\**\s*(KEEP|FIX|REDO)\s*\**\s*\|$")
+LINE = re.compile(r"^\s*([A-Z]+\d+(?:-\d+)?[a-z]?)\s+(start|end)(?:\s+([a-z]+\d*))?\s*\|\s*(FIX|REDO)\s*\|\s*(auto|needs\s+grace)\s*\|\s*([^|]*?)\s*\|\s*(.+?)\s*$", re.I)
+ROW = re.compile(r"^\|\s*([A-Z]+\d+(?:-\d+)?[a-z]?)\s*\|\s*([^|]*?)\s*\|.*\|\s*\**\s*(KEEP|FIX|REDO)\s*\**\s*\|$")
 IMG = (".png", ".jpg", ".jpeg", ".webp")
 
 

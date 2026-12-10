@@ -1931,7 +1931,7 @@ async function renderUpcoming(){
   if(!UP||!UP.projects){el.innerHTML=`<p class="empty">Couldn't load the list. Studio may be running an older version: quit it and open it again from the Dock.</p>`;return}
   const shOf=p=>shelfOf(p);
   const smenu=p=>`<button class="upmenu" data-menu="${esc(p.id)}" title="Move to another shelf" aria-label="Move ${esc(p.title)} to another shelf" aria-expanded="false">⋯</button>
-     <div class="shmenu" data-for="${esc(p.id)}" hidden>${SHELVES.map(k=>`<button data-shelf="${k}" data-pid="${esc(p.id)}" ${(p.shelf_file||"production")===k&&shOf(p)!=="done"?"disabled":""}>${(p.shelf_file||"production")===k?"✓ ":""}Move to ${esc(SHELF_L[k])}</button>`).join("")}
+     <div class="shmenu" data-for="${esc(p.id)}" hidden>${SHELVES.map(k=>`<button data-shelf="${k}" data-pid="${esc(p.id)}" ${(p.shelf_file||"production")===k&&shOf(p)!=="done"?"disabled":""}>${(p.shelf_file||"production")===k?"✓ ":""}Move to ${esc(SHELF_L[k])}</button>`).join("")}<button data-shelf="done" data-pid="${esc(p.id)}" ${shOf(p)==="done"?"disabled":""}>${shOf(p)==="done"?"✓ ":""}Move to Done</button>
      ${shOf(p)==="done"?`<span class="meta">Done comes from the files. The shelf is where it goes if it reopens.</span>`:""}</div>`;
   const pcard=p=>p.error?`<div class="upc upp"><div class="t">${esc(p.id)}</div><span class="meta">${esc(p.error)}</span></div>`:
     `<div class="upc upp ${p.id===S.id?"cur":""}" ${p.id===S.id?"data-cur":`data-open="${esc(p.id)}"`} title="${p.id===S.id?"Open now":"Open "+esc(p.title)}">

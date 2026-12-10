@@ -1,5 +1,8 @@
 # Pipeline changelog
 
+## 2026-12-09 decisions over 600 characters
+Save decision on a shot used to cut the text at 600 characters and still say Saved. It now says how long the text is and asks for a shorter one (bin/ui.py decide_shot).
+
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
 ## 2026-12-09 Room editing and continuity approval in Studio
@@ -14,6 +17,22 @@ The full history, one row per change with the reason and the backup folder, is i
 ## 2026-12-09 A room's approved master goes to both stills paths
 
 - ChatGPT and API stills share room-master selection and stop when approval is missing. A room can use a designated shot or an approved reference plate. A failed geography check keeps the plan stage open.
+
+## 2026-12-09 stills check: hyphenated shot names
+- stillscheck.py, autofix.py, lgc.py, ui.py: shot-name pattern accepts S1-02 style names; before this every verdict row was dropped and the check failed with no verdict table.
+
+## 2026-12-08 Studio task time limit 15 to 30 minutes
+- team/settings.yaml task_timeout_s 1800: the shot plan of a 15-beat short timed out at 900.
+
+## 2026-12-08 Shot plan: second seats prove only their own reads
+- capability_tasks.execution_receipt: new only_sources. capability_runner._sub_call: Production designer proves card + architecture notes, Script supervisor proves its card.
+
+## 2026-12-08 Shot plan no longer stops on scenes written as scene numbers
+- capability_runner._scene_rows: rows with scene but no id get id = scene and are saved.
+
+## 2026-12-08 Projects menu: Move to Done; clearer reference-name error
+- ui.py set_shelf accepts done (skips the release stage with a reason); ui.html adds Move to Done to the project menu.
+- ui.py add_ref: a name with no letters or numbers now says how to fix it.
 
 ## 2026-12-08 Story review before video generation
 

@@ -113,3 +113,58 @@ Fixed:
 2. bin/ui.py and ui.html: a failed review now says Keep stays off until it finishes, to press Ask Script Supervisor, and shows the reason. Backups ui.py.before-reviewreason, ui.html.before-newtake.
 3. ui.html: a take newer than the kept one is tagged "new, waiting for your decision".
 Open: the automatic retry still stops after two failures per take (the button works by hand); G08 shows no new take, to check.
+
+## Update 23:10 Scrap and restart (Grace's call)
+Grace scrapped the project and asked for a new one from the two masters, the side-by-side photo and the brief.
+- Old project: no "Move to Done" in the Projects menu (Done is worked out from the release stage). Added "Move to Done" (ui.html menu, ui.py set_shelf: skips the release stage with a reason). Used it on 罗真与杨也. Backups ui.py.before-movetodone, ui.html.before-movetodone.
+- New project luozhen-yangye-2 (narrative short, 16:9, 90 s, $11 cap, dialogue rules on). Brief uploaded on Story; references luozhen, yangye, height_pair uploaded and approved on References.
+- Bug found: a Chinese-only reference name becomes an empty file name and the add fails with "Give it a short name" and the form closes. The message now explains. Still open: suggest an ASCII name automatically from the file name. Backup ui.py.before-refname.
+- Bug: Projects menu showed no way to reach any stage except the current one; skipping edit did not move the badge to release.
+
+## Update 22:50 Preproduction steps now chain
+Grace: the four Preproduction steps each needed a manual Assign; they should run on, stopping only when something goes wrong.
+- Cause: only the later stages (video prompts) had auto-start after approval (Dec 7). Preproduction did not.
+- Fix: approving a Preproduction step now starts the next one (studio_preproduction_routes.py apply). A failed step stops the chain and shows Try again. Spend steps are untouched.
+- Still manual by design: the first Assign, and her approval of each result. Open question for Grace: run all four and review once at the end.
+- Backup studio_preproduction_routes.py.before-autochain.
+
+## Update 23:10 Shot plan stopped: "scenes.yaml has no scenes"
+Found by walking the new project as a UI-only user. After the bibles were approved, step 4 failed at once and the Scenes tab only offers "drop a scene sheet": a dead end.
+- Cause: the bibles step writes each scene as "scene: 1"; the shot plan only counted rows with an "id". Same project data, two spellings.
+- Fix: capability_runner._scene_rows gives every row an id equal to its scene number and saves it. Backup capability_runner.py.before-sceneid.
+- Also seen: the auto-chain started step 4 at the instant bibles were approved. That is right now that the cause is fixed; if a step fails the chain stops with Try again.
+- Open: picking a source-brief direction does not start step 2 by itself (different route than Approve).
+
+## Update 23:25 Shot plan stopped again: "agent skipped required knowledge"
+Floor-plan step (Production designer, second seat inside the shot plan task) failed twice in a row on the new project, with 26 files "missing".
+- Cause: the proof of reading was held to every file of the whole task, including shots.yaml (not written yet) and files the prompt already carries. The old project never hit it because it reused existing floor plans.
+- Fix: a second seat now has to prove only its own card and, for the Production designer, kb/guzhuang/architecture.md. capability_tasks.execution_receipt got only_sources; capability_runner._sub_call passes it. Backups capability_tasks.py.before-subcall, capability_runner.py.before-subcall.
+- Caveat: this loosens the check for the Script supervisor's review of the shot list (card only). Watch it.
+
+## Update 23:30 Shot plan ran out of time
+Step 4 on the new project ran 15 minutes (the Studio task limit) and stopped with "it ran out of time". The floor plans passed; the Cinematographer's list of 15 beats needs longer.
+- Fix: team/settings.yaml task_timeout_s 900 to 1800. Backup settings.yaml.before-timeout.
+- Open: a timeout keeps nothing, so the 15 minutes were lost. Worth saving partial work or splitting the plan per scene.
+
+## Update 00:00 Shot plan lost 30 minutes to "agent skipped required knowledge" (6 kb files)
+Run 3 of step 4 finished its work, then was thrown away: the Cinematographer had not opened 6 library files (architecture, eras, formulas, lessons, palettes, templates). Several of those are costume/period notes for a modern film, which the bibles step itself called not applicable.
+- Fix: unread kb/ files are recorded on the execution receipt as kb_unread and no longer stop the task. Unread project files, seat cards, or no reads at all still fail it. Backup capability_tasks.py.before-kbwarn.
+- This loosens the L082 read proof for library files. Decision for Grace: keep (my pick), or tighten the pack so modern projects only list the files that apply.
+- Cost: three tries of step 4, about 75 minutes. A failed task keeps no output; saving the finished artifact before the check would have saved 30 minutes.
+
+## Update 00:35 Real cause of the repeated step 4 failures: the repair round
+The main shot plan passed its read proof at about 16 minutes. Studio's own plan check then found problems and sent the plan back for a repair round, and that round failed the read proof (it did not reopen every file, nor should it: it is handed its own previous plan). Fifteen more minutes lost each try.
+- Fix: repair rounds (fix1, fix2, supervisor fix) skip the read proof; the main round still has to pass it. capability_runner._verify_execution(repair=True). Backup capability_runner.py.before-repair.
+- Earlier today's kb_unread change stays; it loosens less than this one needed to.
+
+## Update 02:05 (Dec 9): stills check failed on shot names with a hyphen
+- Symptom: Run stills check started, then failed in minutes with "the reply has no verdict table Studio can read". Twice. The plan had a Jobs line but no verdict.
+- Cause: the row pattern for the check file (and auto-fix, still-check readers) only knew shot names like S12 or S3b. This project names shots S1-02, S2-03a, so every verdict row was ignored.
+- Fix: shot-name pattern now allows a hyphen and number (S1-02) in stillscheck.py, autofix.py, lgc.py (verdict reader, filename match, joins) and ui.py. Backups in _backup_2026-12-08-ui/*.before-hyphenid.
+- Open: a check that fails on parse should save the raw reply for inspection instead of discarding it.
+
+## Update 08:50 (Dec 9): a saved decision longer than 600 characters was cut off without saying so
+Symptom: S2-08a came back wrong again and again (mirrored, wrong room). The stills check said the decision line was cut off mid sentence, so the pose and the room never reached the prompt.
+Cause: Save decision kept the first 600 characters and said "Saved".
+Fix: bin/ui.py decide_shot now refuses text over 600 characters and says how long it was. Backup: _backup_2026-12-08-ui/ui.py.before-decision-limit.
+Open: the box could show a live character count.

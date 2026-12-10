@@ -395,7 +395,7 @@ def stills_verdicts(d, shots=None, dirs=None):
     versions: every version the shot's rows in that file name (what the check saw), per kind."""
     sd = os.path.join(d, "structure")
     fs = sorted((f for f in _ls(sd, (".md",)) if f.startswith("stills-check")), key=_check_order)
-    rx = re.compile(r"^\|\s*([A-Z]+\d+[a-z]?)\s*\|\s*([^|]*?)\s*\|.*\|\s*\**\s*(KEEP|FIX|REDO)\s*\**\s*\|$")
+    rx = re.compile(r"^\|\s*([A-Z]+\d+(?:-\d+)?[a-z]?)\s*\|\s*([^|]*?)\s*\|.*\|\s*\**\s*(KEEP|FIX|REDO)\s*\**\s*\|$")
     per = []                                   # [(file, rows {sid: [(still cell, verdict)]}, manifest, day, mtime)]
     for f in fs:
         fp = os.path.join(sd, f)
@@ -546,7 +546,7 @@ def _named_versions(still):
     kind, e.g. "gpt1"). Versions are written the way still_tag writes them ("gpt1_fix_c1")."""
     out = {"start": set(), "end": set(), "any": set()}
     s = str(still or "")
-    rxf = r"[A-Z]+\d+[a-z]?_[\w\-]+\.(?:png|jpe?g|webp)"
+    rxf = r"[A-Z]+\d+(?:-\d+)?[a-z]?_[\w\-]+\.(?:png|jpe?g|webp)"
     for fn in re.findall(rxf, s, re.I):
         k, tg = still_tag(fn)
         if tg:
@@ -662,7 +662,7 @@ def chain_from(s, shots=()):
     if not re.match(r"chain\s*:", t, re.I):
         return None
     ids = [x.get("id") for x in shots if x.get("id")]
-    for m in re.findall(r"\b[A-Z]+\d+[a-z]?\b", t):
+    for m in re.findall(r"\b[A-Z]+\d+(?:-\d+)?[a-z]?\b", t):
         if m in ids and m != s.get("id"):
             return m
     if s.get("id") in ids:
@@ -678,7 +678,7 @@ def end_from(s, shots=()):
     if chain_from(s, shots) is None:
         return None
     ids = {x.get("id") for x in shots if x.get("id")}
-    rx = r"\bfrom\s+(?:the\s+)?(?:approved\s+)?([A-Z]+\d+[a-z]?)(?:'s)?(?:\s+approved)?(?:\s+|_)end\b"
+    rx = r"\bfrom\s+(?:the\s+)?(?:approved\s+)?([A-Z]+\d+(?:-\d+)?[a-z]?)(?:'s)?(?:\s+approved)?(?:\s+|_)end\b"
     for m in re.finditer(rx, str(s.get("end_frame") or "")):
         if m.group(1) in ids and m.group(1) != s.get("id"):
             return m.group(1)
@@ -751,7 +751,7 @@ def _flag_list(d, p, shots):
     for i, m in iss:
         if "fine if intended" in str(m):
             continue
-        ids = sorted(set(re.findall(r"[A-Z]+\d+[a-z]?", str(i)))) or [str(i)]
+        ids = sorted(set(re.findall(r"[A-Z]+\d+(?:-\d+)?[a-z]?", str(i)))) or [str(i)]
         ok = True
         for sid in ids:
             fo = (by.get(sid) or {}).get("flags_ok")
@@ -1319,7 +1319,16 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
 
     def g_edit():
         if G["edit"]["state"] == "active" and not has_edited_render(p, d):   # AGE-399: say what the Cut tab says when there is no cut yet
-            add("You", "edit", [], lambda _: "build the first cut on the Cut tab", "edit")
+            import edit_model
+            plan_path = os.path.join(edit_model.edit_dir(d, p.get("_version")), "plan.json")
+            try:
+                with open(plan_path, encoding="utf-8") as source:
+                    plan = json.load(source)
+            except (OSError, ValueError):
+                plan = None
+            approved = isinstance(plan, dict) and plan.get("status") == "approved"
+            action = "build the approved cut" if approved else "create the edit plan"
+            add("You", "edit", [], lambda _: f"{action} on the Cut tab", "edit")
         elif G["edit"]["state"] == "active":
             add("You", "edit", [], lambda _: "check the latest render’s gates on the Cut tab, approve it, then lock it as final", "edit")
         elif G["edit"]["state"] != "done":

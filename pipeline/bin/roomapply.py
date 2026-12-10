@@ -482,9 +482,8 @@ def _write(pid, card, text, W):
                     cams[tg["camera"]] = dict(val, aspect=(cams.get(tg["camera"]) or {}).get("aspect", next((c.get("aspect") for c in cams.values() if c.get("aspect")), "16:9")))
             else:
                 cams[tg["camera"]][tg["field"]] = val
-        tmp = f + ".tmp"
-        open(tmp, "w", encoding="utf-8").write(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=1000))
-        os.replace(tmp, f)
+        from studio_files import write_text   # Dec 9: shared atomic writer (write-boundary policy), same temp-and-rename as before
+        write_text(f, yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=1000))
         try:
             import blocking
             blocking.load_scenes(_proj(pid))

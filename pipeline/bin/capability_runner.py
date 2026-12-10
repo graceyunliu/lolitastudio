@@ -569,6 +569,15 @@ def _sub_call(project, task, seat_id, tag, prompt, schema, directory, pipe):
 def _scene_rows(directory):
     path = os.path.join(directory, "scenes.yaml")
     doc = _load(path) if os.path.isfile(path) else {}
+    # Dec 8: the bibles step writes scenes keyed "scene": 1; the shot plan looked for "id" and stopped with "no scenes".
+    # Give every row an id (same as its scene number) and save it, so both spellings work from here on.
+    fixed = False
+    for r in (doc.get("scenes") or []):
+        if isinstance(r, dict) and r.get("id") is None and r.get("scene") is not None:
+            r["id"] = r["scene"]
+            fixed = True
+    if fixed:
+        _write_yaml(directory, "scenes.yaml", doc)
     return [r for r in (doc.get("scenes") or []) if isinstance(r, dict) and r.get("id") is not None]
 
 

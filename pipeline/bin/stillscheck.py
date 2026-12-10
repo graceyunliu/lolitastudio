@@ -23,7 +23,7 @@ sys.path.insert(0, HERE)
 import lgc  # noqa: E402
 
 IMG = (".png", ".jpg", ".jpeg", ".webp")
-ROW = re.compile(r"^\|\s*([A-Z]+\d+[a-z]?)\s*\|\s*([^|]*?)\s*\|.*\|\s*\**\s*(KEEP|FIX|REDO)\s*\**\s*\|$")
+ROW = re.compile(r"^\|\s*([A-Z]+\d+(?:-\d+)?[a-z]?)\s*\|\s*([^|]*?)\s*\|.*\|\s*\**\s*(KEEP|FIX|REDO)\s*\**\s*\|$")
 RANK = {"KEEP": 0, "FIX": 1, "REDO": 2}
 METHOD = os.path.join(lgc.ROOT, "team", "stills-check-method.md")
 

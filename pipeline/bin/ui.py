@@ -320,7 +320,7 @@ def _flags(d, p, shots):
         return {}, [("blocking", f"check failed: {e}")]
     by = {}
     for i, m in iss:
-        for sid in set(re.findall(r"[A-Z]+\d+[a-z]?", str(i))):
+        for sid in set(re.findall(r"[A-Z]+\d+(?:-\d+)?[a-z]?", str(i))):
             by.setdefault(sid, []).append(f"{i}: {m}")
     return by, iss
 
@@ -742,8 +742,14 @@ def shelf_text(text, shelf):
 def set_shelf(b):
     """POST /api/shelf {id, shelf}: edits only the shelf line in that project's project.yaml."""
     pid, shelf = str(b.get("id") or ""), str(b.get("shelf") or "")
+    if shelf == "done":
+        # Done is worked out from the files (release stage done or skipped), so "Move to Done" skips the release stage with a reason
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", pid) or not os.path.isfile(os.path.join(lgc.PROJ, pid, "project.yaml")):
+            return {"ok": False, "msg": "No such project"}
+        r = set_gate(pid, {"gate": "release", "state": "waived", "note": "Closed from the Projects menu (Move to Done)"})
+        return dict(r, id=pid, shelf="done") if r.get("ok") else r
     if shelf not in SHELVES:
-        return {"ok": False, "msg": "Pick In production, Inventory or Parked"}
+        return {"ok": False, "msg": "Pick In production, Inventory, Parked or Done"}
     f = os.path.join(lgc.PROJ, pid, "project.yaml")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", pid) or not os.path.isfile(f):
         return {"ok": False, "msg": "No such project"}
@@ -2918,7 +2924,7 @@ def add_ref(pid, q, raw):
     kind = q.get("kind") or "character"
     ext = os.path.splitext(q.get("file") or "")[1].lower()
     if not rid:
-        return {"ok": False, "msg": "Give it a short name"}
+        return {"ok": False, "msg": "Give it a short name in letters or numbers, like luozhen (a Chinese-only name can't be used as the file name)"}
     if kind not in REF_KINDS:
         return {"ok": False, "msg": "unknown type"}
     if ext not in IMG_EXT or not raw:
@@ -3900,9 +3906,11 @@ def decide_shot(pid, b):
     is saved on the shot as `decision`, goes into every still prompt for it, and clears the shot's "needs you" stop so
     its remake is the next step."""
     import autofix as A
-    sid, text = str(b.get("shot") or ""), " ".join(str(b.get("text") or "").split())[:600]
+    sid, text = str(b.get("shot") or ""), " ".join(str(b.get("text") or "").split())
     if not sid or not text:
         return {"ok": False, "msg": "Write the decision in a sentence."}
+    if len(text) > 600:   # Dec 9: longer text was cut silently and the still never saw the end of it
+        return {"ok": False, "msg": f"That decision is {len(text)} characters; Studio keeps 600. Shorten it so nothing is cut off."}
     if not set_shot_field(pid, sid, "decision", text, after="notes"):
         return {"ok": False, "msg": f"No shot {sid}."}
     # stills older than this are remade, not rechecked (lgc._before_decision; Dec 7 S09)
