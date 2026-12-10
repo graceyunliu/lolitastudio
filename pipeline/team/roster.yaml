@@ -10,7 +10,9 @@
 #   kb_dirs (optional: folders under lolitagc/kb this seat may read; only these, read-only),
 #   aliases (other names Grace uses for the seat, English or Chinese; with name and id they are how room.py spots a seat
 #   Grace addresses: "Editor, ...", "剪辑，...", "@editor", "bring in brand", "叫剪辑来"; keep them unambiguous:
-#   no 工程师 (two engineer seats), no 导演 (Grace directs; the cinematographer is 摄影指导)).
+#   no 工程师 (two engineer seats), no 导演 (Grace directs; the cinematographer is 摄影指导; the staging director,
+#   added Dec 10, proposes staging for her approval and is 场面调度, never 导演, and never the bare word "director",
+#   which would also match "creative director")).
 # forced_by words are a first draft from the spec (section 5.3); tune them here.
 
 seats:
@@ -117,6 +119,21 @@ seats:
   forced_by: [camera, lens, angle, framing, 机位, 镜头, 运镜, fight, 打斗, 打戏, 武打]
   owns: [shot design, camera language]
   handbook: Cinematographer
+- id: staging_director
+  name: Staging director
+  aliases: [staging, 场面调度, 调度]
+  avatar: "🎬"
+  lead: creative
+  is_lead: false
+  role: Staging per scene - where people stand and face, the line, whose scene it is, the camera setups
+  card: cards/staging_director.md
+  kb_dirs: [craft]
+  language: zh
+  default: on_call
+  model: null
+  forced_by: [staging, blocking, 调度, 站位, 轴线]
+  owns: [staging, camera setups per scene]
+  handbook: null
 - id: copywriter
   name: Copywriter
   aliases: [copy writer, 文案]
