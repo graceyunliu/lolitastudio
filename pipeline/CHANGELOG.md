@@ -15,6 +15,11 @@ The full history, one row per change with the reason and the backup folder, is i
 - bin/ui.html: the shot drawer says "Waiting for your Claude limit to reset..."; the stills check window's button reads "Check the new stills" for a limit pause.
 - tests/test_autofix.py: the stand-in claude can hit the limit on its Nth call; 13 new checks (pause not fail, stills kept, reset time in the message, after the reset no fix is sent twice, a limit that has not lifted keeps the run paused, the window button route, the first check stopping with the time).
 
+## 2026-12-10 15:45: Staging sheet checks: the third review's fixes (AGE-445)
+- bin/staging_sheet.py: a huge integer no longer crashes the checks; lens 8 and height 0 are allowed as the message says; a beat id is read from the start of free text ('B06·开场', 'b06', 'S2-B5 ...'), and a shot whose beat has no id is not judged against coverage; rack_focus, locked off, fixed and similar camera moves count as still; a purpose on a shot with no camera_move written yet is not an error; a scene with no cameras gets one row, not a cascade; "an insert".
+- docs/specs/SPEC-staging-sheet-2026-12-10.md: the example now starts yangye at inner_door, so its move to door can happen.
+- tests/test_staging_sheet.py: 11 new checks.
+
 ## 2026-12-10 15:30: One-scene-per-call runner and a check across scene joins (AGE-445)
 - New bin/scene_runner.py: run_scenes(scene_ids, make, check, repair, progress, record, joins) makes one scene per call, checks it, and sends only the failing lines back for at most two repair rounds. A scene whose first draft fails does not stop the others. Every check is saved as a row (appender writes repair-rows.jsonl next to the task), so the first pass is no longer lost when the repair rounds finish. Built once for the staging step and the shot plan; neither is wired to it yet.
 - join_problems(scenes): costume (a changed look needs costume_change), recurring props (a scene starts in the state the last one ended), connection (scene.connection.how, one of six, checked when present, required only on request). A failing join gets one repair, labelled join; what is left is kept.

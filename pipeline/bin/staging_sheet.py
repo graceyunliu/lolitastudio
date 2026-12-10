@@ -51,12 +51,19 @@ def _dict(value):
     return value if isinstance(value, dict) else {}
 
 
+def _a(word):
+    return "an" if str(word)[:1].lower() in "aeiou" else "a"
+
+
 def _number(value):
     """A number from 85, 85.0, "85" or "85mm"; None for anything else."""
     if isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
-        return float(value)
+        try:
+            return float(value)
+        except OverflowError:            # an integer too large to be a float is not a camera setting
+            return None
     if isinstance(value, str):
         m = re.fullmatch(r"\s*(-?\d+(?:\.\d+)?)\s*(?:mm|m|°)?\s*", value)
         return float(m.group(1)) if m else None
@@ -211,7 +218,7 @@ def camera_problems(scene, props=None):
             value = _number(c[field])
             if value is None:
                 out.append((where, "D4", "must", f"{field} is {_show(c[field])}; give {unit}"))
-            elif not lo < value <= hi:
+            elif not lo <= value <= hi:
                 out.append((where, "D4", "must", f"{field} is {value:g}, outside what a camera can be ({lo} to {hi}); give {unit}"))
         kind = c.get("kind")
         if not (isinstance(kind, str) and kind in KINDS):
@@ -233,7 +240,7 @@ def camera_problems(scene, props=None):
         elif other.get("pair") != name:
             out.append((where, "D5", "must", f"it names {pair} as its pair, but {pair} does not name it back; a pair is two setups that name each other"))
         elif other.get("kind") != kind:
-            out.append((where, "D5", "must", f"it is a {kind} paired with {pair}, a {_show(other.get('kind'))}; a matching reverse is the same kind of setup"))
+            out.append((where, "D5", "must", f"it is {_a(kind)} {kind} paired with {pair}, a {_show(other.get('kind'))}; a matching reverse is the same kind of setup"))
         elif isinstance(on, str) and other.get("subject") == on:
             out.append((where, "D5", "must", f"it and its pair {pair} are both on {on}; a matching reverse is on the other person"))
     return out
@@ -306,12 +313,17 @@ def advice(scene):
 
 CROSSINGS = ("new_sight_line", "person_moves", "camera_moves", "cutaway")
 PURPOSES = ("follow", "reveal", "connect", "into_action", "out_of_action")
-STILL_MOVES = ("", "static", "none", "locked", "locked_off")
+STILL_MOVES = ("", "static", "none", "locked", "locked_off", "fixed", "still", "hold", "no_move", "static_shot", "tripod",
+               "rack_focus", "focus_pull")      # the camera itself does not travel
 
 
 def beat_id(text):
-    """'B08 事务对白·钥匙' -> 'B08'. The first word of a shot's beat field, or a coverage key as written."""
-    return str(text).split()[0] if isinstance(text, (str, int)) and not isinstance(text, bool) and str(text).split() else None
+    """'B08 事务对白·钥匙' -> 'B08'; 'b06：开场' -> 'B06'; 'S2-B5 ...' -> 'S2-B5'. The beat id at the start of a shot's beat
+    field, or of a coverage key. Free text that does not start with an id ('she lays a path of light') has none: None."""
+    if not isinstance(text, (str, int)) or isinstance(text, bool):
+        return None
+    m = re.match(r"\s*([A-Za-z]*\d+(?:-[A-Za-z]*\d+)?)(?![A-Za-z0-9])", str(text))
+    return m.group(1).upper() if m else None
 
 
 def whole_space_problems(scene, required=False):
@@ -324,8 +336,12 @@ def whole_space_problems(scene, required=False):
     if ws is None:
         return [(where, "S10", "must", f"no setup is named as showing the whole space; give whole_space as {{setup, when}} with "
                  f"a setup from: {_choices(cams)}")] if required else []
-    if not isinstance(ws, dict) or _name(ws.get("setup"), cams) is None:
-        got = ws.get("setup") if isinstance(ws, dict) else ws
+    if not cams:
+        return []                         # D4 already says there are no setups
+    if not isinstance(ws, dict):
+        return [(where, "S10", "must", f"whole_space is {_show(ws)}; it is {{setup, when}} with a setup from: {_choices(cams)}")]
+    if _name(ws.get("setup"), cams) is None:
+        got = ws.get("setup")
         return [(where, "S10", "must", f"whole_space names {_show(got)}, not a setup of this scene; choose one of: {_choices(cams)}")]
     out = []
     when = ws.get("when")
@@ -336,7 +352,7 @@ def whole_space_problems(scene, required=False):
                     "so keep this only if Grace asked for a reveal in this scene"))
     kind = _dict(cams.get(ws["setup"])).get("kind")
     if isinstance(kind, str) and kind in KINDS and kind not in WIDE:
-        out.append((where, "S10", "advice", f"the setup named for the whole space ({ws['setup']}) is a {kind}; a master or a two-shot shows a room best"))
+        out.append((where, "S10", "advice", f"the setup named for the whole space ({ws['setup']}) is {_a(kind)} {kind}; a master or a two-shot shows a room best"))
     return out
 
 
@@ -419,6 +435,8 @@ def coverage_problems(scene, shots=(), required=False):
     where = f"scene {sid}"
     coverage = st.get("coverage")
     mine = _scene_shots(scene, shots)
+    if not cams:
+        return []                         # D4 already says there are no setups
     if coverage is None:
         return [(where, "D7", "must", "no coverage: say which setups cover which beats, as {beat id: [setup, ...]}")] if required else []
     if not isinstance(coverage, dict):
@@ -454,10 +472,12 @@ def move_purpose_problems(scene, shots=(), required=False):
     out = []
     for s in _scene_shots(scene, shots):
         move = s.get("camera_move")
-        moving = isinstance(move, str) and move.strip().lower() not in STILL_MOVES
+        moving = isinstance(move, str) and "_".join(move.lower().replace("-", " ").split()) not in STILL_MOVES
         purpose = s.get("move_purpose")
         if purpose is None and not (moving and required):
             continue
+        if purpose is not None and "camera_move" not in s:
+            continue                      # the move is not written yet, so there is nothing to compare with
         if not moving:
             out.append((str(s.get("id")), "C5", "must", f"move_purpose is {_show(purpose)} on a shot whose camera does not move; remove it"))
         elif not (isinstance(purpose, str) and purpose in PURPOSES):

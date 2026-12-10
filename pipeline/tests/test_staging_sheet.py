@@ -241,6 +241,22 @@ check("a reason not on the list", ids(run(GOOD, [dict(moving[0], move_purpose="l
 check("a reason on a still shot", ids(run(GOOD, [{"id": "S07", "scene": "apartment", "camera_setup": "e_a", "camera_move": "static", "move_purpose": "follow"}])), [("S07", "C5", "must")])
 check("beat_id", [SS.beat_id(x) for x in ("B08 对白", "B08", 8, "", None, ["B08"])], ["B08", "B08", "8", None, None, None])
 
+# ---- the third review's fixes (Dec 10) ---------------------------------------------------------------------------------
+check("beat ids as real beat fields write them", [SS.beat_id(x) for x in ("B06·开场", "b06", "B06：x", "S2-B5 she turns", "B06, B07", "she lays a path of light", "Benchmark: x")],
+      ["B06", "B06", "B06", "S2-B5", "B06", None, None])
+check("a shot whose beat is free text is not judged against coverage", run(GOOD, [{"id": "S40", "scene": "apartment", "camera_setup": "e_a", "beat": "she lays a path of light"}]), [])
+check("a huge integer does not crash", ids(run(changed(cameras__e_a__lens=10 ** 400))), [("scene apartment, setup e_a", "D4", "must")])
+check("lens 8 and height 0 are allowed", run(changed(cameras__e_b__lens=8, cameras__e_b__height=0)), [])
+check("lens 7 is not", ids(run(changed(cameras__e_b__lens=7))), [("scene apartment, setup e_b", "D4", "must")])
+check("a floor-level camera is not refused", [f for f in run(changed(cameras__e_d__height=0)) if f[2] == "must"], [])
+still = [{"id": "S07", "scene": "apartment", "camera_setup": "e_a", "camera_move": m} for m in ("rack_focus", "locked off", "Fixed", "static shot")]
+check("still camera moves are not asked for a reason", SS.problems({"apartment": GOOD}, still, slice3=True), [])
+check("a purpose with no camera_move written yet is not an error", run(GOOD, [{"id": "S07", "scene": "apartment", "camera_setup": "e_a", "move_purpose": "follow"}]), [])
+nocams = changed(cameras=None)
+check("no cameras: one row, not a cascade", sorted({f[1] for f in run(nocams, shots=[]) if f[2] == "must"}), ["D4"])
+check("whole_space as a bare name", "{setup, when}" in run(changed(staging__whole_space="e_a"))[0][3], True)
+check("an insert reads 'an insert'", "an insert" in run(changed(staging__whole_space={"setup": "e_d", "when": "early"}))[0][3], True)
+
 # worked out, never asked
 check("inside or outside", [SS.inside(k) for k in ("over_shoulder", "pov_single", "master", "profile", "angled_single", "insert", "follow")],
       ["inside", "inside", "outside", "outside", "outside", None, None])

@@ -24,7 +24,7 @@ scenes:
   staging:                                            # NEW
     places:                                           # where each person starts the scene, and what they face
       luozhen: {at: wall, facing: yangye}
-      yangye: {at: door, facing: luozhen}
+      yangye: {at: inner_door, facing: luozhen}   # he starts at the inner door; the move below brings him to the door
       cat: {at: door, facing: table}
     bystanders: [cat]                                 # in the scene, not part of the exchange
     pattern: I
