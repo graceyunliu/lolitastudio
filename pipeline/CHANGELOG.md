@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10: Weekly topic mining report kept 14 days (was 3)
+- .github/workflows/yt-topic-mining.yml: retention-days 3 to 14, header comment updated.
+- pipeline/research/topic-mining/README.md: says 14-day artifact.
+- Why: Studio will fetch the report from GitHub; with 3 days a week was lost if Studio was not opened by Thursday (Grace, Dec 10).
+
 ## 2026-12-10 15:45: The Claude plan limit no longer ends the stills check and auto-fix with nothing kept (AGE-443)
 - bin/limit_retry.py: reset_phrase(detail) turns a limit message into plain words ("it resets about 6:20 pm", or "the reset time was not stated; try again in about 20 minutes").
 - bin/stillscheck.py: the limit stop now says when it resets and that the stills stay marked to check (no check file is written, so they still show as due).
