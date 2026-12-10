@@ -385,6 +385,8 @@ def states(room_id, lines=None):
             m = r.get("meta") or {}
             out[r["ref"]].update(state=m.get("state") or "new", at=str(r.get("ts") or "")[11:16], reason=m.get("reason"), msg=m.get("msg"),
                                  backup=m.get("backup"))
+            if m.get("replaced_by"):
+                out[r["ref"]]["replaced_by"] = m["replaced_by"]
     revisions = None
     for i, st in out.items():
         c = cards[i].get("meta") or {}
@@ -552,6 +554,30 @@ def _do(room_id, line, to_text, from_text, force, W, verb):
     return {"id": pid_, "ok": True, "state": "applied" if verb == "Applied" else "undone", "backup": b, "before": cur}
 
 
+def _replace_older(room_id, applied_id, card, seat):
+    """AGE-429: after an edit is applied, older cards still waiting on the same field are closed as replaced.
+    Same field = same target (shot + field, or scene + camera or mark + field); passages in a file are not fields and are
+    left alone, as are newer cards (made after the applied one), which keep today's "Changed since" warning.
+    Recorded as state "dismissed" with a reason starting "Replaced:" and meta.replaced_by, because the page already
+    shows a dismissed card with its reason and no Apply button. -> ids closed."""
+    tg = card.get("target") or {}
+    if card.get("pkind") != "edit" or not _is_field(tg):
+        return []
+    L = _room().read_lines(room_id)
+    st = states(room_id, L)
+    out = []
+    for r in L:
+        if r.get("kind") != "proposal":
+            continue
+        if r["id"] == applied_id:
+            break                                    # only cards posted before the applied one
+        c = r.get("meta") or {}
+        if c.get("pkind") == "edit" and c.get("target") == tg and st.get(r["id"], {}).get("state") in ("new", "failed"):
+            _update(room_id, r["id"], "dismissed", reason=f"Replaced: Grace applied {seat}'s newer edit to this field"[:120], replaced_by=applied_id)
+            out.append(r["id"])
+    return out
+
+
 def apply(room_id, ids, force=False, W=None):
     R = _room()
     S = R.seat_map()
@@ -589,6 +615,8 @@ def apply(room_id, ids, force=False, W=None):
             _studio_line(room_id, f"Grace applied {seat}'s edit: {m.get('label')}.", i, "applied")
             _changes_row(room_id, f"{m.get('label')}: {_short(m.get('text'))}", seat, m.get("why"), "room/" + rel)
             res["msg"] = f"Applied: {m.get('label')}." + (" The next clip uses it." if (m.get("target") or {}).get("field") == "motion_prompt" else "")
+            res["replaced"] = _replace_older(room_id, i, m, seat)
+            st = states(room_id)
         elif res["state"] == "failed":
             _update(room_id, i, "failed", reason=res["msg"])
         out.append(res)
