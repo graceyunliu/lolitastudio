@@ -54,7 +54,7 @@ def main():
     cin = {"n": 0}
     review = {"blockers": True}
 
-    def fake(seat, kind, prompt, sysfile, cwd, holder=None, room=None, turn=None, response_schema=None):
+    def fake(seat, kind, prompt, sysfile, cwd, holder=None, room=None, turn=None, response_schema=None, effort=None):
         calls.append((seat["id"], str(turn)))
         if seat["id"] == "production_designer":
             return {"status": "ok", "artifact": {"floor_plans": PLANS}, "meta": {}}

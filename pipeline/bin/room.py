@@ -1075,7 +1075,7 @@ def _user_settings_api():
 
 
 def claude_command(model, *, output="json", verbose=False, schema=None, sysfile=None, tools="Read,Grep,Glob",
-                   max_turns=8, prompt=None, dirs=None, claude=None):
+                   max_turns=8, prompt=None, dirs=None, claude=None, effort=None):
     """The one place a Claude command line is built (usage budget slice 1, 2026-12-07). Every call gets the same safety
     switches: only the tools named, deny rules, no permission prompts, no connector tools (strict MCP), Grace's plan
     settings, no saved session. A call that skips them loads every connector tool into its prompt and spends usage for
@@ -1093,6 +1093,8 @@ def claude_command(model, *, output="json", verbose=False, schema=None, sysfile=
     if schema is not None and cli.get("json_schema"):
         a += ["--json-schema", json.dumps(schema, ensure_ascii=False, separators=(",", ":"))]
     a += ["--model", str(model or "sonnet")]
+    if effort in ("low", "medium", "high"):       # Dec 10: how long the model thinks before it writes (--effort); None leaves the CLI default
+        a += ["--effort", effort]
     if cli.get("system_prompt_file") and sysfile:
         a += ["--system-prompt-file", sysfile]
     a += ["--tools", tools]
@@ -1368,12 +1370,12 @@ def schema_for(kind):
     return sc
 
 
-def seat_args(seat, kind, sysfile, schema, cwd=None):
+def seat_args(seat, kind, sysfile, schema, cwd=None, effort=None):
     st = settings()
     turns = st.get("task_max_turns") if kind == "task" else None   # Studio tasks (bibles, plans, reviews) read many files; chat replies stay short
     a = claude_command(seat.get("model") or st["models"].get("task" if kind == "task" else "room") or "sonnet",
                        output="stream-json" if kind == "task" else "json", verbose=(kind == "task"), schema=schema,
-                       sysfile=sysfile, max_turns=int(turns or st.get("max_turns") or 8))
+                       sysfile=sysfile, max_turns=int(turns or st.get("max_turns") or 8), effort=effort)
     # Read access (Grace, Nov 26): settings read_dirs (every project, rules, docs, team, lolitagc/library, lolitagc/kb).
     # Tools stay Read, Grep, Glob, so an added folder is readable, never writable. Deny rules in claude-settings.json
     # keep .env, secrets files, _to_delete, ~/.codex, ~/.ssh and ~/.claude out even inside these folders.
@@ -1767,19 +1769,25 @@ def shorten(r, kind="seat"):
     return dict(r, reply=shown, meta=meta)
 
 
-def call_seat(seat, kind, prompt, sysfile, cwd, holder=None, room=None, turn=None, response_schema=None):
+def call_seat(seat, kind, prompt, sysfile, cwd, holder=None, room=None, turn=None, response_schema=None, effort=None):
     """Runs one seat; returns {status ok|pass|error|timeout|limit|cancelled, reply..., meta}."""
     st = settings()
     schema = response_schema or schema_for(kind)
-    args = seat_args(seat, kind, sysfile, schema)
+    args = seat_args(seat, kind, sysfile, schema, effort=effort)
     if not st["cli"].get("system_prompt_file"):
         prompt = open(sysfile, encoding="utf-8").read() + "\n\n" + prompt
     limit_s = st.get("task_timeout_s") if kind == "task" else None   # a Room reply gets seat_timeout_s; a Studio task gets task_timeout_s
     proc = Proc(args, prompt, cwd, int(limit_s or st.get("seat_timeout_s") or 120), holder)
     r = proc.run()
     obj = parse_json_out(r["out"])
+    if "--effort" in args and not obj and re.search(r"unknown option.*--effort|--effort.*(?:unknown|invalid|not (?:a )?valid)", (r.get("err") or "") + (r.get("out") or ""), re.I):
+        i = args.index("--effort")        # an older claude command does not know --effort: run again with its own default, never fail the step
+        args = args[:i] + args[i + 2:]
+        proc = Proc(args, prompt, cwd, int(limit_s or st.get("seat_timeout_s") or 120), holder)
+        r = proc.run()
+        obj = parse_json_out(r["out"])
     model = args[args.index("--model") + 1]
-    meta = {"model": model, "ms": r["ms"], "usage": (obj or {}).get("usage"), "structured": False,
+    meta = {"model": model, "effort": args[args.index("--effort") + 1] if "--effort" in args else None, "ms": r["ms"], "usage": (obj or {}).get("usage"), "structured": False,
             "tool_evidence": tool_evidence(r["out"]) if kind == "task" else []}
     err_txt = ""
     if r["cancelled"]:

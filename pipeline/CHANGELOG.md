@@ -2,6 +2,13 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 12:35: Shot-plan repair rounds run at low effort (AGE-445 order step 1)
+- Why: the 罗真杨也 shot plan ran 29 minutes for the first pass, then repair round 1 took 22 minutes for 45 problems (6 shots, 2 scene maps). team/usage.jsonl shows the time is thinking: 147,655 output tokens on the first pass, 117,979 of them thinking.
+- room.claude_command, seat_args and call_seat take effort (low, medium, high) and pass --effort; the plan repair round (capability_runner._repair) uses the new team/settings.yaml key repair_effort (low). The first plan call is not changed. If an older claude command rejects --effort, call_seat runs again without it. The effort used is in the call's meta.
+- Takes effect after Studio restarts. Not measured yet: the first run at low effort will show the time in team/usage.jsonl.
+- Test: tests/test_repair_effort.py (fast lane).
+- Confirmed from code: the task timeout is team/settings.yaml task_timeout_s: 1800 (30 minutes); 900 is only the default in bin/room.py DEFAULTS.
+
 ## 2026-12-10 11:55: Four Dec 8 redo-log fixes (AGE-424 part 1, AGE-425, AGE-426, AGE-428)
 - AGE-424 (part 1): a clip or take command that stops with a Python traceback no longer shows it. A knowledge-gate refusal now reads "Nothing was sent. <shot>'s prompt did not pass Studio's knowledge check (reasons). Assign the prompt to the Seedance engineer again and approve the new one." (bin/ui.py plain_failure, bin/lgc.py _video_one). Parts 2 and 3 of the ticket could not be reproduced and are covered by the exact-image approval rule; left for Grace to confirm.
 - AGE-425: a beat whose video prompt waits for Grace shows "Prompt ready to review" with a Review button on the beat card; the NEXT line for a Studio assignment now opens the tab the work is on (task_steps carries the tab).

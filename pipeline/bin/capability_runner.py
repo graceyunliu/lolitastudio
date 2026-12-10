@@ -554,7 +554,7 @@ def _repair(project, task, seat, card, directory, pipe, artifact, problems, n, f
     system = os.path.join(directory, task["artifact_dir"], f"system-{tag}.md")
     _write_system(system, card, "This is a Studio repair round. Return only the patch the response schema asks for. Do not open or edit files.")
     result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=f"{task['id']}-{tag}",
-                            response_schema=plan_names.patch_schema(schema))
+                            response_schema=plan_names.patch_schema(schema), effort=room.settings().get("repair_effort") or None)
     tasks.write_yaml(os.path.join(directory, task["artifact_dir"], f"execution-{tag}.yaml"),
                      {"task": task["id"], "round": tag, "status": result.get("status"), "problems_sent": len(problems),
                       "rows_sent": want, "reading_list": "none: a repair carries everything it needs in the prompt"})
