@@ -530,6 +530,11 @@ def state(pid):
             clips_latest=clips,
             autofix=_af.shot_state(d, p, media, s["id"], af_state) if not t2v_ else None,
         ))
+    try:                                       # AGE-444: the newest exactly-checked KEEP per shot, and the shots skipped with why
+        import kept_stills
+        kept = kept_stills.plan(d, out_shots, rejected=rej) if not t2v_ else {"approve": [], "skipped": []}
+    except Exception as e:
+        kept = {"approve": [], "skipped": [], "error": f"{type(e).__name__}: {e}"}
     beats = beats_state(d, p, shots, media, jobs)
     seg = {}                                   # shot -> (beat, start, end) inside the beat's take
     for b in beats:
@@ -597,7 +602,7 @@ def state(pid):
         song={"lines": song.get("lines") or [], "beat_grid": song.get("beat_grid")} if song else None,
         masters=[{**m, "path": _abs(d, p, media, m.get("file"))} for m in p.get("masters") or []],
         refs_need=lgc.refs_needed(p, shots, d), recurring_cast=sorted(lgc.recurring_cast(d)),
-        shots=out_shots, beats=beats, beat_frames=1, cut_fill=1, room=1, cut=cut, cut_look=cut_look, final_cut=final_cut, edited=edited_cuts(d, p),
+        shots=out_shots, kept_stills=kept, beats=beats, beat_frames=1, cut_fill=1, room=1, cut=cut, cut_look=cut_look, final_cut=final_cut, edited=edited_cuts(d, p),
         gate_notes={g: _gate_note(d, g) for g in lgc.PHASES}, release_platforms=lgc.release_platforms(p),
         release_package=os.path.isfile(os.path.join(d, "release", "release-package.yaml")), release_record=p.get("release") if isinstance(p.get("release"), dict) else {},
                 renders=renders[:8], keys=keys, inbox=inbox_files, inbox_dir=inbox,

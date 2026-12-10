@@ -1052,6 +1052,7 @@ $("#lessonsBtn").onclick=e=>{e.stopPropagation();if(popIsOn($("#lessonsBtn")))re
 // the header's real height drives the drawer's top and every media cap (--hh, --avail)
 {const H=$("#hdr"),setHH=()=>document.documentElement.style.setProperty("--hh",H.offsetHeight+"px");setHH();if(window.ResizeObserver)new ResizeObserver(setHH).observe(H);addEventListener("resize",()=>{setHH();closePop()})}
 
+let keptWhyOpen=false;   // AGE-444: the skipped kept stills and why, opened from the chip
 function renderBoard(){
   const counts={all:S.shots.length};S.shots.forEach(s=>counts[s.status]=(counts[s.status]||0)+1);
   const fl=S.shots.filter(s=>s.flags.length).length; if(fl) counts.flags=fl;
@@ -1061,15 +1062,19 @@ function renderBoard(){
   const readyAll=S.shots.filter(s=>(s.keeper_still||TXT(s.model))&&!s.keeper_clip&&s.status!=="cut");
   const ready=readyAll.filter(s=>!inBeat(s.id));
   if(!ready.length&&picking){picking=false;picked.clear()}
-  // Dec 7: the stills the stills check kept, approved in one click (each one was KEEP in the latest check, not stale)
-  const keptByCheck=(S.shots||[]).filter(s=>!s.keeper_still&&s.check&&s.check.verdict==="KEEP"&&!s.check.stale&&s.check.still&&/^start /.test(s.check.still))
-    .map(s=>({shot:s.id,file:(s.stills||[]).find(f=>f.split("/").pop()===`${s.id}_${s.check.still.replace(/ /g,"_")}.png`)})).filter(x=>x.file);
-  $("#filters").innerHTML+=`<span style="flex:1"></span>`+(keptByCheck.length?`<button class="chip" id="keepall" style="background:var(--accent);color:#fff" title="Approve as the start frame every still the latest stills check marked KEEP">Approve ${keptByCheck.length} still${keptByCheck.length>1?"s":""} the check kept</button> `:"")+(!S.t2v&&S.shots.length?`<button class="chip" id="gptjob" title="One job file for the ChatGPT desktop app: it makes the stills you pick and saves them into this project's inbox. Free.">Make ChatGPT job</button>`:"");
+  // Dec 7: the stills the stills check kept, approved in one click. AGE-444: Studio sends the list (bin/kept_stills.py): the newest
+  // still per shot whose own picture the check marked KEEP, and the shots it skips with the reason.
+  const keptByCheck=((S.kept_stills||{}).approve||[]).filter(x=>x.file), keptSkipped=(S.kept_stills||{}).skipped||[];
+  const keptSkipText=keptSkipped.map(x=>`${x.shot}: ${x.why}`).join("; ");
+  $("#filters").innerHTML+=`<span style="flex:1"></span>`+(keptByCheck.length?`<button class="chip" id="keepall" style="background:var(--accent);color:#fff" title="Approve as the start frame the newest still the stills check marked KEEP, for every shot that has one">Approve ${keptByCheck.length} still${keptByCheck.length>1?"s":""} the check kept</button> `:"")
+    +(keptSkipped.length?`<button class="chip ${keptWhyOpen?"on":""}" id="keepskipped" title="${esc(keptSkipText)}">${keptSkipped.length} kept still${keptSkipped.length>1?"s":""} skipped: why</button> `:"")+(!S.t2v&&S.shots.length?`<button class="chip" id="gptjob" title="One job file for the ChatGPT desktop app: it makes the stills you pick and saves them into this project's inbox. Free.">Make ChatGPT job</button>`:"");
   $("#filters").innerHTML+=readyAll.length?`<button class="chip ${picking?"on":""}" id="pickmode">${picking?"Done selecting":`Make clips for several shots (${ready.length} ready)`}</button>`:"";
+  if(keptSkipped.length&&keptWhyOpen) $("#filters").innerHTML+=`<div id="keepwhy" class="meta" style="flex-basis:100%">Not approved in one click: ${keptSkipped.map(x=>`<b>${esc(x.shot)}</b> ${esc(x.why)}`).join("; ")}.</div>`;
   $$("#filters .chip").forEach(b=>{ if(b.dataset.f) b.onclick=()=>{filter=b.dataset.f;renderBoard()} });
+  const ksk=$("#keepskipped"); if(ksk) ksk.onclick=()=>{keptWhyOpen=!keptWhyOpen;renderBoard()};
   const gj=$("#gptjob"); if(gj) gj.onclick=()=>jobDialog();
-  const ka=$("#keepall"); if(ka) ka.onclick=async()=>{ka.disabled=true;let n=0;for(const x of keptByCheck){ka.textContent=`Approving ${x.shot}…`;const r=await api("/api/review",{shot:x.shot,action:"start",file:x.file});if(r.ok)n++}
-    toast(`${n} start frame${n>1?"s":""} approved (${keptByCheck.map(x=>x.shot).join(", ")})`);await load()};
+  const ka=$("#keepall"); if(ka) ka.onclick=async()=>{ka.disabled=true;let n=0;const done=[],failed=[];for(const x of keptByCheck){ka.textContent=`Approving ${x.shot}…`;const r=await api("/api/review",{shot:x.shot,action:"start",file:x.file});if(r.ok){n++;done.push(x.shot)}else failed.push(`${x.shot}: ${r.msg||"not approved"}`)}
+    toast(`${n} start frame${n===1?"":"s"} approved`+(done.length?` (${done.join(", ")})`:"")+(failed.length?`. Not approved: ${failed.join("; ")}`:""));if(keptSkipped.length)keptWhyOpen=true;await load()};
   const pm=$("#pickmode"); if(pm) pm.onclick=()=>{if(!ready.length){toast("Nothing to make here: every ready shot belongs to a beat. Make takes on the Beats tab.");return}picking=!picking;if(!picking)picked.clear();renderBoard()};
   renderShotsEmpty();
   const list=S.shots.filter(s=>filter==="all"||(filter==="flags"?s.flags.length:s.status===filter));
