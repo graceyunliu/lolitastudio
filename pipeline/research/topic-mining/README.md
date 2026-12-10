@@ -26,7 +26,7 @@ Secrets: `YOUTUBE_API_KEY`, `ANTHROPIC_API_KEY`.
 
 ## Output
 
-The run uploads a 3-day artifact `topic-mining-<run>` with:
+The run uploads a 14-day artifact `topic-mining-<run>` with:
 
 - `report.json`: the report (fields below). Holds up to about 30 public comments as samples, no names.
 - `raw.json`: every comment read, no names.

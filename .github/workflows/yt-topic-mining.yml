@@ -2,7 +2,7 @@ name: YouTube 短剧 topic mining
 
 # Weekly, plus manual. Mines new comments on top AI 短剧 and 古风/仙侠 videos, keeps the
 # wants that fit the lane, and writes report.json (see pipeline/research/topic-mining/README.md).
-# Public repo: the report and raw comments go to a 3-day artifact and are never committed.
+# Public repo: the report and raw comments go to a 14-day artifact and are never committed.
 # The job summary shows numbers and cost only.
 on:
   schedule:
@@ -42,4 +42,4 @@ jobs:
           name: topic-mining-${{ github.run_number }}
           path: topic-mining-out/
           if-no-files-found: ignore
-          retention-days: 3
+          retention-days: 14
