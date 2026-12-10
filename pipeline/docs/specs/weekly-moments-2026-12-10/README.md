@@ -21,7 +21,7 @@ Every Monday, demand comes to Grace instead of Grace hunting for it. She decides
 ## Principles
 
 1. **One list; triage is a view of it.** Nothing ever disappears. "New" shows only what waits on her.
-2. **Two decisions before stills: Make this, then the story.** Make this shows its cost cap on the button.
+2. **Two decisions before stills: Make this, then the story.** The build cap is a setting; it shows only if a build reaches it.
 3. **One ideas list.** After Make this, the moment is also a Video idea, and the project lives in Projects.
 4. **Same evidence bar as Audience check.** A moment shows once at least 3 separate commenters ask for it, counted across weeks.
 5. **Short words on screen.** Two lines per row. Detail opens in place.
@@ -37,7 +37,7 @@ Demand Research keeps its layout: a left rail, and the selected item in the main
 - **Top bar:** the Demand Research link shows a small red count while new moments wait.
 - **Main area header:** "Weekly moments", one line on where they came from (date, videos read, cost) and a **How this was found** link.
 - **Filter pills** (same style as Video ideas): New · Later · Making · Not for me · All, with counts. Sort: People or Trend. Opens on New when anything is new, otherwise on All.
-- **A row, closed:** a red dot if undecided; title; lane · tag · N people · "new" or "↑ N weeks running"; one line with the want; buttons **Make this · $3**, Later, Not for me.
+- **A row, closed:** a red dot if undecided; title; lane · tag · N people · "new" or "↑ N weeks running"; one line with the want; buttons **Make this**, Later, Not for me.
 - **A row, open** (click the title): a box with The angle, Can AI do it, Why it's a gap/flip/fresh, and one viewer quote with likes. Under it, the buttons plus **Dig deeper as a study**, which starts a new study with the brief filled from the moment.
 - **Footer line:** which wants matched her existing ideas and how many are still building up.
 

@@ -55,7 +55,7 @@ Evidence bar: `support_total >= 3` AND at least one sample, across all weeks, is
 - `demand.html`: a Weekly moments item in the left rail above Your studies; selecting it fills the main area with the list. Filter pills reuse the Video ideas pill style. Studies are unchanged.
 - Top bar: the Demand Research link shows a count of undecided moments.
 - Trend: people per week for the last up to 6 weeks, arrow up when the latest week is above the mean of the earlier ones, down when it is below half of it.
-- The Make this button shows the build cap from `team/settings.yaml` `moments_build.max_usd` (default 3.00, Grace to confirm).
+- The Make this button has no price on it. The build cap comes from `team/settings.yaml` `moments_build.max_usd` (default 3.00) and appears only when a build reaches it.
 - Ideas: `ideas.yaml` gets `source: weekly_moments`, `moment_id`, and `support_note` ("+6 this week"). The Video ideas card renders the source chip and the build row.
 
 ## 5. Make this
