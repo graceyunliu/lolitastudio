@@ -313,7 +313,10 @@ def main():
     check("a replaced approved still is no longer an upstream approval",
           replacement.get("stale_frame_approvals") == ["start"] and not replacement.get("keeper_still")
           and "S06" in lgc.production_prerequisite(loaded[0], loaded[1], loaded[2]), replacement)
-    check("Grace can override with a reason", ui.review("jiuweihu4", {**body, "override_reason": "Approved as a test."})["ok"])
+    import approvals
+    agent = ui.review("jiuweihu4", {**body, "override_reason": "An agent tries."})
+    check("an agent or script cannot override a failed check; it waits for Grace (Dec 9)", not agent["ok"] and agent.get("waits_for_grace"), agent)
+    check("Grace can override with a reason", ui.review("jiuweihu4", {**body, "override_reason": "Approved as a test.", "_actor": approvals.GRACE})["ok"])
     review = lgc.yload(os.path.join(d, "review.yaml"))
     check("the override records its reason and image digest",
           any(row.get("S06", {}).get("start_check_override", {}).get("sha1") == lgc._sha1(body["file"])

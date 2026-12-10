@@ -1,9 +1,14 @@
 # Pipeline changelog
 
+The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
+
 ## 2026-12-09 decisions over 600 characters
 Save decision on a shot used to cut the text at 600 characters and still say Saved. It now says how long the text is and asks for a shorter one (bin/ui.py decide_shot).
 
-The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
+## 2026-12-09 Approvals record who made them; only Grace overrides
+- bin/approvals.py: the server decides who is asking (Studio's page with this run's token = Grace; anything else = an agent or script, named by X-Studio-Agent). Stills, takes, the edit plan, cut versions and the final lock record who approved them.
+- Keep a take (Beats tab and the per-shot route) is blocked when the review says revise or reject; Grace can keep it anyway from the page with a reason. Agents and scripts are refused and the item waits for her. Same rule for the stills-check and final-lock overrides.
+- A take's review counts only for the exact file it watched (fingerprint recorded when the review starts). Reviews from before today no longer count.
 
 ## 2026-12-09 Room editing and continuity approval in Studio
 

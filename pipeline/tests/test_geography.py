@@ -351,7 +351,8 @@ def check_room_editor():
         render.parent.mkdir()
         render.write_bytes(b"fixture render")
         assert ui.lock_cut("room-fixture", {"file": str(render)})["approval_blocked"]
-        assert ui.lock_cut("room-fixture", {"file": str(render), "override_reason": "Fixture override"})["ok"]
+        assert ui.lock_cut("room-fixture", {"file": str(render), "override_reason": "Fixture override"}).get("waits_for_grace")   # Dec 9: only Grace overrides
+        assert ui.lock_cut("room-fixture", {"file": str(render), "override_reason": "Fixture override", "_actor": {"by": "grace", "via": "studio page"}})["ok"]
         d, p, *_ = lgc.load("room-fixture")
         assert lgc.cut_release_ready(d, p, str(render))
         render.write_bytes(b"different render")

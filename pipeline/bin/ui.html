@@ -781,7 +781,9 @@ function projectURL(path){
   return url.pathname+url.search+url.hash;
 }
 const F=p=>projectURL("/file?path="+encodeURIComponent(p)), T=(p,w=480)=>projectURL("/thumb?w="+w+"&path="+encodeURIComponent(p));
-const projectFetch=(path,options)=>fetch(projectURL(path),options);
+// Dec 9: Studio's page proves it is Grace with this run's token (bin/approvals.py); agents calling the API do not have it
+const UI_TOKEN=(document.querySelector('meta[name="studio-ui"]')||{}).content||"";
+const projectFetch=(path,options)=>{if(options&&options.method==="POST")options={...options,headers:{...(options.headers||{}),"X-Studio-UI":UI_TOKEN}};return fetch(projectURL(path),options)};
 const base=p=>String(p||"").split("/").pop();
 let S=null, filter="all", openShot=null, fp=null, bridgeKey=null, picking=false;
 const picked=new Set();
@@ -2843,7 +2845,13 @@ function renderBeats(){
         bt.closest(".cf").appendChild(box);bt.dataset.reason="";box.querySelectorAll("button").forEach(x=>x.onclick=async()=>{body.reason=box.querySelector("textarea").value.trim()||"rejected";body.cause=x.dataset.cause;
           const r=await api("/api/beat_review",body);toast(r.ok?(r.msg||"Rejected"):r.msg);pollJobs();load()});return}
       return}
-    const r=await api("/api/beat_review",body);toast(r.ok?(r.msg||{keep:"Take kept",unset:"Undone",reject:"Rejected"}[a]):r.msg);pollJobs();load()});
+    const r=await api("/api/beat_review",body);
+    // Dec 9: the review says revise or reject, so Keep needs Grace's reason, typed on the card
+    if(a==="keep"&&!r.ok&&r.review_blocked&&!r.waits_for_grace&&!bt.closest(".cf").querySelector("[data-keepwhy]")){const box=document.createElement("div");box.style.width="100%";box.dataset.keepwhy="1";
+      box.innerHTML=`<p class="meta">${esc(r.msg)}</p><textarea rows="2" style="width:100%" placeholder="Why keep it anyway?"></textarea><button class="btn small">Keep anyway</button>`;
+      bt.closest(".cf").appendChild(box);box.querySelector("button").onclick=async()=>{const why=box.querySelector("textarea").value.trim();if(!why){toast("Write why you keep it.");return}
+        const r2=await api("/api/beat_review",{...body,override_reason:why});toast(r2.ok?"Take kept, with your reason":r2.msg);pollJobs();load()};return}
+    toast(r.ok?(r.msg||{keep:"Take kept",unset:"Undone",reject:"Rejected"}[a]):r.msg);pollJobs();load()});
   $$("#beats [data-coldread]").forEach(bt=>bt.onclick=async()=>{bt.disabled=true;bt.textContent="Watching…";
     const r=await api("/api/coldread",{group:bt.dataset.b,take:bt.dataset.coldread});toast(r.msg);pollJobs();if(!r.ok){bt.disabled=false;bt.textContent="Cold read"}});
   $$("#beats [data-vreview]").forEach(bt=>bt.onclick=async()=>{bt.disabled=true;bt.textContent="Assigning…";

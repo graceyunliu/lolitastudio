@@ -274,7 +274,10 @@ def server_parts(lgc, ui):
     os.makedirs(cd, exist_ok=True)
     open(os.path.join(cd, "S09_testtake.mp4"), "wb").write(b"\0" * 64)
     open(os.path.join(cd, "S09_testtake_last.png"), "wb").write(PNG)
-    r = ui.review("changfengyao", {"shot": "S09", "action": "clip", "file": os.path.join(cd, "S09_testtake.mp4")})
+    # Dec 9: keeping a clip needs a finished independent review of that exact file that says keep (ui._take_keep_check)
+    ready = {"S09_testtake.mp4": {"ready": True, "stale": False, "recommendation": "keep", "task": "test"}}
+    with __import__("unittest.mock").mock.patch.object(ui, "_take_reviews", return_value=ready):
+        r = ui.review("changfengyao", {"shot": "S09", "action": "clip", "file": os.path.join(cd, "S09_testtake.mp4")})
     check("test setup: S09's test clip kept", r.get("ok"), r)
     d, p, shots, edit, takes, media = lgc.load("changfengyao")
     NL = lgc.next_steps(p, shots, takes, edit, limit=12)

@@ -39,6 +39,7 @@ import audience_tests  # noqa: E402
 import demand_workspace  # noqa: E402
 import capability_tasks  # noqa: E402
 import capability_runner  # noqa: E402
+import approvals  # noqa: E402  (who approved what; only Grace overrides, Dec 9)
 import knowledge_feedback  # noqa: E402
 import knowledge_health_service  # noqa: E402
 import reference_study  # noqa: E402
@@ -1525,6 +1526,9 @@ def lock_cut(pid, body):
         return {"ok": False, "msg": "file not found"}
     blockers = cut_approval_blockers(d, p, shots, f)
     override = str(body.get("override_reason") or "").strip()[:1000]
+    who = approvals.of(body)
+    if blockers and not approvals.is_grace(who):
+        return {"ok": False, "msg": " ".join(blockers) + " " + approvals.WAITS, "approval_blocked": True, "waits_for_grace": True}
     if blockers and not override:
         return {"ok": False, "msg": " ".join(blockers), "approval_blocked": True}
     if body.get("verdicts"):
@@ -1538,9 +1542,9 @@ def lock_cut(pid, body):
             return {"ok": False, "msg": str(exc)}
     m = re.search(r"-compile-(shots|beats|both|edit)-v\d+", os.path.basename(f))
     final = {"file": os.path.basename(f), "method": m.group(1) if m else None,
-             "locked": datetime.datetime.now().isoformat(timespec="minutes")}
+             "locked": datetime.datetime.now().isoformat(timespec="minutes"), "by": approvals.stamp(who)}
     if blockers:
-        final["override"] = {"reason": override, "checks": blockers, "sha1": lgc._sha1(f)}
+        final["override"] = approvals.stamp(who, reason=override, checks=blockers, sha1=lgc._sha1(f))
     _review_write(d, p.get("_version"), "_cut", {"final": final})
     return {"ok": True}
 
@@ -1663,9 +1667,16 @@ def _take_reviews(d):
             if ap and os.path.isfile(os.path.join(d, ap)):
                 a = yaml.safe_load(open(os.path.join(d, ap), encoding="utf-8")) or {}
                 checker = a.get("checker") or {}
+                # Dec 9 (gap 4): a review counts only for the exact file it watched, like a stills check
+                seen = (x.get("scope") or {}).get("take_sha1")
+                clip = os.path.join(d, "media", "clips", os.path.basename(f))
+                try:
+                    current = os.path.isfile(clip) and bool(seen) and lgc._sha1(clip) == seen
+                except OSError:
+                    current = False
                 row.update(recommendation=a.get("recommendation"), summary=a.get("summary"), brief=a.get("revision_brief"),
-                           checker=checker, evidence=a.get("evidence") or [],
-                           ready=(x.get("status") in ("needs_approval", "completed") and checker.get("independent") is True
+                           checker=checker, evidence=a.get("evidence") or [], stale=not current,
+                           ready=(current and x.get("status") in ("needs_approval", "completed") and checker.get("independent") is True
                                   and checker.get("maker") != checker.get("reviewer") and bool(a.get("evidence"))))
             out[f] = row
     except Exception:
@@ -1782,17 +1793,39 @@ def beat_set(pid, body):
     return {"ok": True}
 
 
+def _take_keep_check(d, p, shots, name, body):
+    """Keep a take (Beats tab or one shot): -> (error reply or None, override record or None).
+    Needs a finished independent review of this exact file. A review that says revise or reject blocks Keep;
+    only Grace, in Studio's page and with a reason, can keep it anyway (Dec 9)."""
+    if reason := lgc.production_prerequisite(d, p, shots):
+        return {"ok": False, "msg": reason}, None
+    review = _take_reviews(d).get(name) or {}
+    if review.get("stale") and review.get("recommendation"):
+        return {"ok": False, "msg": "This take changed after its review. Review this exact file before keeping it."}, None
+    if not review.get("ready"):
+        return {"ok": False, "msg": "This take needs a completed independent review with timestamped evidence before it can be kept."}, None
+    verdict = review.get("recommendation")
+    if verdict in ("keep",):
+        return None, None
+    who, why = approvals.of(body), str(body.get("override_reason") or "").strip()[:1000]
+    said = {"revise": "revise", "reject": "reject"}.get(verdict, f"no keep ({verdict or 'no verdict'})")
+    if not approvals.is_grace(who):
+        return {"ok": False, "msg": f"The review says {said}. " + approvals.WAITS, "review_blocked": True, "waits_for_grace": True}, None
+    if not why:
+        return {"ok": False, "msg": f"The review says {said}. Write why you keep it anyway.", "review_blocked": True}, None
+    return None, approvals.stamp(who, reason=why, review=verdict, review_task=review.get("task"))
+
+
 def beat_review(pid, body):
     d, p, shots, edit, takes, media = lgc.load(pid)
     v, gid, act = p.get("_version"), body["beat"], body["action"]
     name = os.path.basename(body.get("file") or "")
     if act == "keep":
-        if reason := lgc.production_prerequisite(d, p, shots):
-            return {"ok": False, "msg": reason}
-        review = _take_reviews(d).get(name) or {}
-        if not review.get("ready"):
-            return {"ok": False, "msg": "This take needs a completed independent review with timestamped evidence before it can be kept."}
-        _review_write(d, v, gid, {"keeper_clip": name, "status": "keeper"})
+        refused, override = _take_keep_check(d, p, shots, name, body)
+        if refused:
+            return refused
+        _review_write(d, v, gid, {"keeper_clip": name, "status": "keeper",
+                                  "keeper_clip_by": approvals.stamp(approvals.of(body)), "keeper_clip_override": override})
         _takes_mark(d, name, keeper="yes", version=v)
     elif act == "unset":
         cur = (lgc._review(d).get(v or "_") or {}).get(gid, {}).get("keeper_clip")
@@ -2054,12 +2087,15 @@ def review(pid, body):
             verdict = stillscheck.image_verdict(stillscheck.image_checks(d), sid, path)
             if verdict != "KEEP":
                 reason = str(body.get("override_reason") or "").strip()
+                message = "This image did not pass its stills check." if verdict else "Run a stills check on this exact image first."
+                if not approvals.is_grace(approvals.of(body)):
+                    return {"ok": False, "msg": message + " " + approvals.WAITS, "still_check_blocked": True, "waits_for_grace": True}
                 if not reason:
-                    message = "This image did not pass its stills check." if verdict else "Run a stills check on this exact image first."
                     return {"ok": False, "msg": message, "still_check_blocked": True}
-                override[f"{act}_check_override"] = {"file": name, "sha1": lgc._sha1(path), "reason": reason[:1000]}
+                override[f"{act}_check_override"] = approvals.stamp(approvals.of(body), file=name, sha1=lgc._sha1(path), reason=reason[:1000])
         override.setdefault(f"{act}_check_override", None)
         override[f"{act}_image_sha1"] = lgc._sha1(path)
+        override[f"{act}_approved_by"] = approvals.stamp(approvals.of(body))
     if act == "start":
         # any still can be the start, whatever its name (B4, Grace 02:07); the still that is now the end moves to the start
         fields = {"keeper_still": name, "status": "stills_approved" if st in ("planned", "stills_ready", "framed", "idea") else st}
@@ -2081,9 +2117,11 @@ def review(pid, body):
     elif act == "start_only":
         return start_only(pid, s, bool(body.get("on", True)))
     elif act == "clip":
-        if reason := lgc.production_prerequisite(d, p, shots):
-            return {"ok": False, "msg": reason}
-        _review_write(d, v, sid, {"keeper_clip": name, "status": "keeper"})
+        refused, clip_override = _take_keep_check(d, p, shots, name, body)   # Dec 9: same review check as the Beats tab
+        if refused:
+            return refused
+        _review_write(d, v, sid, {"keeper_clip": name, "status": "keeper",
+                                  "keeper_clip_by": approvals.stamp(approvals.of(body)), "keeper_clip_override": clip_override})
         _takes_mark(d, name, keeper="yes", version=v)
         _measure_soon(pid, name)
     elif act == "unset":
@@ -4100,6 +4138,7 @@ WRITERS = {"motion": lambda pid, sid, text: set_motion_prompt(pid, sid, text),
 TT_SCOPES = "user.info.basic,video.upload"
 TT_PENDING = {}            # state -> code_verifier (one sign-in at a time)
 PORT = [8777]
+APPROVAL_ROUTES = ("/api/review", "/api/beat_review", "/api/lockcut", "/api/edit/approve", "/api/edit/note")   # record who approved (bin/approvals.py)
 
 
 def _tt_redirect():
@@ -4596,6 +4635,10 @@ class H(BaseHTTPRequestHandler):
             if u.path == "/api/script":
                 return self._send(200, save_script(self.pid, q.get("name", ""), raw))
             body = json.loads(raw or b"{}")
+            if isinstance(body, dict):      # Dec 9: who is asking, set by the server, never taken from the request
+                body.pop("_actor", None)
+                if u.path in APPROVAL_ROUTES:
+                    body["_actor"] = approvals.actor(self.headers, PORT[0])
             if u.path == "/api/review":
                 return self._send(200, review(self.pid, body))
             if u.path == "/api/video_seed":
@@ -4975,7 +5018,7 @@ def serve(pid, port=8777, open_browser=True):
 
 def page():
     f = os.path.join(HERE, "ui.html")
-    return open(f, encoding="utf-8").read() if os.path.exists(f) else "<p>bin/ui.html missing</p>"
+    return approvals.page(open(f, encoding="utf-8").read()) if os.path.exists(f) else "<p>bin/ui.html missing</p>"
 
 if __name__ == "__main__":
     serve(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 8777)

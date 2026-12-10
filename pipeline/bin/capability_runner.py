@@ -1048,7 +1048,9 @@ def run_video_review(project, group_id, take, pipe=tasks.PIPE):
     clip = take if os.path.isabs(str(take)) else os.path.join(directory, "media", "clips", os.path.basename(str(take)))
     if not os.path.isfile(clip) or not clip.lower().endswith((".mp4", ".mov")):
         raise tasks.CapabilityTaskError(f"take not found: {take}")
-    task = tasks.prepare(project, "review_video", scope={"group": group_id, "take": os.path.basename(clip)},
+    import lgc
+    # Dec 9 (gap 4): the review is tied to this exact file; Keep checks the fingerprint (ui._take_reviews)
+    task = tasks.prepare(project, "review_video", scope={"group": group_id, "take": os.path.basename(clip), "take_sha1": lgc._sha1(clip)},
                          inputs={"group": group, "take": os.path.basename(clip)}, runner="studio_seat_task", pipe=pipe)
     tasks.transition(project, task["id"], "running", pipe=pipe)
     try:

@@ -932,6 +932,8 @@ def review_action(pid, body):
                 if not current.get("watched"):
                     return {"ok": False, "msg": "Watch this version before approving it."}
                 current["approved"] = datetime.datetime.now().isoformat(timespec="seconds")
+                import approvals
+                current["approved_by"] = approvals.stamp(approvals.of(body))
             V.update_job(d, job["pid"], kept_round=index, rounds=rounds)
         elif action == "verdict":
             note = next((n for n in pins if n["id"] == body.get("id") and n.get("result_round") == index), None)
@@ -1081,6 +1083,8 @@ def approve(pid, body, build_preview=False):
         if not (plan.get("draft_edit") or {}).get("segments"):
             return {"ok": False, "msg": "Draft the plan again before approving it."}
         plan["status"], plan["approved"] = "approved", now.replace("T", " ")
+        import approvals
+        plan["approved_by"] = approvals.stamp(approvals.of(body))
         msg = "Plan approved."
     elif act == "change":
         txt = " ".join(str(body.get("text") or "").split())[:1000]
