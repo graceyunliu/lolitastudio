@@ -1,0 +1,968 @@
+shots:
+- id: S1-01
+  time:
+  - 0
+  - 4
+  beat: S1-1 开场钩子·五年后
+  tier: C
+  framing: MCU, 85mm
+  composition: 偏置式，罗真在右三分之二处，留白在左（画作方向），暖色大衣在冷白展厅里是唯一的暖色块（composition.md 色彩焦点）
+  camera: dolly_in 极缓慢推近 (untested组合：静态人像+极慢推进，强调'过得很好'是演出来的)
+  subject_action: 罗真面对自己的作品站立，长发放下，暖驼色大衣，姿态松弛、体面——不靠表情，靠站姿和大衣的垂坠感演出'过得很好'
+  emotion:
+    luozhen: 从容·表演出的'过得很好'(遗恨尚未可见，只立表层)
+  set: 一间长方形的白墙展厅，地面是打磨过的浅灰混凝土，天花板平整，嵌着一排朝下的黑色轨道射灯；厅的远端墙面独自挂着一幅大尺寸抽象混合媒材作品，正上方有一盏独立聚光灯；厅的近端是一整面黑钢框玻璃门，午后日光斜射进来，在地面投出一道清晰的光带，直到门口附近才被室内的均匀冷白光盖过。罗真站在作品前，画布/木板肌理真实可见。
+  scene: 1
+  room: 1-main
+  camera_move: push_in
+  connection: scene_change
+  transition_out: hard_cut
+  caption: 五年后
+  camera_setup: cam_luozhen_mcu
+  blocking:
+    luozhen:
+      start: mark_luozhen_painting
+      facing: mark_painting_wall
+  locks:
+  - 罗真identity/骨相
+  - 长发自然放下不盘发
+  - 暖驼色大衣#D8B39B剪裁与羊毛垂坠感
+  - 不戴戒指
+  risk_tags:
+  - still_over_1s
+  notes: 独立生成(solo)：需要一块干净的表演镜头供剪辑叠加'五年后'字幕(title_card卡)，不与其他角色共享一次生成。open_questions
+    for Grace：(1) 猫三处动作的分量/时长是否保留现状；(2) S2→S3衔接用connection:scene_change处理是否需要改为实体运镜；(3)
+    旁白3留白位置是否需核对；(4) scenes.yaml的floor_plan room id需Production designer同步。(camera-moves.md;
+    composition.md)
+  decision: "Seattle gallery, five years later. Close medium shot, 85mm, her head and shoulders fill the frame, three quarter view, warm camel wool coat, long dark hair loose. Behind her a large near black charcoal and gold abstract painting; tall glass facade at frame LEFT, cool daylight."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:57:10"   # edited in Studio 2026-12-09
+- id: S1-02
+  time:
+  - 4
+  - 10
+  beat: S1-2 导语·他来了，她没看见
+  tier: C
+  framing: WS 深景深两人构图, 35mm
+  composition: 中轴式/纵深构图：杨也在近景偏左，罗真在远景画面中线，景深层层递进（三远·深远）
+  camera: pass_behind 身后擦肩（未测试，角色对调：此处是杨也先察觉）
+  subject_action: 杨也在展厅入口停下脚步，隔着稀疏的参观人群看见远处的罗真；罗真仍面对作品，完全没有回头
+  emotion:
+    yangye: 克制的触动·看见却没走近
+    luozhen: 全然不知·仍沉浸在作品里
+  set: 一间长方形的白墙展厅……厅的近端是一整面黑钢框玻璃门，午后日光斜射进来……杨也逆光站在玻璃门附近，轮廓比正面细节更清楚；几位参观者的背影作为稀疏前景。
+  scene: 1
+  room: 1-main
+  camera_move: static
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_wide
+  blocking:
+    yangye:
+      start: mark_yangye_entrance
+      facing: mark_luozhen_painting
+    luozhen:
+      start: mark_luozhen_painting
+      facing: mark_painting_wall
+  locks:
+  - 杨也identity/骨相
+  - 深灰/炭青简约大衣#7C6668
+  - 罗真identity/长发放下/暖驼色大衣
+  risk_tags:
+  - crowd
+  - over_5s
+  notes: 与S1-03同组(GRP-1)。cam_wide(35mm，0.3,3.3，facing0)一镜持住整间展厅。未测试技巧：pass_behind首次实拍，需看背景罗真是否读得清楚。(camera-moves.md;
+    composition.md)
+- id: S1-03
+  time:
+  - 10
+  - 14
+  beat: S1-3 错过多停一拍
+  tier: C
+  framing: MCU 杨也, 85mm, 罗真作为景深软焦背景
+  composition: 偏置式，杨也在左三分之一，右侧留白是他将要转开目光的方向
+  camera: 极慢推近后在转身处停住
+  subject_action: 杨也多看罗真一会儿，然后转开目光；画面证实罗真始终没有转身
+  emotion:
+    yangye: 多看一眼后的克制转身
+    luozhen: 仍沉浸、不自知
+  set: 一间长方形的白墙展厅……
+  scene: 1
+  room: 1-main
+  camera_move: push_in
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_yangye_cu
+  blocking:
+    yangye:
+      start: mark_yangye_entrance
+      facing: mark_luozhen_painting
+    luozhen:
+      start: mark_luozhen_painting
+      facing: mark_painting_wall
+  locks:
+  - 杨也identity/骨相/大衣
+  - 罗真identity远景不可被认错
+  risk_tags:
+  - crowd
+  notes: 修正：cam_yangye_cu重新定位至(0.5,3.5) facing308(原1.8,4.3/238定位时罗真在镜头外114°，纯转4°无法救回；重新找一条贴近杨也视线轴的位置，facing308使杨也偏左三分之一(偏移约7°)同时罗真进入前方48°内，不再'behind
+    camera')。与S1-02同组(GRP-1)。(camera-moves.md; composition.md)
+- id: S1-04
+  time:
+  - 14
+  - 15
+  beat: S1-4 硬切·五年前
+  tier: A
+  framing: 满黑全幅，无镜头
+  composition: 居中，纯黑负空间
+  camera: static
+  subject_action: 无(黑屏一帧)
+  emotion: {}
+  set: 黑场，无场景
+  scene: 1
+  room: 1-main
+  camera_move: static
+  connection: scene_change
+  transition_out: hard_cut
+  make: edit
+  caption: 五年前
+  camera_setup: cam_black_card
+  locks: []
+  risk_tags: []
+  notes: make:edit，不需要still/clip/blocking；按plan gate要求补一个camera_setup(cam_black_card，scene1新增，y=3.5与其他机位同侧)以便核对place/height/180线。这一帧仍是结构反转硬切点，不可被运镜或转场稀释。(camera-moves.md)
+- id: S2-01
+  time:
+  - 15
+  - 20
+  beat: S2-1 搬家现场·两个纸箱
+  tier: C
+  framing: MS, 35mm
+  composition: 偏置式，罗真靠墙在画面右三分之一，纸箱在左前景作为尺度参照
+  camera: static
+  subject_action: 罗真靠墙站着，双臂交叉，精致妆遮住黑眼圈；两个纸箱放在门口地上
+  emotion:
+    luozhen: 遗恨·体面遮住疲惫
+  set: 一条窄长的入户门廊……门廊地上并排放着两个牛皮纸搬家纸箱，其中一个未封口的箱盖掀着一角，露出里面几本边角已经磨损的财经类精装书。
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: title_card
+  transition_out: hard_cut
+  camera_setup: cam_A_wide_open
+  blocking:
+    luozhen:
+      start: mark_luozhen_wall
+      facing: mark_yangye_door
+  locks:
+  - 罗真identity
+  - 藕灰色针织开衫/高领薄衫#A07B70
+  - 精致遮瑕妆
+  - 纸箱磕碰痕迹与摆放位置
+  - 财经书边角磨损
+  risk_tags:
+  - recurring_prop
+  notes: 修正：新增专属机位cam_A_wide_open(同位2,3，facing从270左转39°到309)，不改动共享机位cam_A_wide，避免影响其他镜头。309使罗真落在右三分之一(偏移-9.9°)并回到镐头前方，不再出画左。(composition.md)
+  decision: "Moving day five years earlier, no gallery coats: her mauve grey fine knit turtleneck, no coat, long dark hair loose, no rings; his dark navy high neck sweater, jeans, short hair, gaunt. Warm dusk entry hall, light oak floor, off white plaster wall, charcoal door with brass lever, two kraft boxes."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:15:45"   # edited in Studio 2026-12-09
+- id: S2-02
+  time:
+  - 20
+  - 26
+  beat: S2-2 落差对等·猫第一个动作
+  tier: C
+  framing: MS跟随，35mm
+  composition: 过肩/跟随构图，杨也在画面中景，奶牛猫在他脚边前景小跑
+  camera: tracking/follow，从B室穿过拱门跟到A室门口
+  subject_action: 杨也抱着最后一个纸箱从卧室方向走出，经拱门进入门廊；奶牛猫小跑跟在他脚边
+  emotion:
+    yangye: 憔悴却维持平静
+    luozhen: 遗恨(在场但暂不是本镜焦点)
+    奶牛猫: 依恋的小跑·跟到门口
+  set: （起幅）一间开放式客厅兼餐厅……（落幅）一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: through_door
+  connection: follow
+  transition_out: cut_on_action
+  camera_setup: cam_follow_yangye_cat
+  blocking:
+    yangye:
+      start: mark_yangye_bedroom_side
+      end: mark_yangye_door
+      facing: mark_door
+    奶牛猫:
+      start: mark_cat_bedroom_side
+      end: mark_cat_at_door
+      facing: mark_door
+  locks:
+  - 杨也identity/骨相
+  - 深灰/藏青高领毛衣#7C6668
+  - 牛仔裤
+  - 眼下发青不遮
+  - 奶牛猫黑白斑纹/体型/毛发质感
+  - 纸箱手持方式
+  risk_tags:
+  - over_5s
+  - recurring_prop
+  notes: 修正：原facing250把人和猫的起始点都甩到镜头背后；改facing70(直接对准两人/猫起始位置的方向，杨也偏移约19°、猫偏移约20°，均在前方视野内)，机位位置不变(2.6,4.5)。独立生成(solo)。(camera-moves.md)
+  decision: "Moving day five years earlier: her mauve grey fine knit turtleneck, long dark hair loose, no coat; his dark navy high neck sweater, short hair, gaunt. He carries a kraft box out of the living room through the arch into the narrow entry hall, medium shot following him; the cow patterned cat trots at his feet. Hall: light oak floor, off white plaster, two kraft boxes side by side by the door, one open with worn finance hardcovers. Round wooden table and grey velvet sofa half wrapped in a blanket behind."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:57:10"   # edited in Studio 2026-12-09
+  motion_prompt: 中景跟随镜头，35mm，中等速度跟拍，镜头随杨也和猫从客厅餐桌区经开放式拱门洞缓慢移动进入入户门廊，最终停在门廊中景；杨也表情疲惫但平静，猫贴近他脚边奔跑。
+- id: S2-03a
+  time:
+  - 26
+  - 28
+  beat: S2-3 事务对白·钥匙放餐桌
+  tier: C
+  framing: MS 两人, 35mm
+  composition: 偏置式，两人分占画面左右三分之一，纸箱在二人之间作为视觉分隔
+  camera: static
+  subject_action: 杨也把手里的箱子放稳，台词紧贴着搬箱子的动作说出来（over）：'钥匙放餐桌上就行。'
+  emotion:
+    yangye: 快而平·克制
+    luozhen: 配合着收拾·不动声色
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: match_action
+  transition_out: hard_cut
+  camera_setup: cam_A_wide
+  blocking:
+    yangye:
+      start: mark_yangye_door
+      facing: mark_luozhen_wall
+    luozhen:
+      start: mark_luozhen_wall
+      facing: mark_yangye_door
+  locks:
+  - 两人costume同S2-02
+  - 纸箱位置
+  risk_tags:
+  - dialogue
+  - recurring_prop
+  notes: 修正：共享机位cam_A_wide facing从270改为275(左转5°)，使罗真从出画左收回到前方24°内，同时杨也仍在前方24°内，两人都入画。与S2-03c同组(GRP-2)。
+  decision: "Moving day five years earlier, NOT the gallery coats: she wears a mauve grey fine knit turtleneck, no coat, long dark hair worn loose down her back (never a bun), no rings; he wears a dark navy high neck sweater and jeans, no overcoat, short hair. Entry hall: warm yellow ceiling light at dusk, charcoal wood door with brass handle, light oak floor, off white plaster walls, two kraft boxes side by side on the floor, one open showing worn finance hardcovers. Two people at the entry hall with the boxes between them."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T03:12:07"   # edited in Studio 2026-12-09
+- id: S2-03b
+  time:
+  - 28
+  - 29.5
+  beat: S2-3 '好'——全片仅有的正面特写之一
+  tier: C
+  framing: CU 罗真, 85mm
+  composition: 中心偏置，脸部占画面上三分之二，留白在下方
+  camera: dolly_in 极其缓慢(压着情绪，不是慢动作，是克制)
+  subject_action: 罗真回答：'好。'——语速快而平，但这是全片仅有的几次正面特写之一
+  emotion:
+    luozhen: 轻描淡写的'好'背后压着的重量
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: push_in
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_luozhen_close
+  blocking:
+    luozhen:
+      start: mark_luozhen_wall
+      facing: mark_yangye_door
+  locks:
+  - 罗真identity/妆容做功痕迹
+  - 唇形对嘴准确(face线)
+  risk_tags:
+  - dialogue
+  notes: 独立生成(solo)：face线。
+  decision: "Moving day five years earlier, no gallery coats: her mauve grey fine knit turtleneck, no coat, long dark hair loose, no rings; his dark navy high neck sweater, jeans, short hair, gaunt. Face only, warm dusk light."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:15:45"   # edited in Studio 2026-12-09
+- id: S2-03c
+  time:
+  - 29.5
+  - 34
+  beat: S2-3 事务对白·干洗衣服
+  tier: C
+  framing: MS 两人, 35mm
+  composition: 同S2-03a，偏置式，纸箱在二人之间
+  camera: static
+  subject_action: 杨也继续整理箱子，台词紧贴动作（over）：'干洗店那件大衣，别去取了，直接扔了吧。'
+  emotion:
+    yangye: 快而平·克制
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_A_wide
+  blocking:
+    yangye:
+      start: mark_yangye_door
+      facing: mark_luozhen_wall
+    luozhen:
+      start: mark_luozhen_wall
+      facing: mark_yangye_door
+  locks:
+  - 两人costume
+  - 纸箱状态
+  risk_tags:
+  - dialogue
+  - recurring_prop
+  notes: 与S2-03a同组(GRP-2)，同一次cam_A_wide facing275修正覆盖。
+- id: S2-04a
+  time:
+  - 34
+  - 36
+  beat: S2-4 目光移向钥匙圈(上)
+  tier: C
+  framing: CU 罗真, 85mm
+  composition: 中心略偏左，视线方向留白在右侧
+  camera: pan 极轻微随眼神转头
+  subject_action: 罗真的目光从杨也身上移开，头部极轻微转向餐桌方向
+  emotion:
+    luozhen: 目光移向物证的瞬间·遗恨
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: pan
+  connection: same_room
+  transition_out: match_cut
+  camera_setup: cam_luozhen_close
+  blocking:
+    luozhen:
+      start: mark_luozhen_wall
+      facing: mark_table
+  locks:
+  - 罗真identity
+  risk_tags: []
+  notes: 独立生成(solo)：为与S2-04b做眼线匹配剪辑。
+  decision: "Moving day five years earlier: her mauve grey fine knit turtleneck, long dark hair loose, no coat; his dark navy high neck sweater, short hair, gaunt. Close up of her face only, head and eyes turned slightly to frame RIGHT toward him (off frame). Background: soft warm entry hall wall and a charcoal door edge, warm yellow ceiling light, NO window, NO sunset sky, NO trees."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:57:10"   # edited in Studio 2026-12-09
+- id: S2-04b
+  time:
+  - 36
+  - 38
+  beat: S2-4 钥匙圈·未宣之誓的物证
+  tier: B
+  framing: ECU 钥匙圈insert, 85mm
+  composition: rack_focus：焦点落在钥匙圈上，远处罗真的身形只留一团暖色虚焦
+  camera: rack_focus
+  subject_action: 虚焦前景过渡到老铜色钥匙圈在焦；无人物表演
+  emotion: {}
+  set: 一间开放式客厅兼餐厅……拱门洞正对着一张圆形木质餐桌，桌面上放着一个老铜色的钥匙圈……
+  scene: 2
+  room: 2-B
+  camera_move: rack_focus
+  connection: match_action
+  transition_out: match_cut
+  camera_setup: cam_table_insert
+  locks:
+  - 钥匙圈几何/磨损/氧化痕迹不变
+  risk_tags:
+  - recurring_prop
+  - still_over_1s
+  notes: 补camera_setup：复用已存在的cam_table_insert(0.3,5,facing36，原本就对着mark_table/钥匙圈)，不新增机位。无人表演，emotion为空，不附blocking。独立生成(solo)。(composition.md)
+  decision: "Extreme close up of an old bronze key ring on a round wooden table, soft focus foreground resolving to sharp. Behind, blurred: dark grey velvet sofa half wrapped in a moving blanket, cold dusk window light against warm lamp light. No bookcases, no green daylight."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:57:10"   # edited in Studio 2026-12-09
+- id: S2-05a
+  time:
+  - 38
+  - 39.3
+  beat: S2-5 '罗真……'
+  tier: C
+  framing: CU 杨也, 85mm
+  composition: 中心偏置，留白在他视线方向
+  camera: static
+  subject_action: 杨也开口：'罗真……'——放慢，声音发虚
+  emotion:
+    yangye: 少见的犹豫
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: match_action
+  transition_out: hard_cut
+  camera_setup: cam_yangye_close
+  blocking:
+    yangye:
+      start: mark_yangye_door
+      facing: mark_luozhen_wall
+  locks:
+  - 杨也identity/唇形对嘴
+  risk_tags:
+  - dialogue
+  notes: 独立生成(solo)：face线。
+  decision: "Moving day five years earlier: her mauve grey fine knit turtleneck, long dark hair loose, no coat; his dark navy high neck sweater, short hair, gaunt. Close up of him only, placed right of centre, looking toward frame LEFT at her (off frame), voice faint, tired. Background: soft warm entry hall wall and a charcoal door edge, warm yellow ceiling light, NO window, NO sunset sky, NO trees."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:57:11"   # edited in Studio 2026-12-09
+- id: S2-05b
+  time:
+  - 39.3
+  - 40
+  beat: S2-5 '嗯？'
+  tier: C
+  framing: CU 罗真, 85mm
+  composition: 中心偏置，留白在她视线方向
+  camera: static
+  subject_action: 罗真回应：'嗯？'——快，带一丝警觉
+  emotion:
+    luozhen: 一丝警觉
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_luozhen_close
+  blocking:
+    luozhen:
+      start: mark_luozhen_wall
+      facing: mark_yangye_door
+  locks:
+  - 罗真identity/唇形对嘴
+  risk_tags:
+  - dialogue
+  notes: 独立生成(solo)：face线。
+  decision: "Moving day five years earlier: her mauve grey fine knit turtleneck, long dark hair loose, no coat; his dark navy high neck sweater, short hair, gaunt. Close up of her only, left of centre, quick wary look toward frame right. Background: soft warm entry hall wall and a charcoal door edge, warm yellow ceiling light, NO window, NO sunset sky, NO trees."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:15:46"   # edited in Studio 2026-12-09
+- id: S2-05c
+  time:
+  - 40
+  - 42
+  beat: S2-5 悬置的停顿(前2秒)
+  tier: C
+  framing: 过肩二人, 50mm
+  composition: OTS，从罗真肩后看向杨也，她的肩与发丝在前景虚化
+  camera: static(held)
+  subject_action: 两人隔着门口的箱子对望，不配乐只留室内音
+  emotion:
+    yangye: 悬置的犹豫
+    luozhen: 等待中的不安
+  set: 一条窄长的入户门廊……门廊地上并排放着两个牛皮纸搬家纸箱。
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_ots_over_luozhen_to_yangye
+  blocking:
+    luozhen:
+      start: mark_luozhen_wall
+      facing: mark_yangye_door
+    yangye:
+      start: mark_yangye_door
+      facing: mark_luozhen_wall
+  locks:
+  - 两人costume/位置关系
+  risk_tags:
+  - dialogue
+  - still_over_1s
+  notes: 修正：cam_ots_over_luozhen_to_yangye facing从212左转18°到230，使前景肩膀罗真的方位角从91.7°(刚好'behind
+    camera')收到73.7°(回到前方半球)，杨也仍居中(偏移约-18.4°)。独立生成(solo)。(composition.md OTS规则)
+  decision: "Moving day five years earlier, no gallery coats: her mauve grey fine knit turtleneck, no coat, long dark hair loose, no rings; his dark navy high neck sweater, jeans, short hair, gaunt. Warm dusk entry hall, light oak floor, off white plaster wall, charcoal door with brass lever, two kraft boxes. Over the shoulder two shot across the boxes."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:15:46"   # edited in Studio 2026-12-09
+- id: S2-05d
+  time:
+  - 42
+  - 43.3
+  beat: S2-5 '没事。'——钩子句
+  tier: C
+  framing: CU 杨也, 85mm
+  composition: 中心偏置，留白在视线方向
+  camera: dolly_in 极缓慢推近(几乎是对自己说的)
+  subject_action: 杨也：'没事。'——更慢，更轻，几乎是自言自语
+  emotion:
+    yangye: 几乎自言自语的收回
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: push_in
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_yangye_close
+  blocking:
+    yangye:
+      start: mark_yangye_door
+      facing: mark_luozhen_wall
+  locks:
+  - 杨也identity/唇形对嘴
+  risk_tags:
+  - dialogue
+  notes: 独立生成(solo)：全场情感真正的转折点。
+  decision: "Moving day five years earlier: her mauve grey fine knit turtleneck, long dark hair loose, no coat; his dark navy high neck sweater, short hair, gaunt. Close up of him only, placed right of centre, looking toward frame LEFT, eyes lowered, almost to himself. Background: soft warm entry hall wall and a charcoal door edge, warm yellow ceiling light, NO window, NO sunset sky, NO trees."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:57:11"   # edited in Studio 2026-12-09
+- id: S2-05e
+  time:
+  - 43.3
+  - 46
+  beat: S2-5 长停顿·遗恨落地(约2.7秒)
+  tier: B
+  framing: CU 罗真, 85mm(held)
+  composition: 中心偏置，留白在视线方向，画面几乎不动
+  camera: static(held, 不可剪短)
+  subject_action: 罗真静止地看着他，没有任何新动作
+  emotion:
+    luozhen: 遗恨落地的静止
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_luozhen_close
+  blocking:
+    luozhen:
+      start: mark_luozhen_wall
+      facing: mark_yangye_door
+  locks:
+  - 罗真identity
+  risk_tags:
+  - still_over_1s
+  - slow_speed
+  notes: 独立生成(solo)：剪辑不可把这处剪短。
+  decision: "Moving day five years earlier: her mauve grey fine knit turtleneck, long dark hair loose, no coat; his dark navy high neck sweater, short hair, gaunt. Held close up of her only, at frame LEFT, still, looking toward frame right. Background: soft warm entry hall wall and a charcoal door edge, warm yellow ceiling light, NO window, NO sunset sky, NO trees."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:57:11"   # edited in Studio 2026-12-09
+- id: S2-06a
+  time:
+  - 46
+  - 48.5
+  beat: S2-6 '再见。'
+  tier: C
+  framing: CU 杨也, 85mm
+  composition: 中心偏置
+  camera: static
+  subject_action: 杨也：'再见。'——平，不带起伏
+  emotion:
+    yangye: 平静的告别
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_yangye_close
+  blocking:
+    yangye:
+      start: mark_yangye_door
+      facing: mark_luozhen_wall
+  locks:
+  - 杨也identity/唇形对嘴
+  risk_tags:
+  - dialogue
+  notes: 独立生成(solo)：face线，片名《再见》第一层含义落地的两句之一。
+  decision: "Moving day five years earlier: her mauve grey fine knit turtleneck, long dark hair loose, no coat; his dark navy high neck sweater, short hair, gaunt. Close up of him only, placed right of centre, looking toward frame LEFT at her, flat, calm. Background: soft warm entry hall wall and a charcoal door edge, warm yellow ceiling light, NO window, NO sunset sky, NO trees."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:57:11"   # edited in Studio 2026-12-09
+- id: S2-06b
+  time:
+  - 48.5
+  - 52
+  beat: S2-6 '再见，杨也。'——多说一个字
+  tier: C
+  framing: CU 罗真, 85mm
+  composition: 中心偏置
+  camera: dolly_in 极缓慢推近(叫出名字是这场戏唯一一次多说一个字)
+  subject_action: 罗真：'再见，杨也。'——同样平，但多叫出名字让这句话比任何台词都重
+  emotion:
+    luozhen: 多说一个字的分量
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: push_in
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_luozhen_close
+  blocking:
+    luozhen:
+      start: mark_luozhen_wall
+      facing: mark_yangye_door
+  locks:
+  - 罗真identity/唇形对嘴
+  risk_tags:
+  - dialogue
+  notes: 独立生成(solo)：face线，全片对白分量最重的一句。
+  decision: "Moving day five years earlier: her mauve grey fine knit turtleneck, long dark hair loose, no coat; his dark navy high neck sweater, short hair, gaunt. Close up of her only, nobody else in frame, placed left of centre, looking toward frame RIGHT at him (off frame), calm, eyes steady. Background: soft warm entry hall wall and a charcoal door edge, warm yellow ceiling light, NO window, NO sunset sky, NO trees."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:57:11"   # edited in Studio 2026-12-09
+- id: S2-07a
+  time:
+  - 52
+  - 54
+  beat: S2-7 无声物件段(起)·开门
+  tier: C
+  framing: MS, 35mm
+  composition: 偏置式，杨也与箱子在左，门在中景
+  camera: static
+  subject_action: 杨也用抬起的膝盖顶住箱子腾出一只手，拉开门
+  emotion:
+    yangye: 不回头的决意
+  set: 一条窄长的入户门廊……门廊一侧是公寓的入户门，哑光炭灰色木门配黄铜把手。
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: same_room
+  transition_out: cut_on_action
+  camera_setup: cam_A_wide
+  blocking:
+    yangye:
+      start: mark_yangye_door
+      end: mark_door
+      facing: mark_door
+  locks:
+  - 杨也costume/箱子持握方式
+  - 木门/黄铜把手几何
+  risk_tags:
+  - recurring_prop
+  notes: 与S2-07b同组(GRP-3)。本镜不含罗真，不受cam_A_wide facing275的改动影响。
+  decision: "Moving day five years earlier. He stands at frame RIGHT of the door and carries a kraft box against his chest, raising a knee to prop it while he reaches the brass lever; the layout guide wins over the composition line. Navy high neck sweater, jeans, short hair, no overcoat. Room must be exactly: narrow entry hall, light oak floor, plain off white plaster wall beside the door with NO window, NO rug, NO sideboard, NO plant, NO umbrella stand; a shoe rack and a coat hook by the door; two plain kraft cardboard boxes on the floor, one open showing worn finance hardcovers (plain cloth spines, not o"   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T03:27:48"   # edited in Studio 2026-12-09
+- id: S2-07b
+  time:
+  - 54
+  - 57
+  beat: S2-7 无声物件段·杨也走出，没有回头
+  tier: C
+  framing: WS 背后跟拍, 35mm
+  composition: 留白式：他占画面小而不回头，门外走廊的留白在他前方
+  camera: tracking/follow 从背后跟拍，匀速移动
+  subject_action: 杨也径直走出门，没有回头
+  emotion:
+    yangye: 不回头的决意
+  set: 一条窄长的入户门廊……门外是公寓楼内走廊（画外）。
+  scene: 2
+  room: 2-A
+  camera_move: follow
+  connection: same_room
+  transition_out: cut_on_action
+  camera_setup: cam_A_wide
+  blocking:
+    yangye:
+      start: mark_door
+      end: mark_door
+      facing: mark_door
+  locks:
+  - 杨也costume
+  risk_tags: []
+  notes: 与S2-07a同组(GRP-3)。
+- id: S2-07c
+  time:
+  - 57
+  - 60
+  beat: S2-7 无声物件段·猫留下看门
+  tier: C
+  framing: CU 奶牛猫, 85mm
+  composition: 低机位，猫在画面中心偏下，门在其视线方向的留白处
+  camera: static
+  subject_action: 奶牛猫跟着杨也走到门边，却在门边停下坐了下来
+  emotion:
+    奶牛猫: 送到门口却没跟出去
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_cat_insert
+  blocking:
+    奶牛猫:
+      start: mark_cat_at_door
+      end: mark_cat_sit
+      facing: mark_door
+  locks:
+  - 奶牛猫黑白斑纹/体型/坐姿端正
+  risk_tags:
+  - recurring_prop
+  notes: 修正：cam_cat_insert从(1.9,1.5)后移到(1.95,3.0)，facing从292改为270——原位置太近，猫从起点(1.6,0.7)到终点(2.3,0.5)在镜头里要跨42°(85mm容不下)，起点因此出画右；退远后跨度收到约17°，起点偏移-8.3°、终点偏移+8.3°，均在85mm半视角内。与S2-07d同组(GRP-4)。(camera-moves.md
+    镇头表格)
+  decision: "Low angle close up, door now OPEN a hand width (he has just gone out). The large cow patterned cat sits upright at frame RIGHT, in profile, looking toward frame LEFT at the open door. Nothing on the left side but the door and bare wall. Room: narrow entry hall, light oak floor, plain off white plaster wall with NO window, NO rug, NO sideboard, NO plant, NO framed pictures; shoe rack and coat hook; two plain kraft boxes on the floor, one open showing worn finance hardcovers. Charcoal wood door with brass lever handle. Warm yellow ceiling light at dusk."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T03:37:02"   # edited in Studio 2026-12-09
+- id: S2-07d
+  time:
+  - 60
+  - 62
+  beat: S2-7 无声物件段·门关上
+  tier: B
+  framing: Insert 门/把手, 50mm
+  composition: 中心构图，门占满画面，猫的轮廓在画面一角可见
+  camera: static
+  subject_action: 门在杨也身后关上；无人物表演
+  emotion: {}
+  set: 一条窄长的入户门廊，门廊一侧是公寓的入户门，哑光炭灰色木门配黄铜把手。
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_door_insert
+  locks:
+  - 木门/黄铜把手几何不变
+  risk_tags: []
+  notes: 补camera_setup：scene2新增cam_door_insert(2,1.5，facing270，与其它机位同侧)，正对mark_door，供插入镜头核对place/height/180线。无人物表演，不附blocking。与S2-07c同组(GRP-4)。
+- id: S2-08a
+  time:
+  - 62
+  - 71
+  beat: S2-8 静止收束·皮鞋声渐远
+  tier: C
+  framing: WS 固定长镜头, 35mm
+  composition: 南宋截景式：罗真与猫被推到画面一侧，大片空间留白
+  camera: static(长时间固定)
+  subject_action: 门关着，杨也的皮鞋声在走廊里渐渐远去；奶牛猫仍坐在门前看着门而不是看向罗真；罗真仍靠墙站着
+  emotion:
+    luozhen: 遗恨·静止不动
+    奶牛猫: 看着门不看她
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_A_wide
+  blocking:
+    luozhen:
+      start: mark_luozhen_wall
+      facing: mark_door
+    奶牛猫:
+      start: mark_cat_sit
+      facing: mark_door
+  locks:
+  - 罗真costume/姿态(双臂交叉未放下)
+  - 奶牛猫坐姿
+  risk_tags:
+  - over_5s
+  - still_over_1s
+  - slow_speed
+  notes: 与S2-08b同组(GRP-5)。沿用S2-03a/c同一次cam_A_wide facing275修正，罗真(偏移24.1°)、猫(偏移1.9°)均在前方视野内，不再出画左。
+  decision: "Same warm dusk entry hall as S2-07c. She stands in the LEFT third, back against the left wall, arms folded, looking at the closed charcoal door with brass lever right of centre. Mauve grey turtleneck, wide leg trousers, loose long hair. Cow patterned cat (large black and white patches) sits upright facing the door. Two kraft boxes by the door. Warm light, no cold daylight."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:13:02"   # edited in Studio 2026-12-09
+- id: S2-08b
+  time:
+  - 71
+  - 75
+  beat: S2-8 猫的特写切出
+  tier: B
+  framing: CU 奶牛猫, 85mm
+  composition: 中心偏置，猫的视线留白朝向门
+  camera: static
+  subject_action: 切到奶牛猫的脸部特写，专注地望着门，不看罗真
+  emotion:
+    奶牛猫: 专注地望着门
+  set: 一条窄长的入户门廊……
+  scene: 2
+  room: 2-A
+  camera_move: static
+  connection: same_room
+  transition_out: hard_cut
+  camera_setup: cam_cat_insert
+  blocking:
+    奶牛猫:
+      start: mark_cat_sit
+      facing: mark_door
+  locks:
+  - 奶牛猫黑白斑纹
+  risk_tags:
+  - recurring_prop
+  notes: 与S2-08a同组(GRP-5)。沿用S2-07c修正后的cam_cat_insert新位置(1.95,3.0/270)，对mark_cat_sit偏移约8°，仍在视野内。
+- id: S3-01
+  time:
+  - 75
+  - 80
+  beat: S3-1 确认静止没有被打断
+  tier: C
+  framing: WS, 35mm
+  composition: 南宋截景式延续：罗真仍在画面边缘(拱门洞处)，客厅主体留白
+  camera: static
+  subject_action: 罗真仍没有动，站在拱门洞内侧；背景里奶牛猫仍守在门口
+  emotion:
+    luozhen: 遗恨的延续·静止
+    奶牛猫: 仍守着门
+  set: 一间开放式客厅兼餐厅……落地窗边的暮色天光比室内灯光更冷，两种光在餐桌上方交界。
+  scene: 3
+  room: 3-B
+  camera_move: static
+  connection: scene_change
+  transition_out: hard_cut
+  camera_setup: cam_B_toward_door
+  blocking:
+    luozhen:
+      start: mark_luozhen_threshold
+      facing: mark_table
+    奶牛猫:
+      start: mark_cat_glimpsed
+      facing: mark_door
+  locks:
+  - 罗真costume/姿态
+  - 奶牛猫(远景可识别的黑白斑纹)
+  risk_tags:
+  - still_over_1s
+  notes: 场次编号切换(connection:scene_change)——罗真没有物理位移。cam_B_toward_door未改动，核对后两人均在视野内(偏移2.3°/-4°)。
+  decision: "Moving day five years earlier, no gallery coats: her mauve grey fine knit turtleneck, no coat, long dark hair loose, no rings; his dark navy high neck sweater, jeans, short hair, gaunt. Living room: round wooden table, dark grey velvet sofa half wrapped in a moving blanket, cold window light meeting warm lamp light. She stands inside the arch, the cow patterned cat guards the door behind her."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:15:46"   # edited in Studio 2026-12-09
+- id: S3-02a
+  time:
+  - 80
+  - 83.5
+  beat: S3-2 唯一的主动动作(上)·走向餐桌
+  tier: C
+  framing: MS跟随, 35mm
+  composition: 偏置式，罗真在画面中线偏左向右移动，餐桌在右侧留白处等她进入
+  camera: tracking/follow
+  subject_action: 罗真走到餐桌边，停在钥匙圈前
+  emotion:
+    luozhen: 全片唯一一次主动的身体动作·遗恨
+  set: 一间开放式客厅兼餐厅……拱门洞正对着一张圆形木质餐桌，桌面上放着一个老铜色的钥匙圈。
+  scene: 3
+  room: 3-B
+  camera_move: follow
+  connection: same_room
+  transition_out: match_cut
+  camera_setup: cam_B_follow_luozhen
+  blocking:
+    luozhen:
+      start: mark_luozhen_threshold
+      end: mark_table
+      facing: mark_table
+  locks:
+  - 罗真costume/姿态
+  risk_tags: []
+  notes: 修正：cam_B_follow_luozhen facing从253改为271(取起点287.7°与终点253.3°的中点)，使跟随镜头起点(偏移17.2°)与终点(偏移-17.2°)都落在35mm视野内，罗真不再在起幅出画左。与S3-02b同组(GRP-6)。
+  decision: "Five years earlier, the open plan living room: light oak floor, off white plaster walls, round wooden dining table with an old bronze key ring on it, dark grey velvet sofa half wrapped in a moving blanket, cold dusk light from the floor to ceiling window meeting warm indoor light over the table. She wears a mauve grey fine knit turtleneck, no coat, long dark hair loose, no rings."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T03:12:07"   # edited in Studio 2026-12-09
+- id: S3-02b
+  time:
+  - 83.5
+  - 86
+  beat: S3-2 唯一的主动动作(下)·拿起钥匙圈
+  tier: C
+  framing: CU 手部+钥匙圈, 85mm
+  composition: 中心偏置，低头视线构图，脸部与钥匙圈同框，焦点在钥匙圈
+  camera: dolly_in 极缓慢推近
+  subject_action: 罗真低头看着钥匙圈，伸手拿起来
+  emotion:
+    luozhen: 低头凝视物证·遗恨
+  set: 一间开放式客厅兼餐厅……拱门洞正对着一张圆形木质餐桌，桌面上放着一个老铜色的钥匙圈，上面挂着两三把钥匙，金属表面有常年随身携带磨出的浅色磨痕。
+  scene: 3
+  room: 3-B
+  camera_move: push_in
+  connection: same_room
+  cross_line: true
+  transition_out: match_cut
+  camera_setup: cam_keyring_cu
+  blocking:
+    luozhen:
+      start: mark_table
+      facing: mark_keyring
+  locks:
+  - 罗真手部/identity
+  - 钥匙圈几何与磨损不变
+  risk_tags:
+  - recurring_prop
+  notes: 从cam_B_follow_luozhen切到cam_keyring_cu在mark_luozhen_threshold-mark_table这条180线上确实跨到了另一侧，标记cross_line:true——这是有意为之：跟随镜头收在餐桌后，切到桌对面的物件机位去对准钥匙圈，属于一次有意的越轴以贴近物证视角，不是误跨。与S3-02a同组(GRP-6)。
+- id: S3-03
+  time:
+  - 86
+  - 90
+  beat: S3-3 全片最后一帧·钥匙圈
+  tier: B
+  framing: ECU 钥匙圈(桌上), 85mm
+  composition: 留白式：小物件占画面很小比例，大片暮色留白环绕——'end on the object'
+  camera: static(held)
+  subject_action: 画面定在桌上的钥匙圈上，作为全片的最后一帧；无人物入画
+  emotion: {}
+  set: 一间开放式客厅兼餐厅……桌面上放着一个老铜色的钥匙圈……落地窗边的暮色天光比室内灯光更冷，钥匙圈留一点暖金属高光，是全场唯一会反光的小物件。
+  scene: 3
+  room: 3-B
+  camera_move: static
+  connection: match_action
+  transition_out: hard_cut
+  camera_setup: cam_keyring_cu
+  locks:
+  - 钥匙圈几何/磨损/氧化痕迹不变
+  risk_tags:
+  - still_over_1s
+  - slow_speed
+  - recurring_prop
+  notes: 补camera_setup：复用S3-02b同一cam_keyring_cu(0.6,5.2,facing37，直对mark_table/钥匙圈，offset≈0)，收在同一框里作为全片最后一帧，不新增机位。无人表演，emotion为空，不附blocking。独立生成(solo)。(composition.md
+    留白式)
+  decision: "Extreme close up of an old bronze key ring lying on a round wooden table, cold window light. No people."   # edited in Studio 2026-12-09
+  decision_at: "2026-12-09T04:15:46"   # edited in Studio 2026-12-09
+provenance:
+  task: task_d7dd434f7069
+  knowledge_pack:
+    name: shot_planning
+    sources:
+    - source: pipeline/team/cards/production_designer.md
+      path: pipeline/team/cards/production_designer.md
+      sha256: aeabcf49735cff5279dcc221148a5c59294edbbb77e07dbbc3e459feabbdf84a
+    - source: pipeline/team/cards/cinematographer.md
+      path: pipeline/team/cards/cinematographer.md
+      sha256: f4e829001539a873fbd72241edddbb519cb995a40fcf8a149de1b6ba0bdcf27e
+    - source: pipeline/team/cards/script_supervisor.md
+      path: pipeline/team/cards/script_supervisor.md
+      sha256: ccc795ca82628edeecfc6ab21a77de539103edb93d72f471da173d882cea8ba0
+    - source: kb/craft/camera-moves.md
+      path: kb/craft/camera-moves.md
+      sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+    - source: kb/craft/composition.md
+      path: kb/craft/composition.md
+      sha256: ea2599bc2f31e6f434a9d45b61b0c6f9c54c814979fa99501db13323e23e35cb
+    - source: kb/guzhuang/formulas.md
+      path: kb/guzhuang/formulas.md
+      sha256: 371ebbe7d72729b111f79cd6f58f3de6546856dbb538e12ff69b06bf820dfd11
+    - source: kb/guzhuang/eras.md
+      path: kb/guzhuang/eras.md
+      sha256: f9ae9368c21fd14b4243f917159d38b33e4dc4072650755af8dc5e6a324af49a
+    - source: kb/guzhuang/lessons.md
+      path: kb/guzhuang/lessons.md
+      sha256: 7d25d1918d12900f3fd9d5f2347d342d7f5a5c618fecdbfdb4cdb9251adba227
+    - source: kb/guzhuang/architecture.md
+      path: kb/guzhuang/architecture.md
+      sha256: 2a85ab254025a03a21e3f743a521a532ee36fd1f6bf9286e98a196b013bd1c50
+    - source: kb/shenmei/templates.md
+      path: kb/shenmei/templates.md
+      sha256: 452380d12f5c290cb25a1f14193440a6f64088ff6d847f70aed374f13240dd9c
+    - source: kb/shenmei/palettes.md
+      path: kb/shenmei/palettes.md
+      sha256: 6240bac82a6aa402cd142eb2516fe9fd40e77a44d544d2d818f662dc73e36669
+    - source: kb/craft/to-try.md
+      path: kb/craft/to-try.md
+      sha256: 6fcb6bec8a22f252da33b36afa91606558087f87c671f4dec45843262ddffc4f
+    - source: kb/shenmei/taste-profile.md
+      path: kb/shenmei/taste-profile.md
+      sha256: 4cd3cc06051de190f7fb7174410d8a6b74811f6bcd90025d5eb213d3de94ab05
+    - source: project.yaml
+      path: pipeline/projects/luozhen-yangye-2/project.yaml
+      sha256: fc5b0b382cc9188ceb012e2ebabc92c6f948f628021c7e69be1d2ebba3c9d7d3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script-spec.yaml
+      sha256: 22d79fa21ad94472735f90fa11bb25597584a9748e74484d29960cf00d18c2c3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script-text.txt
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script.md
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script.yaml
+      sha256: e8b60ee1a4fb11c76355c9b0bfa235d713eb8380186a3f0cbdd2a10dddaed5a7
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/source-brief.md
+      sha256: 243a434870c79501b3fb31e829dfae4fdcc55c649acaca1b632a8994f9db1fd3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/source-provenance.yaml
+      sha256: 2a7eb102ba80c86826cfd9905ed65ce1c7ec6df6c7f1d39875da55ebee061d81
+    - source: structure/
+      path: pipeline/projects/luozhen-yangye-2/structure/story.md
+      sha256: 58f8deff3b7f39419a9f0fa4a58b87b4675cf6b16e9af007453b04468b09a09d
+    - source: bibles/
+      path: pipeline/projects/luozhen-yangye-2/bibles/characters.yaml
+      sha256: 83fc79213d7d974045a0528d7c756591e0aef4da7c722db8cb07461d5a84d1c6
+    - source: bibles/
+      path: pipeline/projects/luozhen-yangye-2/bibles/project-look.yaml
+      sha256: abe292f91f680f64daf7a03b5172892e889dfd85693d815c716ad4337a880d3b
+    - source: scenes.yaml
+      path: pipeline/projects/luozhen-yangye-2/scenes.yaml
+      sha256: fcea3bfe59b23dc95869cdffc16046d3f6c3e5f02c3dea6fed4835cfdd53c516
+    - source: shots.yaml
+      path: pipeline/projects/luozhen-yangye-2/shots.yaml
+      sha256: 30d521cd2bbec0e4295e9cfa85f097d0bfbc48bf893c2ea761476eef31e07384
+    - source: kb/craft/dialogue-scenes.md
+      path: kb/craft/dialogue-scenes.md
+      sha256: b000d7987d12099b4972f8be4fa6b774753ded74051f837dc14006f55b364ae6
+    missing: []
+    digest: 7ae07ca3aa26f5ad064e939694cf6f22eeb9a186d791fda042fc14982bd16f4a

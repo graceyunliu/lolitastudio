@@ -1,0 +1,69 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
+_:
+  S1-02:
+    status: stills_approved
+    reviewed: '2026-12-09T02:04:49'
+    keeper_still: S1-02_start_c2_fix_c1.png
+  S2-03a:
+    status: stills_approved
+    reviewed: '2026-12-09T03:37:00'
+    keeper_still: S2-03a_start_c6.png
+  S2-07a:
+    status: stills_approved
+    reviewed: '2026-12-09T03:51:20'
+    keeper_still: S2-07a_start_c7.png
+  S2-07c:
+    status: stills_approved
+    reviewed: '2026-12-09T04:00:43'
+    keeper_still: S2-07c_start_c8_fix_c1.png
+  S2-08a:
+    status: stills_ready
+    reviewed: '2026-12-09T02:21:28'
+  S3-02a:
+    status: stills_approved
+    reviewed: '2026-12-09T03:27:38'
+    keeper_still: S3-02a_start_c5.png
+  S3-03:
+    status: stills_ready
+    reviewed: '2026-12-09T04:16:05'
+  S2-04b:
+    status: stills_approved
+    reviewed: '2026-12-09T05:12:37'
+    keeper_still: S2-04b_start_c5.png
+  S1-01:
+    status: stills_ready
+    reviewed: '2026-12-09T04:16:08'
+  S2-05e:
+    status: stills_approved
+    reviewed: '2026-12-09T05:12:37'
+    keeper_still: S2-05e_start_c4.png
+  S2-04a:
+    status: stills_ready
+    reviewed: '2026-12-09T04:16:14'
+  S2-01:
+    status: stills_approved
+    reviewed: '2026-12-09T04:56:27'
+    keeper_still: S2-01_start_c2.png
+  S2-03b:
+    status: stills_approved
+    reviewed: '2026-12-09T05:12:37'
+    keeper_still: S2-03b_start_c2_fix_c1_fix_c1.png
+  S2-02:
+    status: stills_ready
+    reviewed: '2026-12-09T04:16:17'
+  S2-06a:
+    status: stills_approved
+    reviewed: '2026-12-09T05:12:37'
+    keeper_still: S2-06a_start_c4.png
+  S2-05a:
+    status: stills_approved
+    reviewed: '2026-12-09T05:12:37'
+    keeper_still: S2-05a_start_c4.png
+  S2-06b:
+    status: stills_approved
+    reviewed: '2026-12-09T05:12:37'
+    keeper_still: S2-06b_start_c4.png
+  S2-05d:
+    status: stills_approved
+    reviewed: '2026-12-09T05:12:37'
+    keeper_still: S2-05d_start_c4.png

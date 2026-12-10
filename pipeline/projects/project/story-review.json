@@ -1,0 +1,96 @@
+{
+  "revision": "269426ebaa04a7d9759361e008fd3d59de82454b56f62156a4f661ab18ee064d",
+  "results": [
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "A stranger can track the timeline through the on-screen captions ('五年后' then '五年前') and the self-explanatory actions — a woman calmly viewing art; a couple finishing a move-out, handing over keys, settling dry-cleaning; a man leaving without looking back; a hand stopping short of a keyring. No outside context is required to understand what is happening in each beat.",
+      "fix": "",
+      "id": "follow"
+    },
+    {
+      "status": "flag",
+      "stage": "story",
+      "reason": "The first 2 seconds (S1-B1) are an empty white gallery wall with only a caption fading in — no face, no threat, no human action. The outline's intended hook reversal ('他来了，她没看见') doesn't actually land until S1-B3, around 0:08-0:12, well outside the first-2-seconds window this question measures.",
+      "fix": "Open on 罗真 already visible in frame (standing at the piece, or mid-step into it) under the '五年后' caption, so a face/human presence is on screen inside the first 2 seconds rather than an empty wall.",
+      "id": "hook"
+    },
+    {
+      "status": "flag",
+      "stage": "continuity",
+      "reason": "The cast list gives 罗真/杨也 as ~34 in scene 1 and ~28 in scenes 2-3 — a 6-year gap — while every on-screen caption marks the jump as 'five years' ('五年后' / '五年前'). The stated ages don't match the stated time-skip.",
+      "fix": "Adjust the ages so they're exactly five years apart (e.g. ~33/28 or ~34/29), or note explicitly that '约' (approx.) is absorbing the mismatch so it isn't read as a slip.",
+      "id": "setup"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "The pivotal retreat is caused visibly on screen: 杨也 opens with her name (S2-B6), and 罗真's flat, unmoved '嗯?' (S2-B7) is the on-screen rejection that makes him back off into '没事' (S2-B8) — the audience sees the closed door, not just hears it asserted.",
+      "fix": "",
+      "id": "cause"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "The episode turns from 'she's fine now, moved on' to 'the breakup itself was wordless admin, and the one time he almost broke that script, she shut it down' and lands on her hand stopping just short of the keyring — an intentionally unresolved but legible ending built to hook straight into episode 2's moving-day flashback.",
+      "fix": "",
+      "id": "turn"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "Every beat does a job — establishing the time jump, building the 'all business' tone through the key/dry-cleaning exchanges, carrying the near-confession and its retreat, and closing on the untouched keyring. Nothing reads as filler even at this short 90-second length.",
+      "fix": "",
+      "id": "earn"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "At the two biggest emotional beats the reacting face is specified and on screen: 杨也's face in close detail at the near-confession (S2-B6, '脸瘦，眼下发青...嘴唇动了一下') and 罗真's blank face delivering the rejection (S2-B7, '脸上没有一点波澜').",
+      "fix": "",
+      "id": "faces"
+    },
+    {
+      "status": "flag",
+      "stage": "continuity",
+      "reason": "The cat (奶牛猫) is listed as a cast character, but all three of its behavior beats — following to the door (S2-B2), staying behind while he leaves (S2-B9/B10), and watching the closed door (S3-B1) — are marked 【建议】/unlocked. As written, it's undecided whether the cat actually completes its one small arc (choosing to stay with 罗真) in the final cut.",
+      "fix": "Lock the cat's blocking across the three beats (or remove it from this episode's cast list) before continuity sign-off, so its symbolic 'stays behind' arc is guaranteed to read rather than remaining optional.",
+      "id": "arcs"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "Present-day (gallery, wool coat, loose hair) and five-years-earlier (turtleneck/jeans, financial books, dry-cleaning, moving boxes) beats both use consistent contemporary urban-professional dress, objects, and speech with nothing anachronistic between the two timelines.",
+      "fix": "",
+      "id": "register"
+    },
+    {
+      "status": "n/a",
+      "stage": "",
+      "reason": "The outline is written in Chinese, and the four voiceover lines that carry the most language-dependent weight are explicitly marked 待写 (not yet drafted). There is no English subtitle text in this outline to evaluate for natural phrasing or shot-fit.",
+      "fix": "",
+      "id": "english"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "The anchoring feeling is the ache of a breakup handled so politely it never got to be felt — two people trade keys and dry-cleaning instructions instead of grief, and the one moment real feeling almost surfaces (他叫她名字，她用一个'嗯?'顶回去) it's swallowed again, carrying through to her hand stopping just short of the keyring at the end.",
+      "fix": "",
+      "id": "human_feeling"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "The opposition in this quiet-drama format is each character's own composure. 杨也 opens with '罗真…' and loses his nerve the instant 罗真's blank '嗯?' offers no opening (S2-B6/B7) — what he stands to lose is the chance to say anything real, and he lets it go. 罗真's own test comes at S3-B2: her hand hovers over the keyring and she chooses not to touch it — what she stands to lose by touching it is her composed front, so she protects that instead of reaching for him. The stakes are deliberately internal and understated rather than external, which fits the episode's own stated design (swapping a violent cold-open for a quiet missed-connection one).",
+      "fix": "",
+      "id": "opposition_stakes"
+    },
+    {
+      "status": "pass",
+      "stage": "",
+      "reason": "The opening doesn't sit still: within scene 1 it plants a live question (she's fine — but he's secretly there and she doesn't see him), then the hard cut to '五年前' keeps revealing new information in sequence — the breakup was wordless admin, he almost broke that script, and she's left alone with an untouched keyring — each beat adding information the previous one withheld.",
+      "fix": "",
+      "id": "opening_and_progression"
+    }
+  ]
+}

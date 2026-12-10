@@ -1,0 +1,27 @@
+{
+ "S2-03a_start_c3.png": {
+  "sha1": "e23fdc29e0cd5c6d9d1823e2f27100de3a4ecb9d",
+  "shot": "S2-03a",
+  "size": 3309677
+ },
+ "S2-07a_start_c3.png": {
+  "sha1": "ef501d8718f29e2ca85ed2e5c215116b8dc8b0b9",
+  "shot": "S2-07a",
+  "size": 3152601
+ },
+ "S2-07c_start_c3.png": {
+  "sha1": "d9beff04b7bb35f9c57a223b4234aed5a45f17f8",
+  "shot": "S2-07c",
+  "size": 2676560
+ },
+ "S2-08a_start_c3.png": {
+  "sha1": "394a7f3a46795e5fa970a9343b0fa61d9cee9579",
+  "shot": "S2-08a",
+  "size": 2774666
+ },
+ "S3-02a_start_c3.png": {
+  "sha1": "b84a2a44fdbca0bc6e13d4a79bea1a44a28e1608",
+  "shot": "S3-02a",
+  "size": 2878332
+ }
+}

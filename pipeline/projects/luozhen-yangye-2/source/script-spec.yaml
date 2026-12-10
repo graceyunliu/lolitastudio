@@ -1,0 +1,281 @@
+beats:
+- id: S1-1
+  time: 0:00–0:04
+  scene: 1
+  location: 西雅图艺术展览厅 / 日 / 内
+  characters:
+  - 罗真
+  purpose: 开场钩子：字幕'五年后'立刻把观众放进落差——这不是重逢戏，是告别戏的五年后。
+  action: '字幕''五年后''浮现。罗真站在自己的作品前，长发放下，身穿暖色大衣；整段姿态要让人读出''过得很好''——这是演出来的状态，不是一句台词说出来的（见
+    open_questions #3）。'
+  dialogue: null
+  emotion: 遗恨（恨·meaning two）——此刻尚不可见，先立住'她看起来没事'的表层
+  vo:
+    text: 五年，刚好够把一个人，从疼成了陌生。
+    placement: 约0:02–0:06，叠在本拍与下一拍之间
+    why: dialogue-scenes.md 规则22：旁白只用在画面做不到的地方——这里补的是'五年'这个时间量级的分量，不是在描述画面已经演出的'她过得很好'
+- id: S1-2
+  time: 0:04–0:10
+  scene: 1
+  location: 西雅图艺术展览厅 / 日 / 内
+  characters:
+  - 罗真
+  - 杨也
+  purpose: 本集的导语落点：'他来了，她没看见'——structure.md 'Editor's short-drama outline' 要求的 导语（落差/反常识），把短剧惯用的冷开场从'谁死了'换成这一句。
+  action: 杨也在展厅入口停下脚步，隔着人群看见了罗真，没有走过去。罗真仍面对作品，没有回头，完全不知道他在场。
+  dialogue: null
+  emotion: null
+- id: S1-3
+  time: 0:10–0:14
+  scene: 1
+  location: 西雅图艺术展览厅 / 日 / 内
+  characters:
+  - 罗真
+  - 杨也
+  purpose: 把这个不对等的'看见'多停一拍，让观众确认这不是误会镜头，是两人真实的错过。
+  action: 杨也多看她一会儿，然后转开目光；罗真仍沉浸在展览里，始终没有转身。
+  dialogue: null
+  emotion: null
+- id: S1-4
+  time: 0:14–0:15
+  scene: 1
+  location: 转场
+  characters: []
+  purpose: 结构反转的硬切点：从'重逢'硬切回'分手'，落差在黑屏里完成，不能被运镜稀释（见 Creative constraints）。
+  action: 黑屏一帧；字幕'五年前'淡入。
+  dialogue: null
+  emotion: null
+- id: S2-1
+  time: 0:15–0:20
+  scene: 2
+  location: 公寓门口/走廊 / 傍晚 / 内
+  characters:
+  - 罗真
+  - 杨也
+  purpose: 立住'搬家当天'的现场：两个纸箱是这场戏唯一的'情节道具'，财经书是杨也身份的一笔带过。
+  action: 两个纸箱放在门口地上，一个未封口，露出几本财经类书。罗真靠墙站着，双臂交叉，精致妆遮住了黑眼圈——这是她唯一的'体面'装备。
+  dialogue: null
+  emotion: 遗恨——先给'一件会比这一刻活得更久的物件'留位置（纸箱、随后是钥匙圈）
+- id: S2-2
+  time: 0:20–0:26
+  scene: 2
+  location: 公寓门口/走廊 / 傍晚 / 内
+  characters:
+  - 罗真
+  - 杨也
+  - 奶牛猫
+  purpose: 两人状态的落差：她用妆遮，他没有力气遮——对等的八年感情，此刻承受得不对等。猫的第一个动作落下（跟到门口）。
+  action: 杨也抱着最后一个纸箱从卧室方向走出来，高领毛衣牛仔裤，脸瘦，眼下发青，比她更憔悴。奶牛猫小跑着跟在他脚边，一路跟到门口。
+  dialogue: null
+  emotion: null
+- id: S2-3
+  time: 0:26–0:34
+  scene: 2
+  location: 公寓门口/走廊 / 傍晚 / 内
+  characters:
+  - 罗真
+  - 杨也
+  purpose: '''事务''对白第一轮：钥匙和干洗衣服——这是dialogue-scenes.md意义上''exposition as orders over
+    pictures''的本片版本：功能性指令其实就是分手本身。'
+  action: 台词紧贴着搬箱子的动作说出来，句与句之间几乎不留空隙（规则24：lines butt together）。
+  dialogue:
+  - character: 杨也
+    line: 钥匙放餐桌上就行。
+    mark: over
+    delivery: 快而平，带着克制（规则23：holding back = 快而平，不是慢）
+  - character: 罗真
+    line: 好。
+    mark: face
+    delivery: 同样快而平；这是本场为数不多给到正面特写的一句——'好'字说得越轻，越要让脸部特写接住它背后的重量
+  - character: 杨也
+    line: 干洗店那件大衣，别去取了，直接扔了吧。
+    mark: over
+    delivery: 快而平
+  vo:
+    text: 这日子，我们早就在心里过完了——现在，只是把它搬进两个纸箱里。
+    placement: 约0:30–0:34，叠在'好'之后到下一拍之间的空隙里
+    why: 对应 source-provenance.yaml 标的'旁白2：好之后'——补的是两人心理早已完成这场告别的信息，画面没演过，不是复述
+- id: S2-4
+  time: 0:34–0:38
+  scene: 2
+  location: 公寓门口/走廊 / 傍晚 / 内
+  characters:
+  - 罗真
+  purpose: 选定方向'物证不言：钥匙圈即未宣之誓'的关键落点——这段感情从未有过正式誓约，所以此刻也没有毁誓的惊雷，只有一个眼神落在一件物件上。
+  action: 罗真的目光从杨也身上移开，落在餐桌上的钥匙圈。无台词，停两拍。
+  dialogue: null
+  emotion: 恨·meaning two 遗恨——没有敌人，只怪时间；场景需要的正是'一件比这一刻活得更久的物件'，见 kb/story/emotions.md
+- id: S2-5
+  time: 0:38–0:46
+  scene: 2
+  location: 公寓门口/走廊 / 傍晚 / 内
+  characters:
+  - 罗真
+  - 杨也
+  purpose: 全场情感真正的转折点：一句几乎要说出口的话，被收回去。这是dialogue-scenes.md意义上的'hook line before the
+    turn'——'没事'是钩子，'再见'才是真正的转。
+  action: 两人隔着门口的箱子对望。
+  dialogue:
+  - character: 杨也
+    line: 罗真……
+    mark: face
+    delivery: 放慢，声音发虚——八年里少见的犹豫
+  - character: 罗真
+    line: 嗯？
+    mark: face
+    delivery: 快，带一丝警觉
+  - character: （停顿，约2秒，不配乐只留室内音）
+    mark: silence
+    note: 规则24：长停顿要放在'改变这场戏的那句话'之后——这里先给出半秒的悬置，让观众以为他要说点什么
+  - character: 杨也
+    line: 没事。
+    mark: face
+    delivery: 更慢，更轻，几乎是对自己说的
+  - character: （停顿，约2秒）
+    mark: silence
+    note: 这才是真正'改变这场戏的那句话'之后的长停顿——'没事'收回了可能的挽留，这2秒就是遗恨落地的地方，剪辑不可剪短
+  emotion: 遗恨——'没事'是这场戏里唯一一次感情几乎外显又被收回的瞬间
+- id: S2-6
+  time: 0:46–0:52
+  scene: 2
+  location: 公寓门口/走廊 / 傍晚 / 内
+  characters:
+  - 罗真
+  - 杨也
+  purpose: 片名《再见》第一层含义落地：字面的告别。两句话都给正面特写——这是全片里仅有的例外，八年感情的分量全压在这两个字上。
+  action: 两人对视说出告别。
+  dialogue:
+  - character: 杨也
+    line: 再见。
+    mark: face
+    delivery: 平，不带起伏
+  - character: 罗真
+    line: 再见，杨也。
+    mark: face
+    delivery: 同样平；叫出名字是这场戏里唯一一次'多说一个字'，让这句话比前面任何台词都重
+  vo:
+    text: 他们没吵，没有哭——只是把八年，放进了两个纸箱和一句再见里。
+    placement: 约0:50–0:54，压在'再见，杨也'的尾音上，带入下一拍的无声段落
+    why: dialogue-scenes.md 规则18：旁白要跟画面押韵而不是描述——这句不重复刚才的台词，补的是'八年'与'两句再见'之间的分量对比
+- id: S2-7
+  time: 0:52–1:02
+  scene: 2
+  location: 公寓门口/走廊 / 傍晚 / 内
+  characters:
+  - 罗真
+  - 杨也
+  - 奶牛猫
+  purpose: 无声物件段（wordless object stretch）：告别之后约10秒不靠台词，靠箱子、门、猫把剩下的重量扛完——dialogue-scenes.md规则24与所选方向引用的editing.md'wordless
+    object stretch'在此落地。
+  action: 杨也用抬起的膝盖顶住箱子腾出一只手，拉开门，径直走出去，没有回头。奶牛猫跟着他走到门口，却在门边停下坐了下来——看着他走，没有跟出去。门在他身后关上。
+  dialogue: null
+  emotion: 遗恨——猫替罗真做了她不肯做的动作：送到门口，却没有真的跟着离开
+- id: S2-8
+  time: 1:02–1:15
+  scene: 2
+  location: 公寓门口/走廊 / 傍晚 / 内
+  characters:
+  - 罗真
+  - 奶牛猫
+  purpose: 收住这场戏，不收在台词上，收在静止上——为第3场的单一长镜头铺垫。
+  action: 门关着，杨也的皮鞋声在走廊里渐渐远去，直到被室内的静音吞掉。奶牛猫仍坐在门前，看着门而不是看向罗真。罗真仍靠墙站着，双臂没有放下。
+  dialogue: null
+  emotion: 遗恨
+- id: S3-1
+  time: 1:15–1:20
+  scene: 3
+  location: 公寓客厅 / 傍晚 / 内（接上场）
+  characters:
+  - 罗真
+  - 奶牛猫
+  purpose: 确认第2场的静止没有被打断——这是同一口气的延续，不是新的情绪起点。
+  action: 罗真仍没有动。背景里，奶牛猫仍守在门口（见 Creative constraints：猫的第三处动作）。
+  dialogue: null
+  emotion: 遗恨
+- id: S3-2
+  time: 1:20–1:26
+  scene: 3
+  location: 公寓客厅 / 傍晚 / 内
+  characters:
+  - 罗真
+  purpose: 全片唯一一次主动的身体动作：她终于走向那件物证。
+  action: 罗真走到餐桌边，停在钥匙圈前，低头看着它，伸手拿起来。
+  dialogue: null
+  emotion: 遗恨
+  vo:
+    text: 钥匙圈还很重——摘不掉的，从来不是钥匙。
+    placement: 约1:22–1:26，叠在她拿起钥匙圈的动作上
+    why: 规则18：这句与画面押韵（钥匙圈的'重'对应感情的'重'），不描述她在做什么；也是所选方向'誓约倒过来用'的落点——没有人念咒，没有人烧婚书，这件物件一人担起了见证/所断所合/惩罚三件事
+- id: S3-3
+  time: 1:26–1:30
+  scene: 3
+  location: 公寓客厅 / 傍晚 / 内
+  characters:
+  - 罗真
+  purpose: 结局：'她没动，走到餐桌边看钥匙圈，结在钥匙圈上'——按brief原文的收尾动作，把主题轻轻托高一点，不做下一集的钩子（Grace remix：单集独立，不建季线）。
+  action: 画面定在她手中（或桌上）的钥匙圈上，作为全片的最后一帧。
+  dialogue: null
+  emotion: 遗恨
+characters:
+- 罗真 (Luozhen) — 第1场约34岁，第2/3场约28岁
+- 杨也 (Yangye) — 同上
+- 奶牛猫 — 同居多年养的猫，全片不说话，只有动作
+sets:
+- 西雅图艺术展览厅（日/内）— Scene 1
+- 公寓门口/走廊（傍晚/内）— Scene 2
+- 公寓客厅/餐桌区（傍晚/内，接Scene 2）— Scene 3
+dialogue_notes:
+- 规则1（face/over/vo）：每句台词已标注。全片仅3句给到正面特写——'好'、'没事'、两句'再见'——其余（钥匙放餐桌、干洗衣服、罗真……、嗯？）标
+  over。这比规则1统计的'五句一正面'（长安有妖）比例更高：本片是两人密室对白，不是群像探案，关键轮换句值得多给正面，这是我对规则1的调整而非违反，特此说明。
+- 规则23（语速）：全部事务性台词（钥匙、干洗衣服、好）要快而平——'快而平'在参考片里读作'压着情绪'，不是'慢'才是克制。'罗真……'可以放慢露出犹豫，'没事'和两句'再见'要更慢更轻，几乎是自言自语的音量。
+- 规则24（长停顿位置）：两处停顿都约2秒：'嗯？'之后到'没事'之间是悬置，'没事'之后到'再见'之间才是真正'改变这场戏那句话之后'的长停顿——剪辑不可把后一处剪短，它是遗恨落地的位置。
+- 规则18/22（旁白）：四段旁白文字已按'只说画面做不到的事、不复述已演内容'的硬规则写出初稿（见beats里的vo字段），均为单句（或一句带破折号的两段），3–5秒内可读完。这是回应brief'旁白待你写'的产出，建议Grace确认语气（见open_questions）。
+- showrunner卡片'Dialogue'一节要求的case-of-the-week元素：'exposition as orders over pictures'对应到S2-3的事务台词（指令即分手本身）；'silence
+  trusted'对应S2-7/S2-8的无声物件段和两处长停顿；'a hook line before the turn'对应'没事'先于'再见'出现；'end
+  on the world'这部片是两人密室对白，没有探案片式的'回到市井'镜头，改用'end on the object'（钥匙圈）作等价收尾——'a false
+  lead guilty of something smaller'在本片没有对应的悬疑/线人结构，我没有强行塞入，如实说明未套用。
+- emotions.md锚点情感：恨·meaning two 遗恨——regret with nobody to blame，没有可恨之人，只怪时间和选择；场景需要'一件比这一刻活得更久的物件'，由钥匙圈承担（S2-4、S3-2、S3-3）。写法上借用'Scenery
+  as feeling'与'restraint deepens it'（小石潭记）：罗真靠墙双臂交叉、精致妆遮黑眼圈，是她那颗'寂寞心'的小动作外露，台词里不说一个'痛'或'伤心'字。
+- structure.md 'Editor's short-drama outline'（导语定义）：本集导语是'他来了，她没看见'（S1-2），满足落差/反常识要求；'How
+  this maps to Studio'一节的基线要求（30秒片仍需导语+一次反转）用的反转是结构性的——冷开场承诺重逢，硬切给出分手。按Grace的remix（单集独立，不建季线），本稿没有按该节'系列每集收在下一集钩子上'的要求写VO4，VO4改为收在本集自身的意象上，不作系列钩子，如需恢复系列钩子需Grace另行确认。
+- concepts/oath.md（誓约）：所选方向把誓约结构（见证·行为·所断所合·惩罚）倒过来用——这段感情从未正式宣誓，分开时也没有仪式化的毁誓台词，钥匙圈一件物件默默担起了原本该由仪式语言担的全部重量，全片无一句'爱'或'恨'字出现。
+- 奶牛猫三处动作（跟到门口S2-2、门口留下看门S2-7、第3场仍守门S3-1）已从brief的【建议】状态直接写进本稿定剪——这是我做的实现选择，不是新发明的设备；跨集/跨季的猫叙事（brief三'第8集伏笔'）已按Grace
+  remix去掉，猫在本集里只是本集的道具，不作系列承诺。
+logline: 分手那天，两人把八年感情说成了钥匙和干洗衣物的琐事；五年后在异国的展厅重逢，他看见了她，她没看见他——这部90秒的两人对白短片，用一件没人提起的钥匙圈、两段长达2秒的沉默和一只不说话的猫，让没说出口的话比任何台词都重。
+provenance:
+  task: task_761170960eda
+  knowledge_pack:
+    name: script_development
+    sources:
+    - source: pipeline/team/cards/showrunner.md
+      path: pipeline/team/cards/showrunner.md
+      sha256: 2e4c76374df6764382881190fda70fa1383af4f46e7d69a62f7efcfcbfe9b6e9
+    - source: kb/story/structure.md
+      path: kb/story/structure.md
+      sha256: 07888f80184035ff38500769294b7f218f21d2cd6dd46842d18dc2e2816854ad
+    - source: kb/story/emotions.md
+      path: kb/story/emotions.md
+      sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+    - source: kb/craft/dialogue-scenes.md
+      path: kb/craft/dialogue-scenes.md
+      sha256: b000d7987d12099b4972f8be4fa6b774753ded74051f837dc14006f55b364ae6
+    - source: project.yaml
+      path: pipeline/projects/luozhen-yangye-2/project.yaml
+      sha256: fc5b0b382cc9188ceb012e2ebabc92c6f948f628021c7e69be1d2ebba3c9d7d3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script-text.txt
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script.md
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script.yaml
+      sha256: e8b60ee1a4fb11c76355c9b0bfa235d713eb8380186a3f0cbdd2a10dddaed5a7
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/source-brief.md
+      sha256: 243a434870c79501b3fb31e829dfae4fdcc55c649acaca1b632a8994f9db1fd3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/source-provenance.yaml
+      sha256: 2a7eb102ba80c86826cfd9905ed65ce1c7ec6df6c7f1d39875da55ebee061d81
+    missing: []
+    digest: 75619bf55f0587dd74066140117ed5985349c67427432a426989bcb647c7426a

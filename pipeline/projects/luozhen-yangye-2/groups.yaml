@@ -1,0 +1,128 @@
+groups:
+- id: GRP-1
+  title: 五年后错过：杨也看见，罗真没看见
+  shots:
+  - S1-02
+  - S1-03
+  anchor: S1-02
+  reason_for_group: 同一展厅、同一日光顺光/逆光光逻辑，连续的'他看见她没看见'节拍，均无对白台词，动作连续，可一次生成覆盖两个机位再剪出两镜头。S1-01单独生成，为'五年后'字幕留一块干净的独立表演镜头。
+- id: GRP-2
+  title: 事务对白·环境镜(钥匙/干洗衣服)
+  shots:
+  - S2-03a
+  - S2-03c
+  anchor: S2-03a
+  reason_for_group: 同一机位cam_A_wide(facing275)、同一门廊暮黄光线，均为over台词，动作连续，中间夹的'好'(S2-03b)是face线单独生成，不影响这两镜头合批。
+- id: GRP-3
+  title: 开门离开
+  shots:
+  - S2-07a
+  - S2-07b
+  anchor: S2-07a
+  reason_for_group: 同一机位cam_A_wide、同一光线，杨也开门到走出门是连续的无台词物理动作，一次生成即可剪出两镜头。
+- id: GRP-4
+  title: 猫送到门口·门关上
+  shots:
+  - S2-07c
+  - S2-07d
+  anchor: S2-07c
+  reason_for_group: 同一门廊、同一光线，猫坐下与门随后关上在剪辑上衔接紧密；S2-07d无人物入画，与有猫表演的S2-07c合批不冲突。
+- id: GRP-5
+  title: 静止收束：她、猫与关着的门
+  shots:
+  - S2-08a
+  - S2-08b
+  anchor: S2-08a
+  reason_for_group: 同一房间、同一静止段落的固定长镜头与猫的特写切出镜头，光线和时间点完全一致，适合同批生成后在剪辑里拆出cutaway。
+- id: GRP-6
+  title: 走向钥匙圈
+  shots:
+  - S3-02a
+  - S3-02b
+  anchor: S3-02a
+  reason_for_group: 同一客厅、同一暮色光线，罗真从拱门口走到餐桌再拿起钥匙圈是全片唯一一次连续的主动身体动作，一次生成覆盖跟随镜头与到位后特写的衔接(含一次有意的越轴cross_line)，保证动作连贯不断。
+provenance:
+  task: task_d7dd434f7069
+  knowledge_pack:
+    name: shot_planning
+    sources:
+    - source: pipeline/team/cards/production_designer.md
+      path: pipeline/team/cards/production_designer.md
+      sha256: aeabcf49735cff5279dcc221148a5c59294edbbb77e07dbbc3e459feabbdf84a
+    - source: pipeline/team/cards/cinematographer.md
+      path: pipeline/team/cards/cinematographer.md
+      sha256: f4e829001539a873fbd72241edddbb519cb995a40fcf8a149de1b6ba0bdcf27e
+    - source: pipeline/team/cards/script_supervisor.md
+      path: pipeline/team/cards/script_supervisor.md
+      sha256: ccc795ca82628edeecfc6ab21a77de539103edb93d72f471da173d882cea8ba0
+    - source: kb/craft/camera-moves.md
+      path: kb/craft/camera-moves.md
+      sha256: c57cf4e6187b0ca16eb829827ecec66cebee3647143dcb05f19881cd1ab1f0f2
+    - source: kb/craft/composition.md
+      path: kb/craft/composition.md
+      sha256: ea2599bc2f31e6f434a9d45b61b0c6f9c54c814979fa99501db13323e23e35cb
+    - source: kb/guzhuang/formulas.md
+      path: kb/guzhuang/formulas.md
+      sha256: 371ebbe7d72729b111f79cd6f58f3de6546856dbb538e12ff69b06bf820dfd11
+    - source: kb/guzhuang/eras.md
+      path: kb/guzhuang/eras.md
+      sha256: f9ae9368c21fd14b4243f917159d38b33e4dc4072650755af8dc5e6a324af49a
+    - source: kb/guzhuang/lessons.md
+      path: kb/guzhuang/lessons.md
+      sha256: 7d25d1918d12900f3fd9d5f2347d342d7f5a5c618fecdbfdb4cdb9251adba227
+    - source: kb/guzhuang/architecture.md
+      path: kb/guzhuang/architecture.md
+      sha256: 2a85ab254025a03a21e3f743a521a532ee36fd1f6bf9286e98a196b013bd1c50
+    - source: kb/shenmei/templates.md
+      path: kb/shenmei/templates.md
+      sha256: 452380d12f5c290cb25a1f14193440a6f64088ff6d847f70aed374f13240dd9c
+    - source: kb/shenmei/palettes.md
+      path: kb/shenmei/palettes.md
+      sha256: 6240bac82a6aa402cd142eb2516fe9fd40e77a44d544d2d818f662dc73e36669
+    - source: kb/craft/to-try.md
+      path: kb/craft/to-try.md
+      sha256: 6fcb6bec8a22f252da33b36afa91606558087f87c671f4dec45843262ddffc4f
+    - source: kb/shenmei/taste-profile.md
+      path: kb/shenmei/taste-profile.md
+      sha256: 4cd3cc06051de190f7fb7174410d8a6b74811f6bcd90025d5eb213d3de94ab05
+    - source: project.yaml
+      path: pipeline/projects/luozhen-yangye-2/project.yaml
+      sha256: fc5b0b382cc9188ceb012e2ebabc92c6f948f628021c7e69be1d2ebba3c9d7d3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script-spec.yaml
+      sha256: 22d79fa21ad94472735f90fa11bb25597584a9748e74484d29960cf00d18c2c3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script-text.txt
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script.md
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script.yaml
+      sha256: e8b60ee1a4fb11c76355c9b0bfa235d713eb8380186a3f0cbdd2a10dddaed5a7
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/source-brief.md
+      sha256: 243a434870c79501b3fb31e829dfae4fdcc55c649acaca1b632a8994f9db1fd3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/source-provenance.yaml
+      sha256: 2a7eb102ba80c86826cfd9905ed65ce1c7ec6df6c7f1d39875da55ebee061d81
+    - source: structure/
+      path: pipeline/projects/luozhen-yangye-2/structure/story.md
+      sha256: 58f8deff3b7f39419a9f0fa4a58b87b4675cf6b16e9af007453b04468b09a09d
+    - source: bibles/
+      path: pipeline/projects/luozhen-yangye-2/bibles/characters.yaml
+      sha256: 83fc79213d7d974045a0528d7c756591e0aef4da7c722db8cb07461d5a84d1c6
+    - source: bibles/
+      path: pipeline/projects/luozhen-yangye-2/bibles/project-look.yaml
+      sha256: abe292f91f680f64daf7a03b5172892e889dfd85693d815c716ad4337a880d3b
+    - source: scenes.yaml
+      path: pipeline/projects/luozhen-yangye-2/scenes.yaml
+      sha256: fcea3bfe59b23dc95869cdffc16046d3f6c3e5f02c3dea6fed4835cfdd53c516
+    - source: shots.yaml
+      path: pipeline/projects/luozhen-yangye-2/shots.yaml
+      sha256: 30d521cd2bbec0e4295e9cfa85f097d0bfbc48bf893c2ea761476eef31e07384
+    - source: kb/craft/dialogue-scenes.md
+      path: kb/craft/dialogue-scenes.md
+      sha256: b000d7987d12099b4972f8be4fa6b774753ded74051f837dc14006f55b364ae6
+    missing: []
+    digest: 7ae07ca3aa26f5ad064e939694cf6f22eeb9a186d791fda042fc14982bd16f4a

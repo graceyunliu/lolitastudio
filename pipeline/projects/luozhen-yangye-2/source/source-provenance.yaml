@@ -1,0 +1,198 @@
+task: task_df5d52dbf991
+selected_direction: oath-of-silence
+used:
+- path: kb/story/concepts/oath.md
+  library: story
+  why: 本集没有正式誓约——这正是悲剧核心。借卡片里『誓约的语言结构』（见证·行为·所断所合·惩罚递进）反向使用：用沉默代替毁誓的惊雷，把钥匙圈定为唯一留下的信物，没有咒语，只有停顿；也借用卡片『两人跨集的一对』写法（一集立誓，后一集毁誓）设计成本集→第2集→第8集的物件链。
+- path: kb/craft/dialogue-scenes.md
+  library: craft
+  why: 用规则18（旁白与画面押韵而非描述）和规则22（旁白只用在画面做不到的地方：点题开场+世界规则，不是旁白去描述画面已演过的东西）来定四段旁白的功能边界，呼应
+    brief 里'画面已经演过的不重复说'的硬规则。
+- path: kb/craft/editing.md
+  library: craft
+  why: 『Inserts and objects that carry the feeling』一节的 wordless object stretch（台词改变一切后约10秒无台词，靠物件承担）给出了'再见'之后沉默段落的结构依据——不靠台词外显八年感情，靠钥匙圈、纸箱、猫来扛。
+invented:
+- 『物件即誓』——系列的组织原则：每一集的收尾钩子都由一个物件承担（本集钥匙圈，第2集搬家当天同一钥匙圈的正面闪回，第8集猫的归属），而不是靠台词揭示，这是对 oath.md
+  誓约结构的跨场景改写，非卡片原文
+- 旁白1/2/3/4 的功能标签（点题/停顿后的留白/告别后的留白/钩向下一集）是本方向对 brief『待你写』要求的结构化拆解，具体文字仍未写
+- 锚点情感命名：遗恨（regret with nobody to blame）——场景需要『一件比这一刻活得更久的物件』，具体执行为钥匙圈
+remix_note: 单集独立短片,不做系列,不需要总集数和中段弧线。猫只是本集道具,不跨集。其余按 brief 的三场戏和对白事实,不新增设备。
+supplied:
+- path: kb/story/concepts/oath.md
+  library: story
+  title: 誓约 (the oath that binds or severs)
+  tags:
+  - daoist_myth
+  - modern_xianxia
+  matched:
+  - across
+  - audience
+  - beat
+  - craft
+  - each
+  - grace
+  - hook
+  - kind
+  score: 222
+  confidence: strong
+  sha256: c369d32e38932e0e0b99adf592fc44b700e9c8d2ddcea50915f373ab724e1ec0
+- path: kb/guzhuang/cards/20261124_bumoyu_xianzong35fei.md
+  library: guzhuang
+  title: 宪宗后宫三十五妃 (35 consorts of the 宪宗 harem, game fan portraits)
+  tags: []
+  matched:
+  - all
+  - caption
+  - character
+  - each
+  - every
+  - format
+  - grace
+  - hook
+  score: 190
+  confidence: strong
+  sha256: 4d8b5b1c4f95113412825a25bf37501e2d23a4fedadadd2b139a12af621cd783
+- path: kb/shenmei/cards/20261126_maike_shenmeinengli.md
+  library: shenmei
+  title: 审美能力强的人的特征 (traits of people with strong taste)
+  tags: []
+  matched:
+  - across
+  - grace
+  - intent
+  - lessons
+  - not
+  - one
+  - only
+  - open
+  score: 160
+  confidence: strong
+  sha256: 05bc332d6b8cd20c440b56c523068f1ac4e6e858a26c5b3ccf9b990e6a5ec7d0
+- path: kb/craft/seedance-prompting.md
+  library: craft
+  title: Seedance prompting (Dreamina and Atlas)
+  tags: []
+  matched:
+  - across
+  - add
+  - all
+  - beat
+  - budget
+  - character
+  - chosen
+  - clips
+  score: 730
+  confidence: strong
+  sha256: 2ae77c8de31b79dedc7aa79c8170ce353d38c39b21f7ec59aac7dd15da0da7b5
+- path: kb/craft/editing.md
+  library: craft
+  title: Editing (after the clips are generated)
+  tags: []
+  matched:
+  - across
+  - add
+  - all
+  - approved
+  - beat
+  - budget
+  - character
+  - chosen
+  score: 720
+  confidence: strong
+  sha256: 3aa996e50b3a56742bec458028d421048851d26fa866eb416f051a6d376bae11
+- path: kb/craft/fight-rhythm.md
+  library: craft
+  title: 'Fight rhythm (武打节奏): when and in what order'
+  tags: []
+  matched:
+  - all
+  - anything
+  - beat
+  - caption
+  - character
+  - chosen
+  - clips
+  - dialogue
+  score: 680
+  confidence: strong
+  sha256: f642baba2bb4b58cb0b896ad40fbac2062b7892b55a9afc2dcbf39b138530cac
+- path: kb/craft/dialogue-scenes.md
+  library: craft
+  title: Dialogue scenes
+  tags: []
+  matched:
+  - all
+  - audience
+  - beat
+  - caption
+  - character
+  - clips
+  - dialogue
+  - each
+  score: 570
+  confidence: strong
+  sha256: b000d7987d12099b4972f8be4fa6b774753ded74051f837dc14006f55b364ae6
+- path: kb/craft/fight-prompts.md
+  library: craft
+  title: 'Fight prompts: how to write one, one example, our move dictionary'
+  tags: []
+  matched:
+  - across
+  - add
+  - all
+  - beat
+  - blocks
+  - character
+  - clips
+  - dialogue
+  score: 570
+  confidence: strong
+  sha256: 05bafef323c212c116b3e6ea7c08ed4e84f92388390d8b9998ec0b2c3e6b750d
+- path: kb/craft/tools.md
+  library: craft
+  title: Open-source video tools and agent skills (scouted, not installed)
+  tags: []
+  matched:
+  - across
+  - all
+  - beat
+  - brief
+  - caption
+  - character
+  - clips
+  - continuity
+  score: 560
+  confidence: strong
+  sha256: fcbcb2af4c95ce12d477a467ec7984e1f0a1dec79b8ef33c9ea4b059b4df6e3d
+knowledge_pack:
+  name: source_development
+  sources:
+  - source: pipeline/team/cards/showrunner.md
+    path: pipeline/team/cards/showrunner.md
+    sha256: 2e4c76374df6764382881190fda70fa1383af4f46e7d69a62f7efcfcbfe9b6e9
+  - source: kb/story/structure.md
+    path: kb/story/structure.md
+    sha256: 07888f80184035ff38500769294b7f218f21d2cd6dd46842d18dc2e2816854ad
+  - source: kb/story/emotions.md
+    path: kb/story/emotions.md
+    sha256: 23cfcd064d50457d6a8aa7cb83de8c2fb29e130f182d4cc50f44807e552aef64
+  - source: kb/craft/to-try.md
+    path: kb/craft/to-try.md
+    sha256: 6fcb6bec8a22f252da33b36afa91606558087f87c671f4dec45843262ddffc4f
+  - source: kb/shenmei/taste-profile.md
+    path: kb/shenmei/taste-profile.md
+    sha256: 4cd3cc06051de190f7fb7174410d8a6b74811f6bcd90025d5eb213d3de94ab05
+  - source: project.yaml
+    path: pipeline/projects/luozhen-yangye-2/project.yaml
+    sha256: fc5b0b382cc9188ceb012e2ebabc92c6f948f628021c7e69be1d2ebba3c9d7d3
+  - source: source/
+    path: pipeline/projects/luozhen-yangye-2/source/script-text.txt
+    sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+  - source: source/
+    path: pipeline/projects/luozhen-yangye-2/source/script.md
+    sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+  - source: source/
+    path: pipeline/projects/luozhen-yangye-2/source/script.yaml
+    sha256: e8b60ee1a4fb11c76355c9b0bfa235d713eb8380186a3f0cbdd2a10dddaed5a7
+  missing: []
+  digest: 223d50dbf7ff505cf4a29683f78f878bfe18286f81f859e0fc67b7ad3e883df1

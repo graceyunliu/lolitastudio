@@ -1,0 +1,90 @@
+use_in_video_prompt: false
+characters:
+  罗真_Luozhen:
+    role: 女主角，艺术家
+    signature_locked_across_both_timelines:
+      principle_source: guzhuang/formulas.md F14（原为古风角色锁定法：锁定一个眼型/眉形/一件发饰/一件腰饰，每次都写进提示词——本项目非古装，借用的是'锁定并在每条提示词里重复同一组识别特征'这个原则，不借用F14的古风词汇本身）
+      locked_features:
+      - 长发自然放下，不盘发、不编发——两个时间点都保持这一点，是观众认出'是她'的首要信号
+      - 脸部：圆润下颌线、卧蚕明显、眼尾略微下垂——温柔而不锋利的轮廓，S2/3与S1必须是同一张脸、同一骨相（见shenmei/templates.md
+        Realism check：master上不要强表情，骨相按角色锁定）
+      - 无论哪场戏，手上不戴戒指——为S3钥匙圈这件'信物'让位，确保观众注意力只落在那一件物证上
+    scene1_seattle_gallery_5yrs_later_age34:
+      costume: '一件膝长羊毛大衣，暖驼色（取自项目调色''黄昏未完'' #D8B39B），剪裁干净、垫肩自然不夸张；内搭浅色基础款针织衫；大衣面料要有羊毛的重量感和自然垂坠（shenmei/templates.md
+        Realism check：布料按重量下垂，不是贴图感的轻薄）'
+      hair_makeup: 长发完全放下，自然卷度，妆感柔和、底妆有光泽不死白——'过得很好'这句话完全靠大衣的质感、站姿的松弛和妆容的从容来演，不靠表情或台词（brief原文：这是演出来的状态）
+      palette_role: 全场唯一的暖色块，在白墙展厅里像S1-2/S1-3里杨也隔着人群看到的那个'过得很好'的焦点——大衣色来自项目调色里S1专用的暖端#D8B39B
+    scene2_3_apartment_5yrs_earlier_age28_moving_day:
+      costume: 家居外出装：中性藕灰色针织开衫或高领薄衫（取自调色暮端#A07B70／#7C6668），下身简单直筒裤——搬家当天的日常穿着，不是正式服装
+      hair_makeup: 长发放下但不如S1精致，略显居家；精致遮瑕妆盖住黑眼圈——这是她唯一的'体面'装备（brief原文），妆要看起来'做了功'而不是天生无痕（Realism
+        check：均匀但不是完全无瑕，边缘要有遮瑕的痕迹感）
+      pose_prop: 靠墙站立，双臂交叉——这是她在这场戏里唯一的身体语言，服装剪裁要让'双臂交叉'这个动作读得清楚（袖子不过分宽大）
+    continuity_flag: S1与S2/3是两套完全不同的服装（时间跨五年），目前project.yaml的luozhen.png / height_pair.png
+      master是否已覆盖这两套还需确认——建议continuity阶段按四视图模板（shenmei/templates.md）各出一张服装设定图，并各过一次Realism
+      check再批准
+  杨也_Yangye:
+    role: 男主角
+    signature_locked_across_both_timelines:
+      principle_source: guzhuang/formulas.md F14 原则借用（同上，非古装词汇）
+      locked_features:
+      - 短发，利落，不做造型变化——他的'没力气遮'体现在脸和眼睛上，不在发型上
+      - 下颌线偏瘦削、颧骨略显——S2/3要比S1更憔悴，但骨相本身（脸型）两个时间点保持一致
+    scene1_seattle_gallery_5yrs_later:
+      costume: （剧本未写明——由我按craft常规决定）深灰或炭青色简约大衣/外套，款式克制、不抢镜，面料取调色暮端#7C6668的冷灰调，与罗真的暖驼色大衣形成'她暖他冷'的对比，呼应S2里'她用妆遮、他没力气遮'的落差在五年后依然成立
+      state: 站在入口，隔着人群——站姿要读出'多看一会儿、转开目光'这个克制的动作，服装不需要任何夸张细节分散这个表演重点
+    scene2_3_apartment_5yrs_earlier_moving_day:
+      costume: 高领毛衣（剧本原文），深灰或藏青色（调色#7C6668家族），牛仔裤——面料按重量下垂，毛衣领口要读出'裹着脖子'的疲惫感
+      makeup_note: 脸瘦，眼下发青——不遮，直接露出憔悴（与罗真'精致妆遮'形成唯一的视觉对等差异点）
+    continuity_flag: 'S1造型是本次简报新加的，project.yaml里yangye.png master是否已覆盖这个''五年后''版本的服装需在continuity阶段确认（见open_questions
+      #1）'
+  奶牛猫_Cow_Cat:
+    role: 不说话的第三个角色，只有动作
+    visual_identity: 真实家养短毛猫，黑白奶牛花纹（大块黑白斑块，不是纯色），体型中等，毛发有自然蓬松感和轻微打结处——不是插画风格的'可爱猫'，按Realism
+      check要求保留猫毛的物理质感
+    performance_note: 全片三处动作（跟到门口、门边坐下看门、第3场仍守门）都要留够时间读清楚，这是导演/摄影的事，但猫的姿态（坐姿端正、望向门而不是望向人）是本设计稿唯一要锁定的'表演资产'
+provenance:
+  task: task_061e4e490139
+  knowledge_pack:
+    name: visual_development
+    sources:
+    - source: pipeline/team/cards/production_designer.md
+      path: pipeline/team/cards/production_designer.md
+      sha256: aeabcf49735cff5279dcc221148a5c59294edbbb77e07dbbc3e459feabbdf84a
+    - source: pipeline/team/cards/creative_director.md
+      path: pipeline/team/cards/creative_director.md
+      sha256: 7620caf9611048c7f7e3baadf05b1692e0808d2a09a50c951c15aedca2508746
+    - source: kb/shenmei/palettes.md
+      path: kb/shenmei/palettes.md
+      sha256: 6240bac82a6aa402cd142eb2516fe9fd40e77a44d544d2d818f662dc73e36669
+    - source: kb/guzhuang/formulas.md
+      path: kb/guzhuang/formulas.md
+      sha256: 371ebbe7d72729b111f79cd6f58f3de6546856dbb538e12ff69b06bf820dfd11
+    - source: kb/shenmei/taste-profile.md
+      path: kb/shenmei/taste-profile.md
+      sha256: 4cd3cc06051de190f7fb7174410d8a6b74811f6bcd90025d5eb213d3de94ab05
+    - source: project.yaml
+      path: pipeline/projects/luozhen-yangye-2/project.yaml
+      sha256: fc5b0b382cc9188ceb012e2ebabc92c6f948f628021c7e69be1d2ebba3c9d7d3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script-spec.yaml
+      sha256: 22d79fa21ad94472735f90fa11bb25597584a9748e74484d29960cf00d18c2c3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script-text.txt
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script.md
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script.yaml
+      sha256: e8b60ee1a4fb11c76355c9b0bfa235d713eb8380186a3f0cbdd2a10dddaed5a7
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/source-brief.md
+      sha256: 243a434870c79501b3fb31e829dfae4fdcc55c649acaca1b632a8994f9db1fd3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/source-provenance.yaml
+      sha256: 2a7eb102ba80c86826cfd9905ed65ce1c7ec6df6c7f1d39875da55ebee061d81
+    - source: structure/
+      path: pipeline/projects/luozhen-yangye-2/structure/story.md
+      sha256: 58f8deff3b7f39419a9f0fa4a58b87b4675cf6b16e9af007453b04468b09a09d
+    missing: []
+    digest: af60217b7e90e6289925f221d8132bb7c6e77511fba38f1f8aad32dfcb3a4d81

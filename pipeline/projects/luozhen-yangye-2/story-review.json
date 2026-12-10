@@ -1,0 +1,96 @@
+{
+  "revision": "6ae0c14ca66ee5ffdc4913708ce8afb89c80de1273db58bfb70a4cee71238c3d",
+  "results": [
+    {
+      "status": "pass",
+      "stage": "n/a",
+      "reason": "The caption '五年后' cold-opens on an implied question, then the hard cut to '五年前' (S1-4) explicitly re-anchors time before the breakup scene plays. A stranger can track the asymmetric non-reunion (S1-2/S1-3) and the self-contained breakup scene (S2–S3) using only on-screen captions, blocking, and dialogue — no outside context is required.",
+      "fix": "",
+      "id": "follow"
+    },
+    {
+      "status": "pass",
+      "stage": "n/a",
+      "reason": "0:00–0:04 (S1-1) opens on the caption '五年后' over a Luo Zhen who is visibly 'fine' — itself an implicit question (five years after what?) — reinforced within seconds by S1-2's visual question of Yang Ye seeing her while she doesn't see him.",
+      "fix": "",
+      "id": "hook"
+    },
+    {
+      "status": "flag",
+      "stage": "continuity",
+      "reason": "The character notes give Luo Zhen as '~34' in Scene 1 and '~28' in Scenes 2/3 — a 6-year gap — while the on-screen captions in S1-1/S1-4 state a 5-year gap ('五年后'/'五年前'). The 'rule' of elapsed time is set up inconsistently between the caption text and the stated ages.",
+      "fix": "Align the two: either adjust the age notes to a true 5-year gap (e.g., 34/29) or change the captions to '六年后/六年前' to match the 34/28 ages.",
+      "id": "setup"
+    },
+    {
+      "status": "pass",
+      "stage": "n/a",
+      "reason": "Turns are carried by visible blocking and performance, not caption/VO summary — S1-2's missed connection plays as a real spatial gap (she never turns), and S2-5's near-confession-then-retreat ('罗真……' → 'tsileence' → '没事') is carried by delivery and the two timed silences, not told to us after the fact.",
+      "fix": "",
+      "id": "cause"
+    },
+    {
+      "status": "pass",
+      "stage": "n/a",
+      "reason": "The structural turn (reunion cold-open hard-cut into the breakup that explains it, S1-4) and the scene-internal turn ('没事' walking back the near-plea just before '再见', S2-5/S2-6) are both clear, and the ending lands on the keyring (S3-3) as the quiet payoff of the 'object that outlives the moment' idea planted in S2-4.",
+      "fix": "",
+      "id": "turn"
+    },
+    {
+      "status": "pass",
+      "stage": "n/a",
+      "reason": "Each beat states a distinct function and none reads as filler — e.g., S1-3 holds the look-away one extra beat specifically to rule out 'misunderstanding' versus a true missed connection, and S3-1 exists to confirm the prior stillness continues rather than restart the emotional clock before S3-2's one active gesture.",
+      "fix": "",
+      "id": "earn"
+    },
+    {
+      "status": "pass",
+      "stage": "n/a",
+      "reason": "The lead Luo Zhen's face is placed at the marked emotional beats: '好' (S2-3), '嗯？' (S2-5), and '再见，杨也' (S2-6) all carry face marks, and the ending holds on her at the keyring (S3-2/S3-3).",
+      "fix": "",
+      "id": "faces"
+    },
+    {
+      "status": "pass",
+      "stage": "n/a",
+      "reason": "All three named presences get a closing beat: Luo Zhen closes on the keyring (S3-3); Yang Ye's arc closes with his unanswered look-away at the gallery (S1-3), which is his chronologically-later ending even though it plays first on screen; the cat closes sitting at the door, watching him leave without following (S2-7/S3-1).",
+      "fix": "",
+      "id": "arcs"
+    },
+    {
+      "status": "pass",
+      "stage": "n/a",
+      "reason": "Wardrobe and props track the two time periods consistently (gallery/warm coat for the later timeline vs. turtleneck/jeans/moving boxes for the earlier one), and nothing in dress, objects, or speech breaks the contemporary two-hander world across scenes.",
+      "fix": "",
+      "id": "register"
+    },
+    {
+      "status": "n/a",
+      "stage": "n/a",
+      "reason": "Dialogue and VO are written only in Chinese; no English subtitle text is supplied in the outline, so whether subtitles read naturally in English and fit their shots cannot be evaluated from this document.",
+      "fix": "",
+      "id": "english"
+    },
+    {
+      "status": "pass",
+      "stage": "n/a",
+      "reason": "The outline explicitly and consistently anchors to 遗恨 (regret with nobody to blame): no '爱/恨' is spoken, the keyring stands in for an unspoken vow, and both 2-second silences are placed to let that regret land rather than be stated.",
+      "fix": "",
+      "id": "human_feeling"
+    },
+    {
+      "status": "pass",
+      "stage": "n/a",
+      "reason": "There is no interpersonal antagonist; the opposition is time/circumstance and each character's own restraint, which the outline itself names as the intended design. Yang Ye's stake is the chance to say more, lost when he retreats into '没事' and leaves without looking back (S2-5/S2-7); Luo Zhen's stake is the relationship itself, lost by S2-6, leaving her only the keyring (S3-2/S3-3). This reads coherently for the stated restrained two-hander, though it is a deliberate departure from typical high-stakes short-drama antagonist conventions (self-flagged in dialogue_notes as a remix).",
+      "fix": "If a more conventional short-drama stakes read is wanted later, consider making the specific reason the relationship ended externally legible in one line or object; not required for the restrained version as outlined.",
+      "id": "opposition_stakes"
+    },
+    {
+      "status": "pass",
+      "stage": "n/a",
+      "reason": "The opening introduces conflict immediately via S1-2's asymmetric sight line rather than only setting mood, and the story keeps surfacing new information at a steady pace: the hard-cut reveal of '5 years ago,' the keyring's weight, the near-confession '没事,' the goodbye, and the cat's small act of staying rather than following.",
+      "fix": "",
+      "id": "opening_and_progression"
+    }
+  ]
+}

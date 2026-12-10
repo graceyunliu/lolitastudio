@@ -25,7 +25,7 @@ gates:
   continuity: open    # character, set and prop masters approved
   plan: open          # shot ledger locked, joins planned, budget estimated
   produce: open       # all keeper stills and clips logged
-  edit: open          # picture lock from edit.yaml, QC passed
+  edit: waived    # Project scrapped by Grace on Dec 8 2026; restarting as a new project from the two masters, the pair photo and the brief. (Grace, 2026-12-08) | was: picture lock from edit.yaml, QC passed
   release: open       # exported, posted, caption, disclosure
   learn: open         # results logged, lessons promoted
 
@@ -34,7 +34,7 @@ open_questions: []     # anything Grace must decide; blocks the next phase while
 masters:
   - {"id": "罗真", "kind": "character", "file": "masters/罗真_ref_c1.png", "approved": true}
   - {"id": "杨也", "kind": "character", "file": "masters/杨也_ref_c1.png", "approved": true}
-  - {"id": "s_height_pair", "kind": "character", "file": "masters/s_height_pair.jpg", "approved": true}
+  - {"id": "s_height_pair", "kind": "pair", "file": "masters/s_height_pair.jpg", "approved": true}
 
 sequences:             # sequence-sized loops: plan -> frames -> motion -> edit -> lock
   - id: seq-01

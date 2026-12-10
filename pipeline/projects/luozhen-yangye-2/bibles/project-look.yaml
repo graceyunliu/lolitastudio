@@ -1,0 +1,73 @@
+project_look:
+  format_note: 本项目是现代写实短剧（西雅图艺术展厅 + 公寓），project.yaml modules为 character_continuity
+    + dialogue，没有 guzhuang、没有 fight。因此 guzhuang/formulas.md 里F1（古风服装设计稿格式）、F2（腰带定品级）、F9（女子冠饰定品级）、F11（五字段古装配色）、F13/F18（古代头饰定身份）、F22（种田女主套装）以及
+    guzhuang/eras.md、guzhuang/architecture.md（古代城市与建筑）**均不适用**——这些是古装专用词汇和朝代规则，用在西雅图展厅和现代公寓上会出错。本次只借用了
+    F14'锁定一个识别特征组合、每次重复'这一条跨题材的原则（见characters字段）。
+  palette:
+    name: 黄昏未完 (dusk unfinished)
+    source: kb/shenmei/palettes.md — 遗憾 palettes（regret, unfinished）一节
+    hex:
+      暖肤/大衣 (S1 daylight warm): '#D8B39B'
+      暮雾中间调 (寓所墙面/过渡光): '#C9B1AD'
+      暮色阴影 (S2/3主基调): '#A07B70'
+      夜色锚色 (门关后/钥匙圈段落): '#7C6668'
+    why_this_one_over_others: '遗憾一节的palette是kb里唯一专为''灰调、尘封、永不圆满''设计的组别，直接对应故事锚点情感''恨·meaning
+      two 遗恨''（regret with nobody to blame，kb/story/emotions.md）。选黄昏未完而非同节的''没寄出的信''或''回声之后''，是因为它的最亮值#D8B39B足够暖，能撑住S1展厅日光下''过得很好''的体面感，同时其暗端#7C6668冷灰紫调又能兜住S2/3的傍晚告别——一组调色跨两个时间点、两种光，仍读成同一部片子（见open_questions
+      #2，供Grace确认或改选''没寄出的信''）。'
+  light_logic_by_scene:
+    scene1_gallery_day: 日光从展厅入口的玻璃门斜射进来，顺光均匀，冷白展厅墙面衬出罗真大衣的暖驼色——全片唯一的日光场景，也是唯一一处'表演出来的明亮'；杨也站在逆光的入口处，轮廓比正面细节更清楚，呼应'她没看见、他没走近'的不对等。
+    scene2_3_apartment_dusk: '傍晚室内灯光为主（顶灯或壁灯的暖黄落在墙面和脚手处），窗外透进的是正在冷下去的暮色蓝灰——同一画面里暖室内光和冷窗外光并存，这正是''黄昏未完''调色的核心矛盾（没完全暗，也没真正亮），钥匙圈作为全场唯一会反光的小物件，建议用暖金属色（黄铜/老铜）在暮色里留一点不灭的高光（供Grace确认，见open_questions
+      #3）。'
+  realism_check_applied: 来自 shenmei/templates.md 的Realism check：两位主角均为真人写实角色，皮肤要在侧光下在耳廓、鼻翼边缘透光（subsurface
+    scattering），光泽不均匀（S2罗真的遮瑕妆要看出'做了功'的痕迹，不是天生无痕；杨也的眼下发青要有真实的青灰色调不是平涂);大衣、毛衣按面料重量下垂；纸箱要有搬家当天真实的磕碰痕迹，钥匙圈要有多年随身携带的磨损感（见scenes的prop字段）。此check已用于评估现有masters（luozhen.png/yangye.png/height_pair.png均已approved），新增的S1'五年后'造型与S2/3'搬家日'造型若与现有master不同，需在continuity阶段各出一张四视图服装设定图并过一次本check再批准。
+  sources_read:
+  - guzhuang/formulas.md（继承性判断：古装公式不适用，仅F14原则跨题材借用）
+  - shenmei/palettes.md（遗憾 palettes一节，选定黄昏未完）
+  - shenmei/templates.md（四视图角色设定 + Realism check）
+  - guzhuang/architecture.md（判断：古代城市/建筑规则不适用于西雅图展厅与现代公寓）
+provenance:
+  task: task_061e4e490139
+  knowledge_pack:
+    name: visual_development
+    sources:
+    - source: pipeline/team/cards/production_designer.md
+      path: pipeline/team/cards/production_designer.md
+      sha256: aeabcf49735cff5279dcc221148a5c59294edbbb77e07dbbc3e459feabbdf84a
+    - source: pipeline/team/cards/creative_director.md
+      path: pipeline/team/cards/creative_director.md
+      sha256: 7620caf9611048c7f7e3baadf05b1692e0808d2a09a50c951c15aedca2508746
+    - source: kb/shenmei/palettes.md
+      path: kb/shenmei/palettes.md
+      sha256: 6240bac82a6aa402cd142eb2516fe9fd40e77a44d544d2d818f662dc73e36669
+    - source: kb/guzhuang/formulas.md
+      path: kb/guzhuang/formulas.md
+      sha256: 371ebbe7d72729b111f79cd6f58f3de6546856dbb538e12ff69b06bf820dfd11
+    - source: kb/shenmei/taste-profile.md
+      path: kb/shenmei/taste-profile.md
+      sha256: 4cd3cc06051de190f7fb7174410d8a6b74811f6bcd90025d5eb213d3de94ab05
+    - source: project.yaml
+      path: pipeline/projects/luozhen-yangye-2/project.yaml
+      sha256: fc5b0b382cc9188ceb012e2ebabc92c6f948f628021c7e69be1d2ebba3c9d7d3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script-spec.yaml
+      sha256: 22d79fa21ad94472735f90fa11bb25597584a9748e74484d29960cf00d18c2c3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script-text.txt
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script.md
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script.yaml
+      sha256: e8b60ee1a4fb11c76355c9b0bfa235d713eb8380186a3f0cbdd2a10dddaed5a7
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/source-brief.md
+      sha256: 243a434870c79501b3fb31e829dfae4fdcc55c649acaca1b632a8994f9db1fd3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/source-provenance.yaml
+      sha256: 2a7eb102ba80c86826cfd9905ed65ce1c7ec6df6c7f1d39875da55ebee061d81
+    - source: structure/
+      path: pipeline/projects/luozhen-yangye-2/structure/story.md
+      sha256: 58f8deff3b7f39419a9f0fa4a58b87b4675cf6b16e9af007453b04468b09a09d
+    missing: []
+    digest: af60217b7e90e6289925f221d8132bb7c6e77511fba38f1f8aad32dfcb3a4d81

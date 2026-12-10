@@ -1,0 +1,92 @@
+{
+ "S1-01_start_c4.png": {
+  "sha1": "9f5af6506305278e3427162368b7e1832cd21b7a",
+  "shot": "S1-01",
+  "size": 3419432
+ },
+ "S1-01_start_c5.png": {
+  "sha1": "465bda57f387d5f04afb6629b0daea2b89f1470c",
+  "shot": "S1-01",
+  "size": 3373676
+ },
+ "S2-02_start_c4.png": {
+  "sha1": "cd1e56f977e6df6be1104583b1bc2967a8a76e2b",
+  "shot": "S2-02",
+  "size": 2938870
+ },
+ "S2-02_start_c5.png": {
+  "sha1": "27dbd7f10e821c5ed26de96273acbe680e93e179",
+  "shot": "S2-02",
+  "size": 3032283
+ },
+ "S2-03b_start_c2_fix_c1_fix_c1.png": {
+  "sha1": "55077af2bd5850f152ed4171e18c9d58ae5a787e",
+  "shot": "S2-03b",
+  "size": 3060900
+ },
+ "S2-04b_start_c4.png": {
+  "sha1": "d9649347172d772a1af96b95cc2969cf9c3636ab",
+  "shot": "S2-04b",
+  "size": 2535428
+ },
+ "S2-04b_start_c5.png": {
+  "sha1": "210705c7eafc64113bbc768fb29ceae343b0b40c",
+  "shot": "S2-04b",
+  "size": 2412056
+ },
+ "S2-05a_start_c3.png": {
+  "sha1": "ac7d69535307c182ae862c448a7b9a3a24e1b637",
+  "shot": "S2-05a",
+  "size": 2793317
+ },
+ "S2-05a_start_c4.png": {
+  "sha1": "a4b41125997cc8cc65ca619e8d5f530fd854f531",
+  "shot": "S2-05a",
+  "size": 2829192
+ },
+ "S2-05d_start_c3.png": {
+  "sha1": "ab05d7932ae94d536949665425925d33d5ee46ae",
+  "shot": "S2-05d",
+  "size": 2769868
+ },
+ "S2-05d_start_c4.png": {
+  "sha1": "9a9128d8ae456f1dfaa44b6394ca754495158316",
+  "shot": "S2-05d",
+  "size": 2914105
+ },
+ "S2-05e_start_c3.png": {
+  "sha1": "f0acde0cd212ccb64bcd351ecfea46e3d2c10ceb",
+  "shot": "S2-05e",
+  "size": 2860948
+ },
+ "S2-05e_start_c4.png": {
+  "sha1": "069f0630cea2b98ee9b045b5136c4b2994777033",
+  "shot": "S2-05e",
+  "size": 2947670
+ },
+ "S2-06a_start_c3.png": {
+  "sha1": "35ac026008d8ff7705d39802de04f3e31511eb92",
+  "shot": "S2-06a",
+  "size": 2788560
+ },
+ "S2-06a_start_c4.png": {
+  "sha1": "ab03493aa644ca8848aaa99f0ac80b605714c7bb",
+  "shot": "S2-06a",
+  "size": 2721078
+ },
+ "S2-06b_start_c3.png": {
+  "sha1": "d3f10e12815c2eaa99e372835980bf41c743d5b1",
+  "shot": "S2-06b",
+  "size": 3050445
+ },
+ "S2-06b_start_c4.png": {
+  "sha1": "1fc890fe1e256b036726061ec4bc50a956b0ccf7",
+  "shot": "S2-06b",
+  "size": 2987965
+ },
+ "S3-03_start_c2_fix_c1.png": {
+  "sha1": "a8eb9d26151cb2fc78797897f232fcc920137d37",
+  "shot": "S3-03",
+  "size": 2359488
+ }
+}

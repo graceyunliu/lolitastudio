@@ -1,0 +1,52 @@
+{
+ "S2-03a_start_c1.png": {
+  "sha1": "d0f8fc0abb961b9c76b1af50979489a204c6bd6a",
+  "shot": "S2-03a",
+  "size": 3330577
+ },
+ "S2-03a_start_c2.png": {
+  "sha1": "a444b69a9146ad1e7b84b95dc9b5072cbd176daa",
+  "shot": "S2-03a",
+  "size": 3352194
+ },
+ "S2-07a_start_c1.png": {
+  "sha1": "8dc38156af5d5fecd00b29c524f48a2d6faef65c",
+  "shot": "S2-07a",
+  "size": 3023476
+ },
+ "S2-07a_start_c2.png": {
+  "sha1": "66a301434c055dcc0ae7ce92610fe7bf3c3c63f7",
+  "shot": "S2-07a",
+  "size": 3103911
+ },
+ "S2-07c_start_c1.png": {
+  "sha1": "b79530161f871244eedaf9f804c19ff304d5c7fa",
+  "shot": "S2-07c",
+  "size": 2633442
+ },
+ "S2-07c_start_c2.png": {
+  "sha1": "78835bc093169abca5d7fd30ed04dcdc7dd53c0d",
+  "shot": "S2-07c",
+  "size": 2478665
+ },
+ "S2-08a_start_c1.png": {
+  "sha1": "5fb1bf4b502f4326b22fc2c1360494add41ffbd0",
+  "shot": "S2-08a",
+  "size": 2752697
+ },
+ "S2-08a_start_c2.png": {
+  "sha1": "d6c0ddddc71a17885e30bc0e790e5adc78729d19",
+  "shot": "S2-08a",
+  "size": 2831195
+ },
+ "S3-02a_start_c1.png": {
+  "sha1": "8341cc3ab6b8cf0a55f3bbbacb5904671101c99b",
+  "shot": "S3-02a",
+  "size": 2858398
+ },
+ "S3-02a_start_c2.png": {
+  "sha1": "5f3b6b5886e6c5e51b54db9f72b800a2c65314ed",
+  "shot": "S3-02a",
+  "size": 2955279
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "run": {
+  "state": "failed",
+  "started": "2026-12-09T05:21:10",
+  "spent": 0.7992,
+  "max": 1.0,
+  "model": "openai_flare",
+  "rounds": 2,
+  "check": "structure/stills-check-2026-12-09-18.md",
+  "checks": [
+   "structure/stills-check-2026-12-09-15.md",
+   "structure/stills-check-2026-12-09-16.md",
+   "structure/stills-check-2026-12-09-17.md",
+   "structure/stills-check-2026-12-09-18.md"
+  ],
+  "msg": "The check of the new stills did not finish: Your Claude plan's usage limit was reached; no check file was written. Try again when it resets.",
+  "finished": "2026-12-09T05:22:40"
+ },
+ "shots": {
+  "S2-04a": {
+   "state": "grace",
+   "reason": "the plan contradicts itself: the composition line puts her look and the empty space at frame right, but mark_table sits behind cam_luozhen_close to its left and 杨也 is off frame right, so turning off him toward the table should read frame left; which way she turns sets the match cut into the key ring and is a plan choice",
+   "round": 0,
+   "t": 1796810455.139691,
+   "rounds": 2
+  },
+  "S1-01": {
+   "state": "running",
+   "round": 2,
+   "reason": "",
+   "t": 1796811689.577873,
+   "rounds": 2
+  },
+  "S2-02": {
+   "state": "running",
+   "round": 2,
+   "reason": "",
+   "t": 1796811709.874767,
+   "rounds": 2
+  },
+  "S3-03": {
+   "state": "running",
+   "round": 2,
+   "reason": "",
+   "t": 1796811731.009901,
+   "rounds": 2
+  }
+ }
+}

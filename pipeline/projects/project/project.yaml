@@ -25,8 +25,8 @@ gates:
   continuity: open    # character, set and prop masters approved
   plan: open          # shot ledger locked, joins planned, budget estimated
   produce: open       # all keeper stills and clips logged
-  edit: open          # picture lock from edit.yaml, QC passed
-  release: open       # exported, posted, caption, disclosure
+  edit: waived    # Project scrapped by Grace on Dec 8 2026; restarting as a new project from the two masters, the pair photo and the brief. (Grace, 2026-12-08) | was: picture lock from edit.yaml, QC passed
+  release: waived    # Closed from the Projects menu (Move to Done) (Grace, 2026-12-08) | was: exported, posted, caption, disclosure
   learn: open         # results logged, lessons promoted
 
 open_questions: []     # anything Grace must decide; blocks the next phase while not empty

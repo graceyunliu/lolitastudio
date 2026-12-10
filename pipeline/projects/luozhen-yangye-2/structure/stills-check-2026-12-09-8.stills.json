@@ -1,0 +1,82 @@
+{
+ "S2-07a_start_c4.png": {
+  "sha1": "8423ca2347f74b2aaa1a0c96e84731415d7a1ae9",
+  "shot": "S2-07a",
+  "size": 2809754
+ },
+ "S2-07a_start_c5.png": {
+  "sha1": "ebd7d801abd0ef74ef53d4873b99f13c09d6b297",
+  "shot": "S2-07a",
+  "size": 2847424
+ },
+ "S2-07a_start_c6.png": {
+  "sha1": "58e8bfb84b4ece0d3bf9d5c5e159e6bd334c5dd5",
+  "shot": "S2-07a",
+  "size": 3064233
+ },
+ "S2-07a_start_c7.png": {
+  "sha1": "1f4221a29fda0ef06d0505cb4c7a1a183f9f2850",
+  "shot": "S2-07a",
+  "size": 2871363
+ },
+ "S2-07c_start_c4.png": {
+  "sha1": "1c625b6c799d2357f9a219dce2049055de3ad8c7",
+  "shot": "S2-07c",
+  "size": 2501018
+ },
+ "S2-07c_start_c5.png": {
+  "sha1": "33b5f6d3b85350d7b7bdc50e08ac582ffe1c9db8",
+  "shot": "S2-07c",
+  "size": 2552519
+ },
+ "S2-07c_start_c6.png": {
+  "sha1": "8cbe51f15da17eb5acbac6681ca6917db8e4c1eb",
+  "shot": "S2-07c",
+  "size": 2482158
+ },
+ "S2-07c_start_c6_fix_c1.png": {
+  "sha1": "04a259806b63b25bb103fc1848d38d26019931d3",
+  "shot": "S2-07c",
+  "size": 2483622
+ },
+ "S2-07c_start_c7.png": {
+  "sha1": "9ba38874d773fbbd48a3e95ce66f4383a5e831ad",
+  "shot": "S2-07c",
+  "size": 2852141
+ },
+ "S2-07c_start_c8.png": {
+  "sha1": "10732f891a5be88356806d8fdc1febe8b695fa19",
+  "shot": "S2-07c",
+  "size": 2758948
+ },
+ "S2-08a_start_c4.png": {
+  "sha1": "bbbd068f469c05a717bc72940f185017f67be991",
+  "shot": "S2-08a",
+  "size": 2655358
+ },
+ "S2-08a_start_c5.png": {
+  "sha1": "fd423a67ad22cba420ea1c87e01757fdf97bee51",
+  "shot": "S2-08a",
+  "size": 2626455
+ },
+ "S2-08a_start_c6.png": {
+  "sha1": "609c56d5edebb536f46bcf043234e20ba8ccab1d",
+  "shot": "S2-08a",
+  "size": 2599185
+ },
+ "S2-08a_start_c7.png": {
+  "sha1": "092c1e369b4603ed18785ba8662f2572af2e5c6e",
+  "shot": "S2-08a",
+  "size": 2552275
+ },
+ "S2-08a_start_c8.png": {
+  "sha1": "629078ee9179466fbc0e0e470c3d8c8d7e4c1c98",
+  "shot": "S2-08a",
+  "size": 2852411
+ },
+ "S2-08a_start_c9.png": {
+  "sha1": "f3555ec1cd042c3dde2c0c9f90caa13847bfbaec",
+  "shot": "S2-08a",
+  "size": 2947979
+ }
+}

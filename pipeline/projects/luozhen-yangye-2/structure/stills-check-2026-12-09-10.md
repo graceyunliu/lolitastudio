@@ -1,0 +1,26 @@
+# Stills check: 罗真与杨也 · 再见 (fresh start) (2026-12-09)
+
+Claude checked this run from Studio: one still, S2-08a start c11, read against the shot spec in `shots.yaml` and its decision line, the camera `cam_A_wide` and the marks in `scenes.yaml`, the layout guide `media/qc/blocking/S2-08a_view.png` (no top down map exists for this shot), the room A description, the approved same setup still `media/stills/S2-03a_start_c6.png`, the approved masters `masters/luozhen.png` and `masters/yangye.png` with their zoomed crops, and `bibles/characters.yaml`. I also opened the current approved `media/stills/S2-07c_start_c8_fix_c1.png` because it shows the same hall, the same door and the same cat. Nothing was changed, moved, made or approved; approvals stay Grace's.
+
+**Result: 0 KEEP, 0 FIX, 1 REDO.**
+
+## Verdicts
+
+| Shot | Still | Shape and framing | Who, where, facing | Direction, sun, geography | Identity and costume | Joins | Verdict |
+|---|---|---|---|---|---|---|---|
+| S2-08a | start c11 | 16:9, no text, wide and static as the plan asks, and the big empty right side reads as the cut off composition the plan wants; but the camera sits much further back than the guide, where she fills the left edge, and the hall runs far deeper than the 3m from cam_A_wide to mark_door | Right order left to right: she is at the left third against the left wall, arms folded, head turned to the door; the cat sits just left of centre, upright, in profile, looking at the door; large empty space on the right, as the guide and the decision line say | The door is the fault: from cam_A_wide at 2,3 facing 275 the door at 2,0.1 is 2.9m away and just right of centre, as it is in the approved S2-03a; here it is a long corridor away at the right edge, so the geography of the hall does not match. Light is cold, flat and daylight like, with no ceiling fixture in frame; room and S2-07c call for a simple ceiling lamp with flat, slightly warm dusk yellow | Her look is right: mauve grey fine knit, oatmeal wide trousers, cream slippers, long dark hair loose, no rings, arms folded, matching S2-03a and the moving day figure in the master. Cat is a large cow patterned cat with big black and white patches, not a tuxedo, as the decision asks. The door is light oak with a black lever and black hinges, not the matte charcoal wood door with brass handle locked in the set line and shown in S2-03a and S2-07c; no coat hook; the boxes are two closed labelled cartons stacked one on the other by the door, not two kraft boxes side by side on the floor with one open showing worn finance hardcovers | Fails the join back to S2-03a, same cam_A_wide, on room, light and door distance, and fails the join to S2-07c and S2-07d, which hold the charcoal door, brass lever, warm dusk light and the open book box. Her pose and costume join cleanly | **REDO** |
+
+## Fix lines for ChatGPT (attach the still named, then paste the line)
+
+None. The one still in this run is a REDO.
+
+~~~autofix
+S2-08a start | REDO | auto | - | ROOM: cold flat daylight and a light oak flush door with a black lever at the end of a long corridor; the plan and the approved S2-03a and S2-07c have a matte charcoal wood door with a brass lever about 2.9m from cam_A_wide, just right of centre, under a warm dusk ceiling light in a short hall with a coat hook, and the two kraft boxes must sit side by side on the floor with one open showing worn finance hardcovers, not two closed labelled cartons stacked by the door; keep her blocking, costume and the cat exactly as they are
+~~~
+
+## Notes
+
+- Everything about the people is right in this take: her left third lean with arms folded, the cat upright just left of centre looking at the door, the big empty right side. Only the room and the camera distance need making again, so the redo should hold this blocking.
+- The hall has now drifted three ways across the scene: S2-03a is a warm hall with framed pictures, a plant and a dark sideboard; S2-07c is the same warm hall but bare, with a coat hook, shoe rack and the open book box; this take is a cold modern corridor. The S2-08a, S2-07a and S2-07c decision lines all say no sideboard, no plant, no framed pictures, which rules out part of the approved S2-03a dressing. The S2-07c hall satisfies both the decisions and S2-03a's light and door, so it is the safest room to lock, but locking it is Grace's call.
+- Screen direction warning for the next cut: cam_cat_insert at 1.95,3 facing 270 and cam_A_wide at 2,3 facing 275 are almost the same camera, so the door must fall on the same side of frame in both. The approved S2-07c has the door at frame left and the cat at frame right; this shot, the layout guide and S2-03a all put the door right of centre. S2-07c is the one that disagrees with the plan geometry, so S2-07c to S2-07d to S2-08a will flip the door across the screen as it stands.
+- Master drift worth knowing: the full length moving day figure in `masters/luozhen.png` wears her hair in a loose topknot, while `bibles/characters.yaml` locks long hair always loose and never up, and the approved S2-03a and this still both have it loose. The stills and the bible agree, so nothing is blocked here, but the master itself contradicts the lock.

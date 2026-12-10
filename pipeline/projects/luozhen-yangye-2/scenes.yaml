@@ -1,0 +1,310 @@
+scenes:
+- scene: 1
+  location: 西雅图艺术展览厅 / 日 / 内
+  floor_plan:
+    rooms:
+    - id: 1-main
+      name: 展厅主厅
+      look: 一间长方形的白墙展厅，地面是打磨过的浅灰混凝土，天花板平整，嵌着一排朝下的黑色轨道射灯；厅的远端墙面独自挂着一幅大尺寸抽象混合媒材作品，正上方有一盏独立聚光灯；厅的近端是一整面黑钢框玻璃门，午后日光斜射进来，在地面投出一道清晰的光带，直到门口附近才被室内的均匀冷白光盖过。
+    doors: []
+  set_dressing:
+  - 罗真的作品：一幅独立悬挂的大尺寸抽象混合媒材画作，不需要具体图案细节（留给摄影阶段决定构图），但材质要看得出画布/木板的真实肌理，不是平面贴图感
+  - 无需破坏性道具——本项目无fight模块，不适用action-principles.md
+  id: 1
+  cast:
+    luozhen: 罗真
+    yangye: 杨也
+  line:
+  - mark_yangye_entrance
+  - mark_luozhen_painting
+  marks:
+    mark_yangye_entrance:
+    - 1
+    - 3
+    mark_luozhen_painting:
+    - 8
+    - 3
+    mark_painting_wall:
+    - 9
+    - 3
+  cameras:
+    cam_wide:
+      at:
+      - 0.3
+      - 3.3
+      facing: 0
+      lens: 35
+      height: 1.4
+      aspect: '16:9'
+    cam_yangye_cu:
+      at:
+      - 0.5
+      - 3.5
+      facing: 308
+      lens: 85
+      height: 1.5
+      aspect: '16:9'
+    cam_luozhen_mcu:
+      at:
+      - 7
+      - 4.7
+      facing: 300
+      lens: 85
+      height: 1.5
+      aspect: '16:9'
+    cam_black_card:
+      at:
+      - 4
+      - 3.5
+      facing: 0
+      lens: 50
+      height: 1.5
+      aspect: '16:9'
+- scene: 2
+  location: 公寓门口/走廊 / 傍晚 / 内
+  floor_plan:
+    rooms:
+    - id: 2-A
+      name: A. 入户门廊
+      look: 一条窄长的入户门廊，浅橡木色地板，墙面是米白石膏墙，门廊角落立着一个单层鞋架和一个挂衣钩；天花板上一盏简单的吸顶灯给出平直、略带暮色暖黄的光；门廊地上并排放着两个牛皮纸搬家纸箱，其中一个未封口的箱盖掀着一角，露出里面几本边角已经磨损的财经类精装书。
+    - id: 2-B
+      name: B. 客厅/餐桌区
+      look: 一间开放式客厅兼餐厅，延续入户门廊同一种浅橡木地板和米白石膏墙；拱门洞正对着一张圆形木质餐桌，桌面上放着一个老铜色的钥匙圈，上面挂着两三把钥匙，金属表面有常年随身携带磨出的浅色磨痕；餐桌旁靠墙摆着一张深灰色旧丝绒沙发，一半已经裹上了搬家用的防撞毯；落地窗边的暮色天光比室内灯光更冷，两种光在餐桌上方交界。
+    doors:
+    - a: 2-A
+      b: 2-B
+      via: 开放式拱门洞，无实体门——两个房间读成同一套公寓
+  set_dressing:
+  - 两个牛皮纸搬家纸箱：一个已封口，一个未封口露出财经类书籍——财经书是杨也身份的一笔带过，书本边角要有翻阅和搬运磨损，不是全新道具
+  - 老铜色钥匙圈：本场唯一不作声的'物证'，需要在暮色光线下保留一点暖色高光（见project_look light_logic），表面要有多年使用的轻微磕痕和氧化痕迹，不能是全新光亮的金属
+  - 无需破坏性道具——本项目无fight模块
+  id: 2
+  cast:
+    luozhen: 罗真
+    yangye: 杨也
+    奶牛猫: 奶牛猫
+  line:
+  - mark_luozhen_wall
+  - mark_yangye_door
+  marks:
+    mark_door:
+    - 2
+    - 0.1
+    mark_boxes:
+    - 2
+    - 0.6
+    mark_luozhen_wall:
+    - 3
+    - 1.2
+    mark_yangye_door:
+    - 1.3
+    - 1
+    mark_yangye_bedroom_side:
+    - 3
+    - 5
+    mark_cat_bedroom_side:
+    - 2.6
+    - 5
+    mark_cat_at_door:
+    - 1.6
+    - 0.7
+    mark_cat_sit:
+    - 2.3
+    - 0.5
+    mark_archway:
+    - 2
+    - 4
+    mark_table:
+    - 1
+    - 5.5
+    mark_sofa:
+    - 3.5
+    - 5
+  cameras:
+    cam_A_wide:
+      at:
+      - 2
+      - 3
+      facing: 275
+      lens: 35
+      height: 1.5
+      aspect: '16:9'
+    cam_A_wide_open:
+      at:
+      - 2
+      - 3
+      facing: 309
+      lens: 35
+      height: 1.5
+      aspect: '16:9'
+    cam_luozhen_close:
+      at:
+      - 2
+      - 2
+      facing: 321
+      lens: 85
+      height: 1.5
+      aspect: '16:9'
+    cam_yangye_close:
+      at:
+      - 2.3
+      - 2
+      facing: 225
+      lens: 85
+      height: 1.5
+      aspect: '16:9'
+    cam_ots_over_luozhen_to_yangye:
+      at:
+      - 2.6
+      - 1.8
+      facing: 230
+      lens: 50
+      height: 1.5
+      aspect: '16:9'
+    cam_ots_over_yangye_to_luozhen:
+      at:
+      - 1.6
+      - 1.8
+      facing: 337
+      lens: 50
+      height: 1.5
+      aspect: '16:9'
+    cam_follow_yangye_cat:
+      at:
+      - 2.6
+      - 4.5
+      facing: 70
+      lens: 35
+      height: 1.4
+      aspect: '16:9'
+    cam_cat_insert:
+      at:
+      - 1.95
+      - 3
+      facing: 270
+      lens: 85
+      height: 0.6
+      aspect: '16:9'
+    cam_table_insert:
+      at:
+      - 0.3
+      - 5
+      facing: 36
+      lens: 85
+      height: 1
+      aspect: '16:9'
+    cam_door_insert:
+      at:
+      - 2
+      - 1.5
+      facing: 270
+      lens: 50
+      height: 1.2
+      aspect: '16:9'
+- scene: 3
+  location: 公寓客厅 / 傍晚 / 内（接上场）
+  floor_plan:
+    rooms:
+    - id: 3-B
+      name: B. 客厅/餐桌区（与Scene 2共用同一房间）
+      look: 一间开放式客厅兼餐厅，延续入户门廊同一种浅橡木地板和米白石膏墙；拱门洞正对着一张圆形木质餐桌，桌面上放着一个老铜色的钥匙圈，上面挂着两三把钥匙，金属表面有常年随身携带磨出的浅色磨痕；餐桌旁靠墙摆着一张深灰色旧丝绒沙发，一半已经裹上了搬家用的防撞毯；落地窗边的暮色天光比室内灯光更冷，两种光在餐桌上方交界。
+    doors: []
+  set_dressing:
+  - '钥匙圈是本场唯一的视觉落点（罗真走向餐桌、拿起钥匙圈、全片定格在它上）——道具组需确认这件物证的最终材质/光泽（见open_questions #3）后再进入plan阶段的运镜设计'
+  id: 3
+  cast:
+    luozhen: 罗真
+    奶牛猫: 奶牛猫
+  line:
+  - mark_luozhen_threshold
+  - mark_table
+  marks:
+    mark_luozhen_threshold:
+    - 2
+    - 4.3
+    mark_table:
+    - 1
+    - 5.5
+    mark_keyring:
+    - 1
+    - 5.5
+    mark_sofa:
+    - 3.5
+    - 5
+    mark_archway:
+    - 2
+    - 4
+    mark_cat_glimpsed:
+    - 1.8
+    - 3.8
+  cameras:
+    cam_B_toward_door:
+      at:
+      - 1
+      - 7
+      facing: 288
+      lens: 35
+      height: 1.5
+      aspect: '16:9'
+    cam_B_follow_luozhen:
+      at:
+      - 1.3
+      - 6.5
+      facing: 271
+      lens: 35
+      height: 1.5
+      aspect: '16:9'
+    cam_keyring_cu:
+      at:
+      - 0.6
+      - 5.2
+      facing: 37
+      lens: 85
+      height: 1
+      aspect: '16:9'
+provenance:
+  task: task_061e4e490139
+  knowledge_pack:
+    name: visual_development
+    sources:
+    - source: pipeline/team/cards/production_designer.md
+      path: pipeline/team/cards/production_designer.md
+      sha256: aeabcf49735cff5279dcc221148a5c59294edbbb77e07dbbc3e459feabbdf84a
+    - source: pipeline/team/cards/creative_director.md
+      path: pipeline/team/cards/creative_director.md
+      sha256: 7620caf9611048c7f7e3baadf05b1692e0808d2a09a50c951c15aedca2508746
+    - source: kb/shenmei/palettes.md
+      path: kb/shenmei/palettes.md
+      sha256: 6240bac82a6aa402cd142eb2516fe9fd40e77a44d544d2d818f662dc73e36669
+    - source: kb/guzhuang/formulas.md
+      path: kb/guzhuang/formulas.md
+      sha256: 371ebbe7d72729b111f79cd6f58f3de6546856dbb538e12ff69b06bf820dfd11
+    - source: kb/shenmei/taste-profile.md
+      path: kb/shenmei/taste-profile.md
+      sha256: 4cd3cc06051de190f7fb7174410d8a6b74811f6bcd90025d5eb213d3de94ab05
+    - source: project.yaml
+      path: pipeline/projects/luozhen-yangye-2/project.yaml
+      sha256: fc5b0b382cc9188ceb012e2ebabc92c6f948f628021c7e69be1d2ebba3c9d7d3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script-spec.yaml
+      sha256: 22d79fa21ad94472735f90fa11bb25597584a9748e74484d29960cf00d18c2c3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script-text.txt
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script.md
+      sha256: 5658b7a89699f5c02d164e0eb42e60394cc8e51d402a7e77178b253e07e64597
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/script.yaml
+      sha256: e8b60ee1a4fb11c76355c9b0bfa235d713eb8380186a3f0cbdd2a10dddaed5a7
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/source-brief.md
+      sha256: 243a434870c79501b3fb31e829dfae4fdcc55c649acaca1b632a8994f9db1fd3
+    - source: source/
+      path: pipeline/projects/luozhen-yangye-2/source/source-provenance.yaml
+      sha256: 2a7eb102ba80c86826cfd9905ed65ce1c7ec6df6c7f1d39875da55ebee061d81
+    - source: structure/
+      path: pipeline/projects/luozhen-yangye-2/structure/story.md
+      sha256: 58f8deff3b7f39419a9f0fa4a58b87b4675cf6b16e9af007453b04468b09a09d
+    missing: []
+    digest: af60217b7e90e6289925f221d8132bb7c6e77511fba38f1f8aad32dfcb3a4d81
