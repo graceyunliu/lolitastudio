@@ -209,8 +209,11 @@ scene, transition_out, motion_prompt, locks, risk_tags, notes.
 - caption: on-screen text the viewer reads over a shot (a time card such as 五年后, an episode end line); not dialogue.
 
 Recurring props: read the approved script and propose recurring_props as [{scene, props: [{id, description, aliases,
-room, mark, initial_state, state_changes: [{shot, new_state}]}]}]. Include objects visible in two or more planned
+room, mark, size, fixed, initial_state, state_changes: [{shot, new_state}]}]}]. Include objects visible in two or more planned
 shots or named in dialogue. Give each one a single description and a room when known, plus a mark if useful.
+Give every prop an approximate physical size in plain words (e.g. about 1.2 m tall including the plinth).
+Set fixed: true for objects that stay in position in a room, and fixed: false for movable props.
+For fixed props, use the room master alone for placement and orientation. The prop reference is the isolated object.
 On every shot in that room put the prop id in refs if visible, or offscreen_props if outside the frame. For a prop
 that changes state, set initial_state, record each change using the shot id, and put prop_states: {prop_id: state}
 on every shot showing it. Preserve approved prop ids. Never propose approval or a master file. Return [] when none.

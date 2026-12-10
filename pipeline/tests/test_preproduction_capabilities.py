@@ -79,7 +79,7 @@ def main():
         prop_plan["shots"][0]["refs"] = ["key_ring"]
         prop_plan["groups"] = [{"id": "G01", "shots": ["S01"], "anchor": "S01"}]
         prop_plan["recurring_props"] = [{"scene": "SC01", "props": [
-            {"id": "key_ring", "description": "Plain brass ring", "mark": "table"},
+            {"id": "key_ring", "description": "Plain brass ring", "mark": "table", "size": "About 3 cm across", "fixed": False},
         ]}]
         staged = stage(root, "plan_shots", prop_plan)
         try:

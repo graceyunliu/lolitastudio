@@ -433,12 +433,16 @@ def _chain_last(d, p, media, ch, shots):
 
 def state(pid):
     import stillscheck
+    import prop_refs
+    import blocking
 
     loaded = lgc.load(pid)
     d, p, shots, edit, takes, media = loaded
     exact_checks = stillscheck.image_checks(d)
-    room_scenes = scene_rooms(d, p, shots, media)
+    room_scenes = scene_rooms(d, p, shots, media, pid)
     rooms_by_scene = {str(scene["id"]): {room["id"]: room for room in scene["rooms"]} for scene in room_scenes}
+    props_by_scene = {str(scene["id"]): scene["props"] for scene in room_scenes}
+    source_scenes = {str(key): value for key, value in blocking.load_scenes(d).items()} if any(props_by_scene.values()) else {}
     pr = p.get("project", {})
     PG = lgc.progress(p, shots, d)          # stages from the files (cached per evidence fingerprint); clicked gates still count
     ph = PG["phase"]
@@ -497,6 +501,8 @@ def state(pid):
         end_shot = next((x for x in shots if x.get("id") == end_from), {}) if end_from else {}
         live_stills = lgc.after_refs(p, d, s, lgc.stills_to_check(s, stills, rej)) if not t2v_ and s.get("status") != "cut" and chain is None else []
         image_checks = {f: stillscheck.image_verdict(exact_checks, s["id"], f) for f in stills}
+        scene_key = str(s.get("scene"))
+        visible_props = prop_refs.links_for(source_scenes.get(scene_key), s)
         out_shots.append(dict(
             id=s["id"], beat=s.get("beat"), lyric=s.get("lyric"), time=s.get("time"), tier=s.get("tier"),
             model=model, model_src=model_src, shot_model=s.get("model"),
@@ -504,7 +510,8 @@ def state(pid):
             composition=s.get("composition"), camera=s.get("camera"), action=s.get("subject_action"),
             motion_prompt=s.get("motion_prompt"), start_frame=s.get("start_frame"), end_frame=s.get("end_frame"),
             set=s.get("set"), notes=s.get("notes"), review_note=s.get("review_note"), risk_tags=s.get("risk_tags") or [],
-            scene=s.get("scene"), room=rooms_by_scene.get(str(s.get("scene")), {}).get(str(s.get("room"))),
+            prop_refs=[prop for prop in props_by_scene.get(scene_key, []) if str(prop["id"]) in visible_props],
+            scene=s.get("scene"), room=rooms_by_scene.get(scene_key, {}).get(str(s.get("room"))),
             camera_setup=s.get("camera_setup"), intent=(s.get("intent") or "").strip(), intent_by=s.get("intent_by"), mood_on=s.get("mood_line") is not False, hints=hints.get(s["id"], []),
             keeper_still=ks, end_frame_file=end_file, keeper_clip=kc,
             thumb=ks or next((f for f in stills if f != end_file and os.path.basename(f) not in rej), None), ref_image=_abs(d, p, media, s.get("ref_image")), stills=stills, clips=clips, flags=flags.get(s["id"], []),
@@ -2664,14 +2671,17 @@ def generated_sheets(pid, shots=None):
     return out
 
 
-def scene_rooms(d, p, shots, media):
+def scene_rooms(d, p, shots, media, pid=None):
     """Room views exist even before a scene sheet has been drawn."""
     import geography
+    import prop_refs
 
     path = os.path.join(d, "scenes.yaml")
     if not os.path.isfile(path):
         return []
     out = []
+    prop_jobs = {tuple(t["prop_reference"]): t for t in TASKS
+                 if t["pid"] == pid and t.get("prop_reference")}
     for scene in (lgc.yload(path) or {}).get("scenes") or []:
         if "id" not in scene:
             continue
@@ -2686,11 +2696,88 @@ def scene_rooms(d, p, shots, media):
             views.append({"id": key, "name": row.get("name") or key, "look": row.get("look") or "",
                           "master_shot": master if isinstance(master, str) else "", "image": image,
                           "plate": bool(plate), "approved": bool(image and (plate.get("approved") is True or shot.get("keeper_still")))})
+        props = []
+        for prop in prop_refs.registered(scene):
+            master = prop.get("master") or {}
+            job = prop_jobs.get((str(scene["id"]), str(prop["id"])), {})
+            props.append({"id": prop["id"], "description": prop.get("description"), "master": master,
+                          "size": prop.get("size"), "fixed": prop.get("fixed"),
+                          "reference_approved": prop_refs.verified_master(prop),
+                          "image": _abs(d, p, media, master.get("file")), "job_state": job.get("state"),
+                          "job_error": job.get("msg") if job.get("state") == "failed" else None})
+        approved_stills = [{"shot": sid, "frame": frame, "image": image}
+                           for sid, frame, image in prop_refs.approved_stills(d, p, shots, scene["id"])] if any(prop["fixed"] is False for prop in props) else []
         out.append({"id": scene["id"], "title": scene.get("title") or scene.get("location") or str(scene["id"]),
+                    "props": props, "approved_stills": approved_stills,
                     "rooms": views, "doors": (scene.get("floor_plan") or {}).get("doors") or [],
                     "shots": [{"id": s["id"], "room": s.get("room")} for s in shots
                               if str(s.get("scene")) == str(scene["id"]) and s.get("status") != "cut" and not s.get("make")]})
     return out
+
+
+def edit_prop_reference(pid, body):
+    import blocking
+    import images
+    import prop_refs
+
+    def response(msg, ok=False, **extra):
+        return dict(ok=ok, msg=msg, **extra)
+
+    with LOCK:
+        d, p, shots, _, takes, _ = lgc.load(pid)
+        scene_id, prop_id = str(body.get("scene")), str(body.get("prop"))
+        scene = next((row for key, row in blocking.load_scenes(d).items() if str(key) == scene_id), None)
+        prop = next((row for row in prop_refs.registered(scene) if str(row["id"]) == prop_id), None)
+        if not prop:
+            return response("This scene has no recurring prop with that name.")
+        master = prop.get("master") or {}
+        action = body.get("action")
+        task_key = (scene_id, prop_id)
+        if any(t["pid"] == pid and t.get("prop_reference") == task_key and t["state"] == "running" for t in TASKS):
+            return response("This prop already has a reference image on the way.")
+        try:
+            if action == "details":
+                prop_refs.set_details(d, scene_id, prop_id, body.get("size"), body.get("fixed"))
+                return response("Prop details saved.", True)
+            if prop_refs.verified_master(prop):
+                return response("The approved reference is locked.")
+            if action == "pick":
+                if prop.get("fixed") is not False:
+                    return response("Generate an isolated reference for this fixed prop.")
+
+                source = next((path for sid, frame, path in prop_refs.approved_stills(d, p, shots, scene_id)
+                               if str(sid) == str(body.get("shot")) and frame == body.get("frame")
+                               and path == body.get("image")), None)
+                if not source:
+                    return response("That still is no longer an approved image from this scene.")
+                prop_refs.set_reference(d, scene_id, prop_id, source, approved=False)
+                return response("Still selected. Review it and approve the reference.", True)
+            if action == "approve":
+                if master.get("approved") or not master.get("file") or not master.get("sha256") or body.get("sha256") != master["sha256"]:
+                    return response("The candidate changed. Reopen it before approving.")
+                prop_refs.set_reference(d, scene_id, prop_id, os.path.join(d, master["file"]),
+                                        approved=True, isolated=body.get("isolated") is True, expected=master)
+                return response(f"{prop_id} reference approved.", True)
+            if action not in ("quote", "generate"):
+                return response("Choose an approved still or generate a candidate.")
+            refs = prop_refs.isolation_sources(d, prop)
+            quote = prop_refs.candidate_quote(prop, refs)
+            cost = quote[-1]
+            if action == "quote":
+                return response("", True, estimate=cost, model=quote[1].get("label") or quote[0])
+            env = lgc.env()
+            if not images.openai_key(env):
+                return response(images.OPENAI_KEY_MSG)
+            left = _left(d, p, takes)
+            if left is not None and cost > left:
+                return response(f"Reference estimate ${cost:.3f} exceeds the remaining project budget.")
+            def generate():
+                prop_refs.generate_candidate(d, p, scene_id, prop, env, quote, refs)
+                return True, f"{prop_id} candidate ready to approve in Scenes."
+            _task(pid, "", "frames", f"Reference for {prop_id}", cost, generate)["prop_reference"] = task_key
+            return response("Making one candidate. Review it in Scenes when it arrives.", True)
+        except (prop_refs.PropReferenceError, OSError) as exc:
+            return response(str(exc))
 
 
 def edit_room_plan(pid, body, raw=None):
@@ -4563,6 +4650,8 @@ class H(BaseHTTPRequestHandler):
                 append_jsonl(os.path.join(lgc.ROOT, "usage", "tabs.jsonl"),
                              {"at": datetime.datetime.now().isoformat(timespec="seconds"), "tab": tab_, "project": str(q.get("project") or "")[:60]})
             return self._send(200, {"ok": True})
+        if u.path == "/api/scene/prop-reference" and not q.get("project"):
+            return self._send(400, {"ok": False, "msg": "Choose a project before changing a prop reference."})
         if u.path in ("/api/estimate", "/api/spend") and not q.get("project"):
             return self._send(400, {"ok": False, "msg": "Choose a project before checking or confirming a cost."})
         if not self._select_project(q):
@@ -4622,6 +4711,8 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, scene_master(self.pid, json.loads(raw or b"{}")))
             if u.path == "/api/scene/approve":
                 return self._send(200, scene_approve(self.pid, json.loads(raw or b"{}")))
+            if u.path == "/api/scene/prop-reference":
+                return self._send(200, edit_prop_reference(self.pid, json.loads(raw or b"{}")))
             if u.path == "/api/scene/rooms":
                 return self._send(200, edit_room_plan(self.pid, json.loads(raw or b"{}")))
             if u.path == "/api/scene/room-plate":

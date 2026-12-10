@@ -1245,6 +1245,9 @@ async function renderDrawer(id,keepScroll){
   const roomMaster=s.room?`<figure style="margin:0;min-width:135px;max-width:220px">
     ${s.room.image?`<img src="${T(s.room.image,480)}" data-z="${F(s.room.image)}" alt="${esc(s.room.name)} master" style="width:100%;border-radius:8px;cursor:zoom-in">`:""}
     <figcaption><b>${esc(s.room.name)}</b><div class="meta">${s.room.approved?"Approved room master":"Needs an approved room master"}</div></figcaption></figure>`:"";
+  const propMasters=(s.prop_refs||[]).map(prop=>`<figure style="margin:0;min-width:135px;max-width:220px">
+    ${prop.image?`<img src="${T(prop.image,480)}" data-z="${F(prop.image)}" alt="${esc(propLabel(prop))} reference" style="width:100%;border-radius:8px;cursor:zoom-in">`:""}
+    <figcaption><b>${esc(propLabel(prop))}</b><div class="meta">${prop.reference_approved?"Approved prop reference":"Needs an approved prop reference"}</div></figcaption></figure>`).join("");
   const versionsBody=`${gptQuiet?`<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center"><button class="btn small ghost" id="dgpt" title="Opens the ChatGPT tab with this shot's prompt. Free.">New version in ChatGPT</button></div>`:""}
       <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center"><span class="meta">Make by API instead:</span>
       ${chainId!==null?`<span class="meta">no start stills: this shot starts from the last frame of ${esc(chainId||"the shot before")}'s kept clip</span>`:`<button class="btn small" id="dfr" title="${esc(stillLabel(S))}">Start frames via API · ${esc(stillEach(S))}…</button>`}
@@ -1270,7 +1273,7 @@ async function renderDrawer(id,keepScroll){
   dr.innerHTML=`<div class="dhead"><h2 title="${esc(s.id)} · ${esc(s.beat||"")}">${esc(s.id)} · ${esc(s.beat||"")}</h2>
       <select id="dstat" title="Status (Studio sets it from the files; change it only to override)">${STATUS.map(x=>`<option value="${x}" ${x===s.status?"selected":""}>${esc(LABEL[x])}</option>`).join("")}</select>
       <button class="btn ghost" id="dclose" title="Close (Esc)">✕</button></div>
-    <div class="dnow" id="dnow">${stepLine}${stuckNote}${roomMaster?`<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start"><div style="flex:1;min-width:180px">${inuse}</div>${roomMaster}</div>`:inuse}${verdict}
+    <div class="dnow" id="dnow">${stepLine}${stuckNote}${roomMaster||propMasters?`<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start"><div style="flex:1;min-width:180px">${inuse}</div>${roomMaster}${propMasters}</div>`:inuse}${verdict}
       ${clipBtn||gptBtn||runBtn||soBtn?`<div class="dacts">${runBtn}${clipBtn}${gptBtn}${soBtn}</div>`:""}
       ${!inBeat&&s.has_motion===false?`<div class="cnote" id="dnoprompt" style="margin:6px 0 0">Video prompt missing: written by the Seedance engineer before clips. Making a clip now sends the shot's action line instead.</div>`:""}
       <p class="dsum" id="dsum">${esc(parts.join(" · "))}</p>${morphLine}${mastHtml}</div>
@@ -1596,6 +1599,7 @@ function sheetFor(s){return (S.scenes||[]).find(x=>x.kind==="generated"&&x.scene
 function openSheet(s){const sc=sheetFor(s);if(!sc){toast("No scene sheet for this shot's scene yet");return}
   sceneSel=sc.id;sceneHash=s.id;const dr=$("#drawer");if(dr&&typeof closeDrawer==="function")closeDrawer();tab("scenes");renderScenes()}
 let roomSceneSelection="";
+const propLabel=prop=>String(prop.id).replace(/^prop[_-]/i,"").replaceAll(/[_-]/g," ").replace(/^./,c=>c.toUpperCase());
 function renderSceneRooms(){
   const panel=$("#scene-rooms"), scenes=S.room_scenes||[];
   if(!scenes.length){panel.innerHTML="";return}
@@ -1609,7 +1613,7 @@ function renderSceneRooms(){
     <label>Room look <textarea name="look" rows="2" required>${esc(room?.look||"")}</textarea></label>
     <button class="btn small">${room?"Save room":"Add room"}</button></form>`;
   panel.innerHTML=`<details class="panel" style="margin-bottom:14px" ${open?"open":""}>
-    <summary>Rooms and set masters</summary>
+    <summary>Rooms and recurring props</summary>
     <label>Scene <select id="room-scene-select">${scenes.map(row=>option(row.id,row.title,row===scene)).join("")}</select></label>
     ${scene.rooms.map(room=>`<article style="margin:12px 0">
       <div class="refbox">${room.image?`<img src="${T(room.image,480)}" alt="${esc(room.name)} master" data-room-zoom="${F(room.image)}">`:""}
@@ -1622,6 +1626,25 @@ function renderSceneRooms(){
           </select></label><button class="btn small">Set master shot</button></form>
         <label>Or upload a reference plate <input type="file" accept="image/png,image/jpeg,image/webp" data-room-plate="${esc(room.id)}"></label>
       </details></article>`).join("")}
+    ${(scene.props||[]).length?`<section><h4>Recurring props</h4>
+      ${scene.props.map(prop=>`<article data-prop="${esc(prop.id)}" style="margin:12px 0;max-width:640px">
+        <div class="refbox">${prop.image?`<img src="${T(prop.image,480)}" alt="${esc(propLabel(prop))} reference" data-room-zoom="${F(prop.image)}">`:""}
+        <div><b>${esc(propLabel(prop))}</b><div>${esc(prop.description||"")}</div>
+        <div class="meta">${prop.reference_approved?"Approved reference":prop.master?.approved?"Needs an isolated replacement":prop.image?"Candidate ready to review":"Reference needed"}</div></div></div>
+        <details ${!prop.size?"open":""}><summary>${esc(prop.size||"Set approximate size")}</summary>
+          <form data-prop-details><label>Physical size <input name="size" required maxlength="160" value="${esc(prop.size||"")}" placeholder="About 1.2 m tall including the plinth"></label>
+          <label><input name="fixed" type="checkbox" ${prop.fixed!==false?"checked":""}> Fixed in the room</label>
+          <button class="btn small">Save details</button></form></details>
+        ${prop.job_error?`<p class="meta" role="status">${esc(prop.job_error)}</p>`:""}
+        ${prop.job_state==="running"?`<p class="meta" role="status">Generating one candidate…</p>`:prop.reference_approved?"":`<div>
+          ${prop.image&&!prop.master?.approved&&(prop.fixed===false||prop.master?.generated)?`<label><input type="checkbox" data-prop-isolated> Object alone on a plain background</label>
+            <button class="btn small primary" data-prop-action="approve" disabled>Approve reference</button>`:""}
+          ${prop.fixed===false&&scene.approved_stills.length?`<form data-prop-pick><label>Isolated shot from this scene
+            <select name="still" required><option value="">Choose a still</option>
+              ${scene.approved_stills.map((still,index)=>option(index,still.shot+" · "+still.frame)).join("")}
+            </select></label><button class="btn small">Use this still</button></form>`:""}
+          <button class="btn small" data-prop-action="generate">Generate isolated candidate</button>
+        </div>`}</article>`).join("")}</section>`:""}
     <details><summary>Add a room</summary>${roomForm(null)}</details>
     ${scene.rooms.length>1?`<details><summary>Doors · ${scene.doors.length}</summary>
       ${scene.doors.map(door=>`<p>${esc(name(door.a))} ↔ ${esc(name(door.b))} ${esc(door.via||"")}
@@ -1634,6 +1657,39 @@ function renderSceneRooms(){
     const result=await api("/api/scene/rooms",{...body,scene:scene.id});
     toast(result.msg);if(result.ok)await load();
   }
+  panel.querySelectorAll("[data-prop]").forEach(card=>{
+    const prop=scene.props.find(row=>String(row.id)===card.dataset.prop);
+    const send=(action,info={})=>api("/api/scene/prop-reference",{scene:scene.id,prop:prop.id,action,...info});
+    async function apply(action,info){
+      const result=await send(action,info);toast(result.msg);if(result.ok){await load();if(action==="generate")pollJobs()}
+    }
+    const details=card.querySelector("[data-prop-details]");
+    details.onsubmit=event=>{
+      event.preventDefault();
+      return apply("details",{size:details.elements.size.value,fixed:details.elements.fixed.checked});
+    };
+    const form=card.querySelector("[data-prop-pick]");
+    if(form)form.onsubmit=event=>{
+      event.preventDefault();
+      const selected=form.elements.still.value;
+      if(selected!=="")return apply("pick",scene.approved_stills[Number(selected)]);
+    };
+    const approve=card.querySelector('[data-prop-action="approve"]');
+    if(approve){
+      const isolated=card.querySelector("[data-prop-isolated]");
+      isolated.onchange=()=>{approve.disabled=!isolated.checked};
+      approve.onclick=()=>apply("approve",{sha256:prop.master.sha256,isolated:isolated.checked});
+    }
+    const generate=card.querySelector('[data-prop-action="generate"]');
+    if(generate)generate.onclick=async()=>{
+      generate.disabled=true;
+      try{
+        const quote=await send("quote");
+        if(!quote.ok){toast(quote.msg);return}
+        if(confirm("Generate one candidate with "+quote.model+" for about $"+quote.estimate.toFixed(3)+"?"))await apply("generate");
+      }finally{generate.disabled=false}
+    };
+  });
   panel.querySelectorAll("[data-room-save],[data-room-master],#room-door-form").forEach(form=>form.onsubmit=event=>{
     event.preventDefault();const data=Object.fromEntries(new FormData(form));
     if(form.hasAttribute("data-room-save"))return save({...data,action:"save_room",room:form.dataset.roomSave});
@@ -3638,6 +3694,9 @@ async function pollJobs(){
   if(curTab()==="story"&&S?.outline_review?.status==="pending") renderOutlineReview();
   if(S?.outline_review?.status==="pending") requestOutlineReview();
   {const sig=JSON.stringify(CAPT.map(x=>[x.id,x.status]));if(sig!==window._capSig){window._capSig=sig;if(S&&S.beats&&typeof renderBeats==="function"&&$("#beats"))try{renderBeats()}catch(e){}}}
+  const propJobSignature=JSON.stringify(JTASKS.filter(t=>t.prop_reference).map(t=>[t.id,t.state]));
+  if(pollJobs._propSignature!==undefined&&propJobSignature!==pollJobs._propSignature&&curTab()==="scenes")load();
+  pollJobs._propSignature=propJobSignature;
   stillsPending=J.tasks.filter(t=>t.kind==="stills_codex"&&t.state==="running").flatMap(t=>t.keys||[]);
   paintStillsRun();
   const stills = J.tasks.find(t=>t.id===stillsTask && t.kind==="stills_codex");
@@ -3748,7 +3807,7 @@ function artifactReview(cap,a){
     <details class="review-section"><summary>Story purpose</summary><div class="review-body">${md(a.story_purpose||"")}</div></details>
     <details class="review-section"><summary>Full feeling</summary><div class="review-body">${md(a.viewer_feeling||"")}</div></details>
     <details class="review-section"><summary>Must keep · ${(a.non_negotiables||[]).length}</summary>${reviewList(a.non_negotiables)}</details>`}
-  if(cap==="plan_shots")return `${a.recurring_props?.some(row=>row.props?.length)?`<section class="review-focus"><h4>Recurring props</h4>${a.recurring_props.map(row=>row.props.map(prop=>`<div class="review-item"><b>${esc(prop.id)}</b><p>${esc(prop.description)}</p><p class="meta">Scene ${esc(row.scene)} · ${esc(prop.room||prop.mark||"")}</p>${prop.state_changes?.length?reviewList(prop.state_changes.map(change=>`${change.shot} · ${change.new_state}`)):""}</div>`).join("")).join("")}<label><input type="checkbox" id="confirm-props"> Confirm these recurring props</label></section>`:""}${a.studio_check?.length?`<section class="review-focus"><h4>Studio's plan check found ${a.studio_check.length} problem${a.studio_check.length===1?"":"s"}</h4><p class="meta">Recurring prop and room-description problems must be resolved before approval.</p>${reviewList(a.studio_check.slice(0,8))}</section>`:`<p class="meta"><b>Studio's plan check passed:</b> every shot is complete, every shot with people has blocking, and every cut says how it joins the last.</p>`}${a.supervisor_review?`<section class="review-section"><h4>Script supervisor: ${esc(a.supervisor_review.verdict||"")}</h4>${(a.supervisor_review.findings||[]).length?reviewList(a.supervisor_review.findings.map(f=>`${f.shot}: ${f.problem} Fix: ${f.fix}`)):`<p class="meta">No cuts a viewer would not follow.</p>`}</section>`:""}<div class="review-grid"><div class="review-card"><h5>Shots</h5><b>${a.shots?.length||0}</b> planned</div><div class="review-card"><h5>Generation groups</h5><b>${a.groups?.length||0}</b> planned</div><div class="review-card"><h5>Blocking maps</h5><b>${a.blocking_maps?.length||0}</b> sets</div></div><details><summary><b>Review shots</b> · ${a.shots?.length||0}</summary>${reviewObject(a.shots)}</details><details><summary><b>Review generation groups</b> · ${a.groups?.length||0}</summary>${reviewObject(a.groups)}</details>`;
+  if(cap==="plan_shots")return `${a.recurring_props?.some(row=>row.props?.length)?`<section class="review-focus"><h4>Recurring props</h4>${a.recurring_props.map(row=>row.props.map(prop=>`<div class="review-item"><b>${esc(propLabel(prop))}</b><p>${esc(prop.description)}</p><p class="meta">Scene ${esc(row.scene)} · ${esc(prop.room||prop.mark||"")} · ${esc(prop.size||"")}</p>${prop.state_changes?.length?reviewList(prop.state_changes.map(change=>`${change.shot} · ${change.new_state}`)):""}</div>`).join("")).join("")}<label><input type="checkbox" id="confirm-props"> Confirm these recurring props</label></section>`:""}${a.studio_check?.length?`<section class="review-focus"><h4>Studio's plan check found ${a.studio_check.length} problem${a.studio_check.length===1?"":"s"}</h4><p class="meta">Recurring prop and room-description problems must be resolved before approval.</p>${reviewList(a.studio_check.slice(0,8))}</section>`:`<p class="meta"><b>Studio's plan check passed:</b> every shot is complete, every shot with people has blocking, and every cut says how it joins the last.</p>`}${a.supervisor_review?`<section class="review-section"><h4>Script supervisor: ${esc(a.supervisor_review.verdict||"")}</h4>${(a.supervisor_review.findings||[]).length?reviewList(a.supervisor_review.findings.map(f=>`${f.shot}: ${f.problem} Fix: ${f.fix}`)):`<p class="meta">No cuts a viewer would not follow.</p>`}</section>`:""}<div class="review-grid"><div class="review-card"><h5>Shots</h5><b>${a.shots?.length||0}</b> planned</div><div class="review-card"><h5>Generation groups</h5><b>${a.groups?.length||0}</b> planned</div><div class="review-card"><h5>Blocking maps</h5><b>${a.blocking_maps?.length||0}</b> sets</div></div><details><summary><b>Review shots</b> · ${a.shots?.length||0}</summary>${reviewObject(a.shots)}</details><details><summary><b>Review generation groups</b> · ${a.groups?.length||0}</summary>${reviewObject(a.groups)}</details>`;
   if(a.prompt)return `<h4>Prompt</h4><div class="review-body">${md(a.prompt)}</div>${a.viewer_feeling?`<h4>Intended viewer feeling</h4><p>${esc(a.viewer_feeling)}</p>`:""}${a.non_negotiables?.length?`<h4>Non-negotiables</h4>${reviewList(a.non_negotiables)}`:""}`;
   return reviewObject(a);
 }

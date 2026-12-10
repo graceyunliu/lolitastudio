@@ -36,8 +36,13 @@ def merge_proposals(scenes, proposals):
                 raise ValueError("Recurring props need unique IDs and a description.")
             seen.add(key)
             old = current.get(pid, {})
-            fields = {name: row[name] for name in ("description", "aliases", "room", "mark", "initial_state", "state_changes")
+            fields = {name: row[name] for name in ("description", "aliases", "room", "mark", "initial_state", "state_changes", "size", "fixed")
                       if name in row}
+            size = fields.get("size", old.get("size"))
+            fixed = fields.get("fixed", old.get("fixed"))
+            if not isinstance(size, str) or not size.strip() or not isinstance(fixed, bool):
+                raise ValueError(f"Recurring prop {pid} needs an approximate size and whether it is fixed in its room.")
+            fields.update(size=size.strip(), fixed=fixed)
             if not (fields.get("room") or fields.get("mark")):
                 raise ValueError(f"Recurring prop {pid} needs a room or mark.")
             found_rooms = {str(room.get("id")) for room in (scene.get("floor_plan") or {}).get("rooms") or []}

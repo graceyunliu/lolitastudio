@@ -116,7 +116,7 @@ def check_recurring_prop_paths():
         ring = root / "ring.png"
         Image.new("RGB", (4, 4), "gray").save(ring)
         scene = {"id": 1, "recurring_props": [
-            {"id": "key_ring", "description": "steel ring", "room": "entry", "aliases": ["key ring", "钥匙圈"]},
+            {"id": "key_ring", "description": "steel ring", "room": "entry", "fixed": False, "size": "About 3 cm across", "aliases": ["key ring", "钥匙圈"]},
         ]}
         project = {"project": {"aspect_ratio": "16:9"}}
         shots = [{"id": "S01", "scene": 1, "subject_action": "Her hand pauses over the 钥匙圈"},
@@ -140,14 +140,15 @@ def check_recurring_prop_paths():
             path = prop_refs.set_reference(directory, "1", "key_ring", ring, approved=False)
             assert stillsjob.build_still(ctx, "S01_start")[0] is None
             record = yaml.safe_load((root / "scenes.yaml").read_text())["scenes"][0]["recurring_props"][0]["master"]
-            prop_refs.set_reference(directory, "1", "key_ring", path, approved=True, expected=record)
+            prop_refs.set_reference(directory, "1", "key_ring", path, approved=True, isolated=True, expected=record)
             for s in shots[:2]:
                 for provider in ("atlas", "openai"):
                     refs, prompt, _ = images.frame_plan(directory, project, {}, shots, directory, s,
                                                          s["id"], "start", None, provider)
-                    assert refs == [path] and "approved recurring prop" in prompt
+                    assert refs == [path] and "Physical size: About 3 cm across" in prompt
                 still, error = stillsjob.build_still(ctx, s["id"] + "_start")
                 assert not error and [r[0] for r in still["refs"]] == [path]
+                assert "Physical size: About 3 cm across" in still["refs"][0][1]
             assert stillsjob.build_still(ctx, "S03_start")[0]["refs"] == []
             assert [r[0] for r in videogen.dreamina_refs(directory, "G01")] == [path]
             assert videogen.sent_list(directory, "G01", "dreamina", None, None)[0]["path"] == path
@@ -182,7 +183,7 @@ def check_recurring_prop_plan_and_verdicts():
 
     scene = {"id": 1, "floor_plan": {"rooms": [{"id": "entry", "look": "White wall"}]}}
     rows = [{"scene": 1, "props": [
-        {"id": "boxes", "room": "entry", "description": "Brown boxes", "initial_state": "on the floor",
+        {"id": "boxes", "room": "entry", "description": "Brown boxes", "fixed": False, "size": "About 40 cm wide", "initial_state": "on the floor",
          "state_changes": [{"shot": "S02", "new_state": "carried by Yang"}],
          "master": {"file": "invented.png", "approved": True}},
     ]}]
@@ -231,11 +232,68 @@ def check_recurring_prop_plan_and_verdicts():
         assert receipt["S01_start.png"]["props"]["boxes"]["verdict"] == "NOT VISIBLE"
 
 
+def check_prop_reference_ui():
+    import yaml
+    import lgc
+    import ui
+    from PIL import Image
+
+    with TemporaryDirectory() as directory, patch.object(lgc, "PROJ", directory):
+        root = Path(directory) / "prop-ui"
+        (root / "stills").mkdir(parents=True)
+        still = root / "stills" / "approved.png"
+        Image.new("RGB", (4, 4), "gray").save(still)
+        prop = {"id": "ring", "description": "Steel key ring", "fixed": True, "size": "About 3 cm across"}
+        scene = {"id": 1, "recurring_props": [prop]}
+        shot = {"id": "S01", "scene": 1, "keeper_still": still.name,
+                "start_image_sha1": lgc._sha1(still)}
+        for name, data in (("project", {"project": {}}), ("scenes", {"scenes": [scene, {"id": 2}]}),
+                           ("shots", {"shots": [shot]})):
+            (root / f"{name}.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+
+        def action(name, **fields):
+            return ui.edit_prop_reference("prop-ui", {"scene": 1, "prop": "ring", "action": name, **fields})
+
+        def view():
+            d, p, shots, _, _, media = lgc.load("prop-ui")
+            return ui.scene_rooms(d, p, shots, media)[0]
+
+        assert not view()["approved_stills"]
+        assert not action("pick", shot="S01", frame="start", image=str(still))["ok"]
+        assert action("details", size="About 3 cm across", fixed=False)["ok"]
+        eligible = view()["approved_stills"]
+        assert len(eligible) == 1 and eligible[0]["image"] == str(still), eligible
+        assert not action("pick", shot="S99", frame="start", image=str(still))["ok"]
+        assert action("pick", **eligible[0])["ok"]
+        record = view()["props"][0]["master"]
+        assert not record["approved"]
+        assert not action("approve", sha256="stale")["ok"]
+        assert not action("approve", sha256=record["sha256"])["ok"]
+        assert action("approve", sha256=record["sha256"], isolated=True)["ok"]
+        assert view()["props"][0]["master"]["approved"]
+        assert not action("pick", **eligible[0])["ok"]
+        assert not action("generate")["ok"]
+        assert action("details", size="About 3 cm across", fixed=True)["ok"]
+        assert not view()["props"][0]["reference_approved"]
+        assert action("quote")["ok"]
+        import prop_refs
+        try:
+            prop_refs.resolve_props(str(root), {"recurring_props": [
+                {"id": "ring", "fixed": True, "size": "About 3 cm across", "master": record}
+            ]}, {"id": "S01", "refs": ["ring"]})
+        except prop_refs.PropReferenceError as error:
+            assert "approve an isolated reference" in str(error)
+        else:
+            raise AssertionError("A fixed prop accepted a scene still as its reference.")
+
+
+
 def main():
     check_recurring_prop_plan_and_verdicts()
     check_recurring_prop_paths()
     check_room_master_paths()
     check_room_editor()
+    check_prop_reference_ui()
     scenes = {1: HOME, 2: ONE}
 
     # no floor plan on a two-shot scene
