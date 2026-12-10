@@ -29,9 +29,15 @@ def setup():
     for d in ("bin", "rules", "templates", "team", "universes"):
         if os.path.isdir(os.path.join(SRC, d)):
             shutil.copytree(os.path.join(SRC, d), os.path.join(PIPE, d), ignore=shutil.ignore_patterns("__pycache__", "*.bak*", "usage.jsonl", "setup.json"))
-    for f in ("studio.yaml", "ideas.yaml"):
+    for f in ("ideas.yaml",):
         if os.path.exists(os.path.join(SRC, f)):
             shutil.copy2(os.path.join(SRC, f), os.path.join(PIPE, f))
+    # Dec 9: measure the code, not this Mac's state. Grace's Look (studio.yaml) changes with her mood and a
+    # usage-limit pause (team/pause.json) puts a banner on screen; both moved the UX budget with no code change.
+    with open(os.path.join(PIPE, "studio.yaml"), "w", encoding="utf-8") as fh:
+        fh.write("skin: plain\n")
+    if os.path.exists(os.path.join(PIPE, "team", "pause.json")):
+        os.remove(os.path.join(PIPE, "team", "pause.json"))
     src, dst = os.path.join(SRC, "projects", "jiuweihu4"), os.path.join(PIPE, "projects", "jiuweihu4")
     for root, dirs, files in os.walk(src):
         dirs[:] = [x for x in dirs if x not in ("room", "__pycache__", "clips", "renders", "release", "chatgpt-set")]

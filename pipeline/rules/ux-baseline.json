@@ -13,19 +13,19 @@
  },
  "story": {
   "pass": true,
-  "words_above_fold": 102,
+  "words_above_fold": 101,
   "primary": 1,
   "fails": []
  },
  "refs": {
   "pass": true,
-  "words_above_fold": 94,
+  "words_above_fold": 93,
   "primary": 0,
   "fails": []
  },
  "scenes": {
   "pass": true,
-  "words_above_fold": 56,
+  "words_above_fold": 68,
   "primary": 0,
   "fails": []
  },

@@ -54,9 +54,16 @@ def setup():
     for d in ("bin", "rules", "templates", "team", "universes"):
         if os.path.isdir(os.path.join(SRC, d)):
             shutil.copytree(os.path.join(SRC, d), os.path.join(PIPE, d), ignore=shutil.ignore_patterns("__pycache__", "*.bak*"))
-    for f in ("studio.yaml", "ideas.yaml"):
+    for f in ("ideas.yaml",):
         if os.path.exists(os.path.join(SRC, f)):
             shutil.copy2(os.path.join(SRC, f), os.path.join(PIPE, f))
+    # Dec 9: measure the code, not this Mac's state. Grace's Look (studio.yaml) changes with her mood and a
+    # usage-limit pause (team/pause.json) puts a banner on screen; both made layout checks fail with no code change.
+    with open(os.path.join(PIPE, "studio.yaml"), "w", encoding="utf-8") as fh:
+        fh.write("skin: plain\n")
+    for f in ("pause.json",):
+        if os.path.exists(os.path.join(PIPE, "team", f)):
+            os.remove(os.path.join(PIPE, "team", f))
     for pid in REAL:
         if os.path.isdir(os.path.join(SRC, "projects", pid)):
             copy_project(pid)
@@ -314,7 +321,8 @@ def browser_parts(port):
                 hr = g0["hrow"]
                 # Dec 7: the header now also carries the NEXT line under the tabs (about 40 px), so the budget is 160
                 check(f"{tag}: header is one status row plus tabs and the NEXT line (header {g0['header']['h']:.0f}px)",
-                      g0["header"]["h"] <= 160 and hr["h"] <= 66 and all(k["y"] >= hr["y"] - 1 and k["b"] <= hr["b"] + 1 for k in g0["kids"]), (g0["header"], hr, g0["kids"]))
+                      g0["header"]["h"] <= 160 and hr["h"] <= 68 and   # Dec 9: status row 68 px since AGE-405 (Dec 8), accepted by Grace
+                       all(k["y"] >= hr["y"] - 1 and k["b"] <= hr["b"] + 1 for k in g0["kids"]), (g0["header"], hr, g0["kids"]))
                 check(f"{tag}: stage summary on screen", g0["gates"] and all(x["x"] >= 0 and x["r"] <= w for x in g0["gates"]), g0["gates"][:2])
                 # open the drawer on a shot with a stills-check verdict when there is one
                 sid = pg.evaluate("(S.shots.find(s=>s.check&&s.check.verdict!=='KEEP')||S.shots.find(s=>s.keeper_still)||S.shots[0]).id")
