@@ -4680,6 +4680,9 @@ class H(BaseHTTPRequestHandler):
                     if os.path.realpath(path).startswith(task_root + os.sep) and os.path.isfile(path):
                         with open(path, encoding="utf-8") as fh:
                             artifact = yaml.safe_load(fh) or {}
+                if artifact and task.get("capability") == "staging":      # Grace's per-scene decisions lie beside the staged file
+                    import staging_step
+                    artifact = staging_step.overlay(os.path.join(lgc.PROJ, self.pid), task, artifact)
                 check = None
                 if task.get("capability") == "write_group_prompt" and artifact:
                     check = capability_runner.prompt_problems(artifact.get("prompt"), capability_runner.PROMPT_LIMITS.get(str(task.get("model") or ""))) \

@@ -69,6 +69,19 @@ capabilities:
     crossing: Studio assigns visual development and applies canonical project, character and scene bibles
     bypass: manual_import_is_explicit_fallback
 
+  staging:
+    status: implemented
+    phase: plan
+    unit: scene
+    owner: staging_director
+    inputs: [script_spec, bibles, set_geography]
+    knowledge_pack: staging
+    output: [staging_sheets]
+    approval: grace
+    runners: [studio_capability_task]
+    crossing: Studio assigns one scene at a time, checks each sheet, and applies the approved sheets to scenes.yaml
+    bypass: manual_import_is_explicit_fallback
+
   plan_shots:
     status: implemented
     phase: plan

@@ -1,0 +1,493 @@
+#!/usr/bin/env python3
+"""The staging step (AGE-445, Dec 10): the Staging director writes one staging sheet per scene, Grace approves them
+one at a time, and the shot plan then chooses its cameras only from the sheets.
+
+Sits between the visual bibles and the shot plan. One scene per call (scene_runner.run_scenes), each checked with
+staging_sheet.problems before Grace sees it: a "must" goes back with only the failing lines, two rounds at most at the
+repair effort; "advice" never blocks. Slice 3 fields (whole_space, moves, crossing, coverage) are not written yet.
+
+An older project (a scene with no `staging` block, or a plan already made) skips all of this and plans as before.
+"""
+import copy
+import datetime
+import os
+import re
+from xml.sax.saxutils import escape
+
+import yaml
+
+import scene_runner
+import staging_sheet
+import studio_files
+
+CAPABILITY = "staging"
+SEAT = "staging_director"
+FIELDS = ("cast", "marks", "line", "cameras", "staging")          # what an approved sheet writes into scenes.yaml
+LABELS = {"D1": "Who is in the scene", "D2": "Places and what people face", "D3": "Pattern and exchanges",
+          "D4": "Camera setups", "D5": "Paired setups", "D6": "Showing everyone", "C1": "Whose scene it is",
+          "C2": "Who is closest", "C3": "Inside or outside", "P6": "Moves"}
+
+INSTRUCTION = """Stage ONE scene: write its staging sheet. Use only the people, rooms, doors and props you are given; a name that is not
+on the lists is refused. Stage the people first, then place the cameras. Choose few setups and return to them. Pair your
+close setups (same lens, height and distance). State one answer, never "A or B".
+
+The sheet: cast (who is in this scene); marks (named places on the floor plan, [x, y] in metres, so the plan reads from
+above); line (the line of action, two marks); cameras (each with where it stands `at`, `facing` in degrees, `lens` in
+millimetres, `height` in metres, its `kind`, its `subject` where the kind needs one, and its `pair`, the matching reverse);
+staging with places (each person's starting mark and what or whom they face), bystanders (a cat, an extra, a crowd:
+present but not part of the exchange), pattern, owner (a person of this scene or neutral) and exchanges (only with three or
+more people in pattern A or L). For an over-the-shoulder setup the subject is the person whose face the camera sees. Do not
+write whole_space, moves, crossing or coverage: they come in a later step. Studio refuses anything it cannot read."""
+
+
+# ---- the project's own names ---------------------------------------------------------------------------------------------
+
+def _load(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return yaml.safe_load(fh) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+
+
+def cast_ids(directory):
+    chars = _load(os.path.join(directory, "bibles", "characters.yaml")).get("characters")
+    return [str(k) for k in chars] if isinstance(chars, dict) else []
+
+
+def beats_of(directory):
+    return [b for b in (_load(os.path.join(directory, "source", "script-spec.yaml")).get("beats") or []) if isinstance(b, dict)]
+
+
+def sheet_schema(cast, scene=None):
+    """The schema one scene's sheet must fit. Cast ids come from the project's characters. A scene that already has marks or
+    cameras (an older plan) limits `at` and the camera names to them; a new scene names its own."""
+    scene = scene or {}
+    marks = [str(m) for m in (scene.get("marks") or {})] if isinstance(scene.get("marks"), dict) else []
+    at = {"type": "string", "enum": marks} if marks else {"type": "string"}
+    person = {"type": "string", "enum": cast} if cast else {"type": "string"}
+    xy = {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+    camera = {"type": "object", "properties": {
+        "at": xy, "facing": {"type": "number"}, "lens": {"type": "number"}, "height": {"type": "number"},
+        "kind": {"type": "string", "enum": list(staging_sheet.KINDS)}, "subject": {"type": "string"}, "pair": {"type": "string"}},
+        "required": ["at", "facing", "lens", "height", "kind"]}
+    place = {"type": "object", "properties": {"at": at, "facing": {"type": ["string", "number"]}}, "required": ["at", "facing"]}
+    return {"type": "object", "properties": {
+        "cast": {"type": "array", "items": person, "minItems": 1},
+        "marks": {"type": "object", "additionalProperties": xy},
+        "line": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
+        "cameras": {"type": "object", "additionalProperties": camera},
+        "staging": {"type": "object", "properties": {
+            "places": {"type": "object", "properties": {c: place for c in cast}} if cast else {"type": "object"},
+            "bystanders": {"type": "array", "items": person},
+            "pattern": {"type": "string", "enum": list(staging_sheet.PATTERNS)},
+            "owner": {"type": "string"},
+            "exchanges": {"type": "array", "items": {"type": "object", "properties": {
+                "pair": {"type": "array", "items": person, "minItems": 2, "maxItems": 2},
+                "beats": {"type": "array", "items": {"type": "string"}}}, "required": ["pair", "beats"]}}},
+            "required": ["places", "pattern", "owner"]},
+    }, "required": ["cast", "marks", "line", "cameras", "staging"]}
+
+
+# ---- checking ------------------------------------------------------------------------------------------------------------
+
+def scene_for_check(sid, sheet, row=None):
+    """The scene as staging_sheet reads it: the sheet plus what scenes.yaml already holds (recurring props)."""
+    sheet = sheet if isinstance(sheet, dict) else {}
+    cast = sheet.get("cast")
+    scene = {"id": sid, "cast": {str(c): str(c) for c in cast if isinstance(c, str)} if isinstance(cast, list) else cast,
+             "marks": sheet.get("marks"), "line": sheet.get("line"), "cameras": sheet.get("cameras"),
+             "staging": sheet.get("staging")}
+    if isinstance(row, dict) and row.get("recurring_props"):
+        scene["recurring_props"] = row["recurring_props"]
+    return scene
+
+
+def rows_for(sid, sheet, row=None, shots=()):
+    return staging_sheet.problems({sid: scene_for_check(sid, sheet, row)}, list(shots or ()))
+
+
+def musts(rows):
+    return [r for r in rows if r[2] == "must"]
+
+
+def advice_of(rows):
+    return [scene_runner.text_of(r) for r in rows if r[2] != "must"]
+
+
+def grouped(rows):
+    """[{cause, scenes: {scene: [text]}}] for the problems still open, one group per rubric id."""
+    out = {}
+    for where, rid, _level, text in rows:
+        out.setdefault(rid, []).append(f"{where}: {text}")
+    return [{"cause": LABELS.get(rid, "Other"), "id": rid, "problems": texts} for rid, texts in sorted(out.items())]
+
+
+# ---- what Grace reads ----------------------------------------------------------------------------------------------------
+
+def plain_lines(sheet):
+    """The sheet in plain sentences, no field names."""
+    sheet = sheet if isinstance(sheet, dict) else {}
+    st = sheet.get("staging") if isinstance(sheet.get("staging"), dict) else {}
+    cams = sheet.get("cameras") if isinstance(sheet.get("cameras"), dict) else {}
+    out = []
+    by = [b for b in st.get("bystanders") or [] if isinstance(b, str)]
+    places = st.get("places") if isinstance(st.get("places"), dict) else {}
+    for who, p in places.items():
+        if isinstance(p, dict):
+            face = p.get("facing")
+            face = f"facing {face}" if isinstance(face, str) else (f"facing {face:g} degrees" if isinstance(face, (int, float)) and not isinstance(face, bool) else "")
+            out.append(f"{who} {'(just there, not part of it) ' if who in by else ''}starts at the {p.get('at')}{', ' + face if face else ''}.")
+    pat = {"I": "two people face to face", "A": "three or more, two share the line at a time", "L": "three or more, two share the line at a time",
+           "single": "one person alone", "none": "no fixed arrangement"}.get(st.get("pattern"), st.get("pattern"))
+    owner = st.get("owner")
+    out.append(f"Shape of the scene: {pat}. " + ("Nobody's scene in particular." if owner == "neutral" else f"It is {owner}'s scene.") if pat else "")
+    line = sheet.get("line")
+    if isinstance(line, list) and len(line) == 2:
+        out.append(f"The line of action runs from the {line[0]} to the {line[1]}; the camera stays on one side.")
+    for i, (name, c) in enumerate(cams.items(), 1):
+        if isinstance(c, dict):
+            kind = str(c.get("kind", "")).replace("_", " ")
+            who = f" on {c['subject']}" if c.get("subject") else ""
+            pair = f", matched with camera {name_no(cams, c.get('pair'))}" if c.get("pair") in cams else ""
+            out.append(f"Camera {i}: {kind}{who}, {c.get('lens'):g} mm at {c.get('height'):g} m{pair}." if isinstance(c.get("lens"), (int, float)) and isinstance(c.get("height"), (int, float)) else f"Camera {i}: {kind}{who}.")
+    return [x for x in out if x]
+
+
+def name_no(cams, name):
+    return str(list(cams).index(name) + 1) if name in cams else "?"
+
+
+def map_svg(sheet, size=320):
+    """A top-down map: marks, people, the line, numbered cameras. Plain SVG, text escaped, nothing read from outside."""
+    sheet = sheet if isinstance(sheet, dict) else {}
+    marks = {k: staging_sheet._point(v) for k, v in (sheet.get("marks") or {}).items()} if isinstance(sheet.get("marks"), dict) else {}
+    marks = {k: v for k, v in marks.items() if v}
+    cams = {k: v for k, v in (sheet.get("cameras") or {}).items() if isinstance(v, dict) and staging_sheet._point(v.get("at"))} if isinstance(sheet.get("cameras"), dict) else {}
+    pts = list(marks.values()) + [staging_sheet._point(c["at"]) for c in cams.values()]
+    if not pts:
+        return ""
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    x0, x1, y0, y1 = min(xs) - 1, max(xs) + 2.5, min(ys) - 1, max(ys) + 1
+    s = size / max(x1 - x0, y1 - y0, 1)
+    px = lambda p: (round((p[0] - x0) * s, 1), round((y1 - p[1]) * s, 1))
+    w, h = round((x1 - x0) * s), round((y1 - y0) * s)
+    g = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="top-down map of the scene">',
+         f'<rect width="{w}" height="{h}" fill="#faf7f2" stroke="#d9d2c7"/>']
+    line = sheet.get("line")
+    if isinstance(line, list) and len(line) == 2 and all(marks.get(m) for m in line if isinstance(m, str)) and all(isinstance(m, str) for m in line):
+        (ax, ay), (bx, by) = px(marks[line[0]]), px(marks[line[1]])
+        g.append(f'<line x1="{ax}" y1="{ay}" x2="{bx}" y2="{by}" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>')
+    st = sheet.get("staging") if isinstance(sheet.get("staging"), dict) else {}
+    places = st.get("places") if isinstance(st.get("places"), dict) else {}
+    for k, p in marks.items():
+        x, y = px(p)
+        g.append(f'<circle cx="{x}" cy="{y}" r="3" fill="#b8b0a4"/><text x="{x + 5}" y="{y - 4}" font-size="10" fill="#6b645a">{escape(str(k))}</text>')
+    for who, pl in places.items():
+        at = pl.get("at") if isinstance(pl, dict) else None
+        if isinstance(at, str) and marks.get(at):
+            x, y = px(marks[at])
+            g.append(f'<circle cx="{x}" cy="{y}" r="9" fill="#2d6a8f"/><text x="{x}" y="{y + 4}" font-size="11" text-anchor="middle" fill="#fff">{escape(str(who)[:1])}</text>')
+    for i, (name, c) in enumerate(cams.items(), 1):
+        x, y = px(staging_sheet._point(c["at"]))
+        g.append(f'<rect x="{x - 8}" y="{y - 8}" width="16" height="16" rx="3" fill="#333"/><text x="{x}" y="{y + 4}" font-size="11" text-anchor="middle" fill="#fff">{i}</text>')
+    g.append("</svg>")
+    return "".join(g)
+
+
+# ---- the prompts ---------------------------------------------------------------------------------------------------------
+
+def _yaml(x):
+    return yaml.safe_dump(x, allow_unicode=True, sort_keys=False)
+
+
+def scene_prompt(row, directory, cast, source_lines, note="", previous=None):
+    bible = {k: v for k, v in row.items() if k not in ("cameras", "staging")}
+    spec = os.path.join(directory, "source", "script-spec.yaml")
+    script = open(spec, encoding="utf-8").read()[:9000] if os.path.isfile(spec) else ""
+    text = f"""{INSTRUCTION}
+
+Studio selected and fingerprinted the knowledge pack below. Reopen every source now; earlier session reading does not count:
+{source_lines}
+
+You are staging this scene only (the others are staged in separate calls). Its id is {row['id']}.
+People you may use (cast ids): {', '.join(cast)}.
+
+The scene's bible and floor plan (use exactly these rooms and doors):
+{_yaml(bible)[:7000]}
+
+The approved script (use the beats that happen in this scene; keep their ids):
+{script}
+"""
+    if previous:
+        text += f"\nThe previous sheet for this scene:\n{_yaml(previous)}"
+    if note:
+        text += f"\nGrace asked for this change. Make it, and keep the rest as it is:\n{note}\n"
+    return text
+
+
+def repair_prompt(sid, sheet, rows, n):
+    lines = "\n".join(f"- {scene_runner.text_of(r)}" for r in rows)
+    return f"""Studio checked your staging sheet for scene {sid} (repair round {n}) and found only these problems:
+{lines}
+
+Return the complete corrected sheet for this scene in the same shape. Change what these lines ask and nothing else. Do not open files.
+
+Your current sheet:
+{_yaml(sheet)}"""
+
+
+def _seat_calls(cr, project, task, pipe, directory, by_id, cast):
+    """-> (call, source_lines). call(sid, prompt, tag, effort_=None, verify=False) -> (sheet, error): one Staging director call
+    for one scene, its schema built from this project's own names. The same function serves the first run and a redo of
+    one scene."""
+    tasks, room = cr.tasks, cr.room
+    seat = cr._seat(SEAT)
+    card = os.path.join(pipe, "team", seat["card"])
+    task_dir = os.path.join(directory, task["artifact_dir"])
+    source_lines = cr._source_lines(task, pipe)
+
+    def call(sid, prompt, tag, effort_=None, verify=False):
+        system = os.path.join(task_dir, f"system-{tag}.md")
+        cr._write_system(system, card, "This is a Studio production task. Return the complete staging sheet the response schema asks for. Do not edit project files; Grace approves the staged result first.")
+        result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=f"{task['id']}-{tag}",
+                                response_schema=sheet_schema(cast, by_id[sid]), **({"effort": effort_} if effort_ else {}))
+        if result.get("status") != "ok":
+            return None, result.get("error") or result.get("status")
+        if verify:      # the seat must have reopened its pack; a scene that skipped it is an error for that scene, not for the run
+            try:
+                tasks.execution_receipt(project, task["id"], (result.get("meta") or {}).get("tool_evidence") or [],
+                                        injected_sources=[card], receipt_file=f"execution-{tag}.yaml", pipe=pipe)
+            except tasks.CapabilityTaskError as exc:
+                return None, str(exc)
+        return result.get("artifact") or {}, None
+    return call, source_lines
+
+
+# ---- the run -------------------------------------------------------------------------------------------------------------
+
+def run_staging(project, pipe=None, revision=None):
+    """Stage every scene. -> the task, at needs_approval (or failed)."""
+    import capability_runner as cr
+    tasks, room = cr.tasks, cr.room
+    pipe = pipe or tasks.PIPE
+    directory = tasks.project_dir(project, pipe)
+    note = ""
+    if revision:
+        note = " ".join(str(a.get("a")) for a in revision.get("answers") or [] if isinstance(a, dict))
+    task = tasks.prepare(project, CAPABILITY, scope={"project": str(project)}, inputs={"project": str(project)}, runner="studio_seat_task", pipe=pipe)
+    tasks.transition(project, task["id"], "running", pipe=pipe)
+    rows = cr._scene_rows(directory)
+    if not rows:
+        return tasks.transition(project, task["id"], "failed", detail="scenes.yaml has no scenes: build the visual bibles first", pipe=pipe)
+    cast = cast_ids(directory)
+    if not cast:
+        return tasks.transition(project, task["id"], "failed", detail="the visual bibles list no characters: build them first", pipe=pipe)
+    floor_plans, err = None, None
+    if not all(r.get("floor_plan") for r in rows):          # an older project: the rooms are drawn here, once
+        floor_plans, err = cr._design_sets(project, task, directory, pipe)
+        if err:
+            return tasks.transition(project, task["id"], "failed", detail=err, pipe=pipe)
+        rows = cr._merge_floor_plans({"scenes": rows}, floor_plans)["scenes"]
+    by_id = {str(r["id"]): r for r in rows}
+    call, source_lines = _seat_calls(cr, project, task, pipe, directory, by_id, cast)
+    effort = room.settings().get("repair_effort") or None
+
+    def tag_for(sid, kind):
+        return f"{list(by_id).index(sid) + 1}-{kind}"
+
+    def make(sid):
+        return call(sid, scene_prompt(by_id[sid], directory, cast, source_lines, note), tag_for(sid, "draft"), verify=True)
+
+    def check(sid, sheet):
+        return musts(rows_for(sid, sheet, by_id[sid]))
+
+    def repair(sid, sheet, found, n):
+        return call(sid, repair_prompt(sid, sheet, found, n), tag_for(sid, f"fix{n}"), effort_=effort)
+
+    def progress(i, total, sid, stage):
+        tasks.set_progress(project, task["id"], f"Staging director · scene {i} of {total} · {stage}", pipe=pipe)
+
+    result = scene_runner.run_scenes(list(by_id), make, check, repair, progress=progress,
+                                     record=scene_runner.appender(os.path.join(directory, task["artifact_dir"])))
+    artifact = build_artifact(by_id, result, floor_plans)
+    if not result["pieces"]:
+        return tasks.transition(project, task["id"], "failed", detail="no scene could be staged: " + "; ".join(f"{k}: {v}" for k, v in list(result["errors"].items())[:3]), pipe=pipe)
+    tasks.save_artifact(project, task["id"], artifact, pipe=pipe)
+    return tasks.transition(project, task["id"], "needs_approval", detail="staging staged for review; no canonical production files changed.", pipe=pipe)
+
+
+def scene_entry(sid, row, sheet, error=None, left=None):
+    rows = rows_for(sid, sheet, row) if sheet else []
+    return {"id": sid, "name": str(row.get("name") or row.get("scene") or sid), "status": "failed" if sheet is None else "staged",
+            "sheet": sheet, "plain": plain_lines(sheet), "map": map_svg(sheet), "advice": advice_of(rows),
+            "left": [scene_runner.text_of(r) for r in musts(rows)], "error": error, "approved_by": None, "approved_at": None}
+
+
+def build_artifact(by_id, result, floor_plans=None):
+    entries, open_rows = [], []
+    for sid, row in by_id.items():
+        sheet = result["pieces"].get(sid)
+        entries.append(scene_entry(sid, row, sheet, result["errors"].get(sid)))
+        if sheet:
+            open_rows += musts(rows_for(sid, sheet, row))
+    art = {"scenes": entries, "open_questions": []}
+    if floor_plans:
+        art["floor_plans"] = floor_plans
+    if open_rows:
+        art["studio_check"] = [f"{w}: {t}" for w, _r, _l, t in open_rows]
+        art["studio_check_groups"] = grouped(open_rows)
+    return art
+
+
+# ---- Grace's decisions, one scene at a time -------------------------------------------------------------------------------
+
+def _state_path(directory, task):
+    return os.path.join(directory, task["artifact_dir"], "scenes-state.yaml")
+
+
+def overlay(directory, task, artifact):
+    """The staged artifact is never edited. What Grace decided about each scene (approved, changed) lives beside it and is
+    laid over it whenever the step is read."""
+    state = _load(_state_path(directory, task))
+    art = copy.deepcopy(artifact or {})
+    for e in art.get("scenes") or []:
+        e.update(state.get(str(e.get("id"))) or {})
+    open_rows = [x for e in art.get("scenes") or [] for x in e.get("left") or []]
+    if not open_rows:
+        art.pop("studio_check", None)
+        art.pop("studio_check_groups", None)
+    return art
+
+
+def _decide(directory, task, sid, fields):
+    path = _state_path(directory, task)
+    state = _load(path)
+    state[str(sid)] = {**(state.get(str(sid)) or {}), **fields}
+    studio_files.write_yaml(path, state)
+
+
+def approve_scene(project, task_id, scene_id, who="grace", pipe=None):
+    import capability_runner as cr
+    tasks = cr.tasks
+    pipe = pipe or tasks.PIPE
+    directory = tasks.project_dir(project, pipe)
+    if who != "grace":
+        raise tasks.CapabilityTaskError("only Grace can approve a staging sheet")
+    task = tasks.load_task(project, task_id, pipe)
+    if task.get("capability") != CAPABILITY or task.get("status") != "needs_approval":
+        raise tasks.CapabilityTaskError("only a staged staging step can be approved scene by scene")
+    art = overlay(directory, task, cr._artifact(directory, task))
+    entry = next((e for e in art.get("scenes") or [] if str(e.get("id")) == str(scene_id)), None)
+    if not entry or not entry.get("sheet"):
+        raise tasks.CapabilityTaskError("that scene has no sheet to approve")
+    if entry.get("left"):
+        raise tasks.CapabilityTaskError("this sheet still has problems Studio's check refuses: " + "; ".join(entry["left"][:2]))
+    when = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    _decide(directory, task, scene_id, {"status": "approved", "approved_by": "grace", "approved_at": when})
+    return dict(entry, status="approved", approved_by="grace", approved_at=when)
+
+
+def all_approved(artifact):
+    return bool(artifact.get("scenes")) and all(e.get("status") == "approved" for e in artifact["scenes"])
+
+
+def apply(project, task, artifact, directory, pipe):
+    """Write the approved sheets into scenes.yaml. Called by capability_runner.approve once every scene is approved."""
+    import capability_runner as cr
+    tasks = cr.tasks
+    artifact = overlay(directory, task, artifact)
+    if not all_approved(artifact):
+        left = [str(e.get("id")) for e in artifact.get("scenes") or [] if e.get("status") != "approved"]
+        raise tasks.CapabilityTaskError("approve every scene's sheet first (left: " + ", ".join(left[:4]) + ")")
+    current = cr._load(os.path.join(directory, "scenes.yaml"))
+    if artifact.get("floor_plans"):
+        current = cr._merge_floor_plans(current, artifact["floor_plans"])
+    maps = []
+    for e in artifact["scenes"]:
+        m = {"id": e["id"], **{k: e["sheet"].get(k) for k in FIELDS}}
+        if isinstance(m.get("cast"), list):          # scenes.yaml and the blocking check read cast as {id: name}
+            m["cast"] = {str(c): str(c) for c in m["cast"]}
+        maps.append(m)
+    current = cr._merge_blocking_maps(current, maps)
+    cr._archive(directory, "scenes.yaml", task["id"], pipe)
+    cr._write_yaml(directory, "scenes.yaml", current)
+
+
+# ---- state ----------------------------------------------------------------------------------------------------------------
+
+def is_done(directory):
+    """True when every scene has a sheet, or the project was planned before this step existed (it skips the step)."""
+    path = os.path.join(directory, "scenes.yaml")
+    rows = [r for r in (_load(path).get("scenes") or []) if isinstance(r, dict)] if os.path.isfile(path) else []
+    if rows and all(isinstance(r.get("staging"), dict) for r in rows):
+        return True
+    shots = _load(os.path.join(directory, "shots.yaml")).get("shots")
+    return bool(shots) and not any(isinstance(r.get("staging"), dict) for r in rows)
+
+
+# ---- the hand-off to the shot plan ---------------------------------------------------------------------------------------
+
+def staged_scenes(directory):
+    """{scene id: its scenes.yaml row} for every scene that has an approved staging sheet."""
+    doc = _load(os.path.join(directory, "scenes.yaml"))
+    return {str(r["id"]): r for r in (doc.get("scenes") or []) if isinstance(r, dict) and r.get("id") is not None and isinstance(r.get("staging"), dict)}
+
+
+def camera_choices(staged):
+    return sorted({str(n) for r in staged.values() for n in (r.get("cameras") or {})})
+
+
+def handoff_note(staged):
+    """The prompt lines for a plan whose scenes are already staged: setups are chosen, never made."""
+    rows = []
+    for sid, r in staged.items():
+        cams = r.get("cameras") or {}
+        rows.append({"scene": sid, "cast": list(r.get("cast") or {}), "marks": list((r.get("marks") or {})), "line": r.get("line"),
+                     "cameras": {n: {"kind": c.get("kind"), "subject": c.get("subject"), "pair": c.get("pair")} for n, c in cams.items() if isinstance(c, dict)},
+                     "places": (r.get("staging") or {}).get("places")})
+    return ("\n\nStaging (approved by Grace, one sheet per scene). These scenes are already staged: choose each shot's camera_setup ONLY "
+            "from its scene's cameras below; never invent a camera and never change a camera's lens or height (a different lens is a "
+            "different setup, and that is the Staging director's to add). Do NOT return a blocking map for these scenes. Blocking uses only "
+            "the marks and people listed here.\n" + yaml.safe_dump(rows, allow_unicode=True, sort_keys=False))
+
+
+def change_scene(project, task_id, scene_id, words, pipe=None):
+    """Grace asked for a change to one scene: the Staging director redoes only that scene with her words, the same checks and
+    at most two repair rounds run, and the result replaces that scene's staged sheet. Other scenes keep their decisions."""
+    import capability_runner as cr
+    tasks, room = cr.tasks, cr.room
+    pipe = pipe or tasks.PIPE
+    directory = tasks.project_dir(project, pipe)
+    task = tasks.load_task(project, task_id, pipe)
+    if task.get("capability") != CAPABILITY or task.get("status") != "needs_approval":
+        raise tasks.CapabilityTaskError("only a staged staging step can be changed scene by scene")
+    words = " ".join(str(words or "").split())
+    if not words:
+        raise tasks.CapabilityTaskError("write what to change")
+    art = overlay(directory, task, cr._artifact(directory, task))
+    entry = next((e for e in art.get("scenes") or [] if str(e.get("id")) == str(scene_id)), None)
+    if not entry:
+        raise tasks.CapabilityTaskError("that scene is not in this step")
+    rows = cr._scene_rows(directory)
+    if art.get("floor_plans"):
+        rows = cr._merge_floor_plans({"scenes": rows}, art["floor_plans"])["scenes"]
+    by_id = {str(r["id"]): r for r in rows}
+    sid = str(scene_id)
+    cast = cast_ids(directory)
+    call, source_lines = _seat_calls(cr, project, task, pipe, directory, by_id, cast)
+    effort = room.settings().get("repair_effort") or None
+    n = len([f for f in os.listdir(os.path.join(directory, task["artifact_dir"])) if f.startswith("system-") and f.endswith("-change.md")]) + 1
+
+    def make(_):
+        return call(sid, scene_prompt(by_id[sid], directory, cast, source_lines, words, previous=entry.get("sheet")), f"{sid[:8]}-change{n}", verify=True)
+
+    result = scene_runner.run_scenes([sid], make, lambda i, sheet: musts(rows_for(i, sheet, by_id[sid])),
+                                     lambda i, sheet, found, k: call(i, repair_prompt(i, sheet, found, k), f"{sid[:8]}-change{n}-fix{k}", effort_=effort),
+                                     record=scene_runner.appender(os.path.join(directory, task["artifact_dir"]), "repair-rows.jsonl"))
+    if sid not in result["pieces"]:
+        raise tasks.CapabilityTaskError("the Staging director could not redo this scene: " + str(result["errors"].get(sid)))
+    new = scene_entry(sid, by_id[sid], result["pieces"][sid])
+    new["asked"] = words
+    _decide(directory, task, sid, {k: new[k] for k in ("sheet", "plain", "map", "advice", "left", "status", "approved_by", "approved_at", "asked")})
+    return new

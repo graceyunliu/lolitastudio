@@ -389,6 +389,17 @@ PREPRODUCTION = {
 }
 
 
+def _insert_staging():
+    """AGE-445: the staging step sits between the visual bibles and the shot plan (the order of this dict is the order of the steps)."""
+    import staging_step
+    plan = PREPRODUCTION.pop("plan_shots")
+    PREPRODUCTION["staging"] = {"seat": staging_step.SEAT, "schema": staging_step.sheet_schema([]), "instruction": staging_step.INSTRUCTION}
+    PREPRODUCTION["plan_shots"] = plan
+
+
+_insert_staging()
+
+
 def _merge_blocking_maps(scenes_doc, maps):
     """scenes.yaml with each blocking map merged into the set it names (matched on id, then on the scene number)."""
     doc = dict(scenes_doc or {})
@@ -400,8 +411,10 @@ def _merge_blocking_maps(scenes_doc, maps):
         if row is None:
             row = {}
             rows.append(row)
+        if isinstance(row.get("staging"), dict) and not m.get("staging"):
+            continue                       # AGE-445: a staged scene keeps its approved sheet; the plan does not redraw it
         row["id"] = key
-        for field in ("cast", "line", "marks", "cameras", "aspect", "shapes", "props", "floor_plan", "master"):
+        for field in ("cast", "line", "marks", "cameras", "aspect", "shapes", "props", "floor_plan", "master", "staging"):
             if m.get(field) is not None:
                 row[field] = m[field]
     doc["scenes"] = rows
@@ -513,6 +526,10 @@ def plan_problems(directory, artifact):
             sc = by_id.get(s.get("scene"))
             if sc is None:
                 out.append(f"{s.get('id')} uses scene {s.get('scene')!r} but no blocking map has that id")
+        import staging_sheet
+        for where, rid, level, text in staging_sheet.problems({r["id"]: r for r in merged["scenes"] if r.get("id") is not None}, shots):
+            if level == "must":                            # AGE-445: no shot uses a setup that is not on its scene's sheet
+                out.append(f"{where}: {text}")
         for sid, msg in blocking.check(by_id, [s for s in shots if s.get("status") != "cut"], names):
             if "fine if intended" not in str(msg) and not s_flags_ok(shots, sid, msg):
                 out.append(f"{sid}: {msg}")
@@ -869,6 +886,9 @@ def run_preproduction(project, capability, pipe=tasks.PIPE, revision=None):
     spec = PREPRODUCTION.get(capability)
     if not spec:
         raise tasks.CapabilityTaskError(f"no preproduction runner for {capability}")
+    if capability == "staging":      # AGE-445: one scene per call, its own checks and review
+        import staging_step
+        return staging_step.run_staging(project, pipe, revision)
     directory = tasks.project_dir(project, pipe)
     task_inputs = {"project": str(project)}
     library_candidates = []
@@ -956,6 +976,10 @@ Previous staged artifact:
     if capability == "plan_shots":
         # Dec 10: scene, room, prop and shot names are fixed choices built from this project's own files
         names = project_names(directory, floor_plans=floor_plans)
+        import staging_step
+        staged = staging_step.staged_scenes(directory)
+        if staged:
+            floor_note += staging_step.handoff_note(staged)
         floor_note += ("\n\nNames you must use. scene is always a scene id below, never a room; room is one of that scene's rooms; "
                        "there is one blocking map per scene, covering all its rooms:\n" + plan_names.describe(names)
                        + ("\n" + _plan_limit_line(directory) if _plan_limit_line(directory) else ""))
@@ -971,6 +995,8 @@ Previous staged artifact:
     if capability == "plan_shots":
         schema = plan_names.schema(schema, names, known_shots=len(names["shots"]) >= 2,
                                    known_props=any(names["props"].values()))
+        if staged:       # AGE-445: a shot's camera_setup is a fixed choice from its scene's sheet
+            schema["properties"]["shots"]["items"]["properties"]["camera_setup"] = {"enum": staging_step.camera_choices(staged) + [None]}
         tasks.set_progress(project, task["id"], "Cinematographer · first plan", pipe=pipe)
     if capability == "develop_source":
         instruction, schema = ((DEVELOP_KEEP_INSTRUCTION, DEVELOP_KEEP_SCHEMA) if mode == "keep" else
@@ -1087,14 +1113,21 @@ def preproduction_state(project, pipe=tasks.PIPE):
         "develop_source": os.path.isfile(os.path.join(directory, "source", "source-brief.md")) or (legacy_production and _dir_has_files(os.path.join(directory, "source"))),
         "design_structure": os.path.isfile(os.path.join(directory, "source", "script-spec.yaml")) or (legacy_production and _dir_has_files(os.path.join(directory, "structure"))),
         "build_bibles": os.path.isfile(os.path.join(directory, "bibles", "project-look.yaml")) or (legacy_production and _dir_has_files(os.path.join(directory, "bibles"))),
+        "staging": __import__("staging_step").is_done(directory),
         "plan_shots": _has_rows(os.path.join(directory, "shots.yaml"), "shots") and _has_rows(os.path.join(directory, "groups.yaml"), "groups"),
     }
     order = list(PREPRODUCTION)
     next_capability = next((name for name in order if not checks[name]), None)
     latest = {}
+    live = ("prepared", "running", "needs_approval")
     for task in tasks.list_tasks(project, pipe):
-        if task.get("capability") in PREPRODUCTION and task["capability"] not in latest:
-            latest[task["capability"]] = task
+        cap = task.get("capability")
+        if cap not in PREPRODUCTION:
+            continue
+        # Dec 10: a step set aside ("rejected") when Grace runs it again can tie with the new run on the clock; the card
+        # showed "rejected" and an Assign button while the new run worked. A run in flight always beats a set-aside one.
+        if cap not in latest or (latest[cap].get("status") == "rejected" and task.get("status") in live):
+            latest[cap] = task
     setting = tasks.project_setting(_load(os.path.join(directory, "project.yaml")))
     return {"stages": [{"capability": name, "done": checks[name], "task": latest.get(name)} for name in order],
             "next": next_capability, "complete": next_capability is None, "setting": setting,
@@ -1596,6 +1629,9 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
         _write_yaml(directory, "bibles/project-look.yaml", {"project_look": artifact.get("project_look") or {}, "provenance": provenance})
         _write_yaml(directory, "bibles/characters.yaml", {"use_in_video_prompt": False, "characters": characters, "provenance": provenance})
         _write_yaml(directory, "scenes.yaml", {"scenes": scenes, "provenance": provenance})
+    elif capability == "staging":
+        import staging_step
+        staging_step.apply(project, task, artifact, directory, pipe)
     elif capability == "plan_shots":
         shots = _require(artifact.get("shots"), "shots")
         groups = _require(artifact.get("groups"), "groups")

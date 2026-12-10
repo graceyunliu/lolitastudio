@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""AGE-445 (Dec 10): the staging step. One scene per call, a "must" sent back with only the failing lines and repaired,
+advice never blocking, Grace's approval scene by scene, an older project left alone. Seats are faked; nothing is called.
+
+    python3 tests/test_staging_step.py            (from the pipeline folder)
+"""
+import copy
+import os
+import sys
+import tempfile
+from unittest.mock import patch
+
+import yaml
+
+BIN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bin")
+sys.path.insert(0, BIN)
+
+import capability_runner as runner  # noqa: E402
+import capability_tasks as tasks  # noqa: E402
+import room  # noqa: E402
+import staging_step as SG  # noqa: E402
+
+FAILS = []
+
+
+def check(name, got, want):
+    if got != want:
+        FAILS.append(f"{name}: got {got!r}, want {want!r}")
+
+
+def write(path, value):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(value) if isinstance(value, str) else yaml.safe_dump(value, fh, allow_unicode=True, sort_keys=False)
+
+
+GOOD = {
+    "cast": ["luozhen", "yangye", "cat"],
+    "marks": {"wall": [3.2, 1.0], "door": [0.5, 4.0], "table": [5.0, -2.0], "inner_door": [6.0, 3.0]},
+    "line": ["door", "wall"],
+    "cameras": {
+        "e_a": {"at": [4.5, -1.5], "facing": 120, "lens": 35, "height": 1.5, "kind": "master"},
+        "e_b": {"at": [3.4, 0.4], "facing": 115, "lens": 85, "height": 1.5, "kind": "over_shoulder", "subject": "yangye", "pair": "e_c"},
+        "e_c": {"at": [0.9, 3.4], "facing": -60, "lens": 85, "height": 1.5, "kind": "over_shoulder", "subject": "luozhen", "pair": "e_b"},
+    },
+    "staging": {"places": {"luozhen": {"at": "wall", "facing": "yangye"}, "yangye": {"at": "door", "facing": "luozhen"},
+                           "cat": {"at": "door", "facing": "table"}},
+                "bystanders": ["cat"], "pattern": "I", "owner": "luozhen", "exchanges": []},
+}
+NO_BYSTANDER = copy.deepcopy(GOOD)
+NO_BYSTANDER["staging"]["bystanders"] = []                      # three people, pattern I: a "must"
+NO_MASTER = copy.deepcopy(GOOD)
+NO_MASTER["cameras"]["e_a"]["kind"] = "profile"                  # advice only (D6), never blocks
+
+SCENES = [{"id": "s1", "name": "Gallery", "floor_plan": {"rooms": [{"id": "hall", "name": "hall"}]}},
+          {"id": "s2", "name": "Apartment", "floor_plan": {"rooms": [{"id": "flat", "name": "flat"}]}},
+          {"id": "s3", "name": "Roof", "floor_plan": {"rooms": [{"id": "roof", "name": "roof"}]}}]
+
+
+def project(root, shots=False):
+    write(os.path.join(root, "project.yaml"), {"project": {"title": "Fixture", "aspect_ratio": "16:9", "modules": ["dialogue"], "setting": "modern"}})
+    write(os.path.join(root, "scenes.yaml"), {"scenes": copy.deepcopy(SCENES)})
+    write(os.path.join(root, "source", "script-spec.yaml"), {"beats": [{"id": "B06", "location": "Gallery"}, {"id": "B08", "location": "Apartment"}]})
+    write(os.path.join(root, "structure", "story.md"), "story")
+    write(os.path.join(root, "source", "source-brief.md"), "brief")
+    write(os.path.join(root, "bibles", "characters.yaml"), {"characters": {"luozhen": {}, "yangye": {}, "cat": {}}})
+    write(os.path.join(root, "bibles", "project-look.yaml"), {"project_look": {}})
+    if shots:
+        write(os.path.join(root, "shots.yaml"), {"shots": [{"id": "S01"}]})
+        write(os.path.join(root, "groups.yaml"), {"groups": [{"id": "G1"}]})
+
+
+def run_task(root, drafts, fixes):
+    calls = []
+
+    def fake(seat, kind, prompt, sysfile, cwd, holder=None, room=None, turn=None, response_schema=None, effort=None):
+        calls.append({"seat": seat["id"], "turn": str(turn), "prompt": prompt, "schema": response_schema, "effort": effort})
+        sid = next(x["id"] for x in SCENES if f"Its id is {x['id']}." in prompt or f"scene {x['id']} (repair" in prompt)
+        if "(repair round" in prompt:
+            return {"status": "ok", "artifact": copy.deepcopy(fixes[sid].pop(0)), "meta": {}}
+        return {"status": "ok", "artifact": copy.deepcopy(drafts[sid]), "meta": {}}
+
+    with patch.object(room, "call_seat", side_effect=fake), patch.object(tasks, "execution_receipt"):
+        task = runner.run_preproduction(root, "staging")
+    return task, calls
+
+
+def main():
+    check("the step sits between the bibles and the shot plan", list(runner.PREPRODUCTION)[2:5], ["build_bibles", "staging", "plan_shots"])
+    check("its seat", runner.PREPRODUCTION["staging"]["seat"], "staging_director")
+    root = tempfile.mkdtemp(prefix="studio-staging-")
+    project(root)
+
+    state = runner.preproduction_state(root)
+    check("a project with bibles and no plan is waiting for staging", state["next"] if state["stages"][2]["done"] else None, "staging")
+
+    # s1 clean; s2 has a must (three people, pattern I, no bystanders) that one repair fixes; s3 is advice only
+    task, calls = run_task(root, {"s1": GOOD, "s2": NO_BYSTANDER, "s3": NO_MASTER}, {"s2": [GOOD]})
+    check("staged for Grace", task["status"], "needs_approval")
+    drafts = [c for c in calls if "(repair round" not in c["prompt"]]
+    fixes = [c for c in calls if "(repair round" in c["prompt"]]
+    check("one scene per call", [c["turn"].rsplit("-", 2)[-2:] for c in drafts], [["1", "draft"], ["2", "draft"], ["3", "draft"]])
+    check("every call is the Staging director", {c["seat"] for c in calls}, {"staging_director"})
+    check("a draft reopens its sources", all("Reopen every source" in c["prompt"] for c in drafts), True)
+    check("the pack is the card, staging.md and, for dialogue, dialogue-scenes.md", sorted(
+        os.path.basename(r["path"]) for r in tasks.load_task(root, task["id"])["knowledge_pack"]["sources"] if "/kb/" in "/" + r["path"] or "cards/" in r["path"]),
+        ["dialogue-scenes.md", "staging.md", "staging_director.md"])
+    check("only the scene that failed went back", len(fixes), 1)
+    check("with only the failing line", ("exchanges" in fixes[0]["prompt"] or "bystander" in fixes[0]["prompt"]) and "Reopen" not in fixes[0]["prompt"], True)
+    check("at low effort", fixes[0]["effort"], "low")
+    sc = drafts[0]["schema"]["properties"]
+    check("cast ids are fixed choices", sc["cast"]["items"]["enum"], ["luozhen", "yangye", "cat"])
+    check("so are the kinds", sc["cameras"]["additionalProperties"]["properties"]["kind"]["enum"][:2], ["master", "two_shot"])
+    check("and the patterns", sc["staging"]["properties"]["pattern"]["enum"], ["I", "A", "L", "single", "none"])
+
+    art = yaml.safe_load(open(os.path.join(root, task["artifact_dir"], "artifact.yaml"), encoding="utf-8"))
+    by = {e["id"]: e for e in art["scenes"]}
+    check("nothing left open", (art.get("studio_check"), [e["left"] for e in art["scenes"]]), (None, [[], [], []]))
+    check("advice shows beside the sheet and does not block", (by["s3"]["advice"] != [], by["s3"]["status"]), (True, "staged"))
+    check("a plain-lines reading, no field names", any(l.startswith("luozhen") for l in by["s1"]["plain"]) and not any("staging" in l or "pattern:" in l for l in by["s1"]["plain"]), True)
+    check("a top-down map", by["s1"]["map"].startswith("<svg") and "e_a" not in by["s1"]["map"], True)
+    rows = open(os.path.join(root, task["artifact_dir"], "repair-rows.jsonl"), encoding="utf-8").read().splitlines()
+    check("every check is saved (three first drafts and one repair)", len(rows), 4)
+
+    # Grace asks for a change to one scene: only that scene is redone, with her words and the previous sheet
+    seen = []
+
+    def fake_change(seat, kind, prompt, sysfile, cwd, holder=None, room=None, turn=None, response_schema=None, effort=None):
+        seen.append(prompt)
+        return {"status": "ok", "artifact": copy.deepcopy(GOOD), "meta": {}}
+
+    SG.approve_scene(root, task["id"], "s1")
+    with patch.object(room, "call_seat", side_effect=fake_change), patch.object(tasks, "execution_receipt"):
+        new = SG.change_scene(root, task["id"], "s3", "put the master back in the room")
+    check("one call for one scene", len(seen), 1)
+    check("with her words and the previous sheet", "put the master back in the room" in seen[0] and "profile" in seen[0], True)
+    view = {e["id"]: e for e in SG.overlay(root, tasks.load_task(root, task["id"]), art_of(root, task))["scenes"]}
+    check("the changed scene is staged again, advice gone", (view["s3"]["status"], view["s3"]["advice"], view["s3"]["asked"]), ("staged", [], "put the master back in the room"))
+    check("other scenes keep their decisions", (view["s1"]["status"], view["s2"]["status"]), ("approved", "staged"))
+    try:
+        SG.change_scene(root, task["id"], "s3", "  ")
+        check("an empty change is refused", "no error", "an error")
+    except tasks.CapabilityTaskError:
+        pass
+
+    # Grace approves one scene at a time; nobody else can
+    try:
+        SG.approve_scene(root, task["id"], "s1", who="codex")
+        check("only Grace approves", "no error", "an error")
+    except tasks.CapabilityTaskError:
+        pass
+    check("the whole step cannot be approved yet", _refused(root, task["id"]), True)
+    for sid in ("s1", "s2", "s3"):
+        SG.approve_scene(root, task["id"], sid)
+    art = SG.overlay(root, tasks.load_task(root, task["id"]), yaml.safe_load(open(os.path.join(root, task["artifact_dir"], "artifact.yaml"), encoding="utf-8")))
+    check("who and when are recorded", [(e["approved_by"], bool(e["approved_at"])) for e in art["scenes"]], [("grace", True)] * 3)
+    runner.approve(root, task["id"])
+    doc = yaml.safe_load(open(os.path.join(root, "scenes.yaml"), encoding="utf-8"))
+    row = {r["id"]: r for r in doc["scenes"]}
+    check("the sheets are written into scenes.yaml", [sorted(row[s]["staging"]) for s in ("s1", "s2")][0], ["bystanders", "exchanges", "owner", "pattern", "places"])
+    check("with the cat as a bystander", row["s2"]["staging"]["bystanders"], ["cat"])
+    check("and the cameras", sorted(row["s1"]["cameras"]), ["e_a", "e_b", "e_c"])
+    check("the floor plan is kept", row["s1"]["floor_plan"]["rooms"][0]["id"], "hall")
+    check("staging is done", SG.is_done(root), True)
+
+    # the hand-off: the shot plan chooses setups, never makes them
+    staged = SG.staged_scenes(root)
+    check("every staged scene is found", sorted(staged), ["s1", "s2", "s3"])
+    check("the choices are the sheet's camera names", SG.camera_choices(staged), ["e_a", "e_b", "e_c"])
+    note = SG.handoff_note(staged)
+    check("the plan prompt says choose, never invent", ("ONLY" in note and "never change a camera's lens" in note and "Do NOT return a blocking map" in note), True)
+    keep = runner._merge_blocking_maps(yaml.safe_load(open(os.path.join(root, "scenes.yaml"), encoding="utf-8")), [{"id": "s1", "cameras": {"zz": {"at": [0, 0]}}}])
+    check("a blocking map cannot redraw a staged scene", sorted(next(r for r in keep["scenes"] if r["id"] == "s1")["cameras"]), ["e_a", "e_b", "e_c"])
+    bad = {"shots": [{"id": "S01", "scene": "s1", "camera_setup": "e_z", "emotion": {"luozhen": "x"}, "blocking": {"luozhen": {"start": "wall"}}}], "groups": []}
+    check("a shot on a setup that is not on its sheet is a plan problem", any("e_z" in p and "not a setup of scene s1" in p for p in runner.plan_problems(root, bad)), True)
+    ok = {"shots": [{"id": "S01", "scene": "s1", "camera_setup": "e_a", "emotion": {"luozhen": "x"}, "blocking": {"luozhen": {"start": "wall"}}}], "groups": []}
+    check("a shot on one of its sheet's setups is not", any("not a setup of scene" in p for p in runner.plan_problems(root, ok)), False)
+
+    # a sheet that stays broken after two rounds is kept, shown, and cannot be approved
+    root2 = tempfile.mkdtemp(prefix="studio-staging2-")
+    project(root2)
+    task2, calls2 = run_task(root2, {"s1": NO_BYSTANDER, "s2": GOOD, "s3": GOOD}, {"s1": [NO_BYSTANDER, NO_BYSTANDER]})
+    check("two repair rounds at most", len([c for c in calls2 if "(repair round" in c["prompt"]]), 2)
+    art2 = yaml.safe_load(open(os.path.join(root2, task2["artifact_dir"], "artifact.yaml"), encoding="utf-8"))
+    check("what is left is shown, grouped by cause", [g["cause"] for g in art2["studio_check_groups"]], ["Pattern and exchanges"])
+    try:
+        SG.approve_scene(root2, task2["id"], "s1")
+        check("a sheet with a must cannot be approved", "no error", "an error")
+    except tasks.CapabilityTaskError:
+        pass
+
+    # an older project skips the step
+    root3 = tempfile.mkdtemp(prefix="studio-staging3-")
+    project(root3, shots=True)
+    check("an older project counts as staged", SG.is_done(root3), True)
+    st3 = runner.preproduction_state(root3)
+    check("and is not sent back to it", st3["next"] if st3["stages"][3]["done"] else "staging", None)
+
+    if FAILS:
+        print("\n".join("FAIL " + f for f in FAILS))
+        sys.exit(1)
+    print("staging step: all checks pass")
+
+
+def art_of(root, task):
+    return yaml.safe_load(open(os.path.join(root, task["artifact_dir"], "artifact.yaml"), encoding="utf-8"))
+
+
+def _refused(root, task_id):
+    try:
+        runner.approve(root, task_id)
+    except tasks.CapabilityTaskError:
+        return True
+    return False
+
+
+if __name__ == "__main__":
+    main()

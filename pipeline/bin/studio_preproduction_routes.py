@@ -5,7 +5,7 @@ import knowledge_health_service
 from studio_routes import post
 
 
-SETTING_STAGES = ("build_bibles", "plan_shots")
+SETTING_STAGES = ("build_bibles", "staging", "plan_shots")
 
 
 @post("/api/capability/run")
@@ -86,6 +86,39 @@ def apply_preproduction(context):
     except Exception:
         pass
     return 200, {"ok": True, "task": task_id, "msg": msg}
+
+
+@post("/api/staging/approve-scene")
+def approve_staging_scene(context):
+    """Grace approves one scene's staging sheet. Only she can; Studio records who and when."""
+    import staging_step
+    body = context["body"]
+    if not body.get("task") or not body.get("scene"):
+        return 400, {"ok": False, "msg": "Choose a scene to approve."}
+    try:
+        entry = staging_step.approve_scene(context["project"], body["task"], body["scene"], who="grace")
+    except capability_tasks.CapabilityTaskError as exc:
+        return 400, {"ok": False, "msg": str(exc)}
+    return 200, {"ok": True, "scene": entry["id"], "msg": "Scene approved."}
+
+
+@post("/api/staging/change-scene")
+def change_staging_scene(context):
+    """Grace's words for one scene: the Staging director redoes only that scene and it comes back here."""
+    import staging_step
+    body = context["body"]
+    words = " ".join(str(body.get("note") or "").split())
+    if not body.get("task") or not body.get("scene") or not words:
+        return 400, {"ok": False, "msg": "Write what to change in this scene."}
+    task_id, scene = body["task"], body["scene"]
+    def work():
+        try:
+            staging_step.change_scene(context["project"], task_id, scene, words)
+        except capability_tasks.CapabilityTaskError as exc:
+            return False, str(exc)
+        return True, "Scene redone."
+    queued = context["enqueue"]("project", "staging: change one scene", work)
+    return 200, {"ok": True, "task": queued["id"], "msg": "The Staging director is redoing this scene. Reopen the review in a minute."}
 
 
 @post("/api/capability/revise")

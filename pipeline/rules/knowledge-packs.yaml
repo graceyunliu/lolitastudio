@@ -46,6 +46,15 @@ packs:
         files: [kb/guzhuang/formulas.md, kb/guzhuang/architecture.md, kb/guzhuang/eras.md, kb/guzhuang/vocab.md]   # AGE-415
     project_inputs: [project.yaml, source/, structure/]
 
+  staging:
+    required:
+      - pipeline/team/cards/staging_director.md
+      - kb/craft/staging.md
+    conditional:
+      dialogue:
+        - kb/craft/dialogue-scenes.md
+    project_inputs: [project.yaml, source/, structure/, bibles/, scenes.yaml]
+
   shot_planning:
     required:
       - pipeline/team/cards/production_designer.md
