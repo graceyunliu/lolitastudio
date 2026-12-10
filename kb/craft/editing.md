@@ -39,7 +39,7 @@ Last line of the plan: `Approved by Grace: <date>` (or `not yet`).
 The edit's other job is to hide what generation got wrong inside a scene, so the viewer never notices it. (A cut between two different scenes is meant to be seen; that is not a flaw.) Before choosing style moves, the Editor runs a repair pass:
 
 1. **Find.** Look at every join between two shots of the same scene at frame level (a few frames before and after the cut), and at the end of every long clip, where drift collects. `tools/analyze.py` points at dead stretches and sudden jumps; the eye finds drift, identity changes and geometry changes. The flaw list is in `techniques.yaml` (`flaws`): drift, background drift, join mismatch, hidden jump, scene geometry, identity change, contact break, physics oddity, dead stretch, story gap.
-2. **Trim first.** Drop the frames where the flaw shows, even if the shot gets short (`trim_to_clean`).
+2. **Trim first.** Drop the frames where the flaw shows, even if the shot gets short (`trim_to_clean`). If a clip comes back too fast, trim it in the edit; don't slow it afterwards. For calm scenes, asking for slow, deliberate motion can help.
 3. **Then hide.** Crop it out of frame, cut on the action, cover it with an occlusion, a whip, a flash or a light wipe, or freeze before it breaks (`python3 pipeline/tools/techniques.py repair <flaw>` lists the moves).
 4. **Then bridge.** A cutaway from the same place, or a match cut, when the two sides of a join won't meet.
 5. **Say what can't be fixed.** A story gap or a flaw that fills the shot goes back to production as a regeneration, with the shot and the flaw named; the edit does not paper over it with effects.

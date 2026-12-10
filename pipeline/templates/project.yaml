@@ -12,6 +12,8 @@ project:
   budget_cap_usd: __BUDGET__
   style: null                    # a folder in kb/craft/styles/, e.g. stylized-cinematic-mythic-realism
   universe: null                 # shared world across projects, e.g. shanhaijing (九尾狐, 九万字)
+  new_universe: false
+  reference_route: chatgpt
   video_model: __VIDEO_MODEL__   # every shot's video model unless a shot sets model (with model_by); from rules/models.yaml current_video at creation
   still_model: __STILL_MODEL__   # stills via API (rules/models.yaml images): openai_flare is written at creation only when OPENAI_API_KEY is in .env
   media_root: __MEDIA__          # where stills, clips and renders live (absolute or relative to this file)

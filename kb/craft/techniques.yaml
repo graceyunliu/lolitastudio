@@ -1547,8 +1547,8 @@ style_leans:
 
 # Generation flaws the edit repairs (from rules/lessons.yaml and the checks in production). Repair order: trim first, then hide, then bridge.
 flaws:
-  drift: "a person, costume or prop slowly changes or moves off its mark inside a clip (L022, L026)"
-  background_drift: "background people or objects rearrange, duplicate or vanish (L022)"
+  drift: "a person, costume or prop slowly changes or moves off its mark inside a clip (L026)"
+  background_drift: "background people or objects rearrange, duplicate or vanish"
   join_mismatch: "the end of one clip and the start of the next don't line up: position, size, light or pose jumps (L062, L063, L065)"
   hidden_jump: "the model cut or jumped inside one clip (L046)"
   scene_geometry: "the same place looks different from one shot to the next (cliff shape, tree, room layout)"

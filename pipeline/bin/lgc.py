@@ -1394,7 +1394,29 @@ def next_steps(p, shots, takes, edit=None, limit=4, verdicts=None):
     return lines
 
 
+def shot_people_motion(shot):
+    """Classify change of blocking marks. Missing blocking leaves the motion unknown."""
+    blocking = shot.get("blocking")
+    if not isinstance(blocking, dict) or not blocking:
+        return None
+    emotion = shot.get("emotion")
+    complete = not isinstance(emotion, dict) or emotion.keys() <= blocking.keys()
+    for marks in blocking.values():
+        if not isinstance(marks, dict):
+            complete = False
+            continue
+        start = marks.get("start", marks.get("at"))
+        end = marks.get("end", start)
+        if not start or not end:
+            complete = False
+        elif start != end:
+            return "moving"
+    return "held" if complete else None
+
+
 def active_lessons(p, shots, phase):
+    from geography import MOVES
+
     path = os.path.join(ROOT, "rules", "lessons.yaml")
     L = (yload(path) or {}).get("lessons", [])
     pr = p.get("project", {})
@@ -1408,6 +1430,7 @@ def active_lessons(p, shots, phase):
     }
     project_model, _ = resolve_model(p, {})
     live = [s for s in shots if s.get("status") not in ("cut", "keeper")]
+    scoped_shot_keys = ("has_people", "has_end_frame", "camera_motion", "people_motion")
     out = []
     for l in L:
         t = l.get("trigger", {})
@@ -1420,7 +1443,8 @@ def active_lessons(p, shots, phase):
             if not project_model.startswith(str(t["video_model"])):
                 continue
             qualifiers.append("video_model")
-        if (qualifiers or "has_people" in t) and "phase" in t and t["phase"] != phase:
+        scoped_shots = any(key in t for key in scoped_shot_keys)
+        if (qualifiers or scoped_shots) and "phase" in t and t["phase"] != phase:
             continue
 
         hit = list(qualifiers)
@@ -1445,9 +1469,16 @@ def active_lessons(p, shots, phase):
         if "has_people" in t:
             sh = [s for s in sh if bool(any(isinstance(s.get(key), dict) and s[key]
                                           for key in ("blocking", "emotion"))) == t["has_people"]]
-            if not sh:
-                continue
-        if any(k in t for k in ("tier", "risk_tag", "field_empty", "model", "has_people")) and sh:
+        if "has_end_frame" in t:
+            sh = [s for s in sh if end_needed(s) == t["has_end_frame"]]
+        if "camera_motion" in t:
+            moves = {"static": ("static",), "moving": tuple(move for move in MOVES if move != "static")}
+            sh = [s for s in sh if s.get("camera_move") in moves.get(t["camera_motion"], ())]
+        if "people_motion" in t:
+            sh = [s for s in sh if shot_people_motion(s) == t["people_motion"]]
+        if scoped_shots and not sh:
+            continue
+        if sh and (scoped_shots or any(k in t for k in ("tier", "risk_tag", "field_empty", "model"))):
             hit.append("shots " + ",".join(s["id"] for s in sh[:8]) + ("…" if len(sh) > 8 else ""))
         if hit:
             out.append((l, hit))

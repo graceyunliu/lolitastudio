@@ -1432,8 +1432,8 @@ Order: trim first, then hide, then bridge.
 
 | Flaw | What it looks like | Repair moves |
 |---|---|---|
-| drift | a person, costume or prop slowly changes or moves off its mark inside a clip (L022, L026) | 时间凝滞镜 Impact freeze, 变速 Speed ramp, 跳剪 Jump cut, 剪掉问题段 Trim to the clean part |
-| background_drift | background people or objects rearrange, duplicate or vanish (L022) | 推轨急镜 Crash push, 剪掉问题段 Trim to the clean part, 裁切重构图 Reframe (crop in) |
+| drift | a person, costume or prop slowly changes or moves off its mark inside a clip (L026) | 时间凝滞镜 Impact freeze, 变速 Speed ramp, 跳剪 Jump cut, 剪掉问题段 Trim to the clean part |
+| background_drift | background people or objects rearrange, duplicate or vanish | 推轨急镜 Crash push, 剪掉问题段 Trim to the clean part, 裁切重构图 Reframe (crop in) |
 | join_mismatch | the end of one clip and the start of the next don't line up: position, size, light or pose jumps (L062, L063, L065) | 甩镜 Whip, 记忆闪回镜 Memory dissolve, 闪白 White flash, 遮挡无缝转场 Occlusion transition, 匹配剪辑转场 Match cut, 光效擦除转场 Light wipe, 动作剪辑 Cut on action (match on action), 插入镜头 Cutaway (insert), 形变叠化 Shape dissolve (beat-locked), 漏光转场 Light leak dissolve, 水墨晕染转场 Ink bleed, 黑场 Dip to black, 风痕擦除 Wind wipe, 柔边擦除 Soft wipe, 模糊叠化 Blur dissolve, 黑场眨眼 Black blink |
 | hidden_jump | the model cut or jumped inside one clip (L046) | 遮挡无缝转场 Occlusion transition, 动作剪辑 Cut on action (match on action), 插入镜头 Cutaway (insert), 黑场眨眼 Black blink |
 | scene_geometry | the same place looks different from one shot to the next (cliff shape, tree, room layout) | 甩镜 Whip, 闪白 White flash, 遮挡无缝转场 Occlusion transition, 插入镜头 Cutaway (insert), 形变叠化 Shape dissolve (beat-locked), 水墨晕染转场 Ink bleed, 柔边擦除 Soft wipe |

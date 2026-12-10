@@ -1,8 +1,9 @@
 # Lessons that turn into checks. `lgc.py status` shows a lesson only when its trigger matches
 # the project or a shot, so nothing applies that doesn't need to.
 # Project qualifiers: aspect, video_model (effective project default, by prefix), still_model,
-# reference_route, new_universe, in_universe. Set project.reference_route and project.new_universe explicitly.
-# Shot filters: tier, risk_tag, field_empty, model (one prefix or a list), has_people.
+# reference_route, new_universe, in_universe. New projects supply these facts during creation.
+# Shot filters: tier, risk_tag, field_empty, model (one prefix or a list), has_people, has_end_frame,
+# camera_motion (static or moving), people_motion (held or moving, from blocking marks).
 # Other triggers: format, module, phase, always (requires a lesson-level reason).
 # evidence: none (never tested) | once (one project or shot) | repeated (2+ times) | standing (Grace's own rule) | kb (craft reference, not tested here). checked = last review date. note = open conflict or caveat.
 # source: the production it came from. confirmed: false = inferred by Claude, Grace to confirm.
@@ -15,15 +16,6 @@ lessons:
     confirmed: false
     evidence: once
     checked: 2026-11-14
-  - id: L002
-    rule: Ask the video model for slow, deliberate motion and a 5 s take; trim in the edit instead of slowing a fast clip.
-    why: 虞兮叹 clip 02 came back 1 s long and was slowed 2x then 4x; 07 needed frame interpolation.
-    trigger: {tier: C}
-    source: yuxitan
-    confirmed: false
-    evidence: once
-    checked: 2026-11-14
-    note: "fight shots: L071 wins (normal speed, slow motion and ramps in the edit); 长风谣 S09 prompt v2 asked for slow motion and was rewritten (Nov 30)"
   - id: L003
     rule: If the camera moves the wrong way, test the clip reversed before paying for a new take.
     why: 虞兮叹's aerial pullback was reversed into a forward reveal and kept.
@@ -65,9 +57,9 @@ lessons:
     evidence: repeated
     checked: 2026-11-14
   - id: L008
-    rule: Moving shots need both a start frame and an end frame.
+    rule: Use an end frame only on a short shot that must land on an exact picture.
     why: 魏娆的一天 continuity.
-    trigger: {tier: C, field_empty: end_frame}
+    trigger: {has_end_frame: true}
     source: weirao
     confirmed: true
     evidence: repeated
@@ -162,15 +154,6 @@ lessons:
     confirmed: true
     evidence: standing
     checked: 2026-11-14
-  - id: L022
-    rule: In motion prompts name the one person who moves and say everyone else stays on their mark. After generation run `lgc.py joins` and compare each cut before editing.
-    why: Video models drift and rearrange background characters.
-    trigger: {tier: C}
-    source: grace
-    confirmed: false
-    evidence: none
-    checked: 2026-11-14
-    note: 'conflicts with L032 ("everyone stays on their mark" vs "never say hold position"). Pick one wording'
   - id: L023
     rule: Vertical 9:16 frames are narrow. Two people more than ~2 m apart need 24mm or wider, or the camera far back, or separate singles.
     why: Blocking demo - a 35mm two-shot from 7 m put both fighters out of frame.
@@ -199,7 +182,7 @@ lessons:
   - id: L026
     rule: Photoreal prompts invite naturalistic motion - characters start walking or shifting even when told to stay still. For held poses use a stylized look or state the hold very explicitly, and keep the end frame identical in pose.
     why: In the A test, Wan made 女魃 walk although the prompt said she stays still.
-    trigger: {tier: C}
+    trigger: {people_motion: held}
     source: jiuwanzi
     confirmed: true
     evidence: once

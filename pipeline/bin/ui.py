@@ -1002,6 +1002,7 @@ def new_project(b):
     except ValueError:
         return {"ok": False, "msg": "Length and budget must be numbers"}
     aspect = b.get("aspect") or "9:16"
+    uni = (b.get("universe") or "").strip()
     with LOCK:
         idea_id = b.get("idea_id")
         ideas = load_ideas() if idea_id else []
@@ -1023,6 +1024,14 @@ def new_project(b):
         test = dict(test) if test and not b.get("start_without_test") else None
         if b.get("audience_test_id") and b["audience_test_id"] != (test or {}).get("id"):
             return {"ok": False, "msg": "The approved audience test changed. Open the idea again before starting."}
+        new_universe = bool(uni)
+        if uni:
+            for project_file in Path(lgc.PROJ).glob("*/project.yaml"):
+                with contextlib.suppress(OSError, yaml.YAMLError):
+                    existing = (lgc.yload(project_file) or {}).get("project") or {}
+                    if str(existing.get("universe") or "").strip().casefold() == uni.casefold():
+                        new_universe = False
+                        break
         lgc.cmd_init(argparse.Namespace(id=pid, title=title, target=target, budget=budget, media=None, format=fmt))
         d = os.path.join(lgc.PROJ, pid)
         f = os.path.join(d, "project.yaml")
@@ -1038,9 +1047,10 @@ def new_project(b):
         style = b.get("style") or None
         if style:
             t = re.sub(r"(\n  style:)[^\n]*", lambda m: m.group(1) + f" {style}", t, count=1)
-        uni = (b.get("universe") or "").strip()
         if uni:
-            t = re.sub(r"(\n  universe:)[^\n]*", lambda m: m.group(1) + f" {uni}", t, count=1)
+            t = re.sub(r"(\n  universe:)[^\n]*", lambda m: m.group(1) + " " + json.dumps(uni, ensure_ascii=False), t, count=1)
+        if new_universe:
+            t = t.replace("\n  new_universe: false", "\n  new_universe: true", 1)
         if b.get("seed"):
             t = t.replace("\n  created:", f"\n  seed: {json.dumps(b['seed'], ensure_ascii=False)}   # where the idea came from\n  created:", 1)
         if b.get("notes"):

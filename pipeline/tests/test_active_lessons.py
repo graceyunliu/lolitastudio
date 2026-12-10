@@ -69,6 +69,35 @@ class LessonTriggers(unittest.TestCase):
         self.assertIn("L024", ids(new, phase="continuity"))
         self.assertNotIn("L024", ids(new))
 
+    def test_end_frame_advice_only_when_an_end_is_planned(self):
+        shot = {"id": "S01", "tier": "C", "camera_move": "push_in"}
+        self.assertNotIn("L008", ids(shots=[shot]))
+        self.assertNotIn("L008", ids(shots=[dict(shot, end_frame="none: CUT")]))
+        self.assertIn("L008", ids(shots=[dict(shot, end_frame="A hand on the door")]))
+
+    def test_held_people_trigger_uses_blocking_independently_of_camera(self):
+        shot = {"id": "S01", "camera_move": "push_in"}
+        self.assertNotIn("L026", ids(shots=[shot]))
+        self.assertNotIn("L026", ids(shots=[dict(shot, emotion={"Grace": "quiet"})]))
+        self.assertNotIn("L026", ids(shots=[dict(shot, blocking={"Grace": {}})]))
+        self.assertIn("L026", ids(shots=[dict(shot, blocking={"Grace": {"at": "a"}})]))
+        held = {"Grace": {"start": "a", "end": "a"}}
+        self.assertIn("L026", ids(shots=[dict(shot, blocking=held)]))
+        self.assertNotIn("L026", ids(shots=[dict(shot, blocking=held, emotion={"Other": "quiet"})]))
+        moving = dict(held, Other={"start": "b", "end": "c"})
+        self.assertNotIn("L026", ids(shots=[dict(shot, blocking=moving, camera_move="static")]))
+        self.assertEqual(lgc.shot_people_motion(dict(shot, blocking=moving)), "moving")
+
+    def test_camera_motion_uses_known_declared_moves(self):
+        lessons = [{"id": kind, "trigger": {"phase": "plan", "camera_motion": kind}}
+                   for kind in ("static", "moving")]
+        with patch.object(lgc, "yload", return_value={"lessons": lessons}):
+            for camera, expected in (("static", {"static"}), ("push_in", {"moving"}),
+                                     ("whip_pan", {"moving"}), (None, set()), ("typo", set())):
+                shot = {"id": "S01", "camera_move": camera}
+                self.assertEqual(ids(shots=[shot]), expected)
+                self.assertEqual(ids(shots=[shot], phase="produce"), set())
+
     def test_always_requires_a_nonblank_reason(self):
         lesson = {"id": "TEST", "trigger": {"always": True}, "why": "Existing evidence."}
         with patch.object(lgc, "yload", return_value={"lessons": [lesson]}):

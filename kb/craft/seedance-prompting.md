@@ -1,6 +1,6 @@
 # Seedance prompting (Dreamina and Atlas)
 
-How Seedance wants to be prompted, from what has worked and failed in Studio. Sources: fight prompt test 1 (Nov 30, 2026), the AIGC 作业本 prompts in `fight-prompts.md`, 长风谣's S04 takes (Nov 28), `rules/models.yaml`, lessons L022, L026, L032, L062 to L066, L073. The camera words themselves are cards in `techniques.yaml`; this file is about how a prompt is put together and sent.
+How Seedance wants to be prompted, from what has worked and failed in Studio. Sources: fight prompt test 1 (Nov 30, 2026), the AIGC 作业本 prompts in `fight-prompts.md`, 长风谣's S04 takes (Nov 28), `rules/models.yaml`, lessons L026, L032, L062 to L066, L073. The camera words themselves are cards in `techniques.yaml`; this file is about how a prompt is put together and sent.
 
 ## Where it runs
 
