@@ -3892,6 +3892,11 @@ def autofix_continue(pid, body):
     if not A.paused_info(d):
         return {"ok": False, "msg": "There is no paused auto-fix to carry on."}
     c = A.config(p)
+    info = A.paused_info(d)
+    if info.get("limit"):       # AGE-443: stopped by the Claude limit, not by the spend cap: check the waiting stills, spend only what is left
+        left = max(float(info.get("max") or c["max_usd"]) - float(info.get("spent") or 0), 0.0)
+        t = _stillscheck_task(pid, f"Check the new stills, then auto-fix (up to ${left:.2f} left of this run)", {"cont": True, "allowance": left})
+        return {"ok": True, "task": t["id"], "msg": f"Claude checks the new stills now. Auto-fix then carries on with the ${left:.2f} left of this run. It shows in the Jobs tab."}
     t = _stillscheck_task(pid, f"Auto-fix, carried on (up to ${c['max_usd']:.2f} more via Atlas)", {"cont": True})
     return {"ok": True, "task": t["id"], "msg": f"Auto-fix carries on, up to ${c['max_usd']:.2f} more. It shows in the Jobs tab."}
 

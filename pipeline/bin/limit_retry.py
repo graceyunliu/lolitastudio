@@ -54,6 +54,20 @@ def reset_at(detail, failed_at: dt.datetime):
     return when
 
 
+def reset_phrase(detail, now: dt.datetime | None = None) -> str:
+    """The reset in plain words for a limit message: "it resets about 6:20 pm", "it resets about 1:00 am tomorrow", or, when
+    the message names no readable time, "the reset time was not stated; try again in about 20 minutes". "" if it is not a
+    limit message. (AGE-443: the stills check used to stop with no time at all.)"""
+    now = now or dt.datetime.now().astimezone()
+    when = reset_at(detail, now)
+    if when is None:
+        return ""
+    if not re.search(r"resets?\s+(?:at\s+)?\d{1,2}", str(detail), re.I):
+        return f"the reset time was not stated; try again in about {int(UNKNOWN_WAIT.total_seconds() // 60)} minutes"
+    clock = when.strftime("%I:%M %p").lstrip("0").lower()    # as the message states it (its own time zone)
+    return f"it resets about {clock}" + (" tomorrow" if when.date() > now.astimezone(when.tzinfo).date() else "")
+
+
 def retry_due(detail, failed_at: dt.datetime, now: dt.datetime) -> bool:
     """True once the limit that stopped a task has lifted (and a little more), so trying again can work."""
     when = reset_at(detail, failed_at)

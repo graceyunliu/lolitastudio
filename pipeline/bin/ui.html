@@ -938,6 +938,7 @@ function drawerStep(s,S,inBeat){
     if(af.state==="running") return {key:"autofix",text:`Auto-fixing (round ${af.round||1} of ${af.rounds||2}): Studio sends the stills check's fix to the still model that made it, then Claude checks the new still.`,gpt:"",clip:""};
     if(af.state==="stuck") return {key:"stuck",text:`Stuck after ${af.rounds||2} tries: ${af.reason||"the stills check still says FIX"}`,gpt:"main",clip:""};
     if(af.state==="grace") return {key:"grace",text:`Needs you: ${af.reason||"a design choice the stills check cannot make"}`,gpt:"main",clip:""};
+    if(af.state==="paused"&&af.limit) return {key:"paused",text:`Waiting for your Claude limit to reset. The new still is made but not checked yet: ${af.reason||"run the stills check after the reset"}`,gpt:"quiet",clip:""};
     if(af.state==="paused") return {key:"paused",text:`Auto-fix paused at $${(+(af.spent||0)).toFixed(2)}: approve more? (Run stills check)`,gpt:"quiet",clip:""};
   }
   const ch=chainOf(s,S);
@@ -1950,7 +1951,7 @@ async function checkDialog(after){closePop();const box=$("#mbox");box.classList.
       ${r.running?`<p class="cnote">A stills check is already running. It shows in the Jobs tab.</p>`:""}`
       :`<p>Nothing to check: every still is covered by a current stills check.</p>`}
     ${afHtml}
-    <div class="acts"><button class="btn" id="ckx">${n||(af&&af.paused)?"Cancel":"Close"}</button>${af&&af.paused?`<button class="btn" id="ckmore" ${r.running?"disabled":""}>Approve up to $${(+af.max_usd).toFixed(2)} more</button>`:""}${n?`<button class="btn primary" id="ckgo" ${r.claude&&!r.running?"":"disabled"}>Run</button>`:""}</div>`;
+    <div class="acts"><button class="btn" id="ckx">${n||(af&&af.paused)?"Cancel":"Close"}</button>${af&&af.paused?`<button class="btn" id="ckmore" ${r.running?"disabled":""}>${af.paused.limit?"Check the new stills":`Approve up to $${(+af.max_usd).toFixed(2)} more`}</button>`:""}${n?`<button class="btn primary" id="ckgo" ${r.claude&&!r.running?"":"disabled"}>Run</button>`:""}</div>`;
   $("#ckx").onclick=closeModal;
   const mo=$("#ckmore"); if(mo) mo.onclick=async()=>{mo.disabled=true;mo.textContent="Starting…";
     let x;try{x=await api("/api/autofix_continue",{})}catch(e){x={ok:false,msg:"Studio didn't answer. Is it still running?"}}

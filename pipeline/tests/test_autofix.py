@@ -26,6 +26,14 @@ FAKE = r'''#!/usr/bin/env python3
 a still Studio made (_fix or _c<n> in its name) is KEEP unless "!"."""
 import json, os, re, sys
 brief = sys.stdin.read()
+cnt, lim = os.environ.get("FAKE_CALL_COUNT"), os.environ.get("FAKE_LIMIT_CALL")
+if cnt and lim:      # AGE-443: the Nth call of the test hits the Claude plan limit
+    n = (int(open(cnt).read() or 0) if os.path.exists(cnt) else 0) + 1
+    open(cnt, "w").write(str(n))
+    if n == int(lim):
+        print(json.dumps({"type": "result", "subtype": "error", "is_error": True,
+                          "result": "You've hit your usage limit \u00b7 resets 6:20pm (America/New_York)"}))
+        sys.exit(0)
 log = os.environ.get("FAKE_SC_LOG")
 if log:
     with open(log, "a", encoding="utf-8") as fh:
@@ -368,6 +376,74 @@ console.log(JSON.stringify(o));"""
     check("approve more: S06 still stuck after 2 tries, S11 still for Grace", A.load_state(d)["shots"].get("S06", {}).get("state") == "stuck"
           and A.load_state(d)["shots"].get("S11", {}).get("state") == "grace", A.load_state(d)["shots"])
 
+    # ---- AGE-443: the Claude plan limit hits while the new stills are checked again
+    copy_project(PID)
+    Atlas.calls.clear()
+    set_settings(max_usd=1.0)
+    cnt = os.path.join(TMP, "limit-calls.txt")
+    open(cnt, "w").write("0")
+    os.environ["FAKE_CALL_COUNT"], os.environ["FAKE_LIMIT_CALL"] = cnt, "2"       # call 1 is the check, call 2 the re-check
+    ok, msg, spent = SC.run_autofix(PID, log=None)
+    run = A.load_state(d)["run"]
+    check("limit during the re-check: the run pauses, it does not fail, and the stills it made are kept",
+          ok and run["state"] == "paused" and run.get("limit") and len(gens()) == 4 and abs(spent - 4 * 0.044) < 1e-6, (ok, msg, run, len(gens())))
+    check("limit: the message says when it resets and that the new stills are not checked yet",
+          "it resets about 6:20 pm" in msg and "made but not checked yet" in msg, msg)
+    info = A.paused_info(d)
+    check("limit: paused_info marks it as a limit pause, with the run's cap and what it spent", info and info["limit"] and info["max"] == 1.0
+          and abs(info["spent"] - 4 * 0.044) < 1e-6, info)
+    held = {k: v for k, v in A.load_state(d)["shots"].items() if v.get("state") == "paused" and v.get("limit")}
+    check("limit: every shot whose new still waits is marked paused, with the limit as the reason", set(held) == {"S01", "S04", "S05", "S06"}
+          and all("usage limit" in v["reason"] for v in held.values()), held)
+    S = ui.state(PID)
+    by = {s["id"]: s for s in S["shots"]}
+    check("limit: the shot data tells the drawer it is a limit pause", (by["S01"]["autofix"] or {}).get("limit") is True
+          and (by["S01"]["autofix"] or {}).get("state") == "paused", by["S01"]["autofix"])
+    P = ui.stills_check_plan(PID)
+    check("limit: the window offers the paused run as a limit pause", P["autofix"]["paused"] and P["autofix"]["paused"]["limit"], P["autofix"])
+    ok2, msg2, spent2 = SC.run_autofix(PID, cont=True, allowance=1.0 - spent, log=None)
+    st2 = A.load_state(d)
+    check("limit, after the reset: the waiting stills are checked, then the run finishes", ok2 and st2["run"]["state"] == "done" and not st2["run"].get("limit"), (msg2, st2["run"]))
+    check("limit, after the reset: no fix is sent twice (6 stills in all, the same as a run with no limit)", len(gens()) == 6, len(gens()))
+    s2 = st2["shots"]
+    check("limit, after the reset: S01, S05 fixed; S06 stuck after 2 tries; S11 still for Grace",
+          s2.get("S01", {}).get("state") == "fixed" and s2.get("S05", {}).get("state") == "fixed" and s2.get("S06", {}).get("state") == "stuck"
+          and s2.get("S11", {}).get("state") == "grace", s2)
+    # a limit that has not lifted yet: the run stays paused, with the new stills still kept
+    copy_project(PID)
+    Atlas.calls.clear()
+    open(cnt, "w").write("0")
+    os.environ["FAKE_LIMIT_CALL"] = "2"
+    SC.run_autofix(PID, log=None)
+    open(cnt, "w").write("1")                                                      # the next call is the 2nd again: still limited
+    ok3, msg3, _ = SC.run_autofix(PID, cont=True, allowance=0.8, log=None)
+    check("limit still on at the second try: still paused, nothing re-sent", ok3 and A.load_state(d)["run"]["state"] == "paused"
+          and A.load_state(d)["run"].get("limit") and len(gens()) == 4, (msg3, len(gens())))
+    # the button: Studio's own "Check the new stills" route carries the run on with what is left of its cap
+    copy_project(PID)
+    Atlas.calls.clear()
+    open(cnt, "w").write("0")
+    os.environ["FAKE_LIMIT_CALL"] = "2"
+    SC.run_autofix(PID, log=None)
+    r = ui.autofix_continue(PID, {})
+    for _ in range(600):
+        if not any(t_.get("pid") == PID and t_.get("kind") == "stillscheck" and t_["state"] == "running" for t_ in ui.TASKS):
+            break
+        time.sleep(0.1)
+    check("limit: the window's button route checks the waiting stills and says what is left of the run's cap",
+          r.get("ok") and "left of this run" in r.get("msg", "") and "Claude checks the new stills" in r["msg"], r)
+    check("limit: after the button the run is done and nothing was re-sent", A.load_state(d)["run"]["state"] == "done" and len(gens()) == 6, (A.load_state(d)["run"], len(gens())))
+    # the first check hits the limit: a plain stop that says when, and the stills stay to check
+    copy_project(PID)
+    open(cnt, "w").write("0")
+    os.environ["FAKE_LIMIT_CALL"] = "1"
+    ok4, msg4, _ = SC.run_autofix(PID, log=None)
+    ctx4, items4 = SC.due(PID)
+    check("limit on the first check: stops, says when it resets, and the stills stay marked to check",
+          not ok4 and "it resets about 6:20 pm" in msg4 and "stay marked to check" in msg4 and items4, (msg4, len(items4 or [])))
+    os.environ.pop("FAKE_LIMIT_CALL", None)
+    os.environ.pop("FAKE_CALL_COUNT", None)
+
     # ---- a free project ($0 cap): no still goes out
     copy_project(PID)
     Atlas.calls.clear()
@@ -424,7 +500,7 @@ console.log(JSON.stringify(o));"""
 
     # ---- the page and the method
     check("page: the window shows the auto-fix line, the paused line and 'Approve up to $1.00 more'", "afHtml" in html and "/api/autofix_continue" in html
-          and "Approve up to $" in html)
+          and "Approve up to $" in html and "Check the new stills" in html and "Waiting for your Claude limit" in html)
     check("page: the Jobs tab shows the auto-fix spend", "auto-fix (Atlas)" in html)
     meth = open(os.path.join(PIPE, "team", "stills-check-method.md"), encoding="utf-8").read()
     check("method: the autofix block, needs Grace, end after start", "autofix" in meth and "needs Grace" in meth and "only after the start is fixed" in meth)

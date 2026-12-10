@@ -32,6 +32,7 @@ import datetime, json, os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lgc  # noqa: E402
+import limit_retry  # noqa: E402
 
 DEFAULTS = {"enabled": True, "max_usd": 1.00, "rounds": 2, "still_model": "atlas_flare"}
 BLOCK = re.compile(r"^[ \t]*(?:```|~~~)[ \t]*autofix[ \t]*\n(.*?)\n[ \t]*(?:```|~~~)[ \t]*$", re.S | re.M)
@@ -149,7 +150,7 @@ def shot_state(d, p, media, sid, st=None):
     t = float(e.get("t") or 0)
     if e.get("state") in ("stuck", "grace", "paused") and any(os.path.getmtime(f) > t + 1 for f in _stills(d, p, media, sid) if os.path.exists(f)):
         return None
-    return {k: e.get(k) for k in ("state", "round", "rounds", "reason", "spent")}
+    return {k: e.get(k) for k in ("state", "round", "rounds", "reason", "spent", "limit")}
 
 
 # ---------- spend ----------
@@ -218,6 +219,7 @@ def run(pid, check_path, recheck, log=None, allowance=None, cont=False):
     R, model, each = min(c["rounds"], 2), c["still_model"], c["each"]
     st = load_state(d)
     prev = st.get("shots") or {}
+    prev_run = dict(st.get("run") or {})
     prev_checks = [x for x in ((st.get("run") or {}).get("checks") or []) if os.path.exists(os.path.join(d, x))] if cont else []
     stopped = {sid: e for sid, e in prev.items()
                if e.get("state") == "stuck" and int(e.get("round") or 0) >= R and shot_state(d, p, media, sid, st)}
@@ -287,6 +289,16 @@ def run(pid, check_path, recheck, log=None, allowance=None, cont=False):
         st["shots"][sid] = e
         save_state(d, st)
 
+    def limit_pause(its, why):
+        """AGE-443: the Claude plan limit stopped the check of the new stills. The stills are made and paid for, so the run
+        pauses with them kept (not failed); the next run checks exactly these and carries on within what is left."""
+        for i in its:
+            mark(i["shot"], state="paused", reason=why, limit=True, round=used.get(i["shot"], 0), spent=spent)
+        st["run"].update(state="paused", limit=True, recheck_items=its, spent=spent, finished=now(), check=os.path.relpath(cur, d),
+                         msg="Auto-fix paused: " + why + " The new stills are made but not checked yet. Run the stills check to check them after the reset.")
+        save_state(d, st)
+        return True, st["run"]["msg"], spent
+
     shots_in = set()
     for rp in prev_checks:                  # a carried-on run reads every check of the paused run, oldest first
         if os.path.join(d, rp) != cur:
@@ -294,6 +306,24 @@ def run(pid, check_path, recheck, log=None, allowance=None, cont=False):
     si, t_check = take(cur)
     shots_in |= si
     active = sorted(s for s in shots_in if verdict_by.get(s) in ("FIX", "REDO") and (st["shots"].get(s) or {}).get("state") not in ("stuck", "grace"))
+    pending = [i for i in (prev_run.get("recheck_items") or []) if any(os.path.exists(f) for f in i.get("stills") or [])] \
+        if cont and prev_run.get("limit") else []
+    if pending:
+        say(f"Claude checks the new stills that waited for the limit: {', '.join(i['shot'] for i in pending)}")
+        ok, msg, path = recheck(pid, pending)
+        if not ok or not path:
+            if limit_retry.is_limit(msg):
+                return limit_pause(pending, msg)
+            st["run"].update(state="failed", msg="The check of the new stills did not finish: " + msg, finished=now(), spent=spent)
+            save_state(d, st)
+            return False, st["run"]["msg"], spent
+        cur = path
+        back, t_check = take(cur)
+        shots_in |= back
+        for sid in back:
+            if verdict_by.get(sid) == "KEEP":
+                mark(sid, state="fixed", round=used.get(sid, 0), reason="")
+        active = sorted({s_ for s_ in active if s_ not in back} | {s_ for s_ in back if verdict_by.get(s_) in ("FIX", "REDO")})
     paused = None
     for _ in range(R + 1):
         d, p, shots, edit, takes, media = lgc.load(pid)
@@ -390,6 +420,8 @@ def run(pid, check_path, recheck, log=None, allowance=None, cont=False):
         say(f"Claude checks the new stills again: {', '.join(i['shot'] for i in its)}")
         ok, msg, path = recheck(pid, its)
         if not ok or not path:
+            if limit_retry.is_limit(msg):
+                return limit_pause(its, msg)
             st["run"].update(state="failed", msg="The check of the new stills did not finish: " + msg, finished=now(), spent=spent)
             save_state(d, st)
             return False, st["run"]["msg"], spent
@@ -438,4 +470,5 @@ def paused_info(d):
     r = st.get("run") or {}
     if r.get("state") != "paused":
         return None
-    return {"spent": r.get("spent", 0.0), "msg": r.get("msg", ""), "check": r.get("check")}
+    return {"spent": r.get("spent", 0.0), "msg": r.get("msg", ""), "check": r.get("check"), "limit": bool(r.get("limit")),
+            "max": r.get("max")}

@@ -451,7 +451,10 @@ def run(pid, log=None, holder=None, items=None):
     if r.get("rc") != 0 or not obj or obj.get("is_error"):
         err = (res or r.get("err") or r.get("out") or f"exit {r.get('rc')}").strip()[-400:]
         if room.limit_hit(err):
-            return False, "Your Claude plan's usage limit was reached; no check file was written. Try again when it resets.", None
+            import limit_retry
+            when = limit_retry.reset_phrase(err)
+            return False, (f"Your Claude plan's usage limit was reached ({when}); " if when else "Your Claude plan's usage limit was reached; ") \
+                + "no check file was written, so these stills stay marked to check. Run the stills check again after the reset.", None
         return False, "Claude did not finish; no check file was written. " + err, None
     if masters or expected_props:
         prop_images = {name for name, _ in expected_props}

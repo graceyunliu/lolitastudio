@@ -2,6 +2,14 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 15:45: The Claude plan limit no longer ends the stills check and auto-fix with nothing kept (AGE-443)
+- bin/limit_retry.py: reset_phrase(detail) turns a limit message into plain words ("it resets about 6:20 pm", or "the reset time was not stated; try again in about 20 minutes").
+- bin/stillscheck.py: the limit stop now says when it resets and that the stills stay marked to check (no check file is written, so they still show as due).
+- bin/autofix.py: a limit hit while the new stills are being checked again pauses the run instead of failing it. The stills are already made and paid for; they are kept, marked paused with the limit as the reason, and listed in the run (recheck_items). The next run (cont) checks exactly those first, then carries on with the rounds it had left; nothing is sent twice. paused_info and shot_state now carry limit.
+- bin/ui.py autofix_continue: for a limit pause it checks the waiting stills and allows only what is left of the run's cap, not a fresh allowance.
+- bin/ui.html: the shot drawer says "Waiting for your Claude limit to reset..."; the stills check window's button reads "Check the new stills" for a limit pause.
+- tests/test_autofix.py: the stand-in claude can hit the limit on its Nth call; 13 new checks (pause not fail, stills kept, reset time in the message, after the reset no fix is sent twice, a limit that has not lifted keeps the run paused, the window button route, the first check stopping with the time).
+
 ## 2026-12-10 15:30: One-scene-per-call runner and a check across scene joins (AGE-445)
 - New bin/scene_runner.py: run_scenes(scene_ids, make, check, repair, progress, record, joins) makes one scene per call, checks it, and sends only the failing lines back for at most two repair rounds. A scene whose first draft fails does not stop the others. Every check is saved as a row (appender writes repair-rows.jsonl next to the task), so the first pass is no longer lost when the repair rounds finish. Built once for the staging step and the shot plan; neither is wired to it yet.
 - join_problems(scenes): costume (a changed look needs costume_change), recurring props (a scene starts in the state the last one ended), connection (scene.connection.how, one of six, checked when present, required only on request). A failing join gets one repair, labelled join; what is left is kept.
