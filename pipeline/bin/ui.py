@@ -46,6 +46,7 @@ import reference_study  # noqa: E402
 import story_review  # noqa: E402
 import studio_routes  # noqa: E402
 import studio_preproduction_routes  # noqa: F401,E402 (registers modular routes)
+import story_concept_routes  # noqa: F401,E402 (Stage E: story concept drafts Grace approves)
 from studio_files import append_jsonl, atomic_write, take_lock  # noqa: E402
 
 IMG = (".png", ".jpg", ".jpeg", ".webp")
@@ -4234,7 +4235,7 @@ WRITERS = {"motion": lambda pid, sid, text: set_motion_prompt(pid, sid, text),
 TT_SCOPES = "user.info.basic,video.upload"
 TT_PENDING = {}            # state -> code_verifier (one sign-in at a time)
 PORT = [8777]
-APPROVAL_ROUTES = ("/api/review", "/api/beat_review", "/api/lockcut", "/api/edit/approve", "/api/edit/note")   # record who approved (bin/approvals.py)
+APPROVAL_ROUTES = ("/api/review", "/api/beat_review", "/api/lockcut", "/api/edit/approve", "/api/edit/note", "/api/story-concepts/decide")   # record who approved (bin/approvals.py)
 
 
 def _tt_redirect():

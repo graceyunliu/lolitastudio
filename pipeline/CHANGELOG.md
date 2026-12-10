@@ -2,6 +2,13 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 03:07: Story concepts from Grace's modern references (Stage E)
+The story shelf had no modern concept (12 period, 1 any), so Suggest on a modern story had nothing to draw on; the Dec 6 to 8 reference notes had been distilled into craft rules only. Grace: the Showrunner drafts story concept cards from the modern references, first batch about ten, each approved by her before it joins kb/story/concepts.
+- New bin/story_concepts.py: the Showrunner reads the notes of every reference in kb/craft/sources/narrative-refs, lists the period ones it leaves out, and drafts at most ten concepts the shelf doesn't have (setting modern or any, citing references by name). Each reference is sent with its README line (what Grace liked). Studio drops any card with a bad id, a duplicate, no origin, an unknown reference or only period references, and says how many it dropped; earlier drafts, including the ones she left out, are shown to the Showrunner so they don't come back. Drafts wait in pipeline/reports/story-concept-drafts.json (read and written under a lock); one batch is drafted at a time, and a new one waits until she has decided on the last.
+- Only Grace adds a card (from Studio's page; agents and scripts are refused). An added card is written in the shelf's format with library_setting set, listed in the shelf README, and passes the repository policy. Leave out writes nothing.
+- Studio: Story tab, "Story concepts from your modern references", Open story concepts: the waiting cards with Add to the shelf / Leave out, the story shelf count, and Draft up to ten story concepts (bin/story_concept_routes.py).
+- Tests: test_story_concepts (fast), test_story_concepts_ui (browser, screenshots in docs/usability/story-concepts-2026-12-10/).
+
 ## 2026-12-10 03:06: Dialogue rules load at every dialogue step (AGE-410)
 - rules/knowledge-packs.yaml: `conditional: {dialogue: [kb/craft/dialogue-scenes.md]}` added to storyboard_planning, group_prompt, edit_planning and release (shot_planning had it; script_development requires it). Projects without the dialogue module still load nothing new.
 - Proved on luozhen-yangye-2 (dialogue) vs yuxitan: all five steps list the file for the first, none for the second. test_task_pack, test_knowledge_gate, test_knowledge_retrieval, test_history pass.
