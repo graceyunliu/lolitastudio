@@ -50,6 +50,37 @@ def duplicate_groups(root: Path, paths: list[str]) -> list[list[str]]:
     return sorted((sorted(group) for group in groups.values() if len(group) > 1), key=lambda row: row[0])
 
 
+EVIDENCE_PARTS = {"sources", "cards", "accounts", "prompts", "_to_delete"}   # kept as evidence on purpose, never loaded
+GENERATED = {"kb/craft/techniques.md"}                                       # written from techniques.yaml, which a pack loads
+
+
+def pack_paths(root: Path) -> set[str]:
+    """Every path any pack names: required, conditional by module, and `when` triggers (a folder covers what is under it)."""
+    out = set()
+    for row in (_yaml(root / "pipeline/rules/knowledge-packs.yaml").get("packs") or {}).values():
+        row = row or {}
+        out.update(str(x) for x in row.get("required") or [])
+        for files in (row.get("conditional") or {}).values():
+            out.update(str(x) for x in files or [])
+        for item in row.get("when") or []:
+            out.update(str(x) for x in (item or {}).get("files") or [])
+    return out
+
+
+def unloaded(root: Path, paths: list[str]) -> list[str]:
+    """AGE-415: library files no pack loads. A new file filed where nobody reads it shows up here."""
+    named = pack_paths(root)
+    rows = []
+    for path in paths:
+        parts = Path(path).parts
+        if EVIDENCE_PARTS & set(parts) or parts[-1] == "README.md" or path in GENERATED:
+            continue
+        if path in named or any(n.endswith("/") and path.startswith(n) for n in named):
+            continue
+        rows.append(path)
+    return rows
+
+
 def core_packs(root: Path) -> list[dict]:
     config = _yaml(root / "pipeline/rules/knowledge-packs.yaml").get("packs") or {}
     default = int(((_yaml(root / "pipeline/rules/repository-policy.yaml").get("knowledge") or {}).get("default_core_budget_bytes")) or 0)
@@ -127,6 +158,7 @@ def build(root: Path = ROOT, now: dt.datetime | None = None) -> dict:
         "used": [evidence[path] for path in used],
         "unused": [path for path in paths if path not in evidence],
         "duplicates": duplicate_groups(root, paths),
+        "unloaded": unloaded(root, paths),
         "core_packs": core_packs(root),
         "proposals": lifecycle_proposals(root, evidence),
         "note": "Read-only evidence. Every lifecycle change requires separate approval.",
@@ -144,6 +176,8 @@ def markdown(report: dict) -> str:
     lines += [f"- {row['id']}: {row['from']} → {row['to']} — {row['reason']}" for row in report["proposals"]] or ["- None."]
     lines += ["", "## Duplicate files", ""]
     lines += ["- " + ", ".join(group) for group in report["duplicates"]] or ["- None."]
+    lines += ["", "## Files no pack loads", ""]
+    lines += [f"- {path}" for path in report.get("unloaded", [])] or ["- None."]
     lines += ["", "## Unused library files", ""]
     lines += [f"- {path}" for path in report["unused"]] or ["- None."]
     return "\n".join(lines) + "\n"

@@ -2,6 +2,12 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 15:05: Fourteen kb files now loaded by packs, and a list of files no pack loads (AGE-415)
+- rules/knowledge-packs.yaml: architecture.md, eras.md, vocab.md join visual_development and storyboard_planning for period projects (the existing `when: setting: period` trigger); templates.md, artists.md join visual_development; pov-and-seams, camera-paths-no-3d, faces, style-openers join storyboard_planning; lessons.md joins stills_job and still_review; seedream-prompting joins stills_job; text-overlay and ffmpeg-effects join edit_planning; mv-edit-study loads in edit_planning for music_video projects.
+- tools/knowledge_health.py: the report now has `unloaded` (and a "Files no pack loads" section): library files no pack names, leaving out sources, cards, accounts, prompts, READMEs and the generated deck page. Six remain: craft/staging.md, craft/tools.md, the two craft/styles folders, guzhuang/lore/qiongqi.md.
+- Not done from AGE-415: the emotions.md section loading merged in from AGE-409 (not needed until the file nears 40 entries).
+- New tests/test_unloaded_kb.py.
+
 ## 2026-12-10 14:35: Eight unused seats hidden from the team list (AGE-446)
 - team/roster.yaml: operations_manager, china_scout, us_voice, brand, data_analyst, client_work, scientist, lead_engineer carry `hidden: true`. bin/room.py _roster_public leaves them out of the list the page shows; cards stay, and a seat can still be called by name.
 - shop_manager (etsy preset) and professor (roundtable preset) are wired through team/presets.yaml, so they stay shown. A hidden seat comes back by itself once a preset names it.

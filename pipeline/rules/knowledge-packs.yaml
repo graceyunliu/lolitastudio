@@ -39,9 +39,11 @@ packs:
       - pipeline/team/cards/creative_director.md
       - kb/shenmei/palettes.md
       - kb/shenmei/taste-profile.md
+      - kb/shenmei/templates.md
+      - kb/shenmei/artists.md
     when:
       - trigger: {setting: period}
-        files: [kb/guzhuang/formulas.md]
+        files: [kb/guzhuang/formulas.md, kb/guzhuang/architecture.md, kb/guzhuang/eras.md, kb/guzhuang/vocab.md]   # AGE-415
     project_inputs: [project.yaml, source/, structure/]
 
   shot_planning:
@@ -130,6 +132,13 @@ packs:
       - kb/craft/composition.md
       - kb/craft/to-try.md
       - kb/shenmei/taste-profile.md
+      - kb/craft/pov-and-seams.md
+      - kb/craft/camera-paths-no-3d.md
+      - kb/craft/faces.md
+      - kb/craft/style-openers.md
+    when:
+      - trigger: {setting: period}
+        files: [kb/guzhuang/architecture.md, kb/guzhuang/eras.md, kb/guzhuang/vocab.md]   # AGE-415
     conditional:
       dialogue:
         - kb/craft/dialogue-scenes.md
@@ -211,6 +220,8 @@ packs:
       - pipeline/team/cards/production_designer.md
       - pipeline/team/cards/script_supervisor.md
       - pipeline/team/stills-check-method.md
+      - kb/guzhuang/lessons.md
+      - kb/craft/seedream-prompting.md
     project_inputs:
       - project.yaml
       - shots.yaml
@@ -222,6 +233,7 @@ packs:
     required:
       - pipeline/team/cards/script_supervisor.md
       - pipeline/team/stills-check-method.md
+      - kb/guzhuang/lessons.md
     project_inputs:
       - project.yaml
       - shots.yaml
@@ -237,12 +249,16 @@ packs:
       - kb/story/emotions.md
       - kb/craft/to-try.md
       - kb/shenmei/taste-profile.md
+      - kb/craft/text-overlay.md
+      - kb/craft/ffmpeg-effects.md
     conditional:
       dialogue:
         - kb/craft/dialogue-scenes.md
       fight:
         - kb/craft/fight-rhythm.md
         - kb/craft/action-principles.md
+      music_video:
+        - kb/craft/mv-edit-study-2026-11-30.md
     project_inputs:
       - project.yaml
       - shots.yaml
