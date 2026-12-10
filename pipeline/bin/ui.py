@@ -607,7 +607,7 @@ def state(pid):
         release_package=os.path.isfile(os.path.join(d, "release", "release-package.yaml")), release_record=p.get("release") if isinstance(p.get("release"), dict) else {},
                 renders=renders[:8], keys=keys, inbox=inbox_files, inbox_dir=inbox,
         skin=studio_settings().get("skin", "plain"),
-        bible=pr.get("bible"), dev=dev_state(d, p), preproduction=preproduction, taste_health=knowledge_feedback.project_health(pid, lgc.ROOT), knowledge_health=knowledge_health_service.compact(), scenes=(ensure_scene_sheets(pid) and None) or scenes_info(pid, loaded), script=script_info(d), idea=story_idea(d), shotlist=_doc_info(d, "shotlist"),
+        bible=pr.get("bible"), dev=dev_state(d, p), preproduction=preproduction, taste_health=knowledge_feedback.project_health(pid, lgc.ROOT), knowledge_health=knowledge_health_service.compact(), scenes=(ensure_scene_sheets(pid) and None) or scenes_info(pid, loaded), scene_tools=scene_tools(pid), script=script_info(d), idea=story_idea(d), shotlist=_doc_info(d, "shotlist"),
         projects=sorted(x for x in os.listdir(lgc.PROJ) if not x.startswith((".", "_")) and os.path.isdir(os.path.join(lgc.PROJ, x))),
     )
 
@@ -2647,6 +2647,57 @@ def ensure_scene_sheets(pid, force=False):
             return []
 
 
+def _scene_runs_path(d):
+    return os.path.join(d, "structure", "scene-runs.json")
+
+
+def note_scene_run(pid, kind, ok=True):
+    """AGE-428: when blocking last ran and when the sheets were last rebuilt by hand, for the Scenes tab. Best effort: a
+    note that cannot be written never fails the run it describes."""
+    d = os.path.join(lgc.PROJ, pid)
+    path = _scene_runs_path(d)
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        data = {}
+    if not isinstance(data, dict):
+        data = {}
+    data[kind] = {"at": datetime.datetime.now().strftime("%b %d, %H:%M"), "ok": bool(ok)}
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        atomic_write(path, json.dumps(data), recover=True)
+    except OSError:
+        pass
+
+
+def scene_tools(pid):
+    """What the Scenes tab's Run blocking and Rebuild sheets buttons show (AGE-428)."""
+    d = os.path.join(lgc.PROJ, pid)
+    try:
+        with open(_scene_runs_path(d), encoding="utf-8") as fh:
+            runs = json.load(fh)
+    except (OSError, ValueError):
+        runs = {}
+    runs = runs if isinstance(runs, dict) else {}
+    return {"has_scenes": os.path.exists(os.path.join(d, "scenes.yaml")),
+            "blocking_at": (runs.get("blocking") or {}).get("at"), "blocking_ok": (runs.get("blocking") or {}).get("ok"),
+            "sheets_at": (runs.get("sheets") or {}).get("at")}
+
+
+def rebuild_scene_sheets(pid):
+    """Redraws every scene sheet from scenes.yaml and shots.yaml now, whether or not Studio thinks they are stale (AGE-428)."""
+    d = os.path.join(lgc.PROJ, pid)
+    if not os.path.exists(os.path.join(d, "scenes.yaml")):
+        return {"ok": False, "msg": "This project has no scenes.yaml yet, so there is nothing to draw."}
+    written = ensure_scene_sheets(pid, force=True)
+    if written:
+        note_scene_run(pid, "sheets", ok=True)
+    if not written:
+        return {"ok": False, "msg": "No sheet was drawn. Run blocking to see what is wrong with the scenes."}
+    return {"ok": True, "msg": f"Rebuilt {len(written)} scene sheet{'s' if len(written) != 1 else ''}."}
+
+
 def generated_sheets(pid, shots=None):
     """[{id, scene, title, html, updated, shots}] for every structure/scene-sheet-*.html of a project."""
     d = os.path.join(lgc.PROJ, pid)
@@ -3296,6 +3347,7 @@ def run_cli(pid, args):
     r = subprocess.run([sys.executable, os.path.join(HERE, "lgc.py"), args[0], pid] + args[1:], capture_output=True, text=True, timeout=300)
     if args[0] == "blocking":
         ensure_scene_sheets(pid)          # the sheet follows the blocking (it never goes stale)
+        note_scene_run(pid, "blocking", ok=r.returncode == 0)
     return {"ok": r.returncode == 0, "msg": (r.stdout + r.stderr).strip()[-4000:]}
 
 
@@ -3308,9 +3360,37 @@ TASKS = []          # app-started work: {id, pid, shot, kind, what, est, state r
 _TID = [0]
 
 
+def plain_failure(out):
+    """AGE-424: a command that died with a Python traceback must never put the traceback on a screen. A refusal from the
+    knowledge gate becomes its reasons in plain words; any other error becomes its last line. Output without a traceback
+    is returned unchanged."""
+    marker = "Traceback (most recent call last)"
+    if marker not in (out or ""):
+        return out
+    before = out[:out.rfind(marker)].rstrip()
+    tail = out[out.rfind(marker):].splitlines()
+    start = next((i for i in range(len(tail) - 1, 0, -1) if re.match(r"^[\w.]*(?:Error|Exception)\b", tail[i])), None)
+    if start is None:
+        return (before + "\n" if before else "") + "Studio could not finish this."
+    gate = "GateError" in tail[start]
+    head = re.sub(r"^[\w.]*(?:Error|Exception):?\s*", "", tail[start]).strip()
+    reasons = [x.strip().lstrip("- ").strip() for x in tail[start + 1:] if x.strip()]
+    if gate:
+        why = "; ".join(reasons) or head
+        plain = ("Nothing was sent. The prompt did not pass Studio's knowledge check: " + why
+                 + ". Assign the prompt to the Seedance engineer again and approve the new one.")
+    else:
+        cls = tail[start].split(":")[0].split(".")[-1].strip()
+        plain = (head + (" " + "; ".join(reasons) if reasons else "")).strip()
+        if not plain or cls in ("KeyError", "IndexError", "TypeError", "AttributeError", "AssertionError"):
+            plain = (cls + ": " + plain).rstrip(": ")      # a bare 'shot' or an empty message says nothing without the class
+    return (before + "\n" if before else "") + plain
+
+
 def _cli(args, timeout=600):
     r = subprocess.run([sys.executable, os.path.join(HERE, "lgc.py")] + args, capture_output=True, text=True, timeout=timeout)
-    return r.returncode, (r.stdout + r.stderr).strip()
+    out = (r.stdout + r.stderr).strip()
+    return r.returncode, (plain_failure(out) if r.returncode != 0 else out)
 
 
 def _left(d, p, takes):
@@ -4728,6 +4808,8 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, scene_approve(self.pid, json.loads(raw or b"{}")))
             if u.path == "/api/scene/prop-reference":
                 return self._send(200, edit_prop_reference(self.pid, json.loads(raw or b"{}")))
+            if u.path == "/api/scene/sheets":
+                return self._send(200, rebuild_scene_sheets(self.pid))
             if u.path == "/api/scene/rooms":
                 return self._send(200, edit_room_plan(self.pid, json.loads(raw or b"{}")))
             if u.path == "/api/scene/room-plate":

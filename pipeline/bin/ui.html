@@ -738,6 +738,7 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
     <details class="panel" id="screport" hidden></details>
   </section>
   <section id="tab-scenes" hidden>
+    <div id="scenetools"></div>
     <div id="scenebar"></div>
     <div id="scene-rooms"></div>
     <div id="scenemaster"></div>
@@ -867,6 +868,22 @@ function noCodes(t){t=String(t==null?"":t);const X="\u0001";
     .replace(/[,;][ \t]*(?:\u0001[ \t]*)*([)）])/g,"$1")
     .replace(/[ \t]*(?:\u0001[ \t]*)+/g," ")
     .replace(/[,;]([)）])/g,"$1");}
+// AGE-426: redraw a list in place. Children that did not change are left alone (so a playing video, scroll position and
+// half-typed text stay); only the ones that changed are replaced. If the shape of the list changed, it is redrawn whole.
+function morphInto(el,html){
+  const sc=document.scrollingElement, top=sc?sc.scrollTop:0;
+  const tmp=document.createElement("div"); tmp.innerHTML=html;
+  const olds=[...el.children], news=[...tmp.children];
+  const key=n=>n.tagName+"#"+(n.id||"")+"."+(n.className||"");
+  // Compare the HTML each card was drawn from, not its live DOM: the page rewrites live styles (textarea heights and the like),
+  // so a live outerHTML never matches the fresh one and every card would be replaced (typing and playing video lost).
+  const src=n=>n.__src===undefined?n.outerHTML:n.__src;
+  if(!olds.length||olds.length!==news.length||olds.some((o,i)=>key(o)!==key(news[i]))){el.innerHTML=html;[...el.children].forEach((c,i)=>{c.__src=news[i]?news[i].outerHTML:undefined});}
+  else news.forEach((n,i)=>{if(src(olds[i])!==n.outerHTML){
+    if(document.activeElement&&olds[i].contains(document.activeElement)&&/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName)) return;   // never wipe what Grace is typing; the next redraw takes it
+    n.__src=n.outerHTML;olds[i].replaceWith(n)}else olds[i].__src=n.outerHTML});
+  if(sc&&sc.scrollTop!==top) sc.scrollTop=top;
+}
 function plainMsg(t){t=String(t==null?"":t);
   t=noCodes(t);
   t=t.replace(/Use --again for another take\.?/g,"Press “It's a new take: allow it” for another take.");
@@ -991,7 +1008,7 @@ function renderHeader(){
   $("#next").title=NL.map(x=>plainMsg(x.text)).join("\n");
   $$("#next [data-nq]").forEach(el=>el.onclick=openQs);
   // Dec 7: the NEXT line takes you to where the step is done
-  {const go={refs:"refs",stills_make:"shots",stills_review:"shots",stills_fix:"shots",clips_make:"beats",clips_review:"beats",video_prompts:"beats",edit:"cut",plan_review:"cut",source:"story",structure:"story",source_brief:"story",shotlist:"story",blocking:"story"}[(NL[0]||{}).kind];
+  {const go={refs:"refs",stills_make:"shots",stills_review:"shots",stills_fix:"shots",clips_make:"beats",clips_review:"beats",video_prompts:"beats",edit:"cut",plan_review:"cut",source:"story",structure:"story",source_brief:"story",shotlist:"story",blocking:"story"}[(NL[0]||{}).kind]||((NL[0]||{}).tab==="beats"||(NL[0]||{}).tab==="story"?NL[0].tab:undefined);
    const ln=$("#next .ln");if(ln&&go&&!ln.dataset.nq){ln.style.cursor="pointer";ln.title=`Open the ${go==="refs"?"References":go[0].toUpperCase()+go.slice(1)} tab`;ln.onclick=()=>tab(go)}}
   {const hc=$("#hcheck"), due=NL.some(x=>x.kind==="stills_check");   // Claude's stills check is due: the button to run it
     const afp=(S.shots||[]).some(x=>x.autofix&&x.autofix.state==="paused");   // a paused auto-fix waits for "approve more?" in the same window
@@ -1742,7 +1759,28 @@ function renderSceneRooms(){
     toast(result.msg);if(result.ok)await load();
   });
 }
+// AGE-428: two buttons and a clock on the Scenes tab. "Run blocking" re-reads scenes.yaml and shots.yaml (marks, cameras, who
+// stands where) and says what it found; "Rebuild sheets" redraws every scene sheet from them. Both say when they last ran.
+let sceneBlockOut="";
+function renderSceneTools(){
+  const el=$("#scenetools"); if(!el) return;
+  const T=S.scene_tools||{};
+  if(!T.has_scenes){el.innerHTML="";return}
+  // Say something only once it has happened: the Scenes first screen is word-budgeted (tests/test_ux_budget.py).
+  const when=T.blocking_at?`Blocking last run ${esc(T.blocking_at)}${T.blocking_ok===false?" (it reported problems)":""}`:"";
+  const sheets=T.sheets_at?`Sheets rebuilt ${esc(T.sheets_at)}`:"";
+  el.innerHTML=`<div class="panel" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <button class="btn small" id="scblock">Run blocking</button><button class="btn small" id="scsheets">Rebuild sheets</button>
+    <span class="meta">${[when,sheets].filter(Boolean).join(" · ")}</span></div>
+    ${sceneBlockOut?`<details class="panel" id="scblockout" style="margin-bottom:12px" open><summary class="meta" style="cursor:pointer">What the last blocking run said</summary><pre style="white-space:pre-wrap;margin:8px 0 0;font-size:12px">${esc(sceneBlockOut)}</pre></details>`:""}`;
+  $("#scblock").onclick=async()=>{const b=$("#scblock");b.disabled=true;b.textContent="Running…";
+    const r=await api("/api/run",{args:["blocking"]});sceneBlockOut=(r.msg||"").trim()||(r.ok?"No problems found.":"It did not finish.");
+    toast(r.ok?"Blocking run":"Blocking reported problems");await load()};
+  $("#scsheets").onclick=async()=>{const b=$("#scsheets");b.disabled=true;b.textContent="Rebuilding…";
+    const r=await api("/api/scene/sheets",{});toast(r.msg||(r.ok?"Sheets rebuilt":"Could not rebuild"));await load()};
+}
 function renderScenes(){
+  renderSceneTools();
   renderSceneRooms();
   const SC=S.scenes||[];
   if(!SC.length){
@@ -2838,7 +2876,7 @@ function renderBeats(){
     return}
   const shotById=Object.fromEntries(S.shots.map(x=>[x.id,x]));
   let mkFirst=true;   // AGE-405: one main button on the page; later "Make start frame" buttons are secondary
-  el.innerHTML=productionControl()+`<details class="why" style="margin:0 0 14px"><summary class="meta" style="cursor:pointer">How beats work</summary><p class="hint" style="margin:6px 0 0">Each beat is generated as one take from one start frame; the shot list goes into the prompt. Everyone who appears anywhere in the beat has to be in that start frame. Shots stay the unit for reviewing and editing: each shot plays its part of the beat's take.</p></details>`+
+  const beatsHtml=productionControl()+`<details class="why" style="margin:0 0 14px"><summary class="meta" style="cursor:pointer">How beats work</summary><p class="hint" style="margin:6px 0 0">Each beat is generated as one take from one start frame; the shot list goes into the prompt. Everyone who appears anywhere in the beat has to be in that start frame. Shots stay the unit for reviewing and editing: each shot plays its part of the beat's take.</p></details>`+
   S.beats.map(b=>{
     if(b.error) return `<div class="beat"><b>${esc(b.id)}</b> <span class="meta" style="color:var(--accent)">${esc(b.error)}</span></div>`;
     const rejS=new Set(b.rejected||[]);
@@ -2874,6 +2912,8 @@ function renderBeats(){
       <div class="bhead"><span class="bid">${esc(b.id)}</span><h3>${esc(b.title)}</h3>
         <span class="meta">${b.shots.map(esc).join(" · ")} · ${b.t0.toFixed(1)}–${b.t1.toFixed(1)} s (${b.duration.toFixed(1)} s${b.billed_s>b.duration+0.01?`, billed ${b.billed_s} s minimum`:""})</span>
         ${b.keeper_take?`<span class="tag st-keeper">take kept</span>`:b.takes.length?`<span class="tag st-motion_ready">takes to review</span>`:""}${gen?`<span class="tag st-stills_ready">⟳ generating</span>`:""}</div>
+      ${(()=>{const pw=(CAPT||[]).find(x=>["write_group_prompt","direct_group_prompt"].includes(x.capability)&&x.status==="needs_approval"&&(x.scope||{}).group===b.id);
+        return pw?`<div class="promptready" style="margin:8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>Prompt ready to review</b><span class="meta">${pw.capability==="direct_group_prompt"?"The creative direction for this beat is written.":"The video prompt for this beat is written."} Approve it, or ask for changes.</span><button class="btn small primary" data-prod="review-prompt" data-id="${esc(pw.id)}">Review</button></div>`:""})()}
       <div class="bgrid">
         <div class="banchor">${b.start?`<img src="${T(b.start,600)}" style="cursor:default">`:(()=>{const an=shotById[b.anchor]||{};const nc=(an.stills||[]).length;
             return `<div class="slot">no start frame yet<br>${esc(b.start_src)}<div style="margin-top:10px">${b.chain?"":nc?`<button class="btn small" data-pickframe="${esc(b.anchor)}">Pick one of ${nc} in ${esc(b.anchor)}</button>`:`<button class="btn small${mkFirst?(mkFirst=false," primary"):""}" data-mkframe="${esc(b.anchor)}">Make start frame</button>`}</div></div>`})()}
@@ -2902,6 +2942,7 @@ function renderBeats(){
         </div>
         <div class="btakescol">${takes?takes:`<div class="btakes-empty">${gen?"⟳ Generating: the take appears here when it's done.":"Takes appear here."}</div>`}${join}</div></div>
     </div>`}).join("");
+  morphInto(el,beatsHtml);   // AGE-426: only the beats that changed are replaced; scroll, video and typing stay
   $$("#beats [data-z]").forEach(i=>i.onclick=()=>zoom(i.dataset.z));
   $$("#beats [data-bswap]").forEach(bt=>bt.onclick=async()=>{if(bt.classList.contains("on"))return;      // same approval as "Use as start" on the shot
     const r=await api("/api/review",{shot:bt.dataset.s,action:"start",file:bt.dataset.bswap});if(!r.ok){toast(r.msg);return}toast(`${bt.dataset.s} start frame: ${base(bt.dataset.bswap)}`);await load()});

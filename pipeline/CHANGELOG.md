@@ -2,6 +2,13 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 11:55: Four Dec 8 redo-log fixes (AGE-424 part 1, AGE-425, AGE-426, AGE-428)
+- AGE-424 (part 1): a clip or take command that stops with a Python traceback no longer shows it. A knowledge-gate refusal now reads "Nothing was sent. <shot>'s prompt did not pass Studio's knowledge check (reasons). Assign the prompt to the Seedance engineer again and approve the new one." (bin/ui.py plain_failure, bin/lgc.py _video_one). Parts 2 and 3 of the ticket could not be reproduced and are covered by the exact-image approval rule; left for Grace to confirm.
+- AGE-425: a beat whose video prompt waits for Grace shows "Prompt ready to review" with a Review button on the beat card; the NEXT line for a Studio assignment now opens the tab the work is on (task_steps carries the tab).
+- AGE-426: redrawing the Beats tab replaces only the beat cards whose content changed (new morphInto in ui.html), so typing in a prompt box, a playing take and the scroll position survive a refresh. Cards are compared by the HTML they were drawn from, not their live DOM; the first version compared live DOM and replaced every card with a textarea (found by the browser test).
+- AGE-428: the Scenes tab has Run blocking and Rebuild sheets buttons and says when each last ran (new structure/scene-runs.json, POST /api/scene/sheets).
+- Tests: tests/test_dec10_ui_fixes.py (12 checks, fast lane) and tests/test_dec10_ui_fixes_ui.py (12 checks, browser; screenshots in docs/usability/dec10-fixes-2026-12-10/).
+
 ## 2026-12-10 11:25: Room cards replaced, kept-stills button, technique deck label (AGE-429, AGE-444)
 - AGE-429: applying a Room edit card closes older waiting cards for the same field as "dismissed: Replaced" (bin/roomapply.py). Newer cards and file passages are left alone. Written by another agent, reviewed and merged.
 - AGE-444: the "Approve N stills the check kept" button now approves the newest KEEP of every shot (new bin/kept_stills.py, sent by ui.py as kept_stills) and a chip lists the shots it skipped and why (ui.html). Not yet looked at in the browser.

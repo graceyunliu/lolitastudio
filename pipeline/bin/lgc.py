@@ -1049,14 +1049,14 @@ def task_steps(d):
             label = f"{n_} {PLURAL.get(cap, label)}"
         st = e["status"]
         if st in ("running", "prepared"):
-            out["running"].append({"who": "Studio", "text": f"Studio: working on {label} (results wait for you on the {tab} tab)", "kind": "task_running", "shots": [], "blocked": False})
+            out["running"].append({"who": "Studio", "text": f"Studio: working on {label} (results wait for you on the {tab} tab)", "kind": "task_running", "tab": tab.lower(), "shots": [], "blocked": False})
         elif cap == "review_video":
             continue                   # shown on the take, and Studio retries a failed one itself; the decision is keep or reject
         elif st == "needs_approval":
-            out["needs_approval"].append({"who": "You", "text": f"You: review and approve {label} on the {tab} tab", "kind": "task_approval", "shots": [], "blocked": False})
+            out["needs_approval"].append({"who": "You", "text": f"You: review and approve {label} on the {tab} tab", "kind": "task_approval", "tab": tab.lower(), "shots": [], "blocked": False})
         elif st == "failed":
             why = {"timeout": "it ran out of time"}.get(str(e.get("detail") or ""), str(e.get("detail") or "it stopped"))
-            out["failed"].append({"who": "You", "text": f"You: {label} did not finish ({why}); start it again on the {tab} tab", "kind": "task_failed", "shots": [], "blocked": False})
+            out["failed"].append({"who": "You", "text": f"You: {label} did not finish ({why}); start it again on the {tab} tab", "kind": "task_failed", "tab": tab.lower(), "shots": [], "blocked": False})
     return out["needs_approval"] + out["failed"] + out["running"]
 
 
@@ -2212,7 +2212,11 @@ def _video_one(a, d, p, shots, takes, media, V, E, shot_id, left):
     if text_only and not a.prompt:
         prompt = _scene_prompt(s, prompt)
     import knowledge_gate
-    knowledge_gate.require_prompt(d, shot_id, prompt, s.get("prompt_provenance"))
+    try:
+        knowledge_gate.require_prompt(d, shot_id, prompt, s.get("prompt_provenance"))
+    except knowledge_gate.GateError as e:        # AGE-424: the Make clip window showed a Python traceback
+        raise SystemExit(f"Nothing was sent. {shot_id}'s prompt did not pass Studio's knowledge check ("
+                         + "; ".join(l.strip("- ") for l in (str(e).splitlines()[1:] or str(e).splitlines())) + "). Assign the prompt to the Seedance engineer again and approve the new one.")
     dur = a.duration or (clip_seconds(s["time"][1] - s["time"][0]) if isinstance(s.get("time"), list) and len(s["time"]) == 2 else 5)
     lo, hi = V.duration_range(model, env())
     if a.duration and not (lo <= a.duration <= hi):
