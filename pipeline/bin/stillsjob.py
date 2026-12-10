@@ -106,7 +106,7 @@ def plain(text, shot_ids=(), drop=()):
     for a, b in ABBR:
         t = re.sub(a, b, t)
     # parentheses that hold a file name or a label go whole
-    t = re.sub(r"\s*\((?:[^()]*?)(?:" + FILE_RE + "|" + LABEL_RE + ")(?:[^()]*?)\)", "", t, flags=re.I)
+    t = re.sub(r"\s*\((?:[^()]*?)(?:" + FILE_RE + "|" + LABEL_RE + r")(?:[^()]*?)\)", "", t, flags=re.I)
     out = []
     for s in sentences(t):
         if any(re.search(d, s, re.I) for d in drop):

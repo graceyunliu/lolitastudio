@@ -280,7 +280,7 @@ def get_playwright():
 
 
 SECS = """() => [...document.querySelectorAll('#uplist .shelf')].map(s => ({k: s.dataset.sec,
-  label: s.querySelector('.shelfh').innerText.replace(/^[\u25b8\u25be]\s*/, '').trim(), open: !s.querySelector('.upg').hidden,
+  label: s.querySelector('.shelfh').innerText.replace(/^[\u25b8\u25be]\\s*/, '').trim(), open: !s.querySelector('.upg').hidden,
   cards: s.querySelectorAll('.upp').length, h: s.querySelector('.shelfh').getBoundingClientRect().height}))"""
 
 
