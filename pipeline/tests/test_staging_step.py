@@ -254,6 +254,19 @@ def main():
     stale = SG.scene_entry("s1", SCENES[0], copy.deepcopy(GOOD))
     check("a staged scene carries no error for a redo to keep", stale["error"], None)
 
+    # a camera has to point at somebody, and the direction is the one the plan check reads (0 faces +x, counterclockwise)
+    compass = copy.deepcopy(GOOD)
+    compass["cameras"]["e_a"]["facing"] = -60          # points away from the people
+    scene_c = dict(SCENES[0], id="s1", **dict(compass, cast={"luozhen": "luozhen", "yangye": "yangye", "cat": "cat"}))
+    aim = [f for f in staging_sheet.problems({"s1": scene_c}) if f[1] == "D9"]
+    check("a setup that points at nobody is a must that says which way to turn", (len(aim), aim and "try about" in aim[0][3] and "counterclockwise" in aim[0][3]), (1, True))
+    scene_ok = dict(SCENES[0], id="s1", **dict(GOOD, cast={"luozhen": "luozhen", "yangye": "yangye", "cat": "cat"}))
+    check("a setup that points at the people is not", [f for f in staging_sheet.problems({"s1": scene_ok}) if f[1] == "D9"], [])
+    schema = SG.sheet_schema(["luozhen", "yangye"], {})
+    check("the schema carries moves and says which way degrees run", ("moves" in schema["properties"]["staging"]["properties"], "counterclockwise" in schema["properties"]["cameras"]["additionalProperties"]["properties"]["facing"]["description"]), (True, True))
+    check("the director is told the degrees and to list moves", "NOT a compass" in SG.INSTRUCTION and "staging.moves" in SG.INSTRUCTION, True)
+    check("the hand-off carries the moves", "moves" in SG.handoff_note({"s1": {"cameras": {}, "staging": {"moves": [{"who": "luozhen", "from": "a", "to": "b", "beat": "B01"}]}}}), True)
+
     # a sheet that stays broken after two rounds is kept, shown, and cannot be approved
     root2 = tempfile.mkdtemp(prefix="studio-staging2-")
     project(root2)

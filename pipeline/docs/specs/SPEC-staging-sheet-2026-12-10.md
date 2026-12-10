@@ -18,7 +18,7 @@ scenes:
   line: [door, wall]                                  # as today: two marks
   cameras:                                            # as today, plus kind / subject / pair
     e_a: {at: [4.5, -1.5], facing: 120, lens: 35, height: 1.5, kind: master}
-    e_b: {at: [3.4, 0.4],  facing: 115, lens: 85, height: 1.5, kind: over_shoulder, subject: yangye, pair: e_c}
+    e_b: {at: [3.4, 0.4],  facing: 45, lens: 85, height: 1.5, kind: over_shoulder, subject: yangye, pair: e_c}
     e_c: {at: [0.9, 3.4],  facing: -60, lens: 85, height: 1.5, kind: over_shoulder, subject: luozhen, pair: e_b}
     e_d: {at: [3.0, 0.5],  facing: -50, lens: 85, height: 1.2, kind: insert, subject: key_ring}
   staging:                                            # NEW

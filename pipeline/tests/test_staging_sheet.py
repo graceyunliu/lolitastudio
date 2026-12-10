@@ -32,8 +32,9 @@ check("the spec example has the cat as a bystander", (sorted(GOOD["cast"]), GOOD
 SHOTS = [{"id": "S06", "scene": "apartment", "camera_setup": "e_a"}, {"id": "S07", "scene": "apartment", "camera_setup": "e_b"}]
 
 
-def run(scene, shots=SHOTS, props=None):
-    return SS.problems({scene["id"]: scene}, shots, props)
+def run(scene, shots=SHOTS, props=None, aim=False):
+    """The findings; D9 (where the camera points) is left out unless asked for, so the other rules' tests move the people freely."""
+    return [f for f in SS.problems({scene["id"]: scene}, shots, props) if aim or f[1] != "D9"]
 
 
 def changed(**paths):
@@ -261,6 +262,14 @@ check("an insert reads 'an insert'", "an insert" in run(changed(staging__whole_s
 check("inside or outside", [SS.inside(k) for k in ("over_shoulder", "pov_single", "master", "profile", "angled_single", "insert", "follow")],
       ["inside", "inside", "outside", "outside", "outside", None, None])
 check("lines", SS.lines([("scene a", "D1", "must", "x"), ("scene a", "C2", "advice", "y")], "advice"), ["scene a: y (rubric C2)"])
+
+# D9: a camera has to point at somebody (0 faces +x, counterclockwise), the way the plan check reads it
+check("the spec example's cameras all point at people", [f for f in run(GOOD, aim=True) if f[1] == "D9"], [])
+compass = changed(**{"cameras__e_a__facing": -60})
+d9 = [f for f in run(compass, aim=True) if f[1] == "D9"]
+check("a setup aimed a quarter turn off is a must, with the way to turn", (len(d9), d9 and "try about" in d9[0][3]), (1, True))
+check("an insert on a prop is not aimed at people", [f for f in run(changed(**{"cameras__e_d__facing": 200}), aim=True) if f[1] == "D9" and "e_d" in f[0]], [])
+check("a malformed facing does not crash it", [f[1] for f in run(changed(**{"cameras__e_a__facing": "north"}), aim=True) if f[1] == "D9"], [])
 
 if FAILS:
     print("\n".join(FAILS))

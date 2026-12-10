@@ -267,6 +267,43 @@ def shot_setup_problems(scene, shots):
     return out
 
 
+def aim_problems(scene):
+    """D9: a camera must point at somebody. facing is in degrees the way Studio's blocking check reads it: 0 is toward +x,
+    90 toward +y, counterclockwise (the same as atan2(dy, dx)). A director who reads 0 as 'north' aims every setup a quarter
+    turn off, the staging check passes, and the plan check then reports half the cast "behind the camera" (Dec 10, run 2)."""
+    sid, st = scene["id"], _dict(scene.get("staging"))
+    marks, places = _dict(scene.get("marks")), _dict(st.get("places"))
+    spots = {}
+    for who, pl in places.items():
+        at = _point(marks.get(pl.get("at"))) if isinstance(pl, dict) and isinstance(pl.get("at"), str) else None
+        if at:
+            spots[who] = at
+    out = []
+    if not spots:
+        return out
+    for name, c in _dict(scene.get("cameras")).items():
+        if not isinstance(c, dict) or c.get("kind") == "insert":
+            continue
+        at, facing, lens = _point(c.get("at")), _number(c.get("facing")), _number(c.get("lens", 35))
+        if at is None or facing is None or isinstance(c.get("facing"), str) or not lens or lens <= 0:
+            continue
+        subject = c.get("subject")
+        if isinstance(subject, str) and subject not in spots:
+            continue                       # aimed at a prop, not a person
+        half = math.degrees(math.atan(18.0 / lens)) + 8
+        seen_spots = {subject: spots[subject]} if isinstance(subject, str) else spots      # a setup on someone has to hold that person
+        bearings = {w: math.degrees(math.atan2(p[1] - at[1], p[0] - at[0])) for w, p in seen_spots.items() if math.dist(at, p) > 0.01}
+        if not bearings:
+            continue
+        if not any(abs((b - facing + 180) % 360 - 180) <= half for b in bearings.values()):
+            want = round(min(bearings.values(), key=lambda b: abs((b - facing + 180) % 360 - 180)))
+            out.append((f"scene {sid}, setup {name}", "D9", "must",
+                        f"facing {facing:g} points at nobody: with this lens the frame covers {facing - half:g} to {facing + half:g} degrees and the people are at "
+                        + ", ".join(f"{w} {round(b)}" for w, b in sorted(bearings.items()))
+                        + f". Degrees run counterclockwise from +x (0 is toward +x, 90 toward +y, 180 toward -x, 270 toward -y); try about {want}"))
+    return out
+
+
 def _size(scene, c):
     """How big the subject is on screen from this setup: lens over distance. None when it cannot be measured."""
     on = c.get("subject")
@@ -501,6 +538,7 @@ def problems(scene_by_id, shots=(), props=None, slice3=False):
         out += pattern_problems(scene)
         out += owner_problems(scene)
         out += camera_problems(scene, props)
+        out += aim_problems(scene)
         rows = list(shots or ())
         out += shot_setup_problems(scene, rows)
         out += whole_space_problems(scene, slice3)

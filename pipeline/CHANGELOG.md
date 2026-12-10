@@ -2,6 +2,14 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 22:42: Staging cameras point at people, and the director writes moves (AGE-445)
+- Found in Grace's shot plan run: 7 of its 9 real problems were "X is behind the camera", although the staging check had passed both sheets. Cause: the sheet's `facing` is read by the plan check as degrees counterclockwise from +x (0 faces +x, 90 faces +y), but nothing told the director, who wrote compass bearings (0 = north). Every setup was a quarter turn off; the gallery master looked away from the artwork it was built to show.
+- bin/staging_sheet.py: new must D9 "a camera points at somebody": the frame (from the lens) must hold a person (the subject, when the setup has one); the message says which way the people are and how degrees run. Inserts on props are skipped. This is the same geometry as the plan check, so the two can no longer disagree on this.
+- bin/staging_step.py: the instruction and the schema say how degrees run; the director now writes staging.moves ({who, from, to, beat}), shown in the plain reading, and the shot plan prompt carries them and says a shot may only place someone at their place or at the end of a listed move (the other 2 problems: moves nobody had written, in a plan that was not allowed to add them).
+- docs/specs/SPEC-staging-sheet-2026-12-10.md: the over-shoulder example e_b faces 45 so it points at yangye at the inner door.
+- tests/test_staging_sheet.py, tests/test_staging_step.py: the D9 check (off-axis, on-axis, insert, malformed), the schema, instruction and hand-off carry moves and the degree convention.
+- The two sheets already approved on luozhen-yangye-3 have the compass facings; they have to be staged again (Redo on Staging).
+
 ## 2026-12-10 21:45: Staging: stale error after a redo, a readable map, advice on too many setups (AGE-445)
 - Found in Grace's second real run (apartment redo): 7 setups where 4 or 5 were the target; the old "skipped required knowledge" error still showed above the new good sheet; the map was small and its camera markers sat on top of each other.
 - bin/staging_step.py: a redo now replaces the scene's error along with its sheet; the map is bigger (420) and setups at nearly one spot are drawn apart.

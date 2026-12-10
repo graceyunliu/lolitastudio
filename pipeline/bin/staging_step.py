@@ -29,9 +29,11 @@ FIELDS = ("cast", "marks", "line", "cameras", "staging")          # what an appr
 LABELS = {
     "NS": "A scene has no sheet","D1": "Who is in the scene", "D2": "Places and what people face", "D3": "Pattern and exchanges",
           "D4": "Camera setups", "D5": "Paired setups", "D6": "Showing everyone", "C1": "Whose scene it is",
-          "C2": "Who is closest", "C3": "Inside or outside", "D8": "Too many setups", "P6": "Moves"}
+          "C2": "Who is closest", "C3": "Inside or outside", "D8": "Too many setups", "D9": "Where the camera points", "P6": "Moves"}
 
-INSTRUCTION = """Stage ONE scene: write its staging sheet. Use only the people, rooms, doors and props you are given; a name that is not
+INSTRUCTION = """Stage ONE scene: write its staging sheet. Directions are degrees counterclockwise from +x on the mark grid: 0 faces +x, 90 faces +y,
+180 faces -x, 270 faces -y (it is NOT a compass; "north" is not 0). Work a camera's facing out from its position to the people it should see.
+List every change of place under staging.moves as {who, from, to, beat}: whoever starts a beat on one mark and ends it on another needs a move, and the shot plan may only put a person at their place or at the end of a move you list. People who stay put need none. Use only the people, rooms, doors and props you are given; a name that is not
 on the lists is refused. Stage the people first, then place the cameras. Choose few setups and return to them. Pair your
 close setups (same lens, height and distance). State one answer, never "A or B".
 
@@ -72,7 +74,7 @@ def sheet_schema(cast, scene=None):
     person = {"type": "string", "enum": cast} if cast else {"type": "string"}
     xy = {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
     camera = {"type": "object", "properties": {
-        "at": xy, "facing": {"type": "number"}, "lens": {"type": "number"}, "height": {"type": "number"},
+        "at": xy, "facing": {"type": "number", "description": "degrees, counterclockwise from +x: 0 faces +x, 90 faces +y, 180 faces -x, 270 faces -y"}, "lens": {"type": "number"}, "height": {"type": "number"},
         "kind": {"type": "string", "enum": list(staging_sheet.KINDS)}, "subject": {"type": "string"}, "pair": {"type": "string"}},
         "required": ["at", "facing", "lens", "height", "kind"]}
     place = {"type": "object", "properties": {"at": at, "facing": {"type": ["string", "number"]}}, "required": ["at", "facing"]}
@@ -86,6 +88,9 @@ def sheet_schema(cast, scene=None):
             "bystanders": {"type": "array", "items": person},
             "pattern": {"type": "string", "enum": list(staging_sheet.PATTERNS)},
             "owner": {"type": "string"},
+            "moves": {"type": "array", "items": {"type": "object", "properties": {
+                "who": person, "from": {"type": "string"}, "to": {"type": "string"}, "beat": {"type": "string"}},
+                "required": ["who", "from", "to", "beat"]}},
             "exchanges": {"type": "array", "items": {"type": "object", "properties": {
                 "pair": {"type": "array", "items": person, "minItems": 2, "maxItems": 2},
                 "beats": {"type": "array", "items": {"type": "string"}}}, "required": ["pair", "beats"]}}},
@@ -146,6 +151,9 @@ def plain_lines(sheet):
            "single": "one person alone", "none": "no fixed arrangement"}.get(st.get("pattern"), st.get("pattern"))
     owner = st.get("owner")
     out.append(f"Shape of the scene: {pat}. " + ("Nobody's scene in particular." if owner == "neutral" else f"It is {owner}'s scene.") if pat else "")
+    for m in st.get("moves") or []:
+        if isinstance(m, dict) and m.get("who"):
+            out.append(f"{m.get('who')} moves from the {m.get('from')} to the {m.get('to')} ({m.get('beat')}).")
     line = sheet.get("line")
     if isinstance(line, list) and len(line) == 2:
         out.append(f"The line of action runs from the {line[0]} to the {line[1]}; the camera stays on one side.")
@@ -488,11 +496,12 @@ def handoff_note(staged):
         cams = r.get("cameras") or {}
         rows.append({"scene": sid, "cast": list(r.get("cast") or {}), "marks": list((r.get("marks") or {})), "line": r.get("line"),
                      "cameras": {n: {"kind": c.get("kind"), "subject": c.get("subject"), "pair": c.get("pair")} for n, c in cams.items() if isinstance(c, dict)},
-                     "places": (r.get("staging") or {}).get("places")})
+                     "places": (r.get("staging") or {}).get("places"), "moves": (r.get("staging") or {}).get("moves") or []})
     return ("\n\nStaging (approved by Grace, one sheet per scene). These scenes are already staged: choose each shot's camera_setup ONLY "
             "from its scene's cameras below; never invent a camera and never change a camera's lens or height (a different lens is a "
             "different setup, and that is the Staging director's to add). Do NOT return a blocking map for these scenes. Blocking uses only "
-            "the marks and people listed here.\n" + yaml.safe_dump(rows, allow_unicode=True, sort_keys=False))
+            "the marks and people listed here, and a person is only ever placed at their place or at the end of one of the listed moves (a shot may not put "
+            "someone on another mark; the sheet decides who walks where).\n" + yaml.safe_dump(rows, allow_unicode=True, sort_keys=False))
 
 
 def change_scene(project, task_id, scene_id, words, pipe=None):
