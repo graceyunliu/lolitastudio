@@ -120,8 +120,28 @@ Slice 1, built:
 | C2 | advice | The owner's closest single is farther (smaller on screen) than someone else's closest single |
 | D6 | advice | A scene with two or more people has no camera of kind `master` or `two_shot` |
 
-Slice 3, not built yet: S10 (`whole_space` names a real setup), every beat in `coverage` and every covering setup
-real, a move for anyone who changes mark, `crossing` methods, `move_purpose` on moving shots.
+Slice 3, built Dec 10. Each field is checked whenever it is present. It is REQUIRED only when the caller passes
+`slice3=True`, so the first version of the staging step is not failed for leaving these out.
+
+| Id | Level | Fails when |
+|---|---|---|
+| S10 | must | `whole_space` names something that is not a setup of the scene, or `when` is not `early` or `held_back` (or, when required, it is missing) |
+| S10 | advice | `when` is `held_back` (Studio's rule is master first: for Grace to confirm), or the named setup is not a master or a two-shot |
+| S2 | must | `crossing` is neither `none` nor a list; a crossing has a method outside the four, or no beat (or, when required, it is missing) |
+| S2 | advice | Any crossing at all (Studio's rule is none in a third-person scene: for Grace to confirm) |
+| P6 | must | A move names someone not in the cast, a mark that does not exist, the same mark twice, or no beat |
+| P6 | must | A shot's `blocking` puts a person on a mark other than where they last were, and the sheet lists no move between the two |
+| D7 | must | `coverage` is not a mapping; a beat lists no setups, or one that is not a setup of the scene (or, when required, it is missing) |
+| D7 | must | A shot's beat has no coverage on the sheet, or the shot uses a setup its beat was not given |
+| C5 | must | A shot whose camera moves has a `move_purpose` outside the five (or, when required, none); or a still shot has one |
+
+A shot's beat is the first word of its `beat` field (`B08 事务对白` is beat `B08`); coverage keys are read the same way.
+
+Also built from the second review's minor gaps: a lens outside 8 to 600 mm or a height outside 0 to 60 m is refused; a
+scene with a staging block and no cameras is sent back; a shot whose scene is written `'2'` matches a scene with
+`id: 2`; a name that is both a mark and a recurring prop is refused. The fifth gap needs no code: the bare word
+"staging" no longer summons the seat in the Room, so **the staging step must address the seat by its id,
+`staging_director`.**
 
 "Size on screen" in C2 is lens divided by the distance from the camera to the person: a longer lens or a shorter
 distance makes the face bigger. The same measure is used for every single in the scene, so only the comparison matters.

@@ -118,7 +118,7 @@ check("a shot with an invented setup", ids(found), [("S08", "D4", "must")])
 check("it lists the scene's setups", "e_a, e_b, e_c, e_d" in found[0][3], True)
 
 # D6 and C2: advice
-check("no master", ids(run(changed(cameras__e_a__kind="profile"))), [("scene apartment", "D6", "advice")])
+check("no master", ids(run(changed(cameras__e_a__kind="profile"))), [("scene apartment", "D6", "advice"), ("scene apartment", "S10", "advice")])
 tight = changed(cameras__e_b__lens=200)                      # the setup on him is much tighter than the one on her
 found = run(tight)
 check("the owner is not the closest", ids(found), [("scene apartment", "C2", "advice")])
@@ -159,12 +159,16 @@ JUNK = [None, "", "x", 0, 3.5, True, [], [1, 2], ["a", ["b"]], {}, {"a": 1}, {"p
 paths = ["cast", "marks", "cameras", "recurring_props", "line", "staging__places", "staging__places__yangye", "staging__places__yangye__at",
          "staging__places__yangye__facing", "staging__bystanders", "staging__pattern", "staging__owner", "staging__exchanges",
          "cameras__e_b", "cameras__e_b__kind", "cameras__e_b__subject", "cameras__e_b__pair", "cameras__e_b__at", "cameras__e_b__lens",
-         "cameras__e_b__height", "marks__wall"]
+         "cameras__e_b__height", "marks__wall", "staging__whole_space", "staging__whole_space__setup", "staging__whole_space__when",
+         "staging__moves", "staging__crossing", "staging__coverage", "staging__coverage__B06"]
 crashes = []
 for path in paths:
     for junk in JUNK:
         try:
-            found = run(changed(**{path: junk}), SHOTS + [{"id": "S9", "scene": "apartment", "camera_setup": junk}, junk])
+            found = SS.problems({"apartment": changed(**{path: junk})}, SHOTS + [
+                {"id": "S9", "scene": "apartment", "camera_setup": junk, "beat": junk, "camera_move": junk, "move_purpose": junk,
+                 "blocking": {"luozhen": junk, "yangye": {"at": junk, "end": junk}}},
+                {"id": junk, "scene": junk, "blocking": junk}, junk], slice3=True)
             bad = [f for f in found if not (isinstance(f, tuple) and len(f) == 4 and all(isinstance(x, str) for x in f))]
             if bad:
                 crashes.append((path, junk, "bad row"))
@@ -172,6 +176,70 @@ for path in paths:
             crashes.append((path, junk, repr(e)[:80]))
 check(f"no malformed value crashes the checks ({len(paths) * len(JUNK)} cases)", crashes[:5], [])
 check("junk at the top", [SS.problems(x) for x in ({}, {"a": None}, {"a": "scene"}, {"a": {"staging": "yes"}})], [[], [], [], []])
+
+# ---- the five small gaps from the second review -------------------------------------------------------------------
+check("a negative lens", ids(run(changed(cameras__e_b__lens=-85))), [("scene apartment, setup e_b", "D4", "must")])
+check("a lens no camera has", ids(run(changed(cameras__e_c__lens=5000))), [("scene apartment, setup e_c", "D4", "must")])
+check("a camera under the floor", ids(run(changed(cameras__e_b__height=-1))), [("scene apartment, setup e_b", "D4", "must")])
+check("staging with no cameras", ("scene apartment", "D4", "must") in ids(run(changed(cameras=None, staging__whole_space=None,
+      staging__coverage=None), shots=[])), True)
+check("a shot whose scene is written '2' matches scene id 2",
+      ids(SS.problems({2: dict(GOOD, id=2)}, [{"id": "S1", "scene": "2", "camera_setup": "nope"}])), [("S1", "D4", "must")])
+check("a mark and a prop share a name", ("scene apartment", "D4", "must") in ids(run(changed(marks__key_ring=[1.0, 1.0]))), True)
+
+# ---- slice 3: the whole space, crossing, moves, coverage, why the camera moves --------------------------------------
+check("slice 3 fields of the spec example pass when required", SS.problems({"apartment": GOOD}, SHOTS, slice3=True), [])
+bare = changed(staging__whole_space=None, staging__crossing=None, staging__coverage=None, staging__moves=None)
+check("slice 3 fields may be absent by default", run(bare), [])
+check("and are required when asked", sorted(f[1] for f in SS.problems({"apartment": bare}, [], slice3=True)), ["D7", "S10", "S2"])
+
+check("whole space names no setup", ids(run(changed(staging__whole_space={"setup": "e_z", "when": "early"}))), [("scene apartment", "S10", "must")])
+check("whole space with a bad when", ids(run(changed(staging__whole_space={"setup": "e_a", "when": "later"}))), [("scene apartment", "S10", "must")])
+found = run(changed(staging__whole_space={"setup": "e_a", "when": "held_back"}))
+check("a held-back master is something for Grace to confirm", ids(found), [("scene apartment", "S10", "advice")])
+check("it cites Studio's rule", "master first" in found[0][3], True)
+check("whole space on a close-up", ids(run(changed(staging__whole_space={"setup": "e_b", "when": "early"}))), [("scene apartment", "S10", "advice")])
+
+check("crossing none", run(changed(staging__crossing="none")), [])
+check("crossing with a bad method", ids(run(changed(staging__crossing=[{"method": "jump", "beat": "B10"}]))), [("scene apartment", "S2", "must")])
+check("crossing with no beat", ids(run(changed(staging__crossing=[{"method": "cutaway"}]))), [("scene apartment", "S2", "must")])
+found = run(changed(staging__crossing=[{"method": "person_moves", "beat": "B12"}]))
+check("a proper crossing is still something for Grace to confirm", ids(found), [("scene apartment", "S2", "advice")])
+check("crossing in the wrong shape", ids(run(changed(staging__crossing="yes, once"))), [("scene apartment", "S2", "must")])
+
+check("a move by a stranger", ids(run(changed(staging__moves=[{"who": "ghost", "from": "door", "to": "wall", "beat": "B07"}]))), [("scene apartment", "P6", "must")])
+check("a move to nowhere", ids(run(changed(staging__moves=[{"who": "yangye", "from": "door", "to": "sofa", "beat": "B07"}]))), [("scene apartment", "P6", "must")])
+check("a move that goes nowhere", ids(run(changed(staging__moves=[{"who": "yangye", "from": "door", "to": "door", "beat": "B07"}]))), [("scene apartment", "P6", "must")])
+check("a move with no beat", ids(run(changed(staging__moves=[{"who": "yangye", "from": "door", "to": "wall"}]))), [("scene apartment", "P6", "must")])
+# she is at the wall on the sheet; a shot puts her at the table with no move listed (the Dec 9 fault)
+jump = SHOTS + [{"id": "S25", "scene": "apartment", "camera_setup": "e_a", "blocking": {"luozhen": {"at": "table", "facing": "table"}}}]
+found = run(GOOD, jump)
+check("a person who is somewhere new with no move", ids(found), [("S25", "P6", "must")])
+check("it says the move to add", "from: wall, to: table" in found[0][3], True)
+walk = changed(staging__moves=GOOD["staging"]["moves"] + [{"who": "luozhen", "from": "wall", "to": "table", "beat": "B25"}])
+check("with the move listed it passes", run(walk, jump), [])
+check("a move inside one shot is seen too", ids(run(GOOD, SHOTS + [{"id": "S25", "scene": "apartment", "camera_setup": "e_a",
+      "blocking": {"luozhen": {"start": "wall", "end": "table"}}}])), [("S25", "P6", "must")])
+check("staying put needs no move", run(GOOD, SHOTS + [{"id": "S20", "scene": "apartment", "camera_setup": "e_a",
+      "blocking": {"luozhen": {"at": "wall", "facing": "yangye"}}}]), [])
+
+check("coverage by a setup that does not exist", ids(run(changed(staging__coverage={"B06": ["e_a"], "B08": ["e_z"]}), shots=[])), [("scene apartment", "D7", "must")])
+check("a beat with no setups", ids(run(changed(staging__coverage={"B06": []}), shots=[])), [("scene apartment", "D7", "must")])
+beats = [{"id": "S06", "scene": "apartment", "camera_setup": "e_a", "beat": "B06 搬家现场"}, {"id": "S08", "scene": "apartment", "camera_setup": "e_b", "beat": "B08 对白"}]
+check("shots inside the coverage", run(GOOD, beats), [])
+found = run(GOOD, beats + [{"id": "S09", "scene": "apartment", "camera_setup": "e_d", "beat": "B08 对白"}])
+check("a shot outside its beat's coverage", ids(found), [("S09", "D7", "must")])
+check("it lists the beat's setups", "e_b, e_c" in found[0][3], True)
+check("a shot in a beat the sheet does not cover", ids(run(GOOD, beats + [{"id": "S30", "scene": "apartment", "camera_setup": "e_a", "beat": "B30"}])), [("S30", "D7", "must")])
+check("coverage keys may carry the beat's title", run(changed(staging__coverage={"B06 搬家现场": ["e_a"], "B08 对白": "e_b"}), beats), [])
+
+moving = [{"id": "S07", "scene": "apartment", "camera_setup": "e_a", "camera_move": "push_in"}]
+check("a moving shot needs no reason until slice 3", run(GOOD, moving), [])
+check("and needs one in slice 3", ids(SS.problems({"apartment": GOOD}, moving, slice3=True)), [("S07", "C5", "must")])
+check("a reason from the list", SS.problems({"apartment": GOOD}, [dict(moving[0], move_purpose="reveal")], slice3=True), [])
+check("a reason not on the list", ids(run(GOOD, [dict(moving[0], move_purpose="looks cool")])), [("S07", "C5", "must")])
+check("a reason on a still shot", ids(run(GOOD, [{"id": "S07", "scene": "apartment", "camera_setup": "e_a", "camera_move": "static", "move_purpose": "follow"}])), [("S07", "C5", "must")])
+check("beat_id", [SS.beat_id(x) for x in ("B08 对白", "B08", 8, "", None, ["B08"])], ["B08", "B08", "8", None, None, None])
 
 # worked out, never asked
 check("inside or outside", [SS.inside(k) for k in ("over_shoulder", "pov_single", "master", "profile", "angled_single", "insert", "follow")],

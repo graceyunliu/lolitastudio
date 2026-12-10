@@ -190,6 +190,13 @@ def camera_problems(scene, props=None):
     marks = _dict(scene.get("marks"))
     prop_ids = _prop_ids(scene, props)
     out = []
+    if not cams:
+        out.append((f"scene {sid}", "D4", "must",
+                    "the scene has a staging block and no camera setups; add the setups under cameras, each with at, lens, height and kind"))
+    shared = sorted(prop_ids & set(marks))
+    if shared:
+        out.append((f"scene {sid}", "D4", "must",
+                    f"{_choices(shared)} is both a mark and a recurring prop, so an insert's subject cannot be read; rename the mark"))
     for name, c in cams.items():
         where = f"scene {sid}, setup {name}"
         if not isinstance(c, dict):
@@ -197,9 +204,15 @@ def camera_problems(scene, props=None):
             continue
         if _point(c.get("at")) is None:
             out.append((where, "D4", "must", f"where the camera stands ('at') is {_show(c.get('at'))}; give [x, y] in metres"))
-        for field, unit in (("lens", "millimetres, as a number: 35, 50, 85"), ("height", "metres, as a number: 1.5")):
-            if field in c and _number(c[field]) is None:
+        for field, unit, lo, hi in (("lens", "millimetres, as a number: 35, 50, 85", 8, 600),
+                                    ("height", "metres above the floor, as a number: 1.5", 0, 60)):
+            if field not in c:
+                continue
+            value = _number(c[field])
+            if value is None:
                 out.append((where, "D4", "must", f"{field} is {_show(c[field])}; give {unit}"))
+            elif not lo < value <= hi:
+                out.append((where, "D4", "must", f"{field} is {value:g}, outside what a camera can be ({lo} to {hi}); give {unit}"))
         kind = c.get("kind")
         if not (isinstance(kind, str) and kind in KINDS):
             out.append((where, "D4", "must", f"the setup's kind is {_show(kind)}; choose one of: {_choices(KINDS)}"))
@@ -226,13 +239,21 @@ def camera_problems(scene, props=None):
     return out
 
 
+def _same_scene(shot, scene):
+    """A shot belongs to a scene when the two ids read the same: scene '2' on a shot matches id 2 on the scene."""
+    a, b = shot.get("scene"), scene["id"]
+    return isinstance(a, (str, int)) and not isinstance(a, bool) and str(a) == str(b)
+
+
+def _scene_shots(scene, shots):
+    return [s for s in shots if isinstance(s, dict) and _same_scene(s, scene) and s.get("status") != "cut" and not s.get("make")]
+
+
 def shot_setup_problems(scene, shots):
     """D4: a shot may only use a setup of its scene's sheet."""
     cams = _dict(scene.get("cameras"))
     out = []
-    for s in shots:
-        if not isinstance(s, dict) or s.get("scene") != scene["id"] or s.get("status") == "cut" or s.get("make"):
-            continue
+    for s in _scene_shots(scene, shots):
         setup = s.get("camera_setup")
         if setup and _name(setup, cams) is None:
             out.append((str(s.get("id")), "D4", "must", f"camera_setup {_show(setup)} is not a setup of scene {scene['id']}; choose one of: {_choices(cams)}"))
@@ -279,8 +300,174 @@ def advice(scene):
     return out
 
 
-def problems(scene_by_id, shots=(), props=None):
-    """-> [(where, rubric id, 'must' | 'advice', text)] for every scene that has a staging sheet."""
+# ---- slice 3: the whole space, moves, crossing, coverage, and why the camera moves --------------------------------
+# Each field is checked whenever it is present. It is REQUIRED only when the caller passes slice3=True, so the first
+# version of the staging step (which does not write these yet) is not failed for leaving them out.
+
+CROSSINGS = ("new_sight_line", "person_moves", "camera_moves", "cutaway")
+PURPOSES = ("follow", "reveal", "connect", "into_action", "out_of_action")
+STILL_MOVES = ("", "static", "none", "locked", "locked_off")
+
+
+def beat_id(text):
+    """'B08 事务对白·钥匙' -> 'B08'. The first word of a shot's beat field, or a coverage key as written."""
+    return str(text).split()[0] if isinstance(text, (str, int)) and not isinstance(text, bool) and str(text).split() else None
+
+
+def whole_space_problems(scene, required=False):
+    """S10: one setup is named as showing the whole room. Studio's rule: it comes first."""
+    sid = scene["id"]
+    st = _dict(scene.get("staging"))
+    cams = _dict(scene.get("cameras"))
+    where = f"scene {sid}"
+    ws = st.get("whole_space")
+    if ws is None:
+        return [(where, "S10", "must", f"no setup is named as showing the whole space; give whole_space as {{setup, when}} with "
+                 f"a setup from: {_choices(cams)}")] if required else []
+    if not isinstance(ws, dict) or _name(ws.get("setup"), cams) is None:
+        got = ws.get("setup") if isinstance(ws, dict) else ws
+        return [(where, "S10", "must", f"whole_space names {_show(got)}, not a setup of this scene; choose one of: {_choices(cams)}")]
+    out = []
+    when = ws.get("when")
+    if when not in ("early", "held_back"):
+        out.append((where, "S10", "must", f"whole_space.when is {_show(when)}; choose one of: early, held_back"))
+    elif when == "held_back":
+        out.append((where, "S10", "advice", "the shot of the whole space is held back as a reveal; Studio's rule is master first, "
+                    "so keep this only if Grace asked for a reveal in this scene"))
+    kind = _dict(cams.get(ws["setup"])).get("kind")
+    if isinstance(kind, str) and kind in KINDS and kind not in WIDE:
+        out.append((where, "S10", "advice", f"the setup named for the whole space ({ws['setup']}) is a {kind}; a master or a two-shot shows a room best"))
+    return out
+
+
+def crossing_problems(scene, required=False):
+    """S2: the camera does not cross the line; if Grace asked for a crossing, the sheet says how."""
+    st = _dict(scene.get("staging"))
+    where = f"scene {scene['id']}"
+    crossing = st.get("crossing")
+    if crossing is None:
+        return [(where, "S2", "must", "say whether the camera crosses the line: crossing is none, or a list of "
+                 f"{{method, beat}} with method one of: {_choices(CROSSINGS)}")] if required else []
+    if crossing == "none" or crossing == []:
+        return []
+    if not isinstance(crossing, list):
+        return [(where, "S2", "must", f"crossing is {_show(crossing)}; it is none, or a list of {{method, beat}} with method one of: {_choices(CROSSINGS)}")]
+    out = []
+    for i, c in enumerate(crossing, 1):
+        method = c.get("method") if isinstance(c, dict) else None
+        if not (isinstance(method, str) and method in CROSSINGS):
+            out.append((where, "S2", "must", f"crossing {i} has method {_show(method)}; choose one of: {_choices(CROSSINGS)}"))
+        elif beat_id(c.get("beat")) is None:
+            out.append((where, "S2", "must", f"crossing {i} ({method}) does not say in which beat it happens"))
+    if not out:
+        out.append((where, "S2", "advice", f"the camera crosses the line {len(crossing)} time{'s' if len(crossing) != 1 else ''}; Studio's rule is no "
+                    "crossing in a third-person scene, so keep this only if Grace asked for it in this scene"))
+    return out
+
+
+def move_problems(scene, shots=()):
+    """P6: a listed move is real, and anyone a shot puts somewhere new has a move that took them there."""
+    sid = scene["id"]
+    st = _dict(scene.get("staging"))
+    cast = _dict(scene.get("cast"))
+    marks = _dict(scene.get("marks"))
+    where = f"scene {sid}"
+    moves = st.get("moves")
+    if moves is not None and not isinstance(moves, list):
+        return [(where, "P6", "must", f"moves is {_show(moves)}; it is a list of {{who, from, to, beat}}")]
+    out, good = [], []
+    for i, m in enumerate(moves or [], 1):
+        if not isinstance(m, dict):
+            out.append((where, "P6", "must", f"move {i} is {_show(m)}; it is {{who, from, to, beat}}"))
+            continue
+        who, a, b = m.get("who"), m.get("from"), m.get("to")
+        if _name(who, cast) is None:
+            out.append((where, "P6", "must", f"move {i} is for {_show(who)}, not in this scene; the cast is: {_choices(cast)}"))
+        elif _name(a, marks) is None or _name(b, marks) is None:
+            out.append((where, "P6", "must", f"move {i} ({who}) goes from {_show(a)} to {_show(b)}; both must be marks: {_choices(marks)}"))
+        elif a == b:
+            out.append((where, "P6", "must", f"move {i} ({who}) starts and ends on {a}; a move goes somewhere"))
+        elif beat_id(m.get("beat")) is None:
+            out.append((where, "P6", "must", f"move {i} ({who}, {a} to {b}) does not say in which beat it happens"))
+        else:
+            good.append((who, a, b))
+    # where each person is, shot by shot, against the moves that are listed
+    places = _dict(st.get("places"))
+    here = {who: p.get("at") for who, p in places.items() if isinstance(p, dict) and _name(p.get("at"), marks)}
+    for s in _scene_shots(scene, shots):
+        for who, b in _dict(s.get("blocking")).items():
+            if not isinstance(b, dict) or _name(who, cast) is None:
+                continue
+            start = b.get("start", b.get("at"))
+            end = b.get("end", start)
+            for spot in (start, end):
+                if _name(spot, marks) is None or who not in here or spot == here[who]:
+                    continue
+                if (who, here[who], spot) not in good:
+                    out.append((str(s.get("id")), "P6", "must",
+                                f"{who} is at {spot} here and was last at {here[who]}, and the sheet lists no move from {here[who]} to {spot}; "
+                                f"add it under moves as {{who: {who}, from: {here[who]}, to: {spot}, beat: ...}}, or keep them at {here[who]}"))
+                here[who] = spot
+    return out
+
+
+def coverage_problems(scene, shots=(), required=False):
+    """D7 on the sheet: every beat names its setups, and a shot uses one of the setups its beat was given."""
+    sid = scene["id"]
+    st = _dict(scene.get("staging"))
+    cams = _dict(scene.get("cameras"))
+    where = f"scene {sid}"
+    coverage = st.get("coverage")
+    mine = _scene_shots(scene, shots)
+    if coverage is None:
+        return [(where, "D7", "must", "no coverage: say which setups cover which beats, as {beat id: [setup, ...]}")] if required else []
+    if not isinstance(coverage, dict):
+        return [(where, "D7", "must", f"coverage is {_show(coverage)}; it is {{beat id: [setup, ...]}}")]
+    out, by_beat = [], {}
+    for key, setups in coverage.items():
+        b = beat_id(key)
+        if b is None:
+            out.append((where, "D7", "must", f"coverage has the key {_show(key)}; a key is a beat id such as B08"))
+            continue
+        setups = [setups] if isinstance(setups, str) else setups
+        if not isinstance(setups, list) or not setups:
+            out.append((where, "D7", "must", f"beat {b} lists no setups; choose from: {_choices(cams)}"))
+            continue
+        unknown = [x for x in setups if _name(x, cams) is None]
+        if unknown:
+            out.append((where, "D7", "must", f"beat {b} is covered by {_choices(_show(x) for x in unknown)}, not a setup of this scene; choose from: {_choices(cams)}"))
+        by_beat[b] = [x for x in setups if _name(x, cams)]
+    for s in mine:
+        b = beat_id(s.get("beat"))
+        setup = s.get("camera_setup")
+        if b is None or not isinstance(setup, str):
+            continue
+        if b not in by_beat:
+            out.append((str(s.get("id")), "D7", "must", f"its beat {b} has no coverage on the staging sheet; the sheet covers: {_choices(by_beat)}"))
+        elif setup in cams and setup not in by_beat[b]:
+            out.append((str(s.get("id")), "D7", "must", f"it uses {setup}, but the sheet covers beat {b} with: {_choices(by_beat[b])}"))
+    return out
+
+
+def move_purpose_problems(scene, shots=(), required=False):
+    """C5: a camera move has one reason. On the shot, written by the Cinematographer."""
+    out = []
+    for s in _scene_shots(scene, shots):
+        move = s.get("camera_move")
+        moving = isinstance(move, str) and move.strip().lower() not in STILL_MOVES
+        purpose = s.get("move_purpose")
+        if purpose is None and not (moving and required):
+            continue
+        if not moving:
+            out.append((str(s.get("id")), "C5", "must", f"move_purpose is {_show(purpose)} on a shot whose camera does not move; remove it"))
+        elif not (isinstance(purpose, str) and purpose in PURPOSES):
+            out.append((str(s.get("id")), "C5", "must", f"the camera does a {move} and its reason (move_purpose) is {_show(purpose)}; choose one of: {_choices(PURPOSES)}"))
+    return out
+
+
+def problems(scene_by_id, shots=(), props=None, slice3=False):
+    """-> [(where, rubric id, 'must' | 'advice', text)] for every scene that has a staging sheet.
+    slice3: also REQUIRE whole_space, crossing, coverage and move_purpose (they are always checked when present)."""
     out = []
     for sid, scene in scene_by_id.items():
         if not isinstance(scene, dict) or not isinstance(scene.get("staging"), dict):
@@ -291,7 +478,13 @@ def problems(scene_by_id, shots=(), props=None):
         out += pattern_problems(scene)
         out += owner_problems(scene)
         out += camera_problems(scene, props)
-        out += shot_setup_problems(scene, list(shots or ()))
+        rows = list(shots or ())
+        out += shot_setup_problems(scene, rows)
+        out += whole_space_problems(scene, slice3)
+        out += crossing_problems(scene, slice3)
+        out += move_problems(scene, rows)
+        out += coverage_problems(scene, rows, slice3)
+        out += move_purpose_problems(scene, rows, slice3)
         out += advice(scene)
     return out
 
