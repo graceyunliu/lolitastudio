@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 03:45: Camera height reaches the prompts; staging checks (AGE-421)
+- blocking.camera_angle: the angle is measured against the eyes of the nearest person in frame (their elevation counts) and tilt is reported; before, three wide bands on height alone made 80 of 105 camera setups say "eye level". Used by the layout line (prompt_line, so API stills, beat prompts and scene sheets) and the ChatGPT road's written card (stillsjob.written_card). A level eye-height camera reads as before.
+- New bin/staging_checks.py: rubric checks D2 (facing recorded, must) and D5 to D8 (advice, dialogue scenes only, silent in fight-only projects). Not wired into the plan gate or any screen yet.
+- Two invalid escape sequences fixed (stillsjob.py, test_shelves.py), no behaviour change. Written by another Claude agent; reviewed here: patch applies clean; test_camera_angle, test_staging_checks, test_stillsjob (52) and test_plan_frame_size (5) pass.
+
 ## 2026-12-10 03:07: Story concepts from Grace's modern references (Stage E)
 The story shelf had no modern concept (12 period, 1 any), so Suggest on a modern story had nothing to draw on; the Dec 6 to 8 reference notes had been distilled into craft rules only. Grace: the Showrunner drafts story concept cards from the modern references, first batch about ten, each approved by her before it joins kb/story/concepts.
 - New bin/story_concepts.py: the Showrunner reads the notes of every reference in kb/craft/sources/narrative-refs, lists the period ones it leaves out, and drafts at most ten concepts the shelf doesn't have (setting modern or any, citing references by name). Each reference is sent with its README line (what Grace liked). Studio drops any card with a bad id, a duplicate, no origin, an unknown reference or only period references, and says how many it dropped; earlier drafts, including the ones she left out, are shown to the Showrunner so they don't come back. Drafts wait in pipeline/reports/story-concept-drafts.json (read and written under a lock); one batch is drafted at a time, and a new one waits until she has decided on the last.
