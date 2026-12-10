@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 15:30: One-scene-per-call runner and a check across scene joins (AGE-445)
+- New bin/scene_runner.py: run_scenes(scene_ids, make, check, repair, progress, record, joins) makes one scene per call, checks it, and sends only the failing lines back for at most two repair rounds. A scene whose first draft fails does not stop the others. Every check is saved as a row (appender writes repair-rows.jsonl next to the task), so the first pass is no longer lost when the repair rounds finish. Built once for the staging step and the shot plan; neither is wired to it yet.
+- join_problems(scenes): costume (a changed look needs costume_change), recurring props (a scene starts in the state the last one ended), connection (scene.connection.how, one of six, checked when present, required only on request). A failing join gets one repair, labelled join; what is left is kept.
+- New tests/test_scene_runner.py (registered in bin/check).
+
 ## 2026-12-10 15:05: Fourteen kb files now loaded by packs, and a list of files no pack loads (AGE-415)
 - rules/knowledge-packs.yaml: architecture.md, eras.md, vocab.md join visual_development and storyboard_planning for period projects (the existing `when: setting: period` trigger); templates.md, artists.md join visual_development; pov-and-seams, camera-paths-no-3d, faces, style-openers join storyboard_planning; lessons.md joins stills_job and still_review; seedream-prompting joins stills_job; text-overlay and ffmpeg-effects join edit_planning; mv-edit-study loads in edit_planning for music_video projects.
 - tools/knowledge_health.py: the report now has `unloaded` (and a "Files no pack loads" section): library files no pack names, leaving out sources, cards, accounts, prompts, READMEs and the generated deck page. Six remain: craft/staging.md, craft/tools.md, the two craft/styles folders, guzhuang/lore/qiongqi.md.
