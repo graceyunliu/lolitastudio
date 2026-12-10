@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 03:06: Dialogue rules load at every dialogue step (AGE-410)
+- rules/knowledge-packs.yaml: `conditional: {dialogue: [kb/craft/dialogue-scenes.md]}` added to storyboard_planning, group_prompt, edit_planning and release (shot_planning had it; script_development requires it). Projects without the dialogue module still load nothing new.
+- Proved on luozhen-yangye-2 (dialogue) vs yuxitan: all five steps list the file for the first, none for the second. test_task_pack, test_knowledge_gate, test_knowledge_retrieval, test_history pass.
+
 ## 2026-12-10 03:05: Three failing test suites fixed and made automatic
 test_autofix, test_chain_end and test_drawer_fix had been failing unnoticed because no automatic check ran them. Grace: fix and add to the automatic check, or delete.
 - autofix.py (a real bug): when a fixed start makes the end wait, the end checked again is the one the check's fix line names; it was the newest by file date, and stills that arrive together tie, so the older end could be re-checked and never fixed. The FIX fallback breaks date ties by name too.

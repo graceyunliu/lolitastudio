@@ -131,6 +131,8 @@ packs:
       - kb/craft/to-try.md
       - kb/shenmei/taste-profile.md
     conditional:
+      dialogue:
+        - kb/craft/dialogue-scenes.md
       fight:
         - kb/craft/moves-to-try.md
     project_inputs:
@@ -148,6 +150,9 @@ packs:
     when:
       - trigger: {video_model: seedance}
         files: [kb/craft/seedance-prompting.md]
+    conditional:
+      dialogue:
+        - kb/craft/dialogue-scenes.md
     project_inputs:
       - project.yaml
       - shots.yaml
@@ -233,6 +238,8 @@ packs:
       - kb/craft/to-try.md
       - kb/shenmei/taste-profile.md
     conditional:
+      dialogue:
+        - kb/craft/dialogue-scenes.md
       fight:
         - kb/craft/fight-rhythm.md
         - kb/craft/action-principles.md
@@ -265,6 +272,9 @@ packs:
       - pipeline/team/cards/copywriter.md
       - pipeline/team/cards/growth.md
       - kb/story/emotions.md
+    conditional:
+      dialogue:
+        - kb/craft/dialogue-scenes.md
     project_inputs:
       - project.yaml
     optional_project_inputs:
