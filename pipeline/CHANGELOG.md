@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10: Spec for weekly moments in Demand Research (not built yet)
+- docs/specs/weekly-moments-2026-12-10/README.md: screens and flow (Product designer, UX researcher).
+- docs/specs/weekly-moments-2026-12-10/tech-spec.md: fetcher, moment store, matcher, Make this build chain, 30-day cleanup, tests.
+- Why: Grace wants demand to surface every week and picked moments to build through stills on their own.
+
 ## 2026-12-10: Weekly topic mining report kept 14 days (was 3)
 - .github/workflows/yt-topic-mining.yml: retention-days 3 to 14, header comment updated.
 - pipeline/research/topic-mining/README.md: says 14-day artifact.
