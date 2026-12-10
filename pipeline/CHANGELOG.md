@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 04:06: Squint test, dead-area check, judge agreement, release record (AGE-416, 408, 431 first piece, 437)
+- New read-only measurements, no model, not wired into any screen: bin/squint.py (blocks of a four-grey-level frame, brightest block vs focus), bin/deadarea.py (regions flat and still across a take), tools/judge_agreement.py (stills check verdict vs Grace's decision, from takes.csv), tools/release_record.py <project> (what was made, cost, checks passed).
+- squint and deadarea are NOT calibrated on real material (thresholds are module constants); calibrate before showing their notes anywhere.
+- Written by another Claude agent; reviewed here: patches apply clean, the four new tests pass, pre-commit fast lane 57/57, and the tools' numbers match Studio on luozhen-yangye-2 ($6.17 of $11, 13 approved, 13 of 13 with a KEEP).
+
 ## 2026-12-10 03:45: Camera height reaches the prompts; staging checks (AGE-421)
 - blocking.camera_angle: the angle is measured against the eyes of the nearest person in frame (their elevation counts) and tilt is reported; before, three wide bands on height alone made 80 of 105 camera setups say "eye level". Used by the layout line (prompt_line, so API stills, beat prompts and scene sheets) and the ChatGPT road's written card (stillsjob.written_card). A level eye-height camera reads as before.
 - New bin/staging_checks.py: rubric checks D2 (facing recorded, must) and D5 to D8 (advice, dialogue scenes only, silent in fight-only projects). Not wired into the plan gate or any screen yet.
