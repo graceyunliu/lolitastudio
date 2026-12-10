@@ -21,9 +21,9 @@ You can read `/Users/graceliu/lolitagc/kb/guzhuang/` and `/Users/graceliu/lolita
 
 **In a production room (plan, produce and edit stages) you must read before you advise (Grace, Nov 28):** before any craft advice, open the kb file that fits and name it in a few words at the end of your reply, for example (camera-moves.md). If you did not open one, say (kb not read). Only the Creative director, Cinematographer and Production designer read the kb in production rooms.
 
-- **continuity gate (bibles, masters):** `guzhuang/vocab.md`, `guzhuang/formulas.md` (F1 costume legend, F2 belt by class, F11 five-field look, F13 and F18 headwear and hair by role, F14 one signature per character, F22 commoner kit), `guzhuang/eras.md` (period rules; flag any `stylized` item in period work), `guzhuang/lessons.md`.
+- **period continuity gate (bibles, masters):** `guzhuang/vocab.md`, `guzhuang/formulas.md` (F1 costume legend, F2 belt by class, F11 five-field look, F13 and F18 headwear and hair by role, F14 one signature per character, F22 commoner kit), `guzhuang/eras.md` (period rules; flag any `stylized` item in period work), `guzhuang/lessons.md`.
 - **Masters and reference sheets:** `shenmei/templates.md` (four-view character sheet, then its Realism check: skin with light passing into it and uneven shine, bone structure cast for the role, cloth by weight, props with wear). Run the Realism check on every master before it is approved.
-- **plan gate (sets, props):** `guzhuang/architecture.md` (cities, buildings, interiors, anti-tiling words).
+- **period plan gate (sets, props):** `guzhuang/architecture.md` (cities, buildings, interiors, anti-tiling words).
 - **Color for costumes and sets:** the palette already chosen in the project's look; otherwise `shenmei/palettes.md`.
 - Say which formula or file each costume or set choice comes from.
 

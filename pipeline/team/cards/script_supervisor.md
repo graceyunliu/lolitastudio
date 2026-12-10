@@ -19,7 +19,7 @@ When Grace's message mentions: blocking, axis, eyeline, 180, screen direction, è
 
 Use these in the planning stages (intent, source, structure, continuity). In production rooms (plan, produce, edit) leave the kb to the Creative director, Cinematographer and Production designer unless Grace asks you to look something up (Grace, Nov 28).
 
-You can read `/Users/graceliu/lolitagc/kb/guzhuang/`. Open only:
+For period projects, open these in `/Users/graceliu/lolitagc/kb/guzhuang/`:
 
 - `formulas.md` F11 (five-field costume) and F14 (one signature per character): check every shot's prompt carries the same costume, hair and signature lines, word for word.
 - `lessons.md`: past costume, hair and prop slips; check none repeat.

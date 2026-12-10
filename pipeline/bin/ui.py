@@ -4876,7 +4876,28 @@ def take_review_candidates(d):
     rows = [(j.get("file"), str(j.get("shot") or "")) for j in V.read_jobs(d) if j.get("state") == "downloaded"]
     rows += [(str(row.get("file") or ""), str(row.get("shot") or ""))
              for row in lgc.read_csv(os.path.join(d, "takes.csv")) if str(row.get("tool") or "") == "dreamina-web"]
-    return list(dict.fromkeys((f, gid) for f, gid in rows if f and gid))
+    rejected = lgc.rejected_names(d)
+    return list(dict.fromkeys((f, gid) for f, gid in rows
+                              if f and gid and os.path.basename(f) not in rejected))
+
+
+def stopped_auto_reviews(tasks, now):
+    """Automatic review waits for transient failures and stops on evidence failures."""
+    stopped, failures = set(), {}
+    for task in tasks:
+        take = str((task.get("scope") or {}).get("take") or "")
+        if not take:
+            continue
+        if task.get("status") != "failed" or _waiting_for_limit(task, now):
+            stopped.add(take)
+            continue
+        detail = str(task.get("detail") or "")
+        if detail.startswith(("agent skipped required knowledge", "agent completed no successful Read",
+                              "Could not build review frame evidence", "Review reference unavailable",
+                              "The video reviewer returned invalid source paths")):
+            stopped.add(take)
+        failures[take] = failures.get(take, 0) + 1
+    return stopped | {take for take, count in failures.items() if count >= 2}
 
 
 def auto_review_takes(once=False):
@@ -4892,15 +4913,9 @@ def auto_review_takes(once=False):
                     continue
                 now = datetime.datetime.now().astimezone()
                 _rt = [x for x in capability_tasks.list_tasks(pid) if x.get("capability") == "review_video"]
-                _fails = {}
-                for x in _rt:
-                    if x.get("status") == "failed" and not _waiting_for_limit(x, now):
-                        k = str((x.get("scope") or {}).get("take"))
-                        _fails[k] = _fails.get(k, 0) + 1
-                # a failed review is tried again, but not while the Claude limit still holds, and at most twice: G07 failed the same
-                # way 8 times in an hour on Dec 8 ("agent skipped required knowledge"), each try spending Claude time
-                reviewed = {str((x.get("scope") or {}).get("take")) for x in _rt if x.get("status") != "failed" or _waiting_for_limit(x, now)} \
-                    | {k for k, n in _fails.items() if n >= 2}
+                if any(x.get("status") == "failed" and _waiting_for_limit(x, now) for x in _rt):
+                    continue
+                reviewed = stopped_auto_reviews(_rt, now)
                 queued = {t["what"] for t in TASKS if t.get("pid") == pid and t.get("kind") == "capability" and t.get("state") == "running"}
                 groups = {str(g.get("id")) for g in lgc.load_groups(d)}
                 for f, gid in take_review_candidates(d):

@@ -278,6 +278,9 @@ def scope_pack(pack, directory, root, group_id, task_dir):
             add(src, "scenes.yaml", scoped_scenes(directory, group), full)
         elif src == "pipeline/rules/models.yaml":
             add(src, "models.yaml", scoped_models(root), full)
+        elif pack["name"] == "video_review" and src == "bibles/" and os.path.basename(row["path"]) == "characters.yaml":
+            # The per-group look table below replaces the whole cast bible for this reviewer.
+            continue
         elif src == "media/clips/":
             replaced.add(src)
             if clip_belongs(os.path.basename(row["path"]), group):

@@ -1414,21 +1414,23 @@ def shot_people_motion(shot):
     return "held" if complete else None
 
 
-def active_lessons(p, shots, phase):
+def active_lessons(p, shots, phase, *, lessons=None, model=None, strict=False):
     from geography import MOVES
+    from capability_tasks import project_setting
 
     path = os.path.join(ROOT, "rules", "lessons.yaml")
-    L = (yload(path) or {}).get("lessons", [])
+    L = (yload(path) or {}).get("lessons", []) if lessons is None else lessons
     pr = p.get("project", {})
     mods = set(pr.get("modules") or [])
     facts = {
         "aspect": pr.get("aspect_ratio"),
+        "setting": project_setting(p),
         "still_model": pr.get("still_model"),
         "reference_route": pr.get("reference_route"),
         "new_universe": pr.get("new_universe") is True,
         "in_universe": bool(pr.get("universe")),
     }
-    project_model, _ = resolve_model(p, {})
+    project_model = model or resolve_model(p, {})[0]
     live = [s for s in shots if s.get("status") not in ("cut", "keeper")]
     scoped_shot_keys = ("has_people", "has_end_frame", "camera_motion", "people_motion")
     out = []
@@ -1447,6 +1449,11 @@ def active_lessons(p, shots, phase):
         if (qualifiers or scoped_shots) and "phase" in t and t["phase"] != phase:
             continue
 
+        if strict and any(t[key] != value for key, value in
+                          (("format", pr.get("format")), ("phase", phase)) if key in t):
+            continue
+        if strict and "module" in t and t["module"] not in mods:
+            continue
         hit = list(qualifiers)
         if t.get("always"):
             hit.append("all")
@@ -1476,9 +1483,10 @@ def active_lessons(p, shots, phase):
             sh = [s for s in sh if s.get("camera_move") in moves.get(t["camera_motion"], ())]
         if "people_motion" in t:
             sh = [s for s in sh if shot_people_motion(s) == t["people_motion"]]
-        if scoped_shots and not sh:
+        shot_keys = scoped_shots or any(k in t for k in ("tier", "risk_tag", "field_empty", "model"))
+        if (scoped_shots or (strict and shot_keys)) and not sh:
             continue
-        if sh and (scoped_shots or any(k in t for k in ("tier", "risk_tag", "field_empty", "model"))):
+        if sh and shot_keys:
             hit.append("shots " + ",".join(s["id"] for s in sh[:8]) + ("…" if len(sh) > 8 else ""))
         if hit:
             out.append((l, hit))

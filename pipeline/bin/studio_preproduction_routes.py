@@ -5,11 +5,16 @@ import knowledge_health_service
 from studio_routes import post
 
 
+SETTING_STAGES = ("build_bibles", "plan_shots")
+
+
 @post("/api/capability/run")
 def run_preproduction(context):
     capability = context["body"].get("capability")
     if capability not in capability_runner.PREPRODUCTION:
         return None
+    if capability in SETTING_STAGES and not capability_runner.preproduction_state(context["project"])["setting"]:
+        return 400, {"ok": False, "msg": "Choose Period or Modern in Story before visual planning."}
     note = " ".join(str(context["body"].get("note") or "").split())
     revision = None
     if note:            # Dec 7: Redo with what to change; the approved version goes along so only that changes
@@ -66,8 +71,17 @@ def choose_direction(context):
     if not task or not direction:
         return 400, {"ok": False, "msg": "Choose a story direction."}
     result = capability_runner.approve_source_direction(
-        context["project"], task, direction, body.get("remix_note") or "")
+        context["project"], task, direction, body.get("remix_note") or "", setting=body.get("setting"))
     return 200, {"ok": True, "task": task, "msg": result.get("detail")}
+
+
+@post("/api/preproduction/setting")
+def save_setting(context):
+    setting = context["body"].get("setting")
+    if setting not in ("period", "modern"):
+        return 400, {"ok": False, "msg": "Choose Period or Modern."}
+    capability_runner.save_project_setting(context["project"], setting)
+    return 200, {"ok": True, "msg": "Project setting saved."}
 
 
 @post("/api/knowledge-health")

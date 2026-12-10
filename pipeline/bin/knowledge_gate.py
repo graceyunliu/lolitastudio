@@ -197,7 +197,7 @@ def validate_prompt(project, unit, prompt, provenance):
     pack = provenance.get("knowledge_pack")
     if isinstance(pack, dict) and pack.get("name") and pack.get("digest"):
         try:
-            current = capability_tasks.resolve_pack(pack["name"], project_dir)
+            current = capability_tasks.resolve_pack(pack["name"], project_dir, **(pack.get("trigger_context") or {}))
             if current["missing"]:
                 problems.append("knowledge pack is missing: " + ", ".join(current["missing"]))
             elif current["digest"] != pack["digest"] and _changed_sources(pack, current, project_dir):

@@ -139,12 +139,12 @@ capabilities:
     phase: make
     unit: take
     owner: [script_supervisor, cinematographer]
-    inputs: [candidate_take, group_plan, bibles]
+    inputs: [candidate_take, group_plan, bibles, room_and_prop_references]
     knowledge_pack: video_review
     output: take_verdict
     approval: grace_keeps_or_rejects
     runners: [studio_specialist_review, studio_review]
-    crossing: A non-maker checker must open every frame sheet and cite valid timestamps before Grace's keep/reject decision
+    crossing: A non-maker checker must open the take's frame sheets, applicable room and prop references, and any sources cited, with valid timestamps before Grace's keep/reject decision
     bypass: grace_may_still_review_directly
 
   independent_output_check:

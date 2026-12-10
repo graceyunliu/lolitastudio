@@ -111,11 +111,12 @@ VIDEO_REVIEW_SCHEMA = {
         "identity_and_prop_issues": {"type": "array"},
         "recommendation": {"type": "string", "enum": ["keep", "revise", "reject"]},
         "revision_brief": {"type": "string"},
+        "sources_cited": {"type": "array", "items": {"type": "string"}},
         "evidence": {"type": "array", "items": {"type": "object", "properties": {
             "time": {"type": "number"}, "observation": {"type": "string"},
         }, "required": ["time", "observation"]}},
     },
-    "required": ["summary", "continuity_issues", "action_and_camera_issues", "identity_and_prop_issues", "recommendation", "revision_brief", "evidence"],
+    "required": ["summary", "continuity_issues", "action_and_camera_issues", "identity_and_prop_issues", "recommendation", "revision_brief", "sources_cited", "evidence"],
 }
 
 
@@ -240,15 +241,16 @@ PREPRODUCTION = {
                 "directions": {"type": "array", "minItems": 2, "maxItems": 3, "items": {"type": "object", "properties": {
                     "id": {"type": "string"}, "title": {"type": "string"}, "hook": {"type": "string"},
                     "premise": {"type": "string"}, "source_brief": {"type": "string"},
+                    "setting": {"type": "string", "enum": ["period", "modern"]},
                     "used": {"type": "array", "minItems": 3, "items": {"type": "object", "properties": {
                         "path": {"type": "string"}, "library": {"type": "string"}, "why": {"type": "string"}}, "required": ["path", "library", "why"]}},
                     "invented": {"type": "array", "items": {"type": "string"}}},
-                    "required": ["id", "title", "hook", "premise", "source_brief", "used", "invented"]}},
+                    "required": ["id", "title", "hook", "premise", "source_brief", "used", "invented", "setting"]}},
                 "creative_constraints": {"type": "array", "items": {"type": "string"}},
                 "open_questions": {"type": "array", "items": {"type": "string"}},
             }, "required": ["title", "directions", "creative_constraints", "open_questions"],
         },
-        "instruction": "Develop two or three materially different story directions. Preserve canon, cite the supplied library candidates actually used, and clearly mark every important invention. Do not collapse the options into one answer.",
+        "instruction": "Develop two or three materially different story directions. Preserve canon, cite the supplied library candidates actually used, and clearly mark every important invention. Suggest period or modern for each direction so Grace can confirm it. Do not collapse the options into one answer.",
     },
     "design_structure": {
         "seat": "showrunner",
@@ -446,7 +448,7 @@ def _source_lines(task, pipe):
     return "\n".join(f"- {os.path.join(root, p)}" for p in paths)
 
 
-def _verify_execution(project, task, result, card, pipe, *, required_sources=None, receipt_file="execution.yaml"):
+def _verify_execution(project, task, result, card, pipe, *, required_sources=None, required_reads=None, receipt_file="execution.yaml"):
     """Fail closed unless the seat's trace proves it retrieved its assigned knowledge."""
     try:
         tasks.execution_receipt(
@@ -455,6 +457,7 @@ def _verify_execution(project, task, result, card, pipe, *, required_sources=Non
             (result.get("meta") or {}).get("tool_evidence") or [],
             injected_sources=[card],
             required_sources=required_sources,
+            required_reads=required_reads,
             receipt_file=receipt_file,
             pipe=pipe,
         )
@@ -544,13 +547,20 @@ def _sub_call(project, task, seat_id, tag, prompt, schema, directory, pipe):
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(directory, task["artifact_dir"], f"system-{tag}.md")
     _write_system(system, card, "This is a Studio production task. Return the complete structured artifact requested by the response schema. Do not edit project files; Grace approves the staged result first.")
-    sources = _source_lines(task, pipe)
-    result = room.call_seat(seat, "task", prompt + "\n\nReopen every source assigned to this production task now:\n" + sources,
+    root = os.path.dirname(pipe)
+    only = [card]
+    if seat_id == "production_designer":
+        only.append(os.path.join(directory, "scenes.yaml"))
+        only.extend(os.path.join(root, row["path"]) for row in task["knowledge_pack"]["sources"]
+                    if row["source"] == "kb/guzhuang/architecture.md")
+    sources = "\n".join(f"- {path}" for path in only)
+    result = room.call_seat(seat, "task", prompt + "\n\nOpen the assigned sources before responding:\n" + sources,
                             system, directory, room=str(project), turn=f"{task['id']}-{tag}", response_schema=schema)
     if result.get("status") == "ok":
         try:
             tasks.execution_receipt(project, task["id"], (result.get("meta") or {}).get("tool_evidence") or [],
-                                    injected_sources=[card], receipt_file=f"execution-{tag}.yaml", pipe=pipe)
+                                    injected_sources=[card], only_sources=only, required_sources=only,
+                                    receipt_file=f"execution-{tag}.yaml", pipe=pipe)
         except tasks.CapabilityTaskError as exc:
             return {"status": "error", "error": str(exc)}
     return result
@@ -805,7 +815,9 @@ def preproduction_state(project, pipe=tasks.PIPE):
     for task in tasks.list_tasks(project, pipe):
         if task.get("capability") in PREPRODUCTION and task["capability"] not in latest:
             latest[task["capability"]] = task
-    return {"stages": [{"capability": name, "done": checks[name], "task": latest.get(name)} for name in order], "next": next_capability, "complete": next_capability is None}
+    setting = tasks.project_setting(_load(os.path.join(directory, "project.yaml")))
+    return {"stages": [{"capability": name, "done": checks[name], "task": latest.get(name)} for name in order],
+            "next": next_capability, "complete": next_capability is None, "setting": setting}
 
 
 def _has_rows(path, key):
@@ -935,6 +947,71 @@ The prompt field is exactly the text the video model reads, nothing else: what i
     return tasks.transition(project, task["id"], "needs_approval", detail="Prompt staged; Studio has not changed groups.yaml or spent credits.", pipe=pipe)
 
 
+def video_review_references(directory, group, clip):
+    """Use recorded still references where present, plus the group's approved room and prop masters."""
+    import blocking
+    import geography
+    import images
+    import videogen
+
+    project = tasks._load(os.path.join(directory, "project.yaml"))
+    shots = tasks.task_pack._shots(directory)
+    selected = tasks.task_pack.group_shots(directory, group)
+    scenes = blocking.load_scenes(directory)
+    refs = {}
+    clip_record = os.path.splitext(clip)[0] + ".json"
+    raw = tasks._load(clip_record) if os.path.isfile(clip_record) else {}
+    masters = videogen.project_masters(directory)
+    props = {str(m["id"]) for m in masters if m.get("kind") in ("prop", "weapon")}
+    prop_files = {os.path.basename(str(m.get("file") or "")): m for m in masters if str(m["id"]) in props}
+    for sent in raw.get("sent") or []:
+        if not isinstance(sent, dict):
+            continue
+        file = str(sent.get("file") or "")
+        role = str(sent.get("label") or "")
+        if "room master" not in role.lower() and os.path.basename(file) not in prop_files and not any(
+                word in role.lower() for word in ("prop", "weapon")):
+            continue
+        master = prop_files.get(os.path.basename(file), {})
+        path = images.resolve(directory, os.path.join(directory, "masters"), master.get("file") or file)
+        if not os.path.isfile(path):
+            raise tasks.CapabilityTaskError(f"Recorded review reference is missing: {file}")
+        refs[path] = role or "Recorded prop reference"
+    for key in ("start", "end"):
+        name = raw.get(key)
+        if not isinstance(name, str) or not name:
+            continue
+        still_path = images.resolve(directory, os.path.join(os.path.dirname(os.path.dirname(clip)), "stills"), name)
+        sidecar = os.path.splitext(still_path)[0] + ".json"
+        if not os.path.isfile(sidecar):
+            continue
+        for ref in tasks._load(sidecar).get("references") or []:
+            path, role = ref.get("path"), str(ref.get("role") or "")
+            if path and any(word in role.lower() for word in ("room master", "prop", "weapon")):
+                if not os.path.isfile(path):
+                    raise tasks.CapabilityTaskError(f"Recorded still reference is missing: {path}")
+                refs[path] = role
+    for shot in selected:
+        if not shot.get("room"):
+            continue
+        scene = scenes.get(shot.get("scene"))
+        name = (geography.plan(scene)[0].get(str(shot["room"])) or {}).get("name") or shot["room"]
+        if any(role.startswith(f"approved room master for {name}:") for role in refs.values()):
+            continue
+        room = images.room_reference(directory, project, os.path.dirname(os.path.dirname(clip)), shot, shots, "start")
+        if room:
+            refs.setdefault(*room)
+    for key, row in [(group["id"], group)] + [(shot["id"], shot) for shot in selected]:
+        resolved, missing = videogen.shot_masters(directory, key, row)
+        missing_props = [name for name, _ in missing if name in props]
+        if missing_props:
+            raise tasks.CapabilityTaskError("Missing approved prop reference: " + ", ".join(missing_props))
+        for path, role, name in resolved:
+            if name in props or "prop" in role.lower() or "weapon" in role.lower():
+                refs.setdefault(path, role)
+    return refs
+
+
 def run_video_review(project, group_id, take, pipe=tasks.PIPE):
     directory = tasks.project_dir(project, pipe)
     group = _group(directory, group_id)
@@ -944,10 +1021,17 @@ def run_video_review(project, group_id, take, pipe=tasks.PIPE):
     task = tasks.prepare(project, "review_video", scope={"group": group_id, "take": os.path.basename(clip)},
                          inputs={"group": group, "take": os.path.basename(clip)}, runner="studio_seat_task", pipe=pipe)
     tasks.transition(project, task["id"], "running", pipe=pipe)
+    try:
+        refs = video_review_references(directory, group, clip)
+    except (ValueError, OSError, yaml.YAMLError) as exc:
+        return tasks.transition(project, task["id"], "failed", detail=f"Review reference unavailable: {exc}", pipe=pipe)
     task_dir = os.path.join(directory, task["artifact_dir"])
     import cold_read
     fps = 4 if any(word in yaml.safe_dump(group, allow_unicode=True).lower() for word in ("fight", "combat", "打", "战")) else 2
-    sheets, duration = cold_read.frame_sheets(clip, task_dir, fps=fps, per_sheet=12, width=300)
+    try:
+        sheets, duration = cold_read.frame_sheets(clip, task_dir, fps=fps, per_sheet=12, width=300)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        return tasks.transition(project, task["id"], "failed", detail=f"Could not build review frame evidence: {exc}", pipe=pipe)
     if not complete_frame_sheets(sheets, duration, fps):
         return tasks.transition(project, task["id"], "failed", detail="Could not build review frame evidence.", pipe=pipe)
     seat = _seat("script_supervisor")
@@ -956,6 +1040,7 @@ def run_video_review(project, group_id, take, pipe=tasks.PIPE):
     system = os.path.join(task_dir, "system.md")
     _write_system(system, card, "This is a Studio production review. You did not make this take. Inspect every supplied frame sheet and return a structured review with timestamped observable evidence. Do not edit project files and do not make the final keep/reject decision for Grace.")
     sheet_lines = "\n".join(f"- {row['file']} ({row['start']:.2f}s–{row['end']:.2f}s)" for row in sheets)
+    reference_lines = "\n".join(f"- {path} ({role})" for path, role in refs.items()) or "None recorded for this group."
     prompt = f"""Review take {os.path.basename(clip)} for group {group_id} against the approved group plan and production knowledge.
 
 Reopen every selected source now:
@@ -964,15 +1049,22 @@ Reopen every selected source now:
 Frame sheets to inspect, all of them, in order ({fps} frames per second):
 {sheet_lines}
 
+Room and prop references to open:
+{reference_lines}
+
 Approved group plan:
 {yaml.safe_dump(tasks.task_pack.slim_group(group), allow_unicode=True, sort_keys=False)}
 
-Name observable continuity, action/camera, identity, costume, weapon or prop failures. Cite exact timestamps from the sheets in evidence. Recommend keep, revise or reject, then give one concrete revision brief. Grace makes the final decision.
+Name observable continuity, action/camera, identity, costume, weapon or prop failures. Cite exact timestamps from the sheets in evidence. List any other file sources you cite in sources_cited. Recommend keep, revise or reject, then give one concrete revision brief. Grace makes the final decision.
 """
     response = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=VIDEO_REVIEW_SCHEMA)
     if response.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=response.get("error") or response.get("status"), pipe=pipe)
-    failed = _verify_execution(project, task, response, card, pipe, required_sources=[row["file"] for row in sheets])
+    cited = response["artifact"].get("sources_cited") or []
+    if not isinstance(cited, list) or any(not isinstance(path, str) or not path.strip() for path in cited):
+        return tasks.transition(project, task["id"], "failed", detail="The video reviewer returned invalid source paths.", pipe=pipe)
+    required_images = [row["file"] for row in sheets] + list(refs)
+    failed = _verify_execution(project, task, response, card, pipe, required_sources=cited, required_reads=required_images)
     if failed:
         return failed
     for key in ("continuity_issues", "action_and_camera_issues", "identity_and_prop_issues"):   # any item shape (Dec 7)
@@ -1254,7 +1346,18 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE):
     return tasks.transition(project, task_id, "completed", detail=f"Approved {capability.replace('_', ' ')} and wrote its canonical project artifacts.", pipe=pipe)
 
 
-def approve_source_direction(project, task_id, direction_id, remix_note="", pipe=tasks.PIPE):
+def save_project_setting(project, setting, pipe=tasks.PIPE):
+    if setting not in ("period", "modern"):
+        raise tasks.CapabilityTaskError("Choose Period or Modern.")
+    path = os.path.join(tasks.project_dir(project, pipe), "project.yaml")
+    with take_lock(path):
+        with open(path, encoding="utf-8") as fh:
+            config = yaml.safe_load(fh) or {}
+        config.setdefault("project", {})["setting"] = setting
+        atomic_write(path, yaml.safe_dump(config, allow_unicode=True, sort_keys=False), recover=True)
+
+
+def approve_source_direction(project, task_id, direction_id, remix_note="", pipe=tasks.PIPE, *, setting=None):
     directory = tasks.project_dir(project, pipe)
     task = tasks.load_task(project, task_id, pipe)
     if task.get("capability") != "develop_source" or task.get("status") != "needs_approval":
@@ -1263,6 +1366,10 @@ def approve_source_direction(project, task_id, direction_id, remix_note="", pipe
     direction = next((row for row in artifact.get("directions") or [] if str(row.get("id")) == str(direction_id)), None)
     if not direction:
         raise tasks.CapabilityTaskError("choose one of the staged story directions")
+    if setting is not None and setting not in ("period", "modern"):
+        raise tasks.CapabilityTaskError("Choose Period or Modern before saving the direction.")
+    if direction.get("setting") and setting is None:
+        raise tasks.CapabilityTaskError("Confirm the setting before saving the direction.")
     note = " ".join(str(remix_note or "").split())[:2000]
     title = str(direction.get("title") or artifact.get("title") or "Source brief").strip()
     brief = str(direction.get("source_brief") or "").strip()
@@ -1273,8 +1380,10 @@ def approve_source_direction(project, task_id, direction_id, remix_note="", pipe
     os.makedirs(os.path.dirname(source_path), exist_ok=True)
     with take_lock(source_path):
         write_text(source_path, text, recover=True)
+    if setting:
+        save_project_setting(project, setting, pipe)
     provenance = {"task": task_id, "selected_direction": direction.get("id"), "used": direction.get("used") or [],
-                  "invented": direction.get("invented") or [], "remix_note": note or None,
+                  "invented": direction.get("invented") or [], "remix_note": note or None, "setting": setting,
                   "supplied": (task.get("inputs") or {}).get("library_candidates") or [],
                   "knowledge_pack": task.get("knowledge_pack")}
     _write_yaml(directory, "source/source-provenance.yaml", provenance)

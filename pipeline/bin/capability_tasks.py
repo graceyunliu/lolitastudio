@@ -61,6 +61,14 @@ def project_modules(directory):
     return set((data.get("project") or data).get("modules") or [])
 
 
+def project_setting(config):
+    pr = config.get("project") or config
+    setting = pr.get("setting")
+    if setting in ("period", "modern"):
+        return setting
+    return "period" if "historical" in (pr.get("modules") or []) else None
+
+
 def select_pack(capability, directory, model=None, pipe=PIPE):
     cap = catalog(pipe).get(capability)
     if not cap:
@@ -87,7 +95,7 @@ def _merge_pack(name, all_packs, seen=None):
     row = all_packs.get(name)
     if not row:
         raise CapabilityTaskError(f"unknown knowledge pack: {name}")
-    base = {"required": [], "project_inputs": [], "optional_project_inputs": [], "conditional": {}}
+    base = {"required": [], "project_inputs": [], "optional_project_inputs": [], "conditional": {}, "when": []}
     if row.get("extends"):
         base = _merge_pack(row["extends"], all_packs, seen | {name})
     for key in ("required", "project_inputs", "optional_project_inputs"):
@@ -96,6 +104,7 @@ def _merge_pack(name, all_packs, seen=None):
     for key, values in (row.get("conditional") or {}).items():
         cond[key] = list(dict.fromkeys((cond.get(key) or []) + (values or [])))
     base["conditional"] = cond
+    base["when"] = base["when"] + (row.get("when") or [])
     return base
 
 
@@ -123,12 +132,22 @@ def _sha(path):
     return h.hexdigest()
 
 
-def resolve_pack(name, project, pipe=PIPE):
+def resolve_pack(name, project, pipe=PIPE, *, model=None, phase=None, group=None):
     directory = project_dir(project, pipe)
     root = os.path.dirname(pipe)
     merged = _merge_pack(name, packs(pipe))
     required_sources = list(merged["required"]) + list(merged["project_inputs"])
     optional_sources = list(merged.get("optional_project_inputs") or [])
+    if merged["when"]:
+        import lgc
+        raw = _load(os.path.join(directory, "project.yaml"))
+        facts = raw if "project" in raw else {"project": raw}
+        shots = task_pack._shots(directory)
+        if group:
+            selected = next((g for g in task_pack._groups(directory) if str(g.get("id")) == str(group)), {})
+            shots = task_pack.group_shots(directory, selected)
+        matches = lgc.active_lessons(facts, shots, phase, lessons=merged["when"], model=model, strict=True)
+        required_sources.extend(path for rule, _ in matches for path in rule["files"])
     sources = required_sources + optional_sources
     for module in sorted(project_modules(directory)):
         sources += (merged.get("conditional") or {}).get(module, [])
@@ -180,7 +199,9 @@ def prepare(project, capability, scope=None, inputs=None, model=None, runner=Non
     if not cap:
         raise CapabilityTaskError(f"unknown capability: {capability}")
     pack_name = select_pack(capability, directory, model=model, pipe=pipe)
-    pack = resolve_pack(pack_name, directory, pipe=pipe)
+    pack_context = {"model": model, "phase": cap.get("phase"), "group": (scope or {}).get("group")}
+    pack = resolve_pack(pack_name, directory, pipe=pipe, **pack_context)
+    pack["trigger_context"] = pack_context
     if pack["missing"]:
         raise CapabilityTaskError("missing knowledge-pack inputs: " + ", ".join(pack["missing"]))
     if (scope or {}).get("group"):
@@ -258,7 +279,7 @@ def _evidence_path(path, directory, root):
         return value
 
 
-def execution_receipt(project, task_id, tool_evidence, *, injected_sources=None, required_sources=None, receipt_file="execution.yaml", pipe=PIPE):
+def execution_receipt(project, task_id, tool_evidence, *, injected_sources=None, required_sources=None, only_sources=None, required_reads=None, receipt_file="execution.yaml", pipe=PIPE):
     """Prove required pack reads from observed tool calls, not the model's prose."""
     directory = project_dir(project, pipe)
     root = os.path.dirname(pipe)
@@ -276,11 +297,18 @@ def execution_receipt(project, task_id, tool_evidence, *, injected_sources=None,
     read_paths = {row.get("path") for row in observed if row.get("ok") and row.get("tool") in ("Read", "Grep") and row.get("path")}
     kp = task.get("knowledge_pack") or {}
     required = set(kp["read_sources"]) if kp.get("read_sources") else {row["path"] for row in kp.get("sources") or []}
-    required.update(_evidence_path(path, directory, root) for path in (required_sources or []))
+    must_open = {_evidence_path(path, directory, root) for path in (required_reads or [])}
+    explicit = {_evidence_path(path, directory, root) for path in (required_sources or [])} | must_open
+    required.update(explicit)
     # a video cannot be read as text: the reviewer looks at the frame sheets cut from it (those stay required), so the clip itself is not
     # a required read. Without this every video review failed on Dec 8 ("agent skipped required knowledge: ...mp4") and Keep stayed off.
     required = {r for r in required if not str(r).lower().endswith((".mp4", ".mov"))}
-    missing = sorted(required - read_paths - injected)
+    # Dec 8: a second seat inside one task (the Production designer drawing floor plans) was held to every file of the whole task,
+    # including ones that did not exist yet or that its prompt already carries. only_sources limits the proof to what that seat needs.
+    if only_sources is not None:
+        required = {_evidence_path(path, directory, root) for path in only_sources} | explicit
+    opened = {row.get("path") for row in observed if row.get("ok") and row.get("tool") == "Read"}
+    missing = sorted((required - read_paths - injected) | (must_open - opened))
     tools = sorted({row["tool"] for row in observed})
     receipt = {"task": task_id, "required_sources": sorted(required), "injected_sources": sorted(injected),
                "observed": observed, "tools_used": tools, "missing_sources": missing, "ok": not missing and bool(read_paths)}

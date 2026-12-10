@@ -38,8 +38,10 @@ packs:
       - pipeline/team/cards/production_designer.md
       - pipeline/team/cards/creative_director.md
       - kb/shenmei/palettes.md
-      - kb/guzhuang/formulas.md
       - kb/shenmei/taste-profile.md
+    when:
+      - trigger: {setting: period}
+        files: [kb/guzhuang/formulas.md]
     project_inputs: [project.yaml, source/, structure/]
 
   shot_planning:
@@ -49,14 +51,17 @@ packs:
       - pipeline/team/cards/script_supervisor.md
       - kb/craft/camera-moves.md
       - kb/craft/composition.md
-      - kb/guzhuang/formulas.md
-      - kb/guzhuang/eras.md
-      - kb/guzhuang/lessons.md
-      - kb/guzhuang/architecture.md
       - kb/shenmei/templates.md
       - kb/shenmei/palettes.md
       - kb/craft/to-try.md
       - kb/shenmei/taste-profile.md
+    when:
+      - trigger: {setting: period}
+        files:
+          - kb/guzhuang/formulas.md
+          - kb/guzhuang/eras.md
+          - kb/guzhuang/lessons.md
+          - kb/guzhuang/architecture.md
     conditional:
       dialogue:
         - kb/craft/dialogue-scenes.md
@@ -75,7 +80,7 @@ packs:
     required:
       - pipeline/team/cards/script_supervisor.md
       - pipeline/team/cards/cinematographer.md
-    project_inputs: [project.yaml, shots.yaml, groups.yaml, takes.csv, bibles/, media/clips/]
+    project_inputs: [project.yaml, shots.yaml, groups.yaml, takes.csv, bibles/]
 
   output_check:
     required:
@@ -138,9 +143,11 @@ packs:
   group_prompt:
     required:
       - pipeline/team/cards/seedance_engineer.md
-      - kb/craft/seedance-prompting.md
       - kb/craft/camera-moves.md
       - pipeline/rules/models.yaml
+    when:
+      - trigger: {video_model: seedance}
+        files: [kb/craft/seedance-prompting.md]
     project_inputs:
       - project.yaml
       - shots.yaml
@@ -181,9 +188,11 @@ packs:
     required:
       - pipeline/team/cards/cinematographer.md
       - kb/craft/camera-moves.md
-      - kb/craft/flythrough.md
       - pipeline/rules/models.yaml
       - kb/craft/to-try.md
+    when:
+      - trigger: {video_model: eigen}
+        files: [kb/craft/flythrough.md]
     project_inputs:
       - project.yaml
       - shots.yaml

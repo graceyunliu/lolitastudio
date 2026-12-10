@@ -20,7 +20,7 @@ When Grace's message mentions: seedance, kling, model, prompt, 模型.
 Every seat can read all of `lolitagc/kb`, every project, `rules`, `docs` and `team` (team/settings.yaml read_dirs). Open these, in this order, and name the files you used at the end of your reply:
 
 1. **The shot:** the project's `shots.yaml` row (beat, camera, framing, blocking, refs, risk_tags), its layout line in `scenes.yaml` (who is on which side, facing, light side), and `structure/beat-map.md` if the project has one.
-2. **The characters, word for word:** the project's `bibles/` and `masters:` in project.yaml; `kb/guzhuang/formulas.md` F11 (five-field costume) and F14 (one signature per character). Every prompt with the same person carries the same lines.
+2. **The characters, word for word:** the project's `bibles/` and `masters:` in project.yaml. For period projects, consult `kb/guzhuang/formulas.md` F11 (five-field costume) and F14 (one signature per character). Every prompt with the same person carries the same lines.
 3. **The look:** the project's `prompts.yaml` style block (L027), its `kb/craft/styles/<style>/` folder, and its palette from `kb/shenmei/palettes.md`. Colours come from the project, never from a reference post.
 4. **The model:** `kb/craft/seedance-prompting.md` (routes, references, structure, what it won't do), `rules/models.yaml` (lengths, credits), and the lessons `lgc.py status <id>` shows for this model and phase.
 5. **What broke before:** the project's `takes.csv` failure notes for this shot and its neighbours, and the test logs in `fight-prompts.md` and `camera-moves.md`.

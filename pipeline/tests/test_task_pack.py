@@ -9,8 +9,11 @@ skipped read still failing closed.
 import os, sys, tempfile, unittest, warnings
 warnings.simplefilter("ignore", ResourceWarning)
 import yaml
+from pathlib import Path
+from unittest.mock import patch
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bin"))
 import capability_tasks as C
+import capability_runner as runner
 import knowledge_gate as KG
 import task_pack as TP
 
@@ -60,6 +63,84 @@ class ScopedPack(unittest.TestCase):
         self.temp, self.pipe, self.d = fixture()
         self.root = os.path.dirname(self.pipe)
         self.addCleanup(self.temp.cleanup)
+
+    def test_conditional_files_follow_confirmed_setting_and_task_model(self):
+        cfg = Path(self.pipe) / "rules" / "knowledge-packs.yaml"
+        doc = yaml.safe_load(cfg.read_text())
+        has = doc["packs"]["group_prompt"]
+        has["when"] = [
+            {"trigger": {"setting": "period"}, "files": ["kb/craft/period.md"]},
+            {"trigger": {"video_model": "seedance"}, "files": ["kb/craft/guide.md"]},
+        ]
+        put(str(cfg), doc, True)
+        for name in ("period", "guide"):
+            put(os.path.join(self.root, "kb", "craft", name + ".md"), name)
+        for setting, model, expected in (
+            ("modern", "seedance25", {"guide.md"}),
+            ("period", "eigen_h3", {"period.md"}),
+            (None, "wan3", set()),
+        ):
+            project = {"modules": ["historical"] if setting else [], "video_model": "kling4"}
+            if setting:
+                project["setting"] = setting
+            put(os.path.join(self.d, "project.yaml"), {"project": project}, True)
+            kp = C.resolve_pack("group_prompt", self.d, self.pipe, model=model)
+            found = {Path(row["source"]).name for row in kp["sources"]} & {"guide.md", "period.md"}
+            self.assertEqual(found, expected)
+
+    def test_video_review_requires_own_sheets_and_references_but_not_sibling_take(self):
+        rules = Path(__file__).resolve().parents[1] / "rules"
+        for name in ("knowledge-packs.yaml", "capabilities.yaml"):
+            put(os.path.join(self.pipe, "rules", name), (rules / name).read_text())
+        for card in ("script_supervisor", "cinematographer"):
+            put(os.path.join(self.pipe, "team", "cards", card + ".md"), card)
+        d = Path(self.d)
+        clip_dir = d / "media" / "clips"
+        sibling = clip_dir / "G08_v2_last.png"
+        put(str(sibling), "unrelated")
+        put(str(d / "takes.csv"), "shot,file,tool\nG08,G08_v1.mp4,dreamina-web\n")
+        room = d / "masters" / "room.png"
+        prop = d / "masters" / "prop.png"
+        for file in (room, prop):
+            put(str(file), "reference")
+        project = {"project": {}, "masters": [
+            {"id": "prop", "kind": "prop", "file": "masters/prop.png", "approved": True},
+        ]}
+        put(str(d / "project.yaml"), project, True)
+        current_shots = TP._shots(str(d))
+        next(s for s in current_shots if s["id"] == "S08").update(room="gallery", refs=["prop"])
+        put(str(d / "shots.yaml"), {"shots": current_shots}, True)
+        put(str(d / "scenes.yaml"), {"scenes": [{"id": 2, "floor_plan": {"rooms": [
+            {"id": "gallery", "master": {"file": "masters/room.png", "approved": True}},
+        ]}}]}, True)
+        current = set()
+
+        def sheets(clip, task_dir, **kwargs):
+            sheet = Path(task_dir) / "frames-01.jpg"
+            sheet.touch()
+            return [{"file": str(sheet), "start": 0, "end": 2}], 2
+
+        def call(seat, kind, prompt, system, directory, **kwargs):
+            paths = [line[2:].split(" (", 1)[0] for line in prompt.splitlines() if line.startswith("- /")]
+            self.assertNotIn(str(sibling), paths)
+            expected = [p for p in paths if p.endswith("frames-01.jpg") or p in (str(room), str(prop))]
+            self.assertEqual(len(expected), 3)
+            reads = [{"tool": "Read", "path": p, "ok": True} for p in paths if Path(p).name not in current]
+            return {"status": "ok", "meta": {"tool_evidence": reads}, "artifact": {
+                "summary": "The action reads.", "recommendation": "keep", "revision_brief": "",
+                "evidence": [{"time": 0.5, "observation": "The room layout is stable."}],
+            }}
+
+        with patch.object(runner, "_seat", return_value={"id":"script_supervisor", "card":"cards/script_supervisor.md"}), \
+             patch("cold_read.frame_sheets", side_effect=sheets), patch.object(runner.room, "call_seat", side_effect=call):
+            for missing in ("frames-01.jpg", "room.png", "prop.png", None):
+                current.clear()
+                if missing:
+                    current.add(missing)
+                task = runner.run_video_review("p1", "G08", "G08_v1.mp4", self.pipe)
+                self.assertEqual(task["status"], "failed" if missing else "needs_approval", task.get("detail"))
+                if missing:
+                    self.assertIn(missing, task["detail"])
 
     def test_the_task_reads_far_less_and_keeps_what_it_needs(self):
         kp = prep(self.pipe)["knowledge_pack"]

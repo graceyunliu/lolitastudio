@@ -80,6 +80,27 @@ class IndependentCheckerTest(unittest.TestCase):
         self.assertFalse(result["ok"])
         write.assert_not_called()
 
+    def test_auto_review_stops_evidence_failures_and_caps_transient_retries(self):
+        from datetime import datetime, timezone
+        now = datetime.now(timezone.utc)
+        def failed(take, detail):
+            return {"scope": {"take": take}, "status": "failed", "detail": detail}
+        evidence = failed("evidence.mp4", "agent skipped required knowledge: frames-01.jpg")
+        transient = failed("transient.mp4", "Temporary connection error")
+        self.assertEqual(ui.stopped_auto_reviews([evidence, transient], now), {"evidence.mp4"})
+        self.assertEqual(ui.stopped_auto_reviews([evidence, transient, transient], now),
+                         {"evidence.mp4", "transient.mp4"})
+        weekly = failed("limited.mp4", "You've hit your weekly limit - resets 9pm (America/New_York)")
+        weekly["updated_at"] = now.isoformat()
+        self.assertTrue(ui._waiting_for_limit(weekly, now))
+
+    def test_auto_review_does_not_queue_rejected_downloads(self):
+        jobs = [{"state": "downloaded", "file": f, "shot": "G01"}
+                for f in ("kept.mp4", "rejected.mp4")]
+        with patch("videogen.read_jobs", return_value=jobs), patch.object(ui.lgc, "read_csv", return_value=[]), \
+             patch.object(ui.lgc, "rejected_names", return_value={"rejected.mp4"}):
+            self.assertEqual(ui.take_review_candidates("/tmp/project"), [("kept.mp4", "G01")])
+
     def test_take_checker_requires_recorded_maker(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(Exception):

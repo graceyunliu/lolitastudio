@@ -14,7 +14,7 @@ try:
 except ImportError:                      # pragma: no cover
     ZoneInfo = None
 
-LIMIT_WORDS = ("session limit", "usage limit", "rate limit", "limit reached", "hit your limit")
+LIMIT_WORDS = ("session limit", "weekly limit", "usage limit", "rate limit", "limit reached", "hit your limit")
 SLACK = dt.timedelta(minutes=2)          # wait a little past the stated reset
 UNKNOWN_WAIT = dt.timedelta(minutes=20)  # a limit message with no readable time
 
