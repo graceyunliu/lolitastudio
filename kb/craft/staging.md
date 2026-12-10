@@ -15,8 +15,10 @@ depends on a figure is left out. Written by Claude on Dec 10, 2026 and not yet t
 You decide, per scene: who stands where and faces what, the line, the staging pattern, whose scene it is, a small set
 of camera setups and what each is for, who moves, and which setups cover which beats. That is the staging sheet.
 
-You leave to the Cinematographer: lens within the setup's range, exact framing, the camera move inside a shot, and the
-prompt. You leave to the Production designer: the room, the props, the costumes.
+You set each setup's position, lens and height, because a pair of setups has to match in all three. You leave to the
+Cinematographer: the exact framing within a setup, the camera move inside a shot, and the prompt. If a shot needs a
+different lens, that is a different setup, and it goes on the sheet. You leave to the Production designer: the room,
+the props, the costumes.
 
 Stage the scene first, then place cameras. The book's order: the director's skill is to see the actors and the camera
 in space, and the composition that results. A camera position chosen before the people are placed is a guess.
@@ -32,7 +34,9 @@ half circle. Then a person on the left of frame in one shot is on the left in th
 - The closer a camera sits to the line, the more the viewer is inside the exchange. A camera right on the line is a
   point-of-view shot.
 
-**Crossing the line** is allowed only by one of these, and the sheet names which:
+**Studio's rule comes first: do not cross the line in a third-person scene** (`camera-moves.md`, tested). Plan every
+scene with no crossing. Only when Grace asks for a crossing in a scene do you use one of the book's four ways, and the
+sheet names which:
 1. **A new sight line.** Someone looks at a new person, or a new person enters, and the line is now between them.
 2. **A person moves** across the old line and sets a new one by where they stop or where they are heading.
 3. **The camera moves** across it within a shot, so the viewer travels with it.
@@ -40,6 +44,11 @@ half circle. Then a person on the left of frame in one shot is on the left in th
    camera may be on the other side. The book calls this a quick fix; prefer the first three.
 
 A shot that shows the change of line is the pivot shot.
+
+## Who counts
+
+Stage the people the scene is between. Someone who is present but not part of the exchange (a cat, an extra, a crowd)
+is a bystander: give them a place, list them as a bystander, and leave them out of the pattern and the pairs.
 
 ## The pattern
 
@@ -65,7 +74,7 @@ insert or a follow.
 | Kind | Where the camera is | What it gives |
 |---|---|---|
 | **Master** (two-shot) | The middle point | Everyone in the exchange, and the room. The viewer learns where things are |
-| **Over the shoulder** | A wing, behind one person | The listener's back and the speaker's face. The two stay tied together |
+| **Over the shoulder** | A wing, behind one person | The listener's back and the speaker's face. The two stay tied together. On the sheet it is "on" the person whose face we see |
 | **Angled single** | A wing, the other person out of frame | One face, from outside the exchange |
 | **Point-of-view single** | A wing moved in onto the line | One face, as the other person sees it. The closest the viewer gets |
 | **Profile** | A wing swung out to the side | Both or one in profile. Distance, formality, a standoff |
@@ -100,10 +109,12 @@ it separately.
 
 ## Showing the whole space
 
-Name the one setup that shows the whole room and everyone in it, and say when it comes.
-- **Early**: the viewer knows where everyone is, and close-ups then make sense.
-- **Held back**: start close and reveal the room later. Use it when the reveal is the point.
-Either is fine. Having no such shot is the fault: the viewer never learns the room.
+Name the one setup that shows the whole room and everyone in it.
+- **Studio's rule: the master comes first** (`camera-moves.md`: master shot first, then shot and reverse shot). The
+  viewer learns where everyone is, and the close-ups then make sense.
+- The book also allows holding it back, starting close and revealing the room later. Do that only when Grace asks for
+  a reveal in this scene.
+Having no such shot is the fault: the viewer never learns the room.
 
 ## Movement
 

@@ -19,22 +19,16 @@ def ids(found):
     return sorted((where, rid, level) for where, rid, level, _t in found)
 
 
-# The apartment entry of 罗真与杨也, as the spec writes it.
-GOOD = {
-    "id": "apartment",
-    "cast": {"luozhen": "罗真", "yangye": "杨也"},
-    "marks": {"wall": [3.2, 1.0], "door": [0.5, 4.0], "table": [5.0, -2.0]},
-    "line": ["door", "wall"],
-    "recurring_props": [{"id": "key_ring", "name": "钥匙圈"}],
-    "cameras": {
-        "e_a": {"at": [4.5, -1.5], "facing": 120, "lens": 35, "height": 1.5, "kind": "master"},
-        "e_b": {"at": [3.4, 0.4], "facing": 115, "lens": 85, "height": 1.5, "kind": "over_shoulder", "on": "yangye", "pair": "e_c"},
-        "e_c": {"at": [0.9, 3.4], "facing": -60, "lens": 85, "height": 1.5, "kind": "over_shoulder", "on": "luozhen", "pair": "e_b"},
-        "e_d": {"at": [3.0, 0.5], "facing": -50, "lens": 85, "height": 1.2, "kind": "insert", "on": "key_ring"},
-    },
-    "staging": {"places": {"luozhen": {"at": "wall", "facing": "yangye"}, "yangye": {"at": "door", "facing": "luozhen"}},
-                "pattern": "I", "owner": "luozhen"},
-}
+# The apartment entry of 罗真与杨也, read out of the spec itself, so the spec's example can never drift from the checks.
+# (Review, Dec 10: the first test used a copy of the example with the cat removed, and the real example failed.)
+import re  # noqa: E402
+
+import yaml  # noqa: E402
+
+SPEC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "specs", "SPEC-staging-sheet-2026-12-10.md")
+with open(SPEC, encoding="utf-8") as fh:
+    GOOD = yaml.safe_load(re.search(r"```yaml\n(.*?)```", fh.read(), re.S).group(1))["scenes"][0]
+check("the spec example has the cat as a bystander", (sorted(GOOD["cast"]), GOOD["staging"]["bystanders"]), (["cat", "luozhen", "yangye"], ["cat"]))
 SHOTS = [{"id": "S06", "scene": "apartment", "camera_setup": "e_a"}, {"id": "S07", "scene": "apartment", "camera_setup": "e_b"}]
 
 
@@ -66,7 +60,7 @@ check("place on a mark that does not exist", ids(run(changed(staging__places__ya
       [("scene apartment, yangye", "D2", "must")])
 found = run(changed(staging__places__yangye={"at": "door"}))
 check("no facing", ids(found), [("scene apartment, yangye", "D2", "must")])
-check("the text names the valid choices", "wall, door, table, luozhen" in found[0][3], True)
+check("the text names the valid choices", "wall, door, table, inner_door, luozhen, cat" in found[0][3], True)
 check("facing oneself is not a facing", ids(run(changed(staging__places__yangye={"at": "door", "facing": "yangye"}))),
       [("scene apartment, yangye", "D2", "must")])
 check("degrees are a facing", run(changed(staging__places__yangye={"at": "door", "facing": 270})), [])
@@ -82,14 +76,14 @@ check("single with two people", ids(run(changed(staging__pattern="single"))), [(
 check("none is allowed", run(changed(staging__pattern="none")), [])
 
 # D3: three people
-three = changed(cast={"luozhen": "罗真", "yangye": "杨也", "mother": "母亲"},
+three = changed(cast={"luozhen": "罗真", "yangye": "杨也", "mother": "母亲", "cat": "奶牛猫"},
                 staging__places__mother={"at": "table", "facing": "luozhen"}, staging__pattern="A")
 check("three people, no pairs", ids(run(three)), [("scene apartment", "D3", "must")])
 three["staging"]["exchanges"] = [{"pair": ["luozhen", "yangye"], "beats": ["B08"]}, {"pair": ["luozhen", "mother"], "beats": ["B09"]}]
 check("three people with pairs", run(three), [])
 three["staging"]["exchanges"] = [{"pair": ["luozhen", "ghost"]}, {"pair": ["mother", "mother"]}, {"pair": ["luozhen"]}]
 check("bad pairs", [f[1] for f in run(three)], ["D3", "D3", "D3"])
-check("I with three people needs the pairs too", ids(run(changed(cast={"a": "A", "b": "B", "c": "C"},
+check("I with three people needs the pairs too", ids(run(changed(cast={"a": "A", "b": "B", "c": "C"}, recurring_props=None,
       staging={"places": {k: {"at": "wall", "facing": "door"} for k in "abc"}, "pattern": "I", "owner": "neutral"},
       cameras={"m": {"at": [0, 0], "kind": "master"}}), shots=[])), [("scene apartment", "D3", "must")])
 
@@ -103,18 +97,18 @@ check("neutral is a choice", [f for f in run(changed(staging__owner="neutral")) 
 # D4: kinds and subjects
 check("kind missing", ids(run(changed(cameras__e_a__kind=None))), [("scene apartment", "D6", "advice"), ("scene apartment, setup e_a", "D4", "must")])
 check("kind not on the list", [f[1] for f in run(changed(cameras__e_d__kind="closeup"))], ["D4"])
-check("a single with no subject", ids(run(changed(cameras__e_b__on=None))), [("scene apartment, setup e_b", "D4", "must")])
-check("a single on a prop is refused", ids(run(changed(cameras__e_b__on="key_ring"))), [("scene apartment, setup e_b", "D4", "must")])
-check("an insert on a prop, a mark or a person", [run(changed(cameras__e_d__on=x)) for x in ("key_ring", "table", "luozhen")], [[], [], []])
-check("an insert on nothing known", ids(run(changed(cameras__e_d__on="vase"))), [("scene apartment, setup e_d", "D4", "must")])
-check("props can be passed in", run(changed(cameras__e_d__on="vase"), props={"vase"}), [])
-check("a master needs no subject", run(changed(cameras__e_a__on=None)), [])
+check("a single with no subject", ids(run(changed(cameras__e_b__subject=None))), [("scene apartment, setup e_b", "D4", "must")])
+check("a single on a prop is refused", ids(run(changed(cameras__e_b__subject="key_ring"))), [("scene apartment, setup e_b", "D4", "must")])
+check("an insert on a prop, a mark or a person", [run(changed(cameras__e_d__subject=x)) for x in ("key_ring", "table", "luozhen")], [[], [], []])
+check("an insert on nothing known", ids(run(changed(cameras__e_d__subject="vase"))), [("scene apartment, setup e_d", "D4", "must")])
+check("props can be passed in", run(changed(cameras__e_d__subject="vase"), props={"vase"}), [])
+check("a master needs no subject", run(changed(cameras__e_a__subject=None)), [])
 
 # D5: pairs
 check("pair that does not exist", ids(run(changed(cameras__e_b__pair="e_z", cameras__e_c__pair=None))), [("scene apartment, setup e_b", "D5", "must")])
 check("pair not returned", ids(run(changed(cameras__e_c__pair=None))), [("scene apartment, setup e_b", "D5", "must")])
 check("pair of two kinds", [f[1] for f in run(changed(cameras__e_c__kind="pov_single"))], ["D5", "D5"])
-check("pair on the same person", [f[1] for f in run(changed(cameras__e_c__on="yangye"))], ["D5", "D5"])
+check("pair on the same person", [f[1] for f in run(changed(cameras__e_c__subject="yangye"))], ["D5", "D5"])
 check("pair with itself", ids(run(changed(cameras__e_b__pair="e_b", cameras__e_c__pair=None))), [("scene apartment, setup e_b", "D5", "must")])
 
 # D4: a shot cannot invent a setup
@@ -131,6 +125,53 @@ check("the owner is not the closest", ids(found), [("scene apartment", "C2", "ad
 check("it names both setups", "e_b" in found[0][3] and "e_c" in found[0][3] and "罗真" in found[0][3], True)
 check("the owner closer is fine", run(changed(cameras__e_c__lens=135)), [])
 check("neutral has no owner to compare", run(changed(cameras__e_b__lens=200, staging__owner="neutral")), [])
+
+# who counts: a bystander is in the scene and out of the pattern
+no_list = changed(staging__bystanders=None)
+check("the cat not listed as a bystander makes three people", ids(run(no_list)), [("scene apartment", "D3", "must")])
+check("that message says where a watcher goes", "bystanders" in run(no_list)[0][3], True)
+check("a bystander cannot own the scene", ids(run(changed(staging__owner="cat"))), [("scene apartment", "C1", "must")])
+check("a bystander still needs a place", ids(run(changed(staging__places__cat=None))), [("scene apartment, cat", "D2", "must")])
+check("a bystander can be the subject of a single", run(changed(cameras__e_d__kind="angled_single", cameras__e_d__subject="cat")), [])
+check("a bystander who is not in the cast", ids(run(changed(staging__bystanders=["cat", "dog"]))), [("scene apartment", "D1", "must")])
+check("bystanders in the wrong shape", ids(run(changed(staging__bystanders="cat")))[0], ("scene apartment", "D1", "must"))
+check("people()", sorted(SS.people(GOOD)), ["luozhen", "yangye"])
+
+# a name that is both a mark and a person cannot be faced
+both = changed(marks__luozhen=[1.0, 1.0])
+check("mark and person share a name", ("scene apartment", "D2", "must") in ids(run(both)), True)
+
+# over the shoulder: the message says whose face
+check("over the shoulder says whose face", "whose face the camera sees" in run(changed(cameras__e_b__subject=None))[0][3], True)
+
+# malformed values become problems and never raise (a model writes this sheet)
+check("lens as '85mm' is read", run(changed(cameras__e_b__lens="85mm", cameras__e_c__lens="85")), [])
+check("lens as words", ids(run(changed(cameras__e_b__lens="long"))), [("scene apartment, setup e_b", "D4", "must")])
+check("height as a list", ids(run(changed(cameras__e_b__height=[1.5]))), [("scene apartment, setup e_b", "D4", "must")])
+check("at as a mark name", ids(run(changed(cameras__e_a__at="wall"))), [("scene apartment, setup e_a", "D4", "must")])
+check("facing as [x, y]", ids(run(changed(staging__places__yangye={"at": "door", "facing": [3.2, 1.0]}))), [("scene apartment, yangye", "D2", "must")])
+check("a list where a name belongs", [f[1] for f in run(changed(cameras__e_d__subject=["key_ring"]))], ["D4"])
+check("a setup that is not a mapping", ids(run(changed(cameras__e_d="insert on the key ring"))), [("scene apartment, setup e_d", "D4", "must")])
+check("places in the wrong shape", ("scene apartment", "D2", "must") in ids(run(changed(staging__places=["luozhen", "yangye"]))), True)
+check("exchanges in the wrong shape", ("scene apartment", "D3", "must") in ids(run(changed(staging__exchanges="luozhen and yangye"))), True)
+
+JUNK = [None, "", "x", 0, 3.5, True, [], [1, 2], ["a", ["b"]], {}, {"a": 1}, {"pair": None}, [{"pair": [[], {}]}], "85mm", [None, None]]
+paths = ["cast", "marks", "cameras", "recurring_props", "line", "staging__places", "staging__places__yangye", "staging__places__yangye__at",
+         "staging__places__yangye__facing", "staging__bystanders", "staging__pattern", "staging__owner", "staging__exchanges",
+         "cameras__e_b", "cameras__e_b__kind", "cameras__e_b__subject", "cameras__e_b__pair", "cameras__e_b__at", "cameras__e_b__lens",
+         "cameras__e_b__height", "marks__wall"]
+crashes = []
+for path in paths:
+    for junk in JUNK:
+        try:
+            found = run(changed(**{path: junk}), SHOTS + [{"id": "S9", "scene": "apartment", "camera_setup": junk}, junk])
+            bad = [f for f in found if not (isinstance(f, tuple) and len(f) == 4 and all(isinstance(x, str) for x in f))]
+            if bad:
+                crashes.append((path, junk, "bad row"))
+        except Exception as e:      # noqa: BLE001 - the point of the test
+            crashes.append((path, junk, repr(e)[:80]))
+check(f"no malformed value crashes the checks ({len(paths) * len(JUNK)} cases)", crashes[:5], [])
+check("junk at the top", [SS.problems(x) for x in ({}, {"a": None}, {"a": "scene"}, {"a": {"staging": "yes"}})], [[], [], [], []])
 
 # worked out, never asked
 check("inside or outside", [SS.inside(k) for k in ("over_shoulder", "pov_single", "master", "profile", "angled_single", "insert", "follow")],

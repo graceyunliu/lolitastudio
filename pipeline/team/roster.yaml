@@ -121,7 +121,7 @@ seats:
   handbook: Cinematographer
 - id: staging_director
   name: Staging director
-  aliases: [staging, 场面调度, 调度]
+  aliases: [staging director, 场面调度]
   avatar: "🎬"
   lead: creative
   is_lead: false
@@ -131,7 +131,7 @@ seats:
   language: zh
   default: on_call
   model: null
-  forced_by: [staging, blocking, 调度, 站位, 轴线]
+  forced_by: [场面调度, 站位]   # not blocking or 轴线 (the Script supervisor's), not 调度 (job scheduler) or staging (staging environment): review, Dec 10
   owns: [staging, camera setups per scene]
   handbook: null
 - id: copywriter
