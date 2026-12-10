@@ -110,3 +110,5 @@ pipeline/team/pause.json
 pipeline/_backup_*/
 pipeline/projects/_age440-live/
 pipeline/projects/_part-b-gallery-comparison/
+pipeline/team/usage.jsonl
+pipeline/team/setup.json
