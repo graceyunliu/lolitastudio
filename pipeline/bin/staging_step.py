@@ -16,6 +16,9 @@ from xml.sax.saxutils import escape
 
 import yaml
 
+import threading
+import time
+
 import scene_runner
 import staging_sheet
 import studio_files
@@ -360,14 +363,18 @@ def overlay(directory, task, artifact):
     return art
 
 
+_LOCK = threading.RLock()       # Grace's clicks and a one-scene redo can land together; each read-change-write of the decisions is one step
+
+
 def _decide(directory, task, sid, fields):
     path = _state_path(directory, task)
-    state = _load(path)
-    state[str(sid)] = {**(state.get(str(sid)) or {}), **fields}
-    studio_files.write_yaml(path, state)
+    with _LOCK:
+        state = _load(path)
+        state[str(sid)] = {**(state.get(str(sid)) or {}), **fields}
+        studio_files.write_yaml(path, state)
 
 
-def approve_scene(project, task_id, scene_id, who="grace", pipe=None):
+def approve_scene(project, task_id, scene_id, who, pipe=None):
     import capability_runner as cr
     tasks = cr.tasks
     pipe = pipe or tasks.PIPE
@@ -384,7 +391,10 @@ def approve_scene(project, task_id, scene_id, who="grace", pipe=None):
     if entry.get("left"):
         raise tasks.CapabilityTaskError("this sheet still has problems Studio's check refuses: " + "; ".join(entry["left"][:2]))
     when = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
-    _decide(directory, task, scene_id, {"status": "approved", "approved_by": "grace", "approved_at": when})
+    with _LOCK:
+        if tasks.load_task(project, task_id, pipe).get("status") != "needs_approval":
+            raise tasks.CapabilityTaskError("this staging step is no longer waiting for approval")
+        _decide(directory, task, scene_id, {"status": "approved", "approved_by": "grace", "approved_at": when})
     return dict(entry, status="approved", approved_by="grace", approved_at=when)
 
 
@@ -404,14 +414,18 @@ def apply(project, task, artifact, directory, pipe):
     if artifact.get("floor_plans"):
         current = cr._merge_floor_plans(current, artifact["floor_plans"])
     maps = []
+    have = {str(r.get("id")): r for r in current.get("scenes") or [] if isinstance(r, dict)}
     for e in artifact["scenes"]:
         m = {"id": e["id"], **{k: e["sheet"].get(k) for k in FIELDS}}
-        if isinstance(m.get("cast"), list):          # scenes.yaml and the blocking check read cast as {id: name}
-            m["cast"] = {str(c): str(c) for c in m["cast"]}
+        if isinstance(m.get("cast"), list):          # scenes.yaml and the blocking check read cast as {id: name}; names already there stay
+            named = (have.get(str(e["id"])) or {}).get("cast")
+            named = named if isinstance(named, dict) else {}
+            m["cast"] = {str(c): str(named.get(c) or c) for c in m["cast"]}
         maps.append(m)
     current = cr._merge_blocking_maps(current, maps)
     cr._archive(directory, "scenes.yaml", task["id"], pipe)
     cr._write_yaml(directory, "scenes.yaml", current)
+    studio_files.write_yaml(os.path.join(directory, "staging-approved.yaml"), {"task": task["id"], "scenes": len(maps)})
 
 
 # ---- state ----------------------------------------------------------------------------------------------------------------
@@ -422,6 +436,8 @@ def is_done(directory):
     rows = [r for r in (_load(path).get("scenes") or []) if isinstance(r, dict)] if os.path.isfile(path) else []
     if rows and all(isinstance(r.get("staging"), dict) for r in rows):
         return True
+    if os.path.isfile(os.path.join(directory, "staging-approved.yaml")):
+        return False              # it was staged once; scenes rebuilt since (Redo of the bibles) must be staged again, not mistaken for an older project
     shots = _load(os.path.join(directory, "shots.yaml")).get("shots")
     return bool(shots) and not any(isinstance(r.get("staging"), dict) for r in rows)
 
@@ -477,17 +493,21 @@ def change_scene(project, task_id, scene_id, words, pipe=None):
     cast = cast_ids(directory)
     call, source_lines = _seat_calls(cr, project, task, pipe, directory, by_id, cast)
     effort = room.settings().get("repair_effort") or None
-    n = len([f for f in os.listdir(os.path.join(directory, task["artifact_dir"])) if f.startswith("system-") and f.endswith("-change.md")]) + 1
+    n = int(time.time())            # every redo gets its own turn, system file and receipt
+    idx = list(by_id).index(sid) + 1
 
     def make(_):
-        return call(sid, scene_prompt(by_id[sid], directory, cast, source_lines, words, previous=entry.get("sheet")), f"{sid[:8]}-change{n}", verify=True)
+        return call(sid, scene_prompt(by_id[sid], directory, cast, source_lines, words, previous=entry.get("sheet")), f"{idx}-change{n}", verify=True)
 
     result = scene_runner.run_scenes([sid], make, lambda i, sheet: musts(rows_for(i, sheet, by_id[sid])),
-                                     lambda i, sheet, found, k: call(i, repair_prompt(i, sheet, found, k), f"{sid[:8]}-change{n}-fix{k}", effort_=effort),
+                                     lambda i, sheet, found, k: call(i, repair_prompt(i, sheet, found, k), f"{idx}-change{n}-fix{k}", effort_=effort),
                                      record=scene_runner.appender(os.path.join(directory, task["artifact_dir"]), "repair-rows.jsonl"))
     if sid not in result["pieces"]:
         raise tasks.CapabilityTaskError("the Staging director could not redo this scene: " + str(result["errors"].get(sid)))
     new = scene_entry(sid, by_id[sid], result["pieces"][sid])
     new["asked"] = words
-    _decide(directory, task, sid, {k: new[k] for k in ("sheet", "plain", "map", "advice", "left", "status", "approved_by", "approved_at", "asked")})
+    with _LOCK:      # the redo took minutes; Grace may have approved the step meanwhile, and then nothing is changed
+        if tasks.load_task(project, task_id, pipe).get("status") != "needs_approval":
+            raise tasks.CapabilityTaskError("the step was approved while this scene was being redone; nothing was changed. Redo staging to change it.")
+        _decide(directory, task, sid, {k: new[k] for k in ("sheet", "plain", "map", "advice", "left", "status", "approved_by", "approved_at", "asked")})
     return new

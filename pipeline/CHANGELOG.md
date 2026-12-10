@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 20:28: Staging step: the independent review's fixes (AGE-445)
+- bin/staging_step.py: Grace's decisions are written under a lock, and a one-scene redo that finishes after the step was approved changes nothing and says so; approving needs the step to still be waiting; every redo gets its own turn id (the counter never counted); the identity to approve with is required, not defaulted; applying keeps cast names already in scenes.yaml; a staged-once project whose scenes were rebuilt (Redo of the bibles) is no longer mistaken for an older project (marker staging-approved.yaml).
+- tests/test_staging_step.py: a change after approval is refused, rebuilt scenes need staging again, a run in flight beats a set-aside one on the step card, and the weak "waiting for staging" check now looks at the staging stage.
+
 ## 2026-12-10 20:25: The shot plan checks the joins between staged scenes and thinks less on its first call (AGE-445)
 - bin/capability_runner.py: plan_problems also runs scene_runner.join_problems over the staged scenes (the same person in a different costume in the next scene, a recurring prop that ends one scene in a different state than the next starts it, a bad connection), so these reach the repair rounds and the review. Only scenes with a staging sheet are judged; an older project is unaffected. The shot plan's first call is capped at team/settings.yaml plan_first_effort (medium) once the sheets exist, because the cameras are already decided; a project without sheets keeps the CLI default.
 - team/settings.yaml: plan_first_effort: medium.

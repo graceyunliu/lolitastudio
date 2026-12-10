@@ -92,7 +92,7 @@ def main():
     project(root)
 
     state = runner.preproduction_state(root)
-    check("a project with bibles and no plan is waiting for staging", state["next"] if state["stages"][2]["done"] else None, "staging")
+    check("a project with bibles and no plan is waiting for staging", (state["stages"][2]["done"], state["next"]), (True, "staging"))
 
     # s1 clean; s2 has a must (three people, pattern I, no bystanders) that one repair fixes; s3 is advice only
     task, calls = run_task(root, {"s1": GOOD, "s2": NO_BYSTANDER, "s3": NO_MASTER}, {"s2": [GOOD]})
@@ -129,7 +129,7 @@ def main():
         seen.append(prompt)
         return {"status": "ok", "artifact": copy.deepcopy(GOOD), "meta": {}}
 
-    SG.approve_scene(root, task["id"], "s1")
+    SG.approve_scene(root, task["id"], "s1", who="grace")
     with patch.object(room, "call_seat", side_effect=fake_change), patch.object(tasks, "execution_receipt"):
         new = SG.change_scene(root, task["id"], "s3", "put the master back in the room")
     check("one call for one scene", len(seen), 1)
@@ -151,7 +151,7 @@ def main():
         pass
     check("the whole step cannot be approved yet", _refused(root, task["id"]), True)
     for sid in ("s1", "s2", "s3"):
-        SG.approve_scene(root, task["id"], sid)
+        SG.approve_scene(root, task["id"], sid, who="grace")
     art = SG.overlay(root, tasks.load_task(root, task["id"]), yaml.safe_load(open(os.path.join(root, task["artifact_dir"], "artifact.yaml"), encoding="utf-8")))
     check("who and when are recorded", [(e["approved_by"], bool(e["approved_at"])) for e in art["scenes"]], [("grace", True)] * 3)
     runner.approve(root, task["id"])
@@ -162,6 +162,17 @@ def main():
     check("and the cameras", sorted(row["s1"]["cameras"]), ["e_a", "e_b", "e_c"])
     check("the floor plan is kept", row["s1"]["floor_plan"]["rooms"][0]["id"], "hall")
     check("staging is done", SG.is_done(root), True)
+    try:
+        SG.change_scene(root, task["id"], "s3", "too late")
+        check("a change after the step was approved is refused", "no error", "an error")
+    except tasks.CapabilityTaskError:
+        pass
+    import shutil
+    rebuilt = tempfile.mkdtemp(prefix="studio-staging-rebuilt-")
+    shutil.copytree(root, rebuilt, dirs_exist_ok=True)
+    write(os.path.join(rebuilt, "shots.yaml"), {"shots": [{"id": "S01"}]})
+    write(os.path.join(rebuilt, "scenes.yaml"), {"scenes": copy.deepcopy(SCENES)})      # Redo of the bibles wrote the scenes again, with no sheets
+    check("scenes rebuilt after staging are not mistaken for an older project", SG.is_done(rebuilt), False)
 
     # the hand-off: the shot plan chooses setups, never makes them
     staged = SG.staged_scenes(root)
@@ -191,6 +202,18 @@ def main():
     check("the shot plan's first call is capped once the sheets exist, and only then",
           "plan_first_effort" in src and "capability == \"plan_shots\" and staged else None" in src and room.settings().get("plan_first_effort") == "medium", True)
 
+    # a run in flight beats a set-aside one, even when the set-aside one was touched last (the card showed "rejected" and Assign)
+    root4 = tempfile.mkdtemp(prefix="studio-staging4-")
+    project(root4)
+    live = tasks.prepare(root4, "staging", scope={"project": root4}, inputs={"project": root4}, runner="test")
+    tasks.transition(root4, live["id"], "running")
+    old = tasks.prepare(root4, "staging", scope={"project": root4}, inputs={"project": root4}, runner="test")
+    tasks.transition(root4, old["id"], "running")
+    tasks.transition(root4, old["id"], "needs_approval", detail="x")
+    tasks.transition(root4, old["id"], "rejected", detail="set aside by Grace: run again")
+    shown = runner.preproduction_state(root4)["stages"][3]["task"]
+    check("the card shows the run in flight, not the set-aside one", (shown["id"], shown["status"]), (live["id"], "running"))
+
     # a sheet that stays broken after two rounds is kept, shown, and cannot be approved
     root2 = tempfile.mkdtemp(prefix="studio-staging2-")
     project(root2)
@@ -199,7 +222,7 @@ def main():
     art2 = yaml.safe_load(open(os.path.join(root2, task2["artifact_dir"], "artifact.yaml"), encoding="utf-8"))
     check("what is left is shown, grouped by cause", [g["cause"] for g in art2["studio_check_groups"]], ["Pattern and exchanges"])
     try:
-        SG.approve_scene(root2, task2["id"], "s1")
+        SG.approve_scene(root2, task2["id"], "s1", who="grace")
         check("a sheet with a must cannot be approved", "no error", "an error")
     except tasks.CapabilityTaskError:
         pass
