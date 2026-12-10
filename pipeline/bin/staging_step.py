@@ -26,7 +26,8 @@ import studio_files
 CAPABILITY = "staging"
 SEAT = "staging_director"
 FIELDS = ("cast", "marks", "line", "cameras", "staging")          # what an approved sheet writes into scenes.yaml
-LABELS = {"D1": "Who is in the scene", "D2": "Places and what people face", "D3": "Pattern and exchanges",
+LABELS = {
+    "NS": "A scene has no sheet","D1": "Who is in the scene", "D2": "Places and what people face", "D3": "Pattern and exchanges",
           "D4": "Camera setups", "D5": "Paired setups", "D6": "Showing everyone", "C1": "Whose scene it is",
           "C2": "Who is closest", "C3": "Inside or outside", "P6": "Moves"}
 
@@ -208,9 +209,11 @@ def scene_prompt(row, directory, cast, source_lines, note="", previous=None):
     bible = {k: v for k, v in row.items() if k not in ("cameras", "staging")}
     spec = os.path.join(directory, "source", "script-spec.yaml")
     script = open(spec, encoding="utf-8").read()[:9000] if os.path.isfile(spec) else ""
+    brief_path = os.path.join(directory, "source", "source-brief.md")
+    brief = open(brief_path, encoding="utf-8").read()[:3000] if os.path.isfile(brief_path) else ""
     text = f"""{INSTRUCTION}
 
-Studio selected and fingerprinted the knowledge pack below. Reopen every source now; earlier session reading does not count:
+Studio selected and fingerprinted the craft files below. Reopen every one now with Read; earlier session reading does not count. The project's own files (brief, script, bibles) are given to you in this message; do not open them:
 {source_lines}
 
 You are staging this scene only (the others are staged in separate calls). Its id is {row['id']}.
@@ -218,6 +221,9 @@ People you may use (cast ids): {', '.join(cast)}.
 
 The scene's bible and floor plan (use exactly these rooms and doors):
 {_yaml(bible)[:7000]}
+
+The approved source brief (for the story, in brief):
+{brief}
 
 The approved script (use the beats that happen in this scene; keep their ids):
 {script}
@@ -248,9 +254,21 @@ def _seat_calls(cr, project, task, pipe, directory, by_id, cast):
     seat = cr._seat(SEAT)
     card = os.path.join(pipe, "team", seat["card"])
     task_dir = os.path.join(directory, task["artifact_dir"])
-    source_lines = cr._source_lines(task, pipe)
+    # The pack is the craft files only (kb/craft/staging.md, plus dialogue-scenes.md for a dialogue project). The project's own files
+    # (brief, story, bibles, script) are inputs: they are in the prompt, so the director is not held to reopening them (a scene went
+    # unstaged on Dec 10 because it skipped four of them).
+    kp = task["knowledge_pack"]
+    root = os.path.dirname(pipe)
+    craft = [p for p in (kp.get("read_sources") or [r["path"] for r in kp["sources"]]) if str(p).startswith("kb/") or str(p).endswith("staging_director.md")]
+    source_lines = "\n".join(f"- {os.path.join(root, p)}" for p in craft)
 
     def call(sid, prompt, tag, effort_=None, verify=False):
+        got, err = _once(sid, prompt, tag, effort_, verify)
+        if verify and err and "skipped required knowledge" in str(err):       # one more try that names what was skipped
+            got, err = _once(sid, prompt + f"\n\nYour last answer was refused: {err}. Open those files with Read first, then answer.", tag + "b", effort_, verify)
+        return got, err
+
+    def _once(sid, prompt, tag, effort_=None, verify=False):
         system = os.path.join(task_dir, f"system-{tag}.md")
         cr._write_system(system, card, "This is a Studio production task. Return the complete staging sheet the response schema asks for. Do not edit project files; Grace approves the staged result first.")
         result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=f"{task['id']}-{tag}",
@@ -260,7 +278,7 @@ def _seat_calls(cr, project, task, pipe, directory, by_id, cast):
         if verify:      # the seat must have reopened its pack; a scene that skipped it is an error for that scene, not for the run
             try:
                 tasks.execution_receipt(project, task["id"], (result.get("meta") or {}).get("tool_evidence") or [],
-                                        injected_sources=[card], receipt_file=f"execution-{tag}.yaml", pipe=pipe)
+                                        injected_sources=[card], only_sources=craft, receipt_file=f"execution-{tag}.yaml", pipe=pipe)
             except tasks.CapabilityTaskError as exc:
                 return None, str(exc)
         return result.get("artifact") or {}, None
@@ -324,7 +342,7 @@ def scene_entry(sid, row, sheet, error=None, left=None):
     rows = rows_for(sid, sheet, row) if sheet else []
     return {"id": sid, "name": str(row.get("name") or row.get("scene") or sid), "status": "failed" if sheet is None else "staged",
             "sheet": sheet, "plain": plain_lines(sheet), "map": map_svg(sheet), "advice": advice_of(rows),
-            "left": [scene_runner.text_of(r) for r in musts(rows)], "error": error, "approved_by": None, "approved_at": None}
+            "left": [scene_runner.text_of(r) for r in musts(rows)] if sheet else [f"no sheet: {error or 'not staged'}"], "error": error, "approved_by": None, "approved_at": None}
 
 
 def build_artifact(by_id, result, floor_plans=None):
@@ -335,6 +353,9 @@ def build_artifact(by_id, result, floor_plans=None):
         if sheet:
             open_rows += musts(rows_for(sid, sheet, row))
     art = {"scenes": entries, "open_questions": []}
+    failed = [(e["id"], e.get("error")) for e in entries if e["status"] == "failed"]
+    if failed:      # a scene with no sheet is a problem to show, never "ready for review" with nothing open
+        open_rows += [(sid, "NS", "must", f"scene {sid} has no sheet: {err or 'it was not staged'}. Press Change on it to try again.") for sid, err in failed]
     if floor_plans:
         art["floor_plans"] = floor_plans
     if open_rows:

@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 21:01: Staging: a scene is no longer lost for skipping the project's own files; a missing sheet shows as a problem (AGE-445)
+- Found in Grace's first real run: the apartment scene came back "Not staged" because the Staging director skipped four files (idea, source brief, source record, story) the check required, and the step still said "Ready for review" with 0 open risks.
+- bin/staging_step.py: the pack is the craft files only (kb/craft/staging.md, dialogue-scenes.md for dialogue, the seat card); the project's own files are given in the prompt (source brief added) and are no longer required reads, so the receipt asks for the craft files only. A skipped read is asked again once, naming the file, before the scene is given up. A scene with no sheet is now an open problem on the step ("scene X has no sheet: reason") with its reason on its card, so the review never says ready with nothing open.
+- tests/test_staging_step.py: the receipt asks for craft files only, one retry after a skipped read, a missing sheet is an open problem.
 ## 2026-12-10: Weekly moments spec v3, built on the existing pipeline
 - README.md and tech-spec.md: Make this runs the existing preproduction capabilities in order, stops at every review that stops today, starts the next step after each approval, and starts the stills job after plan_shots. The build never approves anything.
 - Matcher and seats run on the Claude plan (claude -p); plan-limit pause and resume; continues after a Studio restart.

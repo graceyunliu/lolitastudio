@@ -101,7 +101,7 @@ def main():
     fixes = [c for c in calls if "(repair round" in c["prompt"]]
     check("one scene per call", [c["turn"].rsplit("-", 2)[-2:] for c in drafts], [["1", "draft"], ["2", "draft"], ["3", "draft"]])
     check("every call is the Staging director", {c["seat"] for c in calls}, {"staging_director"})
-    check("a draft reopens its sources", all("Reopen every source" in c["prompt"] for c in drafts), True)
+    check("a draft reopens its sources", all("Reopen every one now with Read" in c["prompt"] and "kb/craft/staging.md" in c["prompt"] and "source-brief.md" not in c["prompt"].split("Reopen every one now")[1].split("You are staging")[0] for c in drafts), True)
     check("the pack is the card, staging.md and, for dialogue, dialogue-scenes.md", sorted(
         os.path.basename(r["path"]) for r in tasks.load_task(root, task["id"])["knowledge_pack"]["sources"] if "/kb/" in "/" + r["path"] or "cards/" in r["path"]),
         ["dialogue-scenes.md", "staging.md", "staging_director.md"])
@@ -213,6 +213,30 @@ def main():
     tasks.transition(root4, old["id"], "rejected", detail="set aside by Grace: run again")
     shown = runner.preproduction_state(root4)["stages"][3]["task"]
     check("the card shows the run in flight, not the set-aside one", (shown["id"], shown["status"]), (live["id"], "running"))
+
+    # a scene whose director skipped the craft files: asked once more; the receipt asks for the craft files only, not the project's own
+    root5 = tempfile.mkdtemp(prefix="studio-staging5-")
+    project(root5)
+    receipts = []
+
+    def receipt(project_, task_id, evidence, **kw):
+        receipts.append(kw)
+        if len(receipts) == 1:
+            raise tasks.CapabilityTaskError("agent skipped required knowledge: kb/craft/staging.md")
+
+    def fake5(seat, kind, prompt, sysfile, cwd, holder=None, room=None, turn=None, response_schema=None, effort=None):
+        return {"status": "ok", "artifact": copy.deepcopy(GOOD), "meta": {}}
+
+    with patch.object(room, "call_seat", side_effect=fake5), patch.object(tasks, "execution_receipt", side_effect=receipt):
+        task5 = runner.run_preproduction(root5, "staging")
+    only = receipts[0]["only_sources"]
+    check("the receipt asks only for the craft files", (all(p_.startswith("kb/") or p_.endswith("staging_director.md") for p_ in only), any(p_.endswith("staging.md") for p_ in only)), (True, True))
+    check("a skipped read is asked again once, then the scene is staged", [e["status"] for e in art_of(root5, task5)["scenes"]][0], "staged")
+
+    # a scene that could not be staged is a problem on the step, never "ready for review" with nothing open
+    failed_art = SG.build_artifact({"s1": SCENES[0], "s2": SCENES[1]}, {"pieces": {"s1": copy.deepcopy(GOOD)}, "errors": {"s2": "agent skipped required knowledge: x"}})
+    check("a scene with no sheet is an open problem on the step", ("scene s2 has no sheet" in " ".join(failed_art.get("studio_check") or []), [e["status"] for e in failed_art["scenes"]]), (True, ["staged", "failed"]))
+    check("and its card says what is left", failed_art["scenes"][1]["left"][0].startswith("no sheet"), True)
 
     # a sheet that stays broken after two rounds is kept, shown, and cannot be approved
     root2 = tempfile.mkdtemp(prefix="studio-staging2-")
