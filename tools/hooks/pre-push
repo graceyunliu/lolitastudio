@@ -1,0 +1,48 @@
+#!/bin/sh
+# Studio pre-push (Grace, Dec 9): the full browser suite (bin/check ui, about 4 minutes) runs by itself before a
+# BIG push, never by hand and never on every push. "Big" = since the last time the full suite passed, the screen
+# files have changed in 3 or more commits, or by 150 or more lines. Smaller pushes go through and the changes
+# keep adding up until they reach that size. A passing run records the commit in .git/studio-ui-last-pass.
+SCREEN='^pipeline/bin/(ui\.html|demand\.html|ui\.py|studio_routes\.py|studio_preproduction_routes\.py)$'
+FILES="pipeline/bin/ui.html pipeline/bin/demand.html pipeline/bin/ui.py pipeline/bin/studio_routes.py pipeline/bin/studio_preproduction_routes.py"
+MAX_COMMITS=3
+MAX_LINES=150
+root=$(git rev-parse --show-toplevel) || exit 1
+gitdir=$(git rev-parse --git-dir)
+mark="$gitdir/studio-ui-last-pass"
+zero=0000000000000000000000000000000000000000
+tip=""
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  tip=$local_sha; rsha=$remote_sha
+done
+[ -z "$tip" ] && exit 0
+base=""
+if [ -s "$mark" ]; then
+  b=$(cat "$mark")
+  git merge-base --is-ancestor "$b" "$tip" 2>/dev/null && base=$b
+fi
+if [ -z "$base" ]; then
+  if [ -n "$rsha" ] && [ "$rsha" != "$zero" ]; then base=$rsha; else base=$(git merge-base "$tip" origin/main 2>/dev/null); fi
+fi
+[ -z "$base" ] && exit 0
+commits=$(git rev-list --count "$base..$tip" -- $FILES)
+lines=$(git diff --numstat "$base" "$tip" -- $FILES | awk '{s+=$1+$2} END {print s+0}')
+if [ "$commits" -lt "$MAX_COMMITS" ] && [ "$lines" -lt "$MAX_LINES" ]; then
+  [ "$commits" -gt 0 ] && echo "Studio pre-push: screens changed in $commits commit(s), $lines lines since the last full browser run; it runs at $MAX_COMMITS commits or $MAX_LINES lines."
+  exit 0
+fi
+pyui=""
+for c in python3 "$root/pipeline/tools/python312/bin/python3"; do command -v "$c" >/dev/null 2>&1 && "$c" -c "import playwright, yaml" 2>/dev/null && { pyui="$c"; break; }; done
+if [ -z "$pyui" ]; then
+  echo "Push stopped: screens changed in $commits commits, $lines lines since the last full browser run, so the browser suite is due, and Playwright is not installed here."
+  echo "Setup: pipeline/docs/agents/browser-checks-setup.md"
+  exit 1
+fi
+echo "Studio pre-push: screens changed in $commits commits, $lines lines since the last full run. Running the full browser suite (about 4 minutes)..."
+if ! "$pyui" "$root/pipeline/bin/check" ui; then
+  echo ""
+  echo "Push stopped: a browser check failed. Evidence: pipeline/docs/usability/buttons/report.md and pipeline/docs/usability/ux-budget/."
+  exit 1
+fi
+echo "$tip" > "$mark"

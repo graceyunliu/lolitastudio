@@ -16,7 +16,7 @@ if ! "$py" "$root/pipeline/bin/check" fast; then
   exit 1
 fi
 # Screen changes: one quick browser smoke test (every tab opens, ~1 min). The full browser suite
-# (bin/check ui, ~4 min) is run by hand before a big push only (Grace, Dec 9).
+# (bin/check ui, ~4 min) runs in pre-push, by itself, once the screen changes add up to a big push (Grace, Dec 9).
 if git diff --cached --name-only | grep -qE '^pipeline/bin/(ui\.html|demand\.html|ui\.py|studio_routes\.py|studio_preproduction_routes\.py)$'; then
   pyui=""
   for c in "$py" python3; do "$c" -c "import playwright" 2>/dev/null && { pyui="$c"; break; }; done

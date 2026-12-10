@@ -6,12 +6,14 @@ Three tiers (Grace, Dec 9):
 |---|---|---|
 | Every commit with code, rules, tests or team files | `bin/check fast`, no browser | about 50 s |
 | A commit that changes a screen file | plus `tests/test_ui_tabs.py`, one browser smoke test | about 1 min more |
-| Before a big push, by hand | `pipeline/bin/check ui`, the full browser suite (7 suites) | about 4 min |
+| A big push, automatically | `pipeline/bin/check ui`, the full browser suite (7 suites) | about 4 min |
 
 Screen files: `bin/ui.html`, `bin/ui.py`, `bin/demand.html`, `bin/studio_routes.py`, `bin/studio_preproduction_routes.py`.
-The first two run in `tools/hooks/pre-commit`. The full suite is not automatic: run it before a big push
-(a feature that changes several screens, a batch of screen commits, or when Grace asks), and say in the
-last commit message that it ran.
+The first two run in `tools/hooks/pre-commit`. The third runs in `tools/hooks/pre-push`, by itself, when the
+push is big: since the full suite last passed, the screen files changed in 3 or more commits or by 150 or more
+lines. Smaller pushes go through and keep adding up until they reach that size. A pass is recorded in
+`.git/studio-ui-last-pass`. When the suite is due and Playwright is missing, the push is refused.
+If you push some other way than `git push` from this clone, run `pipeline/bin/check ui` yourself under the same rule.
 
 ## On Grace's Mac (Terminal, Codex CLI)
 
