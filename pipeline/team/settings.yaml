@@ -33,6 +33,7 @@ reply_max_words: 45      # about this many words per bubble (Chinese: two charac
 reply_max_sentences: 2   # a longer reply shows its first sentences; the rest sits under "more" in the bubble
 chair_max_sentences: 1   # the chair: one sentence, a decision Grace must make or a fact correction
 task_timeout_s: 1800     # Dec 8: 15 minutes was not enough for a shot plan of 15 beats (ran out of time at 23:22); now 30
+plan_first_effort: medium   # AGE-445: the shot plan's first call once the staging sheets have decided the cameras; low, medium, high, or null for the CLI default
 repair_effort: low       # Dec 10: a repair round patches rows Studio's checks named; the Dec 10 round spent 22 minutes thinking. low, medium, high, or null for the CLI default
 task_max_turns: 40       # Dec 6: tasks read the script, bibles and kb files; the Room's 8 turns is too few
 seat_timeout_s: 180      # Nov 28: 120 -> 180 so kb-reading seats have time to open files; a seat that takes longer gets a grey "timed out" line and the next seat speaks

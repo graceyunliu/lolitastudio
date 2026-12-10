@@ -530,6 +530,12 @@ def plan_problems(directory, artifact):
         for where, rid, level, text in staging_sheet.problems({r["id"]: r for r in merged["scenes"] if r.get("id") is not None}, shots):
             if level == "must":                            # AGE-445: no shot uses a setup that is not on its scene's sheet
                 out.append(f"{where}: {text}")
+        staged_rows = [r for r in merged["scenes"] if r.get("id") is not None and r.get("staging")]
+        if staged_rows:                                    # AGE-445: costume, recurring props and the link between scenes, across each join
+            import scene_runner
+            for sid, rubric, level, text in scene_runner.join_problems(staged_rows):
+                if level == "must":
+                    out.append(f"{sid}: {text}")
         for sid, msg in blocking.check(by_id, [s for s in shots if s.get("status") != "cut"], names):
             if "fine if intended" not in str(msg) and not s_flags_ok(shots, sid, msg):
                 out.append(f"{sid}: {msg}")
@@ -972,7 +978,7 @@ Previous staged artifact:
             if floor_err:
                 return tasks.transition(project, task["id"], "failed", detail=floor_err, pipe=pipe)
             floor_note = "\n\nFloor plans from the Production designer (use exactly these rooms and doors; set room on every camera shot from them):\n" + yaml.safe_dump(floor_plans, allow_unicode=True, sort_keys=False)
-    names = None
+    names, staged = None, None
     if capability == "plan_shots":
         # Dec 10: scene, room, prop and shot names are fixed choices built from this project's own files
         names = project_names(directory, floor_plans=floor_plans)
@@ -1011,7 +1017,11 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
 {library_note}
 {revision_note}{floor_note}
 """
-    result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=schema)
+    # AGE-445, last in Grace's order: with the cameras decided on the staging sheets, the Cinematographer's first call no longer
+    # has to think them out, so its thinking is capped (team/settings.yaml plan_first_effort). An unstaged project keeps the CLI default.
+    first_effort = (room.settings().get("plan_first_effort") or None) if capability == "plan_shots" and staged else None
+    result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=schema,
+                            **({"effort": first_effort} if first_effort else {}))
     if result.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
     cited_sources = []

@@ -176,6 +176,21 @@ def main():
     ok = {"shots": [{"id": "S01", "scene": "s1", "camera_setup": "e_a", "emotion": {"luozhen": "x"}, "blocking": {"luozhen": {"start": "wall"}}}], "groups": []}
     check("a shot on one of its sheet's setups is not", any("not a setup of scene" in p for p in runner.plan_problems(root, ok)), False)
 
+    # costume across a join: the same person in a different costume in the next scene is a plan problem unless the change is said
+    doc = yaml.safe_load(open(os.path.join(root, "scenes.yaml"), encoding="utf-8"))
+    doc["scenes"][0]["costume"] = {"luozhen": "red coat"}
+    doc["scenes"][1]["costume"] = {"luozhen": "blue dress"}
+    write(os.path.join(root, "scenes.yaml"), doc)
+    joined = runner.plan_problems(root, ok)
+    check("a costume that changes between scenes with no reason is a plan problem", any("luozhen wears 'blue dress' here and wore 'red coat' in scene s1" in p for p in joined), True)
+    doc["scenes"][1]["costume_change"] = {"luozhen": "changed after the gallery"}
+    write(os.path.join(root, "scenes.yaml"), doc)
+    check("and one with its reason is not", any("wears 'blue dress'" in p for p in runner.plan_problems(root, ok)), False)
+    import inspect
+    src = inspect.getsource(runner.run_preproduction)
+    check("the shot plan's first call is capped once the sheets exist, and only then",
+          "plan_first_effort" in src and "capability == \"plan_shots\" and staged else None" in src and room.settings().get("plan_first_effort") == "medium", True)
+
     # a sheet that stays broken after two rounds is kept, shown, and cannot be approved
     root2 = tempfile.mkdtemp(prefix="studio-staging2-")
     project(root2)

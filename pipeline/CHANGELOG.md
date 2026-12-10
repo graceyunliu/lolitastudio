@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 20:25: The shot plan checks the joins between staged scenes and thinks less on its first call (AGE-445)
+- bin/capability_runner.py: plan_problems also runs scene_runner.join_problems over the staged scenes (the same person in a different costume in the next scene, a recurring prop that ends one scene in a different state than the next starts it, a bad connection), so these reach the repair rounds and the review. Only scenes with a staging sheet are judged; an older project is unaffected. The shot plan's first call is capped at team/settings.yaml plan_first_effort (medium) once the sheets exist, because the cameras are already decided; a project without sheets keeps the CLI default.
+- team/settings.yaml: plan_first_effort: medium.
+- tests/test_staging_step.py: a costume change between scenes is a plan problem, and not with its reason given; the first-call cap applies only to a staged plan.
+- Not done: the shot plan is still one call for the whole plan, not one per scene; its repair rounds are still whole-plan patches. Splitting it per scene needs the groups, which cross scenes, to be planned first.
 ## 2026-12-10: Spec for weekly moments in Demand Research (not built yet)
 - docs/specs/weekly-moments-2026-12-10/README.md: screens and flow. One list in the Demand Research rail, filters New, Later, Making, Not for me, All; Make this builds through story options, Grace picks the story, then beats and stills.
 - docs/specs/weekly-moments-2026-12-10/tech-spec.md: fetcher, moment store, matcher, build chain with the pick_story stop, 30-day cleanup, tests.
