@@ -104,3 +104,9 @@ pipeline/projects/_checks/
 pipeline/usage/
 pipeline/projects/*/checks/
 pipeline/projects/qa-sandbox/
+
+# Studio runtime state and scratch (Dec 9)
+pipeline/team/pause.json
+pipeline/_backup_*/
+pipeline/projects/_age440-live/
+pipeline/projects/_part-b-gallery-comparison/
