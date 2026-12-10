@@ -15,8 +15,7 @@ project's still model, the one that made the stills (Grace, Dec 7: same tool as 
 
 Never: approve anything, change shots.yaml, make clips. A row the check marks "needs Grace" (a story or design choice) is
 not auto-run; it goes to Grace. A still Grace made herself that is newer than the check wins: it is what gets checked
-again, and it is not also auto-fixed in that round. An end still waits while its shot's start is being fixed (L021: the
-end is made from the start); the old end still is then checked again beside the fixed start.
+again, and it is not also auto-fixed in that round. An end still waits for its fixed start. Then both stills are checked together.
 
 The check file carries the fix lines in a block Studio reads (team/stills-check-method.md):
 
@@ -321,7 +320,7 @@ def run(pid, check_path, recheck, log=None, allowance=None, cont=False):
                 if x["which"] == "end" and fixing_start:
                     old_end = sorted((f for f in files if _which(f) == "end"), key=os.path.getmtime)[-1:]
                     items.setdefault(sid, []).extend(old_end)
-                    say(f"{sid} end waits for the fixed start (L021); it is checked again beside it")
+                    say(f"{sid} end waits for the fixed start; it is checked again beside it")
                     continue
                 theirs = [f for f in files if _which(f) == x["which"] and f not in mine and lgc.newer_than_check(vrec.get(sid), f)]
                 if theirs:                   # Grace's own newer still wins: it is checked again, not auto-fixed

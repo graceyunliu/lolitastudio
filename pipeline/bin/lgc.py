@@ -1399,10 +1399,31 @@ def active_lessons(p, shots, phase):
     L = (yload(path) or {}).get("lessons", [])
     pr = p.get("project", {})
     mods = set(pr.get("modules") or [])
+    facts = {
+        "aspect": pr.get("aspect_ratio"),
+        "still_model": pr.get("still_model"),
+        "reference_route": pr.get("reference_route"),
+        "new_universe": pr.get("new_universe") is True,
+        "in_universe": bool(pr.get("universe")),
+    }
+    project_model, _ = resolve_model(p, {})
+    live = [s for s in shots if s.get("status") not in ("cut", "keeper")]
     out = []
     for l in L:
         t = l.get("trigger", {})
-        hit = []
+        if t.get("always") and (not isinstance(l.get("reason"), str) or not l["reason"].strip()):
+            raise ValueError(f"{l['id']}: an always lesson requires a reason")
+        qualifiers = [key for key in facts if key in t]
+        if any(t[key] != facts[key] for key in qualifiers):
+            continue
+        if "video_model" in t:
+            if not project_model.startswith(str(t["video_model"])):
+                continue
+            qualifiers.append("video_model")
+        if (qualifiers or "has_people" in t) and "phase" in t and t["phase"] != phase:
+            continue
+
+        hit = list(qualifiers)
         if t.get("always"):
             hit.append("all")
         if "format" in t and t["format"] == pr.get("format"):
@@ -1411,16 +1432,22 @@ def active_lessons(p, shots, phase):
             hit.append("module")
         if "phase" in t and t["phase"] == phase:
             hit.append("phase")
-        sh = [s for s in shots if s.get("status") not in ("cut", "keeper")]
+        sh = live
         if "tier" in t:
             sh = [s for s in sh if s.get("tier") == t["tier"]]
         if "risk_tag" in t:
             sh = [s for s in sh if t["risk_tag"] in (s.get("risk_tags") or [])]
         if "field_empty" in t:
             sh = [s for s in sh if not s.get(t["field_empty"])]
-        if "model" in t:                      # model-specific lessons: shots whose model starts with this (e.g. eigen matches eigen_h3, eigen_h3_pro)
-            sh = [s for s in sh if str(resolve_model(p, s)[0]).startswith(str(t["model"]))]
-        if any(k in t for k in ("tier", "risk_tag", "field_empty", "model")) and sh:
+        if "model" in t:
+            prefixes = t["model"] if isinstance(t["model"], list) else [t["model"]]
+            sh = [s for s in sh if resolve_model(p, s)[0].startswith(tuple(map(str, prefixes)))]
+        if "has_people" in t:
+            sh = [s for s in sh if bool(any(isinstance(s.get(key), dict) and s[key]
+                                          for key in ("blocking", "emotion"))) == t["has_people"]]
+            if not sh:
+                continue
+        if any(k in t for k in ("tier", "risk_tag", "field_empty", "model", "has_people")) and sh:
             hit.append("shots " + ",".join(s["id"] for s in sh[:8]) + ("…" if len(sh) > 8 else ""))
         if hit:
             out.append((l, hit))

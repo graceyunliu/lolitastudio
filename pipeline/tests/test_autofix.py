@@ -42,7 +42,6 @@ for sid, block in re.findall(r"^### (\S+)\n\nStills to judge:\n((?:- `[^`]+`\n)+
     for f in files:
         name = os.path.basename(f).rsplit(".", 1)[0]
         k = "end" if re.search(r"_end[_.\-]", name + ".") else "start"
-        part = name[len(sid) + 1:].replace("_", " ")
         p = plan.get(f"{sid} {k}", "KEEP")
         made = "_fix" in name or re.search(r"_c\d+$", name)
         v = p.rstrip("!?")
@@ -50,7 +49,7 @@ for sid, block in re.findall(r"^### (\S+)\n\nStills to judge:\n((?:- `[^`]+`\n)+
             v = "KEEP"
         if newest.get(k) != f and not made:
             v = "KEEP"
-        rows.append(f"| {sid} | {part} | 9:16 | ok | ok | ok | ok | **{v}** |")
+        rows.append(f"| {sid} | {os.path.basename(f)} | 9:16 | ok | ok | ok | ok | **{v}** |")
         if v == "FIX":
             att = f + ("; " + ref if ref and sid == "S04" else "; masters/not-there.png")
             lines.append(f"{sid} {k} | FIX | {'needs Grace' if p.endswith('?') else 'auto'} | {att} | Edit this image: keep everything, fix the {k} of {sid}, vertical 9:16, no text.")
@@ -428,7 +427,7 @@ console.log(JSON.stringify(o));"""
           and "Approve up to $" in html)
     check("page: the Jobs tab shows the auto-fix spend", "auto-fix (Atlas)" in html)
     meth = open(os.path.join(PIPE, "team", "stills-check-method.md"), encoding="utf-8").read()
-    check("method: the autofix block, needs Grace, L021 end after start", "autofix" in meth and "needs Grace" in meth and "L021" in meth)
+    check("method: the autofix block, needs Grace, end after start", "autofix" in meth and "needs Grace" in meth and "only after the start is fixed" in meth)
     for f in ("team/stills-check-method.md", "bin/autofix.py"):
         check(f"no em dash in {f}", "—" not in open(os.path.join(PIPE, f), encoding="utf-8").read())
     import ast

@@ -63,9 +63,8 @@ table. Five fields, separated by `|`, nothing else on the line:
    references to attach (masters, the approved start), separated by `;`. For REDO or needs Grace: `-`;
 5. for FIX: the whole "Edit this image: ..." line; for REDO or needs Grace: why, in one plain line.
 
-An end still whose start is also FIX or REDO in the same check is made again only after the start is fixed (L021: the end
-is made from the start), so still give it its line. When the brief says the stills are new ones made from your earlier
-fix lines, judge them the same way; a still that is right now is KEEP.
+An end still whose start is also FIX or REDO in the same check is made again only after the start is fixed.
+Still give the end its own line. Judge stills made from your earlier fix lines the same way and mark a correct still KEEP.
 
 
 ## The file you send (Studio parses this format; keep it exactly)

@@ -1,6 +1,9 @@
 # Lessons that turn into checks. `lgc.py status` shows a lesson only when its trigger matches
 # the project or a shot, so nothing applies that doesn't need to.
-# trigger keys: always | format | module | risk_tag | tier | field_empty | phase | model (shots whose model starts with it, e.g. eigen)
+# Project qualifiers: aspect, video_model (effective project default, by prefix), still_model,
+# reference_route, new_universe, in_universe. Set project.reference_route and project.new_universe explicitly.
+# Shot filters: tier, risk_tag, field_empty, model (one prefix or a list), has_people.
+# Other triggers: format, module, phase, always (requires a lesson-level reason).
 # evidence: none (never tested) | once (one project or shot) | repeated (2+ times) | standing (Grace's own rule) | kb (craft reference, not tested here). checked = last review date. note = open conflict or caveat.
 # source: the production it came from. confirmed: false = inferred by Claude, Grace to confirm.
 lessons:
@@ -32,7 +35,7 @@ lessons:
   - id: L004
     rule: Generate stills and clips natively at 9:16 with headroom above the head; no crop rescue.
     why: 虞兮叹 shot 03 needed several crop tests to fit 9:16.
-    trigger: {always: true}
+    trigger: {aspect: "9:16"}
     source: yuxitan
     confirmed: false
     evidence: once
@@ -48,7 +51,7 @@ lessons:
   - id: L006
     rule: Final export is 1080x1920. Generate at 1080p or add an upscale step before release.
     why: 虞兮叹 assemblies are 720x1280.
-    trigger: {phase: release}
+    trigger: {phase: release, aspect: "9:16"}
     source: yuxitan
     confirmed: true
     evidence: once
@@ -104,7 +107,7 @@ lessons:
   - id: L013
     rule: Lock each character's signature (eye shape, brow, 花钿, hair ornament, waist piece) and name all five in every portrait prompt.
     why: kb/guzhuang/formulas.md F14
-    trigger: {module: character_continuity}
+    trigger: {module: historical}
     source: kb
     confirmed: true
     evidence: kb
@@ -125,14 +128,6 @@ lessons:
     confirmed: true
     evidence: once
     checked: 2026-11-14
-  - id: L016
-    rule: Shot breakdown (分镜) is Grace's to write. Claude's suggested breakdown stays in a separate file, hidden until she asks to compare.
-    why: Grace is learning the craft.
-    trigger: {phase: plan}
-    source: grace
-    confirmed: true
-    evidence: standing
-    checked: 2026-11-14
   - id: L017
     rule: Fights are built from single moves, one per cut, landing on the beat. Keep blade contact and body contact off-screen or on the cut; sell impact with slow-motion frames, speed ramps and snow or debris.
     why: Video models break on contact, hands and weapons; 九万字 is the first action piece.
@@ -145,7 +140,7 @@ lessons:
   - id: L018
     rule: Reference images (the exploratory, many-round part) come from ChatGPT image for free - use `lgc.py prompts` to get the prompt and attachments and `lgc.py ingest` to file the results. Shot frames, once references are approved, come from `lgc.py frames` (GPT Image 2.5 API, about $0.044 each, 1-2 tries). Cloudflare FLUX.2 only for rough drafts.
     why: 九万字 女魃 portrait, same prompt - ChatGPT gave real skin, fabric and a subtle ember mark; FLUX.2 dev looked like a costume photo.
-    trigger: {phase: continuity}
+    trigger: {phase: continuity, reference_route: chatgpt}
     source: jiuwanzi
     confirmed: true
     evidence: once
@@ -153,7 +148,7 @@ lessons:
   - id: L019
     rule: Cloudflare's free 10,000 neurons/day covers about 15 FLUX.2 dev images at 768x1360 (28 steps); resets 00:00 UTC (7 pm New York). Use fewer steps or flux-1-schnell for drafts.
     why: The daily allowance ran out after 15 images on 2026-11-12.
-    trigger: {always: true}
+    trigger: {still_model: cloudflare_flux2dev}
     source: jiuwanzi
     confirmed: true
     evidence: once
@@ -162,18 +157,10 @@ lessons:
   - id: L020
     rule: Every shot with people has scene, camera_setup and blocking (marks, facing, who moves) in shots.yaml. Run `lgc.py blocking <id> --maps` and clear every flag before generating stills.
     why: People kept landing in places that made no sense after generation, which caused repeated regenerations (Grace, 2026-11-12).
-    trigger: {phase: plan}
+    trigger: {phase: plan, has_people: true}
     source: grace
     confirmed: true
     evidence: standing
-    checked: 2026-11-14
-  - id: L021
-    rule: Paste the shot's Layout line into the still prompt and attach its camera-view guide as a reference ("match this layout and these positions"). Make the end frame by editing the start frame, not by a fresh generation, so nobody moves who shouldn't.
-    why: Fresh generations re-place people; edits keep them.
-    trigger: {phase: produce}
-    source: grace
-    confirmed: false
-    evidence: none
     checked: 2026-11-14
   - id: L022
     rule: In motion prompts name the one person who moves and say everyone else stays on their mark. After generation run `lgc.py joins` and compare each cut before editing.
@@ -187,7 +174,7 @@ lessons:
   - id: L023
     rule: Vertical 9:16 frames are narrow. Two people more than ~2 m apart need 24mm or wider, or the camera far back, or separate singles.
     why: Blocking demo - a 35mm two-shot from 7 m put both fighters out of frame.
-    trigger: {phase: plan}
+    trigger: {phase: plan, aspect: "9:16"}
     source: jiuwanzi
     confirmed: true
     evidence: once
@@ -195,7 +182,7 @@ lessons:
   - id: L024
     rule: Only when a project starts a new theme or universe (no existing style file), run a style test before locking continuity - one hero shot in 2-3 candidate styles on the 2 motion models you plan to use. Judge stability of silhouette, cloth and fog, how the weather sits against the character, and whether the model adds motion you didn't ask for.
     why: 九万字 style test (A photoreal / B stylized cinematic / C game CG on Wan and Kling) picked B on evidence, not taste alone.
-    trigger: {phase: continuity}
+    trigger: {phase: continuity, new_universe: true}
     source: jiuwanzi
     confirmed: true
     evidence: once
@@ -203,7 +190,7 @@ lessons:
   - id: L025
     rule: Route motion by shot type. Wan 3 for wides, battlefields, environment motion, camera moves, wind, rain and big magic. Kling v4 for close-ups, faces, identity, quiet performance and locked composition. Fill shots.yaml `model` accordingly.
     why: 九万字 style test - both models held Style B, each was stronger on different shots.
-    trigger: {tier: C}
+    trigger: {tier: C, model: [wan, kling]}
     source: jiuwanzi
     confirmed: true
     evidence: once
@@ -221,7 +208,7 @@ lessons:
   - id: L027
     rule: Projects in the same universe share one style file and one world look. Use the project's `style` block as the prompt suffix; never mix styles inside a cut.
     why: Style B continues the 九尾狐 video's 山水 world; a recognizable series look builds the account.
-    trigger: {always: true}
+    trigger: {in_universe: true}
     source: jiuwanzi
     confirmed: true
     evidence: standing
@@ -253,7 +240,7 @@ lessons:
   - id: L032
     rule: Never tell a video model that people "hold their position". Keep them on their side of the frame, but ask for full natural movement (bodies, robes, hair, weather). Turn the hold line off for fights and big movement.
     why: 九万字 S15, the hold line froze everyone into stick figures (Grace, 2026-11-13).
-    trigger: {phase: produce}
+    trigger: {phase: produce, has_people: true}
     source: jiuwanzi
     confirmed: true
     evidence: once
@@ -425,7 +412,7 @@ lessons:
   - id: L053
     rule: "Format: make TikTok, Reels and Shorts natively 9:16 and design the route for height and depth. Make 16:9 natively only for truly panoramic ideas (a handscroll, a horizon reveal). Never crop 16:9 to 9:16: an Eigen 16:9 clip cropped to vertical is about 432×768 and loses the guide and the landmarks; letterboxing fills only a third of the screen."
     why: "feixing format review (Nov 23): Eigen 9:16 clips are 768×1344; YouTube counts only vertical or square videos as Shorts; 小红书 made landscape the default for longer videos in May 2026. No view data found comparing letterboxed and native posts."
-    trigger: {phase: plan}
+    trigger: {phase: plan, aspect: "9:16"}
     source: feixing
     confirmed: false
     evidence: once
@@ -513,7 +500,7 @@ lessons:
   - id: L064
     rule: "Before generating any video, check that every start and end still has the project's frame shape (9:16 for TikTok). Image-to-video models copy the shape of the still, so a still made at another shape gives a clip at that shape, and a chained clip inherits it from the take before it. Fix the still first (remake or widen it); do not fix it after the takes are picked. If it is caught late, crop each clip to fill the frame, choosing the crop position per clip so the subject stays whole, and let the crop drift slowly when the subject moves across the frame."
     why: "jiuweihu2 (Nov 23): stills from ChatGPT came in three shapes (941x1672 is 9:16; 1060x1484 and 1064x1478 are about 5:7; 887x1774 is 1:2). Kling made G2, G3, G6, G6b at about 5:7 and G8 at 1:2, found only at the cut, after the takes were paid for and picked. Fixed at no cost by cropping to fill: G2 shifted right for the fox, G6 with a slow drift left to right so the fox's nose and then the red dress stay in, G6b right to match G6's end, G8 trimmed at the bottom. Grace approved the crops from stills."
-    trigger: {phase: stills}
+    trigger: {phase: stills, aspect: "9:16"}
     source: jiuweihu2
     confirmed: true
     evidence: once
@@ -585,7 +572,7 @@ lessons:
   - id: L076
     rule: "Seedance 2.x: the unit of generation is a group, not a shot. One generation (2.0: up to 15 s, 2 to 5 shots; 2.5: up to 30 s, 11 to 14 shots seen in fight refs R20 to R22) covers consecutive shots in one place and one light, written as timed beats, one beat per shot, cuts included; the edit cuts it into shots. Generate a shot alone only for a lip-synced face line, the hero moment that needs a precise pose, or a change of place, time or light. Shots under about 2 s only exist inside a group. Group after labelling joins (L062, L063); same references for every group of a scene. See kb/craft/seedance-prompting.md, Group shots into one generation."
     why: "长风谣 sword-dance test 1 (Nov 30, 15 s, 11 beats in one generation held identity and order) and the spear remake (22 s, 17 beats); Grace (Dec 2): 'we had better luck doing one longer video of action that strings together a few shots'. The 长安有妖 dialogue episode looks built the same way (shots of 0.66 to 0.83 s mid-conversation). Loose prose for the same length broke (长风谣 S04, Nov 28)."
-    trigger: {phase: plan}
+    trigger: {phase: plan, video_model: seedance}
     source: changfengyao
     confirmed: true
     evidence: repeated
@@ -609,7 +596,7 @@ lessons:
   - id: L079
     rule: "Say where every person looks, in every still and every clip, above all in held or still endings: at the opponent, along the blade, at the other person. Nobody looks at the camera unless the shot asks for it (exception, Grace Dec 8: a look into the lens chosen on purpose for a villain or a power awakening, deck look_into_lens). Review a fight still or clip for action first (eyes, body and force toward the target) and for errors second."
     why: "Nov 30: Grace caught a Seedream storyboard frame where he looks into the lens (it had passed every error check); in the batch, S07_v1 and S10_v1 ended with both turned to the camera like a poster and her head turn to him was lost."
-    trigger: {phase: produce}
+    trigger: {phase: produce, has_people: true}
     source: changfengyao
     confirmed: true
     evidence: repeated
@@ -633,7 +620,7 @@ lessons:
   - id: L082
     rule: "Before a video prompt is sent, write it or check it through the Seedance engineer card's five sources (the shot, the characters word for word, the look, the model and its lessons, what broke before). A prompt written from one or two kb files misses lessons and costume lines. Every prompt shown to Grace ends with the five sources and the 'Before sending' list, each ticked or marked missing; a prompt without that block has not been through the engineer. This covers one-off tests in a chat too. After the draft, self-check and fix on your own what a written rule decides; bring Grace only what no rule decides (seedance-prompting.md, Self-check)"
     why: "长风谣 S09 prompt v2 (Nov 30) was written from seedance-prompting.md and action-principles.md only: it asked the model for slow motion against L071 and had no costume lines. Grace, 14:13: 'did you use our kb or pull our seedance engineer in'. v3 through the card fixed both. Again baojun desert duel (Dec 4): written from fight-prompts.md alone, no card, no Before sending list; the take showed what it would have caught: her sabre straight because the master sheet draws it straight (L078, L080), a fly-over crossing (L081, G01 already had a side swap in takes.csv). Grace, 05:50: 'did you even bring in the seedance engineer the first time you wrote the prompt?' Again Dec 4, 19:47: the sky-palace combo prompt v1 was written from the day's move tests in memory (a stripped single-move template) and missed the phrase stop, camera anchors and costume lines; through the card, v2 had them but also three risks found only when Grace asked for a comparison. Grace, 20:03: the skill should self-check and fix, and only show her what it can't decide."
-    trigger: {phase: produce}
+    trigger: {phase: produce, video_model: seedance}
     source: changfengyao
     confirmed: true
     evidence: repeated
