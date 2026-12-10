@@ -143,6 +143,16 @@ def write_check(pid, rows, day="2026-11-28", when=None):
     L = ["# Stills check (test)", "", "| Shot | Still | Notes | Verdict |", "|---|---|---|---|"]
     L += [f"| {sid} | {still} | test row | **{v}** |" for sid, still, v in rows]
     open(f, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    # Dec 9 (AGE-440): a verdict counts only for the exact image the check saw, named with its digest in the
+    # .stills.json beside the report. The test check looked at every still the shot had at that moment.
+    import hashlib
+    man, sd = {}, stills_dir(pid)
+    for sid, _, v in rows:
+        for fn in sorted(os.listdir(sd)) if os.path.isdir(sd) else []:
+            if fn.startswith(sid + "_") and fn.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+                data = open(os.path.join(sd, fn), "rb").read()
+                man[fn] = {"sha1": hashlib.sha1(data).hexdigest(), "size": len(data), "shot": sid, "verdict": v}
+    open(f[:-3] + ".stills.json", "w", encoding="utf-8").write(json.dumps(man, indent=1, sort_keys=True) + "\n")
     if when:
         os.utime(f, (when, when))
     return f
@@ -198,8 +208,8 @@ def server_parts(lgc, ui):
     rv = next((x for x in NL if x["kind"] == "stills_review"), None)
     check("jiuweihu4 NEXT: a Claude step 'stills check for S01 ...' when no check covers the stills",
           ck and ck["who"] == "Claude" and ck["text"].startswith("Claude: stills check for S01") and "S01" in ck["shots"], NL)
-    check("jiuweihu4 NEXT: Grace's approve step comes after it and says 'after the stills check'",
-          rv and kinds.index("stills_check") < kinds.index("stills_review") and rv["text"].endswith("after the stills check"), NL)
+    # Dec 9 (AGE-440): approval needs a current check of that image, so with no check there is no approve step yet
+    check("jiuweihu4 NEXT: no approve step before any still is checked", rv is None, NL)
     check("jiuweihu4 NEXT: no ChatGPT 'make stills' for shots that have stills", not any(x["kind"] == "stills_make" and "S01" in x["shots"] for x in NL), NL)
     check("jiuweihu4 NEXT: the hidden shot (S10) is in no step", not any("S10" in x["shots"] for x in NL), NL)   # S02 is back (Nov 28 01:40)
 
@@ -215,8 +225,8 @@ def server_parts(lgc, ui):
     fx = next((x for x in NL if x["kind"] == "stills_fix"), {"shots": [], "text": ""})
     check("after a check: S01 (KEEP) and S03 (FIX) leave Claude's step, S04 stays in it",
           "S01" not in ck["shots"] and "S03" not in ck["shots"] and "S04" in ck["shots"], ck)
-    check("after a check: Grace approves S01 now, the rest after the check",
-          re.search(r"approve stills for S01; (S02, )?S04\b.*after the stills check", rv["text"]), rv)   # S02 is back (Nov 28)
+    check("after a check: Grace approves S01 now; unchecked shots are not offered for approval (AGE-440)",
+          rv["text"] == "You: approve stills for S01" and rv["shots"] == ["S01"], rv)
     check("after a check: S03 FIX is a ChatGPT fix step", fx.get("who") == "ChatGPT" and fx["shots"] == ["S03"] and "FIX" in fx["text"], fx)
     S = ui.state("jiuweihu4")
     by = {s["id"]: s for s in S["shots"]}
@@ -429,7 +439,9 @@ def browser_parts(port):
         check("browser jiuweihu4 S01: no clip button and no red ChatGPT button", not g["clip"] and not g["gptMain"], g)
         lab = {f["img"]: f["b"] for f in g["figs"]}
         # B4 (2026-11-28): any still can be the start; an end still says Use as end first, then Use as start
-        ok = all((b[:2] == ["Use as end", "Use as start"]) if "_end" in k else ("Use as start" in b and "Use as end" not in b) for k, b in lab.items() if k)
+        # Dec 9 (AGE-440): a still made after the check (S01_end_gpt2) says "Check needed" until it is checked
+        ok = all((b[:2] == ["Check needed · end", "Check needed · start"]) if k == "S01_end_gpt2.png" else
+                 (b[:2] == ["Use as end", "Use as start"]) if "_end" in k else ("Use as start" in b and "Use as end" not in b) for k, b in lab.items() if k)
         check("browser jiuweihu4 S01: end stills say 'Use as end' then 'Use as start', start stills 'Use as start', each with Reject",
               lab and ok and all("Reject" in b for b in lab.values()), lab)
         check("browser jiuweihu4 S01: the summary has no jargon", "only Eigen" not in g["sum"] and "to choose from" in g["sum"], g["sum"])

@@ -88,6 +88,12 @@ def run(base):
                             pg.click(f'[data-qa="{b["id"]}"]', timeout=3000)
                         except Exception:
                             pg.wait_for_timeout(1500)   # a message may be fading over it: a person would wait too
+                            if not pg.query_selector(f'[data-qa="{b["id"]}"]'):
+                                # Dec 9: the last click's load() re-rendered the tab after we found this button (state now takes
+                                # longer); a person would find the same button again, so find it by its label
+                                again = [x for x in pg.evaluate(BUTTONS, tab) if x["label"] == b["label"]]
+                                if again:
+                                    b = again[0]
                             pg.click(f'[data-qa="{b["id"]}"]', timeout=3000)
                     except Exception as e:
                         cover = pg.evaluate("""(id) => { const b = document.querySelector(`[data-qa="${id}"]`); if (!b) return 'it disappeared';

@@ -139,7 +139,8 @@ def server_parts(ui, html):
     if r.get("ok"):
         check("job route: returns the Mac path of the job file and the one paste line", r["path"].startswith("/") and r["path"].endswith(".md")
               and "/structure/stills-job-" in r["path"] and r["path"] in r["paste"] and r["paste"].startswith("Open the job file "), r)
-        check("job route: writes only the job file (one new file in structure/, nothing changed)", new == [os.path.relpath(r["local"], d)] and not changed, (new, changed))
+        job = os.path.relpath(r["local"], d)   # Dec 9 (AGE-440): plus its request record, <job>.md.requests.json
+        check("job route: writes only the job file and its request record (nothing changed)", sorted(new) == sorted([job, job + ".requests.json"]) and not changed, (new, changed))
         check("job route: included plus skipped account for every key asked", sorted(r["included"] + [x["key"] for x in r["skipped"]]) == sorted(set(keys)), r)
     else:
         check("job route: nothing written when no still could go in", not new and not changed and r.get("skipped"), (r, new))
@@ -334,12 +335,12 @@ def browser_parts(port):
                    return {inuse: on(document.querySelector('#dinuse')) || S.t2v, step: st, steptext: on(document.querySelector('#dstep')) && document.querySelector('#dstep').innerText.trim(),
                      clip: !['clip', 'review', 'done'].includes(st) || on(document.querySelector('#dclip')) || on(document.querySelector('#dbeatlink')),
                      gpt: !['fix', 'make', 'makeend'].includes(st) || on(document.querySelector('#dgpt')) || S.t2v, sum: on(document.querySelector('#dsum')) && document.querySelector('#dsum').innerText.trim().length > 10,
-                     secs: [...document.querySelectorAll('#drawer details.dsec')].map(d => d.dataset.sec), open: [...document.querySelectorAll('#drawer details.dsec')].filter(d => d.open).length,
+                     secs: [...document.querySelectorAll('#drawer details.dsec')].map(d => d.dataset.sec), open: [...document.querySelectorAll('#drawer details.dsec')].filter(d => d.open && !(d.dataset.sec === 'clips' && (S.shots.find(x => x.id === dOpenFor) || {}).clips?.length)).length,
                      verdict: (document.querySelector('#dverdict') || {}).innerText || '', check: (S.shots.find(s => s.id === openShot) || {}).check }; }""")
                 # 2026-11-28: one next-step line on top, and only the buttons that fit that step (tests/test_drawer_steps.py)
                 check(f"{tag}: drawer first screen shows the next step, the frame in use, the step's buttons and the summary line",
                       fs["inuse"] and fs["step"] and fs["steptext"] and fs["clip"] and fs["gpt"] and fs["sum"], fs)
-                check(f"{tag}: drawer sections in order, all closed by default", fs["secs"] == ["clips", "spec", "blocking", "vprompt", "versions", "note", "history"] and fs["open"] == 0, fs)   # Nov 30: Clips first, the thing Grace reviews most
+                check(f"{tag}: drawer sections in order, all closed by default", fs["secs"] == ["clips", "spec", "blocking", "vprompt", "versions", "note", "history"] and fs["open"] == 0, fs)   # Clips may start open when the shot has clips (ui.html, Nov 30); every other section starts closed   # Nov 30: Clips first, the thing Grace reviews most
                 if fs.get("check"):
                     check(f"{tag}: drawer shows the stills-check verdict", fs["check"]["verdict"] in fs["verdict"], fs)
                 pg.keyboard.press("Escape")
@@ -413,7 +414,10 @@ def browser_parts(port):
             check(f"job window ({pid}): shows the one paste line with Copy and the job file path, or why nothing went in ({len(picked)} picked, {len(res['skipped'])} skipped)",
                   ok or (res["h3"] == "No job file written" and res["skipped"]), res)
             check(f"job window ({pid}): every skipped still names its reason in plain words", all(len(x.split(" ", 1)) == 2 and "--" not in x for x in res["skipped"]), res["skipped"])
-            check(f"job window ({pid}): only the job file was written", len(new) <= 1 and all(n.startswith("structure/stills-job-") for n in new) and (bool(new) == ok), new)
+            # Dec 9 (AGE-440): the job file now has its request record beside it (<job>.md.requests.json)
+            jobs = [n for n in new if not n.endswith(".requests.json")]
+            check(f"job window ({pid}): only the job file and its request record were written", len(jobs) <= 1 and all(n.startswith("structure/stills-job-") for n in new)
+                  and all(n[:-len(".requests.json")] in jobs for n in new if n.endswith(".requests.json")) and (bool(jobs) == ok), new)
             pg.evaluate("closeModal()")
         # the route over HTTP: another site's Origin is refused before anything runs
         b1 = tree(d)

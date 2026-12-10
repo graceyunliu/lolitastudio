@@ -160,8 +160,9 @@ def server_parts(ui):
     check("open_pick: an In production project opens itself", ui.open_pick("etsy") == "etsy" and ui.open_pick("changfengyao") == "changfengyao")
 
     before = tree(os.path.join(PIPE, "projects"))
-    bad = [ui.set_shelf({"id": "../formats", "shelf": "parked"}), ui.set_shelf({"id": "formats", "shelf": "done"}),
-           ui.set_shelf({"id": "nosuch", "shelf": "parked"}), ui.set_shelf({"id": "formats/..", "shelf": "parked"}), ui.set_shelf({})]
+    # Dec 8: "done" is a valid move now (Move to Done waives the release stage), so it is tested on its own at the end
+    bad = [ui.set_shelf({"id": "../formats", "shelf": "parked"}), ui.set_shelf({"id": "formats", "shelf": "nowhere"}),
+           ui.set_shelf({"id": "nosuch", "shelf": "parked"}), ui.set_shelf({"id": "../formats", "shelf": "done"}), ui.set_shelf({"id": "formats/..", "shelf": "parked"}), ui.set_shelf({})]
     check("set_shelf: bad ids and shelves are refused, nothing written", not any(r.get("ok") for r in bad) and not changed(before, tree(os.path.join(PIPE, "projects"))), bad)
     t0 = open(pyaml("formats"), encoding="utf-8").read()
     r = ui.set_shelf({"id": "formats", "shelf": "parked"})
@@ -329,8 +330,8 @@ def browser_parts(port):
         if os.environ.get("SHELVES_SHOT"):
             pg.screenshot(path=os.environ["SHELVES_SHOT"].replace(".png", "-menu.png"))
         check("card menu: opens without opening the project", vis and pg.url == url, (vis, pg.url))
-        check("card menu: three moves, the current shelf ticked and greyed",
-              [i[0].replace("✓ ", "") for i in items] == ["Move to In production", "Move to Inventory", "Move to Parked"] and items[1][1] and not items[2][1], items)
+        check("card menu: three moves plus Move to Done, the current shelf ticked and greyed",
+              [i[0].replace("✓ ", "") for i in items] == ["Move to In production", "Move to Inventory", "Move to Parked", "Move to Done"] and items[1][1] and not items[2][1] and not items[3][1], items)
         pg.click('#uplist .shmenu[data-for="formats"] [data-shelf="parked"]')
         pg.wait_for_function("[...document.querySelectorAll('#uplist .shelfh')].some(b => b.innerText.includes('Parked (2)'))", timeout=15000)
         S = pg.evaluate(SECS)
@@ -370,6 +371,11 @@ def main():
             pr.wait(10)
         except Exception:
             pr.kill()
+    # Move to Done (Dec 8): waives the release stage with a reason, and the card is counted under Done
+    r = ui.set_shelf({"id": "etsy", "shelf": "done"})
+    etsy = open(pyaml("etsy"), encoding="utf-8").read()
+    check("set_shelf done: release stage waived with the Projects menu reason", r.get("ok") and "Move to Done" in etsy and re.search(r"(?m)^  release: waived", etsy), (r, etsy[-400:]))
+    check("set_shelf done: the card is counted under Done", next(p for p in ui.upcoming()["projects"] if p["id"] == "etsy")["shelf"] == "done")
     for f in ("bin/ui.py", "bin/ui.html", "tests/test_shelves.py", "templates/project.yaml"):
         txt = open(os.path.join(SRC, f), encoding="utf-8").read()
         check(f"no em dash in {f}", chr(0x2014) not in txt)
