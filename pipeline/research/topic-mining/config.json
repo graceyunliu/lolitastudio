@@ -1,0 +1,25 @@
+{
+  "note": "Weekly 短剧 topic mining. Edit searches or the lane here. Read by mine.py.",
+  "searches": [
+    {"q": "AI短剧", "lang": "zh"},
+    {"q": "AI 古风短剧", "lang": "zh"},
+    {"q": "AI 仙侠短剧", "lang": "zh"},
+    {"q": "古风 短剧 虐恋", "lang": "zh"},
+    {"q": "AI short drama", "lang": "en"},
+    {"q": "AI xianxia drama", "lang": "en"}
+  ],
+  "videos_per_search": 6,
+  "max_videos": 30,
+  "video_age_days": 120,
+  "min_video_comments": 20,
+  "comment_pages_per_video": 3,
+  "max_comments": 3000,
+  "batch_size": 250,
+  "cap_usd": 1.5,
+  "lane": [
+    "古风/仙侠 visuals and settings, or quiet realist modern love (现实向文艺爱情): restrained, 细腻的情感, 留白, emotion carried by objects, hands and light, inner voice-over.",
+    "Theme she cares about: love that wears away quietly; two people who could be together and choose not to; nobody is the villain.",
+    "Must work in 1 to 3 minutes: one key moment, two or three characters, few locations.",
+    "Must be doable with current AI video: close and medium shots, simple motion, stable faces. Cut big fight choreography, crowds, armies, long dialogue exchanges and heavy VFX battles."
+  ]
+}
