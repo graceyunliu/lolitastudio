@@ -2,6 +2,13 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-10 21:45: Staging: stale error after a redo, a readable map, advice on too many setups (AGE-445)
+- Found in Grace's second real run (apartment redo): 7 setups where 4 or 5 were the target; the old "skipped required knowledge" error still showed above the new good sheet; the map was small and its camera markers sat on top of each other.
+- bin/staging_step.py: a redo now replaces the scene's error along with its sheet; the map is bigger (420) and setups at nearly one spot are drawn apart.
+- bin/staging_sheet.py: advice D8 (never blocks): more than 5 setups in a scene says so, with the reason (every new position is a room the stills model redraws).
+- tests/test_staging_step.py: 7 setups is advice and not a must, markers are drawn apart, a staged scene carries no error.
+- Not done: the sheet has no moves (who walks where), and the second place of a two-room scene; those are the slice 3 fields, outside this task.
+
 ## 2026-12-10 21:01: Staging: a scene is no longer lost for skipping the project's own files; a missing sheet shows as a problem (AGE-445)
 - Found in Grace's first real run: the apartment scene came back "Not staged" because the Staging director skipped four files (idea, source brief, source record, story) the check required, and the step still said "Ready for review" with 0 open risks.
 - bin/staging_step.py: the pack is the craft files only (kb/craft/staging.md, dialogue-scenes.md for dialogue, the seat card); the project's own files are given in the prompt (source brief added) and are no longer required reads, so the receipt asks for the craft files only. A skipped read is asked again once, naming the file, before the scene is given up. A scene with no sheet is now an open problem on the step ("scene X has no sheet: reason") with its reason on its card, so the review never says ready with nothing open.

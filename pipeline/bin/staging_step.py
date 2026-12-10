@@ -29,7 +29,7 @@ FIELDS = ("cast", "marks", "line", "cameras", "staging")          # what an appr
 LABELS = {
     "NS": "A scene has no sheet","D1": "Who is in the scene", "D2": "Places and what people face", "D3": "Pattern and exchanges",
           "D4": "Camera setups", "D5": "Paired setups", "D6": "Showing everyone", "C1": "Whose scene it is",
-          "C2": "Who is closest", "C3": "Inside or outside", "P6": "Moves"}
+          "C2": "Who is closest", "C3": "Inside or outside", "D8": "Too many setups", "P6": "Moves"}
 
 INSTRUCTION = """Stage ONE scene: write its staging sheet. Use only the people, rooms, doors and props you are given; a name that is not
 on the lists is refused. Stage the people first, then place the cameras. Choose few setups and return to them. Pair your
@@ -162,7 +162,7 @@ def name_no(cams, name):
     return str(list(cams).index(name) + 1) if name in cams else "?"
 
 
-def map_svg(sheet, size=320):
+def map_svg(sheet, size=420):
     """A top-down map: marks, people, the line, numbered cameras. Plain SVG, text escaped, nothing read from outside."""
     sheet = sheet if isinstance(sheet, dict) else {}
     marks = {k: staging_sheet._point(v) for k, v in (sheet.get("marks") or {}).items()} if isinstance(sheet.get("marks"), dict) else {}
@@ -192,8 +192,14 @@ def map_svg(sheet, size=320):
         if isinstance(at, str) and marks.get(at):
             x, y = px(marks[at])
             g.append(f'<circle cx="{x}" cy="{y}" r="9" fill="#2d6a8f"/><text x="{x}" y="{y + 4}" font-size="11" text-anchor="middle" fill="#fff">{escape(str(who)[:1])}</text>')
+    taken = []
     for i, (name, c) in enumerate(cams.items(), 1):
         x, y = px(staging_sheet._point(c["at"]))
+        for _ in range(8):                     # two setups at nearly one spot would sit on top of each other: nudge the later one clear
+            if all(abs(x - a) > 19 or abs(y - b) > 19 for a, b in taken):
+                break
+            x, y = x + 14, y + 14
+        taken.append((x, y))
         g.append(f'<rect x="{x - 8}" y="{y - 8}" width="16" height="16" rx="3" fill="#333"/><text x="{x}" y="{y + 4}" font-size="11" text-anchor="middle" fill="#fff">{i}</text>')
     g.append("</svg>")
     return "".join(g)
@@ -530,5 +536,5 @@ def change_scene(project, task_id, scene_id, words, pipe=None):
     with _LOCK:      # the redo took minutes; Grace may have approved the step meanwhile, and then nothing is changed
         if tasks.load_task(project, task_id, pipe).get("status") != "needs_approval":
             raise tasks.CapabilityTaskError("the step was approved while this scene was being redone; nothing was changed. Redo staging to change it.")
-        _decide(directory, task, sid, {k: new[k] for k in ("sheet", "plain", "map", "advice", "left", "status", "approved_by", "approved_at", "asked")})
+        _decide(directory, task, sid, {k: new[k] for k in ("sheet", "plain", "map", "advice", "left", "status", "error", "approved_by", "approved_at", "asked")})
     return new

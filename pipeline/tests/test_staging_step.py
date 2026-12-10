@@ -5,6 +5,7 @@ advice never blocking, Grace's approval scene by scene, an older project left al
     python3 tests/test_staging_step.py            (from the pipeline folder)
 """
 import copy
+import re
 import os
 import sys
 import tempfile
@@ -237,6 +238,21 @@ def main():
     failed_art = SG.build_artifact({"s1": SCENES[0], "s2": SCENES[1]}, {"pieces": {"s1": copy.deepcopy(GOOD)}, "errors": {"s2": "agent skipped required knowledge: x"}})
     check("a scene with no sheet is an open problem on the step", ("scene s2 has no sheet" in " ".join(failed_art.get("studio_check") or []), [e["status"] for e in failed_art["scenes"]]), (True, ["staged", "failed"]))
     check("and its card says what is left", failed_art["scenes"][1]["left"][0].startswith("no sheet"), True)
+
+    # seven setups is advice, never a block; two setups on one spot are drawn apart on the map; a redo clears the old error
+    import staging_sheet
+    many = copy.deepcopy(GOOD)
+    for i in range(4):
+        many["cameras"][f"x{i}"] = {"at": [4.5, -1.5], "facing": 120, "lens": 35, "height": 1.5, "kind": "master"}
+    row = dict(SCENES[0], id="s1", **dict(many, cast={"luozhen": "luozhen", "yangye": "yangye", "cat": "cat"}))
+    found = staging_sheet.problems({"s1": row})
+    check("seven setups is advice", [(f[1], f[2]) for f in found if f[1] == "D8"], [("D8", "advice")])
+    check("and not a must", [f for f in found if f[2] == "must"], [])
+    svg = SG.map_svg(many)
+    centres = re.findall(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="16"', svg)
+    check("setups at one spot are drawn apart", len(set(centres)), len(centres))
+    stale = SG.scene_entry("s1", SCENES[0], copy.deepcopy(GOOD))
+    check("a staged scene carries no error for a redo to keep", stale["error"], None)
 
     # a sheet that stays broken after two rounds is kept, shown, and cannot be approved
     root2 = tempfile.mkdtemp(prefix="studio-staging2-")

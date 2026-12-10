@@ -290,6 +290,9 @@ def advice(scene):
     if len(cast) >= 2 and st.get("pattern") in ("I", "A", "L") and not any(k in WIDE for k in kinds):
         out.append((f"scene {sid}", "D6", "advice",
                     "no setup is a master or a two-shot; one setup that holds everyone lets the viewer place them"))
+    if len(cams) > 5:
+        out.append((f"scene {sid}", "D8", "advice",
+                    f"{len(cams)} camera setups; a scene is covered from a few positions used many times (3 to 5 here), and every new position is a room the stills model redraws"))
     owner = _name(st.get("owner"), cast)
     if owner:
         best = {}
