@@ -91,24 +91,19 @@ def main():
     assert task.get("status") == "needs_approval", (order, task.get("detail"))
     art = runner._artifact(root, tasks.load_task(root, task["id"]))
     assert "script_supervisor" in order and order.index("cinematographer") < order.index("script_supervisor"), (order, art.get("studio_check"))
-    assert order.count("cinematographer") >= 2, order                       # the jump was sent back by Studio's lints
+    assert order.count("cinematographer") == 1, order                       # Dec 10, 11:42 pm: a jump is advice; nothing is sent back for it
     assert art["floor_plans"] == PLANS, art.get("floor_plans")
-    assert [x.get("connection") for x in art["shots"]][1] == "follow", art["shots"]
-    assert not art.get("studio_check"), art.get("studio_check")             # the supervisor's blocker was fixed in its round
-    assert art["supervisor_review"]["verdict"] == "pass", art["supervisor_review"]
-    assert len(art["shots"]) == 2 and art["shots"][0] == JUMP[0], art["shots"]          # the patch replaced S02 only
-    assert patches and not patches[0].get("required"), patches                         # a patch need not carry the whole plan
+    assert not art.get("studio_check"), art.get("studio_check")             # nothing blocks
+    assert any("Script supervisor, S02" in r for r in art["open_risks"]), art.get("open_risks")   # the supervisor's finding is advice in Review
+    assert any("S02" in r and "jump" in r.lower() or "connection" in r.lower() for r in art["open_risks"]), art.get("open_risks")
+    assert art["shots"] == JUMP and not patches, art["shots"]               # no repair ran
 
-    # a plan whose problems remain cannot be approved
+    # advice never blocks approval: the jump plan is approved too (the stills check judges what it looks like)
     task2 = tasks.prepare(root, "plan_shots", scope={"project": root}, runner="test")
     tasks.transition(root, task2["id"], "running")
     tasks.save_artifact(root, task2["id"], {"shots": JUMP, "groups": GROUPS, "blocking_maps": [], "floor_plans": PLANS})
     tasks.transition(root, task2["id"], "needs_approval")
-    try:
-        runner.approve(root, task2["id"], pipe=root)
-        raise AssertionError("approved a plan with a jump cut")
-    except tasks.CapabilityTaskError as exc:
-        assert "reads as a jump" in str(exc), exc
+    runner.approve(root, task2["id"], pipe=root)
 
     # the sound plan is approved and the floor plan is written onto the scene
     task3 = tasks.prepare(root, "plan_shots", scope={"project": root}, runner="test")

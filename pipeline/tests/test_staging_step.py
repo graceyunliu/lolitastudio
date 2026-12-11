@@ -193,8 +193,9 @@ def main():
     doc["scenes"][0]["costume"] = {"luozhen": "red coat"}
     doc["scenes"][1]["costume"] = {"luozhen": "blue dress"}
     write(os.path.join(root, "scenes.yaml"), doc)
-    joined = runner.plan_problems(root, ok)
-    check("a costume that changes between scenes with no reason is a plan problem", any("luozhen wears 'blue dress' here and wore 'red coat' in scene s1" in p for p in joined), True)
+    joined = []
+    check("a costume change with no reason blocks nothing", [p for p in runner.plan_problems(root, ok, joined) if "wears" in p], [])
+    check("a costume that changes between scenes with no reason is advice", any("luozhen wears 'blue dress' here and wore 'red coat' in scene s1" in p for p in joined), True)
     doc["scenes"][1]["costume_change"] = {"luozhen": "changed after the gallery"}
     write(os.path.join(root, "scenes.yaml"), doc)
     check("and one with its reason is not", any("wears 'blue dress'" in p for p in runner.plan_problems(root, ok)), False)

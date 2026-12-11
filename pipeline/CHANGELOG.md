@@ -2,6 +2,14 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-11 04:45: The plan gate blocks on three things only; the rest is advice (AGE-445)
+- Grace, 11:42 pm: stop adding plan checks. The plan gate blocks on three things only: a shot missing required fields, a camera setup or place that is not on its scene's sheet, and a screen-side flip across a cut. Everything else is advice shown in Review, never blocks, never triggers repair. Framing and staging are judged at the stills check.
+- bin/capability_runner.py `plan_problems`: blockers are missing fields, an unlisted setup (D4), an unknown mark, setup or scene, and "flips screen side" (plus wrong scene or room names, which the schema already fixes to choices). Framing, who is in frame, jumps, composition, distance, sheet and move rules, props, costume, links between scenes, group length and a checker crash are advice (into `open_risks`).
+- Repair now runs once, only when something blocks (was two rounds). The Script supervisor's findings are advice and no longer send the plan back for a fix round.
+- Approving a plan still checks required fields and names. The missing-reference-picture, recurring-prop and floor-plan connection stops are gone from approval; they show as advice.
+- plan_names.apply_patch already merges a repair row into the existing shot field by field (2c0043a).
+- Tests updated to the new contract (test_plan_check, test_plan_names, test_staging_step, test_geography_flow) and new ones for blockers vs advice and the single repair round (test_plan_check, test_execution_enforcement).
+
 ## 2026-12-11 04:39: A plan repair patch changes only the fields it sends (AGE-445)
 - In the 11:03 pm run on luozhen-yangye-3 the plan repair returned partial rows for 15 shots, and apply_patch replaced each whole shot with the partial row, so those shots lost every other field (44 of the 48 problems).
 - bin/plan_names.py: a patch row now changes only the fields it carries (new `_merge`), for shots, groups, blocking maps and recurring props (a prop also keeps its state changes). A field the row sends still replaces that field. New shots and removals work as before.

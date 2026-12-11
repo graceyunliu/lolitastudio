@@ -90,6 +90,25 @@ class ExecutionEnforcementTest(unittest.TestCase):
         self.assertEqual(result["status"], "failed")
         self.assertEqual(len(prompts), 2)
 
+    def test_repair_runs_one_round_for_blockers_only(self):
+        # Dec 10, 11:42 pm (Grace): one repair round, only for blockers; what still blocks afterwards is shown, not repaired again
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "tasks", "task_proof"))
+            task = self.task(root)
+            prompts = []
+
+            def calls(seat, kind, prompt, *a, **k):
+                prompts.append(prompt)
+                return {"status": "ok", "artifact": {"shots": [{"id": "S01", "time": [0, 3]}], "groups": []}, "meta": {}}
+            patches = self.base_patches(root, task, calls)
+            with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6], \
+                    mock.patch.object(runner, "plan_problems", side_effect=[["S01: still blocked"], ["S01: still blocked"], ["S01: still blocked"]]), \
+                    mock.patch.object(runner, "_verify_execution", return_value=None), \
+                    mock.patch.object(runner.tasks, "save_artifact") as save:
+                runner.run_preproduction(root, "plan_shots", pipe=os.path.join(root, "pipeline"))
+            self.assertEqual(len(prompts), 2)                                   # the first draft and one repair round
+            self.assertEqual(save.call_args[0][2]["studio_check"], ["S01: still blocked"])
+
     def test_sub_call_missing_reads_returns_error(self):
         with tempfile.TemporaryDirectory() as root:
             pipe = os.path.join(root, "pipeline")

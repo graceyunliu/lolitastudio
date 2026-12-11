@@ -72,19 +72,17 @@ def main():
             {"id": "B2", "characters": ["罗真 (background, unaware)", "奶牛猫"]},
             {"id": "B3", "characters": ["杨也 (off-frame, sound only)", "奶牛猫"]}]})
 
-        # the plan cannot be approved while a recurring character has no picture; nothing in the plan can waive it
+        # Dec 10, 11:42 pm (Grace): a missing reference picture is advice in Review, not a plan blocker; it stops making stills
         shot = {"id": "S01", "time": [0, 3], "beat": "B1", "framing": "MS", "composition": "c", "camera": "static",
                 "subject_action": "a", "set": "flat", "scene": 1, "emotion": {}}
+        listed = runner.missing_reference_problems(root, lgc.yload(os.path.join(root, "project.yaml")))
+        assert any("奶牛猫" in x for x in listed) and any("杨也" in x for x in listed), listed
         task = tasks.prepare(root, "plan_shots", scope={"project": root}, runner="test")
         tasks.transition(root, task["id"], "running")
         tasks.save_artifact(root, task["id"], {"shots": [shot], "groups": [{"id": "G01", "shots": ["S01"], "anchor": "S01"}],
                                                "blocking_maps": [], "recurring_props": []})
         tasks.transition(root, task["id"], "needs_approval")
-        try:
-            runner.approve(root, task["id"])
-            raise AssertionError("plan approved with recurring characters missing their reference")
-        except tasks.CapabilityTaskError as exc:
-            assert "奶牛猫" in str(exc) and "杨也" in str(exc), exc
+        runner.approve(root, task["id"])
 
         # approving the cat's candidate and linking 杨也's upload through the bible clears it
         cfg["masters"][1]["approved"] = True

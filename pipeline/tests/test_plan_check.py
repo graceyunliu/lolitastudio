@@ -55,7 +55,7 @@ def main():
     problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="two"), good], "blocking_maps": [MAP], "floor_plans": FP})
     assert problems == [], problems
 
-    # Dec 10: only the shot's own subject out of frame blocks; anyone else is advice, and a master has no single subject
+    # Dec 10, 11:42 pm: framing and who is in frame are advice, never a block (the stills check judges them)
     single = {"at": [0, 0], "facing": 104, "lens": 85, "height": 1.6, "kind": "angled_single", "subject": "luo"}
     both = dict(PEOPLE, id="S05", camera_setup="one", blocking={"luo": {"start": "luo_mark", "facing": "yang_mark"}, "yang": {"start": "yang_mark", "facing": "luo_mark"}})
     smap = dict(MAP, cameras={"one": single})
@@ -66,22 +66,25 @@ def main():
     problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="one"), both], "blocking_maps": [smap], "floor_plans": FP})
     assert not any("Yang Ye" in p for p in problems), problems          # no list passed: advice is dropped, never a problem
     wide = dict(MAP, cameras={"one": dict(single, kind="master", subject=None)})
-    problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="one"), both], "blocking_maps": [wide], "floor_plans": FP})
-    assert any("Yang Ye is out of frame" in p for p in problems), problems
+    advice = []
+    problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="one"), both], "blocking_maps": [wide], "floor_plans": FP}, advice)
+    assert not any("Yang Ye" in p for p in problems) and any("Yang Ye is out of frame" in a for a in advice), (problems, advice)
     on_yang = dict(single, subject="yang")
-    problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="one"), both], "blocking_maps": [dict(MAP, cameras={"one": on_yang})], "floor_plans": FP})
-    assert any("Yang Ye is out of frame" in p or "Luo Zhen is out of frame" in p or "behind" in p for p in problems), problems
+    advice = []
+    problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="one"), both], "blocking_maps": [dict(MAP, cameras={"one": on_yang})], "floor_plans": FP}, advice)
+    assert not any("frame" in p or "behind" in p for p in problems) and any("out of frame" in a or "behind" in a for a in advice), (problems, advice)
 
     # a camera that puts her behind the lens is caught
     bad = dict(good, id="S03", camera_setup="back")
     bmap = dict(MAP, cameras=dict(MAP["cameras"], back={"at": [0, 8], "facing": 90, "lens": 35, "height": 1.6}))
-    problems = runner.plan_problems(root, {"shots": [EMPTY, bad], "blocking_maps": [bmap], "floor_plans": FP})
-    assert any("behind the camera" in p for p in problems), problems
+    advice = []
+    problems = runner.plan_problems(root, {"shots": [EMPTY, bad], "blocking_maps": [bmap], "floor_plans": FP}, advice)
+    assert not any("behind" in p for p in problems) and any("behind the camera" in a for a in advice), (problems, advice)
 
     # approval merges the map into the set (keeping the bible's fields) and archives what it replaces
     task = tasks.prepare(root, "plan_shots", scope={"project": root}, runner="test")
     tasks.transition(root, task["id"], "running")
-    tasks.save_artifact(root, task["id"], {"shots": [EMPTY, good], "groups": [{"id": "G1", "title": "x", "shots": ["S01", "S02"], "anchor": "S02"}], "blocking_maps": [MAP], "floor_plans": FP})
+    tasks.save_artifact(root, task["id"], {"shots": [dict(EMPTY, camera_setup="two"), good], "groups": [{"id": "G1", "title": "x", "shots": ["S01", "S02"], "anchor": "S02"}], "blocking_maps": [MAP], "floor_plans": FP})
     tasks.transition(root, task["id"], "needs_approval")
     runner.approve(root, task["id"], pipe=root)
     scene = yaml.safe_load(open(os.path.join(root, "scenes.yaml"), encoding="utf-8"))["scenes"][0]
@@ -189,7 +192,28 @@ def main():
     # approved steps can be redone from the Story tab
     ui = open(os.path.join(BIN, "ui.html"), encoding="utf-8").read()
     assert "data-capredo" in ui and 's.make!=="edit"' in ui and "Studio's plan check" in ui
-    print("plan check: 9 checks passed")
+    # Dec 10, 11:42 pm: the gate blocks on three things only. Everything else is advice and never a block.
+    from unittest import mock
+    import blocking as _blocking
+    shots2 = [dict(EMPTY, camera_setup="two"), good]
+    mixed = [("S02", "Luo Zhen flips screen side (left -> right); check the 180-degree line"),
+             ("S02", "unknown mark 'door' in scene 1; its marks: luo_mark, yang_mark"),
+             ("S02", "Luo Zhen is behind the camera"), ("S02", "Luo Zhen jumps 4.0 m from where S01 left them; add a movement shot"),
+             ("S02", "composition says left but the camera puts Luo Zhen right; move the camera setup"),
+             ("S02", "first appearance of Luo Zhen is 9 m away; make it a readable medium or close shot (L011)")]
+    advice = []
+    with mock.patch.object(_blocking, "check", return_value=mixed):
+        problems = runner.plan_problems(root, {"shots": shots2, "blocking_maps": [MAP], "floor_plans": FP}, advice)
+    assert sorted(problems) == sorted(["S02: " + m for _s, m in mixed[:2]]), problems          # a flip and a place not on the sheet
+    assert len(advice) == 4 and all("S02" in a for a in advice), advice                       # framing, who is in frame, jumps, distance
+    problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="two"), dict(good, camera_setup="nowhere")], "blocking_maps": [MAP], "floor_plans": FP})
+    assert problems and all("S02" in p for p in problems), problems                            # a setup not on the scene's map
+    problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="two"), {k: v for k, v in good.items() if k != "tier"}], "blocking_maps": [MAP], "floor_plans": FP})
+    assert any("S02 lacks tier" in p for p in problems), problems                              # a missing required field
+    # a plan whose only findings are advice is approved without repair (the repair loop never runs for advice)
+    with mock.patch.object(_blocking, "check", return_value=mixed[2:]):
+        assert runner.plan_problems(root, {"shots": shots2, "blocking_maps": [MAP], "floor_plans": FP}) == []
+    print("plan check: 10 checks passed")
 
 
 if __name__ == "__main__":

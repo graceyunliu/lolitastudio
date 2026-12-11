@@ -118,9 +118,10 @@ def main():
     os.environ.pop("DREAMINA_MODEL", None)
     bad = {"shots": [shot("S01", "玄关", "玄关", [0, 10], emotion={}), shot("S02", "玄关", "玄关", [10, 20], emotion={})],
            "groups": [{"id": "G1", "shots": ["S01", "S02"], "anchor": "S01"}], "blocking_maps": [], "recurring_props": []}
-    out = runner.plan_problems(root, bad)
+    adv = []
+    out = runner.plan_problems(root, bad, adv)
     assert any("S01, S02: scene '玄关' is not a scene" in p for p in out), out
-    assert any("group G1: 20 s is longer than the video model allows (Seedance 2.0: 15 s)" in p for p in out), out
+    assert any("group G1: 20 s is longer than the video model allows (Seedance 2.0: 15 s)" in p for p in adv) and not any("group G1: 20 s" in p for p in out), (out, adv)   # advice, not a block
     assert not any("out of frame" in p or "Recurring prop" in p for p in out), out   # the checks that would repeat it wait
     assert not any("no floor plan" in p for p in out), out
     checks += 1

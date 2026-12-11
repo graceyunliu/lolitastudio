@@ -458,18 +458,19 @@ def missing_reference_problems(directory, config):
     return out
 
 
-_ADVICE_BLOCKING = re.compile(r"composition says|shot list wants|jumps [\d.]+ m from where")
-_OUT_OF_FRAME = re.compile(r"^(.*?) is (?:behind the camera|out of frame (?:left|right) at the start)$")
+_BLOCKING_MSG = re.compile(r"flips screen side|unknown (?:mark|camera setup|scene)|no camera setup")
 
 
 def plan_problems(directory, artifact, advice=None):
-    """What Studio's plan gate would still stop on if this staged plan were approved (empty list = passes).
-    Dec 10 (Grace's tester): some findings only advise and never block approval: a framing that is a third off, a person who is not the shot's
-    subject out of frame, a person placed somewhere new with no move listed, a recurring prop with no id. They go into `advice` when a list is
-    passed, and are dropped otherwise (the repair loop only repairs what blocks)."""
+    """What stops this staged plan (empty list = passes). Dec 10, 11:42 pm (Grace): the gate blocks on three things only:
+    a shot missing required fields, a camera setup or place that is not on its scene's sheet, and a screen-side flip across a cut.
+    Everything else (framing, who is in frame, moves, props, costume, the links between scenes, group length, setup count) is advice:
+    it goes into `advice` when a list is passed, is dropped otherwise, never blocks and never triggers repair. Framing and staging are
+    judged at the stills check."""
     import blocking
     import lgc
     out = []
+    adv = advice if advice is not None else []
     shots = artifact.get("shots") or []
     p = _load(os.path.join(directory, "project.yaml")) if os.path.isfile(os.path.join(directory, "project.yaml")) else {}
     # Dec 10: a wrong scene or room name is reported once, with the names that exist; the room, camera and prop checks
@@ -494,7 +495,7 @@ def plan_problems(directory, artifact, advice=None):
         ts = [by_shot[str(i)].get("time") for i in g.get("shots") or [] if str(i) in by_shot]
         ts = [x for x in ts if isinstance(x, list) and len(x) == 2]
         if ts and max(x[1] for x in ts) - min(x[0] for x in ts) > hi:   # Dec 7: G11 (17 s) could not be sent to a 15 s model
-            out.append(f"group {g.get('id')}: {max(x[1] for x in ts) - min(x[0] for x in ts):g} s is longer than the video model allows ({model_name}: {hi} s); split it")
+            adv.append(f"group {g.get('id')}: {max(x[1] for x in ts) - min(x[0] for x in ts):g} s is longer than the video model allows ({model_name}: {hi} s); split it")
         if str(g.get("anchor")) not in [str(x) for x in g.get("shots") or []]:
             out.append(f"group {g.get('id')}: anchor must be one of its shot ids, not {str(g.get('anchor'))[:40]!r}")
     if naming:
@@ -506,14 +507,13 @@ def plan_problems(directory, artifact, advice=None):
         import prop_checks
         try:
             merged = prop_checks.merge_proposals(merged, artifact.get("recurring_props") or [])
-            out.extend(prop_checks.plan_problems(merged, shots))
+            adv.extend(prop_checks.plan_problems(merged, shots))
         except ValueError as exc:
-            (advice if str(exc).startswith("Recurring props need unique IDs") and advice is not None else
-             [] if str(exc).startswith("Recurring props need unique IDs") else out).append(str(exc))
+            adv.append(str(exc))
         if geography.required(p):
             all_by_id = {r["id"]: r for r in merged["scenes"] if r.get("id") is not None}
             for sid, msg in geography.lint(all_by_id, [s for s in shots if s.get("status") != "cut"]):
-                out.append(f"{sid}: {msg}")
+                adv.append(f"{sid}: {msg}")
         pr = p.get("project") or {}
         aspect = None
         for v in pr.get("versions") or []:
@@ -537,34 +537,25 @@ def plan_problems(directory, artifact, advice=None):
                 out.append(f"{s.get('id')} uses scene {s.get('scene')!r} but no blocking map has that id")
         import staging_sheet
         for where, rid, level, text in staging_sheet.problems({r["id"]: r for r in merged["scenes"] if r.get("id") is not None}, shots):
-            if level == "must" and rid == "D8":
-                continue                                   # the number of setups was settled at staging; the plan does not reopen it
-            if level == "must" and rid == "P6" and not str(where).startswith("scene") and "lists no move" in text:
-                (advice if advice is not None else []).append(f"{where}: {text}")        # a person at a real mark with no move listed
-            elif level == "must":                          # AGE-445: no shot uses a setup that is not on its scene's sheet
+            if rid == "D4" and level == "must":           # a shot's camera setup is not on its scene's sheet
                 out.append(f"{where}: {text}")
+            elif level == "must":                          # everything else about the sheet or the moves is advice here
+                adv.append(f"{where}: {text}")
         staged_rows = [r for r in merged["scenes"] if r.get("id") is not None and r.get("staging")]
         if staged_rows:                                    # AGE-445: costume, recurring props and the link between scenes, across each join
             import scene_runner
             for sid, rubric, level, text in scene_runner.join_problems(staged_rows):
                 if level == "must":
-                    out.append(f"{sid}: {text}")
+                    adv.append(f"{sid}: {text}")
         for sid, msg in blocking.check(by_id, [s for s in shots if s.get("status") != "cut"], names):
             if "fine if intended" in str(msg) or s_flags_ok(shots, sid, msg):
                 continue
-            soft = bool(_ADVICE_BLOCKING.search(str(msg)))
-            m = _OUT_OF_FRAME.match(str(msg))
-            if m:               # only the shot's own subject out of frame blocks; anyone else is advice
-                shot = next((s for s in shots if str(s.get("id")) == str(sid)), {})
-                cam = ((by_id.get(shot.get("scene")) or {}).get("cameras") or {}).get(shot.get("camera_setup")) or {}
-                subject = cam.get("subject")
-                soft = bool(subject) and m.group(1) != names.get(subject, subject)
-            if soft:
-                (advice if advice is not None else []).append(f"{sid}: {msg}")
-            else:
+            if _BLOCKING_MSG.search(str(msg)):             # a place that is not on the sheet, no setup, a screen-side flip
                 out.append(f"{sid}: {msg}")
+            else:
+                adv.append(f"{sid}: {msg}")
     except Exception as exc:
-        out.append(f"blocking maps could not be checked: {exc}")
+        adv.append(f"blocking maps could not be checked: {exc}")
     return out
 
 
@@ -1097,15 +1088,15 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
         result["artifact"]["floor_plans"] = floor_plans
     if capability == "plan_shots":
         # Check the plan the way the plan gate will, and send it back to the seat before Grace sees it (rule 3: the
-        # builder never grades; Studio's own gate does). Two repair rounds, each a patch (Dec 10), then stage with every
-        # remaining problem shown.
+        # builder never grades; Studio's own gate does). Dec 10, 11:42 pm (Grace): repair runs only for blockers (missing fields, a setup
+        # or place not on the sheet, a screen-side flip), one round, as a patch merged into the existing shots. Everything else is advice.
         artifact = result.get("artifact") or {}
         repair_notes = []
-        for attempt in range(2):
+        for attempt in range(1):
             problems = plan_problems(directory, artifact)
             if not problems:
                 break
-            tasks.set_progress(project, task["id"], f"Cinematographer · repair round {attempt + 1} of 2 · {len(problems)} problem{'' if len(problems) == 1 else 's'}", pipe=pipe)
+            tasks.set_progress(project, task["id"], f"Cinematographer · repair round · {len(problems)} problem{'' if len(problems) == 1 else 's'}", pipe=pipe)
             artifact, error = _repair(project, task, seat, card, directory, pipe, artifact, problems,
                                       project_names(directory, artifact, floor_plans), floor_plans, schema, f"fix{attempt + 1}")
             if error:
@@ -1114,30 +1105,15 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
         result["artifact"] = artifact
         advice_lines = []
         problems = plan_problems(directory, artifact, advice_lines)
-        # Dec 7, 23:52: after Studio's own checks pass, the Script supervisor reads the cuts as a viewer would. One round of
-        # blockers goes back to the Cinematographer; what is left is shown to Grace, and is never dropped.
+        # Dec 7, 23:52: after Studio's own checks pass, the Script supervisor reads the cuts as a viewer would. Dec 10, 11:42 pm: what it
+        # finds is advice shown in Review; it never blocks and never sends the plan back for repair.
         if floor_plans and not problems:
             review = _supervisor_review(project, task, directory, pipe, result["artifact"])
             if (review or {}).get("_error"):
                 return tasks.transition(project, task["id"], "failed", detail=review["_error"], pipe=pipe)
-            blockers = [f for f in (review or {}).get("findings") or [] if f.get("blocker")]
-            if blockers:
-                lines = [f"Script supervisor, {f.get('shot')}: {f.get('problem')} Fix: {f.get('fix')}" for f in blockers]
-                tasks.set_progress(project, task["id"], f"Cinematographer · fixing {len(lines)} cut{'' if len(lines) == 1 else 's'} the Script supervisor flagged", pipe=pipe)
-                fixed, error = _repair(project, task, seat, card, directory, pipe, result["artifact"], lines,
-                                       project_names(directory, result["artifact"], floor_plans), floor_plans, schema, "supfix")
-                if error:
-                    repair_notes.append(f"The Script supervisor's fixes did not finish ({error}).")
-                else:
-                    result["artifact"] = fixed
-                    advice_lines = []
-                    problems = plan_problems(directory, result["artifact"], advice_lines)
-                    review = _supervisor_review(project, task, directory, pipe, result["artifact"]) if not problems else review
-                    if (review or {}).get("_error"):
-                        return tasks.transition(project, task["id"], "failed", detail=review["_error"], pipe=pipe)
             if review:
                 result["artifact"]["supervisor_review"] = review
-                problems = problems + [f"Script supervisor, {f.get('shot')}: {f.get('problem')} Fix: {f.get('fix')}" for f in review.get("findings") or [] if f.get("blocker")]
+                advice_lines = advice_lines + [f"Script supervisor, {f.get('shot')}: {f.get('problem')} Fix: {f.get('fix')}" for f in review.get("findings") or []]
         if repair_notes:
             result["artifact"]["repair_notes"] = repair_notes
         # Dec 10: a missing reference picture is not something the plan's authors can repair; it waits for Grace
@@ -1729,9 +1705,8 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
         naming = plan_names.name_problems(artifact, project_names(directory, artifact))     # Dec 10
         if naming:
             raise tasks.CapabilityTaskError("Fix the scene and room names before approval: " + "; ".join(naming[:3]))
-        refs = missing_reference_problems(directory, _load(os.path.join(directory, "project.yaml")))
-        if refs:
-            raise tasks.CapabilityTaskError(" ".join(refs))
+        # Dec 10, 11:42 pm: approval stops only for missing fields, a setup or place not on the sheet, or a screen-side flip.
+        # A missing reference picture, prop checks and floor plan or connection findings are advice in Review, never a block here.
         import prop_checks
         import prop_refs
         proposals = artifact.get("recurring_props") or []
@@ -1745,10 +1720,6 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
             current = prop_checks.merge_proposals(current, proposals)
         except ValueError as exc:
             raise tasks.CapabilityTaskError(str(exc)) from exc
-        prop_problems = prop_checks.plan_problems(current, shots)
-        if prop_problems:
-            raise tasks.CapabilityTaskError("Fix the recurring prop or description checks before approval: " +
-                                            "; ".join(prop_problems[:4]))
         by_scene = {str(row.get("id", row.get("scene"))): row for row in current.get("scenes") or []}
         for shot in shots:
             links = prop_refs.links_for(by_scene.get(str(shot.get("scene"))), shot)
@@ -1758,14 +1729,6 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
                 shot.pop("prop_links", None)
         for relative in ("shots.yaml", "groups.yaml", "scenes.yaml"):
             _archive(directory, relative, task_id, pipe)
-        import geography
-        pf = os.path.join(directory, "project.yaml")
-        if geography.required(_load(pf) if os.path.isfile(pf) else {}):
-            geo = [f"{sid}: {msg}" for sid, msg in geography.lint(
-                {r["id"]: r for r in _merge_floor_plans(_merge_blocking_maps(_load(os.path.join(directory, "scenes.yaml")) if os.path.isfile(os.path.join(directory, "scenes.yaml")) else {}, artifact.get("blocking_maps")), artifact.get("floor_plans")).get("scenes", []) if r.get("id") is not None},
-                [s for s in shots if s.get("status") != "cut"])]
-            if geo:
-                raise tasks.CapabilityTaskError("the plan still has floor plan or connection problems; ask for a new draft: " + "; ".join(geo[:3]))
         if artifact.get("blocking_maps") or artifact.get("floor_plans") or proposals:
             _write_yaml(directory, "scenes.yaml", current)
         _write_yaml(directory, "shots.yaml", {"shots": shots, "provenance": provenance})
