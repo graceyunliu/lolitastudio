@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-11 07:20: Re-plan one scene: files named by the scene's number (AGE-445)
+- Tester Dec 11 2:18 am: "Re-plan this scene's shots" failed on luozhen-yangye-3 with FileNotFoundError: the scene id ("第2场+第3场 · 公寓（玄关/客厅/走廊）") went into the names of the system file, receipt and turn, and its "/" made a path.
+- Fix one scene now names every file and turn by the scene's number (like Staging's 1-, 2- tags), never by its id.
+- tests/test_scene_fix.py re-plans a scene whose id holds "/" and spaces and checks no file name or turn carries the id.
+
 ## 2026-12-11 06:51: No Read needed when every craft file is in the prompt (AGE-445)
 - Tester Dec 11 1:08 am: "Change this scene's staging" failed with "agent completed no successful Read or Grep tool". Since 41a5fd6 the craft files are printed in the prompt, but the receipt still demanded one successful Read. The real failed call's receipt (task_bfeea2a7f693) shows the only tool used was StructuredOutput and no source missing.
 - `execution_receipt(reads_optional=True)`: a call with no Read is fine when every file the seat needed is printed in its prompt. A file still left to open (over 40 KB) must still be opened. Used by the full Staging run, a scene change (and Fix one scene) and the Cinematographer's first plan, which pass it only when all their craft files are printed. Staging no longer counts its own card as a file to open (the card is the system prompt).

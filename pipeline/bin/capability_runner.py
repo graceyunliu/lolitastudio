@@ -697,6 +697,7 @@ def replan_scene(project, scene_id, words="", pipe=tasks.PIPE):
                              runner="studio_seat_task", pipe=pipe)
         tasks.transition(project, task["id"], "running", pipe=pipe)
     keep = copy.deepcopy(artifact)
+    no = list(staged).index(sid) + 1          # file names and turns use the scene's number: an id can hold "/" and spaces (luozhen-yangye-3, Dec 11)
 
     def back(error):
         if waiting:
@@ -723,7 +724,7 @@ def replan_scene(project, scene_id, words="", pipe=tasks.PIPE):
                      f"subject_action unless the new sheet contradicts them. Return the shot complete." for s in mine_shots]
         tasks.set_progress(project, task["id"], f"Cinematographer · scene {sid} only · {len(mine_shots)} shots", pipe=pipe)
         before = {_s(s.get("id")): s for s in artifact.get("shots") or []}
-        artifact, error = _repair(project, task, seat, card, directory, pipe, artifact, problems, names, floor_plans, schema, f"replan-{sid}-{int(time.time())}")
+        artifact, error = _repair(project, task, seat, card, directory, pipe, artifact, problems, names, floor_plans, schema, f"replan-{no}-{int(time.time())}")
         if error:
             back(error)
         artifact["shots"] = [before[_s(s.get("id"))] if _s(s.get("id")) in before and str(before[_s(s.get("id"))].get("scene")) != sid else s
@@ -735,7 +736,7 @@ def replan_scene(project, scene_id, words="", pipe=tasks.PIPE):
                 break
             tasks.set_progress(project, task["id"], f"Cinematographer · repair round · {len(found)} problem{'' if len(found) == 1 else 's'}", pipe=pipe)
             artifact, error = _repair(project, task, seat, card, directory, pipe, artifact, found, project_names(directory, artifact, floor_plans),
-                                      floor_plans, schema, f"fix-replan-{sid}")
+                                      floor_plans, schema, f"fix-replan-{no}")
             if error:
                 notes.append(f"Repair round did not finish ({error}); these problems are from the plan before it.")
         _fill_prop_states(directory, artifact)

@@ -31,7 +31,7 @@ def check(name, got, want):
 
 
 def shot(i, scene, setup, t):
-    return {"id": i, "scene": scene, "room": {"s1": "hall", "s2": "flat", "s3": "roof"}[scene], "camera_setup": setup, "time": [t, t + 4], "beat": "B01", "tier": "B",
+    return {"id": i, "scene": scene, "room": {"s1": "hall", "s3": "roof"}.get(scene, "flat"), "camera_setup": setup, "time": [t, t + 4], "beat": "B01", "tier": "B",
             "framing": "wide", "composition": "centre", "camera": "static", "subject_action": "waits", "emotion": {"luozhen": "calm"},
             "set": "room", "transition_out": "hard_cut", "blocking": {"luozhen": {"start": "wall"}}}
 
@@ -130,6 +130,35 @@ def main():
     with patch.object(room, "call_seat", side_effect=plan_seat), patch.object(tasks, "execution_receipt"):
         again = runner.replan_scene(root, "s3", "closer")
     check("a waiting plan is changed in place", again["id"], plan["id"])
+    # Dec 11 (luozhen-yangye-3): a scene id such as "第2场+第3场 · 公寓（玄关/客厅）" went into file names and "/" broke the write
+    odd = "第2场+第3场 · 公寓（玄关/客厅/走廊）"
+    doc = yaml.safe_load(open(os.path.join(root, "scenes.yaml"), encoding="utf-8"))
+    for r in doc["scenes"]:
+        if r["id"] == "s2":
+            r["id"] = odd
+    T.write(os.path.join(root, "scenes.yaml"), doc)
+    sh = yaml.safe_load(open(os.path.join(root, "shots.yaml"), encoding="utf-8"))
+    for x in sh["shots"]:
+        if x["scene"] == "s2":
+            x["scene"] = odd
+    T.write(os.path.join(root, "shots.yaml"), sh)
+    ap = os.path.join(root, plan["artifact_dir"], "artifact.yaml")
+    waiting = yaml.safe_load(open(ap, encoding="utf-8"))
+    for x in waiting["shots"]:
+        if x["scene"] == "s2":
+            x["scene"] = odd
+    T.write(ap, waiting)
+    def odd_seat(seat, kind, prompt, sysfile, cwd, holder=None, room=None, turn=None, response_schema=None, effort=None):
+        names.append((os.path.basename(sysfile), str(turn)))
+        return {"status": "ok", "artifact": {"shots": [dict(shot("S02", odd, "e_a", 4), framing="medium")], "notes": "x"}, "meta": {}}
+    names = []
+    with patch.object(runner, "plan_problems", return_value=[]), patch.object(room, "call_seat", side_effect=odd_seat), patch.object(tasks, "execution_receipt"):
+        try:
+            done = runner.replan_scene(root, odd, "")
+            check("a scene id with '/' and spaces is re-planned", done["status"], "needs_approval")
+        except Exception as exc:
+            check("a scene id with '/' and spaces is re-planned", repr(exc), "no error")
+    check("no file name or turn holds the scene id", [n for n in names if "/" in n[1] or "第" in n[0] or "第" in n[1]], [])
     check("a scene with no sheet is refused", _refused(lambda: runner.replan_scene(root, "zz"), "no approved staging sheet"), True)
     if FAILS:
         print("\n".join("FAIL " + f for f in FAILS))
