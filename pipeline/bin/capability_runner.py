@@ -217,9 +217,8 @@ shots or named in dialogue. Give each one a single description and a room when k
 Give every prop an approximate physical size in plain words (e.g. about 1.2 m tall including the plinth).
 Set fixed: true for objects that stay in position in a room, and fixed: false for movable props.
 For fixed props, use the room master alone for placement and orientation. The prop reference is the isolated object.
-On every shot in that room put the prop id in refs if visible, or offscreen_props if outside the frame. For a prop
-that changes state, set initial_state, record each change using the shot id, and put prop_states: {prop_id: state}
-on every shot showing it. Preserve approved prop ids. Never propose approval or a master file. Return [] when none.
+Put the prop id in refs on every shot that shows it; a shot that does not mention a prop is taken not to show it. For a prop
+that changes state, set initial_state and record each change using the shot id. Studio fills in the state on every shot that shows it. Preserve approved prop ids. Never propose approval or a master file. Return [] when none.
 
 blocking_maps: one per set, the top-down plan the blocking refers to. Each map:
   {id: the same value the shots use as scene, cast: {character id: name}, line: [mark, mark] (the 180-degree line
@@ -557,6 +556,19 @@ def plan_problems(directory, artifact, advice=None):
     except Exception as exc:
         adv.append(f"blocking maps could not be checked: {exc}")
     return out
+
+
+def _fill_prop_states(directory, artifact):
+    """Dec 11 (Grace): code writes each shot's prop states from the last state change; the Cinematographer does not repeat them."""
+    try:
+        import prop_checks
+        scenes_path = os.path.join(directory, "scenes.yaml")
+        current = _load(scenes_path) if os.path.isfile(scenes_path) else {}
+        current = _merge_floor_plans(_merge_blocking_maps(current, artifact.get("blocking_maps") or []), artifact.get("floor_plans") or [])
+        current = prop_checks.merge_proposals(current, artifact.get("recurring_props") or [])
+        prop_checks.fill_states(current, artifact.get("shots") or [])
+    except Exception:
+        pass                                   # the states are a convenience; a plan that cannot be merged is reported by the plan check
 
 
 def project_names(directory, artifact=None, floor_plans=None):
@@ -1102,6 +1114,7 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
             if error:
                 repair_notes.append(f"Repair round {attempt + 1} did not finish ({error}); these problems are from the plan before it.")
                 break
+        _fill_prop_states(directory, artifact)
         result["artifact"] = artifact
         advice_lines = []
         problems = plan_problems(directory, artifact, advice_lines)
@@ -1720,6 +1733,7 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
             current = prop_checks.merge_proposals(current, proposals)
         except ValueError as exc:
             raise tasks.CapabilityTaskError(str(exc)) from exc
+        prop_checks.fill_states(current, shots)
         by_scene = {str(row.get("id", row.get("scene"))): row for row in current.get("scenes") or []}
         for shot in shots:
             links = prop_refs.links_for(by_scene.get(str(shot.get("scene"))), shot)

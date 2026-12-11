@@ -2,6 +2,12 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-11 05:22: Prop advice: no off-screen listing, states filled by code, one line per prop
+- Grace, Dec 11: prop advice was too noisy (46 of 66 notes on luozhen-yangye-3). bin/prop_checks.py: a shot that does not mention a prop is taken not to show it, so "link recurring prop X or list it in offscreen_props" and the off-screen state-change note are gone; the planning prompt no longer asks for offscreen_props or prop_states.
+- The state check applies only to shots that show the prop. Code now fills each such shot's prop_states from the last state change (new `fill_states`), at planning (after repair) and at approval; the seat no longer repeats the state, and a missing or wrong one is replaced instead of reported.
+- Prop advice is one line per prop, naming its shots (contradicting action or set, linked and off-screen at once, bad state-change rows), not one line per shot.
+- tests/test_geography.py: no off-screen listing needed, states filled by code, one line per prop across five shots.
+
 ## 2026-12-11 04:45: The plan gate blocks on three things only; the rest is advice (AGE-445)
 - Grace, 11:42 pm: stop adding plan checks. The plan gate blocks on three things only: a shot missing required fields, a camera setup or place that is not on its scene's sheet, and a screen-side flip across a cut. Everything else is advice shown in Review, never blocks, never triggers repair. Framing and staging are judged at the stills check.
 - bin/capability_runner.py `plan_problems`: blockers are missing fields, an unlisted setup (D4), an unknown mark, setup or scene, and "flips screen side" (plus wrong scene or room names, which the schema already fixes to choices). Framing, who is in frame, jumps, composition, distance, sheet and move rules, props, costume, links between scenes, group length and a checker crash are advice (into `open_risks`).

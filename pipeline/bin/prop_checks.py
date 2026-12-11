@@ -63,7 +63,67 @@ def merge_proposals(scenes, proposals):
     return scenes
 
 
+def _timeline(shots):
+    def start(shot):
+        time = shot.get("time")
+        return time[0] if isinstance(time, list) and time and isinstance(time[0], (int, float)) else float("inf")
+    return sorted((s for s in shots if isinstance(s, dict) and not s.get("make") and s.get("status") != "cut"), key=start)
+
+
+def _walk(scenes, shots):
+    """Yield (scene id, shot, prop, visible, state, problems) in time order. The state of a prop is its initial state, then each state change's
+    new state from the shot that changes it onward (a change in a shot that does not show the prop still counts: the state is what it is by then)."""
+    by_scene = {str(sc.get("id", sc.get("scene"))): sc for sc in scenes.get("scenes") or []}
+    timeline = _timeline(shots)
+    state, changes, bad = {}, {}, {}
+    for sid, scene in by_scene.items():
+        shot_ids = {str(s.get("id")) for s in timeline if str(s.get("scene")) == sid}
+        for prop in prop_refs.registered(scene):
+            pid, rows = str(prop["id"]), {}
+            for row in prop.get("state_changes") or []:
+                shot_id, value = str(row.get("shot") or ""), str(row.get("new_state") or "").strip()
+                if shot_id not in shot_ids or not value or shot_id in rows:
+                    why = (f"shot {shot_id or '(none)'} is not in scene {sid}" if shot_id not in shot_ids else
+                           f"shot {shot_id} has no new state" if not value else f"shot {shot_id} changes it twice")
+                    bad.setdefault((sid, pid), []).append(why)
+                    continue
+                rows[shot_id] = value
+            if rows:
+                changes[sid, pid] = rows
+                state[sid, pid] = str(prop.get("initial_state") or "").strip()
+    out = []
+    for shot in timeline:
+        sid, shot_id = str(shot.get("scene")), str(shot.get("id"))
+        scene = by_scene.get(sid)
+        visible = set(prop_refs.links_for(scene, shot))
+        for prop in prop_refs.registered(scene):
+            pid = str(prop["id"])
+            key = (sid, pid)
+            if key in changes and shot_id in changes[key]:
+                state[key] = changes[key][shot_id]
+            out.append((sid, shot, prop, pid in visible, state.get(key), key in changes))
+    return out, changes, bad
+
+
+def fill_states(scenes, shots):
+    """Code, not the Cinematographer, writes `prop_states`: for every shot that shows a prop whose state changes, the state from the last
+    change (or its initial state). A state the seat wrote that disagrees is replaced. Returns how many shots were filled."""
+    n = 0
+    walked, _changes, _bad = _walk(scenes, shots)
+    for sid, shot, prop, visible, state, tracked in walked:
+        if not (visible and tracked and state):
+            continue
+        states = shot.get("prop_states") if isinstance(shot.get("prop_states"), dict) else {}
+        if states.get(str(prop["id"])) != state:
+            shot["prop_states"] = dict(states, **{str(prop["id"]): state})
+            n += 1
+    return n
+
+
 def plan_problems(scenes, shots):
+    """Prop advice, one line per prop (Dec 11, Grace: 46 of 66 notes on luozhen-yangye-3 were prop notes). A shot that does not mention a prop
+    is taken not to show it: nothing asks a shot to list a prop as off-screen. Only shots that show a prop are checked, and the state they
+    carry is filled in by code (fill_states), so the Cinematographer never repeats it."""
     by_scene = {str(sc.get("id", sc.get("scene"))): sc for sc in scenes.get("scenes") or []}
     problems = []
     for sc in by_scene.values():
@@ -73,69 +133,30 @@ def plan_problems(scenes, shots):
         for prop in prop_refs.registered(sc):
             if ALTERNATIVE.search(str(prop.get("description") or "")):
                 problems.append(f"Recurring prop {prop['id']}: choose one description.")
-    def timeline_start(shot):
-        time = shot.get("time")
-        if isinstance(time, list) and time and isinstance(time[0], (int, float)):
-            return time[0]
-        return float("inf")
-
-    timeline = sorted((s for s in shots if isinstance(s, dict) and not s.get("make") and s.get("status") != "cut"),
-                      key=timeline_start)
-    states, initial_states, transitions = {}, {}, {}
-    for sid, scene in by_scene.items():
-        shot_ids = {str(s.get("id")) for s in timeline if str(s.get("scene")) == sid}
-        for prop in prop_refs.registered(scene):
-            pid = str(prop["id"])
-            changes = {}
-            for row in prop.get("state_changes") or []:
-                change_shot = str(row.get("shot") or "")
-                value = str(row.get("new_state") or "").strip()
-                if change_shot not in shot_ids or not value or change_shot in changes:
-                    why = (f"shot {change_shot or '(none)'} is not in scene {sid}" if change_shot not in shot_ids else
-                           f"shot {change_shot} has no new state" if not value else f"shot {change_shot} changes it twice")
-                    problems.append(f"Recurring prop {pid}: each state change needs a distinct shot in its scene and a new state; "
-                                    f"{why}. Shots in scene {sid}: {', '.join(sorted(shot_ids)) or 'none'}.")
-                    continue
-                changes[change_shot] = value
-            if changes:
-                transitions[sid, pid] = changes
-                initial_states[sid, pid] = states[sid, pid] = str(prop.get("initial_state") or "").strip()
-    for shot in timeline:
-        sid, shot_id = str(shot.get("scene")), str(shot.get("id"))
-        scene = by_scene.get(sid)
-        visible = set(prop_refs.links_for(scene, shot))
-        explicit = {str(ref).partition(":")[0].strip().casefold() for ref in shot.get("refs") or []}
-        offscreen = {str(name).strip().casefold() for name in shot.get("offscreen_props") or []}
+    walked, changes, bad = _walk(scenes, shots)
+    for (sid, pid), whys in bad.items():
+        problems.append(f"Recurring prop {pid}: each state change needs a distinct shot in its scene and a new state; {'; '.join(whys)}.")
+    for shot in _timeline(shots):
         for field in ("set", "costume", "wardrobe"):
             if ALTERNATIVE.search(str(shot.get(field) or "")):
-                problems.append(f"{shot_id}: choose one {field} description.")
-        for prop in prop_refs.registered(scene):
-            pid = str(prop["id"])
-            names = prop_refs.names_for(prop)
-            omitted = bool(names & offscreen)
-            if omitted and names & explicit:
-                problems.append(f"{shot_id}: {pid} is both linked and marked off-screen.")
-            room = room_for_prop(scene, prop)
-            if room and str(room) == str(shot.get("room")) and pid not in visible and not omitted:
-                problems.append(f"{shot_id}: link recurring prop {pid} or list it in offscreen_props.")
-            key = (sid, pid)
-            if key not in transitions:
-                continue
-            change = transitions[key].get(shot_id)
-            if change:
-                if pid not in visible and not omitted:
-                    problems.append(f"{shot_id}: show or explicitly mark off-screen the state change for {pid}.")
-                states[key] = change
-            if pid in visible:
-                declared = (shot.get("prop_states") or {}).get(pid) if isinstance(shot.get("prop_states"), dict) else None
-                if str(declared or "").strip().casefold() != states[key].casefold():
-                    problems.append(f"{shot_id}: {pid} must be in state “{states[key]}”.")
-                else:
-                    prose = " ".join(str(shot.get(field) or "") for field in ("subject_action", "set")).casefold()
-                    wrong = {state.casefold() for state in [initial_states[key], *transitions[key].values()]
-                             if state and state.casefold() != states[key].casefold()}
-                    if any(re.search(r"(?<!\w)" + re.escape(state) + r"(?!\w)", prose) for state in wrong):
-                        problems.append(f"{shot_id}: the action or set contradicts the planned state for {pid}.")
+                problems.append(f"{shot.get('id')}: choose one {field} description.")
+    both, contradicts = {}, {}
+    for sid, shot, prop, visible, state, tracked in walked:
+        pid, shot_id = str(prop["id"]), str(shot.get("id"))
+        offscreen = {str(name).strip().casefold() for name in shot.get("offscreen_props") or []}
+        explicit = {str(ref).partition(":")[0].strip().casefold() for ref in shot.get("refs") or []}
+        names = prop_refs.names_for(prop)
+        if names & offscreen and names & explicit:
+            both.setdefault(pid, []).append(shot_id)
+        if visible and tracked and state:
+            prose = " ".join(str(shot.get(field) or "") for field in ("subject_action", "set")).casefold()
+            other = {s.casefold() for s in [str(prop.get("initial_state") or "").strip(), *changes[sid, pid].values()] if s and s.casefold() != state.casefold()}
+            if any(re.search(r"(?<!\w)" + re.escape(s) + r"(?!\w)", prose) for s in other):
+                contradicts.setdefault(pid, []).append(shot_id)
+    for pid, ids in both.items():
+        problems.append(f"Recurring prop {pid}: linked and marked off-screen in {', '.join(ids)}.")
+    for pid, ids in contradicts.items():
+        problems.append(f"Recurring prop {pid}: the action or set contradicts its planned state in {', '.join(ids)}.")
     return problems
 
 

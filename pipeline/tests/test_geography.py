@@ -196,12 +196,22 @@ def check_recurring_prop_plan_and_verdicts():
     move = dict(id="S02", scene=1, room="entry", time=[2, 4], refs=["boxes"], prop_states={"boxes": "carried by Yang"})
     after = dict(id="S03", scene=1, room="entry", time=[4, 6], offscreen_props=["boxes"])
     assert not prop_checks.plan_problems(scenes, [start, move, after])
-    assert "link recurring prop boxes or list it in offscreen_props" in " ".join(
-        prop_checks.plan_problems(scenes, [start, move, dict(after, offscreen_props=[])]))
+    # Dec 11: a shot that does not mention a prop is taken not to show it; nothing asks for offscreen_props
+    quiet = dict(after, offscreen_props=[])
+    assert not prop_checks.plan_problems(scenes, [start, move, quiet])
+    # the state of a shot that shows the prop is filled in by code from the last state change, replacing a wrong or missing one
     bad = dict(after, refs=["boxes"], offscreen_props=[], prop_states={"boxes": "on the floor"})
-    assert "carried by Yang" in " ".join(prop_checks.plan_problems(scenes, [start, move, bad]))
+    shots3 = [dict(start, prop_states=None), dict(move, prop_states={}), bad]
+    assert prop_checks.fill_states(scenes, shots3) == 3 and [s["prop_states"]["boxes"] for s in shots3] == ["on the floor", "carried by Yang", "carried by Yang"]
+    assert prop_checks.fill_states(scenes, shots3) == 0 and not prop_checks.plan_problems(scenes, shots3)
+    assert "prop_states" not in quiet                                  # a shot that does not show it gets no state
     bad.update(prop_states={"boxes": "carried by Yang"}, subject_action="The boxes are on the floor.")
-    assert "contradicts" in " ".join(prop_checks.plan_problems(scenes, [start, move, bad]))
+    one = prop_checks.plan_problems(scenes, [start, move, bad])
+    assert len(one) == 1 and "contradicts" in one[0] and "S03" in one[0], one
+    # one line per prop, however many shots (46 of 66 notes on luozhen-yangye-3 were one per shot)
+    many = [dict(move, id=f"S1{i}", time=[10 + i, 11 + i], subject_action="The boxes are on the floor.") for i in range(5)]
+    lines = prop_checks.plan_problems(scenes, [start, move] + many)
+    assert len(lines) == 1 and all(f"S1{i}" in lines[0] for i in range(5)), lines
     alternate = deepcopy(scenes)
     alternate["scenes"][0]["recurring_props"][0]["description"] = "a painting or a sculpture"
     assert "choose one" in " ".join(prop_checks.plan_problems(alternate, [start, move, after]))
