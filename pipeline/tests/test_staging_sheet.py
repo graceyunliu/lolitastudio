@@ -34,7 +34,7 @@ SHOTS = [{"id": "S06", "scene": "apartment", "camera_setup": "e_a"}, {"id": "S07
 
 def run(scene, shots=SHOTS, props=None, aim=False):
     """The findings; D9 (where the camera points) is left out unless asked for, so the other rules' tests move the people freely."""
-    return [f for f in SS.problems({scene["id"]: scene}, shots, props) if aim or f[1] != "D9"]
+    return [f for f in SS.problems({scene["id"]: scene}, shots, props) if aim or f[1] not in ("D9", "D10")]
 
 
 def changed(**paths):
@@ -270,6 +270,33 @@ d9 = [f for f in run(compass, aim=True) if f[1] == "D9"]
 check("a setup aimed a quarter turn off is a must, with the way to turn", (len(d9), d9 and "try about" in d9[0][3]), (1, True))
 check("an insert on a prop is not aimed at people", [f for f in run(changed(**{"cameras__e_d__facing": 200}), aim=True) if f[1] == "D9" and "e_d" in f[0]], [])
 check("a malformed facing does not crash it", [f[1] for f in run(changed(**{"cameras__e_a__facing": "north"}), aim=True) if f[1] == "D9"], [])
+
+# D10: every person a setup must hold is in its frame, by the plan check's own projection
+check("the spec example's setups hold their people", [f for f in run(GOOD, aim=True) if f[1] == "D10"], [])
+d10 = [f for f in run(changed(**{"cameras__e_a__facing": 0}), aim=True) if f[1] == "D10"]
+check("a master that cuts someone off is a must that says how to fix it", (len(d10), d10 and "Turn it to about" in d10[0][3]), (1, True))
+check("a single on one person is not asked to hold the other", [f for f in run(changed(**{"cameras__e_b__facing": 45}), aim=True) if f[1] == "D10"], [])
+import blocking as _B
+wide = changed(**{"cameras__e_a__facing": 0})
+fixed = dict(wide)
+fixed["cameras"] = dict(wide["cameras"]); fixed["cameras"]["e_a"] = dict(wide["cameras"]["e_a"], facing=92)
+check("the same test as the plan check", SS.in_frame(fixed, fixed["cameras"]["e_a"])[0], ["luozhen", "yangye"])
+check("and it agrees with blocking.project", _B.project({"at": [4.5, -3.5], "facing": 92, "lens": 35}, [3.2, 1.0])[0] is not None, True)
+
+# D8: more than 5 setups is refused
+many = changed()
+many["cameras"] = dict(many["cameras"], **{f"x{i}": dict(many["cameras"]["e_a"]) for i in range(3)})
+check("more than 5 setups is a must", [f[:3] for f in run(many) if f[1] == "D8"], [("scene apartment", "D8", "must")])
+check("and 5 is allowed", [f for f in run(changed()) if f[1] == "D8"], [])
+
+# P7: a scene over several rooms lists its moves, or says why nobody leaves a mark
+rooms = changed(floor_plan={"look-a": "hall", "look-b": "lounge", "look-c": "corridor"})
+nomoves = changed(floor_plan=rooms["floor_plan"]); nomoves["staging"] = {k: v for k, v in GOOD["staging"].items() if k != "moves"}
+check("three rooms and no moves is a must", [f[:3] for f in run(nomoves) if f[1] == "P7"], [("scene apartment", "P7", "must")])
+nomoves["staging"]["stays_put"] = "they talk across the hall and never leave their marks"
+check("a stated reason clears it", [f for f in run(nomoves) if f[1] == "P7"], [])
+check("one room needs no moves", [f for f in run(changed(staging=dict(GOOD["staging"], moves=None)))if f[1] == "P7"], [])
+check("rooms counted from a stated count", SS._rooms({"floor_plan": {"房间数: 3": None}}), 3)
 
 if FAILS:
     print("\n".join(FAILS))

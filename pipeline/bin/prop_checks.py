@@ -33,7 +33,10 @@ def merge_proposals(scenes, proposals):
             pid = str(row.get("id") or "").strip() if isinstance(row, dict) else ""
             key = (str(entry["scene"]), pid)
             if not pid or key in seen or not str(row.get("description") or "").strip():
-                raise ValueError("Recurring props need unique IDs and a description.")
+                where = f"scene {entry.get('scene')}"
+                shown = (str(row.get("description") or row.get("name") or "").strip()[:40] if isinstance(row, dict) else str(row)[:40])
+                why = ("has no id" if not pid else "repeats an id already used in this scene" if key in seen else "has no description")
+                raise ValueError(f"Recurring props need unique IDs and a description: a prop in {where} " + (f"({pid}) " if pid else (f"('{shown}') " if shown else "")) + f"{why}.")
             seen.add(key)
             old = current.get(pid, {})
             fields = {name: row[name] for name in ("description", "aliases", "room", "mark", "initial_state", "state_changes", "size", "fixed")

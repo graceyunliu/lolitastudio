@@ -21,6 +21,18 @@ def run_preproduction(context):
             capability_runner.save_story_mode(context["project"], mode)
         elif not capability_runner.preproduction_state(context["project"]).get("story_mode"):
             return 400, {"ok": False, "msg": "Choose Keep my story as written, or Suggest other directions too."}
+    # Dec 10: Staging could not be started or redone while a shot plan waited for review. An earlier step can be run again then:
+    # the waiting later step is set aside when the new run starts (it was made from the old one). A later step that is being made blocks it.
+    order = list(capability_runner.PREPRODUCTION)
+    later = [x for x in capability_runner.preproduction_state(context["project"])["stages"] if order.index(x["capability"]) > order.index(capability) and x.get("task")]
+    if any(x["task"].get("status") in ("prepared", "running") for x in later):
+        return 400, {"ok": False, "msg": "A later step is being made right now. Wait for it to finish, then run this step again."}
+    waiting = [x["task"]["id"] for x in later if x["task"].get("status") == "needs_approval"]
+    if capability == "plan_shots":
+        import staging_step
+        why = staging_step.plan_blocked(context["project"])
+        if why:
+            return 400, {"ok": False, "msg": why}
     replace = context["body"].get("replace_task")
     if replace:          # Dec 10: a staged plan Studio's check refuses can be set aside and run again from its review
         try:
@@ -42,6 +54,9 @@ def run_preproduction(context):
                 prev = yaml.safe_load(open(path, encoding="utf-8")) or {}
         revision = {"answers": [{"q": "What Grace wants changed in the approved version", "a": note}], "artifact": prev}
     def work():
+        for tid in waiting:          # the later step waiting for review was made from the version being replaced
+            if capability_tasks.load_task(context["project"], tid).get("status") == "needs_approval":
+                capability_tasks.transition(context["project"], tid, "rejected", detail=f"set aside: {capability.replace('_', ' ')} was run again")
         if replace:      # set aside only when the new run starts; if it was approved meanwhile, nothing runs
             if capability_tasks.load_task(context["project"], replace).get("status") != "needs_approval":
                 return False, "The staged plan was approved or changed before the new run started; nothing was run."

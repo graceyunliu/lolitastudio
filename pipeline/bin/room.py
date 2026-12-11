@@ -978,6 +978,19 @@ def usage_window(rows=None, at=None):
     return base + n * step
 
 
+def project_spend(project):
+    """What the text steps (the seats' calls) of one project cost, from the usage log; the video budget counts takes only and so read
+    $0.00 while preproduction had cost $3.08 (Grace, Dec 10). Test rows are left out. The log keeps the last few days."""
+    total = 0.0
+    for r in _usage_rows():
+        if str(r.get("project") or r.get("room")) == str(project) and r.get("purpose") != "studio_test":
+            try:
+                total += float(r.get("total_cost_usd") or 0)
+            except (TypeError, ValueError):
+                pass
+    return round(total, 2)
+
+
 def usage_header(at=None):
     """What the Studio header shows while she works: this window's tasks, logged cost and written tokens, the three seats that
     used the most, and how many calls hit a limit. Test rows and the Dec 7 1 ms test noise are left out."""

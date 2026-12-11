@@ -580,9 +580,14 @@ def state(pid):
         claude_window = room.usage_header()      # usage budget plan slice 0: this window's tasks and logged cost, in the header
     except Exception:
         claude_window = None
+    try:
+        planning_spent = room.project_spend(pid)
+    except Exception:
+        planning_spent = None
     return dict(
         room_scenes=room_scenes,
         claude_window=claude_window,
+        planning_spent=planning_spent,
         id=pid, title=pr.get("title"), format=pr.get("format"), modules=list(pr.get("modules") or []),
         module_info=[{"id": k, "label": v[0], "adds": v[1]} for k, v in MODULES.items()], target=pr.get("target_seconds"), phase=ph,
         phases=lgc.PHASES, gates={g: p.get("gates", {}).get(g, "open") for g in lgc.PHASES},

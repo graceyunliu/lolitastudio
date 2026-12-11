@@ -895,6 +895,11 @@ def run_preproduction(project, capability, pipe=tasks.PIPE, revision=None):
     if capability == "staging":      # AGE-445: one scene per call, its own checks and review
         import staging_step
         return staging_step.run_staging(project, pipe, revision)
+    if capability == "plan_shots":   # AGE-445: a project that needs staging sheets does not get a shot plan without them (it would invent its own cameras and moves)
+        import staging_step
+        why = staging_step.plan_blocked(project, pipe)
+        if why:
+            raise tasks.CapabilityTaskError(why)
     directory = tasks.project_dir(project, pipe)
     task_inputs = {"project": str(project)}
     library_candidates = []
@@ -1003,6 +1008,9 @@ Previous staged artifact:
                                    known_props=any(names["props"].values()))
         if staged:       # AGE-445: a shot's camera_setup is a fixed choice from its scene's sheet
             schema["properties"]["shots"]["items"]["properties"]["camera_setup"] = {"enum": staging_step.camera_choices(staged) + [None]}
+            _m = {"enum": staging_step.mark_choices(staged) + [None]}      # a place in a shot is a mark of the sheet, never invented
+            schema["properties"]["shots"]["items"]["properties"]["blocking"] = {"type": ["object", "null"], "additionalProperties": {
+                "type": "object", "properties": {"start": _m, "end": _m, "at": _m}}}
         tasks.set_progress(project, task["id"], "Cinematographer · first plan", pipe=pipe)
     if capability == "develop_source":
         instruction, schema = ((DEVELOP_KEEP_INSTRUCTION, DEVELOP_KEEP_SCHEMA) if mode == "keep" else

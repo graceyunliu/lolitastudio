@@ -16,6 +16,8 @@ Not wired into any step. The staging step (Codex) calls problems() on the sheet 
 import math
 import re
 
+MAX_SETUPS = 5          # a scene is covered from at most this many setups; every new position is a room the stills model redraws
+STANDARD_LENSES = (21, 24, 28, 35, 50, 85)
 PATTERNS = ("I", "A", "L", "single", "none")
 KINDS = ("master", "two_shot", "over_shoulder", "angled_single", "pov_single", "profile", "insert", "follow")
 NEEDS_SUBJECT = ("over_shoulder", "angled_single", "pov_single", "insert", "follow")
@@ -304,6 +306,131 @@ def aim_problems(scene):
     return out
 
 
+def setup_count_problems(scene):
+    """D8: more than MAX_SETUPS setups is refused (it was advice, and the director wrote 7 twice, the second time with the advice in its prompt, Dec 10)."""
+    cams = _dict(scene.get("cameras"))
+    if len(cams) <= MAX_SETUPS:
+        return []
+    return [(f"scene {scene['id']}", "D8", "must",
+             f"{len(cams)} camera setups; at most {MAX_SETUPS} are allowed. Cover the scene from a few positions used many times: merge setups that differ little "
+             f"in place or lens, and let a shot reuse a setup. Setups now: {_choices(cams)}")]
+
+
+def _rooms(scene):
+    """How many rooms the scene's floor plan covers (0 when it cannot tell): a rooms list, or the per-room looks, or the stated count."""
+    fp = scene.get("floor_plan")
+    n = 0
+    if isinstance(fp, dict):
+        rooms = fp.get("rooms")
+        if isinstance(rooms, list):
+            n = len(rooms)
+        looks = [k for k in fp if isinstance(k, str) and k.startswith("look-")]
+        n = max(n, len(looks))
+        for k, v in fp.items():
+            if isinstance(k, str) and "房间数" in k:
+                m = re.search(r"\d+", f"{k} {v}")
+                n = max(n, int(m.group()) if m else 0)
+    return n
+
+
+def moves_required_problems(scene):
+    """P7: a scene over several rooms has people who change place; an empty moves list needs a stated reason (staging.stays_put).
+    The Dec 10 real run wrote no moves for an apartment of entry, living room and corridor, and the shot plan then moved people five times with none listed."""
+    st = _dict(scene.get("staging"))
+    if st.get("moves") or _rooms(scene) < 2:
+        return []
+    why = st.get("stays_put")
+    if isinstance(why, str) and len(why.split()) >= 3:
+        return []
+    return [(f"scene {scene['id']}", "P7", "must",
+             f"the floor plan covers {_rooms(scene)} rooms, so someone has to go from one to another, and the sheet lists no moves. List every change of place under "
+             f"staging.moves as {{who, from, to, beat}} (marks: {_choices(_dict(scene.get('marks')))}); or, if nobody leaves their mark, say why in one line under staging.stays_put")]
+
+
+def frame_people(scene, c):
+    """The people a setup has to hold in frame, by its kind: everyone for a master, two-shot or profile; the subject alone for an
+    over the shoulder, a single or a follow (the shoulder in an over the shoulder is the camera's own side, partly seen at the edge, and
+    is not asked to be inside the frame). The plan check expects exactly these to be in frame when a shot lists them."""
+    cast = list(people(scene))
+    kind, subject = c.get("kind"), c.get("subject")
+    if kind in WIDE or kind == "profile":
+        return cast
+    if kind in ("over_shoulder", "angled_single", "pov_single", "follow") and isinstance(subject, str):
+        return [subject]
+    return []
+
+
+def _spots(scene):
+    marks, places = _dict(scene.get("marks")), _dict(_dict(scene.get("staging")).get("places"))
+    out = {}
+    for who, pl in places.items():
+        at = _point(marks.get(pl.get("at"))) if isinstance(pl, dict) and isinstance(pl.get("at"), str) else None
+        if at:
+            out[who] = at
+    return out
+
+
+def in_frame(scene, c):
+    """([people in frame], [(person, why not)]) for setup c, by the plan check's own projection (blocking.project), at each person's place."""
+    import blocking
+    spots, shown, hidden = _spots(scene), [], []
+    at, facing, lens = _point(c.get("at")), _number(c.get("facing")), _number(c.get("lens", 35))
+    if at is None or facing is None or isinstance(c.get("facing"), str) or not lens or lens <= 0:
+        return shown, hidden
+    cam = {"at": at, "facing": facing, "lens": lens, "aspect": c.get("aspect", "9:16")}
+    for who, spot in sorted(spots.items()):
+        u, _depth, _ = blocking.project(cam, spot)
+        if u is None:
+            hidden.append((who, "behind the camera"))
+        elif abs(u) > 1:
+            hidden.append((who, "out of frame " + ("left" if u < 0 else "right")))
+        else:
+            shown.append(who)
+    return shown, hidden
+
+
+def frame_problems(scene):
+    """D10: every person a setup has to hold is in its frame, judged by the plan check's own test. The staging check once passed
+    sheets whose setups the plan check then failed for people standing at their own marks (Dec 10: 8 out of frame, 2 behind the camera)."""
+    import blocking
+    sid, out = scene["id"], []
+    spots = _spots(scene)
+    for name, c in _dict(scene.get("cameras")).items():
+        if not isinstance(c, dict) or c.get("kind") == "insert":
+            continue
+        need = [w for w in frame_people(scene, c) if w in spots]
+        if not need:
+            continue
+        shown, hidden = in_frame(scene, c)
+        miss = [(w, why) for w, why in hidden if w in need]
+        if not miss:
+            continue
+        at, lens = _point(c.get("at")), _number(c.get("lens", 35))
+        bearings = [math.degrees(math.atan2(spots[w][1] - at[1], spots[w][0] - at[0])) for w in need if math.dist(at, spots[w]) > 0.01]
+        fix = ""
+        if bearings:
+            ref = bearings[0]
+            rel = [(b - ref + 180) % 360 - 180 for b in bearings]
+            centre = (ref + (min(rel) + max(rel)) / 2) % 360
+            half = 0.0
+            for w in need:
+                dx, dy = spots[w][0] - at[0], spots[w][1] - at[1]
+                fwd = dx * math.cos(math.radians(centre)) + dy * math.sin(math.radians(centre))
+                right = dx * math.sin(math.radians(centre)) - dy * math.cos(math.radians(centre))
+                half = max(half, abs(right) / fwd if fwd > 0.05 else 99)
+            if half < 99:
+                widest = blocking.SENSOR_W / (2 * half * 1.05) if half else 999
+                lenses = [x for x in STANDARD_LENSES if x <= widest]
+                fix = f" Turn it to about {round(centre)} degrees" + (f" and use {max(lenses)} mm or wider" if lens and (not lenses or max(lenses) < lens) and lenses else
+                       (" and step the camera back; no lens this wide holds them" if not lenses else "")) + "."
+            else:
+                fix = " Move the camera back so everyone is in front of it."
+        out.append((f"scene {sid}, setup {name}", "D10", "must",
+                    f"a {c.get('kind')} has to hold {', '.join(need)}, and from here " + "; ".join(f"{w} is {why}" for w, why in miss)
+                    + "." + fix + " (the plan check uses the same test and would fail any shot that lists them)"))
+    return out
+
+
 def _size(scene, c):
     """How big the subject is on screen from this setup: lens over distance. None when it cannot be measured."""
     on = c.get("subject")
@@ -327,9 +454,6 @@ def advice(scene):
     if len(cast) >= 2 and st.get("pattern") in ("I", "A", "L") and not any(k in WIDE for k in kinds):
         out.append((f"scene {sid}", "D6", "advice",
                     "no setup is a master or a two-shot; one setup that holds everyone lets the viewer place them"))
-    if len(cams) > 5:
-        out.append((f"scene {sid}", "D8", "advice",
-                    f"{len(cams)} camera setups; a scene is covered from a few positions used many times (3 to 5 here), and every new position is a room the stills model redraws"))
     owner = _name(st.get("owner"), cast)
     if owner:
         best = {}
@@ -539,6 +663,9 @@ def problems(scene_by_id, shots=(), props=None, slice3=False):
         out += owner_problems(scene)
         out += camera_problems(scene, props)
         out += aim_problems(scene)
+        out += frame_problems(scene)
+        out += setup_count_problems(scene)
+        out += moves_required_problems(scene)
         rows = list(shots or ())
         out += shot_setup_problems(scene, rows)
         out += whole_space_problems(scene, slice3)

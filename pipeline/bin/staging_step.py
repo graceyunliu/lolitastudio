@@ -10,6 +10,7 @@ An older project (a scene with no `staging` block, or a plan already made) skips
 """
 import copy
 import datetime
+import math
 import os
 import re
 from xml.sax.saxutils import escape
@@ -29,12 +30,13 @@ FIELDS = ("cast", "marks", "line", "cameras", "staging")          # what an appr
 LABELS = {
     "NS": "A scene has no sheet","D1": "Who is in the scene", "D2": "Places and what people face", "D3": "Pattern and exchanges",
           "D4": "Camera setups", "D5": "Paired setups", "D6": "Showing everyone", "C1": "Whose scene it is",
-          "C2": "Who is closest", "C3": "Inside or outside", "D8": "Too many setups", "D9": "Where the camera points", "P6": "Moves"}
+          "C2": "Who is closest", "C3": "Inside or outside", "D8": "Too many setups", "D9": "Where the camera points", "D10": "Everyone in frame",
+          "P6": "Moves", "P7": "Moves are listed"}
 
 INSTRUCTION = """Stage ONE scene: write its staging sheet. Directions are degrees counterclockwise from +x on the mark grid: 0 faces +x, 90 faces +y,
 180 faces -x, 270 faces -y (it is NOT a compass; "north" is not 0). Work a camera's facing out from its position to the people it should see.
 List every change of place under staging.moves as {who, from, to, beat}: whoever starts a beat on one mark and ends it on another needs a move, and the shot plan may only put a person at their place or at the end of a move you list. People who stay put need none. Use only the people, rooms, doors and props you are given; a name that is not
-on the lists is refused. Stage the people first, then place the cameras. Choose few setups and return to them. Pair your
+on the lists is refused. Stage the people first, then place the cameras. Choose few setups and return to them: AT MOST 5 setups for the scene (more is refused), inserts included. Pair your
 close setups (same lens, height and distance). State one answer, never "A or B".
 
 The sheet: cast (who is in this scene); marks (named places on the floor plan, [x, y] in metres, so the plan reads from
@@ -42,8 +44,10 @@ above); line (the line of action, two marks); cameras (each with where it stands
 millimetres, `height` in metres, its `kind`, its `subject` where the kind needs one, and its `pair`, the matching reverse);
 staging with places (each person's starting mark and what or whom they face), bystanders (a cat, an extra, a crowd:
 present but not part of the exchange), pattern, owner (a person of this scene or neutral) and exchanges (only with three or
-more people in pattern A or L). For an over-the-shoulder setup the subject is the person whose face the camera sees. Do not
-write whole_space, moves, crossing or coverage: they come in a later step. Studio refuses anything it cannot read."""
+more people in pattern A or L). For an over-the-shoulder setup the subject is the person whose face the camera sees. Write
+moves: list every change of place under staging.moves (the scene may cover several rooms, so people usually walk); if truly nobody leaves their
+mark, say why in one line under staging.stays_put. A master, two-shot or profile must hold everyone in its frame and a single or over-the-shoulder
+must hold its subject, judged from the camera's place, facing and lens at each person's mark. Do not write whole_space, crossing or coverage: they come in a later step. Studio refuses anything it cannot read."""
 
 
 # ---- the project's own names ---------------------------------------------------------------------------------------------
@@ -88,13 +92,14 @@ def sheet_schema(cast, scene=None):
             "bystanders": {"type": "array", "items": person},
             "pattern": {"type": "string", "enum": list(staging_sheet.PATTERNS)},
             "owner": {"type": "string"},
-            "moves": {"type": "array", "items": {"type": "object", "properties": {
-                "who": person, "from": {"type": "string"}, "to": {"type": "string"}, "beat": {"type": "string"}},
+            "moves": {"type": "array", "description": "every change of place in the scene; empty only when nobody leaves their mark (then give stays_put)", "items": {"type": "object", "properties": {
+                "who": person, "from": at, "to": at, "beat": {"type": "string"}},
                 "required": ["who", "from", "to", "beat"]}},
+            "stays_put": {"type": "string", "description": "one line saying why nobody changes place, when moves is empty"},
             "exchanges": {"type": "array", "items": {"type": "object", "properties": {
                 "pair": {"type": "array", "items": person, "minItems": 2, "maxItems": 2},
                 "beats": {"type": "array", "items": {"type": "string"}}}, "required": ["pair", "beats"]}}},
-            "required": ["places", "pattern", "owner"]},
+            "required": ["places", "pattern", "owner", "moves"]},
     }, "required": ["cast", "marks", "line", "cameras", "staging"]}
 
 
@@ -109,6 +114,10 @@ def scene_for_check(sid, sheet, row=None):
              "staging": sheet.get("staging")}
     if isinstance(row, dict) and row.get("recurring_props"):
         scene["recurring_props"] = row["recurring_props"]
+    if isinstance(row, dict) and row.get("floor_plan"):        # how many rooms the scene covers decides whether moves are required
+        scene["floor_plan"] = row["floor_plan"]
+    if isinstance(row, dict) and row.get("aspect"):
+        scene["aspect"] = row["aspect"]
     return scene
 
 
@@ -144,8 +153,7 @@ def plain_lines(sheet):
     places = st.get("places") if isinstance(st.get("places"), dict) else {}
     for who, p in places.items():
         if isinstance(p, dict):
-            face = p.get("facing")
-            face = f"facing {face}" if isinstance(face, str) else (f"facing {face:g} degrees" if isinstance(face, (int, float)) and not isinstance(face, bool) else "")
+            face = face_words(sheet, who, p)
             out.append(f"{who} {'(just there, not part of it) ' if who in by else ''}starts at the {p.get('at')}{', ' + face if face else ''}.")
     pat = {"I": "two people face to face", "A": "three or more, two share the line at a time", "L": "three or more, two share the line at a time",
            "single": "one person alone", "none": "no fixed arrangement"}.get(st.get("pattern"), st.get("pattern"))
@@ -162,8 +170,37 @@ def plain_lines(sheet):
             kind = str(c.get("kind", "")).replace("_", " ")
             who = f" on {c['subject']}" if c.get("subject") else ""
             pair = f", matched with camera {name_no(cams, c.get('pair'))}" if c.get("pair") in cams else ""
-            out.append(f"Camera {i}: {kind}{who}, {c.get('lens'):g} mm at {c.get('height'):g} m{pair}." if isinstance(c.get("lens"), (int, float)) and isinstance(c.get("height"), (int, float)) else f"Camera {i}: {kind}{who}.")
+            line_ = (f"Camera {i}: {kind}{who}, {c.get('lens'):g} mm at {c.get('height'):g} m{pair}." if isinstance(c.get("lens"), (int, float)) and isinstance(c.get("height"), (int, float)) else f"Camera {i}: {kind}{who}.")
+            try:
+                shown = staging_sheet.in_frame({"id": "x", "cast": {w: w for w in places}, "marks": sheet.get("marks"), "staging": st}, c)[0]
+            except Exception:
+                shown = []
+            out.append(line_ + (f" In frame: {', '.join(shown)}." if shown else ""))
     return [x for x in out if x]
+
+
+def face_words(sheet, who, p):
+    """What a person faces, in words: the person or mark that lies within 20 degrees of their facing, else the bare degrees."""
+    face = p.get("facing")
+    if isinstance(face, str):
+        return f"facing {face}"
+    if not isinstance(face, (int, float)) or isinstance(face, bool):
+        return ""
+    marks = {k: staging_sheet._point(v) for k, v in (sheet.get("marks") or {}).items()} if isinstance(sheet.get("marks"), dict) else {}
+    places = (sheet.get("staging") or {}).get("places") if isinstance(sheet.get("staging"), dict) else {}
+    here = marks.get(p.get("at"))
+    if here:
+        best = None
+        spots = [(w, marks.get(q.get("at")), "") for w, q in (places or {}).items() if w != who and isinstance(q, dict)]
+        spots += [(m, v, "the ") for m, v in marks.items() if m != p.get("at")]
+        for name, at, art in spots:
+            if at and math.dist(here, at) > 0.01:
+                off = abs((math.degrees(math.atan2(at[1] - here[1], at[0] - here[0])) - face + 180) % 360 - 180)
+                if off <= 20 and (best is None or off < best[0]):
+                    best = (off, f"{art}{name}")
+        if best:
+            return f"facing {best[1]}"
+    return f"turned about {face:g} degrees (toward nothing marked)"
 
 
 def name_no(cams, name):
@@ -185,6 +222,7 @@ def map_svg(sheet, size=420):
     px = lambda p: (round((p[0] - x0) * s, 1), round((y1 - p[1]) * s, 1))
     w, h = round((x1 - x0) * s), round((y1 - y0) * s)
     g = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="top-down map of the scene">',
+         '<defs><marker id="mv" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2d6a8f"/></marker></defs>',
          f'<rect width="{w}" height="{h}" fill="#faf7f2" stroke="#d9d2c7"/>']
     line = sheet.get("line")
     if isinstance(line, list) and len(line) == 2 and all(marks.get(m) for m in line if isinstance(m, str)) and all(isinstance(m, str) for m in line):
@@ -200,6 +238,11 @@ def map_svg(sheet, size=420):
         if isinstance(at, str) and marks.get(at):
             x, y = px(marks[at])
             g.append(f'<circle cx="{x}" cy="{y}" r="9" fill="#2d6a8f"/><text x="{x}" y="{y + 4}" font-size="11" text-anchor="middle" fill="#fff">{escape(str(who)[:1])}</text>')
+    for m in st.get("moves") or []:
+        if isinstance(m, dict) and marks.get(m.get("from")) and marks.get(m.get("to")) and m.get("from") != m.get("to"):
+            (ax, ay), (bx, by) = px(marks[m["from"]]), px(marks[m["to"]])
+            g.append(f'<line x1="{ax}" y1="{ay}" x2="{bx}" y2="{by}" stroke="#2d6a8f" stroke-width="2" marker-end="url(#mv)"/>'
+                     f'<text x="{(ax + bx) / 2}" y="{(ay + by) / 2 - 3}" font-size="9" fill="#2d6a8f">{escape(str(m.get("who", ""))[:1])}</text>')
     taken = []
     for i, (name, c) in enumerate(cams.items(), 1):
         x, y = px(staging_sheet._point(c["at"]))
@@ -395,6 +438,11 @@ def overlay(directory, task, artifact):
     if not open_rows:
         art.pop("studio_check", None)
         art.pop("studio_check_groups", None)
+    risks = [f"{e.get('name') or e.get('id')}: {a}" for e in art.get("scenes") or [] for a in e.get("advice") or []]
+    if risks:        # Dec 10: the step said "0 open risks" while its cards listed advice
+        art["open_risks"] = risks
+    else:
+        art.pop("open_risks", None)
     return art
 
 
@@ -477,12 +525,31 @@ def is_done(directory):
     return bool(shots) and not any(isinstance(r.get("staging"), dict) for r in rows)
 
 
+def plan_blocked(project, pipe=None):
+    """The reason the shot plan may not run yet, or None. A project that has begun staging (a staging task, an approval marker, or a scene with a
+    sheet) needs a sheet for every scene before it is planned; a project that never began (older ones, and a plain fixture) plans as before."""
+    import capability_runner as cr
+    pipe = pipe or cr.tasks.PIPE
+    directory = cr.tasks.project_dir(project, pipe)
+    if is_done(directory):
+        return None
+    rows = [r for r in (_load(os.path.join(directory, "scenes.yaml")).get("scenes") or []) if isinstance(r, dict)]
+    began = (os.path.isfile(os.path.join(directory, "staging-approved.yaml")) or any(isinstance(r.get("staging"), dict) for r in rows)
+             or any(t.get("capability") == CAPABILITY for t in cr.tasks.list_tasks(project, pipe)))
+    return "The shot plan needs a staging sheet for every scene, and some scenes have none. Run the Staging step first." if began else None
+
+
 # ---- the hand-off to the shot plan ---------------------------------------------------------------------------------------
 
 def staged_scenes(directory):
     """{scene id: its scenes.yaml row} for every scene that has an approved staging sheet."""
     doc = _load(os.path.join(directory, "scenes.yaml"))
     return {str(r["id"]): r for r in (doc.get("scenes") or []) if isinstance(r, dict) and r.get("id") is not None and isinstance(r.get("staging"), dict)}
+
+
+def mark_choices(staged):
+    """Every mark of the staged scenes: a shot's blocking start and end are chosen from these, never invented ("走廊深处", Dec 10)."""
+    return sorted({str(m) for r in staged.values() for m in (r.get("marks") or {})})
 
 
 def camera_choices(staged):
@@ -494,14 +561,28 @@ def handoff_note(staged):
     rows = []
     for sid, r in staged.items():
         cams = r.get("cameras") or {}
+        st = r.get("staging") or {}
+        scene = dict(r, id=sid)
+        allowed = {w: [p.get("at")] for w, p in (st.get("places") or {}).items() if isinstance(p, dict)}
+        for m in st.get("moves") or []:
+            if isinstance(m, dict) and m.get("who") in allowed and m.get("to") not in allowed[m["who"]]:
+                allowed[m["who"]].append(m.get("to"))
+        def frame_of(c):
+            try:
+                return staging_sheet.in_frame(scene, c)[0]
+            except Exception:
+                return []
         rows.append({"scene": sid, "cast": list(r.get("cast") or {}), "marks": list((r.get("marks") or {})), "line": r.get("line"),
-                     "cameras": {n: {"kind": c.get("kind"), "subject": c.get("subject"), "pair": c.get("pair")} for n, c in cams.items() if isinstance(c, dict)},
-                     "places": (r.get("staging") or {}).get("places"), "moves": (r.get("staging") or {}).get("moves") or []})
+                     "cameras": {n: {"kind": c.get("kind"), "subject": c.get("subject"), "pair": c.get("pair"), "people_in_frame": frame_of(c)}
+                                 for n, c in cams.items() if isinstance(c, dict)},
+                     "places": st.get("places"), "moves": st.get("moves") or [], "each_person_may_be_placed_at": allowed})
     return ("\n\nStaging (approved by Grace, one sheet per scene). These scenes are already staged: choose each shot's camera_setup ONLY "
             "from its scene's cameras below; never invent a camera and never change a camera's lens or height (a different lens is a "
             "different setup, and that is the Staging director's to add). Do NOT return a blocking map for these scenes. Blocking uses only "
             "the marks and people listed here, and a person is only ever placed at their place or at the end of one of the listed moves (a shot may not put "
-            "someone on another mark; the sheet decides who walks where).\n" + yaml.safe_dump(rows, allow_unicode=True, sort_keys=False))
+            "someone on another mark; the sheet decides who walks where; each_person_may_be_placed_at lists the marks you may use for them). "
+            "In a shot's blocking list ONLY the people in people_in_frame for the shot's camera_setup: anyone else is outside that frame and the "
+            "plan check reports them as out of frame or behind the camera.\n" + yaml.safe_dump(rows, allow_unicode=True, sort_keys=False))
 
 
 def change_scene(project, task_id, scene_id, words, pipe=None):

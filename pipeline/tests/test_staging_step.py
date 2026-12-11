@@ -41,8 +41,8 @@ GOOD = {
     "line": ["door", "wall"],
     "cameras": {
         "e_a": {"at": [4.5, -1.5], "facing": 120, "lens": 35, "height": 1.5, "kind": "master"},
-        "e_b": {"at": [3.4, 0.4], "facing": 115, "lens": 85, "height": 1.5, "kind": "over_shoulder", "subject": "yangye", "pair": "e_c"},
-        "e_c": {"at": [0.9, 3.4], "facing": -60, "lens": 85, "height": 1.5, "kind": "over_shoulder", "subject": "luozhen", "pair": "e_b"},
+        "e_b": {"at": [3.4, 0.4], "facing": 129, "lens": 85, "height": 1.5, "kind": "over_shoulder", "subject": "yangye", "pair": "e_c"},
+        "e_c": {"at": [0.9, 3.4], "facing": -46, "lens": 85, "height": 1.5, "kind": "over_shoulder", "subject": "luozhen", "pair": "e_b"},
     },
     "staging": {"places": {"luozhen": {"at": "wall", "facing": "yangye"}, "yangye": {"at": "door", "facing": "luozhen"},
                            "cat": {"at": "door", "facing": "table"}},
@@ -239,15 +239,15 @@ def main():
     check("a scene with no sheet is an open problem on the step", ("scene s2 has no sheet" in " ".join(failed_art.get("studio_check") or []), [e["status"] for e in failed_art["scenes"]]), (True, ["staged", "failed"]))
     check("and its card says what is left", failed_art["scenes"][1]["left"][0].startswith("no sheet"), True)
 
-    # seven setups is advice, never a block; two setups on one spot are drawn apart on the map; a redo clears the old error
+    # seven setups is a must (it was advice and the director wrote 7 twice); two setups on one spot are drawn apart on the map; a redo clears the old error
     import staging_sheet
     many = copy.deepcopy(GOOD)
     for i in range(4):
         many["cameras"][f"x{i}"] = {"at": [4.5, -1.5], "facing": 120, "lens": 35, "height": 1.5, "kind": "master"}
     row = dict(SCENES[0], id="s1", **dict(many, cast={"luozhen": "luozhen", "yangye": "yangye", "cat": "cat"}))
     found = staging_sheet.problems({"s1": row})
-    check("seven setups is advice", [(f[1], f[2]) for f in found if f[1] == "D8"], [("D8", "advice")])
-    check("and not a must", [f for f in found if f[2] == "must"], [])
+    check("seven setups is a must", [(f[1], f[2]) for f in found if f[1] == "D8"], [("D8", "must")])
+    check("and says the limit", "at most 5" in " ".join(f[3] for f in found if f[1] == "D8"), True)
     svg = SG.map_svg(many)
     centres = re.findall(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="16"', svg)
     check("setups at one spot are drawn apart", len(set(centres)), len(centres))
@@ -287,6 +287,77 @@ def main():
     st3 = runner.preproduction_state(root3)
     check("and is not sent back to it", st3["next"] if st3["stages"][3]["done"] else "staging", None)
 
+
+    # Dec 10 real run: the instruction told the director NOT to write moves, so the real sheets had none while the tests passed
+    check("the instruction asks for moves", "staging.moves" in SG.INSTRUCTION and "Do not write whole_space, crossing or coverage" in SG.INSTRUCTION, True)
+    check("and no longer forbids them", "Do not\nwrite whole_space, moves" in SG.INSTRUCTION or "whole_space, moves" in SG.INSTRUCTION, False)
+    check("and states the limit of 5 setups", "AT MOST 5" in SG.INSTRUCTION, True)
+    sch = SG.sheet_schema(["luozhen", "yangye", "cat"], {"marks": GOOD["marks"]})
+    check("moves are required in the schema", "moves" in sch["properties"]["staging"]["required"], True)
+    check("and a move goes between marks", sch["properties"]["staging"]["properties"]["moves"]["items"]["properties"]["to"].get("enum"), list(GOOD["marks"]))
+    three = copy.deepcopy(GOOD)
+    three["staging"].pop("moves", None)
+    row3 = {"floor_plan": {"rooms": [{"id": "a"}, {"id": "b"}, {"id": "c"}]}}
+    found3 = SG.rows_for("s1", three, row3)
+    check("a three-room scene with no moves is sent back by the step's own call", [(f[1], f[2]) for f in found3 if f[1] == "P7"], [("P7", "must")])
+    check("a one-room scene is not", [f for f in SG.rows_for("s1", three, {"floor_plan": {"rooms": [{"id": "a"}]}}) if f[1] == "P7"], [])
+    words = SG.plain_lines(GOOD)
+    check("a person's facing is named, not given in degrees", [w for w in words if "degrees" in w and "starts at" in w], [])
+    check("the camera lines say who is in frame", any("In frame:" in w for w in words), True)
+    mv = copy.deepcopy(GOOD)
+    mv["staging"]["moves"] = [{"who": "yangye", "from": "door", "to": "wall", "beat": "B1"}]
+    check("a move is drawn on the map", "marker-end" in SG.map_svg(mv), True)
+
+    st_rows = {"s1": dict(SCENES[0], id="s1", **dict(copy.deepcopy(GOOD), cast={"luozhen": "luozhen", "yangye": "yangye", "cat": "cat"}))}
+    st_rows["s1"]["staging"]["moves"] = [{"who": "yangye", "from": "door", "to": "wall", "beat": "B1"}]
+    note = SG.handoff_note(st_rows)
+    check("the hand-off lists who is in frame on each setup", "people_in_frame" in note and "luozhen" in note, True)
+    check("and where each person may be placed (their place and the end of a move)", "each_person_may_be_placed_at" in note and "- wall" in note, True)
+    check("and tells the plan to list only people in frame", "ONLY the people in people_in_frame" in note, True)
+    check("a shot's places are chosen from the staged marks", SG.mark_choices(st_rows), sorted(GOOD["marks"]))
+
+    # Dec 10: Staging could not be started or redone while a shot plan waited for review
+    import studio_routes
+    import studio_preproduction_routes  # noqa: F401
+    r2 = tempfile.mkdtemp(prefix="studio-staging-routes-")
+    project(r2, shots=True)
+    queued = []
+    ctx = lambda body: {"project": r2, "body": body, "enqueue": lambda scope, name, fn: (queued.append(fn), {"id": "q"})[1]}
+    plan = tasks.prepare(r2, "plan_shots", scope={"project": r2}, inputs={}, runner="studio_seat_task")
+    tasks.transition(r2, plan["id"], "running")
+    os.remove(os.path.join(r2, "shots.yaml")); os.remove(os.path.join(r2, "groups.yaml"))     # the plan is not made yet; its task is
+    code, out = studio_routes.dispatch_post("/api/capability/run", ctx({"capability": "staging"}))
+    check("Staging is refused while the shot plan is being made", (code, "later step" in out["msg"]), (400, True))
+    tasks.transition(r2, plan["id"], "needs_approval")
+    state2 = runner.preproduction_state(r2)
+    check("a plan waiting for review is the active step, so the page used to hide Redo and Assign", state2["stages"][4]["task"]["status"], "needs_approval")
+    code, out = studio_routes.dispatch_post("/api/capability/run", ctx({"capability": "staging"}))
+    check("Staging can be run with a plan waiting", (code, out["ok"]), (200, True))
+    with patch.object(runner, "run_preproduction", return_value={"status": "needs_approval"}):
+        queued[-1]()
+    check("and the waiting plan is set aside when it starts", tasks.load_task(r2, plan["id"])["status"], "rejected")
+    check("a project that never began staging plans as before", SG.plan_blocked(r2), None)
+    write(os.path.join(r2, "staging-approved.yaml"), {"approved": True})          # staging was begun on this project
+    code, out = studio_routes.dispatch_post("/api/capability/run", ctx({"capability": "plan_shots"}))
+    check("the shot plan will not run with no sheets", (code, "staging sheet" in out["msg"]), (400, True))
+    try:
+        runner.run_preproduction(r2, "plan_shots")
+        check("and the runner refuses too", "ran", "refused")
+    except tasks.CapabilityTaskError as exc:
+        check("and the runner refuses too", "staging sheet" in str(exc), True)
+
+    adv = SG.overlay(r2, {"artifact_dir": "tasks/none"}, {"scenes": [{"id": "s1", "name": "Gallery", "advice": ["a wide setup would help"], "left": []}]})
+    check("advice counts as an open risk on the step", adv.get("open_risks"), ["Gallery: a wide setup would help"])
+    check("no advice, no risks", "open_risks" in SG.overlay(r2, {"artifact_dir": "tasks/none"}, {"scenes": [{"id": "s1", "advice": [], "left": []}]}), False)
+
+    with patch.object(room, "_usage_rows", return_value=[{"project": "p1", "total_cost_usd": "1.25"}, {"room": "p1", "total_cost_usd": 0.5},
+                                                          {"project": "p2", "total_cost_usd": 9}, {"project": "p1", "total_cost_usd": 3, "purpose": "studio_test"}]):
+        check("planning spend is summed per project from the usage log, tests left out", room.project_spend("p1"), 1.75)
+    import prop_checks
+    try:
+        prop_checks.merge_proposals({"scenes": [{"id": "s1"}]}, [{"scene": "s1", "props": [{"id": "key", "description": ""}]}])
+    except ValueError as exc:
+        check("a prop problem names the prop and the reason", ("key" in str(exc), "no description" in str(exc), "s1" in str(exc)), (True, True, True))
     if FAILS:
         print("\n".join("FAIL " + f for f in FAILS))
         sys.exit(1)
