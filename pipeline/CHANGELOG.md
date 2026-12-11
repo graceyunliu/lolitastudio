@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-11 03:38: The shot plan's first draft is no longer dropped for skipping the project's own files (AGE-445)
+- The shot plan's first draft was thrown away (12 minutes, $0.86) in Grace's third real run because the Cinematographer did not reopen the project's own files (source brief, source record), which its prompt already carries. The same fault dropped an apartment scene from staging that afternoon and was fixed there only.
+- bin/capability_runner.py: for plan_shots only the craft files (kb/) are proof of reading; a seat that skips them gets one more try, with the skipped files named, before the draft is given up (the second answer is checked the same way). _verify_execution takes only_sources and soft.
+- tests/test_execution_enforcement.py: a plan that skips once is retried and passes; one that skips twice fails with its reason.
+
 ## 2026-12-11 01:44: Studio aims the cameras; the plan check separates blocks from advice (AGE-445)
 - The model chooses, code does the numbers: bin/staging_sheet.py aim_cameras() sets every camera's facing from the places and the subject (a setup on a person faces them, an insert faces its mark, a master, two-shot or profile faces the middle of the angle the people take up). The director no longer types a facing (not in the schema, told not to), and a person's facing is the name of a person or mark, never a number. Run on the real apartment sheet this clears every D9 and D10 finding; the lens and the number of setups are still the director's.
 - The plan check now separates what blocks from what advises (capability_runner.plan_problems(directory, artifact, advice=None)). Blocks: no sheet, no setup or one not on the sheet, a place not on the sheet, a person flipping screen side, the shot's own subject out of frame or behind the camera. Advises (shown as open risks, never stops approval): a framing a third off, a non-subject person out of frame, a person placed with no move listed or a position jump, a recurring prop with no id (the message names the prop). The number of setups is settled at staging and not reopened at the plan.

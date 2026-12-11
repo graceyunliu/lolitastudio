@@ -57,6 +57,39 @@ class ExecutionEnforcementTest(unittest.TestCase):
             self.assertIn("S01: repair me", prompts[1])
             self.assertEqual(save.call_args[0][2]["shots"], [{"id": "S01", "time": [0, 4]}])
 
+    def plan_run(self, verify_results):
+        queue = iter(verify_results)
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "tasks", "task_proof"))
+            task = self.task(root)
+            prompts = []
+
+            def calls(seat, kind, prompt, *a, **k):
+                prompts.append(prompt)
+                return {"status": "ok", "artifact": {"shots": [{"id": "S01", "time": [0, 3]}], "groups": []}, "meta": {}}
+            patches = self.base_patches(root, task, calls)
+            with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6], \
+                    mock.patch.object(runner, "plan_problems", return_value=[]), \
+                    mock.patch.object(runner, "_verify_execution", side_effect=lambda *a, **k: next(queue)) as verify, \
+                    mock.patch.object(runner.tasks, "save_artifact"):
+                result = runner.run_preproduction(root, "plan_shots", pipe=os.path.join(root, "pipeline"))
+            return result, prompts, verify
+
+    def test_plan_skipping_craft_reads_gets_one_more_try(self):
+        # Dec 10 (tester): a 12-minute first draft was thrown away for skipping files; one retry names them, and only craft files are proof
+        skipped = tasks.CapabilityTaskError("agent skipped required knowledge: kb/craft/staging.md")
+        result, prompts, verify = self.plan_run([skipped, None])
+        self.assertEqual(result["status"], "needs_approval")
+        self.assertEqual(len(prompts), 2)
+        self.assertIn("Your last answer was refused", prompts[1])
+        self.assertTrue(verify.call_args_list[0].kwargs["soft"] and verify.call_args_list[0].kwargs["only_sources"] is not None)
+
+    def test_plan_that_skips_twice_fails(self):
+        skipped = tasks.CapabilityTaskError("agent skipped required knowledge: kb/craft/staging.md")
+        result, prompts, _ = self.plan_run([skipped, {"status": "failed", "detail": "agent skipped required knowledge: kb/craft/staging.md"}])
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(len(prompts), 2)
+
     def test_sub_call_missing_reads_returns_error(self):
         with tempfile.TemporaryDirectory() as root:
             pipe = os.path.join(root, "pipeline")

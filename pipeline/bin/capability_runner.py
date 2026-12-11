@@ -668,7 +668,7 @@ def _source_lines(task, pipe):
     return "\n".join(f"- {os.path.join(root, p)}" for p in paths)
 
 
-def _verify_execution(project, task, result, card, pipe, *, required_sources=None, required_reads=None, receipt_file="execution.yaml"):
+def _verify_execution(project, task, result, card, pipe, *, required_sources=None, required_reads=None, receipt_file="execution.yaml", only_sources=None, soft=False):
     """Fail closed unless the seat's trace proves it retrieved its assigned knowledge."""
     try:
         tasks.execution_receipt(
@@ -678,10 +678,13 @@ def _verify_execution(project, task, result, card, pipe, *, required_sources=Non
             injected_sources=[card],
             required_sources=required_sources,
             required_reads=required_reads,
+            only_sources=only_sources,
             receipt_file=receipt_file,
             pipe=pipe,
         )
     except tasks.CapabilityTaskError as exc:
+        if soft:               # the caller may try once more before the task is given up
+            return exc
         return tasks.transition(project, task["id"], "failed", detail=str(exc), pipe=pipe)
     return None
 
@@ -1060,7 +1063,26 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
     if capability == "develop_source":
         cited_sources = [row.get("path") for direction in (result.get("artifact") or {}).get("suggestions") or []
                          for row in direction.get("used") or [] if row.get("path")]
-    failed = _verify_execution(project, task, result, card, pipe, required_sources=cited_sources)
+    if capability == "plan_shots":
+        # Dec 10 (tester): a whole 12-minute, $0.86 first draft was thrown away because the Cinematographer did not reopen the project's own
+        # files (source brief, source record), which its prompt already carries. Only the craft files are proof of reading; one more try
+        # names what was skipped before the draft is given up.
+        kp = task["knowledge_pack"]
+        craft = [os.path.join(os.path.dirname(pipe), x) for x in (kp.get("read_sources") or [r["path"] for r in kp["sources"]]) if str(x).startswith("kb/")]
+        exc = _verify_execution(project, task, result, card, pipe, only_sources=craft, required_sources=craft, soft=True)
+        if isinstance(exc, Exception):
+            if "skipped required knowledge" not in str(exc) and "no successful Read" not in str(exc):
+                return tasks.transition(project, task["id"], "failed", detail=str(exc), pipe=pipe)
+            tasks.set_progress(project, task["id"], "Cinematographer · reading the craft files it skipped", pipe=pipe)
+            result = room.call_seat(seat, "task", prompt + f"\n\nYour last answer was refused: {exc}. Open those files with Read first, then answer.", system, directory,
+                                    room=str(project), turn=task["id"] + "-reread", response_schema=schema, **({"effort": first_effort} if first_effort else {}))
+            if result.get("status") != "ok":
+                return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
+            failed = _verify_execution(project, task, result, card, pipe, only_sources=craft, required_sources=craft, receipt_file="execution-reread.yaml")
+        else:
+            failed = exc
+    else:
+        failed = _verify_execution(project, task, result, card, pipe, required_sources=cited_sources)
     if failed:
         return failed
     if capability == "plan_shots" and floor_plans:
