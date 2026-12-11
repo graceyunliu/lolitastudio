@@ -2,6 +2,12 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-11 06:51: No Read needed when every craft file is in the prompt (AGE-445)
+- Tester Dec 11 1:08 am: "Change this scene's staging" failed with "agent completed no successful Read or Grep tool". Since 41a5fd6 the craft files are printed in the prompt, but the receipt still demanded one successful Read. The real failed call's receipt (task_bfeea2a7f693) shows the only tool used was StructuredOutput and no source missing.
+- `execution_receipt(reads_optional=True)`: a call with no Read is fine when every file the seat needed is printed in its prompt. A file still left to open (over 40 KB) must still be opened. Used by the full Staging run, a scene change (and Fix one scene) and the Cinematographer's first plan, which pass it only when all their craft files are printed. Staging no longer counts its own card as a file to open (the card is the system prompt).
+- tests/test_scene_fix.py runs the REAL receipt (the other tests patch it out, which is how this passed): a full run and a scene change with no Read call pass; a file too big to print that nobody opened is refused.
+- Replayed on the project: the real failed call's tool evidence now passes (receipt ok). No real seat call was made: the shell Studio's helper uses has no working claude command.
+
 ## 2026-12-11 06:00: Fix one scene: change an approved Staging scene, re-plan only its shots (AGE-445)
 - Grace, Dec 11 12:56 am: one mis-aimed camera on one sheet meant redoing Staging and the whole shot plan.
 - Change one scene of an APPROVED Staging step: `staging_step.reopen_scene`. The Staging director redoes only that scene with her words; a new Staging step opens where every other scene keeps its approval (who and when) and only the changed scene waits for her. Approving it writes the sheets again. If a step is already waiting, the change is made there. Review of a waiting step now offers Change on approved scenes too.

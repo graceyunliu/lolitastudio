@@ -291,8 +291,9 @@ def _evidence_path(path, directory, root):
         return value
 
 
-def execution_receipt(project, task_id, tool_evidence, *, injected_sources=None, required_sources=None, only_sources=None, required_reads=None, receipt_file="execution.yaml", pipe=PIPE):
-    """Prove required pack reads from observed tool calls, not the model's prose."""
+def execution_receipt(project, task_id, tool_evidence, *, injected_sources=None, required_sources=None, only_sources=None, required_reads=None, receipt_file="execution.yaml", reads_optional=False, pipe=PIPE):
+    """Prove required pack reads from observed tool calls, not the model's prose. reads_optional (Dec 11): every file the seat needed is
+    printed in its prompt (injected_sources), so a call with no Read at all is not a failure; a file still left to open must be opened."""
     directory = project_dir(project, pipe)
     root = os.path.dirname(pipe)
     task = load_task(project, task_id, pipe)
@@ -346,11 +347,11 @@ def execution_receipt(project, task_id, tool_evidence, *, injected_sources=None,
         write_yaml(os.path.join(directory, task["artifact_dir"], "task.yaml"), task)
     tools = sorted({row["tool"] for row in observed})
     receipt = {"task": task_id, "required_sources": sorted(required), "injected_sources": sorted(injected),
-               "observed": observed, "tools_used": tools, "opened_move_cards": opened_cards, "missing_sources": missing, "ok": not missing and bool(read_paths)}
+               "observed": observed, "tools_used": tools, "opened_move_cards": opened_cards, "missing_sources": missing, "ok": not missing and (bool(read_paths) or reads_optional)}
     write_yaml(os.path.join(directory, task["artifact_dir"], receipt_file), receipt)
     if missing:
         raise CapabilityTaskError("agent skipped required knowledge: " + ", ".join(missing[:8]))
-    if not read_paths:
+    if not read_paths and not reads_optional:
         raise CapabilityTaskError("agent completed no successful Read or Grep tool during the production task")
     return receipt
 

@@ -825,7 +825,7 @@ def _source_lines(task, pipe):
     return "\n".join(lines)
 
 
-def _verify_execution(project, task, result, card, pipe, *, required_sources=None, required_reads=None, receipt_file="execution.yaml", only_sources=None, soft=False, injected=()):
+def _verify_execution(project, task, result, card, pipe, *, required_sources=None, required_reads=None, receipt_file="execution.yaml", only_sources=None, soft=False, injected=(), reads_optional=False):
     """Fail closed unless the seat's trace proves it retrieved its assigned knowledge."""
     try:
         tasks.execution_receipt(
@@ -837,6 +837,7 @@ def _verify_execution(project, task, result, card, pipe, *, required_sources=Non
             required_reads=required_reads,
             only_sources=only_sources,
             receipt_file=receipt_file,
+            reads_optional=reads_optional,
             pipe=pipe,
         )
     except tasks.CapabilityTaskError as exc:
@@ -1247,7 +1248,8 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
         craft = [os.path.join(os.path.dirname(pipe), path)
                  for path in kp.get("read_sources", [row["path"] for row in kp["sources"]])
                  if path.startswith("kb/") or path in derived_craft]
-        exc = _verify_execution(project, task, result, card, pipe, only_sources=craft, required_sources=craft, soft=True, injected=inlined)
+        exc = _verify_execution(project, task, result, card, pipe, only_sources=craft, required_sources=craft, soft=True, injected=inlined,
+                                reads_optional=bool(inlined) and not (set(craft) - set(inlined)))
         if isinstance(exc, Exception):
             if "skipped required knowledge" not in str(exc) and "no successful Read" not in str(exc):
                 return tasks.transition(project, task["id"], "failed", detail=str(exc), pipe=pipe)
@@ -1256,7 +1258,8 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
                                     room=str(project), turn=task["id"] + "-reread", response_schema=schema, **({"effort": first_effort} if first_effort else {}))
             if result.get("status") != "ok":
                 return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
-            failed = _verify_execution(project, task, result, card, pipe, only_sources=craft, required_sources=craft, receipt_file="execution-reread.yaml", injected=inlined)
+            failed = _verify_execution(project, task, result, card, pipe, only_sources=craft, required_sources=craft, receipt_file="execution-reread.yaml", injected=inlined,
+                                       reads_optional=bool(inlined) and not (set(craft) - set(inlined)))
         else:
             failed = exc
     else:

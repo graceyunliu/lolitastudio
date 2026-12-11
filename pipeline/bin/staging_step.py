@@ -328,7 +328,7 @@ def _seat_calls(cr, project, task, pipe, directory, by_id, cast):
             with open(full, encoding="utf-8") as fh:
                 text += f"\n\n=== {p} ===\n{fh.read()}"
             inlined.append(full)
-    to_open = [p for p in craft if os.path.join(root, p) not in inlined]
+    to_open = [p for p in craft if os.path.join(root, p) not in inlined and os.path.normpath(os.path.join(root, p)) != os.path.normpath(card)]     # the card is the system prompt: it is read
     source_lines = "\n".join(f"- {os.path.join(root, p)}" for p in to_open)
     if text:
         source_lines += ("\n\nCraft knowledge, already open in this message (do not Read these files again):" + text)
@@ -350,7 +350,8 @@ def _seat_calls(cr, project, task, pipe, directory, by_id, cast):
         if verify:      # the seat must have reopened its pack; a scene that skipped it is an error for that scene, not for the run
             try:
                 tasks.execution_receipt(project, task["id"], (result.get("meta") or {}).get("tool_evidence") or [],
-                                        injected_sources=[card, *inlined], only_sources=craft, receipt_file=f"execution-{tag}.yaml", pipe=pipe)
+                                        injected_sources=[card, *inlined], only_sources=craft, receipt_file=f"execution-{tag}.yaml",
+                                        reads_optional=bool(inlined) and not craft, pipe=pipe)
             except tasks.CapabilityTaskError as exc:
                 return None, str(exc)
         return staging_sheet.aim_cameras(result.get("artifact") or {}), None      # Studio aims the cameras; the director never types a facing

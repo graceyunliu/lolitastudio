@@ -36,7 +36,34 @@ def shot(i, scene, setup, t):
             "set": "room", "transition_out": "hard_cut", "blocking": {"luozhen": {"start": "wall"}}}
 
 
+def real_receipt():
+    """Dec 11: the receipt itself is NOT faked here. Every craft file is in the prompt, so a seat that made no Read call is fine;
+    a craft file too big to print (still to be opened) must still be opened. (The faked seats of the other tests patch the receipt out,
+    which is how "completed no successful Read" got past them.)"""
+    root = tempfile.mkdtemp(prefix="studio-receipt-")
+    T.project(root)
+    calls = []
+
+    def seat(s, kind, prompt, sysfile, cwd, holder=None, room=None, turn=None, response_schema=None, effort=None):
+        calls.append(prompt)
+        return {"status": "ok", "artifact": copy.deepcopy(T.GOOD), "meta": {"tool_evidence": []}}
+
+    with patch.object(room, "call_seat", side_effect=seat):
+        task = runner.run_preproduction(root, "staging")
+    check("a full staging run with no Read call, every craft file printed", (task["status"], [e["status"] for e in T.art_of(root, task)["scenes"]]), ("needs_approval", ["staged"] * 3))
+    with patch.object(room, "call_seat", side_effect=seat):
+        new = SG.change_scene(root, task["id"], "s2", "move the camera")
+    check("a scene change with no Read call", new["status"], "staged")
+    check("the receipt says why", yaml.safe_load(open(os.path.join(root, task["artifact_dir"], sorted(f for f in os.listdir(os.path.join(root, task["artifact_dir"])) if f.startswith("execution-2-change"))[0]), encoding="utf-8"))["ok"], True)
+    # a craft file over the print limit is still to be opened, and a seat that does not open it is refused
+    big = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kb", "craft", "staging.md")
+    with patch("os.path.getsize", side_effect=lambda p, _g=os.path.getsize: 50000 if p == big else _g(p)):
+        task2 = runner.run_preproduction(root, "staging")
+    check("a file too big to print that nobody opened is refused", (task2["status"], "no scene could be staged" in (task2.get("detail") or "")), ("failed", True))
+
+
 def main():
+    real_receipt()
     root = tempfile.mkdtemp(prefix="studio-scenefix-")
     T.project(root)
     task, _ = T.run_task(root, {"s1": T.GOOD, "s2": T.GOOD, "s3": T.GOOD}, {})
