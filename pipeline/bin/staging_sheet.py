@@ -269,6 +269,41 @@ def shot_setup_problems(scene, shots):
     return out
 
 
+def aim_cameras(sheet):
+    """Code, not the model, does the aiming: every camera's `facing` is set from the places and the subject, so a setup points at what
+    it is on by construction (Dec 10: 7 of 9 real plan problems were cameras aimed a quarter turn off by the model's own numbers).
+    A subject's setup faces the subject; a master, two-shot or profile faces the middle of the angle the people take up from the camera; an insert faces its mark.
+    Returns a copy; a camera that cannot be aimed (no place, subject not on the plan) keeps what it had."""
+    import copy
+    sheet = copy.deepcopy(sheet) if isinstance(sheet, dict) else sheet
+    if not isinstance(sheet, dict) or not isinstance(sheet.get("cameras"), dict):
+        return sheet
+    scene = {"id": "x", "marks": sheet.get("marks"), "cast": {w: w for w in _dict(_dict(sheet.get("staging")).get("places"))}, "staging": sheet.get("staging")}
+    spots, marks = _spots(scene), _dict(sheet.get("marks"))
+    wide = [w for w in people(scene) if w in spots]
+    for c in sheet["cameras"].values():
+        at = _point(c.get("at")) if isinstance(c, dict) else None
+        if at is None:
+            continue
+        subject = c.get("subject")
+        if isinstance(subject, str) and subject in spots:
+            target = spots[subject]
+        elif isinstance(subject, str) and _point(marks.get(subject)):
+            target = _point(marks.get(subject))
+        elif c.get("kind") in WIDE or c.get("kind") == "profile" or not subject:
+            bearings = [math.degrees(math.atan2(spots[w][1] - at[1], spots[w][0] - at[0])) for w in wide if math.dist(at, spots[w]) > 0.01]
+            if bearings:                    # the middle of the angle the people take up from here, so a lens that is wide enough holds them all
+                ref = bearings[0]
+                rel = [(b - ref + 180) % 360 - 180 for b in bearings]
+                c["facing"] = round((ref + (min(rel) + max(rel)) / 2) % 360, 1)
+            continue
+        else:
+            target = None
+        if target is not None and math.dist(at, target) > 0.01:
+            c["facing"] = round(math.degrees(math.atan2(target[1] - at[1], target[0] - at[0])), 1)
+    return sheet
+
+
 def aim_problems(scene):
     """D9: a camera must point at somebody. facing is in degrees the way Studio's blocking check reads it: 0 is toward +x,
     90 toward +y, counterclockwise (the same as atan2(dy, dx)). A director who reads 0 as 'north' aims every setup a quarter
@@ -421,8 +456,11 @@ def frame_problems(scene):
             if half < 99:
                 widest = blocking.SENSOR_W / (2 * half * 1.05) if half else 999
                 lenses = [x for x in STANDARD_LENSES if x <= widest]
-                fix = f" Turn it to about {round(centre)} degrees" + (f" and use {max(lenses)} mm or wider" if lens and (not lenses or max(lenses) < lens) and lenses else
-                       (" and step the camera back; no lens this wide holds them" if not lenses else "")) + "."
+                turned = abs((centre - (_number(c.get("facing")) or 0) + 180) % 360 - 180) > 3      # Studio already aims it; then only the lens or the distance is wrong
+                lens_part = (f"use {max(lenses)} mm or wider" if lenses and lens and max(lenses) < lens else
+                             "step the camera back; no lens this wide holds them" if not lenses else "")
+                fix = (f" Turn it to about {round(centre)} degrees" + (f" and {lens_part}" if lens_part else "") + "." if turned
+                       else f" It is aimed at them already, so {lens_part or 'move the camera back'}.")
             else:
                 fix = " Move the camera back so everyone is in front of it."
         out.append((f"scene {sid}, setup {name}", "D10", "must",

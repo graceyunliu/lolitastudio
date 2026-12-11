@@ -33,21 +33,22 @@ LABELS = {
           "C2": "Who is closest", "C3": "Inside or outside", "D8": "Too many setups", "D9": "Where the camera points", "D10": "Everyone in frame",
           "P6": "Moves", "P7": "Moves are listed"}
 
-INSTRUCTION = """Stage ONE scene: write its staging sheet. Directions are degrees counterclockwise from +x on the mark grid: 0 faces +x, 90 faces +y,
-180 faces -x, 270 faces -y (it is NOT a compass; "north" is not 0). Work a camera's facing out from its position to the people it should see.
+INSTRUCTION = """Stage ONE scene: write its staging sheet. You choose and Studio computes: do NOT write a camera's facing, Studio aims every camera at its
+subject (a master, two-shot or profile at the middle of the people, an insert at its mark). A person's facing is the NAME of the person or mark they
+face, never a number. You choose where each camera stands (`at`, [x, y] on the mark grid, metres) and its lens, so the people it must hold fit its frame.
 List every change of place under staging.moves as {who, from, to, beat}: whoever starts a beat on one mark and ends it on another needs a move, and the shot plan may only put a person at their place or at the end of a move you list. People who stay put need none. Use only the people, rooms, doors and props you are given; a name that is not
 on the lists is refused. Stage the people first, then place the cameras. Choose few setups and return to them: AT MOST 5 setups for the scene (more is refused), inserts included. Pair your
 close setups (same lens, height and distance). State one answer, never "A or B".
 
 The sheet: cast (who is in this scene); marks (named places on the floor plan, [x, y] in metres, so the plan reads from
-above); line (the line of action, two marks); cameras (each with where it stands `at`, `facing` in degrees, `lens` in
+above); line (the line of action, two marks); cameras (each with where it stands `at`, `lens` in
 millimetres, `height` in metres, its `kind`, its `subject` where the kind needs one, and its `pair`, the matching reverse);
 staging with places (each person's starting mark and what or whom they face), bystanders (a cat, an extra, a crowd:
 present but not part of the exchange), pattern, owner (a person of this scene or neutral) and exchanges (only with three or
 more people in pattern A or L). For an over-the-shoulder setup the subject is the person whose face the camera sees. Write
 moves: list every change of place under staging.moves (the scene may cover several rooms, so people usually walk); if truly nobody leaves their
 mark, say why in one line under staging.stays_put. A master, two-shot or profile must hold everyone in its frame and a single or over-the-shoulder
-must hold its subject, judged from the camera's place, facing and lens at each person's mark. Do not write whole_space, crossing or coverage: they come in a later step. Studio refuses anything it cannot read."""
+must hold its subject, judged from where Studio aims the camera, its place and its lens, at each person's mark. Do not write whole_space, crossing or coverage: they come in a later step. Studio refuses anything it cannot read."""
 
 
 # ---- the project's own names ---------------------------------------------------------------------------------------------
@@ -78,10 +79,10 @@ def sheet_schema(cast, scene=None):
     person = {"type": "string", "enum": cast} if cast else {"type": "string"}
     xy = {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
     camera = {"type": "object", "properties": {
-        "at": xy, "facing": {"type": "number", "description": "degrees, counterclockwise from +x: 0 faces +x, 90 faces +y, 180 faces -x, 270 faces -y"}, "lens": {"type": "number"}, "height": {"type": "number"},
+        "at": xy, "lens": {"type": "number"}, "height": {"type": "number"},
         "kind": {"type": "string", "enum": list(staging_sheet.KINDS)}, "subject": {"type": "string"}, "pair": {"type": "string"}},
-        "required": ["at", "facing", "lens", "height", "kind"]}
-    place = {"type": "object", "properties": {"at": at, "facing": {"type": ["string", "number"]}}, "required": ["at", "facing"]}
+        "required": ["at", "lens", "height", "kind"]}
+    place = {"type": "object", "properties": {"at": at, "facing": {"type": "string", "description": "the name of the person or mark they face"}}, "required": ["at", "facing"]}
     return {"type": "object", "properties": {
         "cast": {"type": "array", "items": person, "minItems": 1},
         "marks": {"type": "object", "additionalProperties": xy},
@@ -338,7 +339,7 @@ def _seat_calls(cr, project, task, pipe, directory, by_id, cast):
                                         injected_sources=[card], only_sources=craft, receipt_file=f"execution-{tag}.yaml", pipe=pipe)
             except tasks.CapabilityTaskError as exc:
                 return None, str(exc)
-        return result.get("artifact") or {}, None
+        return staging_sheet.aim_cameras(result.get("artifact") or {}), None      # Studio aims the cameras; the director never types a facing
     return call, source_lines
 
 

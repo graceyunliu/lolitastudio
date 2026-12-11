@@ -7,6 +7,7 @@ silently changes groups.yaml or submits a paid generation.
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -457,8 +458,15 @@ def missing_reference_problems(directory, config):
     return out
 
 
-def plan_problems(directory, artifact):
-    """What Studio's plan gate would still stop on if this staged plan were approved (empty list = passes)."""
+_ADVICE_BLOCKING = re.compile(r"composition says|shot list wants|jumps [\d.]+ m from where")
+_OUT_OF_FRAME = re.compile(r"^(.*?) is (?:behind the camera|out of frame (?:left|right) at the start)$")
+
+
+def plan_problems(directory, artifact, advice=None):
+    """What Studio's plan gate would still stop on if this staged plan were approved (empty list = passes).
+    Dec 10 (Grace's tester): some findings only advise and never block approval: a framing that is a third off, a person who is not the shot's
+    subject out of frame, a person placed somewhere new with no move listed, a recurring prop with no id. They go into `advice` when a list is
+    passed, and are dropped otherwise (the repair loop only repairs what blocks)."""
     import blocking
     import lgc
     out = []
@@ -500,7 +508,8 @@ def plan_problems(directory, artifact):
             merged = prop_checks.merge_proposals(merged, artifact.get("recurring_props") or [])
             out.extend(prop_checks.plan_problems(merged, shots))
         except ValueError as exc:
-            out.append(str(exc))
+            (advice if str(exc).startswith("Recurring props need unique IDs") and advice is not None else
+             [] if str(exc).startswith("Recurring props need unique IDs") else out).append(str(exc))
         if geography.required(p):
             all_by_id = {r["id"]: r for r in merged["scenes"] if r.get("id") is not None}
             for sid, msg in geography.lint(all_by_id, [s for s in shots if s.get("status") != "cut"]):
@@ -528,7 +537,11 @@ def plan_problems(directory, artifact):
                 out.append(f"{s.get('id')} uses scene {s.get('scene')!r} but no blocking map has that id")
         import staging_sheet
         for where, rid, level, text in staging_sheet.problems({r["id"]: r for r in merged["scenes"] if r.get("id") is not None}, shots):
-            if level == "must":                            # AGE-445: no shot uses a setup that is not on its scene's sheet
+            if level == "must" and rid == "D8":
+                continue                                   # the number of setups was settled at staging; the plan does not reopen it
+            if level == "must" and rid == "P6" and not str(where).startswith("scene") and "lists no move" in text:
+                (advice if advice is not None else []).append(f"{where}: {text}")        # a person at a real mark with no move listed
+            elif level == "must":                          # AGE-445: no shot uses a setup that is not on its scene's sheet
                 out.append(f"{where}: {text}")
         staged_rows = [r for r in merged["scenes"] if r.get("id") is not None and r.get("staging")]
         if staged_rows:                                    # AGE-445: costume, recurring props and the link between scenes, across each join
@@ -537,7 +550,18 @@ def plan_problems(directory, artifact):
                 if level == "must":
                     out.append(f"{sid}: {text}")
         for sid, msg in blocking.check(by_id, [s for s in shots if s.get("status") != "cut"], names):
-            if "fine if intended" not in str(msg) and not s_flags_ok(shots, sid, msg):
+            if "fine if intended" in str(msg) or s_flags_ok(shots, sid, msg):
+                continue
+            soft = bool(_ADVICE_BLOCKING.search(str(msg)))
+            m = _OUT_OF_FRAME.match(str(msg))
+            if m:               # only the shot's own subject out of frame blocks; anyone else is advice
+                shot = next((s for s in shots if str(s.get("id")) == str(sid)), {})
+                cam = ((by_id.get(shot.get("scene")) or {}).get("cameras") or {}).get(shot.get("camera_setup")) or {}
+                subject = cam.get("subject")
+                soft = bool(subject) and m.group(1) != names.get(subject, subject)
+            if soft:
+                (advice if advice is not None else []).append(f"{sid}: {msg}")
+            else:
                 out.append(f"{sid}: {msg}")
     except Exception as exc:
         out.append(f"blocking maps could not be checked: {exc}")
@@ -1058,7 +1082,8 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
                 repair_notes.append(f"Repair round {attempt + 1} did not finish ({error}); these problems are from the plan before it.")
                 break
         result["artifact"] = artifact
-        problems = plan_problems(directory, artifact)
+        advice_lines = []
+        problems = plan_problems(directory, artifact, advice_lines)
         # Dec 7, 23:52: after Studio's own checks pass, the Script supervisor reads the cuts as a viewer would. One round of
         # blockers goes back to the Cinematographer; what is left is shown to Grace, and is never dropped.
         if floor_plans and not problems:
@@ -1075,7 +1100,8 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
                     repair_notes.append(f"The Script supervisor's fixes did not finish ({error}).")
                 else:
                     result["artifact"] = fixed
-                    problems = plan_problems(directory, result["artifact"])
+                    advice_lines = []
+                    problems = plan_problems(directory, result["artifact"], advice_lines)
                     review = _supervisor_review(project, task, directory, pipe, result["artifact"]) if not problems else review
                     if (review or {}).get("_error"):
                         return tasks.transition(project, task["id"], "failed", detail=review["_error"], pipe=pipe)
@@ -1085,7 +1111,10 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
         if repair_notes:
             result["artifact"]["repair_notes"] = repair_notes
         # Dec 10: a missing reference picture is not something the plan's authors can repair; it waits for Grace
-        problems = problems + missing_reference_problems(directory, _load(os.path.join(directory, "project.yaml")) if os.path.isfile(os.path.join(directory, "project.yaml")) else {})
+        # Dec 10 (tester): it blocks making the stills, not approving the plan, so it is an open risk and not a problem
+        advice_lines = advice_lines + missing_reference_problems(directory, _load(os.path.join(directory, "project.yaml")) if os.path.isfile(os.path.join(directory, "project.yaml")) else {})
+        if advice_lines:
+            result["artifact"]["open_risks"] = list(result["artifact"].get("open_risks") or []) + advice_lines
         if problems:
             result["artifact"]["studio_check"] = problems
             result["artifact"]["studio_check_groups"] = plan_names.group_problems(problems)

@@ -55,6 +55,23 @@ def main():
     problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="two"), good], "blocking_maps": [MAP], "floor_plans": FP})
     assert problems == [], problems
 
+    # Dec 10: only the shot's own subject out of frame blocks; anyone else is advice, and a master has no single subject
+    single = {"at": [0, 0], "facing": 104, "lens": 85, "height": 1.6, "kind": "angled_single", "subject": "luo"}
+    both = dict(PEOPLE, id="S05", camera_setup="one", blocking={"luo": {"start": "luo_mark", "facing": "yang_mark"}, "yang": {"start": "yang_mark", "facing": "luo_mark"}})
+    smap = dict(MAP, cameras={"one": single})
+    advice = []
+    problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="one"), both], "blocking_maps": [smap], "floor_plans": FP}, advice)
+    assert not any("Yang Ye" in p for p in problems), problems
+    assert any("Yang Ye is out of frame" in a for a in advice), advice
+    problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="one"), both], "blocking_maps": [smap], "floor_plans": FP})
+    assert not any("Yang Ye" in p for p in problems), problems          # no list passed: advice is dropped, never a problem
+    wide = dict(MAP, cameras={"one": dict(single, kind="master", subject=None)})
+    problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="one"), both], "blocking_maps": [wide], "floor_plans": FP})
+    assert any("Yang Ye is out of frame" in p for p in problems), problems
+    on_yang = dict(single, subject="yang")
+    problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="one"), both], "blocking_maps": [dict(MAP, cameras={"one": on_yang})], "floor_plans": FP})
+    assert any("Yang Ye is out of frame" in p or "Luo Zhen is out of frame" in p or "behind" in p for p in problems), problems
+
     # a camera that puts her behind the lens is caught
     bad = dict(good, id="S03", camera_setup="back")
     bmap = dict(MAP, cameras=dict(MAP["cameras"], back={"at": [0, 8], "facing": 90, "lens": 35, "height": 1.6}))

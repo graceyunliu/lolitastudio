@@ -263,8 +263,8 @@ def main():
     scene_ok = dict(SCENES[0], id="s1", **dict(GOOD, cast={"luozhen": "luozhen", "yangye": "yangye", "cat": "cat"}))
     check("a setup that points at the people is not", [f for f in staging_sheet.problems({"s1": scene_ok}) if f[1] == "D9"], [])
     schema = SG.sheet_schema(["luozhen", "yangye"], {})
-    check("the schema carries moves and says which way degrees run", ("moves" in schema["properties"]["staging"]["properties"], "counterclockwise" in schema["properties"]["cameras"]["additionalProperties"]["properties"]["facing"]["description"]), (True, True))
-    check("the director is told the degrees and to list moves", "NOT a compass" in SG.INSTRUCTION and "staging.moves" in SG.INSTRUCTION, True)
+    check("the schema has no camera facing for the director to type, and a person faces a name", ("facing" in schema["properties"]["cameras"]["additionalProperties"]["properties"], schema["properties"]["staging"]["properties"]["places"]["properties"]["luozhen"]["properties"]["facing"]["type"], "moves" in schema["properties"]["staging"]["properties"]), (False, "string", True))
+    check("the director is told Studio aims the cameras, and to list moves", "do NOT write a camera's facing" in SG.INSTRUCTION and "staging.moves" in SG.INSTRUCTION, True)
     check("the hand-off carries the moves", "moves" in SG.handoff_note({"s1": {"cameras": {}, "staging": {"moves": [{"who": "luozhen", "from": "a", "to": "b", "beat": "B01"}]}}}), True)
 
     # a sheet that stays broken after two rounds is kept, shown, and cannot be approved
@@ -358,6 +358,18 @@ def main():
         prop_checks.merge_proposals({"scenes": [{"id": "s1"}]}, [{"scene": "s1", "props": [{"id": "key", "description": ""}]}])
     except ValueError as exc:
         check("a prop problem names the prop and the reason", ("key" in str(exc), "no description" in str(exc), "s1" in str(exc)), (True, True, True))
+
+    # Studio aims the cameras: whatever facing the director typed, a setup points at its subject and a master at the middle of the people
+    crooked = copy.deepcopy(GOOD)
+    for c in crooked["cameras"].values():
+        c["facing"] = 0
+    aimed = staging_sheet.aim_cameras(crooked)
+    check("aim_cameras does not touch its input", crooked["cameras"]["e_b"]["facing"], 0)
+    scene_a = SG.scene_for_check("s1", aimed)
+    check("an aimed sheet has no camera that points at nobody or cuts a person off", [f[:3] for f in staging_sheet.problems({"s1": scene_a}) if f[1] in ("D9", "D10")], [])
+    check("a camera on a person faces that person", abs(aimed["cameras"]["e_b"]["facing"] - 129.0) < 1, True)
+    check("a master faces the middle of the people", 115 < aimed["cameras"]["e_a"]["facing"] < 125, True)
+    check("a sheet that cannot be aimed is returned as it is", staging_sheet.aim_cameras({"cameras": "x"}), {"cameras": "x"})
     if FAILS:
         print("\n".join("FAIL " + f for f in FAILS))
         sys.exit(1)
