@@ -612,11 +612,42 @@ def handoff_note(staged):
             "holds_subject_only_when_at: when a shot puts its subject anywhere else, choose another setup of that scene.\n" + yaml.safe_dump(rows, allow_unicode=True, sort_keys=False))
 
 
+def _redo_scene(project, task, pipe, directory, entry, sid, words):
+    """The Staging director redoes one scene with Grace's words: the same checks and at most two repair rounds as a first run.
+    -> the new scene entry (not yet stored anywhere)."""
+    import capability_runner as cr
+    tasks, room = cr.tasks, cr.room
+    rows = cr._scene_rows(directory)
+    art_fp = (entry or {}).get("_floor_plans")
+    if art_fp:
+        rows = cr._merge_floor_plans({"scenes": rows}, art_fp)["scenes"]
+    by_id = {str(r["id"]): r for r in rows}
+    if sid not in by_id:
+        raise tasks.CapabilityTaskError("that scene is not in this project")
+    cast = cast_ids(directory)
+    call, source_lines = _seat_calls(cr, project, task, pipe, directory, by_id, cast)
+    effort = room.settings().get("repair_effort") or None
+    n = int(time.time())            # every redo gets its own turn, system file and receipt
+    idx = list(by_id).index(sid) + 1
+
+    def make(_):
+        return call(sid, scene_prompt(by_id[sid], directory, cast, source_lines, words, previous=(entry or {}).get("sheet")), f"{idx}-change{n}", verify=True)
+
+    result = scene_runner.run_scenes([sid], make, lambda i, sheet: musts(rows_for(i, sheet, by_id[sid])),
+                                     lambda i, sheet, found, k: call(i, repair_prompt(i, sheet, found, k), f"{idx}-change{n}-fix{k}", effort_=effort),
+                                     record=scene_runner.appender(os.path.join(directory, task["artifact_dir"]), "repair-rows.jsonl"))
+    if sid not in result["pieces"]:
+        raise tasks.CapabilityTaskError("the Staging director could not redo this scene: " + str(result["errors"].get(sid)))
+    new = scene_entry(sid, by_id[sid], result["pieces"][sid])
+    new["asked"] = words
+    return new
+
+
 def change_scene(project, task_id, scene_id, words, pipe=None):
     """Grace asked for a change to one scene: the Staging director redoes only that scene with her words, the same checks and
     at most two repair rounds run, and the result replaces that scene's staged sheet. Other scenes keep their decisions."""
     import capability_runner as cr
-    tasks, room = cr.tasks, cr.room
+    tasks = cr.tasks
     pipe = pipe or tasks.PIPE
     directory = tasks.project_dir(project, pipe)
     task = tasks.load_task(project, task_id, pipe)
@@ -629,29 +660,54 @@ def change_scene(project, task_id, scene_id, words, pipe=None):
     entry = next((e for e in art.get("scenes") or [] if str(e.get("id")) == str(scene_id)), None)
     if not entry:
         raise tasks.CapabilityTaskError("that scene is not in this step")
-    rows = cr._scene_rows(directory)
-    if art.get("floor_plans"):
-        rows = cr._merge_floor_plans({"scenes": rows}, art["floor_plans"])["scenes"]
-    by_id = {str(r["id"]): r for r in rows}
     sid = str(scene_id)
-    cast = cast_ids(directory)
-    call, source_lines = _seat_calls(cr, project, task, pipe, directory, by_id, cast)
-    effort = room.settings().get("repair_effort") or None
-    n = int(time.time())            # every redo gets its own turn, system file and receipt
-    idx = list(by_id).index(sid) + 1
-
-    def make(_):
-        return call(sid, scene_prompt(by_id[sid], directory, cast, source_lines, words, previous=entry.get("sheet")), f"{idx}-change{n}", verify=True)
-
-    result = scene_runner.run_scenes([sid], make, lambda i, sheet: musts(rows_for(i, sheet, by_id[sid])),
-                                     lambda i, sheet, found, k: call(i, repair_prompt(i, sheet, found, k), f"{idx}-change{n}-fix{k}", effort_=effort),
-                                     record=scene_runner.appender(os.path.join(directory, task["artifact_dir"]), "repair-rows.jsonl"))
-    if sid not in result["pieces"]:
-        raise tasks.CapabilityTaskError("the Staging director could not redo this scene: " + str(result["errors"].get(sid)))
-    new = scene_entry(sid, by_id[sid], result["pieces"][sid])
-    new["asked"] = words
+    new = _redo_scene(project, task, pipe, directory, dict(entry, _floor_plans=art.get("floor_plans")), sid, words)
     with _LOCK:      # the redo took minutes; Grace may have approved the step meanwhile, and then nothing is changed
         if tasks.load_task(project, task_id, pipe).get("status") != "needs_approval":
             raise tasks.CapabilityTaskError("the step was approved while this scene was being redone; nothing was changed. Redo staging to change it.")
         _decide(directory, task, sid, {k: new[k] for k in ("sheet", "plain", "map", "advice", "left", "status", "error", "approved_by", "approved_at", "asked")})
     return new
+
+
+def reopen_scene(project, scene_id, words, pipe=None):
+    """Dec 11 (Grace): one mis-aimed camera on an approved sheet must not mean redoing Staging. The Staging director redoes only that scene
+    and a NEW staging step opens for Grace: every other scene keeps its approval (who and when), this one waits for her. Approving the
+    step writes all sheets again (the same ones for the other scenes), and the shot plan is then re-planned for this scene only."""
+    import capability_runner as cr
+    tasks = cr.tasks
+    pipe = pipe or tasks.PIPE
+    directory = tasks.project_dir(project, pipe)
+    words = " ".join(str(words or "").split())
+    if not words:
+        raise tasks.CapabilityTaskError("write what to change")
+    mine = [t for t in tasks.list_tasks(project, pipe) if t.get("capability") == CAPABILITY]
+    if any(t.get("status") in ("prepared", "running") for t in mine):
+        raise tasks.CapabilityTaskError("a staging step is still running; wait for it")
+    waiting = next((t for t in mine if t.get("status") == "needs_approval"), None)
+    if waiting:
+        return change_scene(project, waiting["id"], scene_id, words, pipe)          # a step is already open: change it there
+    done = next((t for t in mine if t.get("status") == "completed"), None)
+    if not done:
+        raise tasks.CapabilityTaskError("there is no approved staging step to change")
+    sid = str(scene_id)
+    art = overlay(directory, done, cr._artifact(directory, done))
+    entry = next((e for e in art.get("scenes") or [] if str(e.get("id")) == sid), None)
+    if not entry:
+        raise tasks.CapabilityTaskError("that scene is not in the approved staging step")
+    task = tasks.prepare(project, CAPABILITY, scope={"project": str(project)}, inputs={"project": str(project), "reopened_scene": sid, "reopened_from": done["id"]},
+                         runner="studio_seat_task", pipe=pipe)
+    tasks.transition(project, task["id"], "running", pipe=pipe)
+    try:
+        tasks.set_progress(project, task["id"], f"Staging director · redoing scene {sid}", pipe=pipe)
+        new = _redo_scene(project, task, pipe, directory, dict(entry, _floor_plans=art.get("floor_plans")), sid, words)
+    except Exception as exc:
+        return tasks.transition(project, task["id"], "failed", detail=str(exc), pipe=pipe)
+    art = copy.deepcopy(art)
+    for k in ("studio_check", "studio_check_groups", "open_risks"):
+        art.pop(k, None)
+    art["scenes"] = [new if str(e.get("id")) == sid else e for e in art.get("scenes") or []]
+    left = [x for e in art["scenes"] for x in e.get("left") or []]
+    if left:
+        art["studio_check"] = left
+    tasks.save_artifact(project, task["id"], art, pipe=pipe)
+    return tasks.transition(project, task["id"], "needs_approval", detail=f"staging reopened for scene {sid}; the other scenes keep their approval.", pipe=pipe)

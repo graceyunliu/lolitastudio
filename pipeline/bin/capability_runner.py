@@ -5,11 +5,13 @@ Initial pilot: write_group_prompt. The result is staged for approval; it never
 silently changes groups.yaml or submits a paid generation.
 """
 import argparse
+import copy
 import json
 import os
 import re
 import subprocess
 import sys
+import time
 
 import yaml
 
@@ -23,6 +25,8 @@ import knowledge_feedback
 import library_labels
 import reference_study
 from studio_files import atomic_write, take_lock, write_text
+
+_s = plan_names._s
 
 
 PROMPT_LEAKS = [   # Dec 7, 罗真与杨也: every sent prompt opened with routing, credits, .env and rules/ paths; the video model reads all of it
@@ -646,6 +650,122 @@ def _repair(project, task, seat, card, directory, pipe, artifact, problems, n, f
     if floor_plans:
         merged["floor_plans"] = floor_plans
     return merged, None
+
+
+def _plan_schema(directory, artifact=None, floor_plans=None):
+    """The plan's response schema with this project's own names and, for staged scenes, the setups and places of the sheets."""
+    import staging_step
+    names = project_names(directory, artifact, floor_plans)
+    staged = staging_step.staged_scenes(directory)
+    schema = plan_names.schema(PREPRODUCTION["plan_shots"]["schema"], names, known_shots=len(names["shots"]) >= 2, known_props=any(names["props"].values()))
+    if staged:
+        schema["properties"]["shots"]["items"]["properties"]["camera_setup"] = {"enum": staging_step.camera_choices(staged) + [None]}
+        _m = {"enum": staging_step.mark_choices(staged) + [None]}
+        schema["properties"]["shots"]["items"]["properties"]["blocking"] = {"type": ["object", "null"], "additionalProperties": {
+            "type": "object", "properties": {"start": _m, "end": _m, "at": _m}}}
+    return schema, names, staged
+
+
+def replan_scene(project, scene_id, words="", pipe=tasks.PIPE):
+    """Dec 11 (Grace): fix one scene without redoing the plan. Only the shots of this scene go back to the Cinematographer, as a patch
+    (the repair round's own way: merged by id, nothing else in the plan changes). A waiting plan is changed in place; an approved plan is
+    copied into a new waiting plan, so Grace approves the result. Studio's blockers and advice are worked out again for the whole plan."""
+    import staging_step
+    directory = tasks.project_dir(project, pipe)
+    sid = str(scene_id)
+    staged = staging_step.staged_scenes(directory)
+    if sid not in staged:
+        raise tasks.CapabilityTaskError("that scene has no approved staging sheet")
+    mine = [t for t in tasks.list_tasks(project, pipe)]
+    if any(t.get("capability") in ("plan_shots", "staging") and t.get("status") in ("prepared", "running") for t in mine):
+        raise tasks.CapabilityTaskError("the shot plan or staging is still running; wait for it")
+    if any(t.get("capability") == "staging" and t.get("status") == "needs_approval" for t in mine):
+        raise tasks.CapabilityTaskError("a staging change is waiting for your approval; approve it first")
+    plans = [t for t in mine if t.get("capability") == "plan_shots"]
+    waiting = next((t for t in plans if t.get("status") == "needs_approval"), None)
+    if waiting:
+        task = waiting
+        artifact = _artifact(directory, task)
+        tasks.transition(project, task["id"], "running", detail=f"re-planning scene {sid}", pipe=pipe)      # nobody approves it while it changes
+    else:
+        shots = (_load(os.path.join(directory, "shots.yaml")).get("shots") if os.path.isfile(os.path.join(directory, "shots.yaml")) else None) or []
+        groups = (_load(os.path.join(directory, "groups.yaml")).get("groups") if os.path.isfile(os.path.join(directory, "groups.yaml")) else None) or []
+        if not shots:
+            raise tasks.CapabilityTaskError("there is no shot plan to change")
+        artifact = {"shots": shots, "groups": groups}
+        task = tasks.prepare(project, "plan_shots", scope={"project": str(project)}, inputs={"project": str(project), "replan_scene": sid},
+                             runner="studio_seat_task", pipe=pipe)
+        tasks.transition(project, task["id"], "running", pipe=pipe)
+    keep = copy.deepcopy(artifact)
+
+    def back(error):
+        if waiting:
+            tasks.save_artifact(project, task["id"], keep, pipe=pipe)
+            tasks.transition(project, task["id"], "needs_approval", detail=f"scene {sid} was not re-planned: {error}", pipe=pipe)
+        else:
+            tasks.transition(project, task["id"], "failed", detail=str(error), pipe=pipe)
+        raise tasks.CapabilityTaskError(f"scene {sid} was not re-planned: {error}")
+
+    try:
+        mine_shots = [s for s in artifact.get("shots") or [] if str(s.get("scene")) == sid]
+        if not mine_shots:
+            back("the plan has no shot in this scene")
+        floor_plans = artifact.get("floor_plans")
+        schema, names, _ = _plan_schema(directory, artifact, floor_plans)
+        seat = _seat(PREPRODUCTION["plan_shots"]["seat"])
+        card = os.path.join(pipe, "team", seat["card"])
+        note = " ".join(str(words or "").split())
+        problems = [f"Scene {sid} was staged again after this plan was made, so its shots must be aimed again. The new sheet:\n"
+                    + staging_step.handoff_note({sid: staged[sid]}).strip()]
+        if note:
+            problems.append(f"Grace's note for this scene: {note}")
+        problems += [f"{s.get('id')}: choose camera_setup and the places in blocking from the new sheet of scene {sid}. Keep time, beat, framing, composition and "
+                     f"subject_action unless the new sheet contradicts them. Return the shot complete." for s in mine_shots]
+        tasks.set_progress(project, task["id"], f"Cinematographer · scene {sid} only · {len(mine_shots)} shots", pipe=pipe)
+        before = {_s(s.get("id")): s for s in artifact.get("shots") or []}
+        artifact, error = _repair(project, task, seat, card, directory, pipe, artifact, problems, names, floor_plans, schema, f"replan-{sid}-{int(time.time())}")
+        if error:
+            back(error)
+        artifact["shots"] = [before[_s(s.get("id"))] if _s(s.get("id")) in before and str(before[_s(s.get("id"))].get("scene")) != sid else s
+                             for s in artifact.get("shots") or []]            # whatever the seat did to other scenes' shots is undone
+        notes = []
+        for attempt in range(1):
+            found = plan_problems(directory, artifact)
+            if not found:
+                break
+            tasks.set_progress(project, task["id"], f"Cinematographer · repair round · {len(found)} problem{'' if len(found) == 1 else 's'}", pipe=pipe)
+            artifact, error = _repair(project, task, seat, card, directory, pipe, artifact, found, project_names(directory, artifact, floor_plans),
+                                      floor_plans, schema, f"fix-replan-{sid}")
+            if error:
+                notes.append(f"Repair round did not finish ({error}); these problems are from the plan before it.")
+        _fill_prop_states(directory, artifact)
+        old = artifact.pop("supervisor_review", None)
+        for key in ("open_risks", "open_risk_groups", "studio_check", "studio_check_groups"):
+            artifact.pop(key, None)
+        advice = []
+        found = plan_problems(directory, artifact, advice)
+        if old:       # the Script supervisor's findings about other scenes still stand; this scene's are gone with its old shots
+            gone = {_s(s.get("id")) for s in mine_shots}
+            kept = [f for f in old.get("findings") or [] if _s(f.get("shot")) not in gone]
+            artifact["supervisor_review"] = dict(old, findings=kept)
+            advice += [f"Script supervisor, {f.get('shot')}: {f.get('problem')} Fix: {f.get('fix')}" for f in kept]
+        advice += missing_reference_problems(directory, _load(os.path.join(directory, "project.yaml")) if os.path.isfile(os.path.join(directory, "project.yaml")) else {})
+        if advice:
+            grouped = plan_names.group_advice(advice)
+            artifact["open_risk_groups"] = grouped
+            artifact["open_risks"] = [x for g in grouped for x in g["items"]]
+        if found:
+            artifact["studio_check"] = found
+            artifact["studio_check_groups"] = plan_names.group_problems(found)
+        if notes:
+            artifact["repair_notes"] = list(artifact.get("repair_notes") or []) + notes
+        artifact["replanned_scenes"] = sorted(set(list(artifact.get("replanned_scenes") or []) + [sid]))
+        tasks.save_artifact(project, task["id"], artifact, pipe=pipe)
+    except tasks.CapabilityTaskError:
+        raise
+    except Exception as exc:
+        back(f"{type(exc).__name__}: {exc}")
+    return tasks.transition(project, task["id"], "needs_approval", detail=f"scene {sid} re-planned ({len(mine_shots)} shots); the rest of the plan is as it was.", pipe=pipe)
 
 
 def s_flags_ok(shots, sid, msg):
@@ -1792,6 +1912,8 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
         # Dec 11 (tester): the blockers are re-checked at approval, so a shot edited by hand after the run cannot slip through. Cheap code
         # checks only, and only for a project that was staged (older projects plan as before).
         import staging_step
+        if any(t.get("capability") == "staging" and t.get("status") == "needs_approval" for t in tasks.list_tasks(project, pipe)):
+            raise tasks.CapabilityTaskError("A staging change is waiting for your approval. Approve it first; the shots of that scene are re-planned after.")
         if staging_step.staged_scenes(directory):
             blockers = plan_problems(directory, artifact)
             if blockers:

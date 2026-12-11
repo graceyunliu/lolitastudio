@@ -86,6 +86,17 @@ def apply_preproduction(context):
                 msg = (msg or "Approved.") + (" " if made.get("ok") else " No reference candidate was made: ") + made["msg"]
         except Exception:
             pass
+    # Dec 11: a staging step reopened for one scene re-plans that scene's shots by itself once Grace approves it (only when a plan exists).
+    reopened = (task.get("inputs") or {}).get("reopened_scene")
+    if task.get("capability") == "staging" and reopened and any(t.get("capability") == "plan_shots" for t in capability_tasks.list_tasks(context["project"])):
+        def replan(sid=str(reopened)):
+            try:
+                capability_runner.replan_scene(context["project"], sid, "")
+            except capability_tasks.CapabilityTaskError as exc:
+                return False, str(exc)
+            return True, "Shot plan: scene " + sid + " re-planned."
+        context["enqueue"]("project", "shot plan: re-plan one scene", replan)
+        return 200, {"ok": True, "task": task_id, "msg": (msg or "Approved.") + f" The shots of scene {reopened} are being re-planned."}
     # Dec 8: an approved step starts the next one by itself (Grace: stop only when something goes wrong).
     # These four steps are text only and spend nothing; a failed step stops the chain and shows "Try again".
     try:
@@ -134,6 +145,38 @@ def change_staging_scene(context):
         return True, "Scene redone."
     queued = context["enqueue"]("project", "staging: change one scene", work)
     return 200, {"ok": True, "task": queued["id"], "msg": "The Staging director is redoing this scene. Reopen the review in a minute."}
+
+
+def _scene_fix(context, label, call):
+    body = context["body"]
+    words = " ".join(str(body.get("note") or "").split())
+    scene = body.get("scene")
+    if not scene:
+        return 400, {"ok": False, "msg": "Choose a scene."}
+
+    def work():
+        try:
+            call(context["project"], scene, words)
+        except capability_tasks.CapabilityTaskError as exc:
+            return False, str(exc)
+        return True, label + " done."
+    queued = context["enqueue"]("project", label, work)
+    return 200, {"ok": True, "task": queued["id"], "msg": label.capitalize() + " has started. Reopen the review when it is done."}
+
+
+@post("/api/staging/reopen-scene")
+def reopen_staging_scene(context):
+    """Dec 11 (Grace): change one scene of an approved Staging step. A new step opens with only that scene waiting for her."""
+    import staging_step
+    if not " ".join(str(context["body"].get("note") or "").split()):
+        return 400, {"ok": False, "msg": "Write what to change in this scene."}
+    return _scene_fix(context, "staging: change one scene", staging_step.reopen_scene)
+
+
+@post("/api/plan/replan-scene")
+def replan_plan_scene(context):
+    """Dec 11 (Grace): re-plan only the shots of one scene."""
+    return _scene_fix(context, "shot plan: re-plan one scene", capability_runner.replan_scene)
 
 
 @post("/api/capability/revise")

@@ -2,6 +2,14 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-11 06:00: Fix one scene: change an approved Staging scene, re-plan only its shots (AGE-445)
+- Grace, Dec 11 12:56 am: one mis-aimed camera on one sheet meant redoing Staging and the whole shot plan.
+- Change one scene of an APPROVED Staging step: `staging_step.reopen_scene`. The Staging director redoes only that scene with her words; a new Staging step opens where every other scene keeps its approval (who and when) and only the changed scene waits for her. Approving it writes the sheets again. If a step is already waiting, the change is made there. Review of a waiting step now offers Change on approved scenes too.
+- Re-plan only the shots of that scene: `capability_runner.replan_scene`. Only that scene's shots go to the Cinematographer as a patch (the repair round's own way), merged by id; anything the seat does to another scene's shots is undone; the blockers and advice are worked out again for the whole plan. A waiting plan changes in place (it is locked while it changes); an approved plan is copied into a new waiting plan, so Grace approves the result.
+- Approving a staging change that was opened for one scene re-plans that scene's shots by itself (when a plan exists). The plan cannot be approved while a staging change waits.
+- Review of the shot plan has a "Fix one scene" box: pick the scene, write what is wrong, then "Change this scene's staging" or "Re-plan this scene's shots".
+- tests/test_scene_fix.py.
+
 ## 2026-12-11 05:30: Approval and plan check share one blocker list; refusal stays in Review (AGE-445)
 - Grace, Dec 11 12:29 am: approving the shot plan on luozhen-yangye-3 was refused while Review said "Validated and ready". Cause: approval asked every shot for a scene, set and framing, and the two black title cards (S06, S29) have none.
 - One list of required fields now (`capability_runner.shot_missing`) serves the plan check, repair and approval, so they can no longer disagree. A shot the edit makes (`make: edit`, a black or title card) needs only its time and beat.
