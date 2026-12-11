@@ -8,6 +8,7 @@ Rule (team/house-rules.md, "Every change gets logged"): every change adds a row 
 
 | When | Area | What changed | Why | Files | Backup |
 |---|---|---|---|---|---|
+| 2026-12-11 22:55 | Stills, takes, shot edits | References filed with `character:` are sent with their person's shots; setups containing "insert" are inserts; Add to this shot works on list fields | Grace Dec 11 (patch from luozhen-yangye-3) | pipeline/bin/videogen.py, images.py, ui.py, tests | none (small edits, in git) |
 | 2026-12-11 07:20 | Shot plan | Re-plan one scene names its files by the scene's number, not its id | Tester Dec 11 2:18 am (FileNotFoundError, "/" in a scene id) | pipeline/bin/capability_runner.py, tests/test_scene_fix.py | none (small edit, in git) |
 | 2026-12-11 06:51 | Staging, shot plan | A call with no Read is accepted when every craft file is printed in its prompt | Tester Dec 11 1:08 am (scene change failed: no successful Read) | pipeline/bin/capability_tasks.py, staging_step.py, capability_runner.py, tests/test_scene_fix.py | none (small edits, in git) |
 | 2026-12-11 06:00 | Staging, shot plan | Change one scene of an approved Staging step; re-plan only that scene's shots | Grace Dec 11 12:56 am (no way to fix one thing in place) | pipeline/bin/staging_step.py, capability_runner.py, studio_preproduction_routes.py, ui.html, tests/test_scene_fix.py | none (small edits, in git) |

@@ -508,19 +508,31 @@ def is_insert(row):
     hand insert was sent with 罗真's master five times and came back each time as her face in her scene 1 coat, because the
     master shows her face and that coat. People in an insert's blocking get no character master; `refs:` still apply."""
     f = str(row.get("framing") or "").lower()
-    return "insert" in f or str(row.get("camera_setup") or "").lower().startswith("insert")
+    # Dec 11, luozhen-yangye-3: the staging sheet named its setup "钥匙圈insert", so "starts with insert" missed it
+    return "insert" in f or "insert" in str(row.get("camera_setup") or "").lower()
+
+
+def master_people(m):
+    """The bible names a master stands for: its `cast:` (a name or a list) and its `character:` (Dec 10: a picture added
+    on the References tab "For 罗真" is filed under a Latin id with `character: 罗真`). Dec 11, luozhen-yangye-3: only
+    `cast:` was read, so those pictures were never sent with a still or a take ("Masters sent with it: none")."""
+    cast = m.get("cast")
+    names = [cast] if isinstance(cast, str) else list(cast or [])
+    if isinstance(m.get("character"), str) and m["character"].strip():
+        names.append(m["character"].strip())
+    return [str(n) for n in names if str(n).strip()]
 
 
 def shot_master_names(d, shot, row=None):
     """What a shot or beat needs, in order -> [(name, note)]: every `refs:` entry ('name' or 'name: what it must match'),
-    then people in its blocking or emotion whose name is a master id (or a master's `cast:` name), then the set or scene
+    then people in its blocking or emotion whose name is a master id (or a master's `cast:` or `character:` name), then the set or scene
     if it names a master id. Names that are not masters (her, hunters) need nothing from here."""
     row = row if row is not None else _shot_row(d, shot)
     ms = project_masters(d)
     alias = {}
     for m in ms:
         alias[str(m["id"])] = str(m["id"])
-        for c in ([m.get("cast")] if isinstance(m.get("cast"), str) else (m.get("cast") or [])):
+        for c in master_people(m):
             alias.setdefault(str(c), str(m["id"]))
     out, seen = [], set()
     for x in row.get("refs") or []:
@@ -596,7 +608,7 @@ def shot_masters(d, shot, row=None):
             by_file.setdefault(f, m)
             by_file.setdefault(os.path.basename(f), m)
     for m in ms:
-        for c in ([m.get("cast")] if isinstance(m.get("cast"), str) else (m.get("cast") or [])):
+        for c in master_people(m):
             by_id.setdefault(str(c), m)
     import prop_refs
     registered_names = {name for s in prop_shots(d, shot, row, include_group_refs=True)
@@ -711,7 +723,7 @@ def shot_master_reasons(d, shot, row=None):
     alias = {}
     for m in ms:
         alias[str(m["id"])] = str(m["id"])
-        for c in ([m.get("cast")] if isinstance(m.get("cast"), str) else (m.get("cast") or [])):
+        for c in master_people(m):
             alias.setdefault(str(c), str(m["id"]))
     out = {}
     for x in row.get("refs") or []:

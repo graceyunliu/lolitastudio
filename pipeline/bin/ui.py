@@ -4167,17 +4167,24 @@ def set_shot_field(pid, sid, field, value, after="subject_action"):
         end = next((i for i in range(start + 1, len(L)) if L[i].startswith("- ") or (L[i] and not L[i].startswith(" "))), len(L))
         fi = next((i for i in range(start, end) if re.match(rf"^  {field}:", L[i])), None)
         new = None if value is None else f"  {field}: {json.dumps(value, ensure_ascii=False)}   # edited in Studio {datetime.date.today().isoformat()}"
-        if fi is not None:
-            j = fi + 1
-            while j < end and L[j].startswith("    "):
+        # A field runs until the shot's next key (two spaces, then a letter or a comment). Everything before that is the
+        # field's own: deeper lines, the items of a list (safe_dump writes them as "  - x", not indented), and the blank
+        # lines of a quoted text that holds a line break. Dec 11, luozhen-yangye-3: "Add to this shot" failed on every
+        # shot whose refs: was already a list (only the key line was replaced, the items were left behind), and a set:
+        # with a line break in it took the new field into the middle of its text.
+        def field_end(i):
+            j = i + 1
+            while j < end and not re.match(r"^  [^\s\-]", L[j]):
                 j += 1
-            L[fi:j] = [new] if new else []
+            while j > i + 1 and not L[j - 1].strip():      # blank lines before the next key or shot stay where they are
+                j -= 1
+            return j
+        if fi is not None:
+            L[fi:field_end(fi)] = [new] if new else []
         elif new:
             ai = next((i for i in range(start, end) if re.match(rf"^  {after}:", L[i])), start)
-            j = ai + 1      # past the field's own continuation lines (Dec 7: S09's decision landed inside a two-line note)
-            while ai != start and j < end and (L[j].startswith("    ") or L[j].startswith("  - ")):
-                j += 1
-            L.insert(j, new)
+            # past the field's own continuation lines (Dec 7: S09's decision landed inside a two-line note)
+            L.insert(field_end(ai) if ai != start else ai + 1, new)
         try:
             yaml.safe_load("\n".join(L))
         except yaml.YAMLError:

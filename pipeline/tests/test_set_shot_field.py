@@ -28,4 +28,24 @@ check("stills older than a saved decision are remade", lgc._before_decision({"de
 check("no decision time, no remake", not lgc._before_decision({"decision": "x"}, [old]))
 new = os.path.join(root, "new.png"); open(new, "w").write("x")
 check("the stills check covers only stills made after the decision", lgc.stills_to_check({"id": "S09", "decision_at": "2026-12-07T13:40:00"}, [old, new]) == [new])
+# Dec 11, luozhen-yangye-3: "Add to this shot" answered "Studio could not save this change to the shot" on every shot.
+# The plan's shots.yaml is written by safe_dump: a list field is "  refs:" then "  - x" lines, and a text with a line
+# break is a quoted text with a blank line in it.
+plan = {"shots": [{"id": "S01", "subject_action": "罗真静立", "blocking": {"罗真": {"start": "ARTWORK_FRONT"}},
+                   "set": "画廊展厅：白墙\n远墙挂画", "refs": ["artwork", "bench"], "caption": "五年后"},
+                  {"id": "S02", "set": "同展厅", "locks": ["罗真：长发放下"]}], "provenance": {"task": "t"}}
+open(f, "w", encoding="utf-8").write(yaml.safe_dump(plan, allow_unicode=True, sort_keys=False))
+check("a list field that is already a list can be replaced", ui.set_shot_field("fx", "S01", "refs", ["artwork", "bench", "luozhen: face only"], after="set"))
+s = yaml.safe_load(open(f, encoding="utf-8"))["shots"]
+check("the new list is saved and nothing else in the shot changed",
+      s[0]["refs"] == ["artwork", "bench", "luozhen: face only"] and all(s[0][k] == plan["shots"][0][k] for k in plan["shots"][0] if k != "refs"), s[0])
+check("a new field after a text with a line break", ui.set_shot_field("fx", "S01", "decision", "two people only", after="set"))
+s = yaml.safe_load(open(f, encoding="utf-8"))["shots"]
+check("the text with the line break is whole and the new field is its own field",
+      s[0]["set"] == plan["shots"][0]["set"] and s[0]["decision"] == "two people only", s[0])
+check("a list field can be removed whole", ui.set_shot_field("fx", "S01", "refs", None) and "refs" not in yaml.safe_load(open(f, encoding="utf-8"))["shots"][0])
+check("the next shot and the file's other keys are untouched",
+      yaml.safe_load(open(f, encoding="utf-8"))["shots"][1] == plan["shots"][1] and yaml.safe_load(open(f, encoding="utf-8"))["provenance"] == {"task": "t"})
+check("a new field after a list field lands after its items",
+      ui.set_shot_field("fx", "S02", "refs", ["luozhen"], after="locks") and yaml.safe_load(open(f, encoding="utf-8"))["shots"][1] == {**plan["shots"][1], "refs": ["luozhen"]})
 print(f"{sum(R)} passed, {len(R) - sum(R)} failed"); sys.exit(0 if all(R) else 1)

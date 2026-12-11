@@ -103,14 +103,20 @@ def shot_ref_ids(p, shot):
     _dk = lambda v: list(v.keys()) if isinstance(v, dict) else []      # emotion may be a plain line ("awe, scale"), not a dict
     import videogen                                   # an insert gets no character master (videogen.is_insert, Dec 7 S17)
     people = [] if videogen.is_insert(shot) else _dk(shot.get("blocking")) + _dk(shot.get("emotion"))
-    ids = people + list(shot.get("refs") or [])
-    known = {m.get("id") for m in p.get("masters") or []}
+    ids = people + [str(x).partition(":")[0].strip() for x in (shot.get("refs") or [])]     # a refs entry may be 'id: what it must match'
+    known = {m.get("id") for m in p.get("masters") or [] if isinstance(m, dict)}
+    alias = {}                                        # a person's bible name -> the master filed for them (cast: or character:)
+    for m in p.get("masters") or []:
+        if isinstance(m, dict) and m.get("id"):
+            for name in videogen.master_people(m):
+                alias.setdefault(name, m["id"])
     for k in ("set", "scene"):
         v = str(shot.get(k) or "").strip()
         if v in known:
             ids.append(v)
     seen = []
     for i in ids:
+        i = i if i in known else alias.get(str(i))
         if i in known and i not in seen:
             seen.append(i)
     return seen

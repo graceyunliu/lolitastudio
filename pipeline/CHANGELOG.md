@@ -2,6 +2,12 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-11 22:55: References filed for a person are sent with their shots; Add to this shot fixed
+- Grace, Dec 11 (patch from luozhen-yangye-3): a picture added on the References tab "For 罗真" is filed under a Latin id with `character: 罗真`, but stills and takes only read `cast:`, so drawers said "Masters sent with it: none" and the first six stills came back with the wrong people. `videogen.master_people` reads both `cast:` and `character:`; stills (`images.shot_ref_ids`) and takes use it. A `refs` entry like `height_pair: what it must match` is read by its id.
+- A setup named "钥匙圈insert" counts as an insert (it gets no character master).
+- "Add to this shot" no longer fails on shots whose `refs:` is already a list, or whose `set:` holds a line break: a field runs until the shot's next key (`ui.set_shot_field`, `field_end`).
+- tests/test_character_masters.py (new) and more cases in tests/test_set_shot_field.py.
+
 ## 2026-12-11 07:20: Re-plan one scene: files named by the scene's number (AGE-445)
 - Tester Dec 11 2:18 am: "Re-plan this scene's shots" failed on luozhen-yangye-3 with FileNotFoundError: the scene id ("第2场+第3场 · 公寓（玄关/客厅/走廊）") went into the names of the system file, receipt and turn, and its "/" made a path.
 - Fix one scene now names every file and turn by the scene's number (like Staging's 1-, 2- tags), never by its id.
