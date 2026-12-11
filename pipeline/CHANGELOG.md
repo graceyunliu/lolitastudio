@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-11 04:39: A plan repair patch changes only the fields it sends (AGE-445)
+- In the 11:03 pm run on luozhen-yangye-3 the plan repair returned partial rows for 15 shots, and apply_patch replaced each whole shot with the partial row, so those shots lost every other field (44 of the 48 problems).
+- bin/plan_names.py: a patch row now changes only the fields it carries (new `_merge`), for shots, groups, blocking maps and recurring props (a prop also keeps its state changes). A field the row sends still replaces that field. New shots and removals work as before.
+- tests/test_plan_names.py: a partial row for a shot, a group, a map and a prop keeps every other field and leaves the input plan untouched.
+
 ## 2026-12-11 03:50: Studio makes the two full-frame reviews itself, and a new all-24 fps edit defaults to 24 fps (L089)
 - Grace's Dec 10 spec: the full-frame review was a script (kb/craft/fx/frame_scan.py) that only ran if the Editor remembered it.
 - bin/frame_review.py (new): one pass over every decoded frame gives complete, ordered contact sheets with frame numbers and timestamps, the findings outlined on them (hard jump 10, still run 0.9 over 6 or more frames including a run through the last frame, brightness move 20), and each finding read against the rendered timeline as planned or inspect. Sheets are full (every frame) for a first pass and 2 frames a second for a revision, kept per file by content.

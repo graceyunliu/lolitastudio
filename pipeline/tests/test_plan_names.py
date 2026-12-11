@@ -157,6 +157,22 @@ def main():
     code, body = routes.run_preproduction(dict(ctx, body={"capability": "plan_shots", "replace_task": "task_nope"}))
     assert code == 400, (code, body)
     checks += 1
+    # Dec 10, luozhen-yangye-3: a repair row that carries only some fields changes only those fields
+    full = {"shots": [shot("S01", APT, "玄关", [0, 3], beat="enter", camera_setup="e_a", blocking={"m": {"at": "door"}}),
+                      shot("S02", APT, "客厅", [3, 6], beat="sit")],
+            "groups": [{"id": "G1", "shots": ["S01", "S02"], "label": "arrival"}],
+            "blocking_maps": [{"id": APT, "marks": ["door"], "note": "keep"}],
+            "recurring_props": [{"scene": APT, "props": [{"id": "cup", "name": "cup", "state_changes": [{"shot": "S01"}]}]}]}
+    part = pn.apply_patch(full, {"shots": [{"id": "S01", "time": [0, 4]}], "groups": [{"id": "G1", "label": "new"}],
+                                 "blocking_maps": [{"id": APT, "note": "changed"}],
+                                 "recurring_props": [{"scene": APT, "props": [{"id": "cup", "name": "mug"}]}]})
+    assert part["shots"][0] == dict(full["shots"][0], time=[0, 4]), part["shots"][0]
+    assert part["groups"][0] == {"id": "G1", "shots": ["S01", "S02"], "label": "new"}, part["groups"]
+    assert part["blocking_maps"][0] == {"id": APT, "marks": ["door"], "note": "changed"}, part["blocking_maps"]
+    cup = part["recurring_props"][0]["props"][0]
+    assert cup["name"] == "mug" and cup["state_changes"] == [{"shot": "S01"}], cup
+    assert full["shots"][0]["time"] == [0, 3], "apply_patch changed its input"
+    checks += 1
     print(f"plan names: {checks} checks passed")
 
 

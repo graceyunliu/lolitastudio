@@ -295,6 +295,14 @@ The rows these problems are about:
 {yaml_dump(rows)}"""
 
 
+def _merge(old, row):
+    """A patch row changes only the fields it carries (Dec 10, luozhen-yangye-3: partial repair rows for 15 shots replaced
+    whole shots and wiped every other field). A field the row sends replaces that field."""
+    merged = dict(old)
+    merged.update(row)
+    return merged
+
+
 def apply_patch(artifact, patch, scenes=None):
     """Merge a repair patch into the plan by id. New shots go in time order; removed shots leave their groups and the
     props' state changes too. When the patch sends blocking maps or recurring props and `scenes` (the project's scene ids)
@@ -310,7 +318,7 @@ def apply_patch(artifact, patch, scenes=None):
         if not isinstance(row, dict) or row.get("id") is None:
             continue
         if _s(row["id"]) in index:
-            shots[index[_s(row["id"])]] = row
+            shots[index[_s(row["id"])]] = _merge(shots[index[_s(row["id"])]], row)
         else:
             new.append(row)
 
@@ -332,7 +340,7 @@ def apply_patch(artifact, patch, scenes=None):
             if not isinstance(row, dict) or row.get("id") is None:
                 continue
             if _s(row["id"]) in at:
-                rows[at[_s(row["id"])]] = row
+                rows[at[_s(row["id"])]] = _merge(rows[at[_s(row["id"])]], row)
             else:
                 rows.append(row)
         out[key] = rows
@@ -350,10 +358,13 @@ def apply_patch(artifact, patch, scenes=None):
         at = {_s(p.get("id")): i for i, p in enumerate(props)}
         for p in e.get("props") or []:
             if _s(p.get("id")) in at:
-                props[at[_s(p.get("id"))]] = p
+                props[at[_s(p.get("id"))]] = _merge(props[at[_s(p.get("id"))]], p)
             else:
                 props.append(p)
         cur["props"] = props
+        for k, v in e.items():
+            if k != "props":
+                cur[k] = v
     out["recurring_props"] = entries
     if gone:
         for e in out["recurring_props"]:
