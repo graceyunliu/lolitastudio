@@ -100,9 +100,9 @@ def main():
     check("staged for Grace", task["status"], "needs_approval")
     drafts = [c for c in calls if "(repair round" not in c["prompt"]]
     fixes = [c for c in calls if "(repair round" in c["prompt"]]
-    check("one scene per call", [c["turn"].rsplit("-", 2)[-2:] for c in drafts], [["1", "draft"], ["2", "draft"], ["3", "draft"]])
+    check("one scene per call", sorted(c["turn"].rsplit("-", 2)[-2:] for c in drafts), [["1", "draft"], ["2", "draft"], ["3", "draft"]])   # scenes run side by side, so order varies
     check("every call is the Staging director", {c["seat"] for c in calls}, {"staging_director"})
-    check("a draft reopens its sources", all("Reopen every one now with Read" in c["prompt"] and "kb/craft/staging.md" in c["prompt"] and "source-brief.md" not in c["prompt"].split("Reopen every one now")[1].split("You are staging")[0] for c in drafts), True)
+    check("a draft carries its craft files and not the project's own", all("kb/craft/staging.md" in c["prompt"] and "source-brief.md" not in c["prompt"].split("The craft text printed here")[1].split("You are staging")[0] for c in drafts), True)
     check("the pack is the card, staging.md and, for dialogue, dialogue-scenes.md", sorted(
         os.path.basename(r["path"]) for r in tasks.load_task(root, task["id"])["knowledge_pack"]["sources"] if "/kb/" in "/" + r["path"] or "cards/" in r["path"]),
         ["dialogue-scenes.md", "staging.md", "staging_director.md"])
@@ -232,7 +232,8 @@ def main():
     with patch.object(room, "call_seat", side_effect=fake5), patch.object(tasks, "execution_receipt", side_effect=receipt):
         task5 = runner.run_preproduction(root5, "staging")
     only = receipts[0]["only_sources"]
-    check("the receipt asks only for the craft files", (all(p_.startswith("kb/") or p_.endswith("staging_director.md") for p_ in only), any(p_.endswith("staging.md") for p_ in only)), (True, True))
+    injected5 = receipts[0]["injected_sources"]
+    check("the receipt asks only for craft files, and the ones in the prompt count as read", (all("/kb/" in p_ or p_.endswith("staging_director.md") for p_ in only), any(p_.endswith("staging.md") for p_ in [*only, *injected5])), (True, True))
     check("a skipped read is asked again once, then the scene is staged", [e["status"] for e in art_of(root5, task5)["scenes"]][0], "staged")
 
     # a scene that could not be staged is a problem on the step, never "ready for review" with nothing open
@@ -266,6 +267,10 @@ def main():
     schema = SG.sheet_schema(["luozhen", "yangye"], {})
     check("the schema has no camera facing for the director to type, and a person faces a name", ("facing" in schema["properties"]["cameras"]["additionalProperties"]["properties"], schema["properties"]["staging"]["properties"]["places"]["properties"]["luozhen"]["properties"]["facing"]["type"], "moves" in schema["properties"]["staging"]["properties"]), (False, "string", True))
     check("the director is told Studio aims the cameras, and to list moves", "do NOT write a camera's facing" in SG.INSTRUCTION and "staging.moves" in SG.INSTRUCTION, True)
+    walk = {"w": {"id": "w", "cast": {"a": "A", "b": "B"}, "marks": {"far": [6.5, 1.6], "door": [0.5, 0.3], "wall": [1.6, 1.6]},
+                  "cameras": {"ots": {"at": [1.6, 2], "lens": 50, "facing": -4.7, "kind": "over_shoulder", "subject": "b"}},
+                  "staging": {"places": {"a": {"at": "wall"}, "b": {"at": "far"}}, "moves": [{"who": "b", "from": "far", "to": "door", "beat": "B01"}]}}}
+    check("the hand-off says where a walking subject is held (Dec 11, S09)", "holds_subject_only_when_at:\n      - far\n" in SG.handoff_note(walk), True)
     check("the hand-off carries the moves", "moves" in SG.handoff_note({"s1": {"cameras": {}, "staging": {"moves": [{"who": "luozhen", "from": "a", "to": "b", "beat": "B01"}]}}}), True)
 
     # a sheet that stays broken after two rounds is kept, shown, and cannot be approved

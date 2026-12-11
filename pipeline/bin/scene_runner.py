@@ -101,22 +101,27 @@ def join_problems(scenes, require_connection=False):
     return out
 
 
-def run_scenes(scene_ids, make, check, repair, progress=None, record=None, rounds=2, joins=None):
+def run_scenes(scene_ids, make, check, repair, progress=None, record=None, rounds=2, joins=None, workers=1):
     """See the module text. `joins(pieces_in_order)` -> join rows (default: none); pass
     lambda pieces: join_problems(pieces) when each piece is a scene dict."""
     ids = [str(s) for s in scene_ids]
     result = {"pieces": {}, "left": {}, "errors": {}, "rows": [], "order": ids}
     total = len(ids)
 
+    import threading
+    lock = threading.RLock()
+
     def note(i, sid, stage):
         if progress:
-            progress(i, total, sid, stage)
+            with lock:
+                progress(i, total, sid, stage)
 
     def save(sid, stage, texts):
         row = {"scene": sid, "stage": stage, "count": len(texts), "problems": texts}
-        result["rows"].append(row)
-        if record:
-            record(row)
+        with lock:
+            result["rows"].append(row)
+            if record:
+                record(row)
 
     def run_rounds(i, sid, piece, found, start=1):
         for n in range(start, rounds + 1):
@@ -132,18 +137,31 @@ def run_scenes(scene_ids, make, check, repair, progress=None, record=None, round
             save(sid, f"after repair {n}", [text_of(p) for p in found])
         return piece, found
 
-    for i, sid in enumerate(ids, 1):
+    def one(i, sid):
         note(i, sid, "first draft")
         piece, error = make(sid)
         if error or piece is None:
-            result["errors"][sid] = str(error or "no result")
-            continue
+            with lock:
+                result["errors"][sid] = str(error or "no result")
+            return
         found = list(check(sid, piece) or [])
         save(sid, "first draft", [text_of(p) for p in found])
         piece, found = run_rounds(i, sid, piece, found)
-        result["pieces"][sid] = piece
-        if found:
-            result["left"][sid] = [text_of(p) for p in found]
+        with lock:
+            result["pieces"][sid] = piece
+            if found:
+                result["left"][sid] = [text_of(p) for p in found]
+
+    # Dec 11 (tester): two scenes took 11 to 13 minutes one after the other; scenes are independent until the joins, so they run side by side.
+    if workers and workers > 1 and len(ids) > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=min(workers, len(ids))) as pool:
+            for f in [pool.submit(one, i, sid) for i, sid in enumerate(ids, 1)]:
+                f.result()
+        result["pieces"] = {s: result["pieces"][s] for s in ids if s in result["pieces"]}      # the scenes' own order, however they finished
+    else:
+        for i, sid in enumerate(ids, 1):
+            one(i, sid)
 
     if joins and len(result["pieces"]) > 1:
         ordered = [result["pieces"][s] for s in ids if s in result["pieces"]]

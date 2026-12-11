@@ -2,11 +2,30 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-11 05:30: Approval and plan check share one blocker list; refusal stays in Review (AGE-445)
+- Grace, Dec 11 12:29 am: approving the shot plan on luozhen-yangye-3 was refused while Review said "Validated and ready". Cause: approval asked every shot for a scene, set and framing, and the two black title cards (S06, S29) have none.
+- One list of required fields now (`capability_runner.shot_missing`) serves the plan check, repair and approval, so they can no longer disagree. A shot the edit makes (`make: edit`, a black or title card) needs only its time and beat.
+- When approval is refused, the reason shows in a red box inside the Review window and stays there until the next try. The button goes back to its own label instead of "Approve and save".
+- Tests: real S06 and S29 from the Dec 11 plan in tests/test_real_luozhen.py; two older fixtures now carry the fields approval always required.
+
+## 2026-12-11 05:29: Plan speed, walking-subject setups, grouped advice, props tick box removed (AGE-445, AGE-442)
+- Tester, Dec 11 12:09 am (first clean run on luozhen-yangye-3: 0 blockers, 29 shots, plan 22 min, $2.27, 66 advice notes) and Grace's 12:26 am note.
+- Speed: the Cinematographer's and the Staging director's craft files (kb/, up to 40 KB each) are now written into the prompt itself and count as read, so there is nothing to skip and no throw-away first draft; a bigger file is still opened. Scenes are staged side by side (setting `staging_workers`, default 3; scene_runner.run_scenes `workers`).
+- S09 and S10: the over-the-shoulder was aimed at where 杨也 starts; after his move to the door he was behind it, and the hand-off only listed who is in frame at the starting places. Fixed three ways: a setup can name `subject_at` (the mark where it holds its subject) and the Staging director is told to add a second setup for another mark; the hand-off lists, per setup, the marks where it holds its subject (`holds_subject_only_when_at`); a shot's OWN subject out of frame or behind the camera blocks again, and the blocker names the setups that would hold him.
+- Approval re-runs the blockers (setups and places on the sheet, a flip, a subject out of frame) for a staged project, so a hand edit after the run is caught.
+- Advice is grouped by kind, likeliest to hurt a still first (out of frame, first appearance too far, jump cuts, line of action, joins, framing, references, supervisor, props, sheet), shown as folded groups in Review (`open_risk_groups`).
+- Grace: the "Confirm these recurring props" tick box is gone; approving the plan confirms its props (AGE-442). The server no longer asks for it.
+- tests/test_real_luozhen.py and tests/fixtures/luozhen-yangye-3: the real project file, scenes and shot plan from the Dec 11 run, as a regression test (5 blockers, prop advice one line per prop, grouped advice, hand-off).
+- Checked, not changed: character references stop stills (lgc.refs_needed lists 罗真, 杨也 and 奶牛猫 on this project and the next-step list offers "make and approve character references" instead of making stills).
+
 ## 2026-12-11 05:22: Prop advice: no off-screen listing, states filled by code, one line per prop
 - Grace, Dec 11: prop advice was too noisy (46 of 66 notes on luozhen-yangye-3). bin/prop_checks.py: a shot that does not mention a prop is taken not to show it, so "link recurring prop X or list it in offscreen_props" and the off-screen state-change note are gone; the planning prompt no longer asks for offscreen_props or prop_states.
 - The state check applies only to shots that show the prop. Code now fills each such shot's prop_states from the last state change (new `fill_states`), at planning (after repair) and at approval; the seat no longer repeats the state, and a missing or wrong one is replaced instead of reported.
 - Prop advice is one line per prop, naming its shots (contradicting action or set, linked and off-screen at once, bad state-change rows), not one line per shot.
 - tests/test_geography.py: no off-screen listing needed, states filled by code, one line per prop across five shots.
+
+## 2026-12-11 05:10: 雪中悍刀行 move sampler filed (kb only, no code)
+- Grace's picks: named-move title cards (calligraphy_text), element per move (to-try 34), 梦龙旋 and 刀断沧海 (moves-to-try), the sword draw (slow_draw_insert), palette 寒蓝, study row R33.
 
 ## 2026-12-11 04:45: The plan gate blocks on three things only; the rest is advice (AGE-445)
 - Grace, 11:42 pm: stop adding plan checks. The plan gate blocks on three things only: a shot missing required fields, a camera setup or place that is not on its scene's sheet, and a screen-side flip across a cut. Everything else is advice shown in Review, never blocks, never triggers repair. Framing and staging are judged at the stills check.

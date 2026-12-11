@@ -74,7 +74,7 @@ def main():
 
         # Dec 10, 11:42 pm (Grace): a missing reference picture is advice in Review, not a plan blocker; it stops making stills
         shot = {"id": "S01", "time": [0, 3], "beat": "B1", "framing": "MS", "composition": "c", "camera": "static",
-                "subject_action": "a", "set": "flat", "scene": 1, "emotion": {}}
+                "subject_action": "a", "set": "flat", "scene": 1, "emotion": {}, "tier": "B", "transition_out": "hard_cut"}
         listed = runner.missing_reference_problems(root, lgc.yload(os.path.join(root, "project.yaml")))
         assert any("奶牛猫" in x for x in listed) and any("杨也" in x for x in listed), listed
         task = tasks.prepare(root, "plan_shots", scope={"project": root}, runner="test")

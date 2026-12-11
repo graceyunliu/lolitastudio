@@ -39,6 +39,8 @@ face, never a number. You choose where each camera stands (`at`, [x, y] on the m
 List every change of place under staging.moves as {who, from, to, beat}: whoever starts a beat on one mark and ends it on another needs a move, and the shot plan may only put a person at their place or at the end of a move you list. People who stay put need none. Use only the people, rooms, doors and props you are given; a name that is not
 on the lists is refused. Stage the people first, then place the cameras. Choose few setups and return to them: AT MOST 5 setups for the scene (more is refused), inserts included. Pair your
 close setups (same lens, height and distance). State one answer, never "A or B".
+A setup on one person (over the shoulder, single, point of view, follow) holds him where he stands: if that person walks and is shot at more than one mark,
+give the setup `subject_at` (the mark where it holds him; his place if you leave it out) and add a second setup for the other mark, within the 5.
 
 The sheet: cast (who is in this scene); marks (named places on the floor plan, [x, y] in metres, so the plan reads from
 above); line (the line of action, two marks); cameras (each with where it stands `at`, `lens` in
@@ -80,7 +82,7 @@ def sheet_schema(cast, scene=None):
     xy = {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
     camera = {"type": "object", "properties": {
         "at": xy, "lens": {"type": "number"}, "height": {"type": "number"},
-        "kind": {"type": "string", "enum": list(staging_sheet.KINDS)}, "subject": {"type": "string"}, "pair": {"type": "string"}},
+        "kind": {"type": "string", "enum": list(staging_sheet.KINDS)}, "subject": {"type": "string"}, "subject_at": {"type": "string"}, "pair": {"type": "string"}},
         "required": ["at", "lens", "height", "kind"]}
     place = {"type": "object", "properties": {"at": at, "facing": {"type": "string", "description": "the name of the person or mark they face"}}, "required": ["at", "facing"]}
     return {"type": "object", "properties": {
@@ -271,7 +273,7 @@ def scene_prompt(row, directory, cast, source_lines, note="", previous=None):
     brief = open(brief_path, encoding="utf-8").read()[:3000] if os.path.isfile(brief_path) else ""
     text = f"""{INSTRUCTION}
 
-Studio selected and fingerprinted the craft files below. Reopen every one now with Read; earlier session reading does not count. The project's own files (brief, script, bibles) are given to you in this message; do not open them:
+Studio selected and fingerprinted the craft knowledge below. The craft text printed here is already open; any file listed by path only is opened with Read now. The project's own files (brief, script, bibles) are given to you in this message; do not open them:
 {source_lines}
 
 You are staging this scene only (the others are staged in separate calls). Its id is {row['id']}.
@@ -318,7 +320,19 @@ def _seat_calls(cr, project, task, pipe, directory, by_id, cast):
     kp = task["knowledge_pack"]
     root = os.path.dirname(pipe)
     craft = [p for p in (kp.get("read_sources") or [r["path"] for r in kp["sources"]]) if str(p).startswith("kb/") or str(p).endswith("staging_director.md")]
-    source_lines = "\n".join(f"- {os.path.join(root, p)}" for p in craft)
+    # Dec 11 (tester): the craft files are in the prompt itself, so there is nothing to skip; only a file over 40 KB is still opened.
+    inlined, text = [], ""
+    for p in craft:
+        full = os.path.join(root, p)
+        if str(p).startswith("kb/") and os.path.isfile(full) and os.path.getsize(full) <= 40000:
+            with open(full, encoding="utf-8") as fh:
+                text += f"\n\n=== {p} ===\n{fh.read()}"
+            inlined.append(full)
+    to_open = [p for p in craft if os.path.join(root, p) not in inlined]
+    source_lines = "\n".join(f"- {os.path.join(root, p)}" for p in to_open)
+    if text:
+        source_lines += ("\n\nCraft knowledge, already open in this message (do not Read these files again):" + text)
+    craft = [os.path.join(root, p) for p in to_open]
 
     def call(sid, prompt, tag, effort_=None, verify=False):
         got, err = _once(sid, prompt, tag, effort_, verify)
@@ -336,7 +350,7 @@ def _seat_calls(cr, project, task, pipe, directory, by_id, cast):
         if verify:      # the seat must have reopened its pack; a scene that skipped it is an error for that scene, not for the run
             try:
                 tasks.execution_receipt(project, task["id"], (result.get("meta") or {}).get("tool_evidence") or [],
-                                        injected_sources=[card], only_sources=craft, receipt_file=f"execution-{tag}.yaml", pipe=pipe)
+                                        injected_sources=[card, *inlined], only_sources=craft, receipt_file=f"execution-{tag}.yaml", pipe=pipe)
             except tasks.CapabilityTaskError as exc:
                 return None, str(exc)
         return staging_sheet.aim_cameras(result.get("artifact") or {}), None      # Studio aims the cameras; the director never types a facing
@@ -388,7 +402,8 @@ def run_staging(project, pipe=None, revision=None):
         tasks.set_progress(project, task["id"], f"Staging director · scene {i} of {total} · {stage}", pipe=pipe)
 
     result = scene_runner.run_scenes(list(by_id), make, check, repair, progress=progress,
-                                     record=scene_runner.appender(os.path.join(directory, task["artifact_dir"])))
+                                     record=scene_runner.appender(os.path.join(directory, task["artifact_dir"])),
+                                     workers=int(room.settings().get("staging_workers") or 3))
     artifact = build_artifact(by_id, result, floor_plans)
     if not result["pieces"]:
         return tasks.transition(project, task["id"], "failed", detail="no scene could be staged: " + "; ".join(f"{k}: {v}" for k, v in list(result["errors"].items())[:3]), pipe=pipe)
@@ -573,8 +588,18 @@ def handoff_note(staged):
                 return staging_sheet.in_frame(scene, c)[0]
             except Exception:
                 return []
+        def holds(c):
+            """The marks where this setup's own subject is in frame: a subject who walks is only held while he is at one of these."""
+            who = c.get("subject")
+            if who not in allowed:
+                return None
+            try:
+                return [m for m in allowed[who] if staging_sheet.holds_at(scene, c, m)]
+            except Exception:
+                return None
         rows.append({"scene": sid, "cast": list(r.get("cast") or {}), "marks": list((r.get("marks") or {})), "line": r.get("line"),
-                     "cameras": {n: {"kind": c.get("kind"), "subject": c.get("subject"), "pair": c.get("pair"), "people_in_frame": frame_of(c)}
+                     "cameras": {n: dict({"kind": c.get("kind"), "subject": c.get("subject"), "pair": c.get("pair"), "people_in_frame": frame_of(c)},
+                                         **({"holds_subject_only_when_at": holds(c)} if holds(c) is not None else {}))
                                  for n, c in cams.items() if isinstance(c, dict)},
                      "places": st.get("places"), "moves": st.get("moves") or [], "each_person_may_be_placed_at": allowed})
     return ("\n\nStaging (approved by Grace, one sheet per scene). These scenes are already staged: choose each shot's camera_setup ONLY "
@@ -583,7 +608,8 @@ def handoff_note(staged):
             "the marks and people listed here, and a person is only ever placed at their place or at the end of one of the listed moves (a shot may not put "
             "someone on another mark; the sheet decides who walks where; each_person_may_be_placed_at lists the marks you may use for them). "
             "In a shot's blocking list ONLY the people in people_in_frame for the shot's camera_setup: anyone else is outside that frame and the "
-            "plan check reports them as out of frame or behind the camera.\n" + yaml.safe_dump(rows, allow_unicode=True, sort_keys=False))
+            "plan check reports them as out of frame or behind the camera. A setup whose subject walks holds him only while he stands at one of the marks in "
+            "holds_subject_only_when_at: when a shot puts its subject anywhere else, choose another setup of that scene.\n" + yaml.safe_dump(rows, allow_unicode=True, sort_keys=False))
 
 
 def change_scene(project, task_id, scene_id, words, pipe=None):

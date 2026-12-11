@@ -190,6 +190,38 @@ CAUSES = (
 )
 
 
+# Advice, in the order of what is likeliest to hurt a still (Dec 11, tester: 66 notes were too long to read).
+ADVICE_KINDS = (
+    ("subject", "Someone is out of frame or behind the camera", r"out of frame|behind the camera"),
+    ("far", "First appearance too far away", r"first appearance"),
+    ("jump", "Jump cuts", r"jumps [\d.]+ m from where|reads as a jump|no door between|cuts from room|opens a new scene|does not say how it joins"),
+    ("line", "Camera crosses the line of action", r"crosses the line|180"),
+    ("join", "How shots join", r"connection .* must show|connection"),
+    ("framing", "Framing and composition", r"composition says|shot list wants|back to camera|faces the camera|symmetric|share the"),
+    ("refs", "Reference pictures", r"reference picture|on References"),
+    ("supervisor", "Script supervisor", r"^Script supervisor"),
+    ("props", "Recurring props", r"^Recurring prop|recurring prop|prop "),
+    ("sheet", "Staging sheet and moves", r"\(rubric |lists no move|sheet lists no move|is at .* here and was last at"),
+)
+
+
+def group_advice(lines):
+    """-> [{kind, label, count, items}], the likeliest to hurt a still first; every line lands in exactly one group."""
+    groups = {}
+    for line in lines:
+        key, label = "other", "Other"
+        for k, lab, pat in ADVICE_KINDS:
+            if re.search(pat, str(line), re.I):
+                key, label = k, lab
+                break
+        groups.setdefault(key, {"kind": key, "label": label, "items": []})["items"].append(line)
+    order = [k for k, _l, _p in ADVICE_KINDS] + ["other"]
+    out = [groups[k] for k in order if k in groups]
+    for g in out:
+        g["count"] = len(g["items"])
+    return out
+
+
 def group_problems(problems):
     """-> [{cause, label, problems}] in reading order; every problem lands in exactly one group."""
     groups = {}

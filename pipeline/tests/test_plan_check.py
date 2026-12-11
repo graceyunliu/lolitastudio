@@ -72,7 +72,8 @@ def main():
     on_yang = dict(single, subject="yang")
     advice = []
     problems = runner.plan_problems(root, {"shots": [dict(EMPTY, camera_setup="one"), both], "blocking_maps": [dict(MAP, cameras={"one": on_yang})], "floor_plans": FP}, advice)
-    assert not any("frame" in p or "behind" in p for p in problems) and any("out of frame" in a or "behind" in a for a in advice), (problems, advice)
+    # Dec 11 (tester, S09/S10): the shot's OWN subject out of frame or behind the camera blocks, and says which setups would hold him
+    assert any("Yang Ye is out of frame" in p and "Setups of this scene that hold Yang Ye there" in p for p in problems), (problems, advice)
 
     # a camera that puts her behind the lens is caught
     bad = dict(good, id="S03", camera_setup="back")
@@ -213,7 +214,21 @@ def main():
     # a plan whose only findings are advice is approved without repair (the repair loop never runs for advice)
     with mock.patch.object(_blocking, "check", return_value=mixed[2:]):
         assert runner.plan_problems(root, {"shots": shots2, "blocking_maps": [MAP], "floor_plans": FP}) == []
-    print("plan check: 10 checks passed")
+    # Dec 11: approval re-runs the blockers for a staged project (a shot edited by hand after the run), and only then
+    import staging_step as _ss
+    t4 = tasks.prepare(root, "plan_shots", scope={"project": root}, runner="test")
+    tasks.transition(root, t4["id"], "running")
+    tasks.save_artifact(root, t4["id"], {"shots": [dict(EMPTY, camera_setup="two"), good], "groups": [{"id": "G1", "title": "x", "shots": ["S01", "S02"], "anchor": "S02"}], "blocking_maps": [MAP], "floor_plans": FP})
+    tasks.transition(root, t4["id"], "needs_approval")
+    with mock.patch.object(_ss, "staged_scenes", return_value={"1": {}}), \
+            mock.patch.object(runner, "plan_problems", return_value=["S02: camera_setup 'x' is not a setup of scene 1"]):
+        try:
+            runner.approve(root, t4["id"], pipe=root)
+            raise AssertionError("approved a staged plan with a blocker")
+        except tasks.CapabilityTaskError as exc:
+            assert "not a setup of scene 1" in str(exc), exc
+    runner.approve(root, t4["id"], pipe=root)               # not staged: approved as before
+    print("plan check: 11 checks passed")
 
 
 if __name__ == "__main__":

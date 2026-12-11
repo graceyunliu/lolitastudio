@@ -287,7 +287,7 @@ def aim_cameras(sheet):
             continue
         subject = c.get("subject")
         if isinstance(subject, str) and subject in spots:
-            target = spots[subject]
+            target = _spots_for(scene, c).get(subject, spots[subject])
         elif isinstance(subject, str) and _point(marks.get(subject)):
             target = _point(marks.get(subject))
         elif c.get("kind") in WIDE or c.get("kind") == "profile" or not subject:
@@ -327,6 +327,7 @@ def aim_problems(scene):
         subject = c.get("subject")
         if isinstance(subject, str) and subject not in spots:
             continue                       # aimed at a prop, not a person
+        spots = _spots_for(scene, c) if isinstance(subject, str) else spots
         half = math.degrees(math.atan(18.0 / lens)) + 8
         seen_spots = {subject: spots[subject]} if isinstance(subject, str) else spots      # a setup on someone has to hold that person
         bearings = {w: math.degrees(math.atan2(p[1] - at[1], p[0] - at[0])) for w, p in seen_spots.items() if math.dist(at, p) > 0.01}
@@ -395,6 +396,18 @@ def frame_people(scene, c):
     return []
 
 
+def _spots_for(scene, c):
+    """Where everyone stands for setup c: at their places, except the camera's own subject, who stands at `subject_at` when the setup
+    names one (a subject who walks needs one setup per mark where he is shot: the over the shoulder behind her only holds him by the door
+    while it is aimed at the door; Dec 11, S09, S10, S15, S18, S20 on luozhen-yangye-3)."""
+    out = dict(_spots(scene))
+    mark, subject = c.get("subject_at"), c.get("subject")
+    p = _point(_dict(scene.get("marks")).get(mark)) if isinstance(mark, str) else None
+    if p and isinstance(subject, str):
+        out[subject] = p
+    return out
+
+
 def _spots(scene):
     marks, places = _dict(scene.get("marks")), _dict(_dict(scene.get("staging")).get("places"))
     out = {}
@@ -408,7 +421,7 @@ def _spots(scene):
 def in_frame(scene, c):
     """([people in frame], [(person, why not)]) for setup c, by the plan check's own projection (blocking.project), at each person's place."""
     import blocking
-    spots, shown, hidden = _spots(scene), [], []
+    spots, shown, hidden = _spots_for(scene, c), [], []
     at, facing, lens = _point(c.get("at")), _number(c.get("facing")), _number(c.get("lens", 35))
     if at is None or facing is None or isinstance(c.get("facing"), str) or not lens or lens <= 0:
         return shown, hidden
@@ -424,15 +437,26 @@ def in_frame(scene, c):
     return shown, hidden
 
 
+def holds_at(scene, c, mark):
+    """True when setup c has a person standing at `mark` inside its frame (the plan check's own projection)."""
+    import blocking
+    p = _point(_dict(scene.get("marks")).get(mark))
+    at, facing, lens = _point(c.get("at")), _number(c.get("facing")), _number(c.get("lens", 35))
+    if p is None or at is None or facing is None or isinstance(c.get("facing"), str) or not lens or lens <= 0:
+        return False
+    u, _d, _b = blocking.project({"at": at, "facing": facing, "lens": lens, "aspect": c.get("aspect", "9:16")}, p)
+    return u is not None and abs(u) <= 1
+
+
 def frame_problems(scene):
     """D10: every person a setup has to hold is in its frame, judged by the plan check's own test. The staging check once passed
     sheets whose setups the plan check then failed for people standing at their own marks (Dec 10: 8 out of frame, 2 behind the camera)."""
     import blocking
     sid, out = scene["id"], []
-    spots = _spots(scene)
     for name, c in _dict(scene.get("cameras")).items():
         if not isinstance(c, dict) or c.get("kind") == "insert":
             continue
+        spots = _spots_for(scene, c)
         need = [w for w in frame_people(scene, c) if w in spots]
         if not need:
             continue

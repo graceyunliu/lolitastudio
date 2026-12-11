@@ -174,6 +174,13 @@ def main():
     assert cup["name"] == "mug" and cup["state_changes"] == [{"shot": "S01"}], cup
     assert full["shots"][0]["time"] == [0, 3], "apply_patch changed its input"
     checks += 1
+    # Dec 11: advice is grouped by kind, the likeliest to hurt a still first, every line in exactly one group
+    lines = ["Recurring prop boxes: x", "S05: 杨也 is behind the camera", "S07: first appearance of 杨也 is 9 m away", "S09: 杨也 jumps 4.0 m from where S08 left him",
+             "S12: camera crosses the line a-b from x to y; set cross_line: true if intended", "S02: composition says left but the camera puts her right", "something else"]
+    groups = pn.group_advice(lines)
+    assert [g["kind"] for g in groups] == ["subject", "far", "jump", "line", "framing", "props", "other"], [g["kind"] for g in groups]
+    assert sum(g["count"] for g in groups) == len(lines) and groups[0]["items"] == ["S05: 杨也 is behind the camera"]
+    checks += 1
     print(f"plan names: {checks} checks passed")
 
 

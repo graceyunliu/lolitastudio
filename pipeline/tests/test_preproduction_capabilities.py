@@ -68,7 +68,7 @@ def main():
         runner.approve(root, bible)
         assert "hero" in yaml.safe_load(open(os.path.join(root, "bibles", "characters.yaml"), encoding="utf-8"))["characters"]
 
-        plan = stage(root, "plan_shots", {"shots": [{"id": "S01", "time": "0-5", "beat": "B01", "framing": "wide", "composition": "hero left", "camera": "track right", "subject_action": "steps into water", "set": "street", "scene": "SC01"}], "groups": [{"id": "G01", "title": "Crossing", "shots": ["S01"], "anchor": "S01"}]})
+        plan = stage(root, "plan_shots", {"shots": [{"id": "S01", "time": "0-5", "beat": "B01", "framing": "wide", "composition": "hero left", "camera": "track right", "subject_action": "steps into water", "set": "street", "scene": "SC01", "tier": "B", "emotion": {}, "transition_out": "hard_cut"}], "groups": [{"id": "G01", "title": "Crossing", "shots": ["S01"], "anchor": "S01"}]})
         runner.approve(root, plan)
         state = runner.preproduction_state(root)
         assert state["complete"] and state["next"] is None
@@ -82,14 +82,7 @@ def main():
             {"id": "key_ring", "description": "Plain brass ring", "mark": "table", "size": "About 3 cm across", "fixed": False},
         ]}]
         staged = stage(root, "plan_shots", prop_plan)
-        try:
-            runner.approve(root, staged)
-        except tasks.CapabilityTaskError as exc:
-            assert "Confirm the proposed recurring props" in str(exc)
-        else:
-            raise AssertionError("Studio registered a prop without confirmation")
-        assert "recurring_props" not in open(os.path.join(root, "scenes.yaml"), encoding="utf-8").read()
-        runner.approve(root, staged, confirm_props=True)
+        runner.approve(root, staged)                  # Dec 11: approving the plan confirms its props; no tick box
         assert "key_ring" in open(os.path.join(root, "scenes.yaml"), encoding="utf-8").read()
         assert tasks._load(os.path.join(root, "shots.yaml"))["shots"][0]["prop_links"] == ["key_ring"]
 

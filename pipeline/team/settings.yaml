@@ -86,3 +86,4 @@ autofix:
   max_usd: 1.00          # the most one run may spend; the run pauses with "Auto-fix paused at $X: approve more?"
   rounds: 2              # automatic tries per shot; after that the shot is "stuck after 2 tries" and goes to Grace
   still_model: atlas_flare   # GPT Image 2.5 Flare on Atlas, $0.044 a still (rules/models.yaml images)
+staging_workers: 3   # Dec 11: scenes the Staging director works on side by side (1 = one after the other)

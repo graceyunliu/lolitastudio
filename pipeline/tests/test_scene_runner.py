@@ -113,6 +113,23 @@ res = SR.run_scenes(["s1", "s2"], jmake, lambda s, p: [], lambda sid, p, r, n: (
 check("a join that stays broken is kept, never dropped", [x[:20] for x in res["left"]["s2"]], ["luozhen wears 'white"])
 check("and is a saved row", [r["stage"] for r in res["rows"] if "join" in r["stage"]], ["joins", "after join repair"])
 
+# Dec 11: scenes can run side by side; the result is the same and they really overlap
+import threading
+gate = threading.Barrier(3, timeout=5)
+seen = []
+
+
+def slow_make(sid):
+    seen.append(sid)
+    gate.wait()                      # all three must be inside make at once, or this times out
+    return ({"id": sid}, None)
+
+
+par = SR.run_scenes(["a", "b", "c"], slow_make, lambda sid, p: [], lambda sid, p, f, n: (p, None), workers=3)
+check("three scenes ran at the same time", sorted(seen), ["a", "b", "c"])
+check("and the pieces are in the scenes' own order", list(par["pieces"]), ["a", "b", "c"])
+check("with no errors", par["errors"], {})
+
 if FAILS:
     print("\n".join("FAIL " + f for f in FAILS))
     sys.exit(1)

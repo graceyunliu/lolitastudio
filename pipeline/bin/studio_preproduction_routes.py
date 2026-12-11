@@ -75,7 +75,7 @@ def apply_preproduction(context):
     task = capability_tasks.load_task(context["project"], task_id)
     if task.get("capability") not in capability_runner.PREPRODUCTION:
         return None
-    result = capability_runner.approve(context["project"], task_id, confirm_props=context["body"].get("confirm_props") is True)
+    result = capability_runner.approve(context["project"], task_id, confirm_props=True)
     msg = result.get("detail")
     if task.get("capability") == "build_bibles" and context.get("charrefs"):
         # Dec 10: recurring characters (animals included) get a reference candidate as soon as the bibles exist;

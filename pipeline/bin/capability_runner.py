@@ -457,7 +457,22 @@ def missing_reference_problems(directory, config):
     return out
 
 
+_OUT_OF_FRAME = re.compile(r"^(.*?) is (?:behind the camera|out of frame (?:left|right) at the start)$")
 _BLOCKING_MSG = re.compile(r"flips screen side|unknown (?:mark|camera setup|scene)|no camera setup")
+
+
+APPROVAL_FIELDS = ("time", "beat", "framing", "composition", "camera", "subject_action", "set", "scene")
+
+
+def shot_missing(p, s):
+    """The ONE list of required fields, used by the plan check and by approval (Dec 11: Review said "Validated and ready" and approval refused,
+    because approval wanted a scene, set and framing on two black title cards). A shot the edit makes (a black card, a title card) needs only its
+    time and beat: it has no room, no camera and nothing to still."""
+    if s.get("make") == "edit":
+        return [f for f in ("time", "beat") if not s.get(f)]
+    import lgc
+    miss = list(lgc._missing(p, s))
+    return miss + [f for f in APPROVAL_FIELDS if not s.get(f) and f not in miss]
 
 
 def plan_problems(directory, artifact, advice=None):
@@ -476,7 +491,7 @@ def plan_problems(directory, artifact, advice=None):
     # that would only repeat it wait until the names are right (in luozhen-yangye-3, 11 of 38 problems were one mix-up)
     naming = plan_names.name_problems(artifact, project_names(directory, artifact))
     for s in shots:
-        miss = lgc._missing(p, s)
+        miss = shot_missing(p, s)
         if miss:
             out.append(f"{s.get('id')} lacks {', '.join(miss)}")
         if s.get("emotion") and not (s.get("scene") and s.get("camera_setup") and s.get("blocking")):
@@ -549,7 +564,22 @@ def plan_problems(directory, artifact, advice=None):
         for sid, msg in blocking.check(by_id, [s for s in shots if s.get("status") != "cut"], names):
             if "fine if intended" in str(msg) or s_flags_ok(shots, sid, msg):
                 continue
-            if _BLOCKING_MSG.search(str(msg)):             # a place that is not on the sheet, no setup, a screen-side flip
+            m = _OUT_OF_FRAME.match(str(msg))
+            if m:   # Dec 11 (tester): a shot's OWN subject out of frame or behind the camera blocks again; anyone else is advice
+                shot = next((s for s in shots if str(s.get("id")) == str(sid)), {})
+                scene = by_id.get(shot.get("scene")) or {}
+                cams = scene.get("cameras") or {}
+                subject = (cams.get(shot.get("camera_setup")) or {}).get("subject")
+                if subject and m.group(1) == names.get(subject, subject):
+                    b = (shot.get("blocking") or {}).get(subject) or {}
+                    mark = b.get("start", b.get("at"))
+                    ok = [n for n, cam in cams.items() if isinstance(cam, dict) and mark and cam.get("subject") == subject
+                          and staging_sheet.holds_at(scene, cam, mark)]
+                    out.append(f"{sid}: {msg}; setup {shot.get('camera_setup')} no longer points at them where the shot puts them"
+                               + (f" ({mark}). Setups of this scene that hold {m.group(1)} there: {', '.join(ok) if ok else 'none; use a wide setup that holds everyone'}" if mark else ""))
+                else:
+                    adv.append(f"{sid}: {msg}")
+            elif _BLOCKING_MSG.search(str(msg)):           # a place that is not on the sheet, no setup, a screen-side flip
                 out.append(f"{sid}: {msg}")
             else:
                 adv.append(f"{sid}: {msg}")
@@ -675,14 +705,14 @@ def _source_lines(task, pipe):
     return "\n".join(lines)
 
 
-def _verify_execution(project, task, result, card, pipe, *, required_sources=None, required_reads=None, receipt_file="execution.yaml", only_sources=None, soft=False):
+def _verify_execution(project, task, result, card, pipe, *, required_sources=None, required_reads=None, receipt_file="execution.yaml", only_sources=None, soft=False, injected=()):
     """Fail closed unless the seat's trace proves it retrieved its assigned knowledge."""
     try:
         tasks.execution_receipt(
             project,
             task["id"],
             (result.get("meta") or {}).get("tool_evidence") or [],
-            injected_sources=[card],
+            injected_sources=[card, *injected],
             required_sources=required_sources,
             required_reads=required_reads,
             only_sources=only_sources,
@@ -1049,10 +1079,27 @@ Previous staged artifact:
     if capability == "develop_source":
         instruction, schema = ((DEVELOP_KEEP_INSTRUCTION, DEVELOP_KEEP_SCHEMA) if mode == "keep" else
                                (DEVELOP_SUGGEST_INSTRUCTION.format(setting=setting), DEVELOP_SUGGEST_SCHEMA))
+    craft_block, inlined = "", []
+    if capability == "plan_shots":
+        # Dec 11 (tester): the Cinematographer skipped its craft files and the whole first draft was written twice (about 8 min, $0.90).
+        # The craft files go into the prompt itself, so there is nothing to skip; only a file too big to carry (over 40 KB) is still opened.
+        kp0 = task["knowledge_pack"]
+        derived = {row["path"] for row in kp0.get("scoped_files") or [] if str(row["source"]).startswith("kb/")}
+        root0 = os.path.dirname(pipe)
+        for rel in kp0.get("read_sources", [row["path"] for row in kp0["sources"]]):
+            full = os.path.join(root0, rel)
+            if (rel.startswith("kb/") or rel in derived) and os.path.isfile(full) and os.path.getsize(full) <= 40000:
+                with open(full, encoding="utf-8") as fh:
+                    craft_block += f"\n\n=== {rel} ===\n{fh.read()}"
+                inlined.append(full)
+        if inlined:
+            keep = {line for line in source_lines.splitlines() if not any(line.endswith(x) for x in inlined)}
+            source_lines = "\n".join(line for line in source_lines.splitlines() if line in keep)
+            craft_block = ("\n\nCraft knowledge, already open in this prompt (do not Read these files again):" + craft_block)
     prompt = f"""{instruction}
 
 Studio selected and fingerprinted the complete knowledge pack below. Reopen every source now; earlier session reading does not count:
-{source_lines}
+{source_lines}{craft_block}
 
 Your result will become the canonical input to the next production stage after approval. Be concrete, internally consistent, and production-ready.
 For open_questions, include only decisions that truly require Grace. Resolve ordinary craft and implementation choices yourself. Ask at most three concise questions.
@@ -1080,7 +1127,7 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
         craft = [os.path.join(os.path.dirname(pipe), path)
                  for path in kp.get("read_sources", [row["path"] for row in kp["sources"]])
                  if path.startswith("kb/") or path in derived_craft]
-        exc = _verify_execution(project, task, result, card, pipe, only_sources=craft, required_sources=craft, soft=True)
+        exc = _verify_execution(project, task, result, card, pipe, only_sources=craft, required_sources=craft, soft=True, injected=inlined)
         if isinstance(exc, Exception):
             if "skipped required knowledge" not in str(exc) and "no successful Read" not in str(exc):
                 return tasks.transition(project, task["id"], "failed", detail=str(exc), pipe=pipe)
@@ -1089,7 +1136,7 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
                                     room=str(project), turn=task["id"] + "-reread", response_schema=schema, **({"effort": first_effort} if first_effort else {}))
             if result.get("status") != "ok":
                 return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
-            failed = _verify_execution(project, task, result, card, pipe, only_sources=craft, required_sources=craft, receipt_file="execution-reread.yaml")
+            failed = _verify_execution(project, task, result, card, pipe, only_sources=craft, required_sources=craft, receipt_file="execution-reread.yaml", injected=inlined)
         else:
             failed = exc
     else:
@@ -1133,7 +1180,9 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
         # Dec 10 (tester): it blocks making the stills, not approving the plan, so it is an open risk and not a problem
         advice_lines = advice_lines + missing_reference_problems(directory, _load(os.path.join(directory, "project.yaml")) if os.path.isfile(os.path.join(directory, "project.yaml")) else {})
         if advice_lines:
-            result["artifact"]["open_risks"] = list(result["artifact"].get("open_risks") or []) + advice_lines
+            grouped = plan_names.group_advice(advice_lines)
+            result["artifact"]["open_risk_groups"] = grouped
+            result["artifact"]["open_risks"] = list(result["artifact"].get("open_risks") or []) + [x for g in grouped for x in g["items"]]
         if problems:
             result["artifact"]["studio_check"] = problems
             result["artifact"]["studio_check_groups"] = plan_names.group_problems(problems)
@@ -1711,8 +1760,8 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
         unknown = sorted({str(sid) for group in groups for sid in group.get("shots") or []} - known)
         if unknown:
             raise tasks.CapabilityTaskError("groups reference unknown shots: " + ", ".join(unknown))
-        required = ("time", "beat", "framing", "composition", "camera", "subject_action", "set", "scene")
-        incomplete = [row["id"] for row in shots if any(not row.get(key) for key in required)]
+        pcfg = _load(os.path.join(directory, "project.yaml")) if os.path.isfile(os.path.join(directory, "project.yaml")) else {}
+        incomplete = [row["id"] for row in shots if shot_missing(pcfg, row)]
         if incomplete:
             raise tasks.CapabilityTaskError("shots missing required production fields: " + ", ".join(incomplete))
         naming = plan_names.name_problems(artifact, project_names(directory, artifact))     # Dec 10
@@ -1723,8 +1772,7 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
         import prop_checks
         import prop_refs
         proposals = artifact.get("recurring_props") or []
-        if any(isinstance(row, dict) and row.get("props") for row in proposals) and confirm_props is not True:
-            raise tasks.CapabilityTaskError("Confirm the proposed recurring props in the plan review.")
+        # Dec 11 (Grace, AGE-442): approving the plan confirms its props; there is no separate tick box.
         scenes_path = os.path.join(directory, "scenes.yaml")
         current = _load(scenes_path) if os.path.isfile(scenes_path) else {}
         current = _merge_floor_plans(_merge_blocking_maps(current, artifact.get("blocking_maps") or []),
@@ -1741,6 +1789,13 @@ def approve_preproduction(project, task_id, pipe=tasks.PIPE, *, confirm_props=Fa
                 shot["prop_links"] = links
             else:
                 shot.pop("prop_links", None)
+        # Dec 11 (tester): the blockers are re-checked at approval, so a shot edited by hand after the run cannot slip through. Cheap code
+        # checks only, and only for a project that was staged (older projects plan as before).
+        import staging_step
+        if staging_step.staged_scenes(directory):
+            blockers = plan_problems(directory, artifact)
+            if blockers:
+                raise tasks.CapabilityTaskError("Fix these before approval: " + "; ".join(blockers[:4]))
         for relative in ("shots.yaml", "groups.yaml", "scenes.yaml"):
             _archive(directory, relative, task_id, pipe)
         if artifact.get("blocking_maps") or artifact.get("floor_plans") or proposals:

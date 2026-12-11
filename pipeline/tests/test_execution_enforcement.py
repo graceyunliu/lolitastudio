@@ -109,6 +109,30 @@ class ExecutionEnforcementTest(unittest.TestCase):
             self.assertEqual(len(prompts), 2)                                   # the first draft and one repair round
             self.assertEqual(save.call_args[0][2]["studio_check"], ["S01: still blocked"])
 
+    def test_craft_files_are_in_the_first_plan_prompt(self):
+        # Dec 11 (tester): the Cinematographer skipped its craft files and the first draft was written twice; now they are in the prompt
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "tasks", "task_proof")); os.makedirs(os.path.join(root, "kb", "craft")); os.makedirs(os.path.join(root, "pipeline"))
+            with open(os.path.join(root, "kb", "craft", "moves.md"), "w", encoding="utf-8") as fh:
+                fh.write("DOLLY RULE: push in slowly")
+            with open(os.path.join(root, "kb", "craft", "huge.md"), "w", encoding="utf-8") as fh:
+                fh.write("x" * 50000)
+            task = dict(self.task(root), knowledge_pack={"sources": [{"path": "kb/craft/moves.md"}, {"path": "kb/craft/huge.md"}]})
+            prompts = []
+
+            def calls(seat, kind, prompt, *a, **k):
+                prompts.append(prompt)
+                return {"status": "ok", "artifact": {"shots": [{"id": "S01", "time": [0, 3]}], "groups": []}, "meta": {}}
+            patches = self.base_patches(root, task, calls)
+            with patches[0], patches[1], patches[2], patches[3], mock.patch.object(runner, "_source_lines", return_value=f"- {root}/kb/craft/moves.md\n- {root}/kb/craft/huge.md"), \
+                    patches[5], patches[6], mock.patch.object(runner, "plan_problems", return_value=[]), \
+                    mock.patch.object(runner, "_verify_execution", return_value=None) as verify, mock.patch.object(runner.tasks, "save_artifact"):
+                runner.run_preproduction(root, "plan_shots", pipe=os.path.join(root, "pipeline"))
+            self.assertIn("DOLLY RULE: push in slowly", prompts[0])
+            self.assertNotIn("xxxxxxxxxx", prompts[0])                       # too big to carry: still a file to open
+            self.assertIn("huge.md", prompts[0])
+            self.assertEqual(verify.call_args_list[0].kwargs["injected"], [os.path.join(root, "kb/craft/moves.md")])
+
     def test_sub_call_missing_reads_returns_error(self):
         with tempfile.TemporaryDirectory() as root:
             pipe = os.path.join(root, "pipeline")

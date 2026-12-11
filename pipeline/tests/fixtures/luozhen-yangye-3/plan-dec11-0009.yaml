@@ -1,0 +1,1219 @@
+blocking_maps: []
+groups:
+- id: G1
+  title: 展厅：定场到首次对视（静止机位组）
+  shots:
+  - S01
+  - S02
+  - S03
+  - S04
+  - S05
+  anchor: S01
+  reason_for_group: 同一展厅日光、三个固定机位（master_hall/single_luozhen/single_yangye）之间的切换，无走位，可一次生成覆盖全部15s（≤15s上限）。S06为黑场字幕卡，不占生成位。
+- id: G2
+  title: 玄关：深度大全景定场＋杨也出场
+  shots:
+  - S07
+  - S08
+  anchor: S07
+  reason_for_group: 同一张玄关定机位广角、同一暖灰/顶灯光线，B06→B07的走位（杨也抱箱、猫跳下沙发）都发生在同一固定画框内，连续9s。
+- id: G3
+  title: 事务对白过肩组（钥匙/干洗）
+  shots:
+  - S09
+  - S10
+  - S11
+  anchor: S09
+  reason_for_group: 两个过肩机位共用同一道180°轴线与同一顶灯光，B08-B10三句事务对白连续切，适合一次生成。
+- id: G4
+  title: 钥匙圈insert＋旁白2
+  shots:
+  - S12
+  - S13
+  - S14
+  anchor: S12
+  reason_for_group: 同一拱洞/餐桌近角的insert光线与随后罗真过肩的反应镜头，B11-B12的静默段落共用一次生成。
+- id: G5
+  title: 杨也转身露脸＋'罗真……'
+  shots:
+  - S15
+  - S16
+  anchor: S15
+  reason_for_group: 必须紧邻生成：S15的推近转身到露脸与S16她的反应是同一次克制几乎破防的连续动作，拆开生成会丢脸部表情的连续性。
+- id: G6
+  title: 停顿—没事—再见（主对白收尾）
+  shots:
+  - S17
+  - S18
+  - S19
+  - S20
+  - S21
+  - S22
+  anchor: S17
+  reason_for_group: B16-B20在同一玄关光线下反复用两个过肩机位与master wide做静默/对白交替，13s落在15s上限内，保持停顿节奏（dialogue-scenes规则24）需要同一次生成里的语速/停顿一致。
+- id: G7
+  title: 出门—门关—原地未动
+  shots:
+  - S23
+  - S24
+  - S25
+  anchor: S23
+  reason_for_group: 同一张玄关定机位广角、同一光线，B21-B24的卸力开门、关门、罗真与猫维持原地，是一条物理连续的14s动作，必须同生成保证门的开合与人物未位移的连续性。
+- id: G8
+  title: 走向餐桌
+  shots:
+  - S26
+  - S27
+  anchor: S26
+  reason_for_group: 客厅广角同一机位的走位＋推近，罗真从玄关灰墙经拱洞走到餐桌近角再抬手，是一条9s的连续路径，必须同生成保证拱洞-餐桌的空间连续（dialogue-scenes规则39）。
+recurring_props:
+- scene: 第1场 · 画廊展厅（现在线，西雅图，日/内）
+  props:
+  - id: artwork
+    description: 一幅抽象水墨式大画布，灰蓝晕染，无人物无文字，细黑框，由一盏柔和聚光灯照亮
+    aliases:
+    - 展品
+    - the artwork
+    room: 展厅
+    mark: ARTWORK_FRONT附近远墙正中
+    size: 约1.3m高×1.8m宽，含细黑框
+    fixed: true
+    initial_state: 孤挂远墙，聚光灯照亮，始终如此
+    state_changes: []
+  - id: bench
+    description: 一条无靠背浅木长凳
+    aliases:
+    - 长凳
+    room: 展厅
+    mark: 左墙三分之一处
+    size: 约1.6m长、0.4m高
+    fixed: true
+    initial_state: 空置，无人落座
+    state_changes: []
+- scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  props:
+  - id: key_ring
+    description: 一个小金属圈，两把钥匙，一块磨旧发暗的牛皮挂牌
+    aliases:
+    - 钥匙圈
+    - the key ring
+    room: 客厅
+    mark: 餐桌近角
+    size: 约4cm金属圈直径，挂牌约3cm×2cm
+    fixed: true
+    initial_state: 静置于餐桌近角，无人触碰
+    state_changes:
+    - shot: S27
+      new_state: 罗真的手抬起停在其正上方约10cm处，未触碰，状态仍为'未被拿走'
+  - id: two_boxes
+    description: 两只牛皮纸箱，边角磨软，封箱带有拆开又粘回的痕迹；上面一箱开口，露出几本素色书脊（蓝灰调，财经类，无需可读文字）
+    aliases:
+    - 两箱书
+    - the boxes
+    room: 玄关
+    mark: 前门左侧地面（B07之前）
+    size: 每箱约40cm×30cm×30cm
+    fixed: false
+    initial_state: 堆叠于前门左侧地面，上箱开口
+    state_changes:
+    - shot: S08
+      new_state: 被杨也一次性弯身抱起，不再落地，半张脸被遮挡
+    - shot: S23
+      new_state: 重量卸力换至右腿，左手腾出开门，箱子仍抱在身上未落地
+  - id: front_door
+    description: 深胡桃木色实木前门，黑色杠状把手，合页在左侧，向内开
+    aliases:
+    - 前门
+    - the front door
+    room: 玄关
+    mark: 前门
+    size: 约2m高×0.9m宽
+    fixed: true
+    initial_state: 关闭
+    state_changes:
+    - shot: S23
+      new_state: 被杨也拉开，他走出
+    - shot: S24
+      new_state: 在他身后缓缓自动合上，重新关闭
+shots:
+- id: S01
+  scene: 第1场 · 画廊展厅（现在线，西雅图，日/内）
+  room: 展厅
+  camera_setup: master_hall
+  camera_move: static
+  connection: scene_change
+  time:
+  - 0
+  - 3
+  beat: B01 开场定场，落差
+  tier: C
+  framing: 远景，20mm，广角固定全景
+  composition: 南宋截景式偏置：罗真小而远，画在画前右侧偏中третьей，大片留白展厅走道为呼吸空间（composition.md 留白式/截景式）
+  camera: static
+  subject_action: 罗真静立于远墙展品前，不动；杨也静立于近端入口处，不动
+  emotion:
+    罗真: 平静、克制的遗恨（非怨）
+    杨也: 沉默，尚未显现情绪
+  set: 展厅：哑光白墙、浅色白橡木地板、居中凹入式天窗带、冷白漫射日光、远墙展品、左墙长凳、无遮挡
+  transition_out: hard_cut
+  motion_prompt: 固定广角机位，无运镜，画面内无运动；人物各自静止在原地，光线均匀无明显阴影
+  locks:
+  - 罗真驼陶色大衣与放下的长发
+  - 杨也炭灰大衣+浅灰针织衫
+  - 展品位置与打光
+  risk_tags:
+  - far_pullback
+  - still_over_1s
+  notes: master_hall的people_in_frame固定含两人，故此处两人均已在各自落点，呼应'第一眼'反转手法但以静止呈现而非入画瞬间。
+  blocking:
+    罗真:
+      at: ARTWORK_FRONT
+      facing: ARTWORK_FRONT
+    杨也:
+      at: ENTRANCE
+      facing: 罗真
+  refs:
+  - artwork
+  - bench
+- id: S02
+  scene: 第1场 · 画廊展厅（现在线，西雅图，日/内）
+  room: 展厅
+  camera_setup: single_luozhen
+  camera_move: push_in
+  connection: same_room
+  time:
+  - 3
+  - 6
+  beat: B02 旁白1
+  tier: C
+  framing: 中近景推至近景，50mm
+  composition: 她偏置于画面右三分之一，面朝画作，留白在左
+  camera: push_in
+  subject_action: 罗真仍看着作品，不看镜头
+  emotion:
+    罗真: 平静的回望，非怨
+  set: 展厅同S01，冷白日光
+  transition_out: hard_cut
+  motion_prompt: 中等速度缓慢推近，由中近景到近景，她保持面向画作不动，光线均匀不变
+  locks:
+  - 驼陶色大衣
+  - 发型顺直放下
+  risk_tags:
+  - dialogue
+  notes: 旁白1（罗真旁白1，待Grace写）压在此镜头，≤5s窗口内，语速平稳。
+  blocking:
+    罗真:
+      at: ARTWORK_FRONT
+      facing: ARTWORK_FRONT
+  refs:
+  - artwork
+- id: S03
+  scene: 第1场 · 画廊展厅（现在线，西雅图，日/内）
+  room: 展厅
+  camera_setup: single_yangye
+  camera_move: static
+  connection: same_room
+  time:
+  - 6
+  - 10
+  beat: B03 他看见她，她未察觉
+  tier: C
+  framing: 中景，50mm
+  composition: 杨也居中偏左third，身后是入口门洞的光，留白在他视线延伸方向（朝她）
+  camera: static
+  subject_action: 杨也停在原地，望向展厅深处的她，不前进
+  emotion:
+    杨也: 克制的震动，未语
+  set: 展厅入口处，冷白日光略带门洞自然光
+  transition_out: hard_cut
+  motion_prompt: 固定机位长时间持held，极慢速度几乎无运动，让表情自己说话（taste-profile.md：眼神胜过台词）
+  locks:
+  - 炭灰大衣+浅灰针织衫
+  - 短发向后梳整齐
+  risk_tags:
+  - still_over_1s
+  notes: 此镜为全剧唯一反转时刻，按'few long shots'原则held 3-5s（本镜4s）。
+  blocking:
+    杨也:
+      at: ENTRANCE
+      facing: 罗真
+- id: S04
+  scene: 第1场 · 画廊展厅（现在线，西雅图，日/内）
+  room: 展厅
+  camera_setup: single_yangye
+  camera_move: static
+  connection: same_shot
+  time:
+  - 10
+  - 12
+  beat: B04a 继续held他的脸
+  tier: C
+  framing: 中景，50mm
+  composition: 同S03，居中偏左third
+  camera: static
+  subject_action: 杨也仍望着她，没有上前
+  emotion:
+    杨也: 遗恨，无人可恨
+  set: 同S03
+  transition_out: hard_cut
+  motion_prompt: 延续静止，无新运镜
+  locks:
+  - 炭灰大衣
+  risk_tags:
+  - still_over_1s
+  notes: 与S03同一机位held的延续，非重新开机。
+  blocking:
+    杨也:
+      at: ENTRANCE
+      facing: 罗真
+- id: S05
+  scene: 第1场 · 画廊展厅（现在线，西雅图，日/内）
+  room: 展厅
+  camera_setup: single_luozhen
+  camera_move: static
+  connection: same_room
+  time:
+  - 12
+  - 14
+  beat: B04b 切回她，始终未转身
+  tier: C
+  framing: 中近景，50mm
+  composition: 她偏置右third，面朝画作，构图克制、无碰触无告白（composition.md原则）
+  camera: static
+  subject_action: 罗真依旧面朝作品，没有回头
+  emotion:
+    罗真: 痴，不追究，不回头
+  set: 同S02
+  transition_out: hard_cut
+  motion_prompt: 固定机位静止，无运镜
+  locks:
+  - 驼陶色大衣
+  - 长发放下
+  risk_tags:
+  - still_over_1s
+  notes: ''
+  blocking:
+    罗真:
+      at: ARTWORK_FRONT
+      facing: ARTWORK_FRONT
+  refs:
+  - artwork
+- id: S06
+  scene: null
+  room: null
+  camera_setup: null
+  camera_move: null
+  connection: title_card
+  time:
+  - 14
+  - 15
+  beat: B05 时间切回
+  tier: A
+  framing: 黑场
+  composition: center by intent：字幕居中，象征时间断层
+  camera: static
+  subject_action: 黑屏
+  emotion: {}
+  set: 黑场，无空间
+  scene_field_note: 此为剪辑卡，无需still/clip
+  transition_out: dissolve
+  motion_prompt: 无运镜，黑场字幕卡（title_card / dip_to_black 卡）
+  locks: []
+  risk_tags: []
+  make: edit
+  caption: 五年前
+  notes: 'deck: dip_to_black + title_card 组合，作为呼吸与时间跳转（dialogue-scenes规则19）。'
+- id: S07
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 玄关定机位广角
+  camera_move: static
+  connection: title_card
+  time:
+  - 15
+  - 19
+  beat: B06 玄关定场，事务先行
+  tier: C
+  framing: 大广角全景，20mm
+  composition: 一镜含纵深全图：罗真前景靠墙，拱洞中景，餐桌近角与杨也在远景隐约可见（dialogue-scenes规则39：一个深度镜头装下整张地图）
+  camera: static
+  subject_action: 罗真靠墙交叉双臂站立；远处拱洞外隐约可见杨也在内室
+  emotion:
+    罗真: 等待中的克制
+    杨也: 尚在内室，未入主叙事
+  set: 玄关：暖白顶灯、暖灰灰泥墙、深胡桃木前门关闭、两箱纸箱堆于门左、拱洞外露出餐桌近角
+  transition_out: hard_cut
+  motion_prompt: 固定广角机位，极慢速度几乎无运镜，让纵深空间自己说话
+  locks:
+  - 罗真深莓红上衣+高丸子头+精致妆容
+  - 前门关闭状态
+  - 两箱纸箱堆放位置
+  risk_tags:
+  - recurring_prop
+  notes: 此机位为dialogue-scenes规则39'续集沿用不重谈'的canon master。
+  blocking:
+    罗真:
+      at: 玄关灰墙
+      facing: 杨也
+    杨也:
+      at: 客厅内门
+      facing: 拱洞
+    奶牛猫:
+      at: 沙发
+      facing: 杨也
+  refs:
+  - two_boxes
+  - front_door
+- id: S08
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 玄关定机位广角
+  camera_move: static
+  connection: same_room
+  time:
+  - 19
+  - 24
+  beat: B07 杨也出场抱箱，猫跟随
+  tier: C
+  framing: 同S07广角全景
+  composition: 同S07纵深构图，动作在框内完成（static卡：让画面内的东西动）
+  camera: static
+  subject_action: 杨也从内室走出，弯身一次抱起两箱纸箱，脸被遮住大半；奶牛猫跳下沙发跟到他脚边坐下
+  emotion:
+    杨也: 吃力，眉头微皱
+    罗真: 看着，不动声色
+    奶牛猫: 专注跟随
+  set: 同S07
+  transition_out: hard_cut
+  motion_prompt: 固定机位，画内两组动作同时发生：杨也从客厅内门走到玄关门侧并弯身抱箱；猫从沙发跳下走到他脚边坐下，速度中等，光线不变
+  locks:
+  - 两箱纸箱不落地
+  - 猫固定标记：白底、左眼左耳黑斑如眼罩、黑鞍斑、黑尾尖
+  risk_tags:
+  - recurring_prop
+  notes: ''
+  blocking:
+    杨也:
+      start: 客厅内门
+      end: 玄关门侧
+      facing: 罗真
+    奶牛猫:
+      start: 沙发
+      end: 猫脚边
+      facing: 杨也
+    罗真:
+      at: 玄关灰墙
+      facing: 杨也
+  refs:
+  - two_boxes
+- id: S09
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 杨也过肩(机位在罗真肩后)
+  camera_move: static
+  connection: same_room
+  time:
+  - 24
+  - 30
+  beat: B08 钥匙台词，事务代情感
+  tier: C
+  framing: 过肩中景，50mm
+  composition: 过肩构图：焦点在杨也与箱子/眼睛，非全脸（dialogue-scenes规则4：线索/情绪落在物件与细节上）
+  camera: static
+  subject_action: 杨也抱着箱子说话，脸被箱子半遮，只露眼睛与微皱眉头
+  emotion:
+    杨也: 压抑、吃力
+  set: 同S07
+  transition_out: hard_cut
+  motion_prompt: 固定过肩机位，无运镜，语速平稳偏快（事务感，dialogue-scenes规则23）
+  locks:
+  - 两箱纸箱位置与姿态
+  risk_tags:
+  - dialogue
+  - over_5s
+  notes: 台词：杨也：就剩最后两个箱子，我一块搬下去，不用再跑一趟了。钥匙我放在餐桌上了。（over，不需要完整口型特写）
+  blocking:
+    杨也:
+      at: 玄关门侧
+      facing: 罗真
+  refs:
+  - two_boxes
+- id: S10
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 杨也过肩(机位在罗真肩后)
+  camera_move: static
+  connection: same_shot
+  time:
+  - 30
+  - 35
+  beat: B09 干洗衣物台词
+  tier: C
+  framing: 同S09
+  composition: 同S09
+  camera: static
+  subject_action: 同一held镜头继续，杨也未放下箱子，继续说话
+  emotion:
+    杨也: 压抑，说出能说的小事
+  set: 同S07
+  transition_out: hard_cut
+  motion_prompt: 同一held镜头延续，无新运镜
+  locks:
+  - 两箱纸箱不落地
+  risk_tags:
+  - dialogue
+  - over_5s
+  notes: 台词：杨也：有几件干洗的衣服，配送地址没来得及改，你收到了直接扔了吧。（over）
+  blocking:
+    杨也:
+      at: 玄关门侧
+      facing: 罗真
+  refs:
+  - two_boxes
+- id: S11
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 罗真过肩(机位在杨也肩后)
+  camera_move: static
+  connection: same_room
+  time:
+  - 35
+  - 36
+  beat: B10 她的'好'
+  tier: C
+  framing: 过肩近景，50mm
+  composition: 焦点在罗真脸上，无表情，前景为杨也模糊的肩
+  camera: static
+  subject_action: 罗真回答，面无表情
+  emotion:
+    罗真: 平静无波
+  set: 同S07
+  transition_out: hard_cut
+  motion_prompt: 固定过肩机位，无运镜，口型清晰对应台词
+  locks:
+  - 精致妆容、唇彩
+  risk_tags:
+  - dialogue
+  notes: 台词：罗真：好。（face，需口型对齐）
+  blocking:
+    罗真:
+      at: 玄关灰墙
+      facing: 杨也
+- id: S12
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 客厅
+  camera_setup: 钥匙圈insert
+  camera_move: rack_focus
+  connection: through_door
+  time:
+  - 36
+  - 40
+  beat: B11 静默，钥匙圈insert
+  tier: C
+  framing: 大特写insert，100mm
+  composition: 焦点落在钥匙圈，背景（拱洞方向）留虚焦暖色团，无人物入镜
+  camera: rack_focus
+  subject_action: 镜头虚实切换，焦点由拱洞方向的虚焦暖色落到餐桌近角的钥匙圈
+  emotion: {}
+  set: 客厅：圆角木桌近角、钥匙圈、沙发与窗在后景、暖灰灯光延续自玄关
+  transition_out: hard_cut
+  motion_prompt: 中等速度虚实焦切换（rack_focus卡），焦点从前景虚焦暖色区缓慢拉到钥匙圈上，结束时钥匙圈完全清晰，背景柔和模糊
+  locks:
+  - 钥匙圈：小金属圈+两把钥匙+磨旧皮牌，位置不变
+  risk_tags:
+  - recurring_prop
+  notes: 这是罗真视线所及之物，与玄关到客厅的空间通过拱洞连续（不设实体门，through_door仅表达视线/镜头穿越拱洞）。
+  refs:
+  - key_ring
+- id: S13
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 客厅
+  camera_setup: 钥匙圈insert
+  camera_move: static
+  connection: same_shot
+  time:
+  - 40
+  - 41.5
+  beat: B12前半 继续held钥匙圈insert
+  tier: C
+  framing: 同S12大特写
+  composition: 同S12，钥匙圈居中偏置
+  camera: static
+  subject_action: 钥匙圈insert延续held，无新动作
+  emotion: {}
+  set: 同S12
+  transition_out: hard_cut
+  motion_prompt: 静止held，无运镜
+  locks:
+  - 钥匙圈不变
+  risk_tags:
+  - recurring_prop
+  - still_over_1s
+  notes: 旁白2的前半句可压在此处过渡。
+  refs:
+  - key_ring
+- id: S14
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 罗真过肩(机位在杨也肩后)
+  camera_move: static
+  connection: same_room
+  time:
+  - 41.5
+  - 43
+  beat: B12后半 切到她的脸
+  tier: C
+  framing: 过肩近景，50mm
+  composition: 焦点在罗真脸上，前景虚化杨也肩膀
+  camera: static
+  subject_action: 罗真的目光从钥匙圈收回，脸上仍无波澜
+  emotion:
+    罗真: 遗恨，不言
+  set: 玄关，同S07光线
+  transition_out: hard_cut
+  motion_prompt: 固定过肩机位，无运镜
+  locks:
+  - 精致妆容
+  risk_tags:
+  - dialogue
+  notes: 旁白2（罗真旁白2，待Grace写，方向：他们早就不吵了，只剩事务）落在此镜。
+  blocking:
+    罗真:
+      at: 玄关灰墙
+      facing: 杨也
+- id: S15
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 杨也过肩(机位在罗真肩后)
+  camera_move: push_in
+  connection: same_room
+  time:
+  - 43
+  - 50
+  beat: B13+B14 杨也转身露脸＋'罗真……'
+  tier: C
+  framing: 过肩中景推至近景，50mm
+  composition: 焦点逐渐收紧到杨也露出的全脸，前景罗真肩膀虚化，构图把'几乎说出口'的瞬间推到最近
+  camera: push_in
+  subject_action: 杨也侧身转头，第一次露出整张脸（消瘦、碎发垂额、眼下发青），嘴唇动了一下说出她的名字
+  emotion:
+    杨也: 几乎说出口，又忍住
+  set: 同S07玄关暖光
+  transition_out: hard_cut
+  motion_prompt: '缓慢速度推近，从过肩中景慢慢推到近景，结束时停在他脖''罗真……''出口的瞬间的脸部特写，光线不变（composition.md:
+    推镜聚焦情绪）'
+  locks:
+  - 雾藕灰高领毛衣
+  - 消瘦脸型、眼下发青（story.md已写明，不新增）
+  risk_tags:
+  - dialogue
+  - contact_pose
+  notes: 台词：杨也：罗真……（face，需精确口型）。此为composition.md克制原则的临界点：无告白无碰触，仅眼神与一句未完的称呼。
+  blocking:
+    杨也:
+      at: 玄关门侧
+      facing: 罗真
+- id: S16
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 罗真过肩(机位在杨也肩后)
+  camera_move: static
+  connection: same_room
+  time:
+  - 50
+  - 51
+  beat: B15 她直视他，'嗯？'
+  tier: C
+  framing: 过肩近景，50mm
+  composition: 她的脸无表情，居中偏置
+  camera: static
+  subject_action: 罗真转眼直视他，脸上没有一点波澜
+  emotion:
+    罗真: 痴而不言，给他什么都不回应
+  set: 同S07
+  transition_out: hard_cut
+  motion_prompt: 固定过肩机位，无运镜，口型对齐'嗯？'
+  locks:
+  - 精致妆容
+  risk_tags:
+  - dialogue
+  notes: 台词：罗真：嗯？（face）
+  blocking:
+    罗真:
+      at: 玄关灰墙
+      facing: 杨也
+- id: S17
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 玄关定机位广角
+  camera_move: static
+  connection: same_room
+  time:
+  - 51
+  - 54
+  beat: B16 停顿，held两人
+  tier: C
+  framing: 大广角全景，20mm
+  composition: 同S07纵深全景，两人各自站在原位，静止对峙的留白
+  camera: static
+  subject_action: 两人都不动，没有台词
+  emotion:
+    罗真: 静默承受
+    杨也: 静默，话未出口
+  set: 同S07
+  transition_out: hard_cut
+  motion_prompt: 固定广角机位，极慢速度几乎无运镜，静默held
+  locks:
+  - 两箱纸箱仍抱着未落地
+  risk_tags:
+  - still_over_1s
+  notes: 用master wide代替'两人镜'（staging无专门two-shot机位，见open_questions）。
+  blocking:
+    罗真:
+      at: 玄关灰墙
+      facing: 杨也
+    杨也:
+      at: 玄关门侧
+      facing: 罗真
+    奶牛猫:
+      at: 猫脚边
+      facing: 杨也
+  refs:
+  - two_boxes
+- id: S18
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 杨也过肩(机位在罗真肩后)
+  camera_move: static
+  connection: same_room
+  time:
+  - 54
+  - 55
+  beat: B17 '没事'
+  tier: C
+  framing: 过肩近景，50mm
+  composition: 焦点在他脸上，退回更小的话
+  camera: static
+  subject_action: 杨也说出'没事'，退回安全的小事
+  emotion:
+    杨也: 退让，忍住
+  set: 同S07
+  transition_out: hard_cut
+  motion_prompt: 固定过肩机位，无运镜，口型对齐'没事'
+  locks:
+  - 雾藕灰高领
+  risk_tags:
+  - dialogue
+  notes: 台词：杨也：没事。（face）
+  blocking:
+    杨也:
+      at: 玄关门侧
+      facing: 罗真
+- id: S19
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 玄关定机位广角
+  camera_move: static
+  connection: same_room
+  time:
+  - 55
+  - 58
+  beat: B18 再次静默
+  tier: C
+  framing: 同S17广角全景
+  composition: 同S17
+  camera: static
+  subject_action: 又停了几秒，无动作无台词
+  emotion:
+    罗真: 静默
+    杨也: 静默
+  set: 同S07
+  transition_out: hard_cut
+  motion_prompt: 固定广角，无运镜，静默held
+  locks:
+  - 两箱纸箱不落地
+  risk_tags:
+  - still_over_1s
+  notes: ''
+  blocking:
+    罗真:
+      at: 玄关灰墙
+      facing: 杨也
+    杨也:
+      at: 玄关门侧
+      facing: 罗真
+    奶牛猫:
+      at: 猫脚边
+      facing: 杨也
+  refs:
+  - two_boxes
+- id: S20
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 杨也过肩(机位在罗真肩后)
+  camera_move: static
+  connection: same_room
+  time:
+  - 58
+  - 59
+  beat: B19a '再见'
+  tier: C
+  framing: 过肩近景，50mm
+  composition: 焦点在他脸上
+  camera: static
+  subject_action: 杨也说'再见'
+  emotion:
+    杨也: 告别，克制
+  set: 同S07
+  transition_out: hard_cut
+  motion_prompt: 固定过肩机位，无运镜，口型对齐
+  locks:
+  - 雾藕灰高领
+  risk_tags:
+  - dialogue
+  notes: 台词：杨也：再见。（face）
+  blocking:
+    杨也:
+      at: 玄关门侧
+      facing: 罗真
+- id: S21
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 罗真过肩(机位在杨也肩后)
+  camera_move: static
+  connection: same_room
+  time:
+  - 59
+  - 60
+  beat: B19b '再见，杨也'
+  tier: C
+  framing: 过肩近景，50mm
+  composition: 焦点在她脸上
+  camera: static
+  subject_action: 罗真回应'再见，杨也'
+  emotion:
+    罗真: 平静的告别
+  set: 同S07
+  transition_out: hard_cut
+  motion_prompt: 固定过肩机位，无运镜，口型对齐
+  locks:
+  - 精致妆容
+  risk_tags:
+  - dialogue
+  notes: 台词：罗真：再见，杨也。（face）
+  blocking:
+    罗真:
+      at: 玄关灰墙
+      facing: 杨也
+- id: S22
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 罗真过肩(机位在杨也肩后)
+  camera_move: static
+  connection: same_room
+  time:
+  - 60
+  - 64
+  beat: B20 旁白3，她的脸看他转身
+  tier: C
+  framing: 过肩中景，50mm
+  composition: 焦点在她脸上，前景虚化他转身离开的轮廓
+  camera: static
+  subject_action: 杨也开始转身朝门，罗真的脸被held住
+  emotion:
+    罗真: 此刻没说出口的话
+  set: 同S07
+  transition_out: hard_cut
+  motion_prompt: 固定过肩机位，无运镜，她的脸始终清晰
+  locks:
+  - 精致妆容
+  risk_tags:
+  - dialogue
+  notes: 旁白3（罗真旁白3，待Grace写，方向：对应他的'没事'）落在此镜。
+  blocking:
+    罗真:
+      at: 玄关灰墙
+      facing: 杨也
+    杨也:
+      at: 玄关门侧
+      facing: 前门
+- id: S23
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 玄关定机位广角
+  camera_move: through_door
+  connection: same_room
+  time:
+  - 64
+  - 70
+  beat: B21 卸力开门出门
+  tier: C
+  framing: 大广角全景，20mm
+  composition: 同S07纵深全景，门在画面中景，杨也从玄关门侧走向前门并开门离开
+  camera: through_door
+  subject_action: 杨也把箱子重量换到右腿，腾出左手拉开前门，走出去，没有回头；猫留在原地看着
+  emotion:
+    杨也: 不回头的决绝
+    罗真: 原地未动，克制
+    奶牛猫: 静止注视
+  set: 同S07，前门即将打开露出走廊方向冷光的一角
+  transition_out: hard_cut
+  motion_prompt: 固定广角机位不动，画内动作完成整段位移：杨也走到前门、开门、走出画框；门随后留在开启状态，光线从门外走廊渗入一角冷白光，为下一镜的门缓缓合上做准备
+  locks:
+  - 前门合页在左侧向内开
+  - 两箱纸箱不落地直到此刻换手
+  risk_tags:
+  - recurring_prop
+  - match_action
+  notes: camera_move标为through_door以标记此镜是通向下一镜（门合上）的空间/动作衔接点，实际物理机位不变，运动写在motion_prompt内。
+  blocking:
+    杨也:
+      start: 玄关门侧
+      end: 前门
+      facing: 前门
+    罗真:
+      at: 玄关灰墙
+      facing: 杨也
+    奶牛猫:
+      at: 猫脚边
+      facing: 前门
+  refs:
+  - two_boxes
+  - front_door
+- id: S24
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 玄关定机位广角
+  camera_move: static
+  connection: through_door
+  time:
+  - 70
+  - 74
+  beat: B22 门缓缓合上（走廊脚步声off）
+  tier: C
+  framing: 同S23广角全景
+  composition: 同S23，门成为画面焦点，缓缓合上
+  camera: static
+  subject_action: 前门在杨也身后缓缓自动合上；罗真与猫仍留在原地望着门
+  emotion:
+    罗真: 静默
+    奶牛猫: 注视着门
+  set: 同S07，门合上后恢复关闭状态
+  transition_out: hard_cut
+  motion_prompt: 固定广角机位，无运镜，门缓慢合上的物理运动是画面唯一动作
+  locks:
+  - 前门合页在左侧
+  - 猫固定标记
+  risk_tags:
+  - recurring_prop
+  notes: 走廊画面本身不生成实拍镜头（Production designer已将走廊定为仅做参考图、不做正式镜头，省成本）；'皮鞋踩在大理石上，啪嗒，啪嗒，越来越远'改为offscreen
+    sfx，叠在此镜与下一镜之上，不在画面中出现走廊空间。此为我对B22的最小改写，已在open_questions中请Grace确认。
+  sfx: 皮鞋踩大理石地面的脚步声，啪嗒，啪嗒，逐渐远去（off-frame，走廊无画面）
+  blocking:
+    罗真:
+      at: 玄关灰墙
+      facing: 前门
+    奶牛猫:
+      at: 猫脚边
+      facing: 前门
+  refs:
+  - front_door
+- id: S25
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 玄关
+  camera_setup: 玄关定机位广角
+  camera_move: static
+  connection: same_room
+  time:
+  - 74
+  - 78
+  beat: B23+B24 接上场，她仍未动
+  tier: C
+  framing: 同S24广角全景
+  composition: 同S24，门已完全合上，画面恢复B06开场的构图呼应孤独感
+  camera: static
+  subject_action: 罗真仍靠在墙边没有动；猫仍坐在门边望着关上的门
+  emotion:
+    罗真: 人群中孤独的反面——两人屋里只剩她一个
+    奶牛猫: 仍注视着门
+  set: 同S07，门已完全关闭
+  transition_out: hard_cut
+  motion_prompt: 固定广角机位，无运镜，长时间静止held，无黑场过渡（接上场，无呼吸）
+  locks:
+  - 猫固定标记
+  - 前门关闭状态
+  risk_tags:
+  - still_over_1s
+  notes: ''
+  blocking:
+    罗真:
+      at: 玄关灰墙
+      facing: 前门
+    奶牛猫:
+      at: 猫脚边
+      facing: 前门
+  refs:
+  - front_door
+- id: S26
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 客厅
+  camera_setup: 客厅广角
+  camera_move: through_door
+  connection: through_door
+  time:
+  - 78
+  - 83
+  beat: B25 她走向餐桌
+  tier: C
+  framing: 广角全景，24mm
+  composition: 偏置式构图：她从拱洞方向走入画面右侧，餐桌近角在画面中段，沙发与窗在远景（客厅广角master）
+  camera: through_door
+  subject_action: 罗真穿过拱洞走进客厅，停在餐桌近角，低头看向钥匙圈
+  emotion:
+    罗真: 克制的靠近，不碰
+  set: 客厅：圆角木桌、低矮沙发、窗外偏冷蓝灰暮色光、后墙关闭的素色内门、暖灰灰泥墙延续玄关色调
+  transition_out: hard_cut
+  motion_prompt: 固定客厅广角机位，罗真从画面边缘（拱洞方向）缓慢匀速走入并停在餐桌近角，镜头本身不动，光线从玄关的暖光过渡到客厅更冷的暮色窗光
+  locks:
+  - 深莓红上衣+高丸子头
+  - 钥匙圈位置不变
+  risk_tags:
+  - recurring_prop
+  - match_action
+  notes: camera_move标through_door以标记这是从玄关到客厅的空间跨越（经无门扇拱洞），呼应dialogue-scenes规则39的'同一张地图'连续性。
+  blocking:
+    罗真:
+      start: 玄关灰墙
+      end: 餐桌近角
+      facing: 餐桌近角
+  refs:
+  - key_ring
+- id: S27
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 客厅
+  camera_setup: 客厅广角
+  camera_move: push_in
+  connection: same_shot
+  time:
+  - 83
+  - 87
+  beat: B26 手停在半空，不碰
+  tier: C
+  framing: 广角缓慢推至中近景，24mm
+  composition: 她的手与钥匙圈成为画面焦点，构图仍偏置，守住composition.md'无碰触'的克制原则
+  camera: push_in
+  subject_action: 罗真的手抬起，停在钥匙圈正上方半空，没有碰到它
+  emotion:
+    罗真: 痴与遗恨的顶点，仍不言不碰
+  set: 同S26
+  transition_out: hard_cut
+  motion_prompt: 极其缓慢的推近，从客厅广角缓慢靠近她抬手的动作，结束时停在她手与钥匙圈之间的空隙，光线不变
+  locks:
+  - 钥匙圈不被触碰
+  - 深莓红上衣
+  risk_tags:
+  - recurring_prop
+  - contact_pose
+  notes: 这是全剧唯一一次'几乎触碰'的动作高潮，必须严格不触碰（剧本与composition.md双重锁定）。
+  blocking:
+    罗真:
+      at: 餐桌近角
+      facing: 餐桌近角
+  refs:
+  - key_ring
+- id: S28
+  scene: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  room: 客厅
+  camera_setup: 钥匙圈insert
+  camera_move: static
+  connection: insert
+  time:
+  - 87
+  - 89.5
+  beat: B27前半 钥匙圈独白收尾
+  tier: C
+  framing: 大特写insert，100mm
+  composition: 南宋截景式：钥匙圈孤立于画面一角，大片空间留白，全剧最慢最长的一个镜头落在物件上而非脸上
+  camera: static
+  subject_action: 镜头held在钥匙圈上，无人物
+  emotion: {}
+  set: 客厅，暖灰灯光延续，窗外暮色已更冷更深
+  transition_out: dissolve
+  motion_prompt: 固定insert机位，极其缓慢几乎无运镜，长held，全片最慢的一个镜头
+  locks:
+  - 钥匙圈位置与材质不变
+  risk_tags:
+  - recurring_prop
+  - still_over_1s
+  notes: '旁白4（罗真旁白4，待Grace写，方向：把观众带进回忆，接第2集搬家那天的钥匙圈）落在此镜。deck: object_chain概念的收尾单帧（非连锁，是收口）。'
+  refs:
+  - key_ring
+- id: S29
+  scene: null
+  room: null
+  camera_setup: null
+  camera_move: null
+  connection: title_card
+  time:
+  - 89.5
+  - 90
+  beat: B27后半 片尾卡
+  tier: A
+  framing: 黑场
+  composition: center by intent：片尾字幕居中
+  camera: static
+  subject_action: 黑屏
+  emotion: {}
+  set: 黑场，无空间
+  transition_out: hard_cut
+  motion_prompt: 无运镜，黑场字幕卡
+  locks: []
+  risk_tags: []
+  make: edit
+  caption: 第1集完
+  notes: 'deck: dip_to_black + title_card。'
+floor_plans:
+- id: 第1场 · 画廊展厅（现在线，西雅图，日/内）
+  rooms:
+  - id: 展厅
+    name: 展厅
+    look: 一条狭长的美术馆展厅：哑光白石膏墙面无可见接缝，浅色白橡木地板贯穿全长，天花板是一整条居中的连续凹入式天窗带，别无灯具痕迹。左墙三分之一处立一条无靠背浅木长凳；远端墙上孤挂一幅装裱作品，由一盏柔和聚光灯照亮；近端是无门的入口门洞。全场为漫射、无明显阴影的日光，略带冷白调。
+  doors: []
+- id: 第2场+第3场 · 公寓（玄关/客厅/走廊，过去线，傍晚/内，连续空间）
+  rooms:
+  - id: 玄关
+    name: 玄关
+    look: 一条窄玄关，身后是深胡桃木色实木前门，黑色杠状把手，从室内看合页在左侧、向内开。门右侧的墙是平整的暖灰色灰泥墙，由一盏暖白光的黄铜顶灯照亮；正对前门的一侧是一个无门扇的宽拱洞，拱洞外可以看到客厅餐桌的近角。
+  - id: 客厅
+    name: 客厅
+    look: 一个通过无门拱洞与玄关相连的开放客厅：一张圆角木质餐桌，近角朝向拱洞方向；再往里是一张低矮沙发，沙发后方一面窗，窗外是偏冷的蓝灰暮色光；后墙上有一扇关闭的素色内门，通向里屋。墙面与玄关同色暖灰灰泥，地板同款浅色木地板，天花板平整无装饰。
+  - id: 走廊
+    name: 走廊
+    look: 公寓前门外的建筑公共走廊：打磨过的灰色石材地面，正对前门的一面墙平整无特征，墙面是冷白色涂料，天花嵌入式灯具给出偏蓝白、扁平的光，没有窗。
+  doors:
+  - a: 玄关
+    b: 客厅
+    via: 无门扇宽拱洞
+  - a: 玄关
+    b: 走廊
+    via: 深胡桃木色实木前门
+supervisor_review:
+  findings:
+  - shot: S08
+    problem: subject_action says his face is covered '大半' (more than half), but the
+      declared prop state for two_boxes and S09's own wording both say '半张脸被遮挡/半遮'
+      (half). A viewer going from S08 to S09 could see a visible jump in how much
+      of his face is hidden.
+    fix: Change S08's subject_action to '脸被遮住一半' so it matches the declared state
+      and S09's wording exactly.
+    blocker: false
+  - shot: S15
+    problem: The motion_prompt text is garbled ('停在他脖\'罗真……\'出口的瞬间的脸部特写'), so it's
+      unclear the push-in actually resolves to a clean front close-up on his face
+      rather than staying over her shoulder or in profile — this is the scene's one
+      face-marked line, which needs a true front close-up to read as a face line,
+      not an over.
+    fix: 'Rewrite the end of the motion_prompt plainly: 缓慢推近，结束时停在他说出''罗真……''那一刻的正面脸部特写，画面清出她的肩头，确认是正面而非过肩侧脸.'
+    blocker: false
+  - shot: S09–S22
+    problem: None of these over-the-shoulder reverses state which side each of them
+      stands on or faces, so I can't confirm from the text alone that 罗真 and 杨也 keep
+      the same screen side and eyeline direction through every cut back and forth.
+    fix: Add an explicit facing/position note (or camera mark) for the 玄关 two-shot
+      so the Cinematographer can check the reverses don't flip the axis. I haven't
+      seen camera position data, so I can't call this a problem yet, just unverified.
+    blocker: false
+  verdict: pass
+open_risks:
+- 'S02: link recurring prop bench or list it in offscreen_props.'
+- 'S03: link recurring prop artwork or list it in offscreen_props.'
+- 'S03: link recurring prop bench or list it in offscreen_props.'
+- 'S04: link recurring prop artwork or list it in offscreen_props.'
+- 'S04: link recurring prop bench or list it in offscreen_props.'
+- 'S05: link recurring prop bench or list it in offscreen_props.'
+- 'S07: two_boxes must be in state “堆叠于前门左侧地面，上箱开口”.'
+- 'S07: front_door must be in state “关闭”.'
+- 'S08: two_boxes must be in state “被杨也一次性弯身抱起，不再落地，半张脸被遮挡”.'
+- 'S08: link recurring prop front_door or list it in offscreen_props.'
+- 'S09: two_boxes must be in state “被杨也一次性弯身抱起，不再落地，半张脸被遮挡”.'
+- 'S09: link recurring prop front_door or list it in offscreen_props.'
+- 'S10: two_boxes must be in state “被杨也一次性弯身抱起，不再落地，半张脸被遮挡”.'
+- 'S10: link recurring prop front_door or list it in offscreen_props.'
+- 'S11: link recurring prop two_boxes or list it in offscreen_props.'
+- 'S11: link recurring prop front_door or list it in offscreen_props.'
+- 'S12: key_ring must be in state “静置于餐桌近角，无人触碰”.'
+- 'S13: key_ring must be in state “静置于餐桌近角，无人触碰”.'
+- 'S14: key_ring must be in state “静置于餐桌近角，无人触碰”.'
+- 'S14: link recurring prop two_boxes or list it in offscreen_props.'
+- 'S14: link recurring prop front_door or list it in offscreen_props.'
+- 'S15: link recurring prop two_boxes or list it in offscreen_props.'
+- 'S15: link recurring prop front_door or list it in offscreen_props.'
+- 'S16: link recurring prop two_boxes or list it in offscreen_props.'
+- 'S16: link recurring prop front_door or list it in offscreen_props.'
+- 'S17: two_boxes must be in state “被杨也一次性弯身抱起，不再落地，半张脸被遮挡”.'
+- 'S17: link recurring prop front_door or list it in offscreen_props.'
+- 'S18: link recurring prop two_boxes or list it in offscreen_props.'
+- 'S18: link recurring prop front_door or list it in offscreen_props.'
+- 'S19: two_boxes must be in state “被杨也一次性弯身抱起，不再落地，半张脸被遮挡”.'
+- 'S19: link recurring prop front_door or list it in offscreen_props.'
+- 'S20: link recurring prop two_boxes or list it in offscreen_props.'
+- 'S20: link recurring prop front_door or list it in offscreen_props.'
+- 'S21: link recurring prop two_boxes or list it in offscreen_props.'
+- 'S21: link recurring prop front_door or list it in offscreen_props.'
+- 'S22: link recurring prop two_boxes or list it in offscreen_props.'
+- 'S22: link recurring prop front_door or list it in offscreen_props.'
+- 'S23: two_boxes must be in state “重量卸力换至右腿，左手腾出开门，箱子仍抱在身上未落地”.'
+- 'S23: front_door must be in state “被杨也拉开，他走出”.'
+- 'S24: link recurring prop two_boxes or list it in offscreen_props.'
+- 'S24: front_door must be in state “在他身后缓缓自动合上，重新关闭”.'
+- 'S25: link recurring prop two_boxes or list it in offscreen_props.'
+- 'S25: front_door must be in state “在他身后缓缓自动合上，重新关闭”.'
+- 'S26: key_ring must be in state “静置于餐桌近角，无人触碰”.'
+- 'S27: key_ring must be in state “罗真的手抬起停在其正上方约10cm处，未触碰，状态仍为''未被拿走''”.'
+- 'S28: key_ring must be in state “罗真的手抬起停在其正上方约10cm处，未触碰，状态仍为''未被拿走''”.'
+- 'S12: connection through_door must show in the clip prompt: put the camera move
+  in motion_prompt'
+- 'S14: cuts from room 客厅 (S13) to room 玄关 with connection same_room: that reads as
+  a jump. Join them with a camera move (follow, pan_reveal, through_door, match_action)
+  through a door, keep both shots in one room, or put a card between'
+- 'S01: first appearance of 罗真 is 13 m away; make it a readable medium or close shot
+  (L011)'
+- 'S02: shot list wants 罗真 on the right third; the blocking puts them center; turning
+  the camera 7 degrees left (counter-clockwise), to facing 62, puts everyone where
+  the shot list wants'
+- 'S07: first appearance of 奶牛猫 is 7 m away; make it a readable medium or close shot
+  (L011)'
+- 'S09: 杨也 is behind the camera'
+- 'S10: 杨也 is behind the camera'
+- 'S12: camera crosses the line 玄关灰墙-玄关门侧 from 罗真过肩(机位在杨也肩后) to 钥匙圈insert; set cross_line:
+  true if intended'
+- 'S14: camera crosses the line 玄关灰墙-玄关门侧 from 钥匙圈insert to 罗真过肩(机位在杨也肩后); set cross_line:
+  true if intended'
+- 'S15: 杨也 is behind the camera'
+- 'S18: 杨也 is behind the camera'
+- 'S20: 杨也 is behind the camera'
+- 'S22: 杨也 is out of frame right at the start'
+- 'S26: camera crosses the line 玄关灰墙-玄关门侧 from 玄关定机位广角 to 客厅广角; set cross_line: true
+  if intended'
+- 'Script supervisor, S08: subject_action says his face is covered ''大半'' (more than
+  half), but the declared prop state for two_boxes and S09''s own wording both say
+  ''半张脸被遮挡/半遮'' (half). A viewer going from S08 to S09 could see a visible jump in
+  how much of his face is hidden. Fix: Change S08''s subject_action to ''脸被遮住一半''
+  so it matches the declared state and S09''s wording exactly.'
+- 'Script supervisor, S15: The motion_prompt text is garbled (''停在他脖\''罗真……\''出口的瞬间的脸部特写''),
+  so it''s unclear the push-in actually resolves to a clean front close-up on his
+  face rather than staying over her shoulder or in profile — this is the scene''s
+  one face-marked line, which needs a true front close-up to read as a face line,
+  not an over. Fix: Rewrite the end of the motion_prompt plainly: 缓慢推近，结束时停在他说出''罗真……''那一刻的正面脸部特写，画面清出她的肩头，确认是正面而非过肩侧脸.'
+- 'Script supervisor, S09–S22: None of these over-the-shoulder reverses state which
+  side each of them stands on or faces, so I can''t confirm from the text alone that
+  罗真 and 杨也 keep the same screen side and eyeline direction through every cut back
+  and forth. Fix: Add an explicit facing/position note (or camera mark) for the 玄关
+  two-shot so the Cinematographer can check the reverses don''t flip the axis. I haven''t
+  seen camera position data, so I can''t call this a problem yet, just unverified.'
+- 罗真 appears in 20 beats and has no approved reference picture. Approve Studio's candidate
+  on References, or upload one for 罗真.
+- 杨也 appears in 13 beats and has no approved reference picture. Approve Studio's candidate
+  on References, or upload one for 杨也.
+- 奶牛猫 appears in 3 beats and has no approved reference picture. Approve Studio's candidate
+  on References, or upload one for 奶牛猫.

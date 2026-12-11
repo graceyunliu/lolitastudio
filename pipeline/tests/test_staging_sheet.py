@@ -298,6 +298,18 @@ check("a stated reason clears it", [f for f in run(nomoves) if f[1] == "P7"], []
 check("one room needs no moves", [f for f in run(changed(staging=dict(GOOD["staging"], moves=None)))if f[1] == "P7"], [])
 check("rooms counted from a stated count", SS._rooms({"floor_plan": {"房间数: 3": None}}), 3)
 
+# Dec 11 (tester): an over-the-shoulder aimed at where he STARTS does not hold him after he walks (S09, S10 on luozhen-yangye-3)
+walk = {"id": "flat", "cast": {"a": "A", "b": "B"}, "marks": {"far": [6.5, 1.6], "door": [0.5, 0.3], "wall": [1.6, 1.6]},
+        "cameras": {"ots": {"at": [1.6, 2], "lens": 50, "height": 1.5, "kind": "over_shoulder", "subject": "b"}},
+        "staging": {"places": {"a": {"at": "wall", "facing": "b"}, "b": {"at": "far", "facing": "a"}}}}
+aimed = SS.aim_cameras(walk)
+check("aimed at his starting place, the setup holds him there", SS.holds_at(aimed, aimed["cameras"]["ots"], "far"), True)
+check("and does not hold him at the door", SS.holds_at(aimed, aimed["cameras"]["ots"], "door"), False)
+walk["cameras"]["ots"]["subject_at"] = "door"
+aimed = SS.aim_cameras(walk)
+check("with subject_at the setup is aimed at the door", SS.holds_at(aimed, aimed["cameras"]["ots"], "door"), True)
+check("and the staging check holds it to that mark", [f for f in SS.problems({"flat": aimed}) if f[1] in ("D9", "D10")], [])
+
 if FAILS:
     print("\n".join(FAILS))
     sys.exit(1)
