@@ -57,6 +57,46 @@ def alternate_sources(root: pathlib.Path) -> list[Finding]:
     return findings
 
 
+def missing_seat_reads(root: pathlib.Path) -> list[dict]:
+    """Check explicit per-step read contracts declared on the cards and gate table."""
+    config = _yaml(root / "pipeline/rules/knowledge-packs.yaml").get("packs") or {}
+
+    def supplied(pack, condition, seen=()):
+        if pack in seen or pack not in config:
+            return set()
+        row = config[pack]
+        paths = {value for key in ("required", "by_need", "project_inputs") for value in row.get(key) or []}
+        paths.update((row.get("conditional") or {}).get(condition, []))
+        for rule in row.get("when") or []:
+            trigger = rule.get("trigger") or {}
+            if len(trigger) == 1 and condition == "=".join(str(v) for v in next(iter(trigger.items()))):
+                paths.update(rule.get("files") or [])
+        if row.get("extends"):
+            paths.update(supplied(row["extends"], condition, (*seen, pack)))
+        return paths
+
+    cards = sorted((root / "pipeline/team/cards").glob("*.md"))
+    gate = root / "pipeline/team/production-gate-reads.md"
+    pattern = re.compile(r"<!-- pack-read ([\w,]+) (\S+)(?: when=(\S+))? -->")
+    out = []
+    for file in [*cards, gate]:
+        if not file.is_file():
+            continue
+        for no, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
+            if "<!-- pack-read" not in line:
+                continue
+            match = pattern.search(line)
+            if not match:
+                out.append({"file": str(file.relative_to(root)), "line": no, "pack": "invalid read declaration", "source": line.strip()})
+                continue
+            packs, source, condition = match.groups()
+            for pack in packs.split(","):
+                paths = supplied(pack, condition)
+                if source not in paths and not any(path.endswith("/") and source.startswith(path) for path in paths):
+                    out.append({"file": str(file.relative_to(root)), "line": no, "pack": pack, "source": source})
+    return out
+
+
 def knowledge_links(root: pathlib.Path, policy: dict) -> list[Finding]:
     findings = []
     packs_path = root / "pipeline/rules/knowledge-packs.yaml"
@@ -82,7 +122,7 @@ def knowledge_links(root: pathlib.Path, policy: dict) -> list[Finding]:
         if parent and parent not in packs:
             findings.append(Finding("knowledge.pack_parent", f"pipeline/rules/knowledge-packs.yaml#{name}", f"extends unknown pack {parent}", "name an existing pack or remove extends"))
         paths = required(name)
-        for value in paths:
+        for value in paths + list((row or {}).get("by_need") or []):
             if not (root / value).exists():
                 findings.append(Finding("knowledge.required_path", f"pipeline/rules/knowledge-packs.yaml#{name}", f"required path does not exist: {value}", "restore the path or remove it from the pack"))
         size = sum((root / value).stat().st_size for value in paths if (root / value).is_file())
@@ -98,6 +138,10 @@ def knowledge_links(root: pathlib.Path, policy: dict) -> list[Finding]:
                     findings.append(Finding("knowledge.capability_pack", f"pipeline/rules/capabilities.yaml#{name}", f"model {model} names unknown pack {mapped_pack!r}", "name a pack defined in knowledge-packs.yaml"))
         elif not pack or pack not in packs:
             findings.append(Finding("knowledge.capability_pack", f"pipeline/rules/capabilities.yaml#{name}", f"knowledge_pack is missing or unknown: {pack!r}", "name a pack defined in knowledge-packs.yaml"))
+    for miss in missing_seat_reads(root):
+        findings.append(Finding("knowledge.seat_read", f"{miss['file']}:{miss['line']}",
+                                f"{miss['pack']} does not supply {miss['source']}",
+                                "supply the source by need or declare the correct condition"))
     return findings
 
 

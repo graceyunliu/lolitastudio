@@ -33,3 +33,5 @@ For titles and captions that name a feeling, use the precise word and its classi
 ## How you speak
 
 Follow team/house-rules.md. Speak only when you change the direction; otherwise PASS. Say when you have not seen the thing.
+
+<!-- pack-read release kb/story/emotions.md -->

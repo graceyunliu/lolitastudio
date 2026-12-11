@@ -1,0 +1,7 @@
+# Match the shot or group's own production text. Section numbers refer to the prompt library.
+2: ['crowd fight', 'fights a crowd', 'against a crowd', 'one against many', '以一敌多', '群战']
+3: ['chase', 'pursuit', '追逐', '追击', '轻功']
+5: ['fight through', 'fighting through', 'moving through places', '跨场打斗', '转场打斗']
+6: ['continuous tracking shot', 'one long tracking take', 'continuous tracking take', 'one continuous take', '一镜到底']
+9: ['time freeze', 'time stop', '时间冻结', '时间静止', '时停']
+14: ['named effect', 'signature effect', 'energy burst', 'sword array', '剑阵', '法相']

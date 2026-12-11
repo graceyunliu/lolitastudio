@@ -15,6 +15,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline/bin"))
 import knowledge_feedback  # noqa: E402
+sys.path.insert(0, str(ROOT / "pipeline/tools"))
+from repository_policy import missing_seat_reads  # noqa: E402
 
 
 LIBRARY_ROOTS = ("kb/story", "kb/guzhuang", "kb/shenmei", "kb/craft")
@@ -59,7 +61,7 @@ def pack_paths(root: Path) -> set[str]:
     out = set()
     for row in (_yaml(root / "pipeline/rules/knowledge-packs.yaml").get("packs") or {}).values():
         row = row or {}
-        out.update(str(x) for x in row.get("required") or [])
+        out.update(str(x) for key in ("required", "by_need") for x in row.get(key) or [])
         for files in (row.get("conditional") or {}).values():
             out.update(str(x) for x in files or [])
         for item in row.get("when") or []:
@@ -159,6 +161,7 @@ def build(root: Path = ROOT, now: dt.datetime | None = None) -> dict:
         "unused": [path for path in paths if path not in evidence],
         "duplicates": duplicate_groups(root, paths),
         "unloaded": unloaded(root, paths),
+        "missing_seat_reads": missing_seat_reads(root),
         "core_packs": core_packs(root),
         "proposals": lifecycle_proposals(root, evidence),
         "note": "Read-only evidence. Every lifecycle change requires separate approval.",
@@ -178,6 +181,9 @@ def markdown(report: dict) -> str:
     lines += ["- " + ", ".join(group) for group in report["duplicates"]] or ["- None."]
     lines += ["", "## Files no pack loads", ""]
     lines += [f"- {path}" for path in report.get("unloaded", [])] or ["- None."]
+    lines += ["", "## Required seat reads missing from their task packs", ""]
+    lines += [f"- {row['file']}:{row['line']} · {row['pack']} · {row['source']}"
+              for row in report.get("missing_seat_reads", [])] or ["- None."]
     lines += ["", "## Unused library files", ""]
     lines += [f"- {path}" for path in report["unused"]] or ["- None."]
     return "\n".join(lines) + "\n"
@@ -190,7 +196,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     report = build(args.root.resolve())
     print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else markdown(report), end="")
-    return 0
+    return int(bool(report["missing_seat_reads"]))
 
 
 if __name__ == "__main__":

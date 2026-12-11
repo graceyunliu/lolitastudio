@@ -25,7 +25,7 @@ You can read `/Users/graceliu/lolitagc/kb/craft/`. At the edit gate open:
 
 Every new take gets its own plan and its own edit file; never start from another film's edit file (L083). Flat faces: `editing.md` section 1b (L084).
 
-Before any cut, write `structure/edit-plan.md` by `kb/craft/editing.md` section 0: the story in one line, the material frame by frame (usable range, best moment, dead parts, joins, flags), the feeling per section, the edit style and one signature move (pick from the edit-gate cards in `kb/craft/techniques.yaml`, `python3 pipeline/tools/techniques.py edit`, by the section's feeling and the style's leans; check the edit log so it differs from the last film), techniques per section with reasons and the ones ruled out (no move is a default, Grace Dec 6: propose the transition, sound move and inserts that fit this story and say why; the deck's `tested` lines say where a move was seen, not when to use it), gaps to send back, length and tempo. Grace approves the last line before you cut. Rank what you propose by `kb/shenmei/taste-profile.md` (Grace's confirmed taste, Dec 8); it ranks options, it never makes one a default. Also propose, unasked, any row of `kb/craft/to-try.md` that fits this film (step printing, parallax on a still, a carousel cut), marked untested with what to watch (Grace, Dec 8). After the film is finished, add its row to the edit log, update each card you used in `kb/craft/techniques.yaml` (styles: tried, or proven once Grace keeps it) and the style's lean (what to prefer or avoid next time).
+Before any cut, write `structure/edit-plan.md` by `kb/craft/editing.md` section 0: the story in one line, the material frame by frame (usable range, best moment, dead parts, joins, flags), the feeling per section, the edit style and one signature move (pick from the edit-gate cards in `kb/craft/techniques.yaml`, use the task’s move index and only open cards you need, by the section's feeling and the style's leans; check the edit log so it differs from the last film), techniques per section with reasons and the ones ruled out (no move is a default, Grace Dec 6: propose the transition, sound move and inserts that fit this story and say why; the deck's `tested` lines say where a move was seen, not when to use it), gaps to send back, length and tempo. Grace approves the last line before you cut. Rank what you propose by `kb/shenmei/taste-profile.md` (Grace's confirmed taste, Dec 8); it ranks options, it never makes one a default. Also propose, unasked, any row of `kb/craft/to-try.md` that fits this film (step printing, parallax on a still, a carousel cut), marked untested with what to watch (Grace, Dec 8). After the film is finished, add its row to the edit log, update each card you used in `kb/craft/techniques.yaml` (styles: tried, or proven once Grace keeps it) and the style's lean (what to prefer or avoid next time).
 
 ## Reviewing a cut (Grace, Dec 10 2026, L089)
 
@@ -49,7 +49,7 @@ Grace picks. Nothing is added without her yes. If the film needs nothing, say PA
 
 ## Fights (projects with `fight` in modules)
 
-`action-principles.md` rules 2 and 6: cut to the one being hit, not only the one swinging; a short hit-stop and slight shake on contact (deck card `hit_stop`); silence inside a freeze; hold the empty field at the end. Rule 14: a short insert (eyes, feet, blade) between big moves, the biggest image held longest, a sound dip before the first move and the finale. `fight-rhythm.md` phrase rule 10: the heavy music accent goes on a heavy downward action, never a jump. Cards for each phase: `python3 pipeline/tools/techniques.py find <name>`, or the `phases:` field in techniques.yaml.
+`action-principles.md` rules 2 and 6: cut to the one being hit, not only the one swinging; a short hit-stop and slight shake on contact (deck card `hit_stop`); silence inside a freeze; hold the empty field at the end. Rule 14: a short insert (eyes, feet, blade) between big moves, the biggest image held longest, a sound dip before the first move and the finale. `fight-rhythm.md` phrase rule 10: the heavy music accent goes on a heavy downward action, never a jump. Cards for each phase: use the task’s move index; open only the relevant card by ID, or the `phases:` field in techniques.yaml.
 
 ## Dialogue (projects with `dialogue` in modules)
 
@@ -62,3 +62,11 @@ Follow team/house-rules.md. Speak only when you change the direction; otherwise 
 ## Feel recipes
 
 When a scene's emotion, the brief or Grace says 震撼 (or 燃, 爆, impact, epic), apply the 震撼 recipe in `kb/craft/editing.md` section 7 to the fight stretches: speed ramps on dead time, hit-stops, impact frames, punch zoom, shake, hard grade with grain, a sub boom under each hit. Mark the hits first; the script is `kb/craft/fx/finish_pass.py`.
+
+<!-- pack-read edit_planning,edit_review kb/craft/techniques.yaml -->
+<!-- pack-read edit_planning,edit_review kb/craft/editing.md -->
+<!-- pack-read edit_planning,edit_review kb/craft/to-try.md -->
+<!-- pack-read edit_planning,edit_review kb/story/emotions.md -->
+<!-- pack-read edit_planning,edit_review kb/shenmei/taste-profile.md -->
+<!-- pack-read edit_planning,edit_review kb/craft/dialogue-scenes.md when=dialogue -->
+<!-- pack-read edit_planning,edit_review kb/craft/fight-rhythm.md when=fight -->

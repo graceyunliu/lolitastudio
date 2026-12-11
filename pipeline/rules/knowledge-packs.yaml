@@ -8,11 +8,12 @@ packs:
     project_inputs: [project.yaml]
 
   source_development:
+    by_need:
+      - kb/craft/to-try.md
     required:
       - pipeline/team/cards/showrunner.md
       - kb/story/structure.md
       - kb/story/emotions.md
-      - kb/craft/to-try.md
       - kb/shenmei/taste-profile.md
     conditional:
       fight:
@@ -21,12 +22,13 @@ packs:
     optional_project_inputs: [source/]
 
   story_review:
+    by_need:
+      - kb/craft/to-try.md
     required:
       - pipeline/team/cards/showrunner.md
       - pipeline/team/cards/creative_director.md
       - kb/story/structure.md
       - kb/story/emotions.md
-      - kb/craft/to-try.md
       - kb/shenmei/taste-profile.md
     conditional:
       fight:
@@ -44,6 +46,8 @@ packs:
     when:
       - trigger: {setting: period}
         files: [kb/guzhuang/formulas.md, kb/guzhuang/architecture.md, kb/guzhuang/eras.md, kb/guzhuang/vocab.md]   # AGE-415
+    conditional:
+      fight: [kb/craft/action-principles.md]
     project_inputs: [project.yaml, source/, structure/]
 
   staging:
@@ -56,6 +60,9 @@ packs:
     project_inputs: [project.yaml, source/, structure/, bibles/, scenes.yaml]
 
   shot_planning:
+    by_need:
+      - kb/craft/to-try.md
+      - kb/craft/techniques.yaml
     required:
       - pipeline/team/cards/production_designer.md
       - pipeline/team/cards/cinematographer.md
@@ -64,7 +71,6 @@ packs:
       - kb/craft/composition.md
       - kb/shenmei/templates.md
       - kb/shenmei/palettes.md
-      - kb/craft/to-try.md
       - kb/shenmei/taste-profile.md
     when:
       - trigger: {setting: period}
@@ -79,6 +85,7 @@ packs:
       fight:
         - kb/craft/moves-to-try.md
         - kb/craft/action-principles.md
+        - kb/craft/fight-rhythm.md
     project_inputs: [project.yaml, source/, structure/, bibles/, scenes.yaml, shots.yaml]
 
   blocking_review:
@@ -99,13 +106,14 @@ packs:
     project_inputs: [media/clips/, media/renders/, edit/]
 
   fight_planning:
+    by_need:
+      - kb/craft/techniques.yaml
+      - kb/craft/to-try.md
     required:
       - pipeline/team/cards/showrunner.md
       - pipeline/team/cards/cinematographer.md
       - kb/craft/action-principles.md
       - kb/craft/fight-rhythm.md
-      - kb/craft/techniques.yaml
-      - kb/craft/to-try.md
       - kb/craft/moves-to-try.md
       - kb/shenmei/taste-profile.md
     project_inputs: [project.yaml, source/, structure/beat-map.md, shots.yaml]
@@ -134,12 +142,14 @@ packs:
       - source/
 
   storyboard_planning:
+    by_need:
+      - kb/craft/to-try.md
+      - kb/craft/techniques.yaml
     required:
       - pipeline/team/cards/cinematographer.md
       - pipeline/team/cards/script_supervisor.md
       - kb/craft/camera-moves.md
       - kb/craft/composition.md
-      - kb/craft/to-try.md
       - kb/shenmei/taste-profile.md
       - kb/craft/pov-and-seams.md
       - kb/craft/camera-paths-no-3d.md
@@ -153,6 +163,8 @@ packs:
         - kb/craft/dialogue-scenes.md
       fight:
         - kb/craft/moves-to-try.md
+        - kb/craft/action-principles.md
+        - kb/craft/fight-rhythm.md
     project_inputs:
       - project.yaml
       - source/
@@ -161,13 +173,18 @@ packs:
       - structure/beat-map.md
 
   group_prompt:
+    by_need:
+      - kb/craft/techniques.yaml
     required:
       - pipeline/team/cards/seedance_engineer.md
       - kb/craft/camera-moves.md
+      - kb/shenmei/palettes.md
       - pipeline/rules/models.yaml
     when:
       - trigger: {video_model: seedance}
         files: [kb/craft/seedance-prompting.md]
+      - trigger: {setting: period}
+        files: [kb/guzhuang/formulas.md]
     conditional:
       dialogue:
         - kb/craft/dialogue-scenes.md
@@ -181,12 +198,14 @@ packs:
       - takes.csv
 
   prompt_direction:
+    by_need:
+      - kb/craft/to-try.md
+      - kb/craft/techniques.yaml
     required:
       - pipeline/team/cards/creative_director.md
       - kb/shenmei/palettes.md
       - kb/craft/README.md
       - kb/story/emotions.md
-      - kb/craft/to-try.md
       - kb/shenmei/taste-profile.md
     project_inputs:
       - project.yaml
@@ -197,22 +216,26 @@ packs:
       - prompts.yaml
 
   group_prompt_fight:
+    by_need:
+      - kb/craft/techniques.yaml
+      - kb/craft/sources/fight-refs/fight-prompts-library.md
     extends: group_prompt
     required:
       - kb/craft/action-principles.md
       - kb/craft/fight-prompts.md
       - kb/craft/fight-rhythm.md
-      - kb/craft/techniques.yaml
       - kb/craft/moves-to-try.md
     project_inputs:
       - structure/beat-map.md
 
   eigen_prompt:
+    by_need:
+      - kb/craft/to-try.md
+      - kb/craft/techniques.yaml
     required:
       - pipeline/team/cards/cinematographer.md
       - kb/craft/camera-moves.md
       - pipeline/rules/models.yaml
-      - kb/craft/to-try.md
     when:
       - trigger: {video_model: eigen}
         files: [kb/craft/flythrough.md]
@@ -251,12 +274,13 @@ packs:
       - media/stills/
 
   edit_planning:
+    by_need:
+      - kb/craft/techniques.yaml
+      - kb/craft/to-try.md
     required:
       - pipeline/team/cards/editor.md
       - kb/craft/editing.md
-      - kb/craft/techniques.yaml
       - kb/story/emotions.md
-      - kb/craft/to-try.md
       - kb/shenmei/taste-profile.md
       - kb/craft/text-overlay.md
       - kb/craft/ffmpeg-effects.md
@@ -316,10 +340,10 @@ packs:
       - takes.csv
 
   craft_reference_study:
+    by_need: [kb/story/concepts/]
     required:
       - pipeline/team/cards/creative_director.md
       - kb/README.md
       - kb/craft/README.md
-      - kb/story/concepts/
     project_inputs:
       - project.yaml

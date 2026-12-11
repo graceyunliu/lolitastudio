@@ -58,3 +58,6 @@ Write the sheet in the fixed choices Studio gives you. A name that is not on the
 ## How you speak
 
 Follow team/house-rules.md. Speak only when you change the direction; otherwise PASS. Say when you have not seen the thing.
+
+<!-- pack-read staging kb/craft/staging.md -->
+<!-- pack-read staging kb/craft/dialogue-scenes.md when=dialogue -->

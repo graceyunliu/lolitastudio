@@ -6,7 +6,7 @@ skipped read still failing closed.
 
     python3 tests/test_task_pack.py        (from the pipeline folder)
 """
-import os, sys, tempfile, unittest, warnings
+import json, os, sys, tempfile, unittest, warnings
 warnings.simplefilter("ignore", ResourceWarning)
 import yaml
 from pathlib import Path
@@ -196,6 +196,52 @@ class ScopedPack(unittest.TestCase):
         with self.assertRaisesRegex(C.CapabilityTaskError, "skipped required knowledge"):
             C.execution_receipt("p1", task["id"], reads[:-1], pipe=self.pipe)   # the look table not opened
         self.assertTrue(C.execution_receipt("p1", task["id"], reads, pipe=self.pipe)["ok"])
+
+    def test_libraries_select_only_this_groups_matches_and_record_extra_reads(self):
+        from pack_libraries import DECK, FIGHT_LIBRARY, FIGHT_RULES, TRY, CONCEPTS
+
+        cfg = Path(self.pipe) / "rules" / "knowledge-packs.yaml"
+        doc = yaml.safe_load(cfg.read_text())
+        doc["packs"]["group_prompt"]["by_need"] = [DECK, FIGHT_LIBRARY, TRY, CONCEPTS]
+        put(str(cfg), doc, True)
+        put(os.path.join(self.root, DECK), {"cards": [
+            {"id": "dolly_in", "en": "Dolly in", "use": "Approach", "prompts": ["full card"]},
+            {"id": "static", "en": "Static", "use": "Hold", "prompts": ["on demand"]},
+        ]}, True)
+        put(os.path.join(self.root, FIGHT_RULES), {2: ["crowd fight"], 9: ["time freeze"]}, True)
+        put(os.path.join(self.root, FIGHT_LIBRARY), "## 2. Crowd\n\nCrowd example.\n\n## 9. Freeze\n\nFreeze example.")
+        put(os.path.join(self.root, TRY), "| 7 | Dolly in | Reveal | free | close-up | source |\n## Done\n")
+        put(os.path.join(self.root, CONCEPTS, "promise-broken.md"), "---\nid: promise-broken\n---\n# Promise")
+        path = Path(self.d) / "shots.yaml"
+        shots = yaml.safe_load(path.read_text())
+        shots["shots"][7]["camera"] = "dolly in"
+        shots["shots"][7]["subject_action"] = "crowd fight with a promise-broken story"
+        shots["shots"][8]["subject_action"] = "time freeze"
+        put(str(path), shots, True)
+
+        task = prep(self.pipe)
+        kp = task["knowledge_pack"]
+        reads = kp["read_sources"]
+        selection = kp["library_selection"]
+        self.assertEqual([row["id"] for row in selection["moves"]], ["dolly_in"])
+        self.assertEqual([row["section"] for row in selection["fight_sections"]], [2])
+        self.assertEqual([row["row"] for row in selection["to_try_rows"]], [7])
+        self.assertEqual(selection["concepts"][0]["path"], CONCEPTS + "promise-broken.md")
+        self.assertFalse({DECK, FIGHT_LIBRARY, FIGHT_RULES, TRY} & set(reads))
+        self.assertTrue(any(path.endswith("/moves-index.md") for path in reads))
+        self.assertTrue(any(path.endswith("/move-cards/dolly_in.yaml") for path in reads))
+        catalog = json.loads((Path(self.root) / selection["move_catalog"]["path"]).read_text())
+        extra = catalog["static"]["path"]
+        self.assertNotIn(extra, reads)
+        evidence = [{"tool": "Read", "path": os.path.join(self.root, path), "ok": True}
+                    for path in [*reads, extra]]
+        receipt = C.execution_receipt("p1", task["id"], evidence, pipe=self.pipe)
+        self.assertEqual(receipt["opened_move_cards"][0]["id"], "static")
+        saved = C.load_task("p1", task["id"], pipe=self.pipe)
+        self.assertEqual(saved["knowledge_pack"]["library_selection"]["opened_on_demand"][0]["id"], "static")
+        other = prep(self.pipe, group="G01")["knowledge_pack"]["library_selection"]
+        self.assertFalse(other["fight_sections"])
+        self.assertFalse(other["moves"])
 
     def test_other_capabilities_are_untouched(self):
         t = C.prepare("p1", "write_group_prompt", scope={"project": "p1"}, inputs={}, model="seedance25", pipe=self.pipe)

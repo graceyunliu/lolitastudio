@@ -15,6 +15,7 @@ import uuid
 import yaml
 import studio_config
 import task_pack
+import pack_libraries
 from studio_files import append_jsonl, write_yaml
 
 
@@ -95,10 +96,10 @@ def _merge_pack(name, all_packs, seen=None):
     row = all_packs.get(name)
     if not row:
         raise CapabilityTaskError(f"unknown knowledge pack: {name}")
-    base = {"required": [], "project_inputs": [], "optional_project_inputs": [], "conditional": {}, "when": []}
+    base = {"required": [], "project_inputs": [], "optional_project_inputs": [], "by_need": [], "conditional": {}, "when": []}
     if row.get("extends"):
         base = _merge_pack(row["extends"], all_packs, seen | {name})
-    for key in ("required", "project_inputs", "optional_project_inputs"):
+    for key in ("required", "project_inputs", "optional_project_inputs", "by_need"):
         base[key] = list(dict.fromkeys((base.get(key) or []) + (row.get(key) or [])))
     cond = dict(base.get("conditional") or {})
     for key, values in (row.get("conditional") or {}).items():
@@ -148,6 +149,10 @@ def resolve_pack(name, project, pipe=PIPE, *, model=None, phase=None, group=None
             shots = task_pack.group_shots(directory, selected)
         matches = lgc.active_lessons(facts, shots, phase, lessons=merged["when"], model=model, strict=True)
         required_sources.extend(path for rule, _ in matches for path in rule["files"])
+    selective = set(merged["by_need"])
+    if pack_libraries.FIGHT_LIBRARY in selective:
+        required_sources.append(pack_libraries.FIGHT_RULES)
+    required_sources.extend(merged["by_need"])
     sources = required_sources + optional_sources
     for module in sorted(project_modules(directory)):
         sources += (merged.get("conditional") or {}).get(module, [])
@@ -158,7 +163,8 @@ def resolve_pack(name, project, pipe=PIPE, *, model=None, phase=None, group=None
         if not found and source in required_sources:
             missing.append(source)
             continue
-        rows.extend({"source": source, "path": os.path.relpath(f, root), "sha256": _sha(f)} for f in found)
+        rows.extend({"source": source, "path": os.path.relpath(f, root), "sha256": _sha(f),
+                     **({"by_need": True} if source in selective or source == pack_libraries.FIGHT_RULES else {})} for f in found)
     digest = hashlib.sha256("\n".join(f"{x['path']}:{x['sha256']}" for x in rows).encode()).hexdigest()
     return {"name": name, "sources": rows, "missing": missing, "digest": digest}
 
@@ -218,6 +224,12 @@ def prepare(project, capability, scope=None, inputs=None, model=None, runner=Non
         except Exception as exc:   # never block a task on the scoping: fall back to reading the whole files
             pack = dict(pack, scope_error=f"{type(exc).__name__}: {exc}")
             pack.pop("scoped_files", None); pack.pop("read_sources", None)
+    if any(row.get("by_need") for row in pack["sources"]):
+        try:
+            pack = pack_libraries.materialize(pack, directory, os.path.dirname(pipe), scope or {},
+                                              inputs, task_dir, project_modules(directory))
+        except (OSError, ValueError, yaml.YAMLError) as exc:
+            raise CapabilityTaskError(f"Could not prepare selective knowledge: {exc}") from exc
     record = {
         "id": task_id,
         "capability": capability,
@@ -309,9 +321,32 @@ def execution_receipt(project, task_id, tool_evidence, *, injected_sources=None,
         required = {_evidence_path(path, directory, root) for path in only_sources} | explicit
     opened = {row.get("path") for row in observed if row.get("ok") and row.get("tool") == "Read"}
     missing = sorted((required - read_paths - injected) | (must_open - opened))
+    selection = kp.get("library_selection") or {}
+    selected_ids = {row["id"] for row in selection.get("moves") or []}
+    opened_cards = []
+    catalog = selection.get("move_catalog")
+    indexed_cards = {}
+    if catalog:
+        catalog_file = os.path.join(root, catalog["path"])
+        if not os.path.isfile(catalog_file) or _sha(catalog_file) != catalog["sha256"]:
+            raise CapabilityTaskError("Move card catalog changed during the task.")
+        with open(catalog_file, encoding="utf-8") as handle:
+            indexed_cards = json.load(handle)
+    for cid, row in indexed_cards.items():
+        path = row["path"]
+        if path not in read_paths or cid in selected_ids:
+            continue
+        full = os.path.join(root, path)
+        if not os.path.isfile(full) or _sha(full) != row["sha256"]:
+            raise CapabilityTaskError(f"Requested move card changed during the task: {cid}")
+        opened_cards.append({"id": cid, "why": ["opened by the seat from the index"]})
+    if opened_cards:
+        accumulated = {row["id"]: row for row in [*(selection.get("opened_on_demand") or []), *opened_cards]}
+        selection["opened_on_demand"] = list(accumulated.values())
+        write_yaml(os.path.join(directory, task["artifact_dir"], "task.yaml"), task)
     tools = sorted({row["tool"] for row in observed})
     receipt = {"task": task_id, "required_sources": sorted(required), "injected_sources": sorted(injected),
-               "observed": observed, "tools_used": tools, "missing_sources": missing, "ok": not missing and bool(read_paths)}
+               "observed": observed, "tools_used": tools, "opened_move_cards": opened_cards, "missing_sources": missing, "ok": not missing and bool(read_paths)}
     write_yaml(os.path.join(directory, task["artifact_dir"], receipt_file), receipt)
     if missing:
         raise CapabilityTaskError("agent skipped required knowledge: " + ", ".join(missing[:8]))

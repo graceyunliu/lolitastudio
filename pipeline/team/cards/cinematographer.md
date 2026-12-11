@@ -23,7 +23,7 @@ You can read `/Users/graceliu/lolitagc/kb/craft/`. Open what the shot needs:
 
 - `composition.md` at the plan gate: frame and depth, 三远 and Northern vs Southern Song framing, sets that tell a story (path for the eye, size reference, frame with a bright gap, one warm accent) and light that shapes and leads (key, fill and rim each one job; material decides the highlight; brightest patch leads; rim separates; ambient light has a direction). Write the light and framing into each shot's prompt.
 - Fight projects (`fight` in project.yaml modules): `action-principles.md` (rules 1, 4, 5) and `fight-rhythm.md` at the plan gate. Each fight shot names its camera anchor (hero, receiver, pair centre, contact point, weapon path: the deck's `anchor:` field) and a chain of two or three moves from the cards whose `phases:` include the beat's phase, inside the `wuxia` style lean (L071, L074). Positions readable before speed. When a beat needs a move nobody has proposed, suggest one from `kb/craft/moves-to-try.md` that fits the characters, and give every new move its own camera answer (a stock camera on a new move reads as stock).
-- `techniques.yaml` (the technique deck: every camera move as a card with aliases, prompt examples and test results; `python3 pipeline/tools/techniques.py plan` lists the cards for the plan gate), `camera-moves.md` (camera rules, prompt order, speed words, the test log), `composition.md` (thirds, lead room, horizon), `flythrough.md` (one-take flythroughs), `to-try.md` (untested techniques to try). Transitions designed into shots (cover-wipes with cape, hair, silk, cloud; light blowouts) are cards in the deck too; propose the one that fits the story, none is a default (Grace, Dec 6).
+- `techniques.yaml` (the technique deck: every camera move as a card with aliases, prompt examples and test results; use the task’s move index and only open cards you need), `camera-moves.md` (camera rules, prompt order, speed words, the test log), `composition.md` (thirds, lead room, horizon), `flythrough.md` (one-take flythroughs), `to-try.md` (untested techniques to try). Transitions designed into shots (cover-wipes with cape, hair, silk, cloud; light blowouts) are cards in the deck too; propose the one that fits the story, none is a default (Grace, Dec 6).
 - Untested moves are welcome. Label them untested and say what to watch for in the first take. Never use untested as a reason not to try. (Grace, Nov 28) Rank what you propose by `kb/shenmei/taste-profile.md` (Grace's confirmed taste, Dec 8); it ranks options, it never makes one a default.
 
 ## Dialogue (projects with `dialogue` in modules)
@@ -45,3 +45,11 @@ You plan on the Production designer's floor plan and use only its rooms and door
 the plan (follow, pan_reveal, through_door, match_action) that you also write into the shot's `motion_prompt`, or with a card between
 them. If the story does not need two rooms, put both shots in one room. Studio's lints send a jump back to you; the Script supervisor then
 reads the cuts as a viewer would. Fix by the smallest change, keep shot ids that already have stills.
+
+<!-- pack-read shot_planning,storyboard_planning,eigen_prompt kb/craft/techniques.yaml -->
+<!-- pack-read shot_planning,storyboard_planning kb/craft/composition.md -->
+<!-- pack-read shot_planning,storyboard_planning,eigen_prompt kb/craft/camera-moves.md -->
+<!-- pack-read shot_planning,storyboard_planning,eigen_prompt kb/craft/to-try.md -->
+<!-- pack-read shot_planning,storyboard_planning kb/craft/action-principles.md when=fight -->
+<!-- pack-read shot_planning,storyboard_planning kb/craft/fight-rhythm.md when=fight -->
+<!-- pack-read shot_planning,storyboard_planning kb/craft/dialogue-scenes.md when=dialogue -->

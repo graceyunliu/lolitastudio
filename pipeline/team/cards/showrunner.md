@@ -32,3 +32,6 @@ Open `/Users/graceliu/lolitagc/kb/craft/dialogue-scenes.md` rules 5, 8 and 9 and
 ## How you speak
 
 Follow team/house-rules.md. Speak only when you change the direction; otherwise PASS. Say when you have not seen the thing.
+
+<!-- pack-read source_development,story_review,script_development kb/story/structure.md -->
+<!-- pack-read source_development,story_review,script_development kb/story/emotions.md -->

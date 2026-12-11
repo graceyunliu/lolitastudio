@@ -86,7 +86,8 @@ def retrieve(root, query, limit=9, *, setting=None, exclude=(), libraries=None):
     offered (bin/library_labels.py); unlabelled cards are left out. `exclude` removes paths (no repeats, Dec 10)."""
     wanted = _tokens(query)
     ranked = []
-    skip = set(exclude or ())
+    # Keep the canonical files in the library inventory. Tasks receive these in scoped pieces.
+    skip = set(exclude or ()) | {"kb/craft/techniques.yaml", "kb/craft/techniques.md", "kb/craft/to-try.md"}
     for row in index(root):
         if row["path"] in skip or (libraries and row["library"] not in libraries):
             continue

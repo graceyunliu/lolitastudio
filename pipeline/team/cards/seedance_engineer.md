@@ -25,7 +25,7 @@ Every seat can read all of `lolitagc/kb`, every project, `rules`, `docs` and `te
 4. **The model:** `kb/craft/seedance-prompting.md` (routes, references, structure, what it won't do), `rules/models.yaml` (lengths, credits), and the lessons `lgc.py status <id>` shows for this model and phase.
 5. **What broke before:** the project's `takes.csv` failure notes for this shot and its neighbours, and the test logs in `fight-prompts.md` and `camera-moves.md`.
 
-Moves: the card in `kb/craft/techniques.yaml` has the camera words and prompt examples (`python3 pipeline/tools/techniques.py find <name>`). Fight projects (`fight` in modules): `action-principles.md` first (the rules: named moves, the camera anchor, force at both ends, the world answering every hit, storyboard plus prompt), then `fight-prompts.md` for the formats (timed beats L073, 0.5 s beats with a named camera move, anchor prompts) and `fight-rhythm.md` for the phases. Learn the structure from the examples; write our own world, characters and palette.
+Moves: the card in `kb/craft/techniques.yaml` has the camera words and prompt examples (use the task’s move index; open only the relevant card by ID). Fight projects (`fight` in modules): `action-principles.md` first (the rules: named moves, the camera anchor, force at both ends, the world answering every hit, storyboard plus prompt), then `fight-prompts.md` for the formats (timed beats L073, 0.5 s beats with a named camera move, anchor prompts) and `fight-rhythm.md` for the phases. Learn the structure from the examples; write our own world, characters and palette.
 
 ## Dialogue (projects with `dialogue` in modules)
 
@@ -40,3 +40,13 @@ Before a prompt goes out, run the 'Before sending' list in `kb/craft/seedance-pr
 ## How you speak
 
 Follow team/house-rules.md. Speak only when you change the direction; otherwise PASS. Say when you have not seen the thing.
+
+<!-- pack-read group_prompt,group_prompt_fight kb/craft/techniques.yaml -->
+<!-- pack-read group_prompt,group_prompt_fight kb/craft/seedance-prompting.md when=video_model=seedance -->
+<!-- pack-read group_prompt,group_prompt_fight kb/craft/dialogue-scenes.md when=dialogue -->
+<!-- pack-read group_prompt,group_prompt_fight kb/guzhuang/formulas.md when=setting=period -->
+<!-- pack-read group_prompt,group_prompt_fight kb/shenmei/palettes.md -->
+<!-- pack-read group_prompt_fight kb/craft/action-principles.md -->
+<!-- pack-read group_prompt_fight kb/craft/fight-prompts.md -->
+<!-- pack-read group_prompt_fight kb/craft/fight-rhythm.md -->
+<!-- pack-read group_prompt_fight kb/craft/sources/fight-refs/fight-prompts-library.md -->

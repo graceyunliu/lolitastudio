@@ -55,7 +55,24 @@ def codes(root):
     return [row.code for row in policy.scan(root)]
 
 
+def check_seat_reads():
+    with tempfile.TemporaryDirectory() as directory:
+        root = pathlib.Path(directory)
+        write(root, "pipeline/rules/knowledge-packs.yaml", {"packs": {
+            "shot_planning": {"required": ["kb/craft/composition.md"]},
+            "edit_planning": {"by_need": ["kb/craft/techniques.yaml"]},
+        }})
+        card = write(root, "pipeline/team/cards/cinematographer.md",
+                     "<!-- pack-read shot_planning kb/craft/composition.md -->\n"
+                     "<!-- pack-read shot_planning kb/craft/techniques.yaml -->\n")
+        misses = policy.missing_seat_reads(root)
+        assert [(item["line"], item["pack"]) for item in misses] == [(2, "shot_planning")], misses
+        card.write_text("<!-- pack-read edit_planning kb/craft/techniques.yaml -->\n")
+        assert not policy.missing_seat_reads(root)
+
+
 def main():
+    check_seat_reads()
     root = fixture()
     try:
         assert not [row for row in policy.scan(root) if row.blocking]

@@ -665,7 +665,11 @@ def _source_lines(task, pipe):
     root = os.path.dirname(pipe)
     kp = task["knowledge_pack"]
     paths = kp.get("read_sources") or [row["path"] for row in kp["sources"]]
-    return "\n".join(f"- {os.path.join(root, p)}" for p in paths)
+    lines = [f"- {os.path.join(root, p)}" for p in paths]
+    if (kp.get("library_selection") or {}).get("move_catalog"):
+        lines.append("The move index points to individual cards. For any extra move you choose, open "
+                     "only move-cards/<id>.yaml beside the index. Studio records each added read.")
+    return "\n".join(lines)
 
 
 def _verify_execution(project, task, result, card, pipe, *, required_sources=None, required_reads=None, receipt_file="execution.yaml", only_sources=None, soft=False):
@@ -1068,7 +1072,11 @@ For open_questions, include only decisions that truly require Grace. Resolve ord
         # files (source brief, source record), which its prompt already carries. Only the craft files are proof of reading; one more try
         # names what was skipped before the draft is given up.
         kp = task["knowledge_pack"]
-        craft = [os.path.join(os.path.dirname(pipe), x) for x in (kp.get("read_sources") or [r["path"] for r in kp["sources"]]) if str(x).startswith("kb/")]
+        derived_craft = {row["path"] for row in kp.get("scoped_files") or []
+                         if str(row["source"]).startswith("kb/")}
+        craft = [os.path.join(os.path.dirname(pipe), path)
+                 for path in kp.get("read_sources", [row["path"] for row in kp["sources"]])
+                 if path.startswith("kb/") or path in derived_craft]
         exc = _verify_execution(project, task, result, card, pipe, only_sources=craft, required_sources=craft, soft=True)
         if isinstance(exc, Exception):
             if "skipped required knowledge" not in str(exc) and "no successful Read" not in str(exc):
