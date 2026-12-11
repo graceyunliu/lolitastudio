@@ -2,10 +2,33 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-11 03:50: Studio makes the two full-frame reviews itself, and a new all-24 fps edit defaults to 24 fps (L089)
+- Grace's Dec 10 spec: the full-frame review was a script (kb/craft/fx/frame_scan.py) that only ran if the Editor remembered it.
+- bin/frame_review.py (new): one pass over every decoded frame gives complete, ordered contact sheets with frame numbers and timestamps, the findings outlined on them (hard jump 10, still run 0.9 over 6 or more frames including a run through the last frame, brightness move 20), and each finding read against the rendered timeline as planned or inspect. Sheets are full (every frame) for a first pass and 2 frames a second for a revision, kept per file by content.
+- Review record (`<edit dir>/frame-reviews.json`): first pass or revision is decided from the file's content and the cut's own review history, so an old -check.txt never makes a new clip or an unrelated cut a revision, and a replacement clip is always reviewed in full. It records which sheets the Editor opened and the outcome; incomplete sheets or a failed scan leave the review incomplete.
+- bin/autoedit.py, bin/edit_review.py, bin/ui.html: the evidence is made when a cut is built, given to the Editor with the list of sheets to open (checked against what the Editor actually read), and shown in Cut review with the findings and each new clip's sheets.
+- bin/edittools.py: `lgc.py check <id> [render] [--frames full|fast|none]` runs the same frame review.
+- bin/edit_model.py, bin/edit_plan.py, bin/autoedit.py, bin/ui.py: the edit's frame rate is chosen and saved before planning (project `edit_fps`, else 24 when every source clip is 24 fps, else 30) and shared by the planner, frame-timed effects, preview and export; an existing edit keeps its rate. Not in this release: grade changes.
+- kb/craft/editing.md section 0c and team/cards/editor.md describe both reviews. tests/test_frame_review.py (new): synthetic flash, still and cut clips, first pass vs revision, replacement clips, incomplete reviews, the rate rules, and the three aurora-lake renders by file name.
+
+## 2026-12-11 03:50: Move deck loaded at shot planning, storyboard and prompt direction (AGE-460 stopgap)
+- techniques.yaml added to three packs; sizes now 208, 180 and 171 KB of 262 KB. AGE-460 will replace it with an index plus the cards each shot needs, and add a check for files a seat is told to read but never gets.
+
 ## 2026-12-11 03:38: The shot plan's first draft is no longer dropped for skipping the project's own files (AGE-445)
 - The shot plan's first draft was thrown away (12 minutes, $0.86) in Grace's third real run because the Cinematographer did not reopen the project's own files (source brief, source record), which its prompt already carries. The same fault dropped an apartment scene from staging that afternoon and was fixed there only.
 - bin/capability_runner.py: for plan_shots only the craft files (kb/) are proof of reading; a seat that skips them gets one more try, with the skipped files named, before the draft is given up (the second answer is checked the same way). _verify_execution takes only_sources and soft.
 - tests/test_execution_enforcement.py: a plan that skips once is retried and passes; one that skips twice fails with its reason.
+
+## 2026-12-11 03:31: two full-rate reviews in kb and Editor card
+- editing.md section 0c and the Editor card now name both reviews (each clip on entry, the first finished cut). No bin change.
+
+## 2026-12-11 03:31: frame_scan end-of-clip fix
+- kb/craft/fx/frame_scan.py reports a near-still run that runs to the last frame. editing.md section 0c names the renders by filename. No bin change.
+
+## 2026-12-11 03:12: First cut reviewed at full frame rate; no default look
+- Rule (Grace, aurora-lake): the first cut of every film is checked frame by frame at the clip's own rate before she sees it; revisions at 2 frames a second. Written to kb/craft/editing.md section 0c, the Editor card ("Reviewing a cut"), kb/README.md and L089, with a scan tool, kb/craft/fx/frame_scan.py (hard jumps, still runs, one-frame flashes; ffmpeg only).
+- Default look removed: Studio's planner adds teal_gold only when techniques.yaml marks one_look_grade as prefer for the style; it is out of the 仙侠 prefer list now (kb/craft/techniques.yaml), with a caution on the card, a note in editing.md section 4 and L090. No pipeline/bin code changed. The planner's other grade (film_hard, only when a cut has hits and film_grain is allowed) is unchanged; its vignette and S-curve darken night footage, noted in editing.md.
+- Backup: _to_delete/firstpass-fullrate-review-2026-12-10/.
 
 ## 2026-12-11 01:44: Studio aims the cameras; the plan check separates blocks from advice (AGE-445)
 - The model chooses, code does the numbers: bin/staging_sheet.py aim_cameras() sets every camera's facing from the places and the subject (a setup on a person faces them, an insert faces its mark, a master, two-shot or profile faces the middle of the angle the people take up). The director no longer types a facing (not in the schema, told not to), and a person's facing is the name of a person or mark, never a number. Run on the real apartment sheet this clears every D9 and D10 finding; the lens and the number of setups are still the director's.
@@ -21,6 +44,18 @@ The full history, one row per change with the reason and the backup folder, is i
 - bin/studio_preproduction_routes.py, bin/ui.html: Redo and Assign show while a later step waits for review; running an earlier step sets the waiting one aside, and a later step being made blocks it.
 - bin/prop_checks.py: the recurring props error names the prop and the reason. bin/room.py, bin/ui.py, bin/ui.html: a Planning line shows what the project's text steps cost, from the usage log.
 - Tests: tests/test_staging_sheet.py, tests/test_staging_step.py (fixtures made geometrically consistent, new cases for each of the above, routes with a plan waiting). Not run here: a real staging (the seat cannot be called from this session), and the browser suites.
+
+## 2026-12-10 23:10: Five favourite videos filed (kb only, no code)
+- Grace's picks from five clips: power_ring (new card), tested lines on long_take, tracking, shock_ring, collision_lock, mark_ignites, top_down, eye_chapter_mark; to-try 31 to 33; fight study rows R31, R32; palette 赤金; cast lineup option.
+
+## 2026-12-10 23:00: Two 小红书 posts kept as context (kb only, no code)
+- Fabric-origin infographic: guzhuang card with period notes per fiber; 苎麻, 柞蚕丝 and 汉麻布 added to vocab.md with prompt phrasing.
+- 成语积累 (18 cards): images and a grouped, deduplicated transcription in kb/story/sources/; not routed to any seat until Grace decides a use.
+
+## 2026-12-10 22:50: Kept stills logged by hand; AGE-459 (kb and project files, no code)
+- aurora-lake/source/kept-stills.md: the two ChatGPT stills Grace liked (fire shockwave 9:16, wide plate v2 16:9), each with its prompt word for word and what made it work.
+- kb/shenmei/templates.md, "Stills Grace kept": the patterns (photo framing, listed skin flaws, one light per face, power as a physical event with a no-list, colour by zone, matte materials, lock-then-change-two edits).
+- AGE-459 asks Studio for a one-tap "Keep this" on any still that saves its prompt and Grace's picks.
 
 ## 2026-12-10 22:42: Staging cameras point at people, and the director writes moves (AGE-445)
 - Found in Grace's shot plan run: 7 of its 9 real problems were "X is behind the camera", although the staging check had passed both sheets. Cause: the sheet's `facing` is read by the plan check as degrees counterclockwise from +x (0 faces +x, 90 faces +y), but nothing told the director, who wrote compass bearings (0 = north). Every setup was a quarter turn off; the gallery master looked away from the artwork it was built to show.

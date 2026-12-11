@@ -1593,8 +1593,10 @@ def current_edit(pid, st=None, sound=False):
             e["keep_sound"] = True
         return e, "edit"
     st = st or state(pid)
+    rate = edit_model.edit_rate(d, p.get("_version"), [it["file"] for it in st["cut"]["items"] if it.get("file")], p.get("project"),
+                                autoedit._tools()[1], save=False)[0]
     return edit_model.from_cut(st["cut"]["items"], st.get("cut_look") or {}, p.get("_aspect") or "16:9", st["cut"].get("mode") or "both",
-                               p["_clips"], d, sound), st["cut"].get("mode") or "both"
+                               p["_clips"], d, sound, fps=rate), st["cut"].get("mode") or "both"
 
 
 def render_compile(pid, body):

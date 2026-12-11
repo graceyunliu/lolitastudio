@@ -355,7 +355,7 @@ def direction_read(direction):
     return {"energy": energy, "calm": calm, "hook": hook, "impact": impact, "echo": echo}
 
 
-def draft(pid, title, story, shots, material, measures, flaws, song, direction, deck, style, edit_log=(), target_s=None, music=None):
+def draft(pid, title, story, shots, material, measures, flaws, song, direction, deck, style, edit_log=(), target_s=None, music=None, fps=30):
     """shots: [{id, time, beat, emotion, scene, status}] in story order; material: [{clip, shot, duration}] in story order.
     music: True only when project.yaml format says music_video (autoedit passes it); None = decided by whether a song with beats is given.
     Modes: "music" (planned times fit the song: cuts follow the plan and snap to beats), "seconds" (no beat grid: the plan's
@@ -683,7 +683,7 @@ def draft(pid, title, story, shots, material, measures, flaws, song, direction, 
             seg["repair"] = "; ".join(f"{f['flaw']}: {f['words']}" for f in reps)
         seg["moves"] = cids
         if pcs and not it["feel"]["conflict"] and (b == "impact" or (impact_direction and b != "quiet")):
-            _apply_impact(seg, shots_out[-1], it, deck, style, notes)
+            _apply_impact(seg, shots_out[-1], it, deck, style, notes, fps)
         segs.append(seg)
     sections = []
     for s in shots_out:
@@ -715,7 +715,7 @@ def draft(pid, title, story, shots, material, measures, flaws, song, direction, 
                  "seconds": "No beat grid: shots follow their planned length."}[mode]
     plan = {
         "status": "draft", "made": datetime.datetime.now().isoformat(timespec="minutes"), "approved": None, "changes": [],
-        "project": pid, "title": title, "story": story, "direction": direction or "", "style": style, "style_words": STYLE_WORDS.get(style, style or ""),
+        "project": pid, "fps": int(fps), "title": title, "story": story, "direction": direction or "", "style": style, "style_words": STYLE_WORDS.get(style, style or ""),
         "mode": mode, "mode_line": mode_line, "direction_echo": dr["echo"], "review": review, "offers": offers,
         "song": None if mode == "seconds" else {"file": song.get("file"), "tempo": song.get("tempo"), "beats": len(beats), "duration": song_end, "loudest": loud},
         "song_length": (round(song_end, 1) if mode == "music" and abs(song_end - picture_end) > 0.5 else None),
@@ -724,7 +724,7 @@ def draft(pid, title, story, shots, material, measures, flaws, song, direction, 
         "peak": {"shot": items[ci]["shot"], "words": items[ci]["beat"], "start": shots_out[pi]["land"], "end": shots_out[pi]["end"], "loudest": loud},
         "sections": sections, "signature": None, "exploration": explore,
         "repairs": [dict(r, shot=s["shot"], label=s.get("label") or s["shot"]) for s in shots_out for r in s["repairs"]], "gaps": gaps, "notes": notes, "length": length,
-        "draft_edit": {"base": "montage", "source": {"kind": "plan", "style": style}, "size": [1080, 1920], "fps": 30,
+        "draft_edit": {"base": "montage", "source": {"kind": "plan", "style": style}, "size": [1080, 1920], "fps": int(fps),
                        "grade": {"contrast": 1.05, "saturation": 1.0, "grain": 4}, "fade_out_s": 1.0, "end_t": picture_end, "segments": segs},
     }
     if mode != "seconds":
@@ -755,6 +755,7 @@ def render_md(plan):
          *([f"- {plan['mode_line']}"] if plan.get("mode_line") else []),
          f"- About {plan['length']:g} s of picture" + (f" (the song is {plan['song_length']:g} s)." if plan.get("song_length") else "."),
          f"- Style: {plan['style_words']}",
+         *([f"- Frame rate: {plan['fps']} fps ({plan['fps_why']})."] if plan.get("fps_why") and plan.get("fps") != 30 else []),
          (f"- Song: {plan['song']['file']}, {plan['song']['tempo']:g} bpm, {plan['song']['duration']:g} s; loudest {plan['song']['loudest'][0]:g} to {plan['song']['loudest'][1]:g} s"
           if plan.get("song") else "- Song: none."),
          f"- {plan['opening']}",

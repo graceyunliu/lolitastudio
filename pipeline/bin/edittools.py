@@ -1,6 +1,8 @@
 """Edit-gate tools: the export check and HyperFrames title cards (added 2026-11-27).
 
-lgc.py check <id> [render] [--platform tiktok]
+lgc.py check <id> [render] [--platform tiktok] [--frames full|fast|none]
+    Also runs the frame review (bin/frame_review.py): complete numbered contact sheets of every frame (or 2 a second with
+    --frames fast) in media/qc/<render>/frames, and the hard jumps, still runs and flashes to look at.
     Checks a render before posting: platform spec, black and frozen spans mapped to shots, sound,
     caption positions against the app's UI, and a contact sheet with the UI shaded. Writes
     media/qc/<render>-check.txt and media/qc/<render>-safe-<platform>.jpg. Exit 1 if anything fails.
@@ -280,8 +282,36 @@ def cmd_check(a, load):
         sys.exit("no render found; run `lgc.py render " + a.id + "` first or name the file")
     txt, res = run_check(p, media, f, a.platform, edit, target=(p.get("project") or {}).get("target_seconds"))
     print(txt)
-    if res["fails"]:
+    frames_failed = False
+    if getattr(a, "frames", "full") != "none":
+        frames_failed = not frame_check(f, p, a.frames)
+    if res["fails"] or frames_failed:
         sys.exit(1)
+
+
+def frame_check(f, p, mode="full"):
+    """The same frame review Studio runs on a cut (bin/frame_review.py): complete sheets and the findings, read against the
+    render's map file when there is one. Prints what to look at; returns False when the sheets are incomplete."""
+    import frame_review
+    stem = os.path.splitext(os.path.basename(f))[0]
+    folder = os.path.join(p["_vroot"], "qc", stem, "frames")
+    timeline = None
+    try:
+        with open(os.path.splitext(f)[0] + ".map.json", encoding="utf-8") as fh:
+            timeline = json.load(fh)
+    except (OSError, ValueError):
+        pass
+    rec = frame_review.evidence(f, folder, mode, "ffmpeg", "ffprobe", timeline=timeline)
+    print(f"  frame review ({'every frame' if mode == 'full' else '2 frames a second'}): {rec['status']}, {rec.get('frames')} frames, "
+          f"{len(rec.get('sheets') or [])} sheets in {folder}")
+    if rec.get("error"):
+        print(f"  FAIL frame review   {rec['error']}")
+    todo = [r for r in rec.get("read") or [] if r["verdict"] == "inspect"]
+    for r in todo:
+        print(f"  LOOK {r['time']:6.2f} s  frame {r['frame']:<4} {r['detail']}  ({r['why']})")
+    if rec["status"] == "complete":
+        print(f"  {len(todo)} to inspect, {len(rec.get('read') or []) - len(todo)} planned. The Editor decides which are defects.")
+    return rec["status"] == "complete"
 
 
 def platform_for(p):
@@ -369,6 +399,8 @@ def register(sp, load, TPL):
     c = sp.add_parser("check", help="export check before posting")
     c.add_argument("id"); c.add_argument("render", nargs="?")
     c.add_argument("--platform", default="tiktok", choices=sorted(PLATFORMS))
+    c.add_argument("--frames", default="full", choices=("full", "fast", "none"),
+                   help="frame review: every frame (a first pass, default), 2 frames a second (a revision), or none")
     c.set_defaults(f=lambda a: cmd_check(a, load))
     k = sp.add_parser("card", help="HyperFrames title or end card")
     k.add_argument("id"); k.add_argument("--title", required=True); k.add_argument("--sub", default="")

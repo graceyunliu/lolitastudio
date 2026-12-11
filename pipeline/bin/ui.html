@@ -3494,6 +3494,19 @@ document.addEventListener("keydown",e=>{
   };
   if(actions[key]&&actions[key]()!==false)e.preventDefault();
 });
+function frameReviewHtml(fr){
+  if(!fr) return "";
+  const cut=fr.cut||{}, sheets=cut.sheets||[], read=cut.read||[], look=read.filter(r=>r.verdict==="inspect");
+  const head=fr.complete?`${fr.mode==="full"?"every frame":"2 frames a second"} · ${cut.frames||0} frames · ${sheets.length} sheets · ${look.length} to look at`
+    :`not complete: ${esc(fr.problem||"the sheets did not finish")}`;
+  const sheetLine=(s,k)=>`<div class="meta"><a href="${F(s.file)}" target="_blank" rel="noopener">Sheet ${k+1} · frames ${s.first_frame} to ${s.last_frame} · ${mmss(s.t0)} to ${mmss(s.t1)}</a></div>`;
+  return `<details><summary>Frame review · ${head}</summary>
+    ${read.map(r=>`<div class="meta"><b>${r.verdict==="inspect"?"Look":"Planned"}</b> · ${mmss(r.time)} · frame ${r.frame} · ${esc(r.detail)} · ${esc(r.why)}</div>`).join("")}
+    ${sheets.map(sheetLine).join("")}
+    ${(fr.clips||[]).map(c=>`<div class="meta"><b>New source clip ${esc((c.file||"").split("/").pop())}</b> · ${c.frames||0} frames · ${(c.sheets||[]).length} sheets${c.status==="complete"?"":` · not complete: ${esc(c.error||c.status)}`}</div>`+
+      (c.sheets||[]).map(sheetLine).join("")).join("")}
+  </details>`;
+}
 function renderEditedReview(force=false){
   const slot=$("#edreview");
   const clip=(S?.edited||[]).find(e=>e.key===edKey);
@@ -3507,6 +3520,7 @@ function renderEditedReview(force=false){
   const review=rounds[index].review;
   if(review) slot.innerHTML=`<span class="meta"><b>${review.status==="done"?"Reviewed by Editor":"Editor"}</b> · ${esc(review.reply)}</span>`+
     (review.proposal?`<span class="meta"><b>At ${mmss(review.proposal.time)}</b> · ${esc(review.proposal.change)}${review.revision?` · ${esc(review.revision)}`:" · Suggested change"}</span>`:"");
+  if(review?.frames) slot.insertAdjacentHTML("beforeend",`<span class="meta"><b>Frame review</b> · ${review.frames.complete?`${review.frames.opened} of ${review.frames.required} sheets opened`:`incomplete${review.frames.required?`, ${review.frames.opened||0} of ${review.frames.required} sheets opened`:""}`}</span>`);
   if(review?.checks) slot.insertAdjacentHTML("beforeend",Object.entries(review.checks).map(([key,value])=>
     `<span class="meta">${esc(key.replaceAll("_"," "))} · ${esc(value.replaceAll("_"," "))}</span>`).join(""));
   const checker=rounds[index].checker;
@@ -3524,6 +3538,7 @@ function renderEditedReview(force=false){
       ${(round.score||[]).map(r=>`<div class="meta"><b>${esc(r.state.toUpperCase())} · ${esc(r.name)}</b> · ${esc(r.detail)}</div>`).join("")}
       ${(round.strips||[]).length?`<details><summary>Frame strips (${round.strips.length})</summary>
         ${round.strips.map(s=>`<div class="meta"><a href="${F(s.file)}" target="_blank" rel="noopener">Strip ${s.strip} · ${esc(s.label)} · ${mmss(s.time)}</a></div>`).join("")}</details>`:""}
+      ${frameReviewHtml(round.frames)}
       ${round.review&&i!==index?`<p class="meta"><b>Editor</b> · ${esc(round.review.reply)}${round.review.revision?` · ${esc(round.review.revision)}`:""}</p>`:""}
     </details>`).join("")}</details>`;
   if(!["done","empty"].includes(review?.status)){

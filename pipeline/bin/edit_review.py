@@ -146,13 +146,47 @@ def independent_cut_check(directory, strips, timeline, maker):
             "blockers": artifact.get("blockers") or [], "maker": maker, "reviewer": "independent_checker", "independent": maker != "independent_checker"}
 
 
-def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, notes=None, fight_cues=None):
+def frame_manifest(frames):
+    """(text for the Editor, every sheet path it must open) from a round's frame evidence (editing.md section 0c)."""
+    cut = frames.get("cut") or {}
+    paths, lines = [], []
+    full = frames.get("mode") == "full"
+    lines.append("Frame sheets for this cut (complete and in order; open every one). " +
+                 ("This is the first finished cut, so every decoded frame is on a sheet, numbered and timed on its tile."
+                  if full else "This is a later revision of a cut whose full-frame review is done, so the sheets show 2 frames a second; each tile still carries its source frame number."))
+    for k, sheet in enumerate(cut.get("sheets") or [], 1):
+        paths.append(sheet["file"])
+        lines.append(f'Sheet {k}: frames {sheet["first_frame"]} to {sheet["last_frame"]} ({sheet["t0"]:.2f} to {sheet["t1"]:.2f} s): {sheet["file"]}')
+    read = cut.get("read") or []
+    lines.append("Scan findings, read against the rendered timeline. A frame difference or a brightness spike only marks where to look; "
+                 "you decide whether each is an intended cut, an effect or a defect. Outlines on the tiles: magenta = jump, orange = still run, red = flash.")
+    lines += [f'- {r["verdict"].upper()} at {r["time"]:.2f} s, frame {r["frame"]}: {r["detail"]} ({r["why"]})' for r in read[:60]] or ["- None."]
+    for clip in frames.get("clips") or []:
+        lines.append(f'Source clip {os.path.basename(clip.get("file") or "")} enters editing for the first time: every one of its {clip.get("frames")} frames is on these sheets.')
+        for k, sheet in enumerate(clip.get("sheets") or [], 1):
+            paths.append(sheet["file"])
+            lines.append(f'  Sheet {k}: frames {sheet["first_frame"]} to {sheet["last_frame"]}: {sheet["file"]}')
+        lines += [f'  - {r["verdict"].upper()} at {r["time"]:.2f} s, frame {r["frame"]}: {r["detail"]}' for r in (clip.get("read") or [])[:30]]
+    return "\n".join(lines), paths
+
+
+def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, notes=None, fight_cues=None, frames=None):
     import room
 
     roots = [os.path.realpath(directory), *room.read_dirs()]
     visible = [s for s in strips if any(os.path.realpath(s["file"]).startswith(root + os.sep) for root in roots)]
     if strips and not visible:
         return {"status": "error", "reply": "The Room cannot read this project's preview strips."}
+    frame_text, sheets = "", []
+    if frames is not None:
+        if not frames.get("complete"):
+            return {"status": "error", "frames": {"complete": False, "mode": frames.get("mode")},
+                    "reply": "Studio could not finish the frame sheets for this cut (%s). The frame review is incomplete, so the Editor review waits. Try again."
+                             % (frames.get("problem") or "no reason given")}
+        frame_text, sheets = frame_manifest(frames)
+        if any(not any(os.path.realpath(f).startswith(root + os.sep) for root in roots) for f in sheets):
+            return {"status": "error", "frames": {"complete": False, "mode": frames.get("mode")},
+                    "reply": "The Room cannot read this project's frame sheets."}
     if room.paused():
         return {"status": "error", "reply": "Room calls are paused. Resume the Room before requesting a review."}
     editor = room.seat_map().get("editor")
@@ -197,7 +231,9 @@ def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, no
               '{"strip": <number>, "change": "<specific edit>", '
               '"action": "remove_effect" or "review_only", "blocker": true or false}. Use remove_effect only for the effect marked removable. '
               "Grace chooses when to make another version. Treat pinned notes as feedback for this cut.\n\n"
-              f"Frame strips:\n{manifest or 'None.'}\n\nEdit timing:\n{cuts or 'Unavailable.'}\n\n"
+              + (frame_text + "\n\nLook at the frames on every sheet, not only the outlined ones, and name the frame number of anything "
+                 "you report (a still photo inside a shot, a one-frame flash, a cut that lands late).\n\n" if frame_text else "")
+              + f"Frame strips:\n{manifest or 'None.'}\n\nEdit timing:\n{cuts or 'Unavailable.'}\n\n"
               f"Music: {music_status}\nScorecard:\n{failures or 'No failures recorded.'}\n\n"
               f"Pinned notes:\n{pin_text or 'None.'}\n\n"
               + fight_reference)
@@ -208,12 +244,21 @@ def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, no
     if result["status"] not in ("ok", "pass"):
         return {"status": "error", "reply": "The Editor review did not finish. Try again from the scorecard."}
     evidence_available = "tool_evidence" in (result.get("meta") or {})
-    missing_reads = room.missing_successful_reads(result.get("meta"), [s["file"] for s in selected], directory) if evidence_available else []
+    missing_reads = room.missing_successful_reads(result.get("meta"), [s["file"] for s in selected] + sheets, directory) if evidence_available else []
     if missing_reads:
-        return {"status": "error", "reply": "The Editor did not successfully open every frame strip. Try the review again.",
-                "missing": [os.path.basename(path) for path in missing_reads]}
+        missing_sheets = [path for path in missing_reads if path in sheets]
+        return {"status": "error", "reply": ("The Editor did not open every frame sheet, so the frame review is incomplete. Try the review again."
+                                              if missing_sheets else "The Editor did not successfully open every frame strip. Try the review again."),
+                "missing": [os.path.basename(path) for path in missing_reads],
+                **({"frames": {"complete": False, "mode": frames.get("mode"), "required": len(sheets), "opened": len(sheets) - len(missing_sheets)}}
+                   if frames is not None else {})}
     review = {"status": "done", "reply": str(result.get("reply") or "No issue raised.")[:1200],
               "strips_offered": len(selected), "strips_available": len(strips)}
+    if frames is not None:
+        review["frames"] = {"complete": True, "mode": frames.get("mode"), "required": len(sheets), "opened": len(sheets),
+                            "verified": evidence_available, "cut_sheets": len((frames.get("cut") or {}).get("sheets") or []),
+                            "clips_reviewed": [os.path.basename(c.get("file") or "") for c in frames.get("clips") or []],
+                            "to_inspect": sum(1 for r in (frames.get("cut") or {}).get("read") or [] if r["verdict"] == "inspect")}
     review["checks"] = {key: "not_run" for key in EDITOR_CHECKS}
     if has_music is False:
         review["checks"]["music_fit"] = "not_applicable"

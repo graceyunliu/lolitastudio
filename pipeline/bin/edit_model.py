@@ -81,7 +81,7 @@ def cut_size(aspect):
     return [1280, 720] if (aspect or "16:9") == "16:9" else [720, 1280]
 
 
-def from_cut(items, look=None, aspect="9:16", mode="both", clips_dir=None, d=None, sound=False):
+def from_cut(items, look=None, aspect="9:16", mode="both", clips_dir=None, d=None, sound=False, fps=30):
     """The Cut list (kept clips in story order, per-clip settings) as an edit: one segment per clip, base cut."""
     look = look or {}
     g = {}
@@ -106,7 +106,7 @@ def from_cut(items, look=None, aspect="9:16", mode="both", clips_dir=None, d=Non
         if fx.get("transition") and fx["transition"] != "cut":
             segs[i + 1]["xfade_in"] = float(fx.get("transition_dur") or 0.5)
             segs[i + 1]["xfade_type"] = XFADE.get(fx["transition"], "fade")
-    e = {"base": "cut", "source": {"kind": "cut", "mode": mode}, "size": cut_size(aspect), "fps": 30, "grade": g, "segments": segs}
+    e = {"base": "cut", "source": {"kind": "cut", "mode": mode}, "size": cut_size(aspect), "fps": int(fps), "grade": g, "segments": segs}
     if sound:
         e["keep_sound"] = True
     return e
@@ -145,6 +145,34 @@ def from_ops(ed, resolution=(1080, 1920)):
     return {"base": "cut", "source": {"kind": "lgc", "version": ed.get("version")}, "size": list(ed.get("size") or resolution),
             "fps": int(ed.get("fps", 30)), "grade": g, "fade_out_s": float(ed.get("fade_out_s") or 0), "captions": ed.get("captions") or [],
             "encode": {"preset": "veryfast", "crf": 18, "pix_fmt": "yuv420p"}, "segments": segs}
+
+
+def rate_file(d, version=None):
+    return os.path.join(edit_dir(d, version), "rate.json")
+
+
+def edit_rate(d, version, paths, project=None, ffprobe="ffprobe", save=True):
+    """(fps, why) for an edit, chosen before planning so the planner, frame-timed effects, preview and export share it
+    (editing.md section 0c, Dec 10 2026). A saved rate wins, then the rate of an edit that already exists (existing edits keep
+    theirs), then: the project's `edit_fps`, 24 when every source clip is 24 fps, else the 30 fps fallback for mixed or
+    unknown rates. The choice is saved next to the edit unless save is False (the Cut tab derives its edit on every look)."""
+    import json
+    try:
+        with open(rate_file(d, version), encoding="utf-8") as fh:
+            saved = json.load(fh)
+        if int(saved["fps"]) > 0:
+            return int(saved["fps"]), saved.get("why") or "saved with the edit"
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    existing = load(d, version)
+    if existing and existing.get("fps"):
+        return int(existing["fps"]), "the edit already in the project"
+    import frame_review
+    fps, why = frame_review.choose_rate(paths, ffprobe, project)
+    if save:
+        os.makedirs(edit_dir(d, version), exist_ok=True)
+        atomic_write(rate_file(d, version), json.dumps({"fps": fps, "why": why, "chosen": datetime.date.today().isoformat()}, ensure_ascii=False) + "\n")
+    return fps, why
 
 
 def montage_files(d):

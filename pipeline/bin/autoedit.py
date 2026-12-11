@@ -26,6 +26,7 @@ import edit_model  # noqa: E402
 import edit_plan  # noqa: E402
 import fight_wiring  # noqa: E402
 import edit_repair  # noqa: E402
+import frame_review as FR  # noqa: E402
 import measure  # noqa: E402
 import song as songm  # noqa: E402
 from studio_files import atomic_write, take_lock  # noqa: E402
@@ -49,6 +50,51 @@ def _tools():
 def _ctx(pid):
     d, p, shots, edit, takes, media = lgc.load(pid)
     return d, p, shots, media, edit_model.edit_dir(d, p.get("_version"))
+
+
+def _lineage(job):
+    """One cut and its revisions: the project version plus how the cut is made. A new plan's first cut, an ordinary Cut export
+    and the Cut tab's own build are separate lineages; a revision of one of them is not."""
+    kind = "export" if job.get("export") else "plan" if job.get("plan_ref") else "cut"
+    return "%s:%s" % (job.get("version") or "main", kind)
+
+
+def frame_evidence(d, job, round_, mode=None):
+    """Complete frame sheets for this round (editing.md section 0c): every decoded frame of the cut when it is the first finished
+    cut of its lineage, 2 frames a second when it is a later revision, and every decoded frame of each source clip that has not
+    had its first-pass review (a replacement clip counts as new, judged by content). Never raises; a failed scan leaves the
+    round's frame review incomplete, and the Editor review with it."""
+    import edit_engine
+
+    out = {"complete": False, "mode": mode, "problem": None, "cut": None, "clips": []}
+    try:
+        ff, fp = _tools()
+        edir = edit_model.edit_dir(d, job.get("version"))
+        lineage = _lineage(job)
+        ledger = FR.read_ledger(edir)
+        mode = mode or FR.cut_mode(ledger, lineage)
+        out.update(mode=mode, lineage=lineage)
+        qc = os.path.join(os.path.dirname(os.path.dirname(round_["file"])), "qc")
+        stem = os.path.splitext(os.path.basename(round_["file"]))[0]
+        timeline = round_.get("timeline") or {}
+        cut = FR.evidence(round_["file"], os.path.join(qc, stem, "frames"), mode, ff, fp, timeline=timeline, edit=round_.get("edit"))
+        out["cut"] = FR.summary(cut)
+        clips, seen = [], set()
+        for seg in timeline.get("segments") or []:
+            path = edit_engine.clip_path(seg, job.get("clips_dir") or "", d)
+            if path not in seen and os.path.isfile(path):
+                seen.add(path)
+                clips.append((os.path.basename(path), path))
+        for name, path, ident in FR.pending_clips(ledger, clips):
+            rec = FR.evidence(path, os.path.join(qc, "clips", "%s-%s" % (os.path.splitext(name)[0], ident[:8]), "frames"), "full", ff, fp)
+            out["clips"].append(FR.summary(rec))
+        problems = [("the cut: " + (cut.get("error") or cut["status"]))] if cut["status"] != "complete" else []
+        problems += ["%s: %s" % (c.get("file") and os.path.basename(c["file"]), c.get("error") or c["status"]) for c in out["clips"] if c["status"] != "complete"]
+        out["problem"] = "; ".join(problems) or None
+        out["complete"] = not problems
+    except Exception as e:  # a broken scan must never break a render
+        out["problem"] = "the frame scan did not run: %s" % str(e)[-160:]
+    return out
 
 
 def _json(path, default=None):
@@ -379,9 +425,11 @@ def make_plan(pid, kept_files, log=None):
     script = beat_script(order, items)
     if main_impact and not any(shot.get("story_peak") is True for shot in order):
         script = [{**shot, "story_peak": True} if shot["id"] == main_impact else shot for shot in order]
+    fps, fps_why = edit_model.edit_rate(d, p.get("_version"), [i["path"] for i in items], p.get("project"), fp)
     plan = edit_plan.draft(pid, (p.get("project") or {}).get("title") or pid, story_line(d, p, script), script, items, mat, flaws, sng,
                            st.get("direction") or "", deck(), st.get("deck_style"), edit_log(), (p.get("project") or {}).get("target_seconds"),
-                           music=((p.get("project") or {}).get("format") == "music_video"))
+                           music=((p.get("project") or {}).get("format") == "music_video"), fps=fps)
+    plan["fps_why"] = fps_why
     if plan.get("status") == "empty":
         return {"ok": False, "msg": plan["msg"]}
     plan["direction_from"] = st.get("direction_from")
@@ -562,6 +610,7 @@ def _start_preview(d, job):
                                "made_by": "editor" if pending and pending.get("editor") else "studio_edit_engine",
                                "from_round": pending.get("from_round") if pending else None,
                                "change_time": pending.get("change_time") if pending else None})
+                rounds[-1]["frames"] = frame_evidence(d, job, rounds[-1])
                 if pending and pending.get("room_proposal"):
                     rounds[-1]["room_proposal"] = pending["room_proposal"]
                 V.update_job(d, job["pid"], rounds=rounds)
@@ -717,7 +766,7 @@ def _review_state(d, job):
             "error": job.get("error"), "check": job.get("check"), "preview_only": job.get("preview_only", False),
             "job": job["pid"], "reviewing": reviewing, "export": bool(job.get("export")),
             "rounds": [{**{k: r.get(k) for k in ("file", "score", "reason", "strips", "review", "timeline", "check", "checker",
-                                                  "made_by", "checker_required", "built_at", "from_round", "change_time", "seen", "watched", "approved", "note_review", "ratings")},
+                                                  "made_by", "checker_required", "built_at", "from_round", "change_time", "seen", "watched", "approved", "note_review", "ratings", "frames")},
                         "gates": edit_review.cut_gates(r)} for r in rounds],
             "kept_round": job.get("kept_round", len(rounds) - 1),
             "pins": job.get("pins") or [], "timeline": rounds[-1]["timeline"] if rounds else None}
@@ -1040,10 +1089,20 @@ def start_editor_review(pid, body, automatic=False):
             if not round_.get("strips") or any("segment" not in s for s in round_["strips"]):
                 round_["strips"] = edit_review.frame_strips(round_["file"], round_["timeline"],
                                                             job.get("score_plan") or {}, _tools()[0])
+            frames = round_.get("frames") or {}
+            mode_now = FR.cut_mode(FR.read_ledger(edit_model.edit_dir(d, job.get("version"))), _lineage(job))
+            if not frames.get("complete") or frames.get("mode") != mode_now:
+                round_["frames"] = frames = frame_evidence(d, job, round_, mode_now)
+                V.update_job(d, job["pid"], rounds=rounds)
             round_["review"] = edit_review.editor_review(
                 pid, d, round_["strips"], round_["score"], timeline=round_["timeline"], edit=_round_edit(job, index),
                 notes=[n for n in job.get("pins") or [] if n.get("result_round") == index or n["round"] == index],
-                fight_cues=fight_wiring.beat_map(d) if fight_wiring.enabled(p) else None)
+                fight_cues=fight_wiring.beat_map(d) if fight_wiring.enabled(p) else None, frames=frames)
+            reviewed = round_["review"].get("frames") or {}
+            if round_["review"].get("status") == "done" and reviewed.get("complete"):
+                outcome = ("%d findings" % len(round_["review"].get("findings") or [])) if round_["review"].get("findings") else "no issue raised"
+                FR.record_review(edit_model.edit_dir(d, job.get("version")), frames["lineage"], frames["cut"],
+                                 frames.get("clips") or [], outcome, reviewed.get("opened"), index)
             round_["checker_required"] = True
             round_["checker"] = edit_review.independent_cut_check(
                 d, round_.get("strips") or [], round_.get("timeline") or {}, round_.get("made_by") or "studio_edit_engine")
