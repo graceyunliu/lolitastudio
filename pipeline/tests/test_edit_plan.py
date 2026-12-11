@@ -225,8 +225,11 @@ def test_plan(pd):
     pkm = [m["card"] for s in flat if s["peak"] for m in s["moves"]]
     check("the peak comes in with the zoom-blur burst (with a punch), your direction", pkm == ["zoom_blur_burst"] and
           any(s.get("burst") and s.get("punch") for s in P["draft_edit"]["segments"]), pkm)
-    check("one look for the film: teal shadows, gold highlights, set on the draft edit", (P.get("look") or {}).get("name") == "teal_gold"
-          and P["draft_edit"]["grade"].get("look") == "teal_gold", P.get("look"))
+    # The look follows the deck: 仙侠 gets the one teal and gold look only while the deck prefers it. Grace, Dec 10 2026 (L090): no
+    # look by default, so a deck that no longer prefers it gives the draft no look at all (grade changes are not part of the frame review work).
+    prefers = edit_plan.lean(autoedit.deck(), "xianxia", "one_look_grade") == "prefer"
+    check("one look for the film only where the deck prefers it (teal shadows, gold highlights), none otherwise", ((P.get("look") or {}).get("name") == "teal_gold"
+          and P["draft_edit"]["grade"].get("look") == "teal_gold") if prefers else (not P.get("look") and not P["draft_edit"]["grade"].get("look")), (prefers, P.get("look")))
     sheets = P.get("sheets") or []
     check(f"R6: frame sheets at the joins inside a place ({sum(1 for s in sheets if s['kind'] == 'join')}) and at the ends of long pieces",
           any(s["kind"] == "join" and s["between"] == ["S05", "S05"] for s in sheets) and all(os.path.exists(os.path.join(pd, "edit", s["file"])) for s in sheets), sheets)
