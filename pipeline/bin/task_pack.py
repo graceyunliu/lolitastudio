@@ -317,6 +317,12 @@ def scope_pack(pack, directory, root, group_id, task_dir):
         elif pack["name"] == "video_review" and src == "bibles/" and os.path.basename(row["path"]) == "characters.yaml":
             # The per-group look table below replaces the whole cast bible for this reviewer.
             continue
+        elif src == "structure/" and os.path.basename(row["path"]).startswith("stills-check-"):
+            # Dec 11, luozhen-yangye-3: every stills check writes two files into structure/, and each became required
+            # reading for every prompt task. After six checks the Creative Director opened the first and the last, and
+            # G8's direction was thrown away ("agent skipped required knowledge": checks 2 to 5). A prompt is written
+            # from the plan and the kept still, not from the review log of stills that were replaced.
+            continue
         elif src == "media/clips/":
             replaced.add(src)
             if clip_belongs(os.path.basename(row["path"]), group):

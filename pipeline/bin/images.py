@@ -93,8 +93,17 @@ def ref_legend(refs, lab):
     return " Attached images, in order: " + "; ".join(f"image {i + 1}: {lab.get(r, 'reference')}" for i, r in enumerate(refs)) + "."
 
 
-def master_label(m):
+FACE_ONLY_ROLE = "keep this person's face and build only; their hair and costume for this scene are given in the prompt"
+
+
+def master_label(m, d=None, scene=None):
+    """What a reference picture is for. When the bible gives this person a look of their own for the shot's scene, the
+    picture is for the face only (Dec 11, luozhen-yangye-3: the label said 'face, hair and costume exactly' while the
+    prompt asked for the apartment look, and the stills check sent the disagreement to Grace four times)."""
     import masterroles                     # a phoenix or fox master is not "this person" (2026-11-28)
+    if d and scene not in (None, "") and (m.get("kind") or "character") == "character" and not masterroles.is_creature(m) \
+            and scene_look(d, str(m.get("id")), scene):
+        return f"{m.get('id')}, {FACE_ONLY_ROLE}"
     return f"{m.get('id')}, {masterroles.role(m, ROLE)}"
 
 
@@ -122,42 +131,86 @@ def shot_ref_ids(p, shot):
     return seen
 
 
-def scene_look(d, who, scene):
-    """A character's hair and costume for one scene, from bibles/characters.yaml when the bible splits the character by
-    scene (a key such as age_28_scenes2_3 with hair/wardrobe). None when it does not. Dec 7, 罗真与杨也: the master shows
-    her scene 1 coat and loose hair, and scene 2 and 3 stills kept copying them."""
+def bible_name(d, who):
+    """The bible name a reference id stands for ("luozhen" -> "罗真"), or `who` itself. Dec 11, luozhen-yangye-3: a picture
+    added on the References tab is filed under a Latin id with `character: 罗真`; looked up by that id the bible has no
+    row, so her per-scene look never reached the prompt."""
+    import videogen
+    try:
+        for m in videogen.project_masters(d):
+            if str(m.get("id")) == str(who):
+                names = videogen.master_people(m)
+                if names:
+                    return names[0]
+    except Exception:                                 # no project.yaml to read: the name is used as given
+        pass
+    return who
+
+
+def _scene_numbers(scene):
+    """The scene numbers in a scene id: "2" -> {"2"}, "第2场+第3场 · 公寓" -> {"2", "3"}."""
+    s = str(scene)
+    found = re.findall(r"第\s*(\d+)\s*场", s)
+    return set(found) if found else ({s} if s else set())
+
+
+def _look_for_scene(c, scene):
+    """The bible row for one character's look in one scene, or None. Two shapes are read: a key that ends in scenes2_3
+    (hair/wardrobe/makeup), and the shape the visual bibles step writes, e.g. 「公寓造型（过去线，第2/3场，固定不变）」
+    with 发型/服装/妆容 (Dec 11, luozhen-yangye-3: that shape was not read, so every prompt said to keep the reference
+    picture's hair and costume and the stills check kept asking which of the two was right)."""
+    want = _scene_numbers(scene)
+    for key, look in c.items():
+        if not isinstance(look, dict):
+            continue
+        m = re.search(r"scenes?_?((?:\d+_?)+)$", str(key))
+        if m:
+            nums = set(m.group(1).strip("_").split("_"))
+        else:
+            m = re.search(r"第\s*([\d\s/、,，和+及与]+)\s*场", str(key))
+            nums = set(re.findall(r"\d+", m.group(1))) if m else set()
+        if nums & want:
+            return look
+    return None
+
+
+def _bible_row(d, who):
     import yaml
     try:
         b = yaml.safe_load(open(os.path.join(d, "bibles", "characters.yaml"), encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):
         return None
-    c = (b.get("characters") if isinstance(b.get("characters"), dict) else b).get(who) if isinstance(b, dict) else None
-    if not isinstance(c, dict) or scene in (None, ""):
+    if not isinstance(b, dict):
         return None
-    for key, look in c.items():
-        m = re.search(r"scenes?_?((?:\d+_?)+)$", str(key))
-        if m and isinstance(look, dict) and str(scene) in m.group(1).strip("_").split("_"):
-            parts = [str(look[k]) for k in ("hair", "wardrobe", "makeup") if look.get(k)]
-            return "; ".join(parts) or None
-    return None
+    rows = b.get("characters") if isinstance(b.get("characters"), dict) else b
+    c = rows.get(who)
+    if not isinstance(c, dict):
+        c = rows.get(bible_name(d, who))
+    return c if isinstance(c, dict) else None
+
+
+def scene_look(d, who, scene):
+    """A character's hair and costume for one scene, from bibles/characters.yaml when the bible splits the character by
+    scene (a key such as age_28_scenes2_3 with hair/wardrobe). None when it does not. Dec 7, 罗真与杨也: the master shows
+    her scene 1 coat and loose hair, and scene 2 and 3 stills kept copying them. `who` is a bible name or a reference id."""
+    c = _bible_row(d, who)
+    if c is None or scene in (None, ""):
+        return None
+    look = _look_for_scene(c, scene)
+    if look is None:
+        return None
+    parts = [str(look[k]) for k in ("hair", "发型", "wardrobe", "服装", "makeup", "妆容") if look.get(k)]
+    return "; ".join(parts) or None
 
 
 def scene_never(d, who, scene):
     """Words the bible rules out for a character in one scene (`never:` under the scene's look), e.g. 罗真 in scenes 2
     and 3: low bun. Dec 7: Grace's correction (the bun is on top of her head) as a check in code, not a reminder."""
-    import yaml
-    try:
-        b = yaml.safe_load(open(os.path.join(d, "bibles", "characters.yaml"), encoding="utf-8")) or {}
-    except (OSError, yaml.YAMLError):
+    c = _bible_row(d, who)
+    if c is None or scene in (None, ""):
         return []
-    c = (b.get("characters") if isinstance(b.get("characters"), dict) else b).get(who) if isinstance(b, dict) else None
-    if not isinstance(c, dict) or scene in (None, ""):
-        return []
-    for key, look in c.items():
-        m = re.search(r"scenes?_?((?:\d+_?)+)$", str(key))
-        if m and isinstance(look, dict) and str(scene) in m.group(1).strip("_").split("_"):
-            return [str(x) for x in (look.get("never") or [])]
-    return []
+    look = _look_for_scene(c, scene)
+    return [str(x) for x in ((look or {}).get("never") or [])]
 
 
 def look_violations(d, people_scenes, text):
@@ -196,8 +249,12 @@ def people_line(p, shot):
     if videogen.is_insert(shot):
         return None
     ppl = shot_people(shot)
-    ppl += [str(m.get("id")) for m in p.get("masters") or [] if (m.get("kind") or "character") == "character"
-            and str(m.get("id")) in str(shot.get("decision") or "") and str(m.get("id")) not in ppl]
+    for m in p.get("masters") or []:                  # a person the decision names by their reference id
+        mid = str(m.get("id"))
+        if (m.get("kind") or "character") == "character" and mid in str(shot.get("decision") or ""):
+            name = (videogen.master_people(m) or [mid])[0]   # Dec 11: "luozhen" beside 罗真 read as a third and fourth person
+            if name not in ppl and mid not in ppl:
+                ppl.append(name)
     return f"People in frame: {', '.join(ppl)} and nobody else, not even the back of a head or a shoulder of anyone else." if ppl else None
 
 
@@ -208,8 +265,10 @@ def frame_people(d, shot):
     ppl = shot_people(shot)
     for m in videogen.project_masters(d):
         mid = str(m.get("id"))
-        if (m.get("kind") or "character") == "character" and mid in str(shot.get("decision") or "") and mid not in ppl:
-            ppl.append(mid)
+        if (m.get("kind") or "character") == "character" and mid in str(shot.get("decision") or ""):
+            name = (videogen.master_people(m) or [mid])[0]   # the bible name the picture stands for, once
+            if name not in ppl and mid not in ppl:
+                ppl.append(name)
     return ppl
 
 
@@ -236,7 +295,7 @@ def shot_prompt(p, P, shot, layout_line=None, which="start", aspect="9:16"):
     looks = {w: scene_look(p.get("_dir") or "", w, shot.get("scene")) for w in who} if who else {}
     if who and any(looks.values()):
         parts.append("Use the attached reference images for each character's face and proportions only; their hair and costume in this scene: "
-                     + "; ".join(f"{w}: {l}" for w, l in looks.items() if l) + ".")
+                     + "; ".join(f"{bible_name(p.get('_dir') or '', w)}: {l}" for w, l in looks.items() if l) + ".")
     elif who:
         parts.append("Use the attached reference images for each character's face, hair and costume; keep them identical.")
     if people_line(p, shot):
@@ -344,7 +403,7 @@ def build_prompt(d, p, P, shots, media, key):
         if rf:
             lab[rf] = "the approved scene to re-frame"
         for m in refs:
-            lab[resolve(d, sd, m["file"])] = master_label(m)
+            lab[resolve(d, sd, m["file"])] = master_label(m, d, shot.get("scene"))
         if view:
             lab[view] = "layout guide only (where each person stands and how big they are; not its colors or shapes)"
         text = text.rstrip() + ref_legend([a_ for a_ in attach if a_], lab)
@@ -915,7 +974,7 @@ def frame_plan(d, p, P, shots, media, shot, shot_id, which, fix, provider, dry=F
             r_ = resolve(d, sd, m["file"])
             if r_ not in refs:
                 refs.append(r_)
-                lab[r_] = master_label(m)
+                lab[r_] = master_label(m, d, shot.get("scene"))
     src_id = None
     if which == "end":
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

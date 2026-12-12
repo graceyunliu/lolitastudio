@@ -2,6 +2,13 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-12 06:15: Scene looks read from the visual bibles; face-only labels; stills checks not required reading
+- Dec 11, luozhen-yangye-3, second night of stills (patch from Grace).
+- The look a bible gives a person for a scene is now read in both shapes: a key ending in scenes2_3 (hair/wardrobe/makeup) and the visual bibles step's 「公寓造型（过去线，第2/3场…）」 with 发型/服装/妆容. A scene id such as 第2场+第3场 matches a look written for scene 2 or 3. A reference id (luozhen) is looked up through its master's bible name (罗真).
+- When the bible dresses a person for the shot's scene, their reference picture is labelled "face and build only" (images.master_label, videogen.shot_masters), so the label and the prompt agree and the stills check stops sending that disagreement to Grace.
+- A decision that names a reference id no longer adds it to "People in frame" beside the person it stands for.
+- Stills-check files in `structure/` are no longer required reading for prompt tasks (task_pack.scope_pack): after six checks the Creative director opened only the first and last, and a group's direction was thrown away.
+
 ## 2026-12-12 05:07: Music bank: scanner, matcher, Cut tab row (AGE-462)
 - AGE-462: music bank. Measure each song once, match the bank to the rough cut, show two matches in the Cut tab.
 - Scanner (`bin/music_bank.py`): audio files in `music source/` whose sha1 is not in `kb/shenmei/songs-data.json` are measured once (song.py, sections, quiet breaks, loudness per second) and appended to songs-data.json and songs.md. The same sound under another name is never measured again; a mix over 20 min only gets loudness and track starts; the mp4 is skipped. It runs in the background when Studio starts and behind "Scan the folder" in the Cut tab.

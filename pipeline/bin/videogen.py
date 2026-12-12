@@ -594,6 +594,21 @@ def video_prop_refs(d, unit):
     return list(refs.items())
 
 
+def _row_scene(d, shot, row=None):
+    """The scene a shot, or a beat (by its first shot), belongs to; None when it cannot be told."""
+    r = row if row is not None else _shot_row(d, shot)
+    if isinstance(r, dict) and r.get("scene"):
+        return r.get("scene")
+    for sid in (r.get("shots") or []) if isinstance(r, dict) else []:
+        try:
+            scene = (_shot_row(d, sid) or {}).get("scene")
+        except Exception:
+            scene = None
+        if scene:
+            return scene
+    return None
+
+
 def shot_masters(d, shot, row=None):
     """The reference images a shot or beat must be sent with, from project.yaml `masters:` (id -> file, approved).
     A name that is a master id (or the file name of a master) uses that master's file, which must exist and be approved.
@@ -626,7 +641,10 @@ def shot_masters(d, shot, row=None):
             if not path:
                 missing.append((name, why))
                 continue
-            note = note or f"{m['id']}, {_mroles().role(m, MASTER_ROLE)}"
+            if not note:
+                import images                          # face only when the bible dresses this person for the shot's scene
+                note = images.master_label(m, d, _row_scene(d, shot, row)) \
+                    if (m.get("kind") or "character") == "character" else f"{m['id']}, {_mroles().role(m, MASTER_ROLE)}"
         else:                                          # no masters entry: the old convention
             path = None
             for c in (os.path.join(d, "masters", name), os.path.join(d, name)) + ((name,) if os.path.isabs(name) else ()):
