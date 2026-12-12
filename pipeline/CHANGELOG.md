@@ -2,6 +2,12 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-12 07:12: Dialogue cuts get no automatic song; one re-read try for beat prompts; take review sees approvals
+- Dec 12, luozhen-yangye-3 testing, three fixes from Grace's tester patches.
+- A dialogue project's cut no longer picks up a lone song file on its own (autoedit.is_dialogue); Grace sets a song herself if she wants one.
+- A beat prompt whose seat skipped a required file (prompts.yaml, source-provenance.yaml) gets one more try that names the skipped files before the six prompts are thrown away. Any other error still fails at once; a second skip fails.
+- The take review reads shots with the active version's overrides and the approvals in review.yaml laid over them (capability_runner._shots_with_approvals), so a room master whose start frame is approved no longer looks unapproved ("S02: approve a master for 展厅 in Scenes").
+
 ## 2026-12-12 07:04: A beat's people are found by bible name as well as picture id
 - Dec 12, luozhen-yangye-3 G4: the beat was refused ("not in the start frame: 罗真 (S14)") although her approved picture goes with the Dreamina take. Her picture is filed as `luozhen` with `character: 罗真`, but blocking names her 罗真.
 - lgc.referenced_people(p) now counts both a picture's id and the bible names it carries (`cast:`, `character:`), and group_info uses it for the presence check. An unapproved picture, or one without a file, still does not count.

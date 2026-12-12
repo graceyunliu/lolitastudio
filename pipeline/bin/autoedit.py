@@ -126,6 +126,11 @@ def _direction_settings(edir):
         return yaml.safe_load(file) or {}
 
 
+def is_dialogue(p):
+    """A project with the dialogue module: the clips' own sound carries the lines, so no song is picked for it on its own."""
+    return "dialogue" in ((p.get("project") or {}).get("modules") or [])
+
+
 def keep_sound_on(p, saved):
     """Keep the clips' own sound unless Grace turned it off: a project with the dialogue module defaults to on, since
     stripping the clips' sound removes every spoken line (Dec 7: the first film of 罗真与杨也 came out silent)."""
@@ -545,7 +550,7 @@ def make_plan(pid, kept_files, log=None):
     log("repair pass")
     flaws, new = edit_repair.run(d, edir, [i["path"] for i in items], mat, durs)
     sng = _json(os.path.join(edir, "song.json"))
-    if not sng:
+    if not sng and not is_dialogue(p):      # Dec 12: a dialogue film gets no song unless Grace sets one herself
         c = song_candidates(d, media)
         if len(c) == 1:
             r = set_song(pid, path=c[0])

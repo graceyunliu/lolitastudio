@@ -875,7 +875,21 @@ Group plan:
     result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=schema)
     if result.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
-    failed = _verify_execution(project, task, result, card, pipe)
+    exc = _verify_execution(project, task, result, card, pipe, soft=True)
+    if isinstance(exc, Exception):
+        # Dec 12 (tester, luozhen-yangye-3): all six beat prompts were thrown away because the seat did not reopen one or two
+        # project files (prompts.yaml, source/source-provenance.yaml). Like the Cinematographer's first plan (Dec 10), one more
+        # try names what was skipped before the work is given up.
+        if "skipped required knowledge" not in str(exc) and "no successful Read" not in str(exc):
+            return tasks.transition(project, task["id"], "failed", detail=str(exc), pipe=pipe)
+        tasks.set_progress(project, task["id"], "reading the files it skipped", pipe=pipe)
+        result = room.call_seat(seat, "task", prompt + f"\n\nYour last answer was refused: {exc}. Open every file in the list above with Read "
+                                "(those first), then answer.", system, directory, room=str(project), turn=task["id"] + "-reread", response_schema=schema)
+        if result.get("status") != "ok":
+            return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
+        failed = _verify_execution(project, task, result, card, pipe, receipt_file="execution-reread.yaml")
+    else:
+        failed = exc
     if failed:
         return failed
     tasks.save_artifact(project, task["id"], result["artifact"], pipe=pipe)
@@ -1507,6 +1521,28 @@ The prompt field is exactly the text the video model reads, nothing else: what i
     return tasks.transition(project, task["id"], "needs_approval", detail="Prompt staged; Studio has not changed groups.yaml or spent credits.", pipe=pipe)
 
 
+def _shots_with_approvals(directory, project):
+    """shots.yaml rows with the active version's overrides and the approvals from review.yaml laid over them, the way
+    lgc.load reads them. Dec 12, luozhen-yangye-3: the take review read the bare shots.yaml, where no shot has a
+    keeper_still (approvals live in review.yaml), so every room master looked unapproved and G1's review failed
+    ("S02: approve a master for 展厅 in Scenes") although S01's start frame was approved."""
+    shots = [dict(r) for r in tasks.task_pack._shots(directory)]
+    pr = (project or {}).get("project") or {}
+    versions = pr.get("versions") or []
+    av = pr.get("active_version") or (versions[0].get("id") if versions and isinstance(versions[0], dict) else None)
+    review_file = os.path.join(directory, "review.yaml")
+    rv = (tasks._load(review_file) if os.path.isfile(review_file) else None) or {}
+    approvals = rv.get(av or "_") or {}
+    for row in shots:
+        override = (row.get("versions") or {}).get(av) if av else None
+        if isinstance(override, dict):
+            row.update(override)
+        extra = approvals.get(row.get("id"))
+        if isinstance(extra, dict):
+            row.update(extra)
+    return shots
+
+
 def video_review_references(directory, group, clip):
     """Use recorded still references where present, plus the group's approved room and prop masters."""
     import blocking
@@ -1515,7 +1551,7 @@ def video_review_references(directory, group, clip):
     import videogen
 
     project = tasks._load(os.path.join(directory, "project.yaml"))
-    shots = tasks.task_pack._shots(directory)
+    shots = _shots_with_approvals(directory, project)
     selected = tasks.task_pack.group_shots(directory, group)
     scenes = blocking.load_scenes(directory)
     refs = {}
