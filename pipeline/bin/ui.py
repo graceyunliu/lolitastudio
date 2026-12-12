@@ -32,6 +32,7 @@ import edit_engine  # noqa: E402  (the one render engine, auto-edit Phase 1, Nov
 import edit_model  # noqa: E402  (edit/edit.yaml, migration)
 import autoedit  # noqa: E402  (auto-edit Phase 2: song, direction, repair pass, plan card, inbox)
 import music_bank  # noqa: E402  (AGE-462: the music bank)
+import debrief  # noqa: E402  (AGE-418: the end-of-film debrief)
 import character_bibles  # noqa: E402
 import edit_learning  # noqa: E402
 import audience  # noqa: E402
@@ -610,7 +611,7 @@ def state(pid):
         refs_need=lgc.refs_needed(p, shots, d), recurring_cast=sorted(lgc.recurring_cast(d)),
         shots=out_shots, kept_stills=kept, beats=beats, beat_frames=1, cut_fill=1, room=1, cut=cut, cut_look=cut_look, final_cut=final_cut, edited=edited_cuts(d, p),
         gate_notes={g: _gate_note(d, g) for g in lgc.PHASES}, release_platforms=lgc.release_platforms(p),
-        release_package=os.path.isfile(os.path.join(d, "release", "release-package.yaml")), release_record=p.get("release") if isinstance(p.get("release"), dict) else {},
+        debrief=debrief.state(d), release_package=os.path.isfile(os.path.join(d, "release", "release-package.yaml")), release_record=p.get("release") if isinstance(p.get("release"), dict) else {},
                 renders=renders[:8], keys=keys, inbox=inbox_files, inbox_dir=inbox,
         skin=studio_settings().get("skin", "plain"),
         bible=pr.get("bible"), dev=dev_state(d, p), preproduction=preproduction, taste_health=knowledge_feedback.project_health(pid, lgc.ROOT), knowledge_health=knowledge_health_service.compact(), scenes=(ensure_scene_sheets(pid) and None) or scenes_info(pid, loaded), scene_tools=scene_tools(pid), script=script_info(d), idea=story_idea(d), shotlist=_doc_info(d, "shotlist"),
@@ -1571,6 +1572,10 @@ def lock_cut(pid, body):
         release_record.write_record(d)
     except Exception as exc:  # noqa: BLE001
         print(f"release record not written: {exc}", file=sys.stderr)
+    try:                      # AGE-418: the debrief opens by itself when a cut is locked
+        debrief.open_debrief(d)
+    except Exception as exc:  # noqa: BLE001
+        print(f"debrief not opened: {exc}", file=sys.stderr)
     return {"ok": True}
 
 
@@ -4353,7 +4358,7 @@ WRITERS = {"motion": lambda pid, sid, text: set_motion_prompt(pid, sid, text),
 TT_SCOPES = "user.info.basic,video.upload"
 TT_PENDING = {}            # state -> code_verifier (one sign-in at a time)
 PORT = [8777]
-APPROVAL_ROUTES = ("/api/review", "/api/beat_review", "/api/lockcut", "/api/edit/approve", "/api/edit/fit", "/api/edit/note", "/api/story-concepts/decide")   # record who approved (bin/approvals.py)
+APPROVAL_ROUTES = ("/api/review", "/api/beat_review", "/api/lockcut", "/api/edit/approve", "/api/edit/fit", "/api/edit/note", "/api/story-concepts/decide", "/api/debrief/decide")   # record who approved (bin/approvals.py)
 
 
 def _tt_redirect():
@@ -4948,6 +4953,10 @@ class H(BaseHTTPRequestHandler):
             if u.path == "/api/music_bank/scan":          # AGE-462: measure only the songs that are new in the music source folder
                 started = music_bank.scan_in_background(ffmpeg=autoedit._tools()[0], ffprobe=autoedit._tools()[1])
                 return self._send(200, {"ok": True, "msg": "Measuring the new songs." if started else "The music bank is already being scanned."})
+            if u.path == "/api/debrief/answer":
+                return self._send(200, debrief.answer(self.pid, body.get("picks") or {}))
+            if u.path == "/api/debrief/decide":
+                return self._send(200, debrief.decide(self.pid, str(body.get("id") or ""), bool(body.get("approve")), approvals.stamp(approvals.of(body))))
             if u.path == "/api/music_bank/pick":
                 r = autoedit.pick_bank_song(self.pid, body.get("file"), body.get("start"))
                 if r.get("ok"):
