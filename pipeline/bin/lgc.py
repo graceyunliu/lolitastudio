@@ -1884,6 +1884,19 @@ def anchor_id(g):
     return str(a) if a is not None and str(a) in shots_ else (shots_[0] if shots_ else None)
 
 
+def referenced_people(p):
+    """Who an approved master picture stands for: its id, and the bible names it carries (`cast:`, `character:`).
+    Dec 12, luozhen-yangye-3 G4: 罗真's picture is filed as `luozhen` with `character: 罗真`, but blocking names her 罗真,
+    so the beat was refused ("not in the start frame: 罗真 (S14)") although her picture goes with the take."""
+    import videogen as V
+    out = set()
+    for m in p.get("masters") or []:
+        if isinstance(m, dict) and m.get("approved") and m.get("file"):
+            out.add(str(m.get("id")))
+            out.update(V.master_people(m))
+    return out
+
+
 def group_info(d, p, shots, g, groups=None):
     """Everything about one beat: its shots, time span, anchor frame, presence check and the assembled prompt."""
     by = {s["id"]: s for s in shots}
@@ -1917,7 +1930,7 @@ def group_info(d, p, shots, g, groups=None):
     present = set((anchor.get("blocking") or {}).keys())
     # Dec 7, 罗真与杨也 G01: someone who walks into a later shot of the beat is not "missing" from the start frame when
     # their approved reference image goes with the take (Dreamina gets the masters); only an unreferenced person is.
-    refd = {str(m.get("id")) for m in (p.get("masters") or []) if isinstance(m, dict) and m.get("approved") and m.get("file")}
+    refd = referenced_people(p)
     present |= refd if "dreamina" in str(g.get("model") or resolve_model(p, anchor)[0]) else set()
     missing = []
     if g.get("input_mode") != "reference_images":

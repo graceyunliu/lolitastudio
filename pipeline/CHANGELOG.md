@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-12 07:04: A beat's people are found by bible name as well as picture id
+- Dec 12, luozhen-yangye-3 G4: the beat was refused ("not in the start frame: 罗真 (S14)") although her approved picture goes with the Dreamina take. Her picture is filed as `luozhen` with `character: 罗真`, but blocking names her 罗真.
+- lgc.referenced_people(p) now counts both a picture's id and the bible names it carries (`cast:`, `character:`), and group_info uses it for the presence check. An unapproved picture, or one without a file, still does not count.
+
 ## 2026-12-12 06:15: Scene looks read from the visual bibles; face-only labels; stills checks not required reading
 - Dec 11, luozhen-yangye-3, second night of stills (patch from Grace).
 - The look a bible gives a person for a scene is now read in both shapes: a key ending in scenes2_3 (hair/wardrobe/makeup) and the visual bibles step's 「公寓造型（过去线，第2/3场…）」 with 发型/服装/妆容. A scene id such as 第2场+第3场 matches a look written for scene 2 or 3. A reference id (luozhen) is looked up through its master's bible name (罗真).
