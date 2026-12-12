@@ -7,10 +7,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
-import wave
 
-import numpy as np
 import yaml
+from PIL import Image
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bin"))
 import capability_runner as runner
@@ -20,30 +19,18 @@ import task_pack
 if not shutil.which("ffmpeg"):
     print("take evidence: ffmpeg not installed, skipped")
     sys.exit(0)
-import cv2
 
 
-def make_clip(path, jump_at=24, with_sound=True, frames=72, color=60):
-    """3 s at 24 fps: a white square drifts, then jumps at `jump_at`; sound clicks at 1.0 s (the jump) and 2.0 s (nothing happens)."""
-    raw = path + ".raw.mp4"
-    w = cv2.VideoWriter(raw, cv2.VideoWriter_fourcc(*"mp4v"), 24, (320, 180))
-    for i in range(frames):
-        f = np.full((180, 320, 3), color, np.uint8)
-        x = 10 + (i * 3 if i < jump_at else 200)
-        cv2.rectangle(f, (x, 60), (x + 40, 100), (255, 255, 255), -1)
-        w.write(f)
-    w.release()
-    if not with_sound:
-        os.replace(raw, path)
-        return
-    sr = 16000
-    a = np.zeros(sr * 3, np.float32)
-    for t in (1.0, 2.0):
-        a[int(t * sr):int(t * sr) + 400] = 0.8 * np.sin(np.arange(400) * 0.5)
-    wav = path + ".wav"
-    wf = wave.open(wav, "wb")
-    wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes((a * 32767).astype(np.int16).tobytes()); wf.close()
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-i", wav, "-c:v", "copy", "-c:a", "aac", "-shortest", path], check=True)
+def make_clip(path, with_sound=True, shade="0x3c3c3c"):
+    """3 s at 24 fps: a white square drifts, then jumps at 1.0 s; sound clicks at 1.0 s (the jump) and 2.0 s (nothing happens)."""
+    graph = (f"color=c={shade}:s=320x180:r=24:d=3[bg];color=c=white:s=40x40:r=24:d=3[sq];"
+             "[bg][sq]overlay=x='if(lt(t,1),10+t*72,200)':y=60[v]")
+    cmd = ["ffmpeg", "-v", "error", "-y", "-filter_complex", graph]
+    if with_sound:
+        cmd += ["-f", "lavfi", "-i", "aevalsrc='if(between(t,1,1.025)+between(t,2,2.025),0.8*sin(2*PI*440*t),0)':s=16000:d=3", "-c:a", "aac", "-map", "[v]", "-map", "0:a"]
+    else:
+        cmd += ["-map", "[v]"]
+    subprocess.run(cmd + ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-shortest", path], check=True)
 
 
 class TakeEvidence(unittest.TestCase):
@@ -61,7 +48,7 @@ class TakeEvidence(unittest.TestCase):
         self.assertEqual(out["missing_references"], ["approved start still", "planned end"])
         self.assertAlmostEqual(out["times"]["middle"], 1.5, 2)
         still = os.path.join(self.tmp, "start.png")
-        cv2.imwrite(still, np.full((180, 320, 3), 90, np.uint8))
+        Image.new("RGB", (320, 180), (90, 90, 90)).save(still)
         out = te.three_frame_sheet(self.clip, os.path.join(self.tmp, "three2.jpg"), still, still, "next shot start still")
         self.assertEqual(out["missing_references"], [])
 
@@ -78,7 +65,7 @@ class TakeEvidence(unittest.TestCase):
 
     def test_light_row_needs_two_takes_and_shows_the_sun(self):
         other = os.path.join(self.tmp, "S02_v1.mp4")
-        make_clip(other, with_sound=False, color=140)
+        make_clip(other, with_sound=False, shade="0x909090")
         self.assertIsNone(te.light_row([("a", self.clip)], os.path.join(self.tmp, "l1.jpg")))
         out = te.light_row([("a", self.clip), ("b", other)], os.path.join(self.tmp, "l2.jpg"), te.sun_text({"sun": {"azimuth": 120, "elevation": "low"}}))
         self.assertEqual(out["takes"], 2)
@@ -104,7 +91,7 @@ class TakeEvidence(unittest.TestCase):
         clips = os.path.join(d, "media", "clips")
         os.makedirs(clips)
         shutil.copy(self.clip, clips)
-        make_clip(os.path.join(clips, "S02_v1.mp4"), with_sound=False, color=120)
+        make_clip(os.path.join(clips, "S02_v1.mp4"), with_sound=False, shade="0x787878")
         with open(os.path.join(d, "shots.yaml"), "w") as fh:
             yaml.safe_dump({"shots": [{"id": "S01", "scene": "A", "time": [0, 2]}, {"id": "S02", "scene": "A", "time": [2, 3]}]}, fh)
         with open(os.path.join(d, "scenes.yaml"), "w") as fh:

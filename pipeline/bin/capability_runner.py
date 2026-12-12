@@ -1654,16 +1654,16 @@ def take_evidence_pack(directory, group, clip, task_dir):
         motion = te.motion_by_frame(clip)
         if motion:
             jumps = list(jumps) + [max(motion, key=lambda row: row[1])[0]]
-    except (OSError, ValueError, cv2_error()):
+    except (OSError, ValueError, te.EvidenceError):
         motion = None
     for i, t in enumerate(te.moments(duration, plan_times, jumps)):
         try:
             strip = te.dense_strip(clip, t, os.path.join(task_dir, f"dense-{i + 1:02d}.jpg"))
             what = f"dense strip around {t:.2f}s ({strip['from']:.2f}s to {strip['to']:.2f}s, 8 frames a second), with a face crop and a crop of where the picture moves most"
-            if strip["face"] is None and not os.path.isfile(te.FACE_MODEL):
-                what += " (face model not installed: no face crop)"
+            if strip["face"] is None and te.face_tool_status():
+                what += " (no face crop: " + te.face_tool_status() + ")"
             out["images"].append((strip["file"], what))
-        except (te.EvidenceError, OSError, ValueError, cv2_error()) as exc:
+        except (te.EvidenceError, OSError, ValueError) as exc:
             out["lines"].append(f"Dense strip around {t:.2f}s could not be made ({str(exc)[:80]}).")
     # the scene light row: every kept or candidate take of this scene, one frame from each
     try:
@@ -1696,11 +1696,6 @@ def take_evidence_pack(directory, group, clip, task_dir):
     except (te.EvidenceError, OSError, ValueError) as exc:
         out["lines"].append(f"Sound evidence could not be made ({str(exc)[:80]}); say so in sound_review.")
     return out
-
-
-def cv2_error():
-    import cv2
-    return cv2.error
 
 
 def run_video_review(project, group_id, take, pipe=tasks.PIPE):

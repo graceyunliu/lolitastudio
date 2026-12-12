@@ -2,6 +2,9 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-12 02:05: Take check evidence needs only ffmpeg and Pillow (AGE-461)
+- AGE-461 items 1 to 4, dependency fix: `bin/take_evidence.py` now needs only ffmpeg and Pillow (what Studio already needs). OpenCV/numpy are used only for the face crop, and when they are missing the dense strip says "no face crop: OpenCV is not installed" instead of the review failing. Sound onsets and motion are computed without numpy.
+
 ## 2026-12-12 02:01: Take check evidence and rejection causes (AGE-461 items 1 to 5)
 - AGE-461 items 1 to 5. New `bin/take_evidence.py` makes the pictures and numbers the take check needs; it never judges.
 - Take review (`run_video_review`): the first image is a three-frame sheet (first frame beside the approved start still, a middle frame, the last frame beside the planned end or the next shot's start still; a missing picture is a grey tile and a line says so). Dense strips (8 frames a second, one second around each planned cut, hard jump and the moment of most motion) with a face crop (YuNet model in `pipeline/models/`) and a crop of where the picture moves most (labelled as motion, not a hand detector). A scene light row: one frame from each kept or candidate take of the same scene beside the scene's sun.
