@@ -1565,6 +1565,12 @@ def lock_cut(pid, body):
     if blockers:
         final["override"] = approvals.stamp(who, reason=override, checks=blockers, sha1=lgc._sha1(f))
     _review_write(d, p.get("_version"), "_cut", {"final": final})
+    try:                      # AGE-437: the release record is written when the cut is locked; it never blocks the lock
+        sys.path.insert(0, os.path.join(lgc.ROOT, "tools"))
+        import release_record
+        release_record.write_record(d)
+    except Exception as exc:  # noqa: BLE001
+        print(f"release record not written: {exc}", file=sys.stderr)
     return {"ok": True}
 
 

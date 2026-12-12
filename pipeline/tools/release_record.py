@@ -160,6 +160,18 @@ def lines(rec):
     return out
 
 
+def write_record(directory, name=None):
+    """Write release/release-record.md for a project: the record plus how often the stills check agreed with Grace
+    (AGE-437, AGE-431). Called when a cut is locked. Returns the file path."""
+    import studio_files
+    rec = record(directory)
+    text = lines(rec) + [""] + JA.report("How often the stills check and Grace agreed", JA.agreement(directory))
+    path = os.path.join(directory, "release", "release-record.md")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    studio_files.write_text(path, "\n".join(text) + "\n")
+    return path
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if not argv:

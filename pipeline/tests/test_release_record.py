@@ -70,6 +70,16 @@ with contextlib.redirect_stdout(buf):
     check("no argument", RR.main([]), 2)
     check("runs", RR.main([d]), 0)
 
+# AGE-437: locking a cut writes release/release-record.md, with the checker's agreement with Grace
+path = RR.write_record(d)
+body = open(path, encoding="utf-8").read()
+check("record file written", os.path.basename(path), "release-record.md")
+check("record file has the record and the agreement", "Release record" in body and "stills check and Grace" in body, True)
+import inspect
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bin"))
+import ui
+check("lock_cut writes it", "release_record.write_record(d)" in inspect.getsource(ui.lock_cut), True)
+
 if FAILS:
     print("\n".join(FAILS))
     sys.exit(1)
