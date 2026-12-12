@@ -105,7 +105,7 @@ def cut_gates(round_):
             "passed": technical == editor == approval == checker == "Pass"}
 
 
-def independent_cut_check(directory, strips, timeline, maker):
+def independent_cut_check(directory, strips, timeline, maker, cut_report=None):
     """A fresh checker sees only the rendered evidence and rubric, never the maker's review."""
     import room
     if maker == "independent_checker":
@@ -118,12 +118,13 @@ def independent_cut_check(directory, strips, timeline, maker):
     manifest = [{"strip": row["strip"], "time": row["time"], "label": row.get("label"), "file": row["file"]}
                 for row in selected]
     system_text = ("You are an independent output checker. You did not make or revise this cut. Use only the supplied frame strips, "
-                   "timeline facts and rubric. Do not infer unseen motion or sound. Every judgment cites a supplied strip and timestamp.")
+                   "timeline facts, rubric and the measured cut-check report. Do not infer unseen motion or sound beyond the measured sound evidence. Every judgment cites a supplied strip and timestamp.")
     prompt = ("Check whether this rendered edit is coherent enough for Grace to review. Rubric: visual continuity across joins; readable "
               "story order; no frozen or broken frame around sampled changes; no visible artifact that makes a planned moment unreadable. "
               "Fail only for an observable blocker. Return evidence for the verdict.\n\nFrame evidence:\n"
               + json.dumps(manifest, ensure_ascii=False, indent=2) + "\n\nTimeline facts:\n"
-              + json.dumps({"length": (timeline or {}).get("length"), "segments": len((timeline or {}).get("segments") or [])}, ensure_ascii=False))
+              + json.dumps({"length": (timeline or {}).get("length"), "segments": len((timeline or {}).get("segments") or [])}, ensure_ascii=False)
+              + (("\n\nMeasured cut check (six dimensions; one verdict and one concrete change per dimension):\n" + cut_report["text"]) if cut_report else ""))
     seat = {"id": "independent_checker", "name": "Independent checker", "model": None}
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".md") as system:
         system.write(system_text); system.flush()
@@ -170,7 +171,7 @@ def frame_manifest(frames):
     return "\n".join(lines), paths
 
 
-def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, notes=None, fight_cues=None, frames=None):
+def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, notes=None, fight_cues=None, frames=None, cut_report=None):
     import room
 
     roots = [os.path.realpath(directory), *room.read_dirs()]
@@ -184,6 +185,8 @@ def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, no
                     "reply": "Studio could not finish the frame sheets for this cut (%s). The frame review is incomplete, so the Editor review waits. Try again."
                              % (frames.get("problem") or "no reason given")}
         frame_text, sheets = frame_manifest(frames)
+        if cut_report:                       # AGE-461: the joins sheets are evidence the Editor must open too
+            sheets = list(sheets) + [p for p in cut_report.get("sheets") or [] if p not in sheets]
         if any(not any(os.path.realpath(f).startswith(root + os.sep) for root in roots) for f in sheets):
             return {"status": "error", "frames": {"complete": False, "mode": frames.get("mode")},
                     "reply": "The Room cannot read this project's frame sheets."}
@@ -233,6 +236,8 @@ def editor_review(pid, directory, strips, score, *, timeline=None, edit=None, no
               "Grace chooses when to make another version. Treat pinned notes as feedback for this cut.\n\n"
               + (frame_text + "\n\nLook at the frames on every sheet, not only the outlined ones, and name the frame number of anything "
                  "you report (a still photo inside a shot, a one-frame flash, a cut that lands late).\n\n" if frame_text else "")
+              + ("Cut check measurements (kb/craft/quality-gates.md section 2). Studio measured; you judge. Each FLAG names a time and a change; "
+                 "confirm or drop each from the frames, and open the joins sheets listed:\n" + cut_report["text"] + "\n\n" if cut_report else "")
               + f"Frame strips:\n{manifest or 'None.'}\n\nEdit timing:\n{cuts or 'Unavailable.'}\n\n"
               f"Music: {music_status}\nScorecard:\n{failures or 'No failures recorded.'}\n\n"
               f"Pinned notes:\n{pin_text or 'None.'}\n\n"

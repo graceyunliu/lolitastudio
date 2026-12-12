@@ -1,0 +1,7 @@
+# AGE-461 item 7 (kb/craft/quality-gates.md section 2, "Anchor cut"): one cut of known quality that the independent checker scores in
+# every round, so a drifting standard shows. Grace liked this cut.
+anchor:
+  file: projects/jiuweihu4/media/renders/montage-v13-lab.mp4     # relative to the pipeline folder
+  label: jiuweihu4 v13 lab remake
+  # the checker's verdict may differ from the baseline by this many blockers before the round counts as drifted
+  blocker_tolerance: 1

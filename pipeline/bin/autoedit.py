@@ -898,6 +898,19 @@ def room_edit(pid, cut, operation, args, proposal=None):
         return {"action": action, "title": title, "detail": detail}
 
 
+def _cut_report(pid, round_, edit):
+    """AGE-461 item 6: the measured six-dimension cut check for this round's render, as {"text", "sheets"}; None when it cannot be made
+    (the review then goes ahead without it, as before)."""
+    try:
+        import cut_check
+        shots = _ctx(pid)[2]
+        rep = cut_check.report(round_["file"], round_.get("timeline"), edit, shots)
+        round_["cut_check"] = {k: rep[k] for k in ("render", "length", "dimensions", "joins_sheets")}
+        return {"text": "\n".join(cut_check.lines(rep)), "sheets": rep.get("joins_sheets") or []}
+    except Exception:
+        return None
+
+
 def room_edit_statuses(pid):
     import edit_review
     import videogen
@@ -1094,10 +1107,11 @@ def start_editor_review(pid, body, automatic=False):
             if not frames.get("complete") or frames.get("mode") != mode_now:
                 round_["frames"] = frames = frame_evidence(d, job, round_, mode_now)
                 V.update_job(d, job["pid"], rounds=rounds)
+            cut_report = _cut_report(pid, round_, _round_edit(job, index))
             round_["review"] = edit_review.editor_review(
                 pid, d, round_["strips"], round_["score"], timeline=round_["timeline"], edit=_round_edit(job, index),
                 notes=[n for n in job.get("pins") or [] if n.get("result_round") == index or n["round"] == index],
-                fight_cues=fight_wiring.beat_map(d) if fight_wiring.enabled(p) else None, frames=frames)
+                fight_cues=fight_wiring.beat_map(d) if fight_wiring.enabled(p) else None, frames=frames, cut_report=cut_report)
             reviewed = round_["review"].get("frames") or {}
             if round_["review"].get("status") == "done" and reviewed.get("complete"):
                 outcome = ("%d findings" % len(round_["review"].get("findings") or [])) if round_["review"].get("findings") else "no issue raised"
@@ -1105,7 +1119,18 @@ def start_editor_review(pid, body, automatic=False):
                                  frames.get("clips") or [], outcome, reviewed.get("opened"), index)
             round_["checker_required"] = True
             round_["checker"] = edit_review.independent_cut_check(
-                d, round_.get("strips") or [], round_.get("timeline") or {}, round_.get("made_by") or "studio_edit_engine")
+                d, round_.get("strips") or [], round_.get("timeline") or {}, round_.get("made_by") or "studio_edit_engine", cut_report=cut_report)
+            # AGE-461 item 7: score the anchor cut in the same round; a moved standard means this round's verdict cannot be trusted
+            try:
+                import anchor_cut
+                anchor = anchor_cut.check_round(d, round_.get("made_by") or "studio_edit_engine")
+            except Exception:
+                anchor = None
+            if anchor:
+                round_["anchor"] = anchor
+                if anchor.get("drifted") and round_["checker"].get("status") == "done":
+                    round_["checker"] = {"status": "error", "verdict": "not_run", "maker": round_["checker"].get("maker"), "reviewer": "independent_checker",
+                                         "summary": "The standard moved: " + "; ".join(anchor["reasons"]) + ". Run the check again."}
             review = round_["review"]
             proposal = review.get("proposal") or {}
             if proposal:

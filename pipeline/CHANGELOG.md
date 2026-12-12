@@ -2,6 +2,12 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-12 02:11: Cut check, anchor cut, retention import (AGE-461 items 6 to 8)
+- AGE-461 items 6, 7, 8.
+- Cut check (`bin/cut_check.py`, printed by `lgc.py check`, saved as `qc/<render>-cutcheck.json`, and handed to the Editor review and the independent checker with the joins sheets): six dimensions, each with a time on every finding. Opening (movement in the first 0.5 s, black at frame 1, time of the first face), story (planned shots present and in order, and where each lands), rhythm (lengths against the plan, bursts with no rest, twin long holds), joins (last frame before and first frame after every cut on a sheet, with the brightness change), sound and picture (each sound onset against the nearest picture hit, in frames), text (burned subtitles read back with OCR against the script, and reading time). Studio measures; the Editor and checker judge; nothing fails an export by itself. Chinese OCR data is in `pipeline/models/tessdata`; the OCR needs `tesseract` installed, and says "not run" when it is missing.
+- Anchor cut (`bin/anchor_cut.py`, `rules/anchor-cut.yaml`): the jiuweihu4 v13 lab remake goes through the independent checker in every round; verdicts go to `reports/anchor-cut-ledger.jsonl`; a moved verdict or blocker count, or a changed measurement on the same file, voids that round's checker result ("run the check again").
+- Retention (`bin/retention.py`, `/api/retention/import`): a pasted or CSV TikTok retention curve is stored in `release/retention.json`; the steepest drops are named opening, middle or end and set beside the cut-check findings within 1 s, in `release/post-log-retention.md` (which also counts as the learn gate's post log). No screen for it yet.
+
 ## 2026-12-12 02:05: Take check evidence needs only ffmpeg and Pillow (AGE-461)
 - AGE-461 items 1 to 4, dependency fix: `bin/take_evidence.py` now needs only ffmpeg and Pillow (what Studio already needs). OpenCV/numpy are used only for the face crop, and when they are missing the dense strip says "no face crop: OpenCV is not installed" instead of the review failing. Sound onsets and motion are computed without numpy.
 

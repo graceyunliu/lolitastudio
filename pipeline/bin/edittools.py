@@ -20,6 +20,7 @@ Python 3.9 compatible.
 """
 import html, json, os, re, shutil, subprocess, sys
 import studio_config
+import studio_files
 
 # platform specs and UI safe zones, from ffmpeg-skill scripts/_platforms.py (MIT)
 PLATFORMS = {
@@ -285,8 +286,28 @@ def cmd_check(a, load):
     frames_failed = False
     if getattr(a, "frames", "full") != "none":
         frames_failed = not frame_check(f, p, a.frames)
+    cut_check_report(f, edit, shots)
     if res["fails"] or frames_failed:
         sys.exit(1)
+
+
+def cut_check_report(f, edit, shots):
+    """AGE-461 item 6: the six dimensions of the cut check (kb/craft/quality-gates.md section 2), measured. Printed after the
+    technical rows; it informs the Editor and Grace and never fails the export check by itself."""
+    import cut_check
+    timeline = None
+    try:
+        with open(os.path.splitext(f)[0] + ".map.json", encoding="utf-8") as fh:
+            timeline = json.load(fh)
+    except (OSError, ValueError):
+        pass
+    rep = cut_check.report(f, timeline, edit, shots)
+    print("\n".join(cut_check.lines(rep)))
+    stem = os.path.splitext(os.path.basename(f))[0]
+    folder = os.path.join(os.path.dirname(os.path.dirname(f)), "qc")
+    os.makedirs(folder, exist_ok=True)
+    studio_files.write_json(os.path.join(folder, stem + "-cutcheck.json"), rep, indent=None)
+    return rep
 
 
 def frame_check(f, p, mode="full"):

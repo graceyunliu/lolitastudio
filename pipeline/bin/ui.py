@@ -4880,6 +4880,13 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, beat_set(self.pid, body))
             if u.path == "/api/beat_review":
                 return self._send(200, beat_review(self.pid, body))
+            if u.path == "/api/retention/import":      # AGE-461 item 8: paste the post's TikTok retention table
+                import retention
+                try:
+                    rec = retention.import_curve(lgc.load(self.pid)[0], str(body.get("text") or ""), "pasted in Studio")
+                except ValueError as exc:
+                    return self._send(200, {"ok": False, "msg": str(exc)})
+                return self._send(200, {"ok": True, "drops": rec["drops"], "msg": f"{len(rec['points'])} points saved; {len(rec['drops'])} drops lined up in release/post-log-retention.md"})
             if u.path == "/api/tiktok/keys":
                 return self._send(200, tt_set_keys(body))
             if u.path == "/api/tiktok/send":
