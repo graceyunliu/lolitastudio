@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-12 20:01: Release record written when a cut is locked, with the checker's agreement (AGE-437, AGE-431)
+- AGE-437: locking a cut now writes `release/release-record.md` in the project (tools/release_record.write_record): what was made, what it cost, the checks the kept stills passed, overrides, and what the record cannot see. A failure to write it never blocks the lock (it prints to stderr).
+- AGE-431: the same file ends with how often the stills check and Grace agreed (approved KEEPs, rejected FIX/REDOs, too lenient, too strict). Still missing: a before/after number when a check prompt changes, and a place on a Studio screen.
+- test_release_record covers the file and the lock_cut wiring.
+
 ## 2026-12-12 07:12: Dialogue cuts get no automatic song; one re-read try for beat prompts; take review sees approvals
 - Dec 12, luozhen-yangye-3 testing, three fixes from Grace's tester patches.
 - A dialogue project's cut no longer picks up a lone song file on its own (autoedit.is_dialogue); Grace sets a song herself if she wants one.
