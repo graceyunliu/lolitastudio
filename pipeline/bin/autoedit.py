@@ -29,6 +29,7 @@ import edit_repair  # noqa: E402
 import frame_review as FR  # noqa: E402
 import measure  # noqa: E402
 import song as songm  # noqa: E402
+import music_bank  # noqa: E402
 from studio_files import atomic_write, take_lock  # noqa: E402
 
 AUDIO = (".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg")
@@ -226,6 +227,139 @@ def set_song(pid, name=None, raw=None, path=None):
     m["path"] = os.path.relpath(src, d)
     _write_json(os.path.join(edir, "song.json"), m)
     return {"ok": True, "msg": f"Song measured: {m['tempo']:g} bpm, {len(m['beats'])} beats, loudest {m['loudest'][0]:g} to {m['loudest'][1]:g} s.", "song": m}
+
+
+# ---------------------------------------------------------------- music bank (AGE-462)
+
+def bank_enabled(p):
+    """The bank row is for projects without dialogue: music videos, wordless fights and showcases."""
+    return "dialogue" not in ((p.get("project") or {}).get("modules") or [])
+
+
+def _bank_new_files():
+    return [os.path.basename(f) for f, _sha in music_bank.pending()]
+
+
+def _fit_file(edir):
+    return os.path.join(edir, "fit.json")
+
+
+def fit_view(pid, plan=None, mat=None, song=None):
+    d, p, shots, media, edir = _ctx(pid)
+    plan = plan or _json(os.path.join(edir, "plan.json"))
+    song = song or _json(os.path.join(edir, "song.json"))
+    if not plan or not song or not song.get("from_bank"):
+        return []
+    mat = mat or _json(os.path.join(edir, "material.json")) or {}
+    done = (_json(_fit_file(edir)) or {}).get("applied") or {}
+    key = f"{song.get('file')}@{song.get('offset', 0):g}"
+    return [x for x in music_bank.fit_proposals(plan, song, mat) if x["id"] not in done.get(key, [])]
+
+
+def bank_view(pid):
+    """What the Cut tab's music bank row shows; None for a dialogue project (the row is hidden)."""
+    d, p, shots, media, edir = _ctx(pid)
+    if not bank_enabled(p):
+        return None
+    data = music_bank.load()
+    out = {"songs": sum(1 for e in data.values() if e.get("kind") == "song"), "mixes": sum(1 for e in data.values() if e.get("kind") == "mix"),
+           "new_files": _bank_new_files(), "scanning": bool(music_bank.STATE["running"]), "last": music_bank.STATE["last"],
+           "matches": [], "note": "", "fit": []}
+    plan = _json(os.path.join(edir, "plan.json"))
+    mat = _json(os.path.join(edir, "material.json")) or {}
+    if not out["songs"]:
+        out["note"] = "The music bank is empty: put songs in the music source folder and press Scan."
+    elif not plan:
+        out["note"] = "Draft the plan first: the best matches are found against the rough cut."
+    else:
+        curve = music_bank.cut_curve(plan, mat)
+        if curve:
+            for m in music_bank.matches(curve, data, music_bank.shortlist(d)):
+                e = data[m["file"]]
+                m["loudness"] = (e.get("loud_per_s") or [])[int(m["start"]):int(m["start"]) + int(curve["length"]) + 1]
+                out["matches"].append(m)
+            out["cut"] = {"energy": curve["energy"], "payoff": curve["payoff"], "held": curve["held"], "length": curve["length"]}
+        out["fit"] = fit_view(pid, plan, mat)
+    return out
+
+
+def pick_bank_song(pid, file, start):
+    """Use a section of a banked song as the film's song: the stored measurement, nothing decoded or measured again."""
+    d, p, shots, media, edir = _ctx(pid)
+    if not bank_enabled(p):
+        return {"ok": False, "msg": "A dialogue project does not use the music bank."}
+    entry = music_bank.load().get(os.path.basename(file or ""))
+    if not entry or entry.get("kind") != "song":
+        return {"ok": False, "msg": "That song is not in the music bank (a long mix is not matched until a track is chosen)."}
+    plan = _json(os.path.join(edir, "plan.json"))
+    curve = music_bank.cut_curve(plan, _json(os.path.join(edir, "material.json")) or {}) if plan else None
+    if not curve:
+        return {"ok": False, "msg": "Draft the plan first: the section is cut to the rough cut's length."}
+    src = os.path.join(music_bank.BANK_DIR, entry["file"])
+    if not os.path.isfile(src):
+        return {"ok": False, "msg": "The song file is no longer in the music source folder."}
+    length = curve["length"]
+    start = max(0.0, min(float(start or 0), float(entry["duration"]) - length))
+    base = re.sub(r"[^\w.\-]+", "_", entry["file"]) or "song.mp3"
+    os.makedirs(os.path.join(d, "source"), exist_ok=True)
+    dst = os.path.join(d, "source", base)
+    if not os.path.exists(dst):
+        shutil.copyfile(src, dst)
+    sj = music_bank.song_json(entry, start, length, os.path.join("source", base))
+    _write_json(os.path.join(edir, "song.json"), sj)
+    return {"ok": True, "msg": f"Song set from the music bank: {entry['file']}, {music_bank.mmss(start)} to {music_bank.mmss(start + sj['duration'])}. Nothing was measured again.", "song": sj}
+
+
+def apply_fit(pid, ids=None):
+    """Grace's group approval of the fit proposals: music side moves the song's section start (stored numbers again), video side
+    holds or trims a shot by under half a second in the plan's draft edit. A plan that was already approved goes back to draft."""
+    d, p, shots, media, edir = _ctx(pid)
+    f = os.path.join(edir, "plan.json")
+    plan = _json(f)
+    song = _json(os.path.join(edir, "song.json"))
+    props = fit_view(pid, plan, None, song)
+    if ids:
+        props = [x for x in props if x["id"] in ids]
+    if not props:
+        return {"ok": False, "msg": "There are no fit proposals to apply."}
+    segs = {sg.get("shot"): sg for sg in (plan.get("draft_edit") or {}).get("segments") or []}
+    notes = []
+    music = [x for x in props if x["side"] == "music"]
+    for x in props:
+        if x["side"] != "video":
+            continue
+        sg = segs.get(x["shot"])
+        if not sg:
+            continue
+        sec = float(x["seconds"])
+        if sec > 0:
+            sg["hold_end"] = round(float(sg.get("hold_end") or 0) + sec, 3)
+            notes.append(f"{x['shot']}: held {sec:g} s longer")
+        else:
+            pcs = sg.get("pieces") or []
+            if pcs and pcs[-1][1] - pcs[-1][0] > abs(sec) * (pcs[-1][2] or 1) + 0.3:
+                pcs[-1][1] = round(pcs[-1][1] - abs(sec) * (pcs[-1][2] or 1), 3)
+                notes.append(f"{x['shot']}: trimmed {abs(sec):g} s")
+    if music:
+        entry = music_bank.load().get(os.path.basename(song.get("file") or ""))
+        if entry:
+            new_start = max(0.0, min(float(entry["duration"]) - float(song["duration"]), float(song.get("offset") or 0) + float(music[0]["seconds"])))
+            sj = music_bank.song_json(entry, new_start, float(song["duration"]), song["path"])
+            _write_json(os.path.join(edir, "song.json"), sj)
+            key = f"{song.get('file')}@{float(sj['offset']):g}"
+            notes.append(f"song section now starts at {music_bank.mmss(new_start)}")
+    old_key = f"{song.get('file')}@{float(song.get('offset') or 0):g}"
+    ledger = _json(_fit_file(edir)) or {"applied": {}}
+    new_key = f"{song.get('file')}@{float((_json(os.path.join(edir, 'song.json')) or song).get('offset') or 0):g}"
+    for k in {old_key, new_key}:
+        ledger["applied"].setdefault(k, [])
+        ledger["applied"][k] = sorted(set(ledger["applied"][k]) | {x["id"] for x in props})
+    _write_json(_fit_file(edir), ledger)
+    plan.setdefault("changes", []).append({"text": "Fit to the song: " + "; ".join(notes or ["no change was possible"]), "date": datetime.datetime.now().isoformat(timespec="minutes").replace("T", " ")})
+    if plan.get("status") == "approved":
+        plan["status"] = "draft"
+    _write_json(f, plan)
+    return {"ok": True, "msg": "Applied: " + "; ".join(notes) + "." if notes else "Nothing could be applied.", "notes": notes}
 
 
 def beat_shots(d):
@@ -482,6 +616,8 @@ def _approved_edit(p, edir, plan):
     song = _json(os.path.join(edir, "song.json")) or {}
     if song.get("path"):
         edit["audio"] = song["path"]
+        if song.get("offset"):                 # a section of a longer song from the music bank (AGE-462)
+            edit["audio_offset"] = float(song["offset"])
     return edit
 
 
@@ -1214,7 +1350,8 @@ def card_view(pid):
            "song": None, "songs": [os.path.basename(x) for x in song_candidates(d, media)], "plan": None}
     if sng:
         out["song"] = {"file": sng["file"], "tempo": sng["tempo"], "beats": sng["beats"], "half_beats": sng.get("half_beats") or [],
-                       "duration": sng["duration"], "loudest": sng["loudest"], "loudness": sng.get("loudness_db") or [], "rate": sng.get("loudness_rate", 10)}
+                       "duration": sng["duration"], "loudest": sng["loudest"], "loudness": sng.get("loudness_db") or [], "rate": sng.get("loudness_rate", 10),
+                       "from_bank": bool(sng.get("from_bank"))}
     if plan:
         def mv(m):
             if not m:
@@ -1241,6 +1378,7 @@ def card_view(pid):
                        "gaps": plan["gaps"], "notes": plan.get("notes") or [], "changes": plan.get("changes") or [],
                        "sheets": [dict(x, file=os.path.join(edir, x["file"])) for x in plan.get("sheets") or []]}
     out["inbox"] = inbox_list(pid)
+    out["bank"] = bank_view(pid)
     return out
 
 

@@ -3051,9 +3051,10 @@ async function renderAE(force=false){
     <label class="meta" style="display:block;margin:4px 0"><input type="checkbox" id="aekeepsnd" ${r.keep_clip_sound?"checked":""}> Keep the clips' own sound (fight effects) alongside the song</label>
     <div class="meta">${r.direction_from&&r.direction_from!=="you"?"Direction from "+esc(r.direction_from)+". ":""}${r.style_from&&r.style_from!=="you"?"Style guessed from "+esc(r.style_from)+".":""}</div>`;
   h+=`<div class="aerow"><span><b>Song</b> ${sg?`${esc(sg.file)} · ${(+sg.tempo).toFixed(0)} bpm · ${mmss(sg.duration)} · loudest ${mmss(sg.loudest[0])} to ${mmss(sg.loudest[1])}`:`<span class="meta">none yet: no song, no final cut</span>`}</span>
-    <label class="btn small ghost" style="cursor:pointer">${sg?"Change song":"Add the song"}<input type="file" id="aesongf" accept="audio/*,video/*" hidden></label>
+    <label class="btn small ghost" style="cursor:pointer">${r.bank?"Add another song":sg?"Change song":"Add the song"}<input type="file" id="aesongf" accept="audio/*,video/*" hidden></label>
     ${!sg&&r.songs.length?`<span class="meta">or use</span> ${r.songs.map(n=>`<button class="btn small ghost" data-aesong="${esc(n)}">${esc(n)}</button>`).join(" ")}`:""}</div>`;
   if(sg) h+=aeBar(sg,P);
+  if(r.bank) h+=bankRow(r.bank,sg);
   h+="</details>";
   if(P){
     h+=`<details id="aedetails" ${detailsOpen?"open":""}><summary>Plan details · ${(+P.length).toFixed(0)} s · ${P.gaps.length} footage ${P.gaps.length===1?"gap":"gaps"}</summary>`;
@@ -3094,6 +3095,9 @@ async function renderAE(force=false){
   $("#aesongf").onchange=async e=>{const f=e.target.files[0];if(!f)return;toast("Measuring the song…");
     const x=await (await projectFetch("/api/song?name="+encodeURIComponent(f.name),{method:"POST",body:f})).json();toast(x.msg);renderAE()};
   $$("#aecard [data-aesong]").forEach(b=>b.onclick=async()=>{toast("Measuring the song…");const x=await api("/api/song",{path:b.dataset.aesong});toast(x.msg);renderAE()});
+  const bs=$("#aebankscan"); if(bs) bs.onclick=async()=>{const x=await api("/api/music_bank/scan",{});toast(x.msg);setTimeout(()=>renderAE(true),1500)};
+  $$("#aecard [data-aebank]").forEach(b=>b.onclick=async()=>{toast("Setting the song from your bank (nothing is measured again)…");const x=await api("/api/music_bank/pick",{file:b.dataset.aebank,start:+b.dataset.start});toast(x.msg);setTimeout(()=>renderAE(true),800)});
+  const fo=$("#aefitok"); if(fo) fo.onclick=async()=>{const ids=$$("#aecard [data-aefit]").filter(c=>c.checked).map(c=>c.dataset.aefit);if(!ids.length){toast("Tick at least one.");return}const x=await api("/api/edit/fit",{ids});toast(x.msg);renderAE(true)};
   const rd=$("#aeredo"); if(rd) rd.onclick=async()=>{const x=await api("/api/edit/plan",{});toast(x.msg);setTimeout(renderAE,800)};
   const ok=$("#aeok"); if(ok) ok.onclick=async()=>{const x=await api("/api/edit/approve",{action:"approve"});toast(x.msg);renderAE()};
   const no=$("#aeno"); if(no) no.onclick=async()=>{const x=await api("/api/edit/approve",{action:"notyet"});toast(x.msg);renderAE()};
@@ -3102,6 +3106,40 @@ async function renderAE(force=false){
   const ig=$("#aeibgo"); if(ig) ig.onclick=async()=>{let x;const sel=$$("#aecard [data-aeib]").filter(s=>s.value);
     for(const s of sel){x=await api("/api/edit/inbox",{file:s.dataset.aeib,shot:s.value})}
     x=await api("/api/edit/inbox",{});toast(x.msg);renderAE();load()};
+}
+// ---------- Music bank row (AGE-462): the best bank matches for this cut, the song's loudness under the cut's energy, then fit proposals
+function bankStrip(m,cut){
+  const W=1000,H=56,n=Math.max(2,cut.length||m.loudness.length),L=m.loudness||[];
+  const norm=a=>{const lo=Math.min(...a),hi=Math.max(...a);return a.map(v=>(v-lo)/((hi-lo)||1))};
+  const x=(i,len)=>(i/(len-1||1)*W).toFixed(1), y=v=>(H-4-v*(H-10)).toFixed(1);
+  const sl=norm(L.length>1?L:[0,0]), en=norm(cut.energy.length>1?cut.energy:[0,0]);
+  const pa=a=>a.map((v,i)=>`${i?"L":"M"}${x(i,a.length)},${y(v)}`).join("");
+  const X=t=>(t/(cut.length||1)*W).toFixed(1);
+  const pay=cut.payoff?`<rect x="${X(cut.payoff[0])}" y="0" width="${Math.max(2,X(cut.payoff[1])-X(cut.payoff[0]))}" height="${H}" fill="var(--warn-soft)"/>`:"";
+  const held=(cut.held||[]).map(h=>`<rect x="${X(h[0])}" y="${H-5}" width="${Math.max(2,X(h[1])-X(h[0]))}" height="5" fill="var(--line)"/>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:56px" aria-label="The song's loudness under the cut's energy">${pay}${held}
+    <path d="${pa(en)}" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+    <path d="${pa(sl)}" fill="none" stroke="var(--ink, #333)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function bankRow(B,sg){
+  let h=`<div style="margin-top:10px;background:var(--sunk);border-radius:10px;padding:8px 10px" id="aebank"><div class="aerow" style="justify-content:space-between;margin:0"><b>From your music bank: best matches for this cut</b>
+    <span class="meta">${B.songs} songs measured${B.mixes?`, ${B.mixes} long mixes`:""} · ${B.scanning?"measuring new songs…":B.new_files.length?`${B.new_files.length} new`:"nothing new"}
+    <button class="btn small ghost" id="aebankscan" ${B.scanning?"disabled":""}>${B.new_files.length?"Measure the new ones":"Scan the folder"}</button></span></div>`;
+  if(B.last&&B.last.errors&&B.last.errors.length) h+=`<p class="meta" style="color:var(--accent)">Could not measure: ${B.last.errors.map(e=>esc(e.file)).join(", ")}</p>`;
+  if(B.note) h+=`<p class="meta">${esc(B.note)}</p>`;
+  (B.matches||[]).forEach(m=>{
+    const cur=sg&&sg.from_bank&&sg.file===m.file;
+    h+=`<div style="margin:8px 0 2px"><div class="aerow" style="margin:0;justify-content:space-between"><span><b>${esc(m.title)}</b> · ${mmss(m.start)} to ${mmss(m.end)}${m.tempo?` · ${(+m.tempo).toFixed(0)} bpm`:""}${m.shortlisted?` <span class="meta">(on your shortlist)</span>`:""}</span>
+      <button class="btn small" data-aebank="${esc(m.file)}" data-start="${m.start}">${cur?"Use again":"Use this section"}</button></div>
+      <div class="meta" style="margin:2px 0">${esc(m.reason)}</div>${B.cut?bankStrip(m,B.cut):""}</div>`;
+  });
+  if((B.matches||[]).length) h+=`<div class="meta">solid line: the song under your cut · dashed: the cut's energy · shaded: your payoff · grey ticks: held shots</div>`;
+  if((B.fit||[]).length){
+    h+=`<div style="margin-top:8px"><b>Fit proposals</b> <span class="meta">small edits so the payoff and the biggest hits land on the music. Approve them together.</span>`+
+      B.fit.map(f=>`<label class="meta" style="display:block;margin:3px 0"><input type="checkbox" data-aefit="${esc(f.id)}" checked> <b>${f.side==="music"?"Music":"Picture"}</b> · ${esc(f.text)}</label>`).join("")+
+      `<button class="btn small" id="aefitok">Approve these edits</button></div>`;
+  }
+  return h+"</div>";
 }
 function aeBar(sg,P){
   // the song: loudness curve, beat ticks, the loudest stretch, the plan's sections (the peak in the accent colour)

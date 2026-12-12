@@ -31,6 +31,7 @@ import roomapply  # noqa: E402  (Room cards: apply, undo, dismiss; bin/roomapply
 import edit_engine  # noqa: E402  (the one render engine, auto-edit Phase 1, Nov 30)
 import edit_model  # noqa: E402  (edit/edit.yaml, migration)
 import autoedit  # noqa: E402  (auto-edit Phase 2: song, direction, repair pass, plan card, inbox)
+import music_bank  # noqa: E402  (AGE-462: the music bank)
 import character_bibles  # noqa: E402
 import edit_learning  # noqa: E402
 import audience  # noqa: E402
@@ -4346,7 +4347,7 @@ WRITERS = {"motion": lambda pid, sid, text: set_motion_prompt(pid, sid, text),
 TT_SCOPES = "user.info.basic,video.upload"
 TT_PENDING = {}            # state -> code_verifier (one sign-in at a time)
 PORT = [8777]
-APPROVAL_ROUTES = ("/api/review", "/api/beat_review", "/api/lockcut", "/api/edit/approve", "/api/edit/note", "/api/story-concepts/decide")   # record who approved (bin/approvals.py)
+APPROVAL_ROUTES = ("/api/review", "/api/beat_review", "/api/lockcut", "/api/edit/approve", "/api/edit/fit", "/api/edit/note", "/api/story-concepts/decide")   # record who approved (bin/approvals.py)
 
 
 def _tt_redirect():
@@ -4938,6 +4939,16 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, autoedit.set_song(self.pid, path=body.get("path")))
             if u.path == "/api/edit/direction":
                 return self._send(200, autoedit.set_direction(self.pid, body))
+            if u.path == "/api/music_bank/scan":          # AGE-462: measure only the songs that are new in the music source folder
+                started = music_bank.scan_in_background(ffmpeg=autoedit._tools()[0], ffprobe=autoedit._tools()[1])
+                return self._send(200, {"ok": True, "msg": "Measuring the new songs." if started else "The music bank is already being scanned."})
+            if u.path == "/api/music_bank/pick":
+                r = autoedit.pick_bank_song(self.pid, body.get("file"), body.get("start"))
+                if r.get("ok"):
+                    r["msg"] += " " + edit_plan_start(self.pid, {})["msg"]
+                return self._send(200, r)
+            if u.path == "/api/edit/fit":
+                return self._send(200, autoedit.apply_fit(self.pid, body.get("ids") or None))
             if u.path == "/api/edit/plan":
                 return self._send(200, edit_plan_start(self.pid, body))
             if u.path == "/api/edit/approve":
@@ -5223,6 +5234,10 @@ def serve(pid, port=8777, open_browser=True):
     srv = ThreadingHTTPServer(("127.0.0.1", port), H)
     threading.Thread(target=_collector, daemon=True).start()
     threading.Thread(target=autoedit.resume_previews, daemon=True).start()
+    try:                                                                       # AGE-462: songs new in music source are measured once, in the background
+        music_bank.scan_in_background(ffmpeg=autoedit._tools()[0], ffprobe=autoedit._tools()[1])
+    except Exception:
+        pass
     audience_jobs.resume(lgc.ROOT, lgc.env().get("APIFY_TOKEN"))
     demand_workspace.resume(lgc.ROOT, lgc.env().get("APIFY_TOKEN"))
     threading.Thread(target=room.on_server_start, daemon=True).start()   # closes Room turns cut off by a restart
