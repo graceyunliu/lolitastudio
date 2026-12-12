@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-12 22:49: End-of-film debrief: questions from the film, picks become proposals (AGE-418, first slice)
+- AGE-418, first slice (back end and routes; no screen yet). New bin/debrief.py: when a cut is locked, Studio opens a debrief in `<project>/debrief/debrief.yaml` with up to three multi-select questions written from the film's own files (shots kept, camera moves, framing, emotion and transitions of the kept shots, shots that took the most files to settle). Every option names the shot it is about.
+- Picks become proposals (tested, taste_for, taste_against), pending. A skipped question is not an answer. One tap approves or rejects each; approval appends one line to `kb/shenmei/debrief-picks.md`, rejection files nothing. Routes: /api/debrief/answer, /api/debrief/decide (records who approved); the project state carries `debrief`.
+- Not done: the Story/release screen for the debrief, loading debrief-picks.md into the seats' knowledge packs, the free signals, reference-study interviews and the blind taste check.
+
 ## 2026-12-12 20:01: Release record written when a cut is locked, with the checker's agreement (AGE-437, AGE-431)
 - AGE-437: locking a cut now writes `release/release-record.md` in the project (tools/release_record.write_record): what was made, what it cost, the checks the kept stills passed, overrides, and what the record cannot see. A failure to write it never blocks the lock (it prints to stderr).
 - AGE-431: the same file ends with how often the stills check and Grace agreed (approved KEEPs, rejected FIX/REDOs, too lenient, too strict). Still missing: a before/after number when a check prompt changes, and a place on a Studio screen.

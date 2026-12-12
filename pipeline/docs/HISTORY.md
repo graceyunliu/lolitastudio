@@ -8,6 +8,7 @@ Rule (team/house-rules.md, "Every change gets logged"): every change adds a row 
 
 | When | Area | What changed | Why | Files | Backup |
 |---|---|---|---|---|---|
+| 2026-12-12 22:49 | Debrief | Locking a cut opens a pick-based debrief; picks become proposals Grace approves with one tap; approved lines go to kb/shenmei/debrief-picks.md | Backlog pass Dec 12 (AGE-418 first slice) | pipeline/bin/debrief.py, bin/ui.py, bin/check, tests/test_debrief.py | git history |
 | 2026-12-12 20:01 | Release record, checker agreement | Locking a cut writes release/release-record.md with the record and the stills check's agreement with Grace | Backlog pass Dec 12 (AGE-437, AGE-431 second piece) | pipeline/tools/release_record.py, bin/ui.py, tests/test_release_record.py | git history |
 | 2026-12-12 07:12 | Dialogue cut, beat prompts, take review | No automatic song for dialogue films; one re-read try when a seat skips required files; take review sees approvals from review.yaml | Grace Dec 12 (tester patches, luozhen-yangye-3) | pipeline/bin/autoedit.py, bin/capability_runner.py, bin/check, tests/test_dialogue_no_auto_song.py, test_prompt_reread.py, test_review_room_master.py | git history |
 | 2026-12-12 07:04 | Beat presence check | A person whose approved picture goes with a Dreamina take counts as present under her bible name, not only her picture id | Grace Dec 12 (tester patch, luozhen-yangye-3 G4 refused for 罗真) | pipeline/bin/lgc.py, bin/check, tests/test_beat_people_refs.py | git history |
