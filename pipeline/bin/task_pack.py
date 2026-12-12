@@ -16,6 +16,7 @@ Studio now writes, in code, a small file per task from the real project files an
                             costume each shot of the whole project declares for them (people named only in a shot's
                             decision count), so a narrower pack never hides a look from another group
     inputs/models.yaml      the model limits and strengths, without prices, credits or routing
+    inputs/past-causes.yaml why this project's earlier takes were rejected (prompt and direction tasks only, when any were logged)
 
 The pack's own list of real files and its fingerprint are left as they were, so the knowledge gate still compares the whole
 real files: a change anywhere still counts. Only what the agent must read changes (pack["read_sources"]). A missing read
@@ -155,6 +156,41 @@ def scoped_models(root):
     return _dump({k: v for k, v in out.items() if k in ("current_video", "video", "defaults", "images") and v})
 
 
+CAUSES = ("input_still", "prompt_abstract", "rule_conflict", "model_limit", "reference_copied", "sound_picture_conflict", "other")
+CAUSE_MEANING = {
+    "input_still": "the input still had a flaw",
+    "prompt_abstract": "the action was written too abstractly, not as physical steps",
+    "rule_conflict": "two rules in the prompt conflict",
+    "model_limit": "a model limit (a move shorter than its tested length, too many people, a swap)",
+    "reference_copied": "a reference image was copied whole (L078)",
+    "sound_picture_conflict": "sound and picture aim at different things",
+    "other": "other (read the note)",
+}
+
+
+def past_causes(directory, group):
+    """AGE-461 item 5: why takes of this project were rejected, from takes.csv failure_reasons written as `cause: note`
+    (kb/craft/quality-gates.md 1.5). The Seedance engineer reads them before writing the next prompt, so a known trap is avoided
+    rather than regenerated. Rows of this group come first. Empty list when nothing was logged with a cause."""
+    path = os.path.join(directory, "takes.csv")
+    if not os.path.isfile(path):
+        return []
+    mine = {str(group.get("id"))} | {str(i) for i in group.get("shots") or []}
+    rows = []
+    try:
+        with open(path, encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                m = re.match(r"\s*([a-z_]+)\s*:\s*(.*)$", r.get("failure_reasons") or "", re.S)
+                if not m or m.group(1) not in CAUSES:
+                    continue
+                rows.append({"take": os.path.basename(r.get("file") or ""), "shot": r.get("shot"), "cause": m.group(1),
+                             "meaning": CAUSE_MEANING[m.group(1)], "note": m.group(2).strip()[:400],
+                             "this_group": str(r.get("shot")) in mine})
+    except (OSError, csv.Error):
+        return []
+    return sorted(rows, key=lambda r: not r["this_group"])
+
+
 def neighbors(directory, group):
     groups = _groups(directory)
     ids = [str(g.get("id")) for g in groups]
@@ -287,6 +323,12 @@ def scope_pack(pack, directory, root, group_id, task_dir):
                 read.append(row["path"])
         else:
             read.append(row["path"])
+    if pack["name"] in ("group_prompt", "group_prompt_fight", "prompt_direction"):
+        causes = past_causes(directory, group)
+        if causes:
+            path = _write(task_dir, "past-causes.yaml", _dump({"rejected_takes_and_why": causes}), root)
+            scoped_files.append({"source": "derived:past-causes.yaml", "path": _rel(path, root), "sha256": _sha_file(path), "replaces": None})
+            read.append(_rel(path, root))
     if replaced & {"groups.yaml", "shots.yaml"}:
         for name, data in (("neighbors.yaml", neighbors(directory, group)), ("looks.yaml", look_table(directory, group))):
             path = _write(task_dir, name, _dump(data), root)

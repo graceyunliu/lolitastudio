@@ -2,6 +2,13 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-12 02:01: Take check evidence and rejection causes (AGE-461 items 1 to 5)
+- AGE-461 items 1 to 5. New `bin/take_evidence.py` makes the pictures and numbers the take check needs; it never judges.
+- Take review (`run_video_review`): the first image is a three-frame sheet (first frame beside the approved start still, a middle frame, the last frame beside the planned end or the next shot's start still; a missing picture is a grey tile and a line says so). Dense strips (8 frames a second, one second around each planned cut, hard jump and the moment of most motion) with a face crop (YuNet model in `pipeline/models/`) and a crop of where the picture moves most (labelled as motion, not a hand detector). A scene light row: one frame from each kept or candidate take of the same scene beside the scene's sun.
+- Sound: loudness onsets aligned to frame numbers, with a flag where nothing on screen changes (sound with no visible cause), or "no sound in this take". No speech-to-text tool is installed here, so there is no transcript yet. `sound_review` is a required field of the review.
+- Cause: the review must carry `cause` (input_still, prompt_abstract, rule_conflict, model_limit, reference_copied, sound_picture_conflict, other) on revise and reject, or it fails. Grace's reject on a beat card is one tap per cause (the reviewer's pick is highlighted); `takes.csv` `failure_reasons` is written as `cause: note`; the Seedance engineer's direction and prompt tasks read `inputs/past-causes.yaml` (this group's rejects first).
+- Evidence checker timestamps may fall on the 8 fps strips. Independent checker card: sound only from supplied audio evidence.
+
 ## 2026-12-11 22:55: References filed for a person are sent with their shots; Add to this shot fixed
 - Grace, Dec 11 (patch from luozhen-yangye-3): a picture added on the References tab "For 罗真" is filed under a Latin id with `character: 罗真`, but stills and takes only read `cast:`, so drawers said "Masters sent with it: none" and the first six stills came back with the wrong people. `videogen.master_people` reads both `cast:` and `character:`; stills (`images.shot_ref_ids`) and takes use it. A `refs` entry like `height_pair: what it must match` is read by its id.
 - A setup named "钥匙圈insert" counts as an insert (it gets no character master).

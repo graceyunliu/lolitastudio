@@ -94,6 +94,7 @@ class ScopedPack(unittest.TestCase):
             put(os.path.join(self.pipe, "rules", name), (rules / name).read_text())
         for card in ("script_supervisor", "cinematographer"):
             put(os.path.join(self.pipe, "team", "cards", card + ".md"), card)
+        put(os.path.join(os.path.dirname(self.pipe), "kb", "craft", "quality-gates.md"), "quality gates")   # the real video_review pack lists it
         d = Path(self.d)
         clip_dir = d / "media" / "clips"
         sibling = clip_dir / "G08_v2_last.png"
@@ -127,7 +128,7 @@ class ScopedPack(unittest.TestCase):
             self.assertEqual(len(expected), 3)
             reads = [{"tool": "Read", "path": p, "ok": True} for p in paths if Path(p).name not in current]
             return {"status": "ok", "meta": {"tool_evidence": reads}, "artifact": {
-                "summary": "The action reads.", "recommendation": "keep", "revision_brief": "",
+                "summary": "The action reads.", "recommendation": "keep", "cause": "none", "sound_review": "no sound in this take", "revision_brief": "",
                 "evidence": [{"time": 0.5, "observation": "The room layout is stable."}],
             }}
 

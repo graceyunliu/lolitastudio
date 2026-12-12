@@ -117,14 +117,21 @@ VIDEO_REVIEW_SCHEMA = {
         "action_and_camera_issues": {"type": "array"},
         "identity_and_prop_issues": {"type": "array"},
         "recommendation": {"type": "string", "enum": ["keep", "revise", "reject"]},
+        "cause": {"type": "string", "enum": ["input_still", "prompt_abstract", "rule_conflict", "model_limit", "reference_copied",
+                                              "sound_picture_conflict", "other", "none"],
+                  "description": "Why the take failed (kb/craft/quality-gates.md 1.5); 'none' only when the recommendation is keep."},
+        "cause_note": {"type": "string"},
+        "sound_review": {"type": "string", "description": "What the sound evidence shows, or exactly 'no sound in this take'."},
         "revision_brief": {"type": "string"},
         "sources_cited": {"type": "array", "items": {"type": "string"}},
         "evidence": {"type": "array", "items": {"type": "object", "properties": {
             "time": {"type": "number"}, "observation": {"type": "string"},
         }, "required": ["time", "observation"]}},
     },
-    "required": ["summary", "continuity_issues", "action_and_camera_issues", "identity_and_prop_issues", "recommendation", "revision_brief", "sources_cited", "evidence"],
+    "required": ["summary", "continuity_issues", "action_and_camera_issues", "identity_and_prop_issues", "recommendation", "cause", "sound_review", "revision_brief", "sources_cited", "evidence"],
 }
+
+TAKE_CAUSES = ("input_still", "prompt_abstract", "rule_conflict", "model_limit", "reference_copied", "sound_picture_conflict", "other")
 
 
 def take_checker_record(artifact, duration, fps, maker, reviewer="script_supervisor"):
@@ -1565,6 +1572,137 @@ def video_review_references(directory, group, clip):
     return refs
 
 
+def take_cause_problem(artifact):
+    """A revise or reject must say why (AGE-461 item 5); keep needs no cause. Returns the problem text or ''."""
+    rec = str(artifact.get("recommendation") or "")
+    cause = str(artifact.get("cause") or "")
+    if rec in ("revise", "reject") and cause not in TAKE_CAUSES:
+        return f"the reviewer recommended {rec} without a cause (one of {', '.join(TAKE_CAUSES)})"
+    return ""
+
+
+def _take_json(clip):
+    path = os.path.splitext(clip)[0] + ".json"
+    return tasks._load(path) if os.path.isfile(path) else {}
+
+
+def _rejected_names(directory):
+    path = os.path.join(directory, "takes.csv")
+    if not os.path.isfile(path):
+        return set()
+    import csv
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return {os.path.basename(r.get("file") or "") for r in csv.DictReader(fh) if (r.get("keeper") or "").strip().lower() == "no"}
+    except (OSError, csv.Error):
+        return set()
+
+
+def take_evidence_pack(directory, group, clip, task_dir):
+    """AGE-461 items 1 to 4: the three-frame sheet, dense strips with crops, the scene light row, the sound evidence.
+    Returns {"images": [(path, what)], "lines": [str], "audio": {...}}. Never judges. A part that cannot be made is named in
+    `lines` so the reviewer knows it is missing, and the take review still goes ahead (the 2 fps sheets stay mandatory)."""
+    import images
+    import blocking
+    import frame_review
+    import take_evidence as te
+    out = {"images": [], "lines": [], "audio": {}}
+    selected = tasks.task_pack.group_shots(directory, group)
+    raw = _take_json(clip)
+    stills_dir = os.path.join(os.path.dirname(os.path.dirname(clip)), "stills")
+
+    def still(name):
+        if not isinstance(name, str) or not name:
+            return None
+        try:
+            path = images.resolve(directory, stills_dir, name)
+        except (OSError, ValueError):
+            return None
+        return path if os.path.isfile(path) else None
+
+    start = still(raw.get("start")) or (still(selected[0].get("keeper_still")) if selected else None)
+    end, end_label = still(raw.get("end")), "planned end still"
+    if not end and selected:
+        every = tasks.task_pack._shots(directory)
+        ids = [str(s.get("id")) for s in every]
+        last = str(selected[-1].get("id"))
+        if last in ids and ids.index(last) + 1 < len(every):
+            nxt = every[ids.index(last) + 1]
+            end, end_label = still(nxt.get("keeper_still")), f"next shot {nxt.get('id')} start still"
+    try:
+        sheet = te.three_frame_sheet(clip, os.path.join(task_dir, "three-frames.jpg"), start, end, end_label)
+        out["images"].append((sheet["file"], "three-frame sheet: first frame beside the approved start still, a middle frame, the last frame beside the planned end"))
+        if sheet["missing_references"]:
+            out["lines"].append("Three-frame sheet: no picture on file for " + ", ".join(sheet["missing_references"]) + " (shown as a grey tile; say so, do not guess).")
+    except (te.EvidenceError, OSError, ValueError) as exc:
+        out["lines"].append(f"Three-frame sheet could not be made ({exc}); compare first and last frames yourself on the 2 fps sheets.")
+    fps, total, duration = te.clip_info(clip)
+    # where to look closer: the group plan's cuts inside this take, and the hard jumps of the full-rate scan
+    plan_times = []
+    try:
+        first = float((selected[0].get("time") or [0])[0])
+        plan_times = [float(s["time"][0]) - first for s in selected[1:] if isinstance(s.get("time"), (list, tuple)) and s["time"]]
+    except (TypeError, ValueError, IndexError):
+        plan_times = []
+    jumps = []
+    try:
+        found = frame_review.scan(frame_review.frame_stats(clip))
+        jumps = [j[1] for j in found["jumps"]]
+    except Exception as exc:                                    # the scan is advice for where to look, never a reason to fail the review
+        out["lines"].append(f"Full-rate scan unavailable ({str(exc)[:80]}); dense strips use the plan's cuts only.")
+    try:                                   # the moment the picture moves most is a moment that carries the shot (a hit, a turn)
+        motion = te.motion_by_frame(clip)
+        if motion:
+            jumps = list(jumps) + [max(motion, key=lambda row: row[1])[0]]
+    except (OSError, ValueError, cv2_error()):
+        motion = None
+    for i, t in enumerate(te.moments(duration, plan_times, jumps)):
+        try:
+            strip = te.dense_strip(clip, t, os.path.join(task_dir, f"dense-{i + 1:02d}.jpg"))
+            what = f"dense strip around {t:.2f}s ({strip['from']:.2f}s to {strip['to']:.2f}s, 8 frames a second), with a face crop and a crop of where the picture moves most"
+            if strip["face"] is None and not os.path.isfile(te.FACE_MODEL):
+                what += " (face model not installed: no face crop)"
+            out["images"].append((strip["file"], what))
+        except (te.EvidenceError, OSError, ValueError, cv2_error()) as exc:
+            out["lines"].append(f"Dense strip around {t:.2f}s could not be made ({str(exc)[:80]}).")
+    # the scene light row: every kept or candidate take of this scene, one frame from each
+    try:
+        scene_id = selected[0].get("scene") if selected else None
+        if scene_id:
+            rejected = _rejected_names(directory)
+            clips_dir = os.path.dirname(clip)
+            same = [str(s.get("id")) for s in tasks.task_pack._shots(directory) if s.get("scene") == scene_id]
+            row_clips = []
+            for name in sorted(os.listdir(clips_dir)):
+                if name.lower().endswith((".mp4", ".mov")) and name not in rejected and re.split(r"[_.\-]", name)[0] in same:
+                    row_clips.append((name, os.path.join(clips_dir, name)))
+            if clip not in [p for _n, p in row_clips]:
+                row_clips.append((os.path.basename(clip), clip))
+            scenes = blocking.load_scenes(directory)
+            row = te.light_row(row_clips[:6], os.path.join(task_dir, "scene-light.jpg"), te.sun_text(scenes.get(scene_id)))
+            if row:
+                out["images"].append((row["file"], f"scene light row: one frame from each of {row['takes']} takes of this scene, with the scene's sun"))
+            else:
+                out["lines"].append("Scene light row: this is the only take of its scene so far; nothing to compare.")
+    except (te.EvidenceError, OSError, ValueError, KeyError, AttributeError) as exc:
+        out["lines"].append(f"Scene light row could not be made ({str(exc)[:80]}).")
+    try:
+        audio = te.audio_evidence(clip, fps=fps, motion=motion)
+        out["audio"] = audio
+        out["lines"].append("Sound evidence (timestamps are on the same clock as the sheets):")
+        out["lines"].extend("  " + line for line in te.audio_lines(audio))
+        if audio.get("sound"):
+            out["lines"].append("  No speech transcript tool is installed: judge lines and ambience from these onsets and your own reading of the picture; do not invent what was said.")
+    except (te.EvidenceError, OSError, ValueError) as exc:
+        out["lines"].append(f"Sound evidence could not be made ({str(exc)[:80]}); say so in sound_review.")
+    return out
+
+
+def cv2_error():
+    import cv2
+    return cv2.error
+
+
 def run_video_review(project, group_id, take, pipe=tasks.PIPE):
     directory = tasks.project_dir(project, pipe)
     group = _group(directory, group_id)
@@ -1589,6 +1727,9 @@ def run_video_review(project, group_id, take, pipe=tasks.PIPE):
         return tasks.transition(project, task["id"], "failed", detail=f"Could not build review frame evidence: {exc}", pipe=pipe)
     if not complete_frame_sheets(sheets, duration, fps):
         return tasks.transition(project, task["id"], "failed", detail="Could not build review frame evidence.", pipe=pipe)
+    pack = take_evidence_pack(directory, group, clip, task_dir)
+    extra_images = "\n".join(f"- {path}: {what}" for path, what in pack["images"])
+    extra_lines = "\n".join(pack["lines"])
     seat = _seat("script_supervisor")
     source_lines = _source_lines(task, pipe)
     card = os.path.join(pipe, "team", seat["card"])
@@ -1601,8 +1742,17 @@ def run_video_review(project, group_id, take, pipe=tasks.PIPE):
 Reopen every selected source now:
 {source_lines}
 
+Open this one first (three frames, quality-gates.md 1.1; if the first, middle or last frame fails, the take is revise and the rest can be skimmed):
+{extra_images.splitlines()[0] if extra_images.startswith("- ") and "three-frame" in extra_images.splitlines()[0] else "(not available, see the notes below)"}
+
 Frame sheets to inspect, all of them, in order ({fps} frames per second):
 {sheet_lines}
+
+Close-look pictures to open too (dense strips at 8 frames a second and the scene light row):
+{chr(10).join(l for l in extra_images.splitlines() if "three-frame" not in l) or "None."}
+
+Evidence notes:
+{extra_lines or "None."}
 
 Room and prop references to open:
 {reference_lines}
@@ -1618,14 +1768,21 @@ Name observable continuity, action/camera, identity, costume, weapon or prop fai
     cited = response["artifact"].get("sources_cited") or []
     if not isinstance(cited, list) or any(not isinstance(path, str) or not path.strip() for path in cited):
         return tasks.transition(project, task["id"], "failed", detail="The video reviewer returned invalid source paths.", pipe=pipe)
-    required_images = [row["file"] for row in sheets] + list(refs)
+    required_images = [path for path, _what in pack["images"]] + [row["file"] for row in sheets] + list(refs)
     failed = _verify_execution(project, task, response, card, pipe, required_sources=cited, required_reads=required_images)
     if failed:
         return failed
     for key in ("continuity_issues", "action_and_camera_issues", "identity_and_prop_issues"):   # any item shape (Dec 7)
         response["artifact"][key] = _as_lines(response["artifact"].get(key))
+    problem = take_cause_problem(response["artifact"])
+    if problem:
+        return tasks.transition(project, task["id"], "failed", detail=problem, pipe=pipe)
+    if not str(response["artifact"].get("sound_review") or "").strip():
+        return tasks.transition(project, task["id"], "failed", detail="the reviewer left sound_review empty (say what the sound evidence shows, or 'no sound in this take')", pipe=pipe)
+    response["artifact"]["sound_evidence"] = pack["audio"]
     try:
-        response["artifact"]["checker"] = take_checker_record(response["artifact"], duration, fps, take_maker(directory, clip))
+        dense = any("dense strip" in what for _path, what in pack["images"])
+        response["artifact"]["checker"] = take_checker_record(response["artifact"], duration, max(fps, 8) if dense else fps, take_maker(directory, clip))
     except tasks.CapabilityTaskError as exc:
         return tasks.transition(project, task["id"], "failed", detail=str(exc), pipe=pipe)
     tasks.save_artifact(project, task["id"], response["artifact"], pipe=pipe)

@@ -1695,6 +1695,7 @@ def _take_reviews(d):
                 except OSError:
                     current = False
                 row.update(recommendation=a.get("recommendation"), summary=a.get("summary"), brief=a.get("revision_brief"),
+                           cause=a.get("cause"), sound_review=a.get("sound_review"),
                            checker=checker, evidence=a.get("evidence") or [], stale=not current,
                            ready=(current and x.get("status") in ("needs_approval", "completed") and checker.get("independent") is True
                                   and checker.get("maker") != checker.get("reviewer") and bool(a.get("evidence"))))
@@ -1854,7 +1855,13 @@ def beat_review(pid, body):
         _review_write(d, v, gid, {"keeper_clip": None, "status": None})
     elif act == "reject":
         reason = body.get("reason") or "rejected"
-        _takes_mark(d, name, keeper="no", reason=reason, version=v)
+        kind = str(body.get("cause_kind") or "")
+        if kind and kind not in capability_tasks.task_pack.CAUSES:
+            return {"ok": False, "msg": f"unknown cause {kind}"}
+        if kind == "input_still":
+            body["cause"] = "start"                      # the existing still-reopening route below
+        # AGE-461: takes.csv carries the cause as `cause: note`, so the next prompt task can read it (task_pack.past_causes)
+        _takes_mark(d, name, keeper="no", reason=(f"{kind}: {reason}" if kind else reason), version=v)
         cur = (lgc._review(d).get(v or "_") or {}).get(gid, {}).get("keeper_clip")
         if cur == name:
             _review_write(d, v, gid, {"keeper_clip": None, "status": None})
@@ -1871,7 +1878,7 @@ def beat_review(pid, body):
             groups = lgc.load_groups(d)
             group = next((g for g in groups if str(g.get("id")) == str(gid)), None)
             if group:
-                task = _assign_revision(pid, d, groups, group, {"take": name, "reason": reason}, "after rejected take")
+                task = _assign_revision(pid, d, groups, group, dict({"take": name, "reason": reason}, **({"cause": kind} if kind else {})), "after rejected take")
                 if task:
                     return {"ok": True, "revision_task": task["id"], "msg": "Rejected. Studio assigned the feedback to the Seedance engineer; the revised prompt will wait for approval."}
     else:
