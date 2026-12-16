@@ -114,5 +114,34 @@ class Fetch(unittest.TestCase):
         self.assertTrue(F.due(self.home, self.now + datetime.timedelta(hours=7), opening=True))
 
 
+class RealRedirect(unittest.TestCase):
+    """Dec 16: the real network call, against a local server that redirects like GitHub's artifact download."""
+    def test_token_is_not_sent_to_the_storage_host(self):
+        import http.server, threading
+        seen = {}
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen[self.path] = self.headers.get("Authorization")
+                if self.path == "/zip":
+                    self.send_response(302)
+                    self.send_header("Location", f"http://127.0.0.1:{self.server.server_port}/storage?sig=x")
+                    self.end_headers()
+                else:
+                    self.send_response(200 if self.headers.get("Authorization") is None else 400)
+                    self.end_headers()
+                    self.wfile.write(b"zip-bytes")
+            def log_message(self, *a):
+                pass
+        srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            status, body = F._http(f"http://127.0.0.1:{srv.server_port}/zip", TOKEN)
+        finally:
+            srv.shutdown()
+        self.assertEqual(seen["/zip"], "Bearer " + TOKEN)
+        self.assertIsNone(seen["/storage?sig=x"])
+        self.assertEqual((status, body), (200, b"zip-bytes"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -45,7 +45,9 @@ def _kept_and_tries(directory):
     """-> (shots with a kept take or still, in file order; how many files were made for each shot)"""
     review = _yaml(os.path.join(directory, "review.yaml"))
     rows = next((v for v in review.values() if isinstance(v, dict)), {}) if review else {}
-    kept = [sid for sid, v in rows.items() if isinstance(v, dict) and (v.get("keeper_clip") or v.get("keeper_still"))]
+    # a finished film is judged by its kept takes; approved stills stand in only when no take was kept (Dec 16)
+    clips = [sid for sid, v in rows.items() if isinstance(v, dict) and v.get("keeper_clip")]
+    kept = clips or [sid for sid, v in rows.items() if isinstance(v, dict) and v.get("keeper_still")]
     made = {}
     path = os.path.join(directory, "takes.csv")
     if os.path.isfile(path):
@@ -59,31 +61,53 @@ def _kept_and_tries(directory):
     return kept, made
 
 
+def _groups(directory):
+    doc = _yaml(os.path.join(directory, "groups.yaml"))
+    return {str(g.get("id")): g for g in (doc.get("groups") or []) if isinstance(g, dict) and g.get("id")}
+
+
 def questions(project):
-    """Three questions, two to four options each, all multi-select. Every option names the shot it is about."""
+    """Three questions, two to four options each, all multi-select. Every option names the shot or beat it is about.
+    Beat films (Dec 16, review): a kept beat take is labelled by the beat's title, and its shots' camera, framing,
+    emotion and transitions count for it."""
     directory = _dir(project)
-    shots = _shots(directory)
+    shots, groups = _shots(directory), _groups(directory)
     kept, made = _kept_and_tries(directory)
+
+    def label(kid):
+        if kid in groups:
+            g = groups[kid]
+            return f"{kid}: {_short(g.get('title') or g.get('story_purpose') or ', '.join(g.get('shots') or []))}"
+        row = shots.get(kid, {})
+        return f"{kid}: {_short(row.get('subject_action') or row.get('beat') or row.get('framing'))}"
+
+    def shot_rows(kid):
+        if kid in groups:
+            return [shots[s] for s in groups[kid].get("shots") or [] if s in shots]
+        return [shots[kid]] if kid in shots else []
+
     out = []
-    keep_opts = [{"id": f"keep:{sid}", "shot": sid, "label": f"{sid}: {_short(shots.get(sid, {}).get('subject_action') or shots.get(sid, {}).get('beat'))}"}
-                 for sid in kept[:4]]
+    keep_opts = [{"id": f"keep:{kid}", "shot": kid, "label": label(kid)} for kid in kept[:4] if kid in shots or kid in groups]
     if len(keep_opts) >= 2:
         out.append({"id": "reuse", "prompt": "Which shots would you keep for the next film?", "multi": True, "options": keep_opts})
     counts = {}
-    for sid in kept:
-        for field, label in CRAFT:
-            value = str(shots.get(sid, {}).get(field) or "").strip()
-            if value:
-                counts.setdefault((field, label, value), []).append(sid)
+    for kid in kept:
+        for row in shot_rows(kid):
+            for field, name in CRAFT:
+                value = str(row.get(field) or "").strip()
+                if value:
+                    ids = counts.setdefault((field, name, value), [])
+                    if kid not in ids:
+                        ids.append(kid)
     ranked = sorted(counts.items(), key=lambda kv: (-len(kv[1]), kv[0][2]))[:4]
     if len(ranked) >= 2:
         out.append({"id": "worked", "prompt": "What carried this film?", "multi": True,
-                    "options": [{"id": f"worked:{f}:{v}", "shot": sids[0], "label": f"{lab}: {_short(v, 40)} ({', '.join(sids[:3])})"}
-                                for (f, lab, v), sids in ranked]})
-    retried = sorted(((n, sid) for sid, n in made.items() if sid in shots and n >= 3), reverse=True)[:4]
+                    "options": [{"id": f"worked:{f}:{v}", "shot": ids[0], "label": f"{name}: {_short(v, 40)} ({', '.join(ids[:3])})"}
+                                for (f, name, v), ids in ranked]})
+    retried = sorted(((n, kid) for kid, n in made.items() if (kid in shots or kid in groups) and n >= 3), reverse=True)[:4]
     if len(retried) >= 2:
         out.append({"id": "avoid", "prompt": "Which choice would you not repeat?", "multi": True,
-                    "options": [{"id": f"avoid:{sid}", "shot": sid, "label": f"{sid}: {n} files made before it was settled"} for n, sid in retried]})
+                    "options": [{"id": f"avoid:{kid}", "shot": kid, "label": f"{label(kid)} ({n} files made before it was settled)"} for n, kid in retried]})
     return out
 
 

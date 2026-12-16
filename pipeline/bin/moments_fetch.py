@@ -36,8 +36,12 @@ EVERY_HOURS, OPEN_HOURS = 24, 6
 
 def _http(url, token):
     """-> (status, bytes). The default network call; tests pass their own."""
-    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json",
                                                "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "lolitagc-studio"})
+    # Dec 16 (review): an artifact download answers with a redirect to a storage host that is not GitHub. A header set in
+    # headers= is copied onto the redirected request, so the token would go there too and the download would be refused.
+    # An unredirected header goes to GitHub only.
+    req.add_unredirected_header("Authorization", f"Bearer {token}")
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.status, r.read()

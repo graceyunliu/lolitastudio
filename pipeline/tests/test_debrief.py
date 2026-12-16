@@ -64,6 +64,21 @@ class DebriefTest(unittest.TestCase):
         self.assertEqual(len(r["proposals"]), 1)
         self.assertEqual(len(debrief.state(self.d)["proposals"]), 2)
 
+    def test_beat_film_labels_and_craft_come_from_the_beats(self):
+        d = project()
+        yaml.safe_dump({"_": {"G01": {"keeper_clip": "G01_v2.mp4"}, "G02": {"keeper_clip": "G02_v1.mp4"}, "S05": {"keeper_still": "S05.png"}}},
+                       open(os.path.join(d, "review.yaml"), "w", encoding="utf-8"))
+        yaml.safe_dump({"groups": [{"id": "G01", "title": "她走进展厅", "shots": ["S01", "S02"]}, {"id": "G02", "title": "他在门口", "shots": ["S03"]}]},
+                       open(os.path.join(d, "groups.yaml"), "w", encoding="utf-8"), allow_unicode=True)
+        with open(os.path.join(d, "takes.csv"), "a", encoding="utf-8") as fh:
+            for n in range(3):
+                fh.write(f"2026-12-12,G01,video,G01_v{n}.mp4\n")
+        qs = {q["id"]: q for q in debrief.questions(d)}
+        self.assertEqual([o["label"] for o in qs["reuse"]["options"]], ["G01: 她走进展厅", "G02: 他在门口"])
+        self.assertIn("(G01, G02)", " ".join(o["label"] for o in qs["worked"]["options"]))
+        self.assertIn("G01: 她走进展厅 (3 files made before it was settled)", [o["label"] for o in qs["avoid"]["options"]])
+        self.assertTrue(all(o["label"].split(": ", 1)[1] for q in qs.values() for o in q["options"]))
+
     def test_wired(self):
         import ui
         self.assertIn("debrief.open_debrief(d)", inspect.getsource(ui.lock_cut))
