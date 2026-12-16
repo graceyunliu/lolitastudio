@@ -2,6 +2,11 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-16 22:26: Dead-area check calibrated and in the take review; debrief browser test (AGE-408)
+- AGE-408: the dead-area check is calibrated and wired in. On 九重天 take 1 (testing /jiuchongtian/), B's flat blue disc reads texture 2 to 3 and changes 1 to 5 between frames; A's cloud ring reads 6 to 17 and 3 to 15. New thresholds MOVE 6, FLAT 4, MIN_SHARE 0.06; motion is measured between neighbouring frames (a camera push through a flat disc still counts as dead). New `deadarea.dead_spans(clip)` reads a take at 4 frames a second in 1.5 s windows: B is flagged at 0 s (the first gate), 8 to 10.5 s (the crane shot), 14 s and 25 s (a soft sky behind two faces); A is not flagged anywhere. The take review evidence now lists these spans as advice; nothing is rejected by it.
+- Browser test `tests/test_debrief_ui.py` (UI lane): ticks, saves, approves and rejects in the Cut tab debrief against a throwaway Studio and checks the kb file; checks the Story tab add-on button. Ran in a Linux sandbox with Chromium: 9 passed.
+- Fast lane gains six cheap suites from Dec 12 to 16 (debrief, add-on suggestions, beat people refs, dialogue no auto song, prompt reread, review room master).
+
 ## 2026-12-16 22:21: Emotion entries by need, add-on suggestions, debrief screen (AGE-448, AGE-394, AGE-418)
 - AGE-448: the emotion vocabulary (`kb/story/emotions.md`, 13 entries) loads by need. bin/pack_libraries splits it on `## `, matches each entry's heading words and Trigger words against the task's beats, shots (including their `emotion` and `set`), lines and story, and gives the task an index of every entry plus only the matched entries. Writing entries (叠词, scenery as feeling) load for the release and script packs. The job record lists the entries and why (`library_selection.emotions`). The six packs that loaded the whole file now list it under by_need. On luozhen-yangye-3 a whole-project task gets 6 of 13 entries.
 - AGE-394: develop_source may return `suggested_modules` (module plus one line why); both instructions ask for it, neither schema requires it. The Story tab shows each add-on the project lacks with an Add button that uses the existing add-ons route.

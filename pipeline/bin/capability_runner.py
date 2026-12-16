@@ -1731,6 +1731,12 @@ def take_evidence_pack(directory, group, clip, task_dir):
                 out["lines"].append("Scene light row: this is the only take of its scene so far; nothing to compare.")
     except (te.EvidenceError, OSError, ValueError, KeyError, AttributeError) as exc:
         out["lines"].append(f"Scene light row could not be made ({str(exc)[:80]}).")
+    try:                                   # AGE-408: big flat regions that never move (calibrated on 九重天 take 1, Dec 16)
+        import deadarea
+        out["lines"].append("Dead areas (advice; a planned hold or a soft background can be fine):")
+        out["lines"].extend("  " + line for line in deadarea.span_lines(deadarea.dead_spans(clip)))
+    except (OSError, ValueError) as exc:
+        out["lines"].append(f"Dead-area scan could not run ({str(exc)[:80]}).")
     try:
         audio = te.audio_evidence(clip, fps=fps, motion=motion)
         out["audio"] = audio

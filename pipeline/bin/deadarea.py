@@ -13,19 +13,23 @@ when one connected region is at least MIN_SHARE of the frame.
 
 The result is advice: "look at this region and keep it only if the stillness was planned". It never rejects a take.
 
-Not wired into the take review. NOT CALIBRATED on real takes: MOVE and FLAT were chosen on synthetic frames. Video
-compression adds a little flicker and grain, so both may need raising. The known pair to calibrate on is 九重天 take 1,
-A against B: B should be flagged at the first gate and A should not.
+Calibrated Dec 16 on the known pair, 九重天 take 1 A against B (testing /jiuchongtian/), at 4 frames a second in 1.5 s
+windows: B's flat blue disc reads texture 2 to 3 and changes 1 to 5 between frames; A's cloud-filled ring reads 6 to 17 and
+3 to 15. With MOVE 6, FLAT 4 and MIN_SHARE 0.06, `dead_spans` flags B at 0 s (the first gate), 8 to 10 s (the crane shot)
+and 14 s, and nothing in A (largest region 3%). Motion is measured between neighbouring frames only, so a camera push
+through a flat disc still counts as dead (the disc's inside never changes); `ends=True` adds the first-to-last comparison
+for a few far-apart frames. Wired into the take review evidence (capability_runner) as advice.
 """
+import os
 from collections import deque
 
 import numpy as np
 from PIL import Image, ImageFilter
 
 WIDTH = 96          # frames are compared this many pixels wide
-MOVE = 3.0          # a pixel is still when its brightness never differs by more than this (0 to 255) between frames
-FLAT = 2.5          # a pixel is flat when brightness varies by less than this within its small neighbourhood
-MIN_SHARE = 0.12    # one dead region must cover at least this share of the frame to be mentioned
+MOVE = 6.0          # a pixel is still when its brightness never differs by more than this (0 to 255) between neighbouring frames
+FLAT = 4.0          # a pixel is flat when brightness varies by less than this within its small neighbourhood
+MIN_SHARE = 0.06    # one dead region must cover at least this share of the frame to be mentioned
 
 
 def _load(frame, size=None):
@@ -70,7 +74,7 @@ def _where(x, y):
     return "the centre" if (col, row) == ("centre", "middle") else f"the {row} {col}".replace("middle ", "")
 
 
-def dead_areas(frames, min_share=MIN_SHARE):
+def dead_areas(frames, min_share=MIN_SHARE, ends=True):
     """frames: two or more frames of one take, in time order (paths or PIL images).
     -> {regions: [{box: [x0, y0, x1, y1] from 0 to 1, share, where}], dead: share of the frame, notes: [str]}"""
     frames = list(frames)
@@ -82,7 +86,8 @@ def dead_areas(frames, min_share=MIN_SHARE):
     motion = np.zeros((h, w), dtype=np.float32)
     for a, b in zip(stack, stack[1:]):
         motion = np.maximum(motion, np.abs(b - a))
-    motion = np.maximum(motion, np.abs(stack[-1] - stack[0]))     # slow drift shows between the two ends
+    if ends:
+        motion = np.maximum(motion, np.abs(stack[-1] - stack[0]))     # slow drift shows between the two ends
     texture = np.max(np.stack([_texture(a) for a in stack]), axis=0)
     dead = (motion < MOVE) & (texture < FLAT)
     total = h * w
@@ -100,6 +105,42 @@ def dead_areas(frames, min_share=MIN_SHARE):
     notes = [f"about {r['share']:.0%} of the frame, in {r['where']}, is one flat colour and never moves across the take; "
              f"keep it only if that stillness was planned" for r in regions]
     return {"regions": regions, "dead": round(float(dead.sum()) / total, 3), "notes": notes}
+
+
+FPS = 4            # frames a second read for a take
+WINDOW = 1.5       # seconds a region must stay flat and still (AGE-408: start at about 1.5 s)
+
+
+def dead_spans(clip, fps=FPS, window=WINDOW, step=1.0):
+    """Whole take: -> [{start, end, share, where, box}], one row per run of overlapping windows that hold a dead region."""
+    import glob, subprocess, tempfile
+    with tempfile.TemporaryDirectory(prefix="deadarea-") as folder:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", clip, "-an", "-vf", f"fps={fps},scale=192:-2",
+                            os.path.join(folder, "f%04d.png")], capture_output=True, text=True)
+        if r.returncode:
+            raise ValueError("ffmpeg could not read the take: " + r.stderr[-120:])
+        frames = sorted(glob.glob(os.path.join(folder, "f*.png")))
+        size, hop = max(2, int(round(window * fps)) + 1), max(1, int(round(step * fps)))
+        spans = []
+        for i in range(0, max(1, len(frames) - size + 1), hop):
+            found = dead_areas(frames[i:i + size], ends=False)
+            if not found["regions"]:
+                continue
+            top = found["regions"][0]
+            start, end = i / fps, (i + size - 1) / fps
+            if spans and start <= spans[-1]["end"] and spans[-1]["where"] == top["where"]:
+                spans[-1]["end"] = end
+                spans[-1]["share"] = max(spans[-1]["share"], top["share"])
+            else:
+                spans.append({"start": start, "end": end, "share": top["share"], "where": top["where"], "box": top["box"]})
+        return spans
+
+
+def span_lines(spans):
+    if not spans:
+        return ["No dead area: no large region stays flat and still for 1.5 s."]
+    return [f"{s['start']:.1f}s to {s['end']:.1f}s: about {s['share']:.0%} of the frame, in {s['where']}, is flat and still; "
+            "keep it only if that stillness was planned" for s in spans]
 
 
 if __name__ == "__main__":

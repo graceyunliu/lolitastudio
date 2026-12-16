@@ -72,6 +72,24 @@ try:
 except ValueError:
     pass
 
+# Dec 16 calibration (九重天 take 1): a camera pushing in on a flat disc in a textured gate. The disc grows, so the first and
+# last frames differ, but its inside never changes between neighbouring frames: that is the dead area Grace saw.
+import random
+from PIL import ImageDraw
+random.seed(3)
+noise = Image.new("L", (192, 340))
+noise.putdata([random.randint(80, 200) for _ in range(192 * 340)])
+push = []
+for k in range(7):
+    im = noise.copy()
+    r = 40 + 4 * k
+    ImageDraw.Draw(im).ellipse((96 - r, 90 - r, 96 + r, 90 + r), fill=60)
+    push.append(im)
+check("a flat disc under a camera push is found (neighbouring frames)", bool(DA.dead_areas(push, ends=False)["regions"]), True)
+clouds = [noise.rotate(k * 3) for k in range(7)]
+check("moving texture is never dead", DA.dead_areas(clouds, ends=False)["regions"], [])
+check("span lines say when nothing was found", DA.span_lines([])[0].startswith("No dead area"), True)
+
 if FAILS:
     print("\n".join(FAILS))
     sys.exit(1)
