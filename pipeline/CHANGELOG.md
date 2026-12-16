@@ -2,6 +2,9 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-16 22:44: Weekly moments list: filter label and trend arrows (AGE-454)
+- Weekly moments list fixes found in the browser: the chosen filter pill lost its label (aria-current painted the text the same red as the button; it now uses aria-pressed), and a flat trend printed a stray dot; the trend shows an up arrow when the latest week is above the mean of the earlier ones, a down arrow when below half of it, otherwise none (as the spec says). Browser test extended: 9 passed in Chromium.
+
 ## 2026-12-16 22:41: Weekly moments: fetch, matcher and the list in Demand Research (AGE-451, AGE-453, AGE-454)
 - AGE-451: new bin/moments_fetch.py. A read-only GitHub token (Actions: read) is checked against the artifacts list before it is saved in pipeline/.env, with plain words for a wrong, under-scoped or unknown token; no screen or log shows it. Studio checks on start, every 24 hours while running, and when Demand Research opens if the last check is over 6 hours old. Each new topic-mining artifact is read once, in memory (only report.json; no zip is kept). Past Tuesday noon New York with no run dated this week, the page says the run didn't arrive. Errors only become page state.
 - AGE-453: one small seat call per report (Showrunner seat, low effort) answers, per new want: same as an earlier moment, one of Grace's Video ideas, a dismissed moment, or new. Unknown ids count as new. A match to an idea makes no row and writes "+N this week" on the idea (`support_note`). On a plan limit the report waits in pending/ and is matched after the reset.
