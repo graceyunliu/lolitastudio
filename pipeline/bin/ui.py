@@ -33,6 +33,8 @@ import edit_model  # noqa: E402  (edit/edit.yaml, migration)
 import autoedit  # noqa: E402  (auto-edit Phase 2: song, direction, repair pass, plan card, inbox)
 import music_bank  # noqa: E402  (AGE-462: the music bank)
 import debrief  # noqa: E402  (AGE-418: the end-of-film debrief)
+import moments  # noqa: E402  (Weekly moments store, AGE-452)
+import moments_fetch  # noqa: E402  (Weekly moments fetch and match, AGE-451, AGE-453)
 import character_bibles  # noqa: E402
 import edit_learning  # noqa: E402
 import audience  # noqa: E402
@@ -893,11 +895,35 @@ def idea_edit(b, *, source_study=None):
                     except ValueError as e:
                         return {"ok": False, "msg": str(e)}
                     it.update(source)
-                for k in ("title", "note", "status", "project"):
+                for k in ("title", "note", "status", "project", "support_note"):   # support_note: Weekly moments, AGE-453
                     if k in b:
                         it[k] = b[k]
         save_ideas(ideas)
     return {"ok": True, "id": it["id"]}
+
+
+MOMENTS_BUSY = threading.Lock()
+
+
+def moments_check(opening=False):
+    """AGE-451: fetch the weekly report when due, in the background; never blocks a page and never raises."""
+    if not moments_fetch.due(now=None, opening=opening) or not MOMENTS_BUSY.acquire(blocking=False):
+        return
+    def run():
+        try:
+            moments_fetch.fetch(lgc.env().get(moments_fetch.KEY), ideas=load_ideas(),
+                                note_idea=lambda idea, text: idea_edit({"op": "update", "id": idea, "support_note": text}))
+        except Exception as exc:  # noqa: BLE001
+            print(f"weekly moments check failed: {exc}", file=sys.stderr)
+        finally:
+            MOMENTS_BUSY.release()
+    threading.Thread(target=run, daemon=True).start()
+
+
+def moments_state(q):
+    moments_check(opening=True)
+    return {"ok": True, "page": moments_fetch.page_state(), "token": bool(lgc.env().get(moments_fetch.KEY)),
+            "rows": moments.rows(q.get("filter") or "new"), "counts": {f: len(moments.rows(f)) for f in ("new", "later", "making", "dismissed", "all")}}
 
 
 def audience_decision(body):
@@ -4358,7 +4384,7 @@ WRITERS = {"motion": lambda pid, sid, text: set_motion_prompt(pid, sid, text),
 TT_SCOPES = "user.info.basic,video.upload"
 TT_PENDING = {}            # state -> code_verifier (one sign-in at a time)
 PORT = [8777]
-APPROVAL_ROUTES = ("/api/review", "/api/beat_review", "/api/lockcut", "/api/edit/approve", "/api/edit/fit", "/api/edit/note", "/api/story-concepts/decide", "/api/debrief/decide")   # record who approved (bin/approvals.py)
+APPROVAL_ROUTES = ("/api/review", "/api/beat_review", "/api/lockcut", "/api/edit/approve", "/api/edit/fit", "/api/edit/note", "/api/story-concepts/decide", "/api/debrief/decide", "/api/moments/decide")   # record who approved (bin/approvals.py)
 
 
 def _tt_redirect():
@@ -4666,6 +4692,8 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
         q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query, keep_blank_values=True).items()}
+        if u.path == "/api/moments":
+            return self._send(200, moments_state(q))
         if u.path in ("/demand-research", "/api/demand-research"):
             try:
                 if u.path == "/demand-research":
@@ -4953,6 +4981,11 @@ class H(BaseHTTPRequestHandler):
             if u.path == "/api/music_bank/scan":          # AGE-462: measure only the songs that are new in the music source folder
                 started = music_bank.scan_in_background(ffmpeg=autoedit._tools()[0], ffprobe=autoedit._tools()[1])
                 return self._send(200, {"ok": True, "msg": "Measuring the new songs." if started else "The music bank is already being scanned."})
+            if u.path == "/api/moments/token":
+                return self._send(200, moments_fetch.save_token(lgc.ROOT, body.get("token")))
+            if u.path == "/api/moments/decide":
+                return self._send(200, moments.decide(str(body.get("id") or ""), str(body.get("decision") or ""),
+                                                      approvals.stamp(approvals.of(body)), reason=str(body.get("reason") or "")))
             if u.path == "/api/debrief/answer":
                 return self._send(200, debrief.answer(self.pid, body.get("picks") or {}))
             if u.path == "/api/debrief/decide":
@@ -5253,6 +5286,11 @@ def serve(pid, port=8777, open_browser=True):
         music_bank.scan_in_background(ffmpeg=autoedit._tools()[0], ffprobe=autoedit._tools()[1])
     except Exception:
         pass
+    def _moments_loop():                                                      # AGE-451: on start, then every 24 hours while running
+        while True:
+            moments_check()
+            time.sleep(3600)
+    threading.Thread(target=_moments_loop, daemon=True).start()
     audience_jobs.resume(lgc.ROOT, lgc.env().get("APIFY_TOKEN"))
     demand_workspace.resume(lgc.ROOT, lgc.env().get("APIFY_TOKEN"))
     threading.Thread(target=room.on_server_start, daemon=True).start()   # closes Room turns cut off by a restart

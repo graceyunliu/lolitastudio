@@ -33,6 +33,58 @@ const route = "/api/demand-research";
 const url = new URL(location.href);
 let selected = url.searchParams.get("study"), prefill = url.searchParams.get("idea"), data, estimate, timer, busy = false;
 let quoteKey, quoteProblem = "", quoteRequested = false, scopeDraft = null;
+// Weekly moments (AGE-454): the list of wants viewers keep asking for, read from each Monday's report
+let momentsView = url.searchParams.get("view") === "moments", momentsFilter = null, M = null;
+const MOMENT_FILTERS = {new:"New", later:"Later", making:"Making", dismissed:"Not for me", all:"All"};
+const NOT_FOR_ME = ["Not my style","Too big for AI","Seen it everywhere","Just not feeling it"];
+async function loadMoments() {
+  const r = await fetch("/api/moments?filter=" + encodeURIComponent(momentsFilter || "new"));
+  M = await r.json();
+  if (momentsFilter === null) { momentsFilter = M.counts.new ? "new" : "all"; if (momentsFilter !== "new") return loadMoments(); }
+  return M;
+}
+async function openMoments(filter) {
+  momentsView = true; if (filter) momentsFilter = filter;
+  url.searchParams.set("view","moments"); url.searchParams.delete("study"); history.replaceState(null,"",url);
+  await loadMoments(); render();
+}
+async function momentAction(body) {
+  const r = await (await fetch("/api/moments/decide", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)})).json();
+  speak(r.ok ? ({picked:"Saved under Making.", later:"Saved for later. It comes back if more people ask.", dismissed:"Hidden. Wants like it stay hidden."}[r.state] || "Saved.") : r.msg, !r.ok);
+  await loadMoments(); render();
+}
+function renderMoments() {
+  const trend = t => t.length > 1 ? `${t.at(-1) > t.slice(0,-1).reduce((a,b)=>a+b,0)/(t.length-1) ? "↑" : "·"} ${t.join(" · ")}` : "";
+  const st = M.page || {};
+  main.innerHTML = `<h1>Weekly moments</h1>
+    <p class="muted">What viewers of AI 短剧 asked for and didn't get, from each Monday's comment mining. Shown once at least 3 people asked.</p>
+    ${st.msg ? `<p role="status">${esc(st.msg)}</p>` : ""}
+    ${M.token ? "" : `<details class="unit" open><summary>Connect the weekly report</summary>
+      <p>Paste a read-only GitHub token (Actions: read on the Studio repository). Studio then reads each Monday's report by itself.</p>
+      <form id="gh-key"><label>GitHub token <input name="token" type="password" autocomplete="off" required></label> <button type="submit">Save and test</button> <span role="status"></span></form></details>`}
+    <div class="row" style="margin:14px 0">${Object.entries(MOMENT_FILTERS).map(([k,l]) =>
+      `<button data-mfilter="${k}" ${k===momentsFilter?'aria-current="page" class="primary"':""}>${l} ${M.counts[k] ?? 0}</button>`).join("")}</div>
+    ${(M.rows||[]).map(r => `<article class="unit" data-moment="${esc(r.id)}"><h3>${esc(r.title)}</h3>
+      <p class="muted">${esc(r.lane||"")} · ${esc(r.tag||"")} · ${r.people} people · ${esc(r.label)}${r.trend?.length>1?` · ${esc(trend(r.trend))}`:""}</p>
+      <p>${esc(r.want||"")}</p>${r.angle?`<p class="muted">Angle: ${esc(r.angle)}</p>`:""}
+      ${r.state==="dismissed" ? `<p class="muted">Not for me${r.dismiss_reason?": "+esc(r.dismiss_reason):""}</p>` :
+        r.state==="picked" ? `<p class="muted">Making</p>` :
+        `<div class="row"><button class="primary" data-mdo="make">Make this</button>${r.state!=="later"?'<button data-mdo="later">Later</button>':""}
+         <button data-mdo="dismiss">Not for me</button></div>
+         <div class="row" data-reasons hidden>${NOT_FOR_ME.map(x=>`<button data-reason="${esc(x)}">${esc(x)}</button>`).join("")}<button data-reason="">Skip</button></div>`}
+    </article>`).join("") || `<p class="muted">${momentsFilter==="new" ? "Nothing new this week." : "Nothing here yet."}</p>`}`;
+  main.querySelectorAll("[data-mfilter]").forEach(b => b.onclick = () => openMoments(b.dataset.mfilter));
+  main.querySelectorAll("[data-moment]").forEach(card => {
+    const id = card.dataset.moment;
+    card.querySelectorAll("[data-mdo]").forEach(b => b.onclick = () => b.dataset.mdo === "dismiss"
+      ? (card.querySelector("[data-reasons]").hidden = false) : momentAction({id, decision:b.dataset.mdo}));
+    card.querySelectorAll("[data-reason]").forEach(b => b.onclick = () => momentAction({id, decision:"dismiss", reason:b.dataset.reason}));
+  });
+  const form = main.querySelector("#gh-key");
+  if (form) form.onsubmit = async e => { e.preventDefault(); const f = e.currentTarget, out = f.querySelector("[role=status]"), token = f.elements.token.value; f.elements.token.value = "";
+    const r = await (await fetch("/api/moments/token", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({token})})).json();
+    out.textContent = r.msg; if (r.ok) { await loadMoments(); render(); } };
+}
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const label = platform => platform === "tiktok" ? "TikTok" : "Instagram";
 const short = brief => brief.length > 65 ? brief.slice(0, 62) + "…" : brief;
@@ -177,10 +229,13 @@ async function act(button, args, done) {
 }
 function render() {
   nav.innerHTML = `<button class="primary" data-study="">New research</button>
+    <h2>This week</h2><button class="list" data-moments ${momentsView?'aria-current="page"':""}>Weekly moments${M?.counts?.new?` · ${M.counts.new} new`:""}</button>
     <h2>Your studies</h2>
     ${data.studies.map(row => `<button class="list" data-study="${esc(row.id)}" ${row.id===selected?'aria-current="page"':""}>${esc(short(row.brief))}</button>`).join("") || '<p class="muted">No studies yet.</p>'}
     ${data.legacy.length ? `<details><summary>Past Audience Checks</summary><ul>${data.legacy.map(row => `<li><a href="/?audience=${encodeURIComponent(row.idea_id)}">${esc(data.ideas.find(i=>i.id===row.idea_id)?.title || row.idea_id)}</a><small>${esc(row.verdict)}</small></li>`).join("")}</ul></details>` : ""}`;
-  nav.querySelectorAll("[data-study]").forEach(b => b.onclick = () => openStudy(b.dataset.study));
+  nav.querySelectorAll("[data-study]").forEach(b => b.onclick = () => { momentsView = false; url.searchParams.delete("view"); openStudy(b.dataset.study); });
+  nav.querySelector("[data-moments]").onclick = () => openMoments();
+  if (momentsView && M) return renderMoments();
   const study = data.study;
   const keyPanel = `<details class="unit" ${!data.setup.anthropic?"open":""}><summary>Provider setup</summary>
     <p>${data.setup.anthropic?"Demand Research key saved.":"Add the Anthropic Console key for Demand Research."}
@@ -444,7 +499,7 @@ function wireStudy(study) {
     act(event.submitter,{op:"reconcile",job_id:data.collection.id,run_id:event.currentTarget.elements.run.value});
   };
 }
-load();
+load().then(() => loadMoments()).then(() => { if (data) render(); }).catch(() => {});
 </script>
 </body>
 </html>
