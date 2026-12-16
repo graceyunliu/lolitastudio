@@ -47,11 +47,12 @@ def fixture():
     yaml.safe_dump({"scenes": []}, open(os.path.join(d, "scenes.yaml"), "w"))
     root = os.path.dirname(base.PIPE)
     for rel in ("kb/craft/camera-moves.md", "kb/craft/composition.md", "kb/shenmei/templates.md", "kb/shenmei/palettes.md",
-                "kb/craft/to-try.md", "kb/shenmei/taste-profile.md", "kb/craft/dialogue-scenes.md"):
+                "kb/craft/to-try.md", "kb/shenmei/taste-profile.md", "kb/craft/dialogue-scenes.md",
+                "kb/craft/techniques.yaml", "kb/shenmei/debrief-picks.md"):
         path = os.path.join(root, rel)
         if not os.path.isfile(path):
             os.makedirs(os.path.dirname(path), exist_ok=True)
-            open(path, "w").write("fixture\n")
+            open(path, "w").write("cards: []\n" if rel.endswith(".yaml") else "fixture\n")
     return d
 
 
