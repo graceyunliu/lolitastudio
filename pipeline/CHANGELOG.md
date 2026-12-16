@@ -2,6 +2,9 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-16 22:47: Weekly moments: Make this waits for the build (AGE-454)
+- Weekly moments: Make this is shown but disabled ("coming soon") until building from a moment ships (AGE-456), as the ticket asks; before, it marked the moment Making with nothing behind it.
+
 ## 2026-12-16 22:44: Weekly moments list: filter label and trend arrows (AGE-454)
 - Weekly moments list fixes found in the browser: the chosen filter pill lost its label (aria-current painted the text the same red as the button; it now uses aria-pressed), and a flat trend printed a stray dot; the trend shows an up arrow when the latest week is above the mean of the earlier ones, a down arrow when below half of it, otherwise none (as the spec says). Browser test extended: 9 passed in Chromium.
 

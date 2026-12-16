@@ -70,7 +70,7 @@ function renderMoments() {
       <p>${esc(r.want||"")}</p>${r.angle?`<p class="muted">Angle: ${esc(r.angle)}</p>`:""}
       ${r.state==="dismissed" ? `<p class="muted">Not for me${r.dismiss_reason?": "+esc(r.dismiss_reason):""}</p>` :
         r.state==="picked" ? `<p class="muted">Making</p>` :
-        `<div class="row"><button class="primary" data-mdo="make">Make this</button>${r.state!=="later"?'<button data-mdo="later">Later</button>':""}
+        `<div class="row"><button class="primary" disabled title="Coming soon: Studio will start the idea and project from here">Make this · coming soon</button>${r.state!=="later"?'<button data-mdo="later">Later</button>':""}
          <button data-mdo="dismiss">Not for me</button></div>
          <div class="row" data-reasons hidden>${NOT_FOR_ME.map(x=>`<button data-reason="${esc(x)}">${esc(x)}</button>`).join("")}<button data-reason="">Skip</button></div>`}
     </article>`).join("") || `<p class="muted">${momentsFilter==="new" ? "Nothing new this week." : "Nothing here yet."}</p>`}`;
