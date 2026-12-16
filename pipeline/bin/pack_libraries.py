@@ -13,7 +13,10 @@ FIGHT_LIBRARY = "kb/craft/sources/fight-refs/fight-prompts-library.md"
 FIGHT_RULES = "pipeline/rules/fight-prompt-sections.yaml"
 TRY = "kb/craft/to-try.md"
 CONCEPTS = "kb/story/concepts/"
-SELECTIVE = {DECK, FIGHT_LIBRARY, TRY, CONCEPTS}
+EMOTIONS = "kb/story/emotions.md"
+SELECTIVE = {DECK, FIGHT_LIBRARY, TRY, CONCEPTS, EMOTIONS}
+# AGE-448: entries whose Trigger is a writing task (叠词, scenery as feeling) load for the packs that write words.
+WRITING_PACKS = {"release", "script_development"}
 SHOT_FIELDS = ("camera", "camera_move", "camera_setup", "framing", "kind", "anchor", "camera_anchor",
                "phase", "fight_phase", "subject_action", "motion_prompt", "beat", "notes", "moves",
                "techniques", "creative_pass", "title", "action", "beats", "why_saved")
@@ -101,6 +104,23 @@ def _card_reasons(card, shots, words, requested, modules, pack_name):
     return list(dict.fromkeys(reasons))
 
 
+def emotion_entries(text):
+    """-> (preamble, [(heading, body, terms, writing)]) for kb/story/emotions.md, split on `## `. Terms are the heading's
+    Chinese words (a one-character heading such as 雪 or 痴 counts too) and the Chinese words of its Trigger line."""
+    parts = re.split(r"(?m)^(?=## )", text)
+    out = []
+    for body in parts[1:]:
+        heading = body.splitlines()[0][3:].strip()
+        trigger = re.search(r"\*\*Trigger:\*\*(.*)", body)
+        trig = trigger.group(1) if trigger else ""
+        terms = re.findall(r"[\u3400-\u9fff]{2,}", heading) + re.findall(r"[\u3400-\u9fff]{2,}", trig)
+        bare = re.fullmatch(r"([\u3400-\u9fff])", heading)
+        if bare:
+            terms.insert(0, bare.group(1))
+        out.append((heading, body.rstrip() + "\n", list(dict.fromkeys(terms)), trig.strip().lower().startswith("writing")))
+    return parts[0], out
+
+
 def _sections(text):
     headings = list(re.finditer(r"^#{1,2} .+$", text, re.M))
     for i, heading in enumerate(headings):
@@ -127,7 +147,7 @@ def materialize(pack, directory, root, scope, inputs, task_dir, modules):
     hidden = {row["path"] for row in pack["sources"] if row.get("by_need")}
     reads = [path for path in reads if path not in hidden]
     scoped = list(pack.get("scoped_files") or [])
-    record = {"moves": [], "fight_sections": [], "to_try_rows": [], "concepts": []}
+    record = {"moves": [], "fight_sections": [], "to_try_rows": [], "concepts": [], "emotions": []}
 
     def add(source, name, content, required=True):
         output = Path(task_dir) / "inputs" / name
@@ -190,6 +210,21 @@ def materialize(pack, directory, root, scope, inputs, task_dir, modules):
             if why:
                 reads.append(row["path"])
                 record["concepts"].append({"path": row["path"], "why": why})
+
+    if EMOTIONS in selected:
+        _preamble, entries = emotion_entries((Path(root) / EMOTIONS).read_text(encoding="utf-8"))
+        feel = words + " " + " ".join(_words(shot.get(key)) for shot in shots for key in ("emotion", "set"))
+        index = ["# 情感词库 index", "", "Only the entries this task's beats, shots or lines call up are given beside this index. "
+                 "If a beat needs another one, name it in your answer; do not guess its content.", ""]
+        for number, (heading, body, terms, writing) in enumerate(entries, 1):
+            why = [term for term in terms if _match(feel, term)]
+            if writing and pack["name"] in WRITING_PACKS:
+                why.append(f"writing task ({pack['name']})")
+            index.append(f"- {heading}" + (" (given)" if why else ""))
+            if why:
+                add(EMOTIONS, f"emotions/{number:02d}.md", body)
+                record["emotions"].append({"entry": heading, "why": why})
+        add(EMOTIONS, "emotions-index.md", "\n".join(index) + "\n")
 
     if TRY in selected:
         original = (Path(root) / TRY).read_text(encoding="utf-8")

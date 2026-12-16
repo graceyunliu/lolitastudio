@@ -680,6 +680,7 @@ details.rmore{margin-top:2px;font-size:13px;color:var(--muted)} details.rmore>su
     </div>
   </section>
   <section id="tab-cut" hidden>
+    <div class="panel" id="debrief" hidden style="margin-bottom:14px"></div>
     <div class="panel" id="finishcap" hidden style="margin-bottom:14px"></div>
     <div id="edready" class="panel" hidden role="status" style="margin-bottom:10px"></div>
     <div class="cutwrap">
@@ -3679,7 +3680,25 @@ function renderFinishCapability(){
   el.innerHTML=`<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1"><h3 style="margin:0 0 4px">${releaseDone?"Turn evidence into learning proposals":"Prepare the release package"}</h3><p class="hint" style="margin:0">${releaseDone?"The Asset Librarian separates reusable lessons from one-off observations. Nothing changes the canonical KB without approval.":"The Copywriter prepares the title, caption, hashtags, disclosure and posting checklist from the approved project."}</p></div><button class="btn primary" id="finishassign">Assign to ${releaseDone?"Asset Librarian":"Copywriter"}</button></div>`;
   $("#finishassign").onclick=async()=>{const b=$("#finishassign");b.disabled=true;b.textContent="Assigning…";const r=await api("/api/capability/run",{capability:cap});toast(r.msg);pollJobs();if(!r.ok){b.disabled=false;b.textContent="Try again"}};
 }
+// AGE-418: the end-of-film debrief. Picks only, no typing; each pick becomes a proposal Grace approves or rejects with one tap.
+function renderDebrief(){
+  const el=$("#debrief"),D=S.debrief||{},qs=D.questions||[],props=D.proposals||[],pending=props.filter(p=>p.status==="pending");
+  const answered=Object.keys(D.answers||{}).length>0;
+  el.hidden=!qs.length||(answered&&!pending.length);if(el.hidden)return;
+  if(!answered){
+    el.innerHTML=`<h3>Quick debrief</h3><p class="hint">Tick what fits; skip anything that doesn't. Nothing is filed until you approve it.</p>
+      ${qs.map(q=>`<div style="margin:10px 0"><b>${esc(q.prompt)}</b>${q.options.map(o=>`<label style="display:flex;gap:8px;margin:6px 0;cursor:pointer"><input type="checkbox" data-dq="${esc(q.id)}" value="${esc(o.id)}"><span>${esc(o.label)}</span></label>`).join("")}</div>`).join("")}
+      <button class="btn primary" id="debrief-save">Save my picks</button>`;
+    $("#debrief-save").onclick=async()=>{const picks={};$$("#debrief [data-dq]:checked").forEach(c=>(picks[c.dataset.dq]=picks[c.dataset.dq]||[]).push(c.value));
+      const r=await api("/api/debrief/answer",{picks});toast(r.ok?(r.proposals.length?`${r.proposals.length} to approve`:"Nothing picked"):r.msg);load()};
+    return;
+  }
+  el.innerHTML=`<h3>From your debrief</h3><p class="hint">Approve to file it in the taste notes the team reads; reject to drop it.</p>
+    ${pending.map(p=>`<div class="review-item"><p>${esc(p.text)}</p><button class="btn small primary" data-dbd="${esc(p.id)}" data-ok="1">Approve</button> <button class="btn small ghost" data-dbd="${esc(p.id)}">Reject</button></div>`).join("")}`;
+  $$("#debrief [data-dbd]").forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await api("/api/debrief/decide",{id:b.dataset.dbd,approve:!!b.dataset.ok});toast(r.ok?(r.status==="approved"?"Filed":"Dropped"):r.msg);load()});
+}
 function renderCut(){
+  renderDebrief();
   renderFinishCapability();
   renderAE(); renderEdited();
   const C=S.cut||{items:[],missing:[]}, M=C.mode||"both";
@@ -3928,6 +3947,13 @@ function stagingReview(a){
           ${e.asked?`<p class="meta">Your last note: ${esc(e.asked)}</p>`:""}</div></div>
       <div class="acts">${e.status==="approved"?`<span class="meta">Approved by ${esc(e.approved_by||"Grace")}${e.approved_at?" · "+esc(fmtT(e.approved_at)):""}</span><button class="btn small" data-stg-change="${esc(e.id)}">Change</button>`:`<button class="btn small" data-stg-change="${esc(e.id)}">Change</button><button class="btn small primary" data-stg-approve="${esc(e.id)}" ${e.status!=="staged"||e.left?.length?"disabled":""}>Approve</button>`}</div></article>`).join("")}`;
 }
+// AGE-394: add-ons the Showrunner suggests, each applied with one tap; ones the project already has are not shown
+function moduleSuggestions(a){
+  const have=S.modules||[],rows=(a.suggested_modules||[]).filter(r=>r&&r.module&&!have.includes(r.module));
+  if(!rows.length)return "";
+  const label=m=>((S.module_info||[]).find(x=>x.id===m)||{label:m}).label;
+  return `<section class="review-focus"><h4>Suggested add-on${rows.length===1?"":"s"}</h4>${rows.map(r=>`<div class="review-item"><b>${esc(label(r.module))}</b><p class="meta">${esc(r.reason||"")}</p><button class="btn small" data-apply-module="${esc(r.module)}">Add ${esc(label(r.module))}</button></div>`).join("")}</section>`;
+}
 function artifactReview(cap,a){
   if(cap==="review_video")return `<section class="review-focus"><h4>${esc((a.recommendation||"").replace(/^./,c=>c.toUpperCase()))}</h4><p>${esc(a.summary||"")}</p><p class="meta"><b>Checked independently:</b> ${esc(a.checker?.reviewer||"not recorded")} reviewed work by ${esc(a.checker?.maker||"unknown")}</p></section>
     <h4>What the checker saw</h4>${(a.evidence||[]).length?`<div class="review-list">${a.evidence.map(e=>`<div class="review-item"><b>${mmss(e.time)}</b> · ${esc(e.observation)}</div>`).join("")}</div>`:`<p class="meta">No timestamped evidence; this review is not valid.</p>`}
@@ -3945,7 +3971,7 @@ function artifactReview(cap,a){
     const constraints=a.creative_constraints||[],questions=a.open_questions||[],preview=constraints.slice(0,3);
     const L=a.library,DIFF={point_of_view:"Point of view",structure:"Structure",shown_or_withheld:"What's shown or withheld"},SET={period:"Period",modern:"Modern"};
     const libLine=L?`<p class="meta">Library for a ${esc(SET[L.setting]||L.setting||"")} story: ${L.fitting} card${L.fitting===1?"":"s"} fit${L.left_out_recent?` · ${L.left_out_recent} left out (used in your last projects)`:""} · shelf ${L.shelf?.period||0} period, ${L.shelf?.modern||0} modern, ${L.shelf?.any||0} any${L.shelf?.unlabelled?` · ${L.shelf.unlabelled} not labelled yet (left out)`:""}${L.gap?`<br>${esc(L.gap)}`:""}</p>`:"";
-    if(a.directions?.length)return `${libLine}${questions.length?`<section class="review-focus"><h4>${questions.length} decision${questions.length===1?"":"s"} still open</h4>${reviewList(questions)}</section>`:""}
+    if(a.directions?.length)return `${libLine}${moduleSuggestions(a)}${questions.length?`<section class="review-focus"><h4>${questions.length} decision${questions.length===1?"":"s"} still open</h4>${reviewList(questions)}</section>`:""}
       <div class="direction-grid">${a.directions.map((d,i)=>`<article class="review-card direction-card"><span class="review-state">${esc(d.label||("Direction "+(i+1)))}</span><h3>${esc(d.title)}</h3>${d.origin==="studio"&&d.difference?`<p class="meta"><b>${esc(DIFF[d.differs_by]||"Differs")}:</b> ${esc(d.difference)}</p>`:""}<p class="review-lead">${esc(d.hook||d.premise||"")}</p><p>${esc(d.premise||"")}</p>
         <details><summary>What this uses · ${d.used?.length||0} references</summary>${(d.used||[]).map(x=>`<div class="review-item"><b>${esc(x.title||x.path)}</b><p class="meta">${esc(x.library)} · ${esc(x.why)}</p></div>`).join("")}</details>
         <details><summary>What Studio invented · ${d.invented?.length||0}</summary>${reviewList(d.invented)}</details>
@@ -3954,7 +3980,7 @@ function artifactReview(cap,a){
         ${d.origin?`<p class="meta">Setting: ${esc(SET[d.setting]||d.setting||"")} (from your source)</p><input type="hidden" data-direction-setting="${esc(d.id)}" value="${esc(d.setting||"")}">`:`<label class="meta">Setting <select data-direction-setting="${esc(d.id)}"><option value="">Choose setting</option><option value="period" ${d.setting==="period"?"selected":""}>Period</option><option value="modern" ${d.setting==="modern"?"selected":""}>Modern</option></select></label>`}
         <button class="btn primary" data-choose-direction="${esc(d.id)}">Choose this direction</button></article>`).join("")}</div>
       <h4>Must preserve <span class="meta">${constraints.length}</span></h4>${reviewList(preview,"No special constraints")}${constraints.length>preview.length?`<details><summary>Show all constraints</summary>${reviewList(constraints)}</details>`:""}`;
-    return `<div class="review-lead">${esc(a.premise||"")}</div>
+    return `<div class="review-lead">${esc(a.premise||"")}</div>${moduleSuggestions(a)}
       ${questions.length?`<section class="review-focus"><h4>${questions.length} decision${questions.length===1?"":"s"} needed</h4><p class="meta">Answer here. Studio will revise the whole brief before you approve it.</p>${questions.map((q,i)=>`<div class="decision-row"><p><b>${i+1}.</b> ${esc(q)}</p><div class="decision-answer"><input data-decision="${i}" placeholder="Your answer"><button class="btn small ghost" data-studio-decide="${i}">Let Studio decide</button></div></div>`).join("")}</section>`:`<section class="review-focus"><h4>No decisions needed</h4><p class="meta" style="margin:0">The brief is ready for your approval.</p></section>`}
       <h4>Must preserve <span class="meta">${constraints.length}</span></h4>${reviewList(preview,"No special constraints")}
       ${constraints.length>preview.length?`<details class="review-section"><summary>Show all ${constraints.length} constraints</summary>${reviewList(constraints)}</details>`:""}
@@ -4021,6 +4047,8 @@ async function reviewCapability(taskId){
   if($("#capsendback"))$("#capsendback").onclick=async()=>{const b=$("#capsendback"),note=$("#capnote").value.trim();if(!note){toast("Write what to change.");$("#capnote").focus();return}
     b.disabled=true;b.textContent="Sending…";const out=await api("/api/capability/sendback",{task:taskId,note});toast(out.msg||"Sent back");
     if(out.ok){closeModal();pollJobs();load();const J=await api("/api/jobs");const nx=(J.capability_tasks||[]).find(x=>x.id!==taskId&&["direct_group_prompt","write_group_prompt"].includes(x.capability)&&x.status==="needs_approval");if(nx)setTimeout(()=>reviewCapability(nx.id),400)}else{b.disabled=false;b.textContent="Send back with this note"}};
+  $$('[data-apply-module]').forEach(b=>b.onclick=async()=>{const mods=[...new Set([...(S.modules||[]).filter(m=>m!=="music_video"),b.dataset.applyModule])];
+    b.disabled=true;const r=await api("/api/modules",{modules:mods});toast(r.msg||(r.ok?"Added":"Could not add"));load()});
   $$('[data-choose-direction]').forEach(b=>b.onclick=async()=>{const id=b.dataset.chooseDirection,setting=$(`[data-direction-setting="${id}"]`);if(!setting?.value){toast("Choose Period or Modern.");setting?.focus();return}b.disabled=true;b.textContent="Saving…";const note=$(`[data-remix="${id}"]`)?.value||"";const out=await api("/api/preproduction/direction",{task:taskId,direction:id,remix_note:note,setting:setting.value});toast(out.msg||"Direction saved");if(out.ok){closeModal();pollJobs();load()}else{b.disabled=false;b.textContent="Choose this direction"}});
   $$('[data-studio-decide]').forEach(b=>b.onclick=()=>{const i=b.dataset.studioDecide,input=$(`[data-decision="${i}"]`);input.value="Use your best judgment and make the production-ready choice.";input.focus()});
   if(choosing)return;

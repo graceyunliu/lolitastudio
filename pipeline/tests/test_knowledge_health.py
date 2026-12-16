@@ -60,9 +60,9 @@ def main():
         assert "kb/craft/unused.md" in health.build(root, now=now)["unused"]
         service.ROOT, service.PIPE, service.CACHE, service._TOOL = root, root / "pipeline", root / "pipeline/reports/knowledge-health.json", health
         cached = service.report(force=True, now=now)
-        assert service.CACHE.is_file() and service.compact()["summary"] == cached["summary"]
-        assert service.compact()["next_at"].startswith("2026-12-14")
-        assert service.compact()["cadence"] == "Weekly"
+        assert service.CACHE.is_file() and service.compact(now=now)["summary"] == cached["summary"]
+        assert service.compact(now=now)["next_at"].startswith("2026-12-14")
+        assert service.compact(now=now)["cadence"] == "Weekly"
         assert service.report(now=now + dt.timedelta(days=6))["generated_at"] == cached["generated_at"]
         assert service.report(now=now + dt.timedelta(days=8))["generated_at"].startswith("2026-12-15")
         ui = (ROOT / "pipeline/bin/ui.html").read_text(encoding="utf-8")

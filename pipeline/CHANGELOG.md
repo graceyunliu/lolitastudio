@@ -2,6 +2,13 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-16 22:21: Emotion entries by need, add-on suggestions, debrief screen (AGE-448, AGE-394, AGE-418)
+- AGE-448: the emotion vocabulary (`kb/story/emotions.md`, 13 entries) loads by need. bin/pack_libraries splits it on `## `, matches each entry's heading words and Trigger words against the task's beats, shots (including their `emotion` and `set`), lines and story, and gives the task an index of every entry plus only the matched entries. Writing entries (叠词, scenery as feeling) load for the release and script packs. The job record lists the entries and why (`library_selection.emotions`). The six packs that loaded the whole file now list it under by_need. On luozhen-yangye-3 a whole-project task gets 6 of 13 entries.
+- AGE-394: develop_source may return `suggested_modules` (module plus one line why); both instructions ask for it, neither schema requires it. The Story tab shows each add-on the project lacks with an Add button that uses the existing add-ons route.
+- AGE-418, second slice: the Cut tab shows the debrief (tick boxes, Save my picks), then each proposal with Approve and Reject. `kb/shenmei/debrief-picks.md` exists and loads beside taste-profile.md in the nine packs that load it.
+- knowledge_health_service.compact takes `now`; test_knowledge_health had started failing on Dec 14 because compact read the real clock.
+- 124 stray temp files from the Dec 12 full-disk test runs moved out of pipeline/ to _to_delete/tmpdirs-dec12/.
+
 ## 2026-12-12 22:49: End-of-film debrief: questions from the film, picks become proposals (AGE-418, first slice)
 - AGE-418, first slice (back end and routes; no screen yet). New bin/debrief.py: when a cut is locked, Studio opens a debrief in `<project>/debrief/debrief.yaml` with up to three multi-select questions written from the film's own files (shots kept, camera moves, framing, emotion and transitions of the kept shots, shots that took the most files to settle). Every option names the shot it is about.
 - Picks become proposals (tested, taste_for, taste_against), pending. A skipped question is not an answer. One tap approves or rejects each; approval appends one line to `kb/shenmei/debrief-picks.md`, rejection files nothing. Routes: /api/debrief/answer, /api/debrief/decide (records who approved); the project state carries `debrief`.

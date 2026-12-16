@@ -262,16 +262,25 @@ STORY_MODES = ("keep", "suggest")
 STORY_LIBRARIES = ("story",)
 DIFFERS_BY = ("point_of_view", "structure", "shown_or_withheld")
 _TEXTS = {"type": "array", "items": {"type": "string"}}
+# AGE-394: add-ons the Showrunner may suggest; keep in step with ui.MODULES (tests/test_module_suggestions.py checks it)
+MODULE_NAMES = ("dialogue", "fight", "historical", "character_continuity", "high_risk_motion", "etsy_listing")
+_SUGGESTED_MODULES = {"type": "array", "items": {"type": "object", "properties": {
+    "module": {"type": "string", "enum": list(MODULE_NAMES)}, "reason": {"type": "string"}}, "required": ["module", "reason"]}}
+MODULES_NOTE = """
+suggested_modules: if this story needs a Studio add-on the project does not have yet (dialogue when people speak on
+screen, fight for a staged fight, historical for a real period, character_continuity for the same faces across shots,
+high_risk_motion for big fast moves, etsy_listing for a shop loop), list it with one plain line why. Grace applies it
+with one tap. Leave the list empty when nothing is missing; never list an add-on the project already has."""
 _USED = {"type": "array", "items": {"type": "object", "properties": {
     "path": {"type": "string"}, "library": {"type": "string"}, "why": {"type": "string"}}, "required": ["path", "library", "why"]}}
 DEVELOP_KEEP_SCHEMA = {"type": "object", "properties": {
     "title": {"type": "string"}, "premise": {"type": "string"}, "source_brief": {"type": "string"},
-    "creative_constraints": _TEXTS, "open_questions": _TEXTS},
+    "creative_constraints": _TEXTS, "open_questions": _TEXTS, "suggested_modules": _SUGGESTED_MODULES},
     "required": ["title", "premise", "source_brief", "creative_constraints", "open_questions"]}
 DEVELOP_KEEP_INSTRUCTION = """Grace chose: keep my story as written. Write one faithful source brief of her story exactly as written:
 the same plot, characters, ending, setting and genre. Do not propose directions or alternatives and do not add story
 events. Clarify and organise what production needs. Put anything the source leaves undecided that only she can settle
-in open_questions."""
+in open_questions.""" + MODULES_NOTE
 DEVELOP_SUGGEST_SCHEMA = {"type": "object", "properties": {
     "title": {"type": "string"},
     "source_setting": {"type": "string", "enum": ["period", "modern"]},
@@ -285,7 +294,7 @@ DEVELOP_SUGGEST_SCHEMA = {"type": "object", "properties": {
         "used": _USED, "invented": _TEXTS},
         "required": ["id", "title", "hook", "premise", "source_brief", "setting", "genre", "differs_by", "difference", "used", "invented"]}},
     "library_gap": {"type": "string"},
-    "creative_constraints": _TEXTS, "open_questions": _TEXTS},
+    "creative_constraints": _TEXTS, "open_questions": _TEXTS, "suggested_modules": _SUGGESTED_MODULES},
     "required": ["title", "source_setting", "source_genre", "yours", "suggestions", "library_gap", "creative_constraints", "open_questions"]}
 DEVELOP_SUGGEST_INSTRUCTION = """Grace chose: suggest other directions too.
 Card 1 is her story as written (yours): a faithful brief with nothing added.
@@ -294,7 +303,7 @@ setting or the genre is not a valid difference (for example turning a realist mo
 rebirth or the supernatural, or moving it to another era). Give source_genre for her story and genre for each
 suggestion in the same words when they match.
 Each suggestion differs from her version and from the other suggestion in one of: point of view, structure, or what is
-shown or withheld (differs_by). Say how in one line (difference)."""
+shown or withheld (differs_by). Say how in one line (difference).""" + MODULES_NOTE
 
 
 def story_mode(config):

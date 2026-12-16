@@ -57,8 +57,8 @@ def report(force=False, now=None):
     return cached
 
 
-def compact():
-    data = report()
+def compact(now=None):
+    data = report(now=now)
     generated = dt.datetime.fromisoformat(data["generated_at"])
     review_days = int(data.get("period_days") or 7)
     return {

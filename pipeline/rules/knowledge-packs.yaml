@@ -9,12 +9,13 @@ packs:
 
   source_development:
     by_need:
+      - kb/story/emotions.md
       - kb/craft/to-try.md
     required:
       - pipeline/team/cards/showrunner.md
       - kb/story/structure.md
-      - kb/story/emotions.md
       - kb/shenmei/taste-profile.md
+      - kb/shenmei/debrief-picks.md
     conditional:
       fight:
         - kb/craft/moves-to-try.md
@@ -23,13 +24,14 @@ packs:
 
   story_review:
     by_need:
+      - kb/story/emotions.md
       - kb/craft/to-try.md
     required:
       - pipeline/team/cards/showrunner.md
       - pipeline/team/cards/creative_director.md
       - kb/story/structure.md
-      - kb/story/emotions.md
       - kb/shenmei/taste-profile.md
+      - kb/shenmei/debrief-picks.md
     conditional:
       fight:
         - kb/craft/moves-to-try.md
@@ -41,6 +43,7 @@ packs:
       - pipeline/team/cards/creative_director.md
       - kb/shenmei/palettes.md
       - kb/shenmei/taste-profile.md
+      - kb/shenmei/debrief-picks.md
       - kb/shenmei/templates.md
       - kb/shenmei/artists.md
     when:
@@ -72,6 +75,7 @@ packs:
       - kb/shenmei/templates.md
       - kb/shenmei/palettes.md
       - kb/shenmei/taste-profile.md
+      - kb/shenmei/debrief-picks.md
     when:
       - trigger: {setting: period}
         files:
@@ -116,6 +120,7 @@ packs:
       - kb/craft/fight-rhythm.md
       - kb/craft/moves-to-try.md
       - kb/shenmei/taste-profile.md
+      - kb/shenmei/debrief-picks.md
     project_inputs: [project.yaml, source/, structure/beat-map.md, shots.yaml]
 
   demand_research:
@@ -129,13 +134,15 @@ packs:
       - pipeline/team/cards/creative_director.md
       - pipeline/team/cards/research_strategist.md
       - kb/shenmei/taste-profile.md
+      - kb/shenmei/debrief-picks.md
     project_inputs: []
 
   script_development:
+    by_need:
+      - kb/story/emotions.md
     required:
       - pipeline/team/cards/showrunner.md
       - kb/story/structure.md
-      - kb/story/emotions.md
       - kb/craft/dialogue-scenes.md
     project_inputs:
       - project.yaml
@@ -151,6 +158,7 @@ packs:
       - kb/craft/camera-moves.md
       - kb/craft/composition.md
       - kb/shenmei/taste-profile.md
+      - kb/shenmei/debrief-picks.md
       - kb/craft/pov-and-seams.md
       - kb/craft/camera-paths-no-3d.md
       - kb/craft/faces.md
@@ -199,14 +207,15 @@ packs:
 
   prompt_direction:
     by_need:
+      - kb/story/emotions.md
       - kb/craft/to-try.md
       - kb/craft/techniques.yaml
     required:
       - pipeline/team/cards/creative_director.md
       - kb/shenmei/palettes.md
       - kb/craft/README.md
-      - kb/story/emotions.md
       - kb/shenmei/taste-profile.md
+      - kb/shenmei/debrief-picks.md
     project_inputs:
       - project.yaml
       - source/
@@ -275,13 +284,14 @@ packs:
 
   edit_planning:
     by_need:
+      - kb/story/emotions.md
       - kb/craft/techniques.yaml
       - kb/craft/to-try.md
     required:
       - pipeline/team/cards/editor.md
       - kb/craft/editing.md
-      - kb/story/emotions.md
       - kb/shenmei/taste-profile.md
+      - kb/shenmei/debrief-picks.md
       - kb/craft/text-overlay.md
       - kb/craft/ffmpeg-effects.md
     conditional:
@@ -316,11 +326,12 @@ packs:
       - review.yaml
 
   release:
+    by_need:
+      - kb/story/emotions.md
     required:
       - pipeline/team/cards/editor.md
       - pipeline/team/cards/copywriter.md
       - pipeline/team/cards/growth.md
-      - kb/story/emotions.md
     conditional:
       dialogue:
         - kb/craft/dialogue-scenes.md

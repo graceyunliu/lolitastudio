@@ -244,6 +244,37 @@ class ScopedPack(unittest.TestCase):
         self.assertFalse(other["fight_sections"])
         self.assertFalse(other["moves"])
 
+    def test_emotion_vocabulary_loads_only_named_entries(self):
+        """AGE-448 done-when: beats naming 遗恨 and 爱恨交织 load those two entries, not the rest, and the record says so."""
+        from pack_libraries import EMOTIONS
+
+        cfg = Path(self.pipe) / "rules" / "knowledge-packs.yaml"
+        doc = yaml.safe_load(cfg.read_text())
+        doc["packs"]["group_prompt"]["by_need"] = [EMOTIONS]
+        put(str(cfg), doc, True)
+        put(os.path.join(self.root, EMOTIONS), "# 情感词库\n\nintro\n\n"
+            "## 恨, meaning one: 怨恨 / 仇恨\n- **Trigger:** a grudge (恨, 怨, 仇).\n- body one\n\n"
+            "## 恨, meaning two: 遗恨\n- **Trigger:** regret (遗憾, 遗恨).\n- body two\n\n"
+            "## 爱恨交织 · 因爱生恨\n- **Trigger:** harms someone they love.\n- body three\n\n"
+            "## 雪\n- **Trigger:** snow in the set.\n- body four\n\n"
+            "## 叠词\n- **Trigger:** writing any Chinese title or caption.\n- body five\n")
+        path = Path(self.d) / "shots.yaml"
+        shots = yaml.safe_load(path.read_text())
+        shots["shots"][7]["emotion"] = "遗恨"
+        shots["shots"][7]["subject_action"] = "她伤了所爱之人，爱恨交织"
+        put(str(path), shots, True)
+
+        kp = prep(self.pipe)["knowledge_pack"]
+        chosen = [row["entry"] for row in kp["library_selection"]["emotions"]]
+        self.assertEqual(chosen, ["恨, meaning two: 遗恨", "爱恨交织 · 因爱生恨"])
+        self.assertNotIn(EMOTIONS, kp["read_sources"])
+        self.assertTrue(any(p.endswith("/emotions-index.md") for p in kp["read_sources"]))
+        self.assertEqual(sum(p.split("/")[-2] == "emotions" for p in kp["read_sources"]), 2)
+        snow = yaml.safe_load(path.read_text())
+        snow["shots"][0]["set"] = "雪夜庭院"
+        put(str(path), snow, True)
+        self.assertEqual([r["entry"] for r in prep(self.pipe, group="G01")["knowledge_pack"]["library_selection"]["emotions"]], ["雪"])
+
     def test_other_capabilities_are_untouched(self):
         t = C.prepare("p1", "write_group_prompt", scope={"project": "p1"}, inputs={}, model="seedance25", pipe=self.pipe)
         self.assertNotIn("read_sources", t["knowledge_pack"])
