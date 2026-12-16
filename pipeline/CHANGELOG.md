@@ -2,6 +2,9 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-16 23:34: Weekly moments: saving a token checks right away
+- Weekly moments: saving a GitHub token now starts a check at once. On Dec 16 the token was saved but the page kept saying "add a token" for up to 6 hours, because the last check (the one that found no token) still counted. First real run the same evening: the Dec 15 report downloaded through the redirect fix and gave 4 moments over the bar and 1 building up.
+
 ## 2026-12-16 23:19: Token stays with GitHub on redirects; debrief works on beat films (review fixes)
 - Weekly moments (review finding): GitHub answers an artifact download with a redirect to a storage host that is not GitHub, and Python's urllib copies headers set in `headers=` onto the redirected request, so the token was sent there and the download would have been refused every week. The token is now an unredirected header: GitHub gets it, the storage host does not. New test uses a real local server that redirects like GitHub (the old tests used a pretend connection and could not catch it).
 - Debrief on beat films (review finding): a kept beat take had an empty label, and the "what carried this film" and "not repeat" questions skipped beats. Now a beat is labelled by its title from groups.yaml, its shots' camera, framing, emotion and transitions count for it, and a beat retried 3 or more times can be named. Kept takes come first; approved stills stand in only when no take was kept. Checked on project (罗真与杨也 beat cut), jiuweihu2 and luozhen-yangye-3.

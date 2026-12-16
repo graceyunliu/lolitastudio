@@ -107,6 +107,13 @@ class Fetch(unittest.TestCase):
         self.assertNotIn(TOKEN, json.dumps(st))
         self.assertEqual(F.fetch("", self.home, now=self.now)["state"], "no_token")
 
+    def test_saving_a_token_makes_the_next_check_due(self):
+        F.fetch("", self.home, now=self.now)
+        self.assertFalse(F.due(self.home, self.now + datetime.timedelta(hours=1), opening=True))
+        F.forget_last_check(self.home)
+        self.assertTrue(F.due(self.home, self.now + datetime.timedelta(hours=1)))
+        self.assertNotEqual(F.page_state(self.home, self.now)["state"], "no_token")
+
     def test_due(self):
         self.assertTrue(F.due(self.home, self.now))
         F.fetch(TOKEN, self.home, http=FakeGitHub(), call=seat(), now=self.now)

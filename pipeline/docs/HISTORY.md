@@ -8,6 +8,7 @@ Rule (team/house-rules.md, "Every change gets logged"): every change adds a row 
 
 | When | Area | What changed | Why | Files | Backup |
 |---|---|---|---|---|---|
+| 2026-12-16 23:34 | Weekly moments | Saving a token starts a check at once | First real use Dec 16 | pipeline/bin/ui.py, bin/moments_fetch.py, tests/test_moments_fetch.py | git history |
 | 2026-12-16 23:19 | Weekly moments fetch, debrief | GitHub token no longer follows the download redirect to the storage host; debrief labels and counts beats on beat films | Independent review Dec 16 | pipeline/bin/moments_fetch.py, bin/debrief.py, tests/test_moments_fetch.py, tests/test_debrief.py | git history |
 | 2026-12-16 22:47 | Weekly moments list | Make this disabled until the build ships | AGE-454 ticket text | pipeline/bin/demand.html | git history |
 | 2026-12-16 22:44 | Weekly moments list | Filter pill label visible when chosen; trend arrows as the spec says | Browser check Dec 16 (AGE-454) | pipeline/bin/demand.html, tests/test_moments_ui.py | git history |

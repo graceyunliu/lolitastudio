@@ -220,6 +220,15 @@ def fetch(token, home=None, ideas=(), http=_http, call=_seat_call, note_idea=Non
     return state
 
 
+def forget_last_check(home=None):
+    """After a new token is saved: the next check runs at once instead of waiting out the day."""
+    state = _read(home, "state.json", {})
+    state.pop("last_check", None)
+    if state.get("state") == "no_token":
+        state.update(state="ok", msg="Checking for this week's report…")
+    _write(home, "state.json", state)
+
+
 def due(home=None, now=None, opening=False):
     last = _read(home, "state.json", {}).get("last_check")
     if not last:

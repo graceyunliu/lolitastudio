@@ -4982,7 +4982,11 @@ class H(BaseHTTPRequestHandler):
                 started = music_bank.scan_in_background(ffmpeg=autoedit._tools()[0], ffprobe=autoedit._tools()[1])
                 return self._send(200, {"ok": True, "msg": "Measuring the new songs." if started else "The music bank is already being scanned."})
             if u.path == "/api/moments/token":
-                return self._send(200, moments_fetch.save_token(lgc.ROOT, body.get("token")))
+                r = moments_fetch.save_token(lgc.ROOT, body.get("token"))
+                if r.get("ok"):                       # Dec 16: check right away; the last check was the one that found no token
+                    moments_fetch.forget_last_check()
+                    moments_check()
+                return self._send(200, r)
             if u.path == "/api/moments/decide":
                 return self._send(200, moments.decide(str(body.get("id") or ""), str(body.get("decision") or ""),
                                                       approvals.stamp(approvals.of(body)), reason=str(body.get("reason") or "")))
