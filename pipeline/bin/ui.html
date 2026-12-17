@@ -469,6 +469,9 @@ pre.log{white-space:pre-wrap;font:12px var(--mono);background:var(--sunk);border
 .toast.on{opacity:1}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:70;display:none;align-items:center;justify-content:center;cursor:zoom-out}
 .zoom.on{display:flex} .zoom img,.zoom video{max-width:94vw;max-height:94vh;border-radius:6px}
+.keepbar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:min(600px,92vw);max-height:62vh;overflow:auto;cursor:default;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.keepbar .keepopts{display:flex;flex-direction:column;gap:4px} .keepbar textarea,.keepbar input:not([type]){width:100%;border:1px solid var(--line);border-radius:6px;padding:5px 7px;font:inherit;background:var(--bg);color:inherit}
+.keepbar .keepact{display:flex;gap:6px} .keepbar .keepprop{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:6px}
 @media (max-width:860px){.bridge{grid-template-columns:1fr}.tblock{max-width:62%}.gcur{display:none}:root{--padx:16px}}
 /* ChatGPT job window */
 .jgrp{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;margin:10px 0}
@@ -805,8 +808,41 @@ async function api(path,body){
   return r.json();
 }
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600)}
-function zoom(src,video){const z=$("#zoom");z.innerHTML=video?`<video src="${src}" controls autoplay></video>`:`<img src="${src}">`;z.classList.add("on")}
-$("#zoom").onclick=e=>{if(e.target.tagName!=="VIDEO"){e.currentTarget.classList.remove("on");e.currentTarget.innerHTML=""}};
+function zoom(src,video){const z=$("#zoom");z.innerHTML=video?`<video src="${src}" controls autoplay></video>`:`<img src="${src}">`;z.classList.add("on");if(!video)keepBar(src)}
+$("#zoom").onclick=e=>{if(e.target.tagName!=="VIDEO"&&!e.target.closest(".keepbar")){e.currentTarget.classList.remove("on");e.currentTarget.innerHTML=""}};
+// AGE-459: Keep this. Any still opened large can be marked as one to learn from: its prompt is saved with it and the reason is picks.
+function keepBar(src){
+  let path="";try{path=new URL(src,location.origin).searchParams.get("path")||""}catch(e){}
+  if(!/\.(png|jpe?g|webp)$/i.test(path)||!/\/(stills|masters|inbox)\//.test(path))return;
+  const bar=document.createElement("div");bar.className="keepbar";bar.dataset.path=path;
+  const kept=((S&&S.still_keeps)||[]).includes(path);
+  bar.innerHTML=`<button class="btn small" id="keepopen">${kept?"★ Kept to learn from · change":"☆ Keep this"}</button>`;
+  $("#zoom").appendChild(bar);
+  $("#keepopen").onclick=()=>keepPanel(bar,path)}
+async function keepPanel(bar,path){
+  const r=await api("/api/kept-still?path="+encodeURIComponent(path));
+  if(!r.ok){toast(r.msg||"This still can't be kept.");return}
+  const props=list=>list.map(p=>`<div class="keepprop" data-prop="${esc(p.id)}"><span>${esc(p.text.replace(/\*\*/g,""))}</span><span><button class="btn small ok" data-yes="1">Add to the look notes</button> <button class="btn small ghost" data-yes="0">No</button></span></div>`).join("");
+  bar.innerHTML=`<b>What made this one work?</b> <span class="meta">Pick any that fit. Nothing to type.</span>
+    <div class="keepopts">${r.options.map(o=>`<label><input type="checkbox" value="${esc(o.id)}" ${r.picks.includes(o.id)?"checked":""}> ${esc(o.label)}${o.from?`<span class="meta"> · "${esc(o.from)}"</span>`:""}</label>`).join("")}</div>
+    ${r.has_prompt?`<div class="meta">The prompt that made it is saved with it${r.tool?` (${esc(r.tool)})`:""}.</div>`:`<div class="meta">Studio has no prompt for this still (it was saved by hand). Paste the prompt that made it, once:</div><textarea id="keepprompt" rows="3" placeholder="Paste the prompt"></textarea>`}
+    <input id="keepnote" placeholder="Anything else (optional)" value="${esc(r.note||"")}">
+    <div class="keepact"><button class="btn small primary" id="keepsave">${r.kept?"Save":"Keep this"}</button>${r.kept?`<button class="btn small ghost" id="keepundo">Not one to keep after all</button>`:""}</div>
+    <div id="keepprops">${r.proposals.length?`<div class="meta">Picked on two or more stills you kept:</div>${props(r.proposals)}`:""}</div>`;
+  const wire=()=>bar.querySelectorAll("[data-prop] button").forEach(b=>b.onclick=async()=>{
+    const row=b.closest("[data-prop]"),x=await api("/api/kept-still/decide",{id:row.dataset.prop,approve:b.dataset.yes==="1"});
+    toast(x.ok?(b.dataset.yes==="1"?"Added to the look notes":"Left out"):(x.msg||"Could not save"));if(x.ok)row.remove()});
+  wire();
+  $("#keepsave").onclick=async()=>{
+    const picks=[...bar.querySelectorAll(".keepopts input:checked")].map(i=>i.value);
+    const x=await api("/api/kept-still/keep",{path,picks,note:$("#keepnote").value,prompt:($("#keepprompt")||{}).value||""});
+    if(!x.ok){toast(x.msg||"Could not keep it");return}
+    toast(x.prompt_saved?"Kept, with its prompt":"Kept. No prompt is saved for it yet.");
+    if(S){S.still_keeps=[...new Set([...(S.still_keeps||[]),path])]}
+    $("#keepprops").innerHTML=x.proposals.length?`<div class="meta">Picked on two or more stills you kept:</div>${props(x.proposals)}`:"";wire();
+    $("#keepsave").textContent="Saved"};
+  if($("#keepundo"))$("#keepundo").onclick=async()=>{const x=await api("/api/kept-still/unkeep",{path});toast(x.ok?"No longer marked":(x.msg||"Could not change it"));
+    if(x.ok){if(S)S.still_keeps=(S.still_keeps||[]).filter(f=>f!==path);bar.innerHTML="";bar.remove()}}}
 
 async function load(){
   S=await api("/api/state");
@@ -1175,6 +1211,7 @@ async function renderDrawer(id,keepScroll){
   const stills=others.map(f=>{const isS=f===s.keeper_still,isE=f===s.end_frame_file;
     return `<div class="cand ${isS||isE?"kept":""}"><img src="${T(f,640)}" data-z="${F(f)}">
       <div class="cf"><div class="fn" title="${esc(base(f))}">${esc(base(f))}</div>
+      ${(S.still_keeps||[]).includes(f)?`<span class="badge" title="You marked this still as one to learn from. Open it large to change that.">★ kept to learn from</span>`:""}
       ${isS?`<span class="badge">✓ start frame</span><button class="btn small ghost" data-a="unset" data-field="keeper_still">undo</button>`:""}
       ${isE?`<span class="badge">✓ end frame</span><button class="btn small ghost" data-a="unset" data-field="end_frame_file">undo</button>`:""}
       ${isS||isE?"":useBtns(f)}
@@ -1201,7 +1238,7 @@ async function renderDrawer(id,keepScroll){
     +running.filter(j=>j.poll_error).map(j=>`<div class="cnote" style="margin:4px 0 6px">Generating, but Studio couldn't check it: ${esc(j.poll_error)}</div>`).join("");
   const sec=(k,title,body)=>`<details class="dsec" data-sec="${k}" ${dOpenSecs.has(k)?"open":""}><summary>${title}</summary><div class="sb">${body}</div></details>`;
   // first screen: the frame in use (or the candidates to pick from), the stills check, the actions, one summary line
-  const fig=(f,cap,tag)=>`<figure>${tag?`<span class="ftag">${tag}</span>`:""}<img src="${T(f,720)}" data-z="${F(f)}" alt="">${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`;
+  const fig=(f,cap,tag)=>`<figure>${tag?`<span class="ftag">${tag}</span>`:""}<img src="${T(f,720)}" data-z="${F(f)}" alt="">${cap?`<figcaption>${cap}</figcaption>`:""}${(S.still_keeps||[]).includes(f)?`<figcaption class="badge" title="You marked this still as one to learn from. Open it large to change that.">★ kept to learn from</figcaption>`:""}</figure>`;
   // B2 (Grace, 01:59): START and END tags with an arrow; the kept clip in its own row, framed as a video, with undo (B1)
   // the clip sits in the same row (so the first screen does not grow), after a divider, in a dark video frame
   const clipRow=s.keeper_clip?`<span class="vsep"></span><figure class="cliprow" id="dcliprow"><div class="vframe"><video src="${F(s.keeper_clip)}#t=0.1" preload="metadata" muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause()" onloadedmetadata="vDur(this)" data-zv="${F(s.keeper_clip)}"></video><span class="ftag">CLIP</span><span class="vplay">▶</span><span class="vdur"></span></div>

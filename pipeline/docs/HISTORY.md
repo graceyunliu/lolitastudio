@@ -8,6 +8,7 @@ Rule (team/house-rules.md, "Every change gets logged"): every change adds a row 
 
 | When | Area | What changed | Why | Files | Backup |
 |---|---|---|---|---|---|
+| 2026-12-17 02:07 | Stills | Keep this: a still Grace likes is saved with its prompt and her picks; a reason picked twice is proposed for the look notes | AGE-459 (Grace Dec 10: no way to log and learn when we really like a still) | pipeline/bin/still_keeps.py, bin/ui.py, bin/ui.html, bin/stillsjob.py, tests/test_still_keeps.py, tests/test_still_keeps_ui.py | git history |
 | 2026-12-17 01:54 | Seat tasks | Knowledge pack text files ride in the prompt for beat direction, beat prompt, take review and finishing tasks | Grace Dec 16 (efficiency pass; usage log) | pipeline/bin/capability_runner.py, tests/test_prompt_reread.py | git history |
 | 2026-12-17 01:43 | Speed | Character bible parsed once per change, not 57 times a page load | Grace Dec 16 (efficiency pass) | pipeline/bin/character_bibles.py, tests/test_task_cache.py | git history |
 | 2026-12-17 01:41 | Shot plan | Project files and seat cards ride in the shot plan prompt, not opened one by one | Grace Dec 16 (efficiency pass; usage log) | pipeline/bin/capability_runner.py, tests/test_execution_enforcement.py | git history |

@@ -33,6 +33,7 @@ import edit_model  # noqa: E402  (edit/edit.yaml, migration)
 import autoedit  # noqa: E402  (auto-edit Phase 2: song, direction, repair pass, plan card, inbox)
 import music_bank  # noqa: E402  (AGE-462: the music bank)
 import debrief  # noqa: E402  (AGE-418: the end-of-film debrief)
+import still_keeps  # noqa: E402  (AGE-459: keep a still, with its prompt and why)
 import moments  # noqa: E402  (Weekly moments store, AGE-452)
 import moments_fetch  # noqa: E402  (Weekly moments fetch and match, AGE-451, AGE-453)
 import character_bibles  # noqa: E402
@@ -613,7 +614,7 @@ def state(pid):
         refs_need=lgc.refs_needed(p, shots, d), recurring_cast=sorted(lgc.recurring_cast(d)),
         shots=out_shots, kept_stills=kept, beats=beats, beat_frames=1, cut_fill=1, room=1, cut=cut, cut_look=cut_look, final_cut=final_cut, edited=edited_cuts(d, p),
         gate_notes={g: _gate_note(d, g) for g in lgc.PHASES}, release_platforms=lgc.release_platforms(p),
-        debrief=debrief.state(d), release_package=os.path.isfile(os.path.join(d, "release", "release-package.yaml")), release_record=p.get("release") if isinstance(p.get("release"), dict) else {},
+        debrief=debrief.state(d), still_keeps=[os.path.join(d, f) for f in still_keeps.kept_files(d)], release_package=os.path.isfile(os.path.join(d, "release", "release-package.yaml")), release_record=p.get("release") if isinstance(p.get("release"), dict) else {},
                 renders=renders[:8], keys=keys, inbox=inbox_files, inbox_dir=inbox,
         skin=studio_settings().get("skin", "plain"),
         bible=pr.get("bible"), dev=dev_state(d, p), preproduction=preproduction, taste_health=knowledge_feedback.project_health(pid, lgc.ROOT), knowledge_health=knowledge_health_service.compact(), scenes=(ensure_scene_sheets(pid) and None) or scenes_info(pid, loaded), scene_tools=scene_tools(pid), script=script_info(d), idea=story_idea(d), shotlist=_doc_info(d, "shotlist"),
@@ -4385,7 +4386,7 @@ WRITERS = {"motion": lambda pid, sid, text: set_motion_prompt(pid, sid, text),
 TT_SCOPES = "user.info.basic,video.upload"
 TT_PENDING = {}            # state -> code_verifier (one sign-in at a time)
 PORT = [8777]
-APPROVAL_ROUTES = ("/api/review", "/api/beat_review", "/api/lockcut", "/api/edit/approve", "/api/edit/fit", "/api/edit/note", "/api/story-concepts/decide", "/api/debrief/decide", "/api/moments/decide")   # record who approved (bin/approvals.py)
+APPROVAL_ROUTES = ("/api/review", "/api/beat_review", "/api/lockcut", "/api/edit/approve", "/api/edit/fit", "/api/edit/note", "/api/story-concepts/decide", "/api/debrief/decide", "/api/moments/decide", "/api/kept-still/decide")   # record who approved (bin/approvals.py)
 
 
 def _tt_redirect():
@@ -4770,6 +4771,10 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, idea_doc(q.get("path")))
             if u.path == "/api/fp":
                 return self._send(200, {"fp": fingerprint(self.pid), "pid": os.getpid(), "stale": code_sig() > START_SIG})
+            if u.path == "/api/kept-still":
+                if not allowed_path(self.pid, q.get("path") or ""):
+                    return self._send(200, {"ok": False, "msg": "That file is not a still of this project."})
+                return self._send(200, still_keeps.look(self.pid, q["path"]))
             if u.path == "/file":
                 return self._file(q["path"], download=q.get("dl") == "1")
             if u.path == "/thumb":
@@ -4995,6 +5000,15 @@ class H(BaseHTTPRequestHandler):
                                                       approvals.stamp(approvals.of(body)), reason=str(body.get("reason") or "")))
             if u.path == "/api/reference-study/picks":
                 return self._send(200, reference_study.save_picks(self.pid, str(body.get("task") or ""), body.get("picks") or {}))
+            if u.path == "/api/kept-still/keep":
+                if not allowed_path(self.pid, str(body.get("path") or "")):
+                    return self._send(200, {"ok": False, "msg": "That file is not a still of this project."})
+                return self._send(200, still_keeps.keep(self.pid, str(body.get("path")), body.get("picks") or [], str(body.get("note") or ""),
+                                                        str(body.get("prompt") or "")))
+            if u.path == "/api/kept-still/unkeep":
+                return self._send(200, still_keeps.unkeep(self.pid, str(body.get("path") or "")))
+            if u.path == "/api/kept-still/decide":
+                return self._send(200, still_keeps.decide(self.pid, str(body.get("id") or ""), bool(body.get("approve")), approvals.stamp(approvals.of(body))))
             if u.path == "/api/debrief/answer":
                 return self._send(200, debrief.answer(self.pid, body.get("picks") or {}))
             if u.path == "/api/debrief/decide":

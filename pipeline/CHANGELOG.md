@@ -2,6 +2,16 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-17 02:07: Keep this: a still Grace likes keeps its prompt and why
+- AGE-459, first slice. Any still opened large (shot page, Scenes, References, Beats) has a **Keep this** button. One tap opens three or four picks written from that still's own prompt (written as a photograph, real skin, one light per face, the effect as a physical event, colour by zone, matte materials, an edit that locks the layout), one optional line, and Save. Kept is separate from approved.
+- The prompt travels with the still: Studio reads it from the record it already writes beside every still it made or filed from a ChatGPT job. A still saved by hand has no record, so the panel asks for one paste, once.
+- An edit ("same exact scene, change only...") is linked to the earlier still it was made from when that still is among its references.
+- Each kept still is written to the project's `source/kept-stills.md` (file, tool, prompt word for word, picks, note); hand-written entries there are left alone. State is in `learning/kept-stills.yaml`. The choice is also logged as a debrief signal.
+- A reason picked on two or more kept stills is proposed as one line for `kb/shenmei/templates.md`, "Stills Grace kept". Nothing is added until Grace taps Add; No changes nothing.
+- Use: a ChatGPT stills job now shows, under each card, the closest prompt Grace kept in that project and records it as `started_from` beside the new still. Every seat already reads `source/`, so the kept prompts reach them too.
+- Kept tiles show "★ kept to learn from". New module `bin/still_keeps.py` (the older `bin/kept_stills.py` is the stills-check approve list, unchanged). Tests: `tests/test_still_keeps.py` (9) and browser test `tests/test_still_keeps_ui.py` (16).
+- Not done yet: Keep this on Inbox tiles before filing; matching a hand-saved ChatGPT still to a card id; a seat choosing the closest kept prompt for API stills.
+
 ## 2026-12-17 01:54: Seat tasks: the knowledge pack rides in the prompt
 - Beat direction, beat prompt, take review and finishing tasks: the usage log (luozhen-yangye-3, Dec 12) shows each of these calls opening 15 to 30 files one at a time (the Creative director 416 turns over 16 calls, the Script supervisor 328 over 17, the Seedance engineer 143 over 6), and six beat prompts were once thrown away for one unopened file. The text files of the knowledge pack are now printed in the prompt (`capability_runner._carry`), up to 40 KB a file and 200 KB in all. A bigger file, and every image, frame sheet and clip, is still opened and still checked. The reading receipt counts a printed file as read. Not yet timed on a real call.
 

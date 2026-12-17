@@ -122,6 +122,15 @@ def plain(text, shot_ids=(), drop=()):
     return " ".join(out).strip()
 
 
+def _kept_near(d, card):
+    try:
+        import still_keeps
+        near = still_keeps.closest(d, card)
+    except Exception:
+        return None
+    return near[0] if near else None
+
+
 # ---------- the project's ChatGPT kit ----------
 def find_kit(d):
     fs = [f for f in glob.glob(os.path.join(d, "source", "*chatgpt-kit*.md")) if "_to_delete" not in f]
@@ -671,6 +680,13 @@ def build_job(pid, keys, out=None):
                   "Reference images (open each from disk, in this order):"]
             L += [f"{j}. {mac} : {role}" for j, (mac, role) in enumerate(s["refs"], 1)] or ["(none)"]
             L += ["", "Card (the image to make):", "", s["card"], ""]
+            near = _kept_near(d, s["card"])
+            if near:
+                # AGE-459: the next still starts from the closest prompt Grace kept, so a look that worked is repeated on purpose
+                requests[s["key"]]["started_from"] = near["file"]
+                L += [f"A still Grace kept in this project ({near['file']}). Where the card above leaves the wording open, "
+                      "write it the way this prompt does; the card wins where they differ:", "",
+                      "\n".join("> " + line for line in near["prompt"].splitlines()), ""]
     L += ["## When you are done", "",
           "Reply with the list of files you saved, one full path per line, and confirm that you changed nothing else. "
           "If you could not make a still, say which output path and why.", ""]
