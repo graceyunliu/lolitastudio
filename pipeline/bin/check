@@ -29,7 +29,7 @@ EXPECTED = {
     "test_story_review.py", "test_approvals.py", "test_story_modes.py", "test_recurring_refs.py", "test_story_modes_ui.py",
     "test_plan_names.py", "test_plan_review_ui.py", "test_staging_review_ui.py", "test_story_concepts.py", "test_story_concepts_ui.py",
     "test_camera_angle.py", "test_staging_checks.py",
-    "test_squint.py", "test_deadarea.py",
+    "test_deadarea.py",
     "test_judge_agreement.py", "test_release_record.py",
     "test_real_luozhen.py", "test_scene_fix.py", "test_staging_sheet.py", "test_repair_effort.py", "test_scene_runner.py", "test_staging_step.py",
     "test_room_replaced.py", "test_seat_visibility.py", "test_unloaded_kb.py", "test_dec10_ui_fixes.py", "test_dec10_ui_fixes_ui.py",
@@ -55,7 +55,7 @@ FAST = {
     "test_story_review.py", "test_approvals.py", "test_story_modes.py", "test_recurring_refs.py", "test_plan_names.py", "test_geography_flow.py", "test_story_concepts.py",
     "test_autofix.py", "test_chain_end.py", "test_drawer_fix.py",   # Dec 10: fixed and made automatic (they had failed unnoticed)
     "test_camera_angle.py", "test_staging_checks.py",
-    "test_squint.py", "test_deadarea.py",
+    "test_deadarea.py",
     "test_judge_agreement.py", "test_release_record.py",
     "test_real_luozhen.py", "test_scene_fix.py", "test_staging_sheet.py", "test_repair_effort.py", "test_scene_runner.py", "test_staging_step.py",
     "test_room_replaced.py", "test_seat_visibility.py", "test_unloaded_kb.py", "test_character_masters.py", "test_dec11_looks_and_reading.py", "test_take_evidence.py", "test_cut_check.py", "test_anchor_cut.py", "test_retention.py", "test_music_bank.py", "test_dec10_ui_fixes.py",

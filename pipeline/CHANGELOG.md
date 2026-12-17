@@ -2,6 +2,9 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-17 01:22: Squint test removed (AGE-416 cancelled)
+- Removed the squint test (bin/squint.py and its test): AGE-416 was cancelled Dec 16 and nothing used it. Copies are in _to_delete/squint-2026-12-16/.
+
 ## 2026-12-17 01:21: Code review: five bugs fixed, dead code and tracked safety copies cleaned up
 - Code review pass, Dec 16 (pyflakes and vulture over bin, tools and research; manual read of the Dec 12 to 16 code).
 - Bugs fixed: debrief proposal ids could repeat after a pending proposal was dropped between two decided ones (approve could hit the wrong one); a weekly report that waited out a plan limit left its file, comment text included, in pending/ for ever (now removed once merged, YouTube 30-day rule); a weekly run with no moments was not remembered and could be merged twice; the "run didn't arrive" deadline used a fixed UTC-5 and was an hour off in summer (now America/New_York); lock_cut added the tools folder to sys.path on every lock.

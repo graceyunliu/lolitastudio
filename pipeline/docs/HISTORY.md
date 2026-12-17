@@ -8,6 +8,7 @@ Rule (team/house-rules.md, "Every change gets logged"): every change adds a row 
 
 | When | Area | What changed | Why | Files | Backup |
 |---|---|---|---|---|---|
+| 2026-12-17 01:22 | Squint test | Removed the unused squint measurement and its test | Grace Dec 16 (AGE-416 cancelled) | pipeline/bin/squint.py, tests/test_squint.py, bin/check | _to_delete/squint-2026-12-16 |
 | 2026-12-17 01:21 | Code review | Five bugs fixed in debrief, weekly moments and lock; 14 unused imports and 5 dead functions removed; .previous safety copies untracked and ignored | Grace Dec 16 ("do code review for the code base and clean up") | pipeline/bin (16 files), tools/repository_policy.py, tools/techniques.py, research/yt-comments/yt_comment_study.py, .gitignore, tests/test_debrief.py, test_moments.py, test_moments_fetch.py | git history |
 | 2026-12-17 00:40 | Debrief signals, reference picks | Direction and edit-version choices logged; debrief shows what Grace kept, rejected and picked; reference studies ask three pick questions and file only what she ticked | Grace Dec 16 (AGE-418 remaining parts) | pipeline/bin/debrief.py, bin/capability_runner.py, bin/autoedit.py, bin/reference_study.py, bin/ui.py, bin/ui.html, tests/test_debrief.py, tests/test_debrief_ui.py | git history |
 | 2026-12-16 23:34 | Weekly moments | Saving a token starts a check at once | First real use Dec 16 | pipeline/bin/ui.py, bin/moments_fetch.py, tests/test_moments_fetch.py | git history |
