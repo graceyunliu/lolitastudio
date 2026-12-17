@@ -63,14 +63,6 @@ def approve(root, idea, reading, edits, replaces):
             "views_floor": whole(data["views_floor"], 1), "approved_on": today().isoformat()}
 
 
-def describe_angle(job):
-    themes = job["reading"].get("themes") or []
-    if not themes:
-        return ""
-    test = job["reading"].get("test") or {}
-    return test.get("change") or themes[0]["ask"]
-
-
 def _date(value):
     try:
         if type(value) is dt.date:

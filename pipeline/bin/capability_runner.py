@@ -502,7 +502,6 @@ def plan_problems(directory, artifact, advice=None):
     it goes into `advice` when a list is passed, is dropped otherwise, never blocks and never triggers repair. Framing and staging are
     judged at the stills check."""
     import blocking
-    import lgc
     out = []
     adv = advice if advice is not None else []
     shots = artifact.get("shots") or []

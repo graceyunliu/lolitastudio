@@ -154,13 +154,15 @@ def answer(project, picks):
     doc["answers"] = {qid: ids for qid, ids in picked.items() if ids}
     decided = [p for p in doc.get("proposals") or [] if p.get("status") != "pending"]
     fresh = []
+    # ids never repeat: a dropped pending p2 between decided p1 and p3 must not make a second p3 (code review, Dec 16)
+    taken = max([int(p["id"][1:]) for p in decided if str(p.get("id", ""))[1:].isdigit()] + [0])
     for qid, ids in doc["answers"].items():
         for oid in ids:
             option = by_q[qid][oid]
             kind, text = _proposal_for(doc, option)
             if any(p["text"] == text for p in decided):
                 continue
-            fresh.append({"id": f"p{len(decided) + len(fresh) + 1}", "kind": kind, "text": text, "why": f"Grace picked this at the debrief ({qid})",
+            fresh.append({"id": f"p{taken + len(fresh) + 1}", "kind": kind, "text": text, "why": f"Grace picked this at the debrief ({qid})",
                           "shot": option["shot"], "status": "pending"})
     doc["proposals"] = decided + fresh
     studio_files.write_yaml(path, doc)

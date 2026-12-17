@@ -2,6 +2,13 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-17 01:21: Code review: five bugs fixed, dead code and tracked safety copies cleaned up
+- Code review pass, Dec 16 (pyflakes and vulture over bin, tools and research; manual read of the Dec 12 to 16 code).
+- Bugs fixed: debrief proposal ids could repeat after a pending proposal was dropped between two decided ones (approve could hit the wrong one); a weekly report that waited out a plan limit left its file, comment text included, in pending/ for ever (now removed once merged, YouTube 30-day rule); a weekly run with no moments was not remembered and could be merged twice; the "run didn't arrive" deadline used a fixed UTC-5 and was an hour off in summer (now America/New_York); lock_cut added the tools folder to sys.path on every lock.
+- Removed, no behaviour change: 14 unused imports; 5 functions nothing calls (audience_tests.describe_angle, autoedit.song_state, edit_plan.t_mmss, plan_names._all_props, staging_step.beats_of).
+- Git: Studio's .<name>.previous safety copies (20 files in 6 projects) are no longer tracked and are ignored; they stay on disk. They changed on every save and filled every status and diff.
+- Looked at and left alone: no shell=True, eval or unsafe yaml load anywhere; uploads sanitise file names; file serving goes through allowed_path; the server binds to 127.0.0.1 and refuses POSTs from other sites.
+
 ## 2026-12-17 00:40: Debrief: what Grace kept and picked; pick questions before a reference study is filed (AGE-418)
 - AGE-418, free signals: Studio now logs the two choices no file kept: the story direction Grace picks and the ones she passes over (in `approve_source_direction`), and the edit version she keeps, approves or goes back to (autoedit keep/approve). They go to `<project>/learning/signals.jsonl`. `debrief.signals` reads them together with the takes log (takes and stills kept and rejected, and why, counting the one-tap causes and grouping older free-text reasons as "your own notes"). The Cut tab debrief shows them under "What Studio noticed" as soft evidence; nothing is filed from them.
 - AGE-418, reference studies: before a study is filed, its review asks three pick questions written from the study itself (What pulled you in? Where would you use it? Which of these should the team be able to propose?). Picks lie beside the staged study (`interview.yaml`); on approval only the uses and moves she ticked go into a new concept card, and the picks are kept in the saved study. An unanswered question changes nothing. Route: POST /api/reference-study/picks.

@@ -11,3 +11,7 @@ studio.yaml
 
 # Frozen tests are source: keep their tiny stand-in media even though live project media is local.
 !tests/fixtures/**
+
+# Studio keeps the last version of a file it rewrites (studio_files recover) as .<name>.previous: a local safety copy, not source
+.*.previous
+!tests/fixtures/**

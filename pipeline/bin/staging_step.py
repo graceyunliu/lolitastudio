@@ -12,7 +12,6 @@ import copy
 import datetime
 import math
 import os
-import re
 from xml.sax.saxutils import escape
 
 import yaml
@@ -66,10 +65,6 @@ def _load(path):
 def cast_ids(directory):
     chars = _load(os.path.join(directory, "bibles", "characters.yaml")).get("characters")
     return [str(k) for k in chars] if isinstance(chars, dict) else []
-
-
-def beats_of(directory):
-    return [b for b in (_load(os.path.join(directory, "source", "script-spec.yaml")).get("beats") or []) if isinstance(b, dict)]
 
 
 def sheet_schema(cast, scene=None):

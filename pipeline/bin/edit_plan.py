@@ -9,7 +9,6 @@ starts from. Everything is plain data (edit/plan.json); edit/plan.md is written 
 The Editor seat refines a plan in the auto-cut job; this code is the part that must always hold.
 """
 import datetime
-import json
 import os
 import re
 
@@ -126,10 +125,6 @@ def read_feeling(emotion, intent=None):
 
 def bucket(emotion):
     return read_feeling(emotion)["bucket"]
-
-
-def t_mmss(t):
-    return f"{int(t // 60)}:{t % 60:04.1f}"
 
 
 ENERGY_FEEL = ("impact", "hype", "energy", "speed", "thrill", "tension", "a jolt", "urgency")

@@ -80,7 +80,9 @@ def add_report(report, matches=None, home=None, now=None):
     run_date = str(run.get("date") or "")
     if not run_date:
         raise ValueError("the report has no run date")
-    if run_date in {w.get("run_date") for m in doc["moments"] for w in m.get("weeks") or []}:
+    # a run with no moments leaves no week behind, so the run file counts too (code review, Dec 16)
+    if run_date in {w.get("run_date") for m in doc["moments"] for w in m.get("weeks") or []} \
+            or os.path.isfile(os.path.join(_path(home, "runs"), f"{run_date}.yaml")):
         return {"added": [], "updated": [], "ideas": {}, "skipped": f"run {run_date} already read"}
     stamp = _now(now)
     by_id = {m["id"]: m for m in doc["moments"]}

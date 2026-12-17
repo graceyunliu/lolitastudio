@@ -18,7 +18,6 @@ Output: pipeline/projects/_checks/<name>-<time>/ with frames, cold-read.json, me
 """
 import argparse
 import datetime
-import glob
 import json
 import os
 import re

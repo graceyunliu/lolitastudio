@@ -1593,7 +1593,8 @@ def lock_cut(pid, body):
         final["override"] = approvals.stamp(who, reason=override, checks=blockers, sha1=lgc._sha1(f))
     _review_write(d, p.get("_version"), "_cut", {"final": final})
     try:                      # AGE-437: the release record is written when the cut is locked; it never blocks the lock
-        sys.path.insert(0, os.path.join(lgc.ROOT, "tools"))
+        if os.path.join(lgc.ROOT, "tools") not in sys.path:
+            sys.path.insert(0, os.path.join(lgc.ROOT, "tools"))
         import release_record
         release_record.write_record(d)
     except Exception as exc:  # noqa: BLE001
@@ -5247,7 +5248,6 @@ def auto_review_takes(once=False):
     """Rule 3 (Dec 6, "the builder never grades"): every beat take Dreamina hands back goes to the Script Supervisor for a
     review before Grace looks at it. Every minute: downloaded beat takes in Studio-native projects (with a structured
     script) that have no review task yet get one (it runs in a teammate slot; three at a time)."""
-    import videogen as V
     while True:
         try:
             for pid in sorted(os.listdir(lgc.PROJ)):

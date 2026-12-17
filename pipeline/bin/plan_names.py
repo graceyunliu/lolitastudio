@@ -72,13 +72,6 @@ def _all_rooms(n):
     return out
 
 
-def _all_props(n):
-    out = []
-    for ps in n["props"].values():
-        out += [p for p in ps if p not in out]
-    return out
-
-
 def schema(base, n, *, known_shots=False, known_props=False):
     """The plan schema with scene and room as fixed choices from this project's files. Shot and prop ids are not fixed
     here: the same answer creates them (a bridging shot S03b, a newly proposed prop), so a fixed list would refuse what

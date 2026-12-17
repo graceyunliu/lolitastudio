@@ -12,7 +12,7 @@ The check fails on a duplicate id, a name or alias used by two cards, or a bad f
 so a new post's moves are added to an existing card instead of becoming a second copy.
 """
 import json
-import os, re, sys
+import os, sys
 from zoneinfo import ZoneInfo
 import yaml
 

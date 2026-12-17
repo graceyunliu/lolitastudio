@@ -35,6 +35,11 @@ class Store(unittest.TestCase):
         self.assertIn("skipped", M.add_report(report("2026-12-07", ("a", 3, 30)), home=self.home))
         self.assertEqual(M.load(self.home)["moments"][0]["support_total"], 3)
 
+    def test_a_run_with_no_moments_is_still_read_once(self):
+        empty = {"run": {"date": "2026-12-07"}, "moments": []}
+        self.assertNotIn("skipped", M.add_report(empty, home=self.home))
+        self.assertIn("skipped", M.add_report(empty, home=self.home))
+
     def test_matcher_answers(self):
         M.add_report(report("2026-12-07", ("a", 3, 30)), home=self.home)
         out = M.add_report(report("2026-12-14", ("a reworded", 2, 30), ("on idea", 4, 30)), matches={0: "same_as:M001", 1: "idea:V07"}, home=self.home)

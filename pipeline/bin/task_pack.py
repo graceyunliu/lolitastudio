@@ -27,7 +27,6 @@ shot makes this task out of date.
 import csv
 import hashlib
 import io
-import json
 import os
 import re
 

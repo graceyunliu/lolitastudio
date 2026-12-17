@@ -2,7 +2,7 @@
 """One-off YouTube comment study for Grace's 短剧 research.
 Reads YouTube Data API v3 only. Stores no commenter names, handles or channel ids.
 Output: $OUT_DIR/out.json, uploaded as a 1-day workflow artifact and never committed (public repo) (raw comments must be deleted within 30 days per YouTube API policy III.E.4)."""
-import json, os, sys, urllib.parse, urllib.request, datetime
+import json, os, urllib.parse, urllib.request, datetime
 
 KEY = os.environ["YOUTUBE_API_KEY"]
 API = "https://www.googleapis.com/youtube/v3/"

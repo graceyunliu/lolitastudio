@@ -188,12 +188,6 @@ def song_candidates(d, media):
     return out
 
 
-def song_state(pid):
-    d, p, shots, media, edir = _ctx(pid)
-    s = _json(os.path.join(edir, "song.json"))
-    return s, song_candidates(d, media)
-
-
 def set_song(pid, name=None, raw=None, path=None):
     """A song file (audio, or a TikTok export with the sound): kept in source/ and measured into edit/song.json."""
     d, p, shots, media, edir = _ctx(pid)

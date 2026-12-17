@@ -30,7 +30,11 @@ import studio_files  # noqa: E402
 REPO = "graceyunliu/lolitastudio"
 API = "https://api.github.com"
 KEY = "GITHUB_ACTIONS_TOKEN"
-NY = datetime.timezone(datetime.timedelta(hours=-5))
+try:                                   # New York with daylight saving; the fixed offset is only a fallback
+    from zoneinfo import ZoneInfo
+    NY = ZoneInfo("America/New_York")
+except Exception:  # noqa: BLE001
+    NY = datetime.timezone(datetime.timedelta(hours=-5))
 EVERY_HOURS, OPEN_HOURS = 24, 6
 
 
@@ -174,7 +178,7 @@ def fetch(token, home=None, ideas=(), http=_http, call=_seat_call, note_idea=Non
                 _write(home, os.path.join("pending", name), item)
                 waiting.append(item["report"]["run"]["date"])
             else:
-                os.replace(os.path.join(_home(home), "pending", name), os.path.join(_home(home), "pending", name + ".done"))
+                os.remove(os.path.join(_home(home), "pending", name))    # it holds comment text; nothing is kept once merged
         if not token:
             state.update(state="no_token", msg="Add a GitHub token so Studio can read the weekly report.")
             _write(home, "state.json", state)

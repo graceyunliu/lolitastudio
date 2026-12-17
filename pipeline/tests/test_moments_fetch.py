@@ -100,6 +100,7 @@ class Fetch(unittest.TestCase):
         st = F.fetch(TOKEN, self.home, http=gh, call=seat(), now=self.now + datetime.timedelta(days=1))
         self.assertNotIn("waiting", st)
         self.assertEqual(len(M.load(self.home)["moments"]), 1)
+        self.assertEqual(os.listdir(os.path.join(self.home, "pending")), [], "a merged report's comment text is not kept")
 
     def test_errors_become_page_state(self):
         st = F.fetch(TOKEN, self.home, http=FakeGitHub(status=403), call=seat(), now=self.now)

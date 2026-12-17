@@ -10,10 +10,8 @@ post log. Studio records and lines up; it does not decide why viewers left.
 
 Python 3.9 compatible.
 """
-import csv
 import datetime
 import glob
-import io
 import json
 import os
 import re

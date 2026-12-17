@@ -104,6 +104,15 @@ class DebriefTest(unittest.TestCase):
         self.assertIn('debrief.log_signal(d, "edit_version"', inspect.getsource(autoedit))
 
 
+    def test_proposal_ids_never_repeat(self):
+        debrief.open_debrief(self.d)
+        debrief.answer(self.d, {"reuse": ["keep:S01", "keep:S02", "keep:S03"]})
+        debrief.decide(self.d, "p1", True)
+        debrief.decide(self.d, "p3", False)
+        debrief.answer(self.d, {"reuse": ["keep:S01", "keep:S03", "keep:S04"]})
+        ids = [p["id"] for p in debrief.state(self.d)["proposals"]]
+        self.assertEqual(len(ids), len(set(ids)), ids)
+
     def test_wired(self):
         import ui
         self.assertIn("debrief.open_debrief(d)", inspect.getsource(ui.lock_cut))
