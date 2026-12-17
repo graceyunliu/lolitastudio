@@ -2,6 +2,9 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-17 01:41: Shot plan: the project's files ride in the prompt
+- Shot plan speed: since Dec 9 the Cinematographer is the largest Claude cost (26 calls, 259 minutes of 478). After the Dec 11 change put the craft files in the prompt, a first draft still opened the project files and seat cards one at a time (20 to 36 turns, 7 to 11 minutes). Those now ride in the prompt as well, up to 40 KB each and 200 KB in all; a bigger file is still opened and stays on the reading list. The proof of reading is unchanged (it only ever covered the craft files). Not yet timed on a real plan.
+
 ## 2026-12-17 01:32: Faster page load, a salvage for format failures, scene sheets rebuild again
 - Efficiency pass from Studio's own usage log (team/usage.jsonl) and a profile of the page state. Three agents worked in parallel; the lead integrated and tested.
 - Page load: one refresh of a large project did about 2,800 deep copies and re-parsed 80 task artifacts with the slow YAML reader. The two file caches (lgc.yload, capability_tasks._load) now keep the parsed file pickled and hand out a fresh copy by unpickling; lgc.task_steps reads each task once, not once per event (1,630 reads to 478); capability_runner._load and the take-review list use the cached reader. Measured in the sandbox, warm: `project` 1.36 s to 0.68 s, luozhen-yangye-3 0.74 s to 0.39 s. tests/test_task_cache.py covers a hit, a rewritten file, and a caller changing what it was given.

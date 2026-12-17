@@ -57,6 +57,36 @@ class ExecutionEnforcementTest(unittest.TestCase):
             self.assertIn("S01: repair me", prompts[1])
             self.assertEqual(save.call_args[0][2]["shots"], [{"id": "S01", "time": [0, 4]}])
 
+    def test_project_files_ride_in_the_plan_prompt(self):
+        # Dec 16: the first draft spent 20 to 36 turns opening project files and seat cards one by one.
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "tasks", "task_proof"))
+            pipe = os.path.join(root, "pipeline")
+            for rel, text in (("kb/craft/a.md", "CRAFT-A"), ("pipeline/projects/p/scenes.yaml", "SCENES-B"), ("pipeline/team/cards/c.md", "CARD-C"),
+                              ("pipeline/projects/p/big.yaml", "x" * 50000)):
+                os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
+                with open(os.path.join(root, rel), "w", encoding="utf-8") as fh:
+                    fh.write(text)
+            task = {"id": "task_proof", "artifact_dir": "tasks/task_proof", "knowledge_pack": {"sources": [
+                {"path": rel} for rel in ("kb/craft/a.md", "pipeline/projects/p/scenes.yaml", "pipeline/team/cards/c.md", "pipeline/projects/p/big.yaml")]}}
+            prompts = []
+
+            def calls(seat, kind, prompt, *a, **k):
+                prompts.append(prompt)
+                return {"status": "ok", "artifact": {"shots": [{"id": "S01", "time": [0, 3]}], "groups": []}, "meta": {}}
+            lines = "\n".join(os.path.join(root, r["path"]) for r in task["knowledge_pack"]["sources"])
+            patches = self.base_patches(root, task, calls)
+            with patches[0], patches[1], patches[2], patches[3], mock.patch.object(runner, "_source_lines", return_value=lines), patches[5], patches[6], \
+                    mock.patch.object(runner, "plan_problems", return_value=[]), \
+                    mock.patch.object(runner, "_verify_execution", return_value=None), mock.patch.object(runner.tasks, "save_artifact"):
+                runner.run_preproduction(root, "plan_shots", pipe=pipe)
+            head = prompts[0].split("Craft knowledge, already open")[0]
+            for word in ("CRAFT-A", "SCENES-B", "CARD-C"):
+                self.assertIn(word, prompts[0])
+            self.assertNotIn("x" * 200, prompts[0])                      # a file over 40 KB is still opened, not carried
+            self.assertIn("big.yaml", head)                              # and stays on the reading list
+            self.assertNotIn("scenes.yaml", head)
+
     def plan_run(self, verify_results):
         queue = iter(verify_results)
         with tempfile.TemporaryDirectory() as root:

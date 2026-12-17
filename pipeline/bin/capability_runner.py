@@ -1242,10 +1242,28 @@ Previous staged artifact:
                 with open(full, encoding="utf-8") as fh:
                     craft_block += f"\n\n=== {rel} ===\n{fh.read()}"
                 inlined.append(full)
-        if inlined:
-            keep = {line for line in source_lines.splitlines() if not any(line.endswith(x) for x in inlined)}
+        # Dec 16 (usage log): after the craft files went into the prompt the first draft still spent 20 to 36 turns opening
+        # the project's own files and the seat cards one at a time (7 to 11 minutes a draft, the largest Claude cost since
+        # Dec 9). They ride in the prompt too, up to 40 KB each and 200 KB in all; anything bigger is still opened.
+        carried, project_block, room_left = [], "", 200000 - len(craft_block.encode("utf-8"))
+        for rel in kp0.get("read_sources", [row["path"] for row in kp0["sources"]]):
+            full = os.path.join(root0, rel)
+            if full in inlined or not os.path.isfile(full) or not rel.endswith((".md", ".yaml", ".yml", ".csv", ".txt", ".json")):
+                continue
+            size = os.path.getsize(full)
+            if size <= 40000 and size <= room_left:
+                with open(full, encoding="utf-8") as fh:
+                    project_block += f"\n\n=== {rel} ===\n{fh.read()}"
+                carried.append(full)
+                room_left -= size
+        if inlined or carried:
+            gone = inlined + carried
+            keep = {line for line in source_lines.splitlines() if not any(line.endswith(x) for x in gone)}
             source_lines = "\n".join(line for line in source_lines.splitlines() if line in keep)
+        if inlined:
             craft_block = ("\n\nCraft knowledge, already open in this prompt (do not Read these files again):" + craft_block)
+        if carried:
+            craft_block += ("\n\nThe project's own files and the seat cards, already open in this prompt (do not Read these files again):" + project_block)
     prompt = f"""{instruction}
 
 Studio selected and fingerprinted the complete knowledge pack below. Reopen every source now; earlier session reading does not count:
