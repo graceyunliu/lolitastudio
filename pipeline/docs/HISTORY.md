@@ -8,6 +8,7 @@ Rule (team/house-rules.md, "Every change gets logged"): every change adds a row 
 
 | When | Area | What changed | Why | Files | Backup |
 |---|---|---|---|---|---|
+| 2026-12-17 01:54 | Seat tasks | Knowledge pack text files ride in the prompt for beat direction, beat prompt, take review and finishing tasks | Grace Dec 16 (efficiency pass; usage log) | pipeline/bin/capability_runner.py, tests/test_prompt_reread.py | git history |
 | 2026-12-17 01:43 | Speed | Character bible parsed once per change, not 57 times a page load | Grace Dec 16 (efficiency pass) | pipeline/bin/character_bibles.py, tests/test_task_cache.py | git history |
 | 2026-12-17 01:41 | Shot plan | Project files and seat cards ride in the shot plan prompt, not opened one by one | Grace Dec 16 (efficiency pass; usage log) | pipeline/bin/capability_runner.py, tests/test_execution_enforcement.py | git history |
 | 2026-12-17 01:32 | Page speed, review failures, scene sheets | Page state about twice as fast (pickled caches, one read per task); a seat's last good attempt is used when the CLI gives up on format; scene sheets and blocking maps accept props written as a list | Grace Dec 16 ("anything else to make Studio run more efficiently", AGE-422) | pipeline/bin/capability_tasks.py, lgc.py, capability_runner.py, ui.py, room.py, scenesheet.py, blocking.py, bin/check, tests/test_task_cache.py, test_review_schema_retry.py, test_scenesheet.py | git history |

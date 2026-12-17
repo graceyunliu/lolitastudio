@@ -2,6 +2,9 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-17 01:54: Seat tasks: the knowledge pack rides in the prompt
+- Beat direction, beat prompt, take review and finishing tasks: the usage log (luozhen-yangye-3, Dec 12) shows each of these calls opening 15 to 30 files one at a time (the Creative director 416 turns over 16 calls, the Script supervisor 328 over 17, the Seedance engineer 143 over 6), and six beat prompts were once thrown away for one unopened file. The text files of the knowledge pack are now printed in the prompt (`capability_runner._carry`), up to 40 KB a file and 200 KB in all. A bigger file, and every image, frame sheet and clip, is still opened and still checked. The reading receipt counts a printed file as read. Not yet timed on a real call.
+
 ## 2026-12-17 01:43: Character bible parsed once per page load
 - Page load: one page load read and parsed the character bible 57 times. It is now parsed once per change of the file, and every caller still gets its own copy. On luozhen-yangye-3 the page state went from 0.39 s to 0.22 s (sandbox, warm).
 

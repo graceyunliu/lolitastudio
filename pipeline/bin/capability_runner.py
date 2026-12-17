@@ -840,6 +840,40 @@ def _source_lines(task, pipe):
     return "\n".join(lines)
 
 
+CARRY_FILE, CARRY_ALL = 40000, 200000
+
+
+def _carry(task, pipe, source_lines):
+    """The pack's text files, printed into the prompt so the seat does not open them one at a time. Dec 16 (usage log,
+    luozhen-yangye-3, Dec 12): each beat direction, beat prompt and take review opened 15 to 30 files a call, and six beat
+    prompts were once thrown away for one file left unopened. A file over 40 KB, anything past 200 KB in all, and every
+    image or clip stays on the reading list. Returns the prompt block, the files carried, and the list still to open."""
+    root = os.path.dirname(pipe)
+    kp = task["knowledge_pack"]
+    block, carried, left = "", [], CARRY_ALL
+    for rel in kp.get("read_sources") or [row["path"] for row in kp["sources"]]:
+        full = os.path.join(root, rel)
+        if not rel.endswith((".md", ".yaml", ".yml", ".csv", ".txt", ".json")) or not os.path.isfile(full):
+            continue
+        size = os.path.getsize(full)
+        if size > CARRY_FILE or size > left:
+            continue
+        try:
+            with open(full, encoding="utf-8") as fh:
+                text = fh.read()
+        except UnicodeDecodeError:
+            continue
+        block += f"\n\n=== {rel} ===\n{text}"
+        carried.append(full)
+        left -= size
+    if not carried:
+        return "", [], source_lines
+    rest = "\n".join(line for line in source_lines.splitlines() if not any(line.endswith(x) for x in carried))
+    still = [line for line in rest.splitlines() if line.startswith("- ")]
+    rest = rest if still else "(nothing left to open: every file of the pack is printed below)\n" + rest
+    return ("\n\nKnowledge pack files, already open in this prompt (do not Read these files again):" + block), carried, rest.strip()
+
+
 def _verify_execution(project, task, result, card, pipe, *, required_sources=None, required_reads=None, receipt_file="execution.yaml", only_sources=None, soft=False, injected=(), reads_optional=False):
     """Fail closed unless the seat's trace proves it retrieved its assigned knowledge."""
     try:
@@ -867,7 +901,8 @@ def _run_seat_artifact(project, capability, seat_id, group, model, schema, instr
     task = tasks.prepare(project, capability, scope={"group": group["id"]}, inputs={"group": group}, model=model, runner="studio_seat_task", pipe=pipe)
     tasks.transition(project, task["id"], "running", pipe=pipe)
     seat = _seat(seat_id)
-    source_lines = _source_lines(task, pipe)
+    carry_block, carried, source_lines = _carry(task, pipe, _source_lines(task, pipe))
+    all_carried = bool(carried) and not any(line.startswith("- ") for line in source_lines.splitlines())
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(directory, task["artifact_dir"], "system.md")
     _write_system(system, card, "This is a Studio production task, not a Room reply. Produce the complete artifact requested by the response schema. Do not use the Room brevity rules. Do not edit project files.")
@@ -878,11 +913,12 @@ Studio selected and fingerprinted this knowledge pack. Reopen every source durin
 
 Group plan:
 {yaml.safe_dump(tasks.task_pack.slim_group(group), allow_unicode=True, sort_keys=False)}
+{carry_block}
 """
     result = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=schema)
     if result.get("status") != "ok":
         return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
-    exc = _verify_execution(project, task, result, card, pipe, soft=True)
+    exc = _verify_execution(project, task, result, card, pipe, soft=True, injected=carried, reads_optional=all_carried)
     if isinstance(exc, Exception):
         # Dec 12 (tester, luozhen-yangye-3): all six beat prompts were thrown away because the seat did not reopen one or two
         # project files (prompts.yaml, source/source-provenance.yaml). Like the Cinematographer's first plan (Dec 10), one more
@@ -894,7 +930,7 @@ Group plan:
                                 "(those first), then answer.", system, directory, room=str(project), turn=task["id"] + "-reread", response_schema=schema)
         if result.get("status") != "ok":
             return tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
-        failed = _verify_execution(project, task, result, card, pipe, receipt_file="execution-reread.yaml")
+        failed = _verify_execution(project, task, result, card, pipe, receipt_file="execution-reread.yaml", injected=carried, reads_optional=all_carried)
     else:
         failed = exc
     if failed:
@@ -1492,7 +1528,8 @@ def run_group_prompt(project, group_id, model, pipe=tasks.PIPE):
     task = tasks.prepare(project, "write_group_prompt", scope={"group": group_id}, inputs={"group": group, "role_decisions": context}, model=model, runner="studio_seat_task", pipe=pipe)
     tasks.transition(project, task["id"], "running", pipe=pipe)
     seat = _seat("seedance_engineer")
-    source_lines = _source_lines(task, pipe)
+    carry_block, carried, source_lines = _carry(task, pipe, _source_lines(task, pipe))
+    all_carried = bool(carried) and not any(line.startswith("- ") for line in source_lines.splitlines())
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(directory, task["artifact_dir"], "system.md")
     _write_system(system, card, "This is a Studio production task, not a Room reply. Produce the complete artifact requested by the response schema. Do not use the Room brevity rules. Do not edit project files.")
@@ -1500,6 +1537,7 @@ def run_group_prompt(project, group_id, model, pipe=tasks.PIPE):
 
 Studio has selected and fingerprinted this knowledge pack. Reopen every listed source during this task; earlier session reading does not count:
 {source_lines}
+{carry_block}
 
 Group plan:
 {yaml.safe_dump(tasks.task_pack.slim_group(group), allow_unicode=True, sort_keys=False)}
@@ -1521,7 +1559,7 @@ The prompt field is exactly the text the video model reads, nothing else: what i
     if result.get("status") != "ok":
         tasks.transition(project, task["id"], "failed", detail=result.get("error") or result.get("status"), pipe=pipe)
         return tasks.load_task(project, task["id"], pipe)
-    failed = _verify_execution(project, task, result, card, pipe)
+    failed = _verify_execution(project, task, result, card, pipe, injected=carried, reads_optional=all_carried)
     if failed:
         return failed
     problems = prompt_problems((result.get("artifact") or {}).get("prompt"), limit and limit - 100) \
@@ -1534,7 +1572,7 @@ The prompt field is exactly the text the video model reads, nothing else: what i
                                + ", keeping every decision that changes what is on screen and moving everything else to decisions_used or open_risks:\n"
                                + result["artifact"]["prompt"], system, directory, room=str(project), turn=task["id"] + "-fix", response_schema=PROMPT_SCHEMA)
         if again.get("status") == "ok":
-            failed = _verify_execution(project, task, again, card, pipe, receipt_file="execution-fix.yaml")
+            failed = _verify_execution(project, task, again, card, pipe, receipt_file="execution-fix.yaml", injected=carried, reads_optional=all_carried)
             if failed:
                 return failed
             result = again
@@ -1793,7 +1831,7 @@ def run_video_review(project, group_id, take, pipe=tasks.PIPE):
     extra_images = "\n".join(f"- {path}: {what}" for path, what in pack["images"])
     extra_lines = "\n".join(pack["lines"])
     seat = _seat("script_supervisor")
-    source_lines = _source_lines(task, pipe)
+    carry_block, carried, source_lines = _carry(task, pipe, _source_lines(task, pipe))
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(task_dir, "system.md")
     _write_system(system, card, "This is a Studio production review. You did not make this take. Inspect every supplied frame sheet and return a structured review with timestamped observable evidence. Do not edit project files and do not make the final keep/reject decision for Grace.")
@@ -1823,6 +1861,7 @@ Approved group plan:
 {yaml.safe_dump(tasks.task_pack.slim_group(group), allow_unicode=True, sort_keys=False)}
 
 Name observable continuity, action/camera, identity, costume, weapon or prop failures. Cite exact timestamps from the sheets in evidence. List any other file sources you cite in sources_cited. Recommend keep, revise or reject, then give one concrete revision brief. Grace makes the final decision.
+{carry_block}
 """
     response = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=VIDEO_REVIEW_SCHEMA)
     if response.get("status") != "ok":
@@ -1831,7 +1870,7 @@ Name observable continuity, action/camera, identity, costume, weapon or prop fai
     if not isinstance(cited, list) or any(not isinstance(path, str) or not path.strip() for path in cited):
         return tasks.transition(project, task["id"], "failed", detail="The video reviewer returned invalid source paths.", pipe=pipe)
     required_images = [path for path, _what in pack["images"]] + [row["file"] for row in sheets] + list(refs)
-    failed = _verify_execution(project, task, response, card, pipe, required_sources=cited, required_reads=required_images)
+    failed = _verify_execution(project, task, response, card, pipe, required_sources=cited, required_reads=required_images, injected=carried)
     if failed:
         return failed
     for key in ("continuity_issues", "action_and_camera_issues", "identity_and_prop_issues"):   # any item shape (Dec 7)
@@ -1881,11 +1920,12 @@ def run_finish_task(project, capability, pipe=tasks.PIPE):
     card = os.path.join(pipe, "team", seat["card"])
     system = os.path.join(task_dir, "system.md")
     _write_system(system, card, "This is a Studio task. Return the complete structured artifact and do not edit project files.")
-    sources = _source_lines(task, pipe)
-    prompt = f"{spec['instruction']}\n\nReopen every selected source now:\n{sources}\n\nApproved workflow input:\n{yaml.safe_dump(finish_input, allow_unicode=True, sort_keys=False)}\nYour result is staged for Grace's approval."
+    carry_block, carried, sources = _carry(task, pipe, _source_lines(task, pipe))
+    all_carried = bool(carried) and not any(line.startswith("- ") for line in sources.splitlines())
+    prompt = f"{spec['instruction']}\n\nReopen every selected source now:\n{sources}\n{carry_block}\n\nApproved workflow input:\n{yaml.safe_dump(finish_input, allow_unicode=True, sort_keys=False)}\nYour result is staged for Grace's approval."
     response = room.call_seat(seat, "task", prompt, system, directory, room=str(project), turn=task["id"], response_schema=spec["schema"])
     if response.get("status") != "ok": return tasks.transition(project, task["id"], "failed", detail=response.get("error") or response.get("status"), pipe=pipe)
-    failed = _verify_execution(project, task, response, card, pipe)
+    failed = _verify_execution(project, task, response, card, pipe, injected=carried, reads_optional=all_carried)
     if failed:
         return failed
     tasks.save_artifact(project, task["id"], response["artifact"], pipe=pipe)
