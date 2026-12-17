@@ -2,6 +2,15 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-17 01:32: Faster page load, a salvage for format failures, scene sheets rebuild again
+- Efficiency pass from Studio's own usage log (team/usage.jsonl) and a profile of the page state. Three agents worked in parallel; the lead integrated and tested.
+- Page load: one refresh of a large project did about 2,800 deep copies and re-parsed 80 task artifacts with the slow YAML reader. The two file caches (lgc.yload, capability_tasks._load) now keep the parsed file pickled and hand out a fresh copy by unpickling; lgc.task_steps reads each task once, not once per event (1,630 reads to 478); capability_runner._load and the take-review list use the cached reader. Measured in the sandbox, warm: `project` 1.36 s to 0.68 s, luozhen-yangye-3 0.74 s to 0.39 s. tests/test_task_cache.py covers a hit, a rewritten file, and a caller changing what it was given.
+- AGE-422: the usage log shows 23 "structured output retries" failures, 22 of them Dec 7 to 8 before the schema fix, one since (Dec 12, a beat direction). When the CLI gives up now, room.call_seat takes the seat's last complete attempt from the stream at no extra cost; if none is usable it fails in plain words. Unproven on a real failure: no raw failed output was on disk to confirm the stream's shape.
+- Scene sheets: the visual bibles step writes a scene's props as a list of descriptions; scenesheet and blocking.draw_map expected placed props and luozhen-yangye-3's sheets stopped rebuilding. Both now draw only props that have a position.
+- Found, already fixed earlier: on Dec 7 to 8 one take (project G07 v4) was reviewed 297 times by a retry loop. The stop after two failures (Dec 8) holds; no take has looped since.
+- tests/test_drawer_fix.py copies only the stills checks it was written against (Nov 28): a stills check run on live jiuweihu4 on Dec 16 changed a verdict and failed the test with no code change.
+- Seen and not changed: tests/test_perf.py fails one check ("jobs poll waits 60 s hidden") on untouched main; it is not in the fast lane.
+
 ## 2026-12-17 01:23: Code rules: lint, token on redirect, screen routes, secrets file boundary
 - From the "All Code Is Slop (Except Mine)" principles the project adopted Dec 6 (a correction made twice becomes a check; the message names the fix). Four rules added to tools/repository_policy.py, run by tests/test_repository_policy.py in the fast lane on every commit. They need no installed linter.
 - code.syntax, code.unused_import, code.fstring_without_fields: over pipeline/bin, the maintained tools and research. An import kept for its side effect says so with `# noqa`. Four f-strings with nothing to fill in were fixed (autoedit, debrief, plan_names, ui).

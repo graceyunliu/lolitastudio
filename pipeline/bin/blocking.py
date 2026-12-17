@@ -401,7 +401,8 @@ def font(sz):
 def draw_map(scene, shot, c, lay, names, out):
     xs = [m[0] for m in (scene.get("marks") or {}).values()] + [c["at"][0]]
     ys = [m[1] for m in (scene.get("marks") or {}).values()] + [c["at"][1]]
-    for p in (scene.get("props") or {}).values():
+    placed = {n: q for n, q in (scene.get("props") or {}).items() if isinstance(q, dict) and q.get("at")} if isinstance(scene.get("props"), dict) else {}
+    for p in placed.values():       # Dec 16: the visual bibles step writes props as a list of descriptions; only placed ones are drawn
         xs.append(p["at"][0]); ys.append(p["at"][1])
     x0, x1, y0, y1 = min(xs) - 3, max(xs) + 3, min(ys) - 3, max(ys) + 3
     S = 600
@@ -413,7 +414,7 @@ def draw_map(scene, shot, c, lay, names, out):
         d.line([T((gx, y0)), T((gx, y1))], fill=(232, 228, 220))
     for gy in range(int(y0), int(y1) + 1):
         d.line([T((x0, gy)), T((x1, gy))], fill=(232, 228, 220))
-    for nm, p in (scene.get("props") or {}).items():
+    for nm, p in placed.items():
         a, b = T(p["at"]); r = p.get("r", 0.5) * sc
         d.rectangle([a - r, b - r, a + r, b + r], outline=(140, 120, 90), width=2); d.text((a + r + 3, b - 8), nm, fill=(120, 100, 70), font=Fs)
     for nm, p in (scene.get("marks") or {}).items():

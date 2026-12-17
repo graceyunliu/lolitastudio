@@ -754,6 +754,50 @@ def parse_json_out(out):
     return None
 
 
+def salvage_structured(out, schema):
+    """AGE-422: when the CLI gives up with error_max_structured_output_retries, the seat's attempts are still in the
+    stream. Return its last attempt that has every required top-level field in the right basic shape, or None. The
+    caller's own checks still run on it; nothing is invented or filled in."""
+    kinds = {"object": dict, "array": list, "string": str, "boolean": bool, "number": (int, float), "integer": int}
+    required = list((schema or {}).get("required") or [])
+    props = (schema or {}).get("properties") or {}
+
+    def fits(value):
+        if not isinstance(value, dict) or any(key not in value for key in required):
+            return False
+        for key, rule in props.items():
+            want = kinds.get(rule.get("type")) if isinstance(rule, dict) and isinstance(rule.get("type"), str) else None
+            if key in value and want and not isinstance(value[key], want):
+                return False
+            if key in value and isinstance(rule, dict) and rule.get("enum") and value[key] not in rule["enum"]:
+                return False
+        return True
+
+    def blocks(value):
+        if isinstance(value, dict):
+            yield value
+            for child in value.values():
+                yield from blocks(child)
+        elif isinstance(value, list):
+            for child in value:
+                yield from blocks(child)
+
+    found = None
+    for line in (out or "").splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        for value in blocks(event):
+            if value.get("type") == "tool_use" and "structuredoutput" in str(value.get("name") or "").replace("_", "").lower() and fits(value.get("input")):
+                found = value["input"]
+    return found
+
+
+FORMAT_GAVE_UP = ("The teammate's answer did not fit the form Studio asked for, after several tries, and no usable attempt was left. "
+                  "Run it again; if it keeps happening, the form for this step is too strict.")
+
+
 def tool_evidence(out):
     """Tool calls and their results; attempted or denied reads do not prove retrieval."""
     uses, results = [], {}
@@ -1819,6 +1863,12 @@ def call_seat(seat, kind, prompt, sysfile, cwd, holder=None, room=None, turn=Non
               turns=(obj or {}).get("num_turns"),
               files_opened=len({e.get("path") for e in meta["tool_evidence"] if e.get("tool") == "Read" and e.get("path")}) if kind == "task" else None)
     out = {"status": status, "meta": meta, "error": err_txt[-400:]}
+    if status == "error" and response_schema is not None and "structured_output_retries" in err_txt:      # AGE-422
+        saved = salvage_structured(r["out"], response_schema)
+        if saved is not None:
+            meta.update(structured=True, salvaged="the strict format check gave up; Studio read the teammate's last complete attempt")
+            return {"status": "ok", "meta": meta, "error": "", "artifact": saved}
+        out["error"] = FORMAT_GAVE_UP
     if status == "ok" and response_schema is not None:
         artifact = (obj or {}).get("structured_output")
         if not isinstance(artifact, dict):

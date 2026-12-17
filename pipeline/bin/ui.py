@@ -1724,7 +1724,7 @@ def _take_reviews(d):
                 row["reason"] = str(x.get("detail"))[:200]
             ap = (x.get("artifact") or {}).get("path")
             if ap and os.path.isfile(os.path.join(d, ap)):
-                a = yaml.safe_load(open(os.path.join(d, ap), encoding="utf-8")) or {}
+                a = capability_tasks._load(os.path.join(d, ap))      # cached by file identity (Dec 16)
                 checker = a.get("checker") or {}
                 # Dec 9 (gap 4): a review counts only for the exact file it watched, like a stills check
                 seen = (x.get("scope") or {}).get("take_sha1")

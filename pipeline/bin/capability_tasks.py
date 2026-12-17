@@ -5,11 +5,11 @@ This module is deliberately executor-neutral. A task is prepared before a model,
 provider or deterministic script runs, and completed only after its artifact passes
 validation. Events live in each project so restarts do not erase task history.
 """
-import copy
 import datetime
 import hashlib
 import json
 import os
+import pickle
 import uuid
 
 import yaml
@@ -35,11 +35,13 @@ def _load(path):
     key = (st.st_size, st.st_mtime_ns, st.st_ctime_ns, st.st_ino)
     hit = _CACHE.get(path)
     if hit is not None and hit[0] == key:
-        return copy.deepcopy(hit[1])
+        return pickle.loads(hit[1])
     with open(path, encoding="utf-8") as fh:
         v = yaml.load(fh, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
-    _CACHE[path] = (key, v)
-    return copy.deepcopy(v)
+    # Dec 16: the cache keeps the parsed file pickled; unpickling gives each caller its own copy several times
+    # faster than copy.deepcopy (478 task files were deep-copied twice on every page load)
+    _CACHE[path] = (key, pickle.dumps(v, pickle.HIGHEST_PROTOCOL))
+    return v
 
 
 def catalog(pipe=PIPE):

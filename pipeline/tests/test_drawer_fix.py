@@ -96,7 +96,9 @@ def setup():
         if f.endswith((".yaml", ".csv")):
             shutil.copy(os.path.join(src, f), os.path.join(J, f))
     for f in os.listdir(os.path.join(src, "structure")):
-        if f.startswith("stills-check") and f.endswith(".md"):
+        # Dec 16: only the checks this test was written against (Nov 28). A stills check Grace ran on the live project
+        # on Dec 16 changed S02's verdict and failed B7 with no code change; the test must not move with live data.
+        if f.startswith("stills-check") and f.endswith(".md") and f[13:23] <= "2026-11-28":
             shutil.copy(os.path.join(src, "structure", f), os.path.join(J, "structure", f))
     for f in os.listdir(os.path.join(src, "media", "stills")):        # names only: tiny stand-ins, never the real pictures
         if f.lower().endswith(".png"):

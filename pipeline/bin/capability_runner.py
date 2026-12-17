@@ -804,8 +804,7 @@ def _archive(directory, relative, task_id, pipe):
 
 
 def _load(path):
-    with open(path, encoding="utf-8") as fh:
-        return yaml.safe_load(fh) or {}
+    return tasks._load(path)      # Dec 16: the cached reader (a fresh copy each call); this one re-parsed 80 files a page load
 
 
 def _group(directory, group_id):

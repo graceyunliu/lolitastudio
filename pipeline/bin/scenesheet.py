@@ -237,6 +237,14 @@ class View(object):
         return (a[0] + d[0] * t0, a[1] + d[1] * t0), (a[0] + d[0] * t1, a[1] + d[1] * t1)
 
 
+def placed_props(scene):
+    """Props the map can draw: {name: {pos...}}. The visual bibles step writes a scene's props as a list of plain
+    descriptions with no position (Dec 16, luozhen-yangye-3: the sheet stopped rebuilding on that list); those have
+    nothing to place, so the map leaves them out. Entries that are not a mapping are skipped the same way."""
+    props = scene.get("props")
+    return {name: prop for name, prop in props.items() if isinstance(prop, dict)} if isinstance(props, dict) else {}
+
+
 def compute_view(scene, people_pts, cams, cfg):
     if cfg.get("view"):
         x0, y0, x1, y1 = [float(v) for v in cfg["view"]]
@@ -254,7 +262,7 @@ def compute_view(scene, people_pts, cams, cfg):
         return math.hypot(dx, dy) <= lim
     RC = float(cfg.get("camera_radius", 4))   # cameras farther than this from the people are pinned to the edge
     extra = [tuple(map(float, c["at"])) for c in cams.values() if near(c["at"], RC)]
-    for pr in (scene.get("props") or {}).values():
+    for pr in placed_props(scene).values():
         if near(pr["at"], 3.0) and float(pr.get("r", 0.5)) < 3.0:
             extra.append(tuple(map(float, pr["at"])))
     allp = core + extra
@@ -506,7 +514,7 @@ def build_scene(p, scene, shots, all_scenes, aspect, today=None):
             shape_labels.append((shp["label"], V.T((cx, cy)), shp))
     # props: centre and radius only, so dashed circles
     prop_labels = []
-    for nm, prp in (scene.get("props") or {}).items():
+    for nm, prp in placed_props(scene).items():
         a = V.T(prp["at"]); r = float(prp.get("r", 0.5)) * k
         add('<circle cx="%s" cy="%s" r="%s" class="prop"/>' % (_num(a[0]), _num(a[1]), _num(r)))
         prop_labels.append((nm, prp, a, r))
@@ -928,7 +936,7 @@ def build_scene(p, scene, shots, all_scenes, aspect, today=None):
         camli.append('<li><strong>%s</strong> <code>%s</code> · %s. %s</li>' % (
             L_OF[kname], E(kname), E(", ".join(bits)), ("Shot%s %s." % ("s" if len(ss) > 1 else "", E(", ".join(ss)))) if ss else "No shot uses it."))
     n_marks = len(scene.get("marks") or {})
-    n_props = len(scene.get("props") or {})
+    n_props = len(placed_props(scene))
     if shapes:
         geo = "The ground and walls come from the scene's <code>shapes</code> in scenes.yaml. Props are a centre and a radius only, so they are dashed circles."
     else:

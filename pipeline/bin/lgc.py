@@ -43,6 +43,7 @@ Needs python3 + pyyaml + ffmpeg.
 import contextlib
 import functools
 import argparse, csv, datetime, json, os, re, shutil, subprocess, sys, tempfile
+import pickle
 import yaml
 from studio_files import take_lock
 import studio_config
@@ -85,13 +86,15 @@ _YLOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)   # C parser when PyYAM
 
 
 def _yparse(path):
+    # Dec 16: the cache holds the parsed file pickled. Unpickling hands each caller a fresh copy several times faster
+    # than copy.deepcopy, which had become the cost of a page load (1,800 copies, about a second on a large project).
     with open(path, encoding="utf-8") as fh:
-        return yaml.load(fh, Loader=_YLOADER)
+        return pickle.dumps(yaml.load(fh, Loader=_YLOADER), pickle.HIGHEST_PROTOCOL)
 
 
 def yload(path):
     """yaml.safe_load(open(path)) with the parse cache: same result, a fresh copy each call."""
-    return _parsed(path, _yparse, __import__("copy").deepcopy)
+    return _parsed(path, _yparse, pickle.loads)
 
 
 def _cparse(path):
@@ -1022,7 +1025,7 @@ def task_steps(d):
     """Studio assignments in flight (AGE-399): the latest state of each capability from tasks.jsonl, so NEXT says the same
     thing as the tab that shows the assignment. -> [{who, text, kind, shots, blocked}] running first, then approvals, then failures."""
     path = os.path.join(d, "tasks.jsonl")
-    last = {}
+    last, groups = {}, {}
     with contextlib.suppress(OSError):
         for line in open(path, encoding="utf-8"):
             with contextlib.suppress(ValueError):
@@ -1032,8 +1035,10 @@ def task_steps(d):
                     # so an older superseded draft of an approved step is not shown
                     key = e["capability"]
                     if e["capability"] in PLURAL and e.get("task"):
-                        tf = os.path.join(d, "tasks", e["task"], "task.yaml")
-                        grp = (((yload(tf) or {}).get("scope") or {}).get("group") if os.path.exists(tf) else None) or e["task"]
+                        if e["task"] not in groups:    # Dec 16: one read per task, not per event (1,630 reads on one page load)
+                            tf = os.path.join(d, "tasks", e["task"], "task.yaml")
+                            groups[e["task"]] = ((yload(tf) or {}).get("scope") or {}).get("group") if os.path.exists(tf) else None
+                        grp = groups[e["task"]] or e["task"]
                         key = (e["capability"], str(grp))      # the latest assignment per beat
                     last[key] = e
     out = {"running": [], "needs_approval": [], "failed": []}

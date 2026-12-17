@@ -270,6 +270,13 @@ uip = open(os.path.join(SRC, "bin", "ui.py"), encoding="utf-8").read()
 check("Studio: blocking runs from the page redraw the sheet too", 'if args[0] == "blocking":\n        ensure_scene_sheets(pid)' in uip)
 
 # ---------------------------------------------------------------- 5. grammar and text rules
+# Dec 16: the visual bibles step writes a scene's props as a list of descriptions (no positions); the map skips them
+import scenesheet as _SSP
+check("props written as a list of descriptions place nothing", _SSP.placed_props({"props": ["a bench by the left wall"]}) == {})
+check("props with positions are kept; a bare description among them is skipped",
+      _SSP.placed_props({"props": {"box": {"pos": [1, 2]}, "note": "by the door"}}) == {"box": {"pos": [1, 2]}})
+check("no props", _SSP.placed_props({}) == {})
+
 for f in ("bin/scenesheet.py", "bin/lgc.py", "bin/ui.py", "tests/test_scenesheet.py"):
     src = open(os.path.join(SRC, f), encoding="utf-8").read()
     try:
