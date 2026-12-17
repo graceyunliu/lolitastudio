@@ -3684,17 +3684,18 @@ function renderFinishCapability(){
 function renderDebrief(){
   const el=$("#debrief"),D=S.debrief||{},qs=D.questions||[],props=D.proposals||[],pending=props.filter(p=>p.status==="pending");
   const answered=Object.keys(D.answers||{}).length>0;
+  const noticed=(D.signals||[]).length?`<details style="margin-top:10px"><summary class="meta">What Studio noticed · ${D.signals.length} (not filed; for your eyes only)</summary>${reviewList(D.signals)}</details>`:"";
   el.hidden=!qs.length||(answered&&!pending.length);if(el.hidden)return;
   if(!answered){
     el.innerHTML=`<h3>Quick debrief</h3><p class="hint">Tick what fits; skip anything that doesn't. Nothing is filed until you approve it.</p>
       ${qs.map(q=>`<div style="margin:10px 0"><b>${esc(q.prompt)}</b>${q.options.map(o=>`<label style="display:flex;gap:8px;margin:6px 0;cursor:pointer"><input type="checkbox" data-dq="${esc(q.id)}" value="${esc(o.id)}"><span>${esc(o.label)}</span></label>`).join("")}</div>`).join("")}
-      <button class="btn primary" id="debrief-save">Save my picks</button>`;
+      <button class="btn primary" id="debrief-save">Save my picks</button>${noticed}`;
     $("#debrief-save").onclick=async()=>{const picks={};$$("#debrief [data-dq]:checked").forEach(c=>(picks[c.dataset.dq]=picks[c.dataset.dq]||[]).push(c.value));
       const r=await api("/api/debrief/answer",{picks});toast(r.ok?(r.proposals.length?`${r.proposals.length} to approve`:"Nothing picked"):r.msg);load()};
     return;
   }
   el.innerHTML=`<h3>From your debrief</h3><p class="hint">Approve to file it in the taste notes the team reads; reject to drop it.</p>
-    ${pending.map(p=>`<div class="review-item"><p>${esc(p.text)}</p><button class="btn small primary" data-dbd="${esc(p.id)}" data-ok="1">Approve</button> <button class="btn small ghost" data-dbd="${esc(p.id)}">Reject</button></div>`).join("")}`;
+    ${pending.map(p=>`<div class="review-item"><p>${esc(p.text)}</p><button class="btn small primary" data-dbd="${esc(p.id)}" data-ok="1">Approve</button> <button class="btn small ghost" data-dbd="${esc(p.id)}">Reject</button></div>`).join("")}${noticed}`;
   $$("#debrief [data-dbd]").forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await api("/api/debrief/decide",{id:b.dataset.dbd,approve:!!b.dataset.ok});toast(r.ok?(r.status==="approved"?"Filed":"Dropped"):r.msg);load()});
 }
 function renderCut(){
@@ -3965,7 +3966,10 @@ function artifactReview(cap,a){
       ${a.action==="new_concept"?`<div class="review-lead">${esc(a.concept_title||a.concept_id)}</div><h4>Meaning</h4><p>${esc(a.means||"")}</p><div class="review-grid"><div class="review-card"><h5>Story uses</h5>${reviewList(a.story_uses)}</div><div class="review-card"><h5>How to shoot</h5>${reviewList(a.how_to_shoot)}</div></div><p class="meta"><b>Origin:</b> ${(a.origin||[]).map(esc).join(" · ")}<br><b>Evidence:</b> ${esc(a.seen_in||"")}</p>`:`<p><b>Existing concept:</b> ${esc(a.duplicate_of||"None")}</p>`}
       ${(a.look_findings||[]).length?`<details><summary>Look findings · ${a.look_findings.length}</summary>${reviewList(a.look_findings)}</details>`:""}
       ${(a.craft_findings||[]).length?`<details><summary>Craft findings · ${a.craft_findings.length}</summary>${reviewList(a.craft_findings)}</details>`:""}
-      ${(a.limits||[]).length?`<details><summary>What Studio could not verify</summary>${reviewList(a.limits)}</details>`:""}`;
+      ${(a.limits||[]).length?`<details><summary>What Studio could not verify</summary>${reviewList(a.limits)}</details>`:""}
+      ${(a.interview?.questions||[]).length?`<section class="review-focus" id="refinterview"><h4>Before it's filed: tick what fits</h4><p class="meta">Skip anything that doesn't. Only what you tick under "use" and "propose" goes into the card.</p>
+        ${a.interview.questions.map(q=>`<div style="margin:8px 0"><b>${esc(q.prompt)}</b>${q.options.map(o=>`<label style="display:flex;gap:8px;margin:5px 0;cursor:pointer"><input type="checkbox" data-rq="${esc(q.id)}" value="${esc(o)}" ${(a.interview.picks?.[q.id]||[]).includes(o)?"checked":""}><span>${esc(o)}</span></label>`).join("")}</div>`).join("")}
+        <button class="btn small" id="refpicks-save">${Object.keys(a.interview.picks||{}).length?"Update my picks":"Save my picks"}</button></section>`:""}`;
   }
   if(cap==="develop_source"){
     const constraints=a.creative_constraints||[],questions=a.open_questions||[],preview=constraints.slice(0,3);
@@ -4027,6 +4031,8 @@ async function reviewCapability(taskId){
       <textarea id="capnote" rows="3" style="width:100%" placeholder="What should the Seedance engineer change?">${esc(r.prompt_check.length?"Fix Studio's prompt check: "+r.prompt_check.join(" "):"")}</textarea><button class="btn small" id="capsendback">Send back with this note</button></section>`:""}
     <div id="caperr" class="review-refused" role="alert" style="display:none;margin:8px 0;padding:8px 10px;border:1px solid #c33;border-radius:6px;background:#fff1f0;color:#7a1f1a"></div>
     <footer class="review-foot"><span class="meta">${choosing?"Compare the directions, then choose one. Your optional remix note is saved with it.":cap==="staging"?"Approve every scene above, then approve the step. Only you can approve.":problems&&cap==="plan_shots"?"Studio refuses approval while a problem it checks is open (pictures you add count right away). Run it again for a new plan; this one is set aside when the new run starts.":questions?"Answer these before approval; Studio will bring back a revised brief.":"Nothing changes until you approve."}</span><div class="acts"><button class="btn" id="capcancel">Close</button>${choosing?"":problems&&cap==="plan_shots"?`<button class="btn" id="caprerun">Run the shot plan again</button><button class="btn primary" id="capapprove">Approve ${esc(label)}</button>`:`<button class="btn primary" id="capapprove">${questions?"Send answers for revision":"Approve "+esc(label)}</button>`}</div></footer>`;
+  if($("#refpicks-save"))$("#refpicks-save").onclick=async()=>{const picks={};$$("#refinterview [data-rq]:checked").forEach(c=>(picks[c.dataset.rq]=picks[c.dataset.rq]||[]).push(c.value));
+    const out=await api("/api/reference-study/picks",{task:taskId,picks});toast(out.ok?"Picks saved. Approve to file the study.":(out.msg||"Could not save"));if(out.ok)reviewCapability(taskId)};
   if($("#caprerun"))$("#caprerun").onclick=async()=>{const b=$("#caprerun");b.disabled=true;b.textContent="Starting…";const out=await api("/api/capability/run",{capability:cap,replace_task:taskId});toast(out.msg||"Started");if(!out.ok){b.disabled=false;b.textContent="Run the shot plan again";return}closeModal();pollJobs();load()};
   $("#modal").classList.add("on");$("#capcancel").onclick=closeModal;
   if(cap==="plan_shots"&&$("#fixscene")){

@@ -2,6 +2,10 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-17 00:40: Debrief: what Grace kept and picked; pick questions before a reference study is filed (AGE-418)
+- AGE-418, free signals: Studio now logs the two choices no file kept: the story direction Grace picks and the ones she passes over (in `approve_source_direction`), and the edit version she keeps, approves or goes back to (autoedit keep/approve). They go to `<project>/learning/signals.jsonl`. `debrief.signals` reads them together with the takes log (takes and stills kept and rejected, and why, counting the one-tap causes and grouping older free-text reasons as "your own notes"). The Cut tab debrief shows them under "What Studio noticed" as soft evidence; nothing is filed from them.
+- AGE-418, reference studies: before a study is filed, its review asks three pick questions written from the study itself (What pulled you in? Where would you use it? Which of these should the team be able to propose?). Picks lie beside the staged study (`interview.yaml`); on approval only the uses and moves she ticked go into a new concept card, and the picks are kept in the saved study. An unanswered question changes nothing. Route: POST /api/reference-study/picks.
+
 ## 2026-12-16 23:34: Weekly moments: saving a token checks right away
 - Weekly moments: saving a GitHub token now starts a check at once. On Dec 16 the token was saved but the page kept saying "add a token" for up to 6 hours, because the last check (the one that found no token) still counted. First real run the same evening: the Dec 15 report downloaded through the redirect fix and gave 4 moments over the bar and 1 building up.
 

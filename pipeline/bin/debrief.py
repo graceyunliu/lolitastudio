@@ -17,6 +17,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import studio_files  # noqa: E402
 
 PICKS_FILE = os.path.join(os.path.dirname(PIPE), "kb", "shenmei", "debrief-picks.md")
+CAUSES = {"input_still": "the start still", "prompt_abstract": "the prompt was too abstract", "rule_conflict": "rules that clashed",
+          "model_limit": "what the model can't do", "reference_copied": "the reference was copied", "sound_picture_conflict": "sound against picture",
+          "other": "other"}
 CRAFT = (("camera_move", "Camera move"), ("framing", "Framing"), ("emotion", "Emotion"), ("transition_out", "Transition"))
 
 
@@ -186,5 +189,75 @@ def decide(project, proposal_id, approve, who=None):
     return {"ok": False, "msg": "no such proposal"}
 
 
+def log_signal(project, kind, **fields):
+    """A choice Grace made that no file keeps yet (a story direction picked over others, an edit version kept or undone).
+    Soft evidence: shown in the debrief, never written to the kb by itself (AGE-418 part 3)."""
+    directory = _dir(project)
+    row = {"at": datetime.datetime.now().isoformat(timespec="seconds"), "kind": kind, **fields}
+    os.makedirs(os.path.join(directory, "learning"), exist_ok=True)
+    studio_files.append_jsonl(os.path.join(directory, "learning", "signals.jsonl"), row)
+    return row
+
+
+def _signal_rows(directory):
+    path = os.path.join(directory, "learning", "signals.jsonl")
+    if not os.path.isfile(path):
+        return []
+    import json
+    out = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            try:
+                out.append(json.loads(line))
+            except ValueError:
+                continue
+    return out
+
+
+def signals(project):
+    """Plain lines about what Grace kept, rejected and picked in this film, from the takes log and the signals log."""
+    directory = _dir(project)
+    lines = []
+    path = os.path.join(directory, "takes.csv")
+    if os.path.isfile(path):
+        last = {}
+        with open(path, encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                name = os.path.basename((r.get("file") or "").strip())
+                if name and (r.get("type") or "") in ("still", "video"):
+                    last[name] = r
+        for kind, word in (("video", "takes"), ("still", "stills")):
+            rows = [r for r in last.values() if r.get("type") == kind]
+            kept = sum(1 for r in rows if (r.get("keeper") or "").strip().lower() in ("yes", "true", "1", "kept"))
+            gone = [r for r in rows if (r.get("keeper") or "").strip().lower() in ("no", "rejected", "false")]
+            if kept or gone:
+                lines.append(f"You kept {kept} {word} and rejected {len(gone)} of {len(rows)} made.")
+            causes = {}
+            for r in gone:            # the one-tap causes (AGE-461); older free-text reasons count as her own notes
+                text = (r.get("failure_reasons") or "").strip()
+                if not text:
+                    continue
+                cause = CAUSES.get(text.split(":", 1)[0].strip(), "your own notes")
+                causes[cause] = causes.get(cause, 0) + 1
+            if causes:
+                lines.append(f"Why {word} were rejected: " + ", ".join(f"{c} {n}" for c, n in sorted(causes.items(), key=lambda kv: -kv[1])) + ".")
+    for row in _signal_rows(directory):
+        if row.get("kind") == "direction":
+            passed = row.get("passed") or []
+            lines.append(f"Story: you picked \"{row.get('picked')}\"" + (f" over " + ", ".join(f'"{x}"' for x in passed) if passed else "")
+                         + (" and added a remix note." if row.get("remix") else "."))
+        elif row.get("kind") == "edit_version":
+            if row.get("action") == "approve":
+                lines.append(f"Edit: you approved version {row.get('round', 0) + 1}.")
+            elif row.get("previous") is not None and row.get("round") is not None and row["round"] < row["previous"]:
+                lines.append(f"Edit: you went back from version {row['previous'] + 1} to version {row['round'] + 1}.")
+            else:
+                lines.append(f"Edit: you kept version {row.get('round', 0) + 1}.")
+    return lines
+
+
 def state(project):
-    return _yaml(os.path.join(_dir(project), "debrief", "debrief.yaml"))
+    doc = _yaml(os.path.join(_dir(project), "debrief", "debrief.yaml"))
+    if doc:
+        doc["signals"] = signals(project)
+    return doc

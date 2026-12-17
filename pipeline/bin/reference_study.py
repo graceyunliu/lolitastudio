@@ -140,6 +140,52 @@ origin: [{origins}]
 """
 
 
+# AGE-418 part 4: before a reference study is filed, three pick questions written from the study itself. Picks only, no
+# typing; a skipped question is not a yes.
+INTERVIEW = (("pulled", "What pulled you in?", ("look_findings", "craft_findings")),
+             ("use", "Where would you use it?", ("story_uses",)),
+             ("moves", "Which of these should the team be able to propose?", ("how_to_shoot",)))
+
+
+def interview_questions(artifact):
+    out = []
+    for qid, prompt, keys in INTERVIEW:
+        options = [str(x) for key in keys for x in (artifact.get(key) or []) if str(x).strip()][:4]
+        if options:
+            out.append({"id": qid, "prompt": prompt, "options": options})
+    return out
+
+
+def _interview_path(directory, task):
+    return os.path.join(directory, task["artifact_dir"], "interview.yaml")
+
+
+def save_picks(project, task_id, picks, pipe=tasks.PIPE):
+    directory = tasks.project_dir(project, pipe)
+    task = tasks.load_task(project, task_id, pipe)
+    if task.get("capability") != "study_craft_reference" or task.get("status") != "needs_approval":
+        raise tasks.CapabilityTaskError("only a reference study waiting for review takes picks")
+    with open(os.path.join(directory, (task.get("artifact") or {}).get("path") or ""), encoding="utf-8") as fh:
+        artifact = yaml.safe_load(fh) or {}
+    allowed = {q["id"]: set(q["options"]) for q in interview_questions(artifact)}
+    clean = {qid: [x for x in (picks or {}).get(qid) or [] if x in allowed[qid]] for qid in allowed}
+    clean = {qid: v for qid, v in clean.items() if v}
+    write_text(_interview_path(directory, task), yaml.safe_dump({"picks": clean}, allow_unicode=True, sort_keys=False))
+    return {"ok": True, "picks": clean}
+
+
+def overlay(directory, task, artifact):
+    """The staged study is never edited; Grace's picks lie beside it."""
+    art = dict(artifact or {})
+    path = _interview_path(directory, task)
+    picks = {}
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as fh:
+            picks = (yaml.safe_load(fh) or {}).get("picks") or {}
+    art["interview"] = {"questions": interview_questions(artifact), "picks": picks}
+    return art
+
+
 def approve(project, task_id, pipe=tasks.PIPE):
     directory = tasks.project_dir(project, pipe); root = os.path.dirname(pipe)
     task = tasks.load_task(project, task_id, pipe)
@@ -148,6 +194,13 @@ def approve(project, task_id, pipe=tasks.PIPE):
     ref = task.get("artifact") or {}
     with open(os.path.join(directory, ref.get("path") or ""), encoding="utf-8") as fh:
         artifact = yaml.safe_load(fh) or {}
+    picks = overlay(directory, task, artifact)["interview"]["picks"]
+    if picks:                              # what Grace picked is what gets filed; an unanswered question changes nothing
+        artifact["grace_picks"] = picks
+        if picks.get("use"):
+            artifact["story_uses"] = picks["use"]
+        if picks.get("moves"):
+            artifact["how_to_shoot"] = picks["moves"]
     study_path = os.path.join(directory, "learning", "reference-studies", task_id + ".yaml")
     os.makedirs(os.path.dirname(study_path), exist_ok=True)
     with take_lock(study_path):

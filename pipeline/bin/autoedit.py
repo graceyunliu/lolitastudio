@@ -1137,7 +1137,13 @@ def review_action(pid, body):
                 current["approved"] = datetime.datetime.now().isoformat(timespec="seconds")
                 import approvals
                 current["approved_by"] = approvals.stamp(approvals.of(body))
+            previous = job.get("kept_round")
             V.update_job(d, job["pid"], kept_round=index, rounds=rounds)
+            try:                           # AGE-418: which edit version Grace kept, approved or went back to
+                import debrief
+                debrief.log_signal(d, "edit_version", action=action, round=index, previous=previous)
+            except OSError:
+                pass
         elif action == "verdict":
             note = next((n for n in pins if n["id"] == body.get("id") and n.get("result_round") == index), None)
             if note is None or body.get("verdict") not in ("Fixed", "Still open"):

@@ -8,6 +8,7 @@ Rule (team/house-rules.md, "Every change gets logged"): every change adds a row 
 
 | When | Area | What changed | Why | Files | Backup |
 |---|---|---|---|---|---|
+| 2026-12-17 00:40 | Debrief signals, reference picks | Direction and edit-version choices logged; debrief shows what Grace kept, rejected and picked; reference studies ask three pick questions and file only what she ticked | Grace Dec 16 (AGE-418 remaining parts) | pipeline/bin/debrief.py, bin/capability_runner.py, bin/autoedit.py, bin/reference_study.py, bin/ui.py, bin/ui.html, tests/test_debrief.py, tests/test_debrief_ui.py | git history |
 | 2026-12-16 23:34 | Weekly moments | Saving a token starts a check at once | First real use Dec 16 | pipeline/bin/ui.py, bin/moments_fetch.py, tests/test_moments_fetch.py | git history |
 | 2026-12-16 23:19 | Weekly moments fetch, debrief | GitHub token no longer follows the download redirect to the storage host; debrief labels and counts beats on beat films | Independent review Dec 16 | pipeline/bin/moments_fetch.py, bin/debrief.py, tests/test_moments_fetch.py, tests/test_debrief.py | git history |
 | 2026-12-16 22:47 | Weekly moments list | Make this disabled until the build ships | AGE-454 ticket text | pipeline/bin/demand.html | git history |

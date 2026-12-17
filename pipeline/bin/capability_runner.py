@@ -2178,6 +2178,13 @@ def approve_source_direction(project, task_id, direction_id, remix_note="", pipe
                   "supplied": (task.get("inputs") or {}).get("library_candidates") or [],
                   "knowledge_pack": task.get("knowledge_pack")}
     _write_yaml(directory, "source/source-provenance.yaml", provenance)
+    try:                                   # AGE-418: the direction picked, and the ones passed over, as a debrief signal
+        import debrief
+        debrief.log_signal(directory, "direction", picked=str(direction.get("title") or direction.get("id")),
+                           passed=[str(d.get("title") or d.get("id")) for d in artifact.get("directions") or [] if d is not direction],
+                           remix=bool(note))
+    except OSError:
+        pass
     knowledge_feedback.record(project, "selected", task=task_id, capability="develop_source",
                               sources=[row.get("path") for row in direction.get("used") or [] if row.get("path")], pipe=pipe)
     return tasks.transition(project, task_id, "completed", detail=f"Direction {direction.get('id')} selected and saved with provenance.", pipe=pipe)

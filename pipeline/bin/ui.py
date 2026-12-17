@@ -4741,6 +4741,8 @@ class H(BaseHTTPRequestHandler):
                     if os.path.realpath(path).startswith(task_root + os.sep) and os.path.isfile(path):
                         with open(path, encoding="utf-8") as fh:
                             artifact = yaml.safe_load(fh) or {}
+                if artifact and task.get("capability") == "study_craft_reference":   # AGE-418: her picks lie beside the study
+                    artifact = reference_study.overlay(os.path.join(lgc.PROJ, self.pid), task, artifact)
                 if artifact and task.get("capability") == "staging":      # Grace's per-scene decisions lie beside the staged file
                     import staging_step
                     artifact = staging_step.overlay(os.path.join(lgc.PROJ, self.pid), task, artifact)
@@ -4990,6 +4992,8 @@ class H(BaseHTTPRequestHandler):
             if u.path == "/api/moments/decide":
                 return self._send(200, moments.decide(str(body.get("id") or ""), str(body.get("decision") or ""),
                                                       approvals.stamp(approvals.of(body)), reason=str(body.get("reason") or "")))
+            if u.path == "/api/reference-study/picks":
+                return self._send(200, reference_study.save_picks(self.pid, str(body.get("task") or ""), body.get("picks") or {}))
             if u.path == "/api/debrief/answer":
                 return self._send(200, debrief.answer(self.pid, body.get("picks") or {}))
             if u.path == "/api/debrief/decide":

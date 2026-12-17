@@ -79,11 +79,80 @@ class DebriefTest(unittest.TestCase):
         self.assertIn("G01: 她走进展厅 (3 files made before it was settled)", [o["label"] for o in qs["avoid"]["options"]])
         self.assertTrue(all(o["label"].split(": ", 1)[1] for q in qs.values() for o in q["options"]))
 
+    def test_free_signals_from_takes_and_choices(self):
+        d = project()
+        with open(os.path.join(d, "takes.csv"), "w", encoding="utf-8") as fh:
+            fh.write("date,shot,type,file,keeper,failure_reasons\n")
+            fh.write("d,G01,video,G01_v1.mp4,no,model_limit: hands melt\n")
+            fh.write("d,G01,video,G01_v2.mp4,yes,\n")
+            fh.write("d,G02,video,G02_v1.mp4,no,input_still: wrong room\n")
+            fh.write("d,S01,still,S01_c1.png,candidate,\n")
+        debrief.log_signal(d, "direction", picked="她走了", passed=["他留下"], remix=True)
+        debrief.log_signal(d, "edit_version", action="keep", round=0, previous=2)
+        lines = debrief.signals(d)
+        self.assertIn("You kept 1 takes and rejected 2 of 3 made.", lines)
+        self.assertTrue(any(l.startswith("Why takes were rejected:") and "what the model can't do 1" in l and "the start still 1" in l for l in lines))
+        self.assertIn('Story: you picked "她走了" over "他留下" and added a remix note.', lines)
+        self.assertIn("Edit: you went back from version 3 to version 1.", lines)
+        debrief.open_debrief(d)
+        self.assertEqual(debrief.state(d)["signals"], lines)
+        self.assertFalse(os.path.exists(self.kb), "signals are never filed by themselves")
+
+    def test_hooks_are_wired(self):
+        import autoedit, capability_runner
+        self.assertIn('debrief.log_signal(directory, "direction"', inspect.getsource(capability_runner.approve_source_direction))
+        self.assertIn('debrief.log_signal(d, "edit_version"', inspect.getsource(autoedit))
+
+
     def test_wired(self):
         import ui
         self.assertIn("debrief.open_debrief(d)", inspect.getsource(ui.lock_cut))
         self.assertIn("/api/debrief/decide", ui.APPROVAL_ROUTES)
 
+
+class ReferenceInterview(unittest.TestCase):
+    ART = {"action": "new_concept", "concept_id": "x-card", "concept_title": "X", "means": "m", "seen_in": "s", "origin": ["o"],
+           "look_findings": ["mist in layers"], "craft_findings": ["slow push", "hold on hands"],
+           "story_uses": ["a farewell", "a reunion", "a vow"], "how_to_shoot": ["low angle", "rack focus"]}
+
+    def setUp(self):
+        import reference_study as R
+        self.R = R
+        self.root = tempfile.mkdtemp(prefix="refint-")
+        self.pipe = os.path.join(self.root, "pipeline")
+        self.d = os.path.join(self.pipe, "projects", "p")
+        os.makedirs(os.path.join(self.d, "tasks", "t1"))
+        os.makedirs(os.path.join(self.root, "kb", "story", "concepts"))
+        yaml.safe_dump(self.ART, open(os.path.join(self.d, "tasks", "t1", "artifact.yaml"), "w", encoding="utf-8"), allow_unicode=True)
+        self.task = {"id": "t1", "capability": "study_craft_reference", "status": "needs_approval", "artifact_dir": "tasks/t1",
+                     "artifact": {"path": "tasks/t1/artifact.yaml"}}
+        from unittest import mock
+        for target, value in (("load_task", lambda *a, **k: self.task), ("project_dir", lambda *a, **k: self.d),
+                              ("transition", lambda _p, _t, st, **k: {"status": st, "detail": k.get("detail")})):
+            patcher = mock.patch.object(R.tasks, target, side_effect=value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def test_questions_come_from_the_study(self):
+        qs = {q["id"]: q["options"] for q in self.R.interview_questions(self.ART)}
+        self.assertEqual(qs["pulled"], ["mist in layers", "slow push", "hold on hands"])
+        self.assertEqual(qs["use"], ["a farewell", "a reunion", "a vow"])
+
+    def test_only_picked_uses_and_moves_are_filed(self):
+        self.assertTrue(self.R.save_picks("p", "t1", {"use": ["a farewell", "not offered"], "moves": ["rack focus"]}, pipe=self.pipe)["ok"])
+        self.assertEqual(self.R.overlay(self.d, self.task, self.ART)["interview"]["picks"], {"use": ["a farewell"], "moves": ["rack focus"]})
+        self.R.approve("p", "t1", pipe=self.pipe)
+        card = open(os.path.join(self.root, "kb", "story", "concepts", "x-card.md"), encoding="utf-8").read()
+        self.assertIn("- a farewell", card)
+        self.assertNotIn("a reunion", card)
+        self.assertNotIn("low angle", card)
+        saved = yaml.safe_load(open(os.path.join(self.d, "learning", "reference-studies", "t1.yaml"), encoding="utf-8"))
+        self.assertEqual(saved["study"]["grace_picks"]["use"], ["a farewell"])
+
+    def test_no_picks_files_as_before(self):
+        self.R.approve("p", "t1", pipe=self.pipe)
+        card = open(os.path.join(self.root, "kb", "story", "concepts", "x-card.md"), encoding="utf-8").read()
+        self.assertIn("a reunion", card)
 
 if __name__ == "__main__":
     unittest.main()
