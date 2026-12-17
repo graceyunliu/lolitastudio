@@ -2,6 +2,14 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-17 01:23: Code rules: lint, token on redirect, screen routes, secrets file boundary
+- From the "All Code Is Slop (Except Mine)" principles the project adopted Dec 6 (a correction made twice becomes a check; the message names the fix). Four rules added to tools/repository_policy.py, run by tests/test_repository_policy.py in the fast lane on every commit. They need no installed linter.
+- code.syntax, code.unused_import, code.fstring_without_fields: over pipeline/bin, the maintained tools and research. An import kept for its side effect says so with `# noqa`. Four f-strings with nothing to fill in were fixed (autoedit, debrief, plan_names, ui).
+- code.token_follows_redirect: an Authorization header set through a headers dict fails (Dec 16: the GitHub token followed the artifact redirect to the storage host). The two Apify modules are listed with the reason they need it.
+- code.screen_calls_missing_route: every /api/ address ui.html or demand.html calls must exist in the server code, exactly or under a prefix the server matches. All 100-odd addresses pass today.
+- boundary.env_file: only lgc, ui, room, audience and moments_fetch may name `.env`; a new module that does fails and is pointed to lgc.env() and the existing savers.
+- Not turned into rules, on purpose: unused local variables (19 today, several are deliberate tuple unpacking) and broad `except Exception` (62 today; needs a read case by case, not a ban).
+
 ## 2026-12-17 01:22: Squint test removed (AGE-416 cancelled)
 - Removed the squint test (bin/squint.py and its test): AGE-416 was cancelled Dec 16 and nothing used it. Copies are in _to_delete/squint-2026-12-16/.
 

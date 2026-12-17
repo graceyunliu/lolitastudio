@@ -3348,7 +3348,7 @@ def dev_request(pid, b):
     if sc:
         lines += ["", f"Grace brought a script: {os.path.relpath(sc['path'], d)} (text copy in source/script-text.txt if it exists). The script is the locked story; don't rewrite it."]
     if sid == "brief":
-        lines += ["", f"Research what the idea or script draws on and write a one-page brief to source/brief.md covering:"] + [f"- {c}" for c in st[4]]
+        lines += ["", "Research what the idea or script draws on and write a one-page brief to source/brief.md covering:"] + [f"- {c}" for c in st[4]]
         if mv and not song.get("title"):
             lines += ["For the song, give three trending TikTok sounds that fit, each with a link, and say which section would carry the video."]
         lines += ["Add anything Grace must decide to open_questions in project.yaml.", "Then write a Brief section into the project bible."]

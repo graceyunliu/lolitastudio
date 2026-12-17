@@ -33,3 +33,19 @@ report_only:
 boundaries:
   config_module: pipeline/bin/studio_config.py
   write_inventory: pipeline/rules/write-boundaries.yaml
+
+# Code rules (Dec 16). Each is a correction once made by hand, now a check. See tools/repository_policy.py.
+code:
+  lint_roots: [pipeline/bin, pipeline/tools/repository_policy.py, pipeline/tools/judge_agreement.py, pipeline/tools/release_record.py,
+               pipeline/tools/knowledge_health.py, pipeline/tools/techniques.py, pipeline/tools/capability_audit.py, pipeline/research]
+  token_headers:
+    roots: [pipeline/bin, pipeline/research]
+    allowed:
+      pipeline/bin/audience.py: Apify answers on its own host; no download redirect is followed with the token
+      pipeline/bin/audience_jobs.py: Apify dataset reads redirect within api.apify.com and need the token there
+  screen_routes:
+    screens: [pipeline/bin/ui.html, pipeline/bin/demand.html]
+    server_roots: [pipeline/bin]
+  env_file:
+    roots: [pipeline/bin, pipeline/research]
+    allowed: [pipeline/bin/lgc.py, pipeline/bin/ui.py, pipeline/bin/room.py, pipeline/bin/audience.py, pipeline/bin/moments_fetch.py]

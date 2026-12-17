@@ -71,8 +71,36 @@ def check_seat_reads():
         assert not policy.missing_seat_reads(root)
 
 
+def check_code_rules():
+    """Dec 16: each code rule fires on the mistake it was written for and stays quiet on the right form."""
+    with tempfile.TemporaryDirectory() as directory:
+        root = pathlib.Path(directory)
+        rules = {"code": {"lint_roots": ["pipeline/bin"],
+                          "token_headers": {"roots": ["pipeline/bin"], "allowed": {"pipeline/bin/apify.py": "same host"}},
+                          "screen_routes": {"screens": ["pipeline/bin/ui.html"], "server_roots": ["pipeline/bin"]},
+                          "env_file": {"roots": ["pipeline/bin"], "allowed": ["pipeline/bin/keys.py"]}}}
+        write(root, "pipeline/bin/good.py", "import os  # noqa: F401 (side effect)\nimport re\nfrom urllib.request import Request\n"
+              "def f(t):\n    r = Request('https://x')\n    r.add_unredirected_header('Authorization', t)\n    return re.sub('a', 'b', f'{t:>{4}}')\n"
+              "ROUTES = ['/api/save', '/api/audience/']\n")
+        write(root, "pipeline/bin/bad.py", "import json\nfrom urllib.request import Request\n"
+              "def f(t):\n    h = {}\n    h['Authorization'] = t\n    open('.env')\n    return Request('https://x', headers={'authorization': t}), f'nothing here'\n")
+        write(root, "pipeline/bin/broken.py", "def f(:\n")
+        write(root, "pipeline/bin/apify.py", "H = {'Authorization': 'x'}\n")
+        write(root, "pipeline/bin/keys.py", "P = '.env'\n")
+        write(root, "pipeline/bin/ui.html", "api('/api/save'); api(\"/api/audience/open\"); api(`/api/gone`)\n")
+        codes = lambda rows: sorted((f.code, f.path.rsplit("/", 1)[-1].split(":")[0]) for f in rows)
+        assert codes(policy.code_lint(root, rules)) == [("code.fstring_without_fields", "bad.py"), ("code.syntax", "broken.py"),
+                                                         ("code.unused_import", "bad.py")], codes(policy.code_lint(root, rules))
+        assert codes(policy.token_redirects(root, rules)) == [("code.token_follows_redirect", "bad.py")] * 2, codes(policy.token_redirects(root, rules))
+        routes = policy.screen_routes(root, rules)
+        assert len(routes) == 1 and "/api/gone" in routes[0].message, [f.line() for f in routes]
+        assert codes(policy.env_file_access(root, rules)) == [("boundary.env_file", "bad.py")], codes(policy.env_file_access(root, rules))
+        assert all(f.fix for f in policy.code_lint(root, rules) + routes), "every finding names its fix"
+
+
 def main():
     check_seat_reads()
+    check_code_rules()
     root = fixture()
     try:
         assert not [row for row in policy.scan(root) if row.blocking]

@@ -484,7 +484,7 @@ def make_cards(pid):
             os.makedirs(p["_clips"], exist_ok=True)
             tmp = f[:-4] + ".part.mp4"
             r = subprocess.run([ff, "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=black:s={W}x{H}:r=30:d={dur:.3f}",
-                                "-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo", "-t", f"{dur:.3f}", "-vf", vf,
+                                "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{dur:.3f}", "-vf", vf,
                                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", tmp],
                                capture_output=True, text=True)
             if r.returncode or not os.path.exists(tmp):

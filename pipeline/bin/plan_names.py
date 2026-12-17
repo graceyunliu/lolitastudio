@@ -137,7 +137,7 @@ def name_problems(artifact, n):
     for entry in artifact.get("recurring_props") or []:
         sc = entry.get("scene")
         if _s(sc) not in scenes:
-            out.append(bad_scene(f"recurring props", sc))
+            out.append(bad_scene("recurring props", sc))
             continue
         in_scene = [i for i, x in shot_scene.items() if x == _s(sc)]
         for p in entry.get("props") or []:

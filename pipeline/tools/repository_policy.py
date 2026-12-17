@@ -283,12 +283,139 @@ def report_only_inventory(root: pathlib.Path, policy: dict) -> list[Finding]:
     return findings
 
 
+# ---- Code rules (Dec 16, Grace: "add lint tests or deterministic rules for whatever is possible") --------------------
+# Each rule below is a correction that was made by hand at least once. Every message names the fix, because the message
+# is what the next agent reads.
+
+def _python_files(root: pathlib.Path, roots) -> list[pathlib.Path]:
+    out = []
+    for base in roots or []:
+        folder = root / base
+        if folder.is_file():
+            out.append(folder)
+        elif folder.is_dir():
+            out.extend(p for p in sorted(folder.rglob("*.py")) if "python3" not in p.as_posix() and "ffmpeg-skill" not in p.as_posix())
+    return out
+
+
+def code_lint(root: pathlib.Path, policy: dict) -> list[Finding]:
+    """Syntax, imports nothing uses, and f-strings with nothing to fill in. No third-party linter needed."""
+    findings = []
+    for path in _python_files(root, (policy.get("code") or {}).get("lint_roots")):
+        relative = _relative(root, path)
+        text = path.read_text(encoding="utf-8")
+        try:
+            tree = ast.parse(text)
+        except SyntaxError as exc:
+            findings.append(Finding("code.syntax", f"{relative}:{exc.lineno}", f"the file does not parse ({exc.msg})",
+                                    "fix the syntax error; Studio cannot import this module"))
+            continue
+        lines = text.splitlines()
+        used = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+        exported = set()
+        for node in ast.walk(tree):                     # names listed in __all__ count as used
+            if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "__all__" for t in node.targets):
+                exported.update(c.value for c in ast.walk(node.value) if isinstance(c, ast.Constant) and isinstance(c.value, str))
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.Import, ast.ImportFrom)) or "noqa" in lines[node.lineno - 1]:
+                continue
+            if isinstance(node, ast.ImportFrom) and node.module == "__future__":
+                continue
+            for alias in node.names:
+                bound = (alias.asname or alias.name).split(".")[0]
+                if alias.name != "*" and bound not in used and bound not in exported:
+                    findings.append(Finding("code.unused_import", f"{relative}:{node.lineno}", f"'{bound}' is imported and never used",
+                                            "delete the import; if it is there for its side effect, say so on the line with '# noqa: F401 (why)'"))
+        specs = {id(node.format_spec) for node in ast.walk(tree) if isinstance(node, ast.FormattedValue) and node.format_spec is not None}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.JoinedStr) and id(node) not in specs and not any(isinstance(v, ast.FormattedValue) for v in node.values):
+                findings.append(Finding("code.fstring_without_fields", f"{relative}:{node.lineno}", "an f-string has nothing to fill in",
+                                        "drop the f prefix, or put the missing {value} in (a forgotten value prints as plain text)"))
+    return findings
+
+
+def token_redirects(root: pathlib.Path, policy: dict) -> list[Finding]:
+    """A token set through headers= follows a redirect to another host (Dec 16: the GitHub token reached the artifact
+    storage host). urllib requests must set it as an unredirected header unless the module is listed with a reason."""
+    rule = (policy.get("code") or {}).get("token_headers") or {}
+    allowed = set((rule.get("allowed") or {}).keys())
+    findings = []
+    for path in _python_files(root, rule.get("roots")):
+        relative = _relative(root, path)
+        if relative in allowed:
+            continue
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            hit = False
+            if isinstance(node, ast.Dict):              # {"Authorization": ...} in a headers dict
+                hit = any(isinstance(k, ast.Constant) and str(k.value).lower() == "authorization" for k in node.keys)
+            elif isinstance(node, ast.Assign):          # headers["Authorization"] = ...
+                hit = any(isinstance(t, ast.Subscript) and isinstance(getattr(t, "slice", None), ast.Constant)
+                          and str(t.slice.value).lower() == "authorization" for t in node.targets)
+            if hit:
+                findings.append(Finding("code.token_follows_redirect", f"{relative}:{node.lineno}",
+                                        "an Authorization header set this way is copied onto redirects to other hosts",
+                                        "use request.add_unredirected_header('Authorization', ...); if the service redirects within its own host and "
+                                        "needs the token there, list the module under code.token_headers.allowed in repository-policy.yaml with the reason"))
+    return findings
+
+
+def screen_routes(root: pathlib.Path, policy: dict) -> list[Finding]:
+    """Every /api/... address a screen calls must exist in the server code, exactly or under a prefix the server matches."""
+    rule = (policy.get("code") or {}).get("screen_routes") or {}
+    known = set()
+    for path in _python_files(root, rule.get("server_roots")):
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except SyntaxError:
+            continue
+        known.update(node.value for node in ast.walk(tree) if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value.startswith("/api/"))
+    prefixes = tuple(sorted(k for k in known if k.endswith("/")))
+    findings = []
+    for screen in rule.get("screens") or []:
+        path = root / screen
+        if not path.is_file():
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for route in re.findall(r"""["'`](/api/[A-Za-z0-9_/-]+)""", line):
+                if route not in known and not route.startswith(prefixes) and route.rstrip("/") not in known:
+                    findings.append(Finding("code.screen_calls_missing_route", f"{screen}:{number}", f"the screen calls {route}, which the server does not answer",
+                                            "add the route to the server, or fix the address on the screen (a button wired to it does nothing)"))
+    return findings
+
+
+def env_file_access(root: pathlib.Path, policy: dict) -> list[Finding]:
+    """Only the listed modules may name the secrets file. A new module that reads or writes .env by itself fails."""
+    rule = (policy.get("code") or {}).get("env_file") or {}
+    allowed = set(rule.get("allowed") or [])
+    findings = []
+    for path in _python_files(root, rule.get("roots")):
+        relative = _relative(root, path)
+        if relative in allowed:
+            continue
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and node.value == ".env":
+                findings.append(Finding("boundary.env_file", f"{relative}:{node.lineno}", "this module names the secrets file .env itself",
+                                        "read settings through lgc.env() or studio_config; save a key through an existing saver (audience.save_key is the "
+                                        "pattern: check first, write atomically). Add the module to code.env_file.allowed only with Grace's yes"))
+                break
+    return findings
+
+
 def scan(root: pathlib.Path = ROOT) -> list[Finding]:
     policy_path = root / "pipeline/rules/repository-policy.yaml"
     if not policy_path.is_file():
         return [Finding("repository.policy_exists", "pipeline/rules/repository-policy.yaml", "central policy file is missing", "restore the canonical policy file")]
     policy = _yaml(policy_path)
-    return alternate_sources(root) + knowledge_links(root, policy) + concept_cards(root, policy) + knowledge_lifecycle(root, policy) + report_only_inventory(root, policy)
+    return alternate_sources(root) + knowledge_links(root, policy) + concept_cards(root, policy) + knowledge_lifecycle(root, policy) + report_only_inventory(root, policy)\
+        + code_lint(root, policy) + token_redirects(root, policy) + screen_routes(root, policy) + env_file_access(root, policy)
 
 
 def main(argv=None) -> int:

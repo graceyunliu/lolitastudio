@@ -246,7 +246,7 @@ def signals(project):
     for row in _signal_rows(directory):
         if row.get("kind") == "direction":
             passed = row.get("passed") or []
-            lines.append(f"Story: you picked \"{row.get('picked')}\"" + (f" over " + ", ".join(f'"{x}"' for x in passed) if passed else "")
+            lines.append(f"Story: you picked \"{row.get('picked')}\"" + (" over " + ", ".join(f'"{x}"' for x in passed) if passed else "")
                          + (" and added a remix note." if row.get("remix") else "."))
         elif row.get("kind") == "edit_version":
             if row.get("action") == "approve":
