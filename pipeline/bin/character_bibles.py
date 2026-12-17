@@ -1,17 +1,32 @@
 """Resolve reusable character lines by the shot's structured cast."""
+import pickle
 from pathlib import Path
 
 import yaml
 
 
+_CACHE = {}
+
+
 def load(directory):
+    # Dec 16: one page load read and parsed this file 57 times (half the time left in the page state). The parse is kept
+    # per file while its size and modified time stand; every caller still gets its own fresh copy.
     path = Path(directory) / "bibles" / "characters.yaml"
+    try:
+        stat = path.stat()
+    except FileNotFoundError:
+        return {}
+    key, stamp = str(path), (stat.st_mtime_ns, stat.st_size)
+    held = _CACHE.get(key)
+    if held and held[0] == stamp:
+        return pickle.loads(held[1])
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
         return {}
     if not isinstance(data, dict):
         raise ValueError("bibles/characters.yaml must contain a mapping.")
+    _CACHE[key] = (stamp, pickle.dumps(data))
     return data
 
 

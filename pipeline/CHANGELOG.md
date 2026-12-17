@@ -2,6 +2,9 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-17 01:43: Character bible parsed once per page load
+- Page load: one page load read and parsed the character bible 57 times. It is now parsed once per change of the file, and every caller still gets its own copy. On luozhen-yangye-3 the page state went from 0.39 s to 0.22 s (sandbox, warm).
+
 ## 2026-12-17 01:41: Shot plan: the project's files ride in the prompt
 - Shot plan speed: since Dec 9 the Cinematographer is the largest Claude cost (26 calls, 259 minutes of 478). After the Dec 11 change put the craft files in the prompt, a first draft still opened the project files and seat cards one at a time (20 to 36 turns, 7 to 11 minutes). Those now ride in the prompt as well, up to 40 KB each and 200 KB in all; a bigger file is still opened and stays on the reading list. The proof of reading is unchanged (it only ever covered the craft files). Not yet timed on a real plan.
 

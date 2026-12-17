@@ -47,5 +47,27 @@ class TaskCache(unittest.TestCase):
         self.assertTrue(steps)
 
 
+    def test_character_bible_is_parsed_once_and_copies_are_fresh(self):
+        import character_bibles
+        d = tempfile.mkdtemp(prefix="bibles-")
+        os.makedirs(os.path.join(d, "bibles"))
+        path = os.path.join(d, "bibles", "characters.yaml")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("characters:\n  a: {line: one}\n")
+        parses, real = [], character_bibles.yaml.safe_load
+        character_bibles.yaml.safe_load = lambda text: parses.append(1) or real(text)
+        try:
+            first = character_bibles.load(d)
+            first["characters"]["a"]["line"] = "changed by a caller"
+            self.assertEqual(character_bibles.load(d)["characters"]["a"]["line"], "one")
+            self.assertEqual(len(parses), 1)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("characters:\n  a: {line: a longer second line}\n")
+            self.assertEqual(character_bibles.load(d)["characters"]["a"]["line"], "a longer second line")
+            self.assertEqual(len(parses), 2)
+        finally:
+            character_bibles.yaml.safe_load = real
+        self.assertEqual(character_bibles.load(tempfile.mkdtemp(prefix="nobible-")), {})
+
 if __name__ == "__main__":
     unittest.main()
