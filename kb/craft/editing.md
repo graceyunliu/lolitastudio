@@ -157,13 +157,17 @@ Source: `../craft/sources/20261220_alexnazarov-not-tonight.md`.
 
 ## 1d. Sound effects bank (for the Editor, at the edit plan and the sound pass)
 
-A bank of 55 sounds lives in `~/lolitagc/sfx/` (not in the kb, and never in `music source/`, which Studio scans as songs). The list is `sfx/sources.csv`: each file, what it is, its length, whether it loops, where it came from, its number in the preview videos and Grace's verdict. The folder's own `README.md` holds the rules; read it before using a sound.
-- **What is there:** `fight` (20), `movement` (17), `place` (9), `emotion` (5), `magic` (4). 28 were cut from our own clips, 10 made in code, 17 picked from two free Kenney packs (CC0, commercial use allowed).
+**Production chat:** See `kb/audio.md` for edit and sound lookup. For example, `python3 ~/lolitagc/quick/audio.py sfx 雪 脚步` finds snow footsteps. Append `--json` for provenance and verdicts.
+
+A bank of 72 sounds lives in `~/lolitagc/sfx/` (not in the kb, and never in `music source/`, which Studio scans as songs). The list is `sfx/sources.csv`: each file, what it is, its length, whether it loops, where it came from, its number in the preview videos and Grace's verdict. The folder's own `README.md` holds the rules; read it before using a sound.
+- **What is there:** `fight` (20), `movement` (30), `place` (11), `emotion` (5), `magic` (4), `human` (2, breaths that calm down). 28 were cut from our own clips, 10 made in code, 17 picked from two free Kenney packs (CC0, commercial use allowed), 17 from Meta's Oculus pack.
+- **Labels (Dec 24):** each sound has `use_for`, `avoid_for` and `lands_at`. Start it at the picture moment minus `lands_at`.
+- **Credit:** a posted video that uses a sound marked `credit: yes` needs the line from `sfx/_meta/ATTRIBUTION.md` in its description. Write it in the edit plan so release doesn't miss it.
 - **Order of resort.** First the take's own sound, brought up under the song (`quality-gates.md` 2b, principle 4). Reach for the bank when the take has no usable sound at that moment, or when its sound carries hidden music.
 - **Levels:** one-shots peak at -3 dB; place loops sit near -27 dB or lower; lower both under dialogue and music. Files ending in `_loop` repeat without a click.
 - **Metal always comes from real clip sound, never from code** (Grace, Dec 4 2026, clash test).
 - **Hidden music:** many clips prompted "no music" still have some. Check a spectrogram before cutting a new sound from a clip.
-- **The Editor may use any bank sound freely (Grace, Dec 22).** No verdict is needed first: "editor can use them freely, if they come out bad, we will note in the edits". When a sound reads badly in a cut, write it in that edit's notes and in the `grace_verdict` column of `sfx/sources.csv`, and stop using a sound marked bad. Previews: `sfx/sfx_preview.mp4` and `sfx/sfx_preview_kenney.mp4`.
+- **The Editor may use any bank sound freely (Grace, Dec 22).** No verdict is needed first: "editor can use them freely, if they come out bad, we will note in the edits". When a sound reads badly in a cut, write it in that edit's notes and in the `grace_verdict` column of `sfx/sources.csv`, and stop using a sound marked bad. Previews: `sfx/sfx_preview.mp4`, `sfx/sfx_preview_kenney.mp4` and `sfx/sfx_preview_meta.mp4`.
 - **In the edit plan,** name each bank sound with its file and the second it lands on, so the cut check can match the hit to its sound (within 2 frames).
 - **To add or retune a sound:** edit `sfx/build_sfx.py` and run it; it rebuilds every wav and `sources.csv` and keeps the verdicts.
 

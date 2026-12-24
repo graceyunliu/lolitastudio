@@ -23,7 +23,7 @@ Four libraries: `craft/` (how to shoot, prompt and cut), `guzhuang/` (costume, h
 
 | Gate | Seat | Open |
 |---|---|---|
-| source | Creative director | `shenmei/palettes.md`, `shenmei/artists.md`, `shenmei/templates.md`; music video: `shenmei/songs.md` (Grace's TikTok favorites); for a fight `craft/action-principles.md` rules 3, 6, 8 |
+| source | Creative director | `shenmei/palettes.md`, `shenmei/artists.md`, `shenmei/templates.md`; music video: `audio.md`, `shenmei/songs.md` (Grace's TikTok favorites); for a fight `craft/action-principles.md` rules 3, 6, 8 |
 | structure | Showrunner, Claude | `story/structure.md`; the exact feeling of the story and each beat from `story/emotions.md` (情感词库); story concepts (one card per concept, what it can do in a story, how to shoot it) `story/concepts/README.md`; dialogue episode `craft/dialogue-scenes.md` rules 5, 8, 9; music video `craft/mv-edit-study-2026-11-30.md`; fight `craft/action-principles.md` rules 5 to 7 and `craft/fight-rhythm.md` (beat map with phases) |
 | structure, screening, learn | Showrunner, Independent checker | YouTube Shorts story pieces: `craft/quality-gates.md` section 2c, the two-question check and the story score; log in `testing /story-scores.csv` |
 | continuity | Production designer | `guzhuang/vocab.md`, `formulas.md` (F1, F2, F11, F13, F14, F18, F22), `eras.md`, `lessons.md`; fight: breakable set (`craft/action-principles.md` rule 3); modern series (现代言情): `shenmei/templates.md` 动物系脸型 casting sheet |
@@ -33,10 +33,10 @@ Four libraries: `craft/` (how to shoot, prompt and cut), `guzhuang/` (costume, h
 | plan | Script supervisor | `guzhuang/formulas.md` F11, F14; fight `craft/action-principles.md` rules 1, 4 |
 | produce | Seedance engineer | `craft/seedance-prompting.md`; the move's card in `craft/techniques.yaml`; fight `craft/action-principles.md`, `craft/fight-prompts.md`; Seedream stills `craft/seedream-prompting.md` |
 | produce | Script supervisor | `guzhuang/formulas.md` F11, F14, `guzhuang/lessons.md` |
-| edit | Editor | `craft/editing.md`, `craft/techniques.yaml` (`tools/techniques.py edit`), `craft/ffmpeg-effects.md`, `craft/fx/frame_scan.py` (first-pass full-rate review, editing.md section 0c); fight `craft/action-principles.md` rules 2, 6 and `craft/fight-rhythm.md` |
+| edit | Editor | `audio.md`, `craft/editing.md`, `craft/techniques.yaml` (`tools/techniques.py edit`), `craft/ffmpeg-effects.md`, `craft/fx/frame_scan.py` (first-pass full-rate review, editing.md section 0c); fight `craft/action-principles.md` rules 2, 6 and `craft/fight-rhythm.md` |
 | release | Copywriter | `guzhuang/formulas.md` F6, F16, `guzhuang/vocab.md`; `craft/text-overlay.md`; `story/emotions.md` for the precise word or classical line in titles and captions |
 | learn | Asset librarian | write back: `guzhuang/lessons.md`, the deck's `tested:` lines, the test logs in `craft/` |
-| every creative gate | Showrunner, Creative director, Cinematographer, Editor | `shenmei/taste-profile.md`: Grace's confirmed taste (Dec 8), used to choose and rank the options proposed; never a default |
+| every creative gate | Showrunner, Creative director, Cinematographer, Editor | `shenmei/taste-profile.md`: Grace's confirmed taste (Dec 8, updated Dec 24), used to choose and rank the options proposed; never a default |
 
 ## Craft files by kind
 

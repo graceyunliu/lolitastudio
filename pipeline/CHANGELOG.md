@@ -2,6 +2,25 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-24 02:10: Ten free background tracks in the music bank, labelled by story job
+- Ten `BGM ...` files in `music source/`, measured by `music_bank.py`. songs-data.json gets role, job, feel, use_for, avoid_for, rights and source; songs.md gets the same in words. `quick/audio.py bgm <job>` finds them; `song` leaves them out. Studio's Cut tab matcher does see them.
+- "Why Me" (MiyaVi Amore), already in the folder, was measured too. Its words map was written at 02:20 from the YouTube transcript (Grace's idea), and the method is in songs.md. Backup: `_to_delete/why-me-words-2026-12-24/`.
+- `.gitignore`: `music source/*.ogg`. Backup: `_to_delete/bgm-2026-12-24/`.
+
+## 2026-12-24 01:35: Sound effects get labels, plus 17 sounds from Meta's free pack
+- `sfx/sources.csv`: new columns use_for, avoid_for, lands_at (measured) and credit for all 72 sounds. The 55 older wavs are byte-identical.
+- `sfx/build_sfx.py`: META list (25 files in `sfx/_meta/`, CC BY 4.0, credit needed). `quick/audio.py` shows and searches the labels. Notes in sfx/README.md, kb/audio.md and kb/craft/editing.md 1d. Preview: `sfx/sfx_preview_meta.mp4` (56 to 72).
+- Backup: `_to_delete/sfx-labels-2026-12-24/`.
+
+## 2026-12-24 00:20: Quick mode asks for the taste page
+- `quick/gate.py`: `status` names `kb/shenmei/taste-profile.md`; intent, script and edit_plan can't be marked done until their file has a line starting "Taste:" that names it and says how it was used. Steps already done stay done.
+- Why (Grace, Dec 24): the page was loaded in Studio but nothing in quick mode asked for it. Backup: `_to_delete/taste-gate-2026-12-24/`.
+- Taste page updated with the ten lines Grace ticked; two not ticked were left out; stillness is now "depends on the story". Record: `docs/specs/taste-update-2026-12-24/draft.md`.
+
+## 2026-12-23 23:52: Audio guide and lookup tool (made in ChatGPT, logged by Claude)
+- New `kb/audio.md` and `quick/audio.py` (read-only search of songs and sound effects). Pointers added in kb/README.md, songs.md and editing.md.
+- No backup of the three edited files was found.
+
 ## 2026-12-23 23:10: The Cure remix marked as used in the Part 7 test cut
 - songs.md "Used in" line only. Backup: `_to_delete/cure-used-in-2026-12-23/`.
 

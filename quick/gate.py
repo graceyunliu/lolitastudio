@@ -10,8 +10,10 @@ Run `gate.py status <folder>` FIRST in every reply about a production.
   form    <folder> music_video|film say what kind of piece this is (needed before intent or source is marked done)
   init    <folder> script          start a script-stage gate (source, script, storylint, story_check, send)
   send    <folder> <cut>           exit 1 unless the screening file for this exact cut exists
+Taste (Grace, Dec 24 2026): the file for intent, script and edit_plan must hold one line starting "Taste:" that names
+taste-profile.md and says which of its lines were used and how (or which was set aside, and why).
 Steps follow lolitagc-production-process (edit gate, quick mode)."""
-import json, os, sys, datetime
+import json, os, re, sys, datetime
 STEPS = [
  ("intent",     "intent, platform, length, budget, song, picks; story piece: the recognisable moment (kb/story/structure.md); mood piece: its one feeling; YouTube Shorts story piece: two or three story versions through the two-question check and story score (kb/craft/quality-gates.md 2c, advice) (plan file or log.md section)"),
  ("takes",      "every take used has a verdict in takes.csv"),
@@ -40,6 +42,12 @@ FORMS = {
  "music_video": "the SONG holds it together; it may jump. Open: kb/craft/editing.md, kb/craft/mv-edit-study-2026-11-30.md, kb/shenmei/songs.md. Skip lines labelled 'Film:'.",
  "film": "the SCENE holds it together: place, light, positions, clothes and cause and effect must match; cuts follow lines, looks and decisions, not the beat. Open: kb/craft/dialogue-scenes.md, kb/story/structure.md (See, feel, choose), kb/craft/seedance-prompting.md, kb/craft/staging.md, kb/craft/composition.md, kb/craft/editing.md. Skip lines labelled 'Music video:'. At screening also run the stranger test (kb/craft/quality-gates.md 2b).",
 }
+# Grace's taste page chooses between good options; the rest of the kb says how to do things well.
+TASTE = "kb/shenmei/taste-profile.md"
+TASTE_STEPS = ("intent", "script", "edit_plan")
+def taste_line(fp):
+    with open(fp, encoding="utf-8", errors="ignore") as fh:
+        return re.search(r"(?im)^\W*taste\W.*taste-profile\.md.*\w", fh.read())
 def load(d):
     p = os.path.join(d, "gate.json")
     return json.load(open(p)) if os.path.exists(p) else {"steps": {}}
@@ -55,6 +63,7 @@ def main():
         g["form"] = sys.argv[3]; save(d, g); print("form", g["form"]); return
     if cmd == "status":
         fm = g.get("form"); print("FORM:", f"{fm}: {FORMS[fm]}" if fm else "NOT SET. Run: gate.py form <folder> music_video|film", "\n")
+        print(f"TASTE: read {TASTE} before proposing options. The {', '.join(s for s in TASTE_STEPS if s in NAMES)} file needs a line: 'Taste: taste-profile.md, <lines used and how>'\n")
         r = (g.get("reopened") or [{}])[-1]
         if r.get("why") and r["step"] not in g["steps"]: print(f"REOPENED at {r['step']} ({r['at']}): {r['why']}\n")
         for s, why in STEPS:
@@ -68,6 +77,7 @@ def main():
         if s in ("intent", "source") and not g.get("form"): sys.exit("GATE: form not set. Run: gate.py form <folder> music_video|film")
         miss = [x for x in NAMES[:NAMES.index(s)] if x not in g["steps"]]
         if miss: sys.exit(f"GATE: cannot mark {s}; earlier steps not done: {miss}")
+        if s in TASTE_STEPS and not taste_line(fp): sys.exit(f"GATE: {f} does not say how Grace's taste was used. Read {TASTE}, then add one line: 'Taste: taste-profile.md, <lines used and how>'")
         g["steps"][s] = {"file": f, "at": datetime.datetime.now().isoformat(timespec="minutes")}; save(d, g); print("ok", s)
     elif cmd == "require":
         s = sys.argv[3]; miss = [x for x in NAMES[:NAMES.index(s)] if x not in g["steps"]]

@@ -59,6 +59,7 @@ studio demo /
 *.m4a
 *.aac
 *.flac
+music source/*.ogg
 *.zip
 *.tgz
 *.tar

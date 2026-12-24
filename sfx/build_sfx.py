@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuilds the sfx library: cuts from our own clips (CUTS), code-made sounds (MADE) and picks from two free Kenney packs (KENNEY, zips in _kenney/, CC0). Needs numpy, scipy, ffmpeg.
+"""Rebuilds the sfx library: cuts from our own clips (CUTS), code-made sounds (MADE) and picks from two free Kenney packs (KENNEY, zips in _kenney/, CC0) and from Meta's Oculus Audio Pack (META, _meta/, CC BY 4.0: credit needed). Needs numpy, scipy, ffmpeg.
 Usage: python3 sfx/build_sfx.py            Writes the wavs, sources.csv. Never put these in `music source/` (Studio scans it as songs)."""
 import csv, os, subprocess, tempfile, zipfile
 import numpy as np
@@ -62,6 +62,36 @@ KENNEY = [
  ("movement/paper_page_turn", G, ["bookFlip1"], 0, 200, "page or letter turning"),
  ("emotion/bell_struck_close", I, ["impactBell_heavy_001"], 0, 100, "bell struck close by"),
 ]
+
+META_CREDIT = "Oculus Audio Pack 01"                     # full line to paste: _meta/ATTRIBUTION.md
+CM, CG, SW, SR = "CLOTHMvmt_ClothingMovement_OS_0", "CLOTHMvmt_MovementWithGear_OS_0", "FEETHmn_ShoeSnowWalk_OS_0", "FEETHmn_ShoeSnowRun_OS_0"
+# out name, files (several = a walk), seconds between steps, highpass Hz, kind, what it is
+META = [
+ *[(f"movement/cloth_rustle_{i}", [f"{CM}{i}"], 0, 90, "hit", f"clothes rustling as someone moves, version {i}") for i in (1, 2, 3, 4)],
+ ("movement/cloth_with_gear_1", [CG+"1"], 0, 90, "hit", "clothes with straps and buckles, version 1"),
+ ("movement/cloth_with_gear_2", [CG+"3"], 0, 90, "hit", "clothes with straps and buckles, version 2"),
+ ("movement/chains_rattle_1", ["CHAINMvmt_ChainsCreepy_OS_01"], 0, 60, "hit", "metal chains dragged and rattled, longer"),
+ ("movement/chains_rattle_2", ["CHAINMvmt_ChainsCreepy_OS_02"], 0, 60, "hit", "metal chains dragged and rattled, shorter"),
+ ("movement/footsteps_snow_walk", [f"{SW}{i}" for i in range(1, 6)], 0.62, 60, "steps", "five steps walking in snow"),
+ ("movement/footsteps_snow_run", [f"{SR}{i}" for i in range(1, 6)], 0.33, 60, "steps", "five steps running in snow"),
+ ("movement/landing_snow_light", ["FEETHmn_ShoeSnowLand_OS_02"], 0, 50, "hit", "one person landing on their feet in snow"),
+ ("movement/door_heavy_open", ["DOORWood_FrontDoorOpen_OS_01"], 0, 40, "hit", "heavy wooden door opening"),
+ ("movement/door_heavy_close", ["DOORWood_FrontDoorClose_OS_01"], 0, 40, "hit", "heavy wooden door closing"),
+ ("place/lake_shore_loop", ["AMBLake_LakeShore_LOOP_01"], 0, 50, "loop", "calm water at a lake shore"),
+ ("place/wind_trees_birds_loop", ["WINDVege_LightWindTreesBirds_LOOP_01"], 0, 60, "loop", "light wind in trees with birds"),
+ ("human/breath_woman_settling", ["HMNBrth_FemaleBreathing_OS_01"], 0, 80, "hit", "a woman breathing hard, then calming down"),
+ ("human/breath_man_settling", ["HMNBrth_MaleBreathing_OS_01"], 0, 60, "hit", "a man breathing hard, then calming down"),
+]
+# where the sound lands: "end" = its last frame is the moment; "peak" = its loudest point; default = the first strong attack (first step in a walk)
+LAND = {"emotion/riser_3s": "end", "magic/energy_build": "end", **{n: "peak" for n in (
+ "fight/blade_whoosh_short", "fight/whoosh_fast", "movement/whoosh_slow_pass", "magic/mist_whoosh_soft", "magic/shimmer_air", "place/wind_huge_swell", "place/wind_snow_gust")}}
+KEEP = ["preview_no", "grace_verdict", "use_for", "avoid_for"]   # written by hand in sources.csv; a rebuild keeps them
+def lands(n, x, kind):
+    if "loop" in kind: return ""
+    if LAND.get(n) == "end": return round(len(x)/R, 2)
+    w = 240; m = x.mean(1); k = len(m)//w; e = np.sqrt((m[:k*w].reshape(k, w)**2).mean(1))
+    if LAND.get(n) == "peak": return round(e.argmax()*w/R, 2)
+    return round(np.argmax(e >= (0.45 if any(w in n for w in ("footsteps", "boots", "water_drops")) else 0.7)*e.max())*w/R, 2)
 
 def bp(x, lo, hi, n=2):
     return sosfilt(butter(n, [lo, hi], "band", fs=R, output="sos"), x)
@@ -138,6 +168,13 @@ def kenney(z, names, gap):
     y = np.zeros((int(gap*R)*(len(xs)-1)+max(map(len, xs)), 2))
     for i, x in enumerate(xs): y[i*int(gap*R):i*int(gap*R)+len(x)] += x/np.abs(x).max()*(1, 0.86, 0.95, 0.82, 0.9)[i]
     return np.pad(y, ((int(0.01*R), int(0.03*R)), (0, 0)))
+def meta(names, gap):
+    xs = [load(os.path.join(HERE, "_meta", n+".ogg"), 0, 99) for n in names]
+    if len(xs) == 1: return xs[0]
+    xs = [x[max(0, int(np.argmax(np.abs(x).max(1) > 0.1*np.abs(x).max()))-480):] for x in xs]      # each step starts on time
+    y = np.zeros((int(gap*R)*(len(xs)-1)+max(map(len, xs)), 2))
+    for i, x in enumerate(xs): y[i*int(gap*R):i*int(gap*R)+len(x)] += x/np.abs(x).max()*(1, 0.86, 0.95, 0.82, 0.9)[i]
+    return y
 def main():
     rows, old = [], {}
     csvp = os.path.join(HERE, "sources.csv")
@@ -147,10 +184,11 @@ def main():
         x = finish(load(os.path.join(P, p, "media", "clips", c+".mp4"), a, b), hp, kind); rows.append((n, x, kind, what, f"own clip: {p}/media/clips/{c}.mp4 {a}-{b} s"))
     for n, fn, kind, what in MADE: rows.append((n, finish(fn(), 0, kind), kind, what, "made in code: build_sfx.py"))
     for n, z, fs, gap, hp, what in KENNEY: rows.append((n, finish(kenney(z, fs, gap), hp, "hit"), "hit", what, f"Kenney (CC0): {z} {' '.join(fs)}"))
+    for n, fs, gap, hp, kind, what in META: rows.append((n, finish(meta(fs, gap), hp, kind), kind, what, f"Meta ({META_CREDIT}, CC BY 4.0): {' '.join(fs)}"))
     with open(csvp, "w", newline="") as fh:
-        w = csv.writer(fh); w.writerow(["file", "what", "seconds", "loops", "source", "preview_no", "grace_verdict"])
+        w = csv.writer(fh); w.writerow(["file", "what", "seconds", "loops", "source", *KEEP, "lands_at", "credit"])
         for n, x, kind, what, src in sorted(rows, key=lambda r: r[0]):
             o = os.path.join(HERE, n+".wav"); os.makedirs(os.path.dirname(o), exist_ok=True)
             wavfile.write(o, R, (np.clip(x, -1, 1)*32767).astype(np.int16))
-            w.writerow([n+".wav", what, round(len(x)/R, 2), "yes" if "loop" in kind else "", src, old.get(n+".wav", {}).get("preview_no") or "", old.get(n+".wav", {}).get("grace_verdict") or ""])
+            w.writerow([n+".wav", what, round(len(x)/R, 2), "yes" if "loop" in kind else "", src, *[old.get(n+".wav", {}).get(k) or "" for k in KEEP], lands(n, x, kind), "yes" if src.startswith("Meta") else ""])
 if __name__ == "__main__": main()

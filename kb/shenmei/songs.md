@@ -4,9 +4,13 @@ library_setting: any
 
 # Song bank (Grace's music source folder, measured once)
 
+**Production chat:** See `kb/audio.md` for source and edit lookup. Run `python3 ~/lolitagc/quick/audio.py song` for a compact list, then check the selected entries below. A words map is approximate. Check recording-specific timing before captioning.
+
 **Who uses it, when.** Music video projects and wordless fights and showcases, not dialogue projects. Showrunner and Creative director at **source**: shortlist 2 or 3 songs by feeling, length and world (a lyric MV locks one song here) and copy the chosen song's lines into the project's `source/song-brief.md`. Editor at **edit**: lock the song after the rough cut by lining up the song's loudest stretch with the cut's payoff and its quiet breaks with the cut's held shots, then fit both ways in small amounts (`craft/editing.md`; Cut tab matcher: AGE-462). Never re-measure a song listed here: its numbers are in `songs-data.json` (tempo, beats, loudness every second, sections, lyric timing).
 
-**Adding a song.** Drop it into `~/lolitagc/music source/` and say "new song in music source"; only that file is measured and added here, and a chat then writes its words map (Studio only measures) (match by `sha1` in `songs-data.json`). Studio will do this on its own after AGE-462.
+**Adding a song.** Drop it into `~/lolitagc/music source/` and say "new song in music source"; only that file is measured and added here, and a chat then writes its words map (Studio only measures). For the times, open the artist's own YouTube upload and read its transcript (Grace, Dec 24): first check the video is the same length as our file, then write the meaning in our words, never the lyrics. The transcript mishears words, so check it against the sense (match by `sha1` in `songs-data.json`). Studio will do this on its own after AGE-462.
+
+**Background music (BGM, Dec 24).** Files starting with `BGM` are free instrumentals to sit under a scene, labelled by story job: journey, time passing, opening loss, secret, discovery, unease, doubt, loss, memory, crisis, turning point, fight with stakes, climax, aftermath, sacrifice. Find them with `python3 ~/lolitagc/quick/audio.py bgm loss`. They may be used in dialogue films. The labels were written without listening; fix them when an edit proves them wrong. Read each entry's Rights line before posting.
 
 **How it was measured.** Dec 11 2026, librosa 0.11. Tempo can read double or 1.5 times off; where a project brief measured it, the brief wins. Sections are automatic (timbre and harmony changes), loudness is dB per second. Feel and fit lines come from the title, the measurements and the projects that used it: confirm by ear. **Words map (Grace, Dec 23: the words matter as much as the beat):** every single song says who is speaking to whom, the feeling, and what each part means with its time, in our own words. Use it with the lifts to choose the stretch. Times come from a speech tool, within about 2 s: check by ear. Long mixes are not mapped. Rights: post with the platform's official sound; these files are guide tracks.
 
@@ -453,3 +457,150 @@ library_setting: any
   - 2:35 to 2:48: staying alive today was strength, not weakness
   - 2:49 to 3:03: through the doubt together; storms fade
   - 3:03 to 3:32: no need to be fearless or forget; you are still here
+
+## BGM A Night on the Ice (Umplix)
+
+- **File:** `music source/BGM A Night on the Ice (Umplix).wav` · sha1 `5ad8551d081c2928` · 1:07.8 · about 86.1 BPM (measured; check)
+- **Kind:** background music. Light, busy winter music with a strong bass pulse; major key. **Story job:** journey, time passing. **Fits:** travel over ice, a playful or hopeful stretch, days going by. **Not for:** grief or tenderness; dialogue, it is busy.
+- **Shape:** 0:00 to 0:12 (-29.5 dB); 0:12 to 0:56 (-22.2 dB); 0:56 to 1:08 (-28.9 dB)
+- **Loudest 6 s:** 0:31 to 0:37. **Biggest rise:** 0:11 (+4.5 dB over 2 s).
+- **Starting sections** (loudest stretch of that length): 15 s 0:30 to 0:45; 30 s 0:16 to 0:46; 40 s 0:16 to 0:56.
+- **Voice:** listed as an instrumental; not checked by ear.
+- **Note:** the maker tags it ice, night, arctic and calls it ideal for snowy games.
+- **Rights:** CC0 (free to use, no credit needed), read on the original page Dec 24. Source: https://opengameart.org/content/a-night-on-the-ice
+- **Used in:** none yet (added Dec 24).
+
+## BGM A Rain of Tears in the Soul (ShggothSlave)
+
+- **File:** `music source/BGM A Rain of Tears in the Soul (ShggothSlave).mp3` · sha1 `6aa29eb62f6004b8` · 3:28.2 · about 172.3 BPM (measured; check)
+- **Kind:** background music. Sad piano, minor, steady all the way. **Story job:** loss, memory. **Fits:** a goodbye, a memory, someone crying quietly. **Not for:** long dialogue: the piano is busy (about 4 notes a second).
+- **Shape:** 0:00 to 0:47 (-29.6 dB); 0:47 to 3:29 (-30.5 dB)
+- **Loudest 6 s:** 0:48 to 0:54. **Biggest rise:** 0:47 (+17 dB over 2 s). **Quiet breaks:** 3:26 to 3:29
+- **Starting sections** (loudest stretch of that length): 15 s 2:05 to 2:20; 30 s 0:47 to 1:17; 40 s 0:47 to 1:27.
+- **Voice:** listed as an instrumental; not checked by ear.
+- **Note:** a short gap at 0:47, a natural place to start or cut.
+- **Rights:** marked CC0 in the GitHub copy; the original page was not read, so open it before the first post. Source: https://opengameart.org/content/a-rain-of-tears-in-the-soul
+- **Used in:** none yet (added Dec 24).
+
+## BGM Frost in the Northern Winter (Kaiser)
+
+- **File:** `music source/BGM Frost in the Northern Winter (Kaiser).flac` · sha1 `5e3cf6058dbe1e66` · 5:12 · about 80.7 BPM (measured; check)
+- **Kind:** background music. Slow and minor, almost silent at first, with two big swells. **Story job:** opening loss, turning point, crisis. **Fits:** an opening that grows from nothing; a turn on the swell at 2:51 (loudest 3:06 to 3:12); a cold, tragic world. **Not for:** light scenes; the whole track under dialogue, its loudness jumps.
+- **Shape:** 0:00 to 0:21 (-38.8 dB); 0:21 to 1:04 (-26.7 dB); 1:04 to 1:59 (-18.7 dB); 1:59 to 2:29 (-35.2 dB); 2:29 to 2:51 (-30.5 dB); 2:51 to 3:16 (-17.9 dB); 3:16 to 4:47 (-22.2 dB); 4:47 to 4:59 (-29.7 dB); 4:59 to 5:12 (-73.2 dB)
+- **Loudest 6 s:** 3:06 to 3:12. **Biggest rise:** 2:51 (+10.5 dB over 2 s). **Quiet breaks:** 0:01 to 0:23, 0:25 to 0:29, 1:59 to 2:29, 2:38 to 2:41, 2:44 to 2:47, 4:53 to 5:12
+- **Starting sections** (loudest stretch of that length): 15 s 2:56 to 3:11; 30 s 1:28 to 1:58; 40 s 1:18 to 1:58.
+- **Voice:** listed as an instrumental; not checked by ear.
+- **Note:** the band also makes metal: check the loud parts by ear.
+- **Rights:** CC0. The uploader, The Oracle, says on the site that Kaiser is his own band and all of it is public domain. His music is also on Spotify, so an automatic claim is possible; in a comment he also mentions one exception that was cut off in what we could read, so open the page before the first post. Source: https://opengameart.org/content/frost-in-the-northern-winter
+- **Used in:** none yet (added Dec 24).
+
+## BGM Gladiators Lament (Sorth)
+
+- **File:** `music source/BGM Gladiators Lament (Sorth).mp3` · sha1 `8d217e328cdb2519` · 0:51.2 · about 46.1 BPM (measured; check)
+- **Kind:** background music. Whistle, piano and breathing; short, 51 s. **Story job:** aftermath, sacrifice. **Fits:** a warrior after a loss, a body in the snow, the last image. **Not for:** a scene where someone breathes on screen: breathing is in the track.
+- **Shape:** 0:00 to 0:12 (-35.8 dB); 0:12 to 0:52 (-21.2 dB)
+- **Loudest 6 s:** 0:45 to 0:51. **Biggest rise:** 0:05 (+26.5 dB over 2 s). **Quiet breaks:** 0:00 to 0:06
+- **Starting sections** (loudest stretch of that length): 15 s 0:37 to 0:52; 30 s 0:20 to 0:50; 40 s 0:12 to 0:52.
+- **Voice:** listed as an instrumental; not checked by ear.
+- **Note:** nearly silent until 0:05; tags include sad, whistle, breathing, roman, western.
+- **Rights:** the maker writes: please use freely, credit not required (original page, Dec 24). Source: https://opengameart.org/content/gladiators-lament-epic-tragic-music
+- **Used in:** none yet (added Dec 24).
+
+## BGM Heartfelt Battle (request)
+
+- **File:** `music source/BGM Heartfelt Battle (request).ogg` · sha1 `ecc00e476b8302b8` · 2:36.8 · about 76 BPM (measured; check)
+- **Kind:** background music. Strings, piano and horn over drums; minor, even energy, made to loop. **Story job:** fight with stakes, crisis. **Fits:** a fight between people who care about each other, a rescue, a chase with feeling. **Not for:** quiet scenes; a fight that needs one big drop.
+- **Shape:** 0:00 to 0:50 (-25.1 dB); 0:50 to 1:18 (-23.3 dB); 1:18 to 1:56 (-24.5 dB); 1:56 to 2:08 (-26.8 dB); 2:08 to 2:37 (-25 dB)
+- **Loudest 6 s:** 1:11 to 1:17. **Biggest rise:** 2:07 (+3 dB over 2 s).
+- **Starting sections** (loudest stretch of that length): 15 s 1:02 to 1:17; 30 s 0:50 to 1:20; 40 s 0:50 to 1:30.
+- **Voice:** listed as an instrumental; not checked by ear.
+- **Note:** instruments from the maker's title; loudest 1:11 to 1:17.
+- **Rights:** marked CC0 in the GitHub copy; the original page was not read, so open it before the first post. Source: https://opengameart.org/content/heartfelt-battle-loopable-fantasy-stringspianohorn
+- **Used in:** none yet (added Dec 24).
+
+## BGM Lamentation of the Frozen Wastes (Tsorthan Grove)
+
+- **File:** `music source/BGM Lamentation of the Frozen Wastes (Tsorthan Grove).mp3` · sha1 `40a23fc77989c695` · 2:48.2 · about 92.3 BPM (measured; check)
+- **Kind:** background music. Slow, soft and even; almost no drums. **Story job:** aftermath, loss. **Fits:** after a battle, a frozen land, sitting beside someone hurt, under quiet dialogue. **Not for:** a turn or a climax: it never rises.
+- **Shape:** 0:00 to 0:37 (-27.7 dB); 0:37 to 1:32 (-28.8 dB); 1:32 to 1:46 (-31.3 dB); 1:46 to 2:07 (-27.9 dB); 2:07 to 2:19 (-26 dB); 2:19 to 2:37 (-32.4 dB); 2:37 to 2:49 (-75.4 dB)
+- **Loudest 6 s:** 2:11 to 2:17. **Biggest rise:** 0:07 (+7.5 dB over 2 s). **Quiet breaks:** 2:34 to 2:49
+- **Starting sections** (loudest stretch of that length): 15 s 0:06 to 0:21; 30 s 0:07 to 0:37; 40 s 0:07 to 0:47.
+- **Voice:** listed as an instrumental; not checked by ear.
+- **Note:** music ends about 2:37.
+- **Rights:** marked CC0 in the GitHub copy; the original page was not read, so open it before the first post. Source: https://opengameart.org/content/lamentation-of-the-frozen-wastes
+- **Used in:** none yet (added Dec 24).
+
+## BGM Moonlit Lullaby for the Lost (Tsorthan Grove)
+
+- **File:** `music source/BGM Moonlit Lullaby for the Lost (Tsorthan Grove).flac` · sha1 `8524bd607c618dd8` · 1:59.3 · about 117.5 BPM (measured; check)
+- **Kind:** background music. Slow, soft and eerie; the maker describes a foggy graveyard with ghosts. **Story job:** unease, doubt. **Fits:** a ghost, a cursed place, a kind face we shouldn't trust. **Not for:** love or comfort, although the title sounds tender.
+- **Shape:** 0:00 to 0:16 (-33.8 dB); 0:16 to 0:33 (-28 dB); 0:33 to 0:52 (-28.1 dB); 0:52 to 1:11 (-30 dB); 1:11 to 1:48 (-27.5 dB); 1:48 to 2:00 (-76 dB)
+- **Loudest 6 s:** 0:45 to 0:51. **Biggest rise:** 0:44 (+5.5 dB over 2 s). **Quiet breaks:** 1:46 to 2:00
+- **Starting sections** (loudest stretch of that length): 15 s 1:13 to 1:28; 30 s 1:14 to 1:44; 40 s 1:05 to 1:45.
+- **Voice:** listed as an instrumental; not checked by ear.
+- **Note:** the maker tags it Halloween, haunting, ghost; music ends about 1:47.
+- **Rights:** CC0 (free to use, no credit needed), read on the original page Dec 24. Source: https://opengameart.org/content/moonlit-lullaby-for-the-lost
+- **Used in:** none yet (added Dec 24).
+
+## BGM Oriental Somber (Tozan)
+
+- **File:** `music source/BGM Oriental Somber (Tozan).ogg` · sha1 `05062ad3c9475abc` · 4:39.2 · about 95.7 BPM (measured; check)
+- **Kind:** background music. Piano with shakuhachi, a Japanese bamboo flute; minor and very quiet. **Story job:** memory, loss. **Fits:** 古风 sadness, an empty room, a letter from someone gone. **Not for:** a clearly Chinese palace scene without checking by ear: the flute may read as Japanese.
+- **Shape:** 0:00 to 0:46 (-41.7 dB); 0:46 to 1:45 (-35.4 dB); 1:45 to 1:57 (-37.7 dB); 1:57 to 3:06 (-35.2 dB); 3:06 to 3:47 (-36.2 dB); 3:47 to 3:59 (-44.8 dB); 3:59 to 4:40 (-99.2 dB)
+- **Loudest 6 s:** 2:11 to 2:17. **Biggest rise:** 0:02 (+42.5 dB over 2 s). **Quiet breaks:** 0:00 to 0:04, 0:42 to 0:45, 3:54 to 4:40
+- **Starting sections** (loudest stretch of that length): 15 s 2:11 to 2:26; 30 s 1:58 to 2:28; 40 s 2:00 to 2:40.
+- **Voice:** listed as an instrumental; not checked by ear.
+- **Note:** instruments read from the maker's note file; music ends about 3:57, then silence; the file is very quiet, turn it up.
+- **Rights:** marked CC0 in the GitHub copy; the original page was not read, so open it before the first post. Source: https://opengameart.org/content/oriental-somber
+- **Used in:** none yet (added Dec 24).
+
+## BGM The Relic Under the Ice (Umplix)
+
+- **File:** `music source/BGM The Relic Under the Ice (Umplix).wav` · sha1 `28897b7e8077cb20` · 2:54.5 · about 117.5 BPM (measured; check)
+- **Kind:** background music. Celesta, harpsichord, cello and choir; starts nearly empty and grows until about 2:40. **Story job:** secret, discovery. **Fits:** finding something hidden, a secret the viewer shares, magic seen for the first time. **Not for:** fights; plain daily scenes.
+- **Shape:** 0:00 to 0:36 (-34.5 dB); 0:36 to 1:12 (-26.4 dB); 1:12 to 1:24 (-29.2 dB); 1:24 to 2:00 (-25.3 dB); 2:00 to 2:43 (-22.6 dB); 2:43 to 2:55 (-38.8 dB)
+- **Loudest 6 s:** 2:25 to 2:31. **Biggest rise:** 0:36 (+8 dB over 2 s). **Quiet breaks:** 0:00 to 0:03, 0:08 to 0:15, 0:20 to 0:36, 2:44 to 2:55
+- **Starting sections** (loudest stretch of that length): 15 s 2:17 to 2:32; 30 s 2:02 to 2:32; 40 s 2:01 to 2:41.
+- **Voice:** listed as an instrumental; not checked by ear.
+- **Note:** instruments read from the maker's own note file; loudest 2:25 to 2:31.
+- **Rights:** CC0 (free to use, no credit needed), read on the original page Dec 24. Source: https://opengameart.org/content/the-relic-under-the-ice
+- **Used in:** none yet (added Dec 24).
+
+## BGM The Sad Battle (Eldritch Grim)
+
+- **File:** `music source/BGM The Sad Battle (Eldritch Grim).mp3` · sha1 `ab9a3ada0b2c60be` · 1:35.1 · about 64.6 BPM (measured; check)
+- **Kind:** background music. Loud, dark and minor from the third second to the end. **Story job:** climax, fight with stakes. **Fits:** the worst minute of a battle, a last stand. **Not for:** under dialogue; building tension: it has no quiet part.
+- **Shape:** 0:00 to 1:23 (-17.8 dB); 1:23 to 1:35 (-20.9 dB)
+- **Loudest 6 s:** 0:21 to 0:27. **Biggest rise:** 0:02 (+6 dB over 2 s).
+- **Starting sections** (loudest stretch of that length): 15 s 0:20 to 0:35; 30 s 0:06 to 0:36; 40 s 0:07 to 0:47.
+- **Voice:** listed as an instrumental; not checked by ear.
+- **Note:** the loudest of the ten by far; turn it down first.
+- **Rights:** marked CC0 in the GitHub copy; the original page was not read, so open it before the first post. Source: https://opengameart.org/content/the-sad-battle
+- **Used in:** none yet (added Dec 24).
+
+## Why Me A Heartbreaking Song for Anyone Tired of Being Strong MiyaVi Amore
+
+- **File:** `music source/Why Me A Heartbreaking Song for Anyone Tired of Being Strong MiyaVi Amore.mp3` · sha1 `4144c186cfbfc551` · 3:28.9 · about 136 BPM (measured; check)
+- **Kind:** sad English pop ballad (MiyaVi Amore). **Fits:** a strong character alone at last, hiding pain from someone, the night before giving up; a lead who heals others and pays for it (from the words and the measurements; confirm by ear).
+- **Used in:** none yet.
+- **Shape:** 0:00 to 0:16 (-32.3 dB); 0:16 to 0:30 (-28 dB); 0:30 to 0:42 (-24.5 dB); 0:42 to 1:21 (-20.6 dB); 1:21 to 1:33 (-24.7 dB); 1:33 to 2:13 (-21.4 dB); 2:13 to 2:33 (-29.8 dB); 2:33 to 3:17 (-19.1 dB); 3:17 to 3:29 (-37.1 dB)
+- **Loudest 6 s:** 3:01 to 3:07. **Biggest rise:** 0:02 (+20.5 dB over 2 s). **Quiet breaks:** 0:00 to 0:03, 0:13 to 0:16, 2:17 to 2:21, 2:24 to 2:27, 3:22 to 3:29
+- **Starting sections** (loudest stretch of that length): 15 s 3:01 to 3:16; 30 s 2:47 to 3:17; 40 s 2:37 to 3:17.
+- **Voice:** English vocals from about 0:15 to 3:17.
+- **Biggest lift for a cut:** the music almost disappears at 2:17 to 2:21 and again at 2:24 to 2:27, then the full chorus holds from 2:33 to 3:17.
+- **Suggested 30 s:** 2:08 to 2:38 (hidden tears, two near silences, the chorus at 25 s).
+- **Rights:** The artist's page forbids use without permission and says claims will be filed. Get permission or keep it as a reference only.
+- **Words map** (meaning in our words, not the lyrics; times from the YouTube transcript, a few seconds loose): voice: someone worn out, speaking to themself and the sky; nobody answers. Feeling: exhausted, hiding it, close to breaking. **Best story stretch:** 1:53 to 2:33: not weak, only tired; then the hidden tears and the near silence before the chorus.
+  - 0:15 to 0:26: gives everything and is still the first to fall; each step is uphill
+  - 0:26 to 0:37: keeps trying to keep promises; others move on while they're stuck in their own head
+  - 0:37 to 0:51: it slips away whatever they do; tired of saying they're fine
+  - 0:51 to 0:57: asks how much more before they break
+  - 0:57 to 1:24: chorus: why me; fighting without seeing what they do wrong
+  - 1:26 to 1:45: says they're good and pretends, screaming at the sky inside
+  - 1:45 to 1:53: hope opens a little, then leaves just before they reach it
+  - 1:53 to 2:08: the turn: perhaps not weak, only tired; not lost, only worn into a new shape
+  - 2:08 to 2:17: some nights still asks, with tears nobody is allowed to see
+  - 2:17 to 2:33: almost no music: giving everything, so why does it keep coming back; fighting in silence
+  - 2:33 to 2:48: full chorus: won't quit, but admits it is sometimes too much, in a whisper
+  - 2:50 to 3:07: wonders if they were made to lose, or to be someone else's lesson
+  - 3:07 to 3:17: so tired of being strong; if this is who I am, why does it hurt
