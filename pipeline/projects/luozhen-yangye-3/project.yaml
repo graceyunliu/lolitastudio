@@ -33,7 +33,11 @@ gates:
   release: open
   learn: open
 open_questions: []
-masters: []
+masters:
+  - {"id": "luozhen", "kind": "character", "file": "masters/luozhen.png", "approved": true, "character": "罗真"}
+  - {"id": "yangye", "kind": "character", "file": "masters/yangye.png", "approved": true, "character": "杨也"}
+  - {"id": "height_pair", "kind": "pair", "file": "masters/height_pair.png", "approved": true}
+  - {"id": "奶牛猫", "kind": "creature", "file": "masters/奶牛猫_ref_c1.png", "approved": true}
 sequences:
 - id: seq-01
   shots: []

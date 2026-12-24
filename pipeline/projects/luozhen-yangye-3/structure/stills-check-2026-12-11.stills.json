@@ -1,0 +1,100 @@
+{
+ "S01_start_c1.png": {
+  "props": {
+   "artwork": {
+    "detail": "abstract blue grey ink wash canvas in a thin black frame, hung alone on the centre of the far wall and lit softly from above; the wash is redrawn a little softer than the master but the size, proportion, frame and palette hold",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-2d38b72b40efe9abeba510a4567563a8d9c523c39313efc7e6b5a10a80c903ed.png",
+    "verdict": "SAME"
+   },
+   "bench": {
+    "detail": "light oak, no back, plank seat on two slab legs with a low stretcher rail, against the left wall about a third along, empty",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-5125c6a5492c9fdc117202679ed941d32d4cb1aa7a4a8217ebdbd3d366c9876d.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "48c10a03cae6c793f894d8222ff171c4d6ed54b1",
+  "shot": "S01",
+  "size": 2622867,
+  "verdict": "REDO"
+ },
+ "S01_start_c2.png": {
+  "props": {
+   "artwork": {
+    "detail": "same canvas, thin black frame, centre of the far wall, with a clearer spotlight glow; contrast is a touch harder than the master, the object itself is unchanged",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-2d38b72b40efe9abeba510a4567563a8d9c523c39313efc7e6b5a10a80c903ed.png",
+    "verdict": "SAME"
+   },
+   "bench": {
+    "detail": "same light oak backless bench with slab legs and stretcher, left wall, empty; sits slightly further from camera than in c1",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-5125c6a5492c9fdc117202679ed941d32d4cb1aa7a4a8217ebdbd3d366c9876d.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "16bc5c8342d3cb7d457a5a57f1d8215930e4a895",
+  "shot": "S01",
+  "size": 2734640,
+  "verdict": "REDO"
+ },
+ "S07_start_c1.png": {
+  "props": {
+   "front_door": {
+    "detail": "dark walnut slab, black bar handle, hinges on the left seen from inside, closed, matching the master and the prop state",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "two worn kraft boxes stacked on the floor beside the front door, top box open with flaps splayed, tape patches and softened corners as in the master; the blue grey book spines inside the open box are not readable in this frame",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "2912f1ad1fba94ea5ba72163b426e2b4848c69be",
+  "shot": "S07",
+  "size": 2902979,
+  "verdict": "REDO"
+ },
+ "S07_start_c2.png": {
+  "props": {
+   "front_door": {
+    "detail": "same dark walnut slab with black bar handle and left hand hinges, closed",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "same stack of two worn kraft boxes by the door, top box open, flaps folded flatter than in c1; book spines again not visible inside",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "f950f0a6db245df36fa61340a1389b4e93410c96",
+  "shot": "S07",
+  "size": 2821077,
+  "verdict": "REDO"
+ },
+ "S26_start_c1.png": {
+  "props": {
+   "key_ring": {
+    "detail": "small split ring, two silver keys, dark brown worn leather fob with a rivet and stitching, lying untouched on the table in a warm pool of light",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-de5e44843786bf0eb7f0af052229a0e27d5b25e344cf8f6a8e88b4a0fcb9812b.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "8727fa719ae0eda19c69ad5e4e8d9303fafc9143",
+  "shot": "S26",
+  "size": 2602886,
+  "verdict": "REDO"
+ },
+ "S26_start_c2.png": {
+  "props": {
+   "key_ring": {
+    "detail": "same ring, two keys and worn brown leather fob, untouched on the near corner of the table",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-de5e44843786bf0eb7f0af052229a0e27d5b25e344cf8f6a8e88b4a0fcb9812b.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "16277332677bf5f6c3145f6f85516dbbe46e99a6",
+  "shot": "S26",
+  "size": 2626199,
+  "verdict": "REDO"
+ }
+}

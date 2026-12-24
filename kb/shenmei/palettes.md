@@ -348,5 +348,32 @@ Black ground; the only light comes from the power, in gold and silver-white, wit
 
 Use: 仙侠 power showcases, trailers and titles, breakthrough scenes (Grace's uses, Dec 9).
 
+## 赤金 (red and gold, donghua)
+*From: Donghua Ph trailer cut (TikTok, 3D 国漫; 1,361 likes, 209 saves; `../craft/sources/20261210_donghuaph-trailer-redgold.mp4`). Grace picked the red and gold look (Dec 10). Hex from k-means over 14 frames; the accents sampled from saturated pixels.*
+
+Almost all dark wine and near-black; light only from gold lightning, red threads like veins and embers. Accents are small (each under 2% of the frame) and bright.
+
+| Role | Color |
+|---|---|
+| Ground | 玄赭 #160B0E · 暗酒红 #301C1F · 铁灰 #41383F |
+| Mid | 朱褐 #702623 · 灰紫 #6C6067 |
+| Accents | 赤金 #C8944D · 朱红 #B9453C · 胭脂红 #C23144 |
+
+Use: showcases, trailers, a power or bloodline reveal (Grace's uses, Dec 10). A warm cousin of 黑金银.
+
+## 寒蓝 (cold blue-white, 雪中悍刀行)
+*From: the 雪中悍刀行 move sampler (TikTok "beautiful house", 11.6K likes, 1,704 saves; `../craft/sources/fight-refs/20261211_beautifulhouse-xuezhong-lichungang-moves.mp4`). Grace picked the cold blue-white look (Dec 11). Hex from k-means over 18 frames.*
+
+Water, mist and ice in one cold family from near-black to ice white; the only warmth is a gold eye or one red cloth.
+
+| Role | Color |
+|---|---|
+| Shadow | 墨夜 #0E0E14 · 深靛 #2A3241 |
+| Water and stone | 青灰 #46576E · 雾蓝 #647D99 |
+| Mist and spray | 霜蓝 #88A6C6 · 冰白 #B5D7F0 |
+| The one warm note | gold eyes, or a red carpet in one insert |
+
+Use: character showcases, story fights, series intros (Grace's uses, Dec 11). A cousin of the aurora-lake night.
+
 ## Usage log
 (add: date · project · palette · result)

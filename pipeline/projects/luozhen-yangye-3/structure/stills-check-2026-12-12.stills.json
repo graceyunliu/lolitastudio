@@ -1,0 +1,21 @@
+{
+ "S09_start_c3.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "Same two kraft boxes as the master: soft worn corners, clear packing tape patches on the side panels in the same re taped pattern, top box open with its flaps splayed up, lower box sealed, each about the depth of his chest which reads as the 40cm size against the hallway. The blue grey book spines inside are hidden by the angle, not missing.",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "4de7b4d462d0e4c7aa1722499a1bb1bdafe81e3f",
+  "shot": "S09",
+  "size": 2769788,
+  "verdict": "REDO"
+ },
+ "S15_start_c3.png": {
+  "sha1": "7828aa03e42ea584e1cc0ca68ae23724f29394be",
+  "shot": "S15",
+  "size": 2730664,
+  "verdict": "REDO"
+ }
+}

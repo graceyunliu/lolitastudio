@@ -1,0 +1,16 @@
+R35 source notes: "Mewtwo vs. Rayquaza", lyq__017 (Instagram Reels, labeled "AI content", watermark Yiqing), seen 2026-12-21 (Grace's screen recording)
+Numbers: 32.8K likes, 193 comments, 1,090 reposts, 5,355 saves (saves/likes 16%). 70 s, 16:9 letterboxed in a 9:16 feed. Fan film of Pokemon characters: study the craft only.
+Clip: 20261221_lyq017-mewtwo-rayquaza.mp4 (video region cropped from the recording, 24 fps).
+
+Story (three acts, climbing upward)
+0-6 taunt: storm over the sea at night; Rayquaza: "人造的异端 / Man-made heresy." (2.4-3.6) "滚出我的天空 / Get out of my sky." (3.8-5.3); Mewtwo charges a purple sphere (4-5); green beam whiteout (5.5)
+7-34 the beating: Mewtwo falls into the dark sea (camera follows, 7-12); ice spikes (12-14); explosion (14.5); in the jaws, Mewtwo: "天空从不属于任何旧神 / The sky never belongs to any old god." (16.4-19); top-down vortex in the sea, orange coils circling (20-23); spiral through clouds, green glow (24-27); grabbed, "啊" (27.5); purple eyes ECU (30); gold blast and whiteout (32.5-34)
+35-44 the turn: near silence, dark wide, Mewtwo small and kneeling (35-37.5); giant face ECU, red eyes: "那就用你们的法则碾碎你 / Then I'll crush you with your own rules." (38-41); purple power-up floods the frame (40-44); beam up through the clouds (44)
+45-70 above the clouds: top-down cloud vortex, beam through it (45); shockwave ring as he breaks through (46.4-46.8); dawn above the clouds; tracking along the dragon's scales while Mewtwo runs on its back (47-50); fire stream along the body (50.5-51.5); red eye ECU (52); empty sky beat (54), the dragon rises into frame from below (54.5-57); orange beam from space (58); meteor rain (59-61); Mewtwo hit (61.5-63); symmetrical hero pose facing the lens, arms open, meteors falling both sides (63.5-65.5); meteors hit the dragon's body in 0.2-0.5 s cuts with whiteouts (66-68.2); the dragon drifting in space, pull back to the Earth's curve and aurora (68.5-70)
+
+Editing: about 30 real shots (detector found 41 including flashes), median about 1.1 s, longest about 6.3 s. Act 1 long moving holds with low motion (about 2-3) in a dark frame; Act 3 faster; finale cut at 0.2-0.5 s. Not cut to a song beat.
+Sound (Demucs stems + faster-whisper): trailer-style bed; the impact layer peaks around 24-32, 44-50 and 60-70 s; 4 spoken Chinese lines with Chinese-over-English subtitles (small, bottom centre) plus grunts; near silence 35-37 before the turn.
+Light: dark blue night with lightning, near black lit only by effects (7-37), purple power-up, dawn gold, space. Colour per side: Mewtwo purple, dragon orange/green.
+Weak: Act 1 too dark to read on a phone (7-37 s); 16:9 small in a vertical feed.
+
+Grace's picks (Dec 21): pulled in by escalation upward and the camera riding the action. Moves: escalate by place and light; rhythm that escalates; earned turn. Camera: ride-along tracking, scale contrast shots, eye ECU at each turn, rise-into-frame reveal. Scope: Nordic film fights, creature / 山海经 fights, general fight scenes.

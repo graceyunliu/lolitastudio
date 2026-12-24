@@ -1,0 +1,25 @@
+Source: Grace's screen recording (Dec 17), a live-action C-drama battle (title not identified), 91 s, 16:9. Not AI.
+Why studied: Grace saw the camera follow whoever has the force (the rider kicks a man over and the camera turns upside down with him; a man leaps off his horse, charges, hits, and the camera follows the one hit as he stumbles back). Her question: who plans what must be seen at each moment and how the camera moves for it.
+Cuts: 42 in 91 s. Both moments are cut together, not one take.
+
+A. Rider kicks the man down (10.6 to 22.6 s), 7 shots
+10.6-13.0 (2.4 s) camera on the ground looking up, frame upside down; the horse leaps over the lens (the viewer is where the victim is)
+13.1-13.6 (0.5 s) extreme close, the horse's belly and the rider's leg passing over
+13.65-14.0 (0.35 s) straight down on the man on the ground as the rider passes
+14.0-14.6 (0.6 s) side: the kick, by the carriage
+14.6-16.5 (1.9 s) the camera rolls about 180 degrees while following the fall
+16.5-19.2 (2.7 s) low, ground level: he lands on his back, slides, rolls up into a crouch with his sword
+19.3-20.2 (0.9 s) reaction close of the hero in red
+20.2-22.6 (2.4 s) the rider gallops on, low tracking, frame still tilted
+The rotation carries across the cuts: upside down, straight down, kick, rolling, tilted.
+
+B. Leap down, charge, the hit (80.0 to 86.6 s), 6 shots
+80.0-81.0 (1.0 s) insert: leg over the saddle
+81.1-82.4 (1.4 s) wide, locked, behind a sword planted in the ground: he leaps off the horse and runs in
+82.5-82.7 (0.25 s) over the red cloak: the other man braces
+82.75-83.45 (0.7 s) two-shot: the charge and the hit
+83.5-84.3 (0.8 s) low, the same planted sword in the foreground: the one hit staggers past it
+84.4-86.6 (2.2 s) handheld follows the one hit stumbling back toward the carriage, swaying (measured camera drift about 23 px per frame across, 15 down, at 2796 wide)
+
+Pattern: every cut goes to whoever has the force now; the hit is short (0.6 to 0.7 s), the one hit gets 2 to 3 s; one fixed object (the planted sword) keeps the space across the cuts.
+Grace's picks (Dec 17): "cut to whoever has the force". She wants it as a principle for agents to follow when choosing camera moves and writing prompts, not as stringent rules: "every scene is different". Not confirmed as rules: the victim's-place camera, the camera taking the force, short hit long receiver, the fixed object (kept here as observations). Scope beyond fights: not sure yet.

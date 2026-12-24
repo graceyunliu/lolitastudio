@@ -17,6 +17,8 @@ packs:
       - kb/shenmei/taste-profile.md
       - kb/shenmei/debrief-picks.md
     conditional:
+      music_video:
+        - kb/shenmei/songs.md
       fight:
         - kb/craft/moves-to-try.md
     project_inputs: [project.yaml]
@@ -50,6 +52,8 @@ packs:
       - trigger: {setting: period}
         files: [kb/guzhuang/formulas.md, kb/guzhuang/architecture.md, kb/guzhuang/eras.md, kb/guzhuang/vocab.md]   # AGE-415
     conditional:
+      music_video:
+        - kb/shenmei/songs.md
       fight: [kb/craft/action-principles.md]
     project_inputs: [project.yaml, source/, structure/]
 
@@ -102,11 +106,13 @@ packs:
     required:
       - pipeline/team/cards/script_supervisor.md
       - pipeline/team/cards/cinematographer.md
+      - kb/craft/quality-gates.md
     project_inputs: [project.yaml, shots.yaml, groups.yaml, takes.csv, bibles/]
 
   output_check:
     required:
       - pipeline/team/cards/independent_checker.md
+      - kb/craft/quality-gates.md
     project_inputs: [media/clips/, media/renders/, edit/]
 
   fight_planning:
@@ -294,6 +300,7 @@ packs:
       - kb/shenmei/debrief-picks.md
       - kb/craft/text-overlay.md
       - kb/craft/ffmpeg-effects.md
+      - kb/craft/quality-gates.md
     conditional:
       dialogue:
         - kb/craft/dialogue-scenes.md
@@ -302,6 +309,7 @@ packs:
         - kb/craft/action-principles.md
       music_video:
         - kb/craft/mv-edit-study-2026-11-30.md
+        - kb/shenmei/songs.md
     project_inputs:
       - project.yaml
       - shots.yaml

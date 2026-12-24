@@ -1,0 +1,31 @@
+# Stills check: 罗真与杨也 · plan test (2026-12-12)
+
+Claude, from Studio, checked the two stills in this brief for the apartment entry hall: `S09_start_c5_fix_c1.png` and `S15_start_c6_fix_c1.png`. Each was read against `shots.yaml` (framing, composition, camera, action, locks, decision), `scenes.yaml` (room look, marks, camera positions, palette, recurring props), `bibles/characters.yaml`, the approved character masters `masters/luozhen.png` and `masters/yangye.png` with the six zoomed crops, the approved room master `media/stills/S07_start_c11.png`, the approved same scene stills `S17_start_c4_fix_c1.png` and `S23_start_c3_fix_c1.png`, and the box prop master. No layout guide or top down map exists on disk for either shot, so blocking was judged from the marks and camera entries in `scenes.yaml` and from the shot specs. Nothing was changed, moved, made or approved; approvals stay Grace's.
+
+**Result: 2 KEEP, 0 FIX, 0 REDO.**
+
+## Verdicts
+
+| Shot | Still | Shape and framing | Who, where, facing | Direction, sun, geography | Identity and costume | Joins | Verdict |
+|---|---|---|---|---|---|---|---|
+| S09 | S09_start_c5_fix_c1.png | 16:9, 2048x1152; over the shoulder medium that reads as a 50mm, he is waist up, her head and shoulder soft in the right third, spec asks for exactly this | 杨也 centre left at 玄关门侧, both boxes held against his chest, the top box covers nose and mouth so only his eyes and a slight frown show, as the spec and the decision ask; 罗真 foreground right, back to camera, high bun, out of focus, looking his way | No sun, interior; the brass drum ceiling lamp is in frame above and is the one warm source, light falls from above and from the left as in the room master; front door with the black bar handle sits at the left edge, same side as in the approved wides; the arch and living room read behind him on the right, see notes | Brows, eye shape and messy fringe over the brow match the yangye crops, both eyes whole at close look, no garbled detail; dark charcoal turtleneck sleeves and dark blue jeans, the same sweater as approved S07, S17 and S23; her deep berry red knit and neat high bun match the approved stills; both hands under the lower box, fingers read whole and countable, no extra digits | Keeps screen direction with S08 and S10, he stays left and she stays right; the boxes are still off the floor as the lock asks; the hold sits higher here than in the approved S17 wide, which the plan asks for since this shot must hide half his face | **KEEP** |
+| S15 | S15_start_c6_fix_c1.png | 16:9, 2048x1152; over the shoulder medium that reads as a 50mm, the start of the push in, her shoulder soft in the right third, him from the thigh up | 杨也 at 玄关门侧, body side on toward the door, head turned back toward her with his whole face shown for the first time, lips just parted, which is the B13 and B14 action; boxes held low at his left side, top box open; 罗真 foreground right, back to camera, high bun | No sun, interior; same ceiling lamp above, same warm key and same falloff toward the door as the room master; front door left, warm grey plaster wall behind him, arch with the dining table, chairs, sheer curtained window and floor lamp beyond; same room as the master | Face matches the yangye master and crops at close look, eyes and mouth whole, a little tiredness under the eyes, not as gaunt as the lock describes but nothing new was added; hair a little long over the brow; dark charcoal turtleneck and dark blue jeans as in approved S07, S17 and S23; her berry red knit and high bun match; the open top box shows the blue grey book spines as the prop master does | Her position and his match S09 and the approved wides, so the push in cuts clean off S14 and into S16; the low hold is what this shot's decision asks for, but it does not meet the approved S17 chest hold one second later, see notes | **KEEP** |
+
+## Fix lines for ChatGPT (attach the still named, then paste the line)
+
+None. No still in this brief needs an edit or a remake.
+
+~~~autofix
+~~~
+
+## Recurring props
+
+| PROP | S09_start_c5_fix_c1.png | two_boxes | SAME | Two kraft boxes, top one open with splayed flaps, lower one closed, soft worn corners and a clear tape strip down the centre of each front face, same proportion to his chest as in the master and in approved S17 and S23. The blue grey book spines are not readable here because the open top faces up at about lens height and the near flap turns toward camera, which is what this hold would do. |
+
+## Notes
+
+- Sweater colour is settled in the pictures but not in the text. `bibles/characters.yaml`, `scenes.yaml` costume_in_scene, the S15 lock line and the S17 and S23 decision text all still say 雾藕灰 #B9A8A3, a pale lotus grey. Every approved still in this scene, both stills here and the yangye master show a dark charcoal brown turtleneck, and the S09 and S15 decisions name charcoal and point at S07, S17 and S23. Nothing is wrong on screen, but one edit to the bible and the locks would stop a later shot flipping back.
+- Box height drifts across the scene: chin height in S09, hip height in S15, chest height in the approved S17 wide, with only the one second S16 between S15 and S17. S15 follows its own decision, which says he holds the boxes low, so I kept it; the lift from hip back to chest is not planned anywhere.
+- In S15 the bottom of the lower box falls below the frame edge, so the still cannot prove the boxes are off the floor, and the approved S23 reads the same way. The lock says they never touch the ground until he changes hands at the door. Worth settling before the clips are made.
+- Camera geography and the room plan do not agree for 杨也过肩. With the camera at 1.6, 2 and 杨也 at 0.5, 0.3, the arch sits about 72 degrees off axis, beside the camera rather than behind him, so a 50mm should show plain entry wall to his right. Both stills show the arch and the living room there instead. It reads as the same apartment and keeps the master's left to right order, so I did not redo it, but the setup in `scenes.yaml` and the pictures describe different rooms geometrically.
+- Both stills sit about a step brighter and creamier than the three approved wides. Direction, source and colour family match, so it grades out in the edit, but it is worth matching down so the cut from the S17 wide does not lift.

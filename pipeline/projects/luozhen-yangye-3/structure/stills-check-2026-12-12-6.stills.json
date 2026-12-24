@@ -1,0 +1,28 @@
+{
+ "S09_start_c5_fix_c1.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "Same pair as the master: kraft brown, softened corners, clear packing tape patches in the same re taped pattern on the side panels, upper box open with its flaps splayed up, lower box sealed. The blue grey book spines are hidden because the open top faces up and away, not missing. Stack width sits just inside his shoulders, which reads as the 40cm size against the hallway.",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "63ba30066c9bf8af409431ac4184bc7561bd7009",
+  "shot": "S09",
+  "size": 2843359,
+  "verdict": "FIX"
+ },
+ "S09_start_c6.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "Same pair as the master: kraft brown, worn soft corners, clear tape patches on both boxes, upper box open with flaps splayed, lower box sealed, scale consistent with 40cm boxes against his chest. Book spines not visible from this angle.",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "00be85a8684e377e2f12f4ba400e00a84562c21f",
+  "shot": "S09",
+  "size": 2783332,
+  "verdict": "FIX"
+ }
+}

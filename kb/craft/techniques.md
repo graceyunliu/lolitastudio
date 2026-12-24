@@ -4,7 +4,7 @@ library_setting: any
 
 # Technique deck (generated from techniques.yaml; edit the YAML, not this page)
 
-112 cards, camera and edit moves in one deck (Grace, Nov 29 2026). Deduped from the six lists that were in `camera-moves.md`, plus `editing.md` and the montage tool. `where` says if a move is written into the shot (prompt), done after (edit) or both. Styles not listed are untested. Run `python3 pipeline/tools/techniques.py` after any change: it refuses a second card for a name that already exists.
+115 cards, camera and edit moves in one deck (Grace, Nov 29 2026). Deduped from the six lists that were in `camera-moves.md`, plus `editing.md` and the montage tool. `where` says if a move is written into the shot (prompt), done after (edit) or both. Styles not listed are untested. Run `python3 pipeline/tools/techniques.py` after any change: it refuses a second card for a name that already exists.
 
 ## Index
 
@@ -101,6 +101,7 @@ library_setting: any
 | 径向模糊冲刺 Zoom-blur burst | edit | edit | impact, the music coming in | xianxia tried |
 | 冲击特效爆点 Impact burst | effect | both | impact, power, 震撼 |  |
 | 刀气外放 Sword-qi wave (light thrown off the blade) | effect | prompt | speed, direction, power |  |
+| 环身法相 Power ring around the body | effect | prompt | power, a peak, a shield |  |
 | 环形光波 Ring or wall of light (shock ring) | effect | prompt | scale, a turning point, 震撼 |  |
 | 命中顿帧 Hit-stop | edit | both | weight, impact, 震撼 |  |
 | 冲击帧 Impact frame | edit | edit | impact, 震撼 |  |
@@ -122,6 +123,8 @@ library_setting: any
 | 撞击后的静默 Silence after the impact | sound | edit | shock, comedy, the moment sinking in |  |
 | 揭纱 Reveal through a veil | camera | prompt | a face revealed, held breath |  |
 | 交叉剪辑 Cross-cutting (parallel action) | edit | both | dread, fate, two people apart |  |
+| 大小对比镜 Scale contrast (a giant in the foreground, the hero tiny) | shot | prompt | scale, threat, awe |  |
+| 升入画面 Rise-into-frame reveal (an empty frame, then the giant rises from below its edge) | shot | prompt | dread, awe, a turn of power |  |
 
 ## Camera moves
 
@@ -168,6 +171,7 @@ Sources: s16, c100, vocab
 Also listed as: s16 #4 倾斜 · c100 #2 俯仰摇镜 · 上摇 following a gaze · 倒影俯仰 (tilt down to the reflection and back)  
 Feeling: presence, detail  
 Use: Up for presence, down for detail; tilt up following a gaze.  
+Tested: SansanYe rescue (`sources/narrative-refs/20261223_sansanye-*`), 32.4 to 34.6 s, seen, not ours; Grace picked it (Dec 23): a power entrance in one move, camera low, from her heels stepping into the light up legs, waist and shoulders to a face just above the lens, moving back as she walks in  
 Tested: Eigen H3 linu K06 and lenggong L08 v2 kept (v1 barely moved)  
 Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): B1 lotus pond, 9 to 12.5 s: the camera tilts down to her upside-down reflection where the petal lands and rings spread, then back up; Grace picked it (Dec 9) for guofeng mood loops, standalone posts, quiet beats in a story  
 Sources: s16, c100, pkt1209
@@ -197,6 +201,7 @@ Fight phases: 攻
 Tested: Eigen H3 linu K01 side tracking kept; K02 from behind kept  
 Tested: Eigen H3 feixing F02 v2 and F06B: following a small guide (swallow, drifting boat) were the two best flythroughs; a big guide hogged the frame (L049)  
 Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A1 炮灰 comedy (Douyin, 9,343 likes, 1,539 saves): the camera flies in from behind to the subject; Grace picked it (Dec 8) for 仙侠 / 武侠 comedy. B1 lotus pond in rain (TikTok, 1,027 likes): a falling petal is followed down to her and guides the whole 15 s take; Grace picked it (Dec 9) for guofeng mood loops, standalone posts and quiet beats in a story  
+Tested: Grace's favourites (Dec 10, her picks): lansenai wuxia cyberpunk: the camera chases from behind the whole 42 s take, the figure centred and small; Grace picked it (Dec 10)  
 Sources: s16, mj24, vocab, c100, aigc12, mj15, pkt1209
 
 ### 升镜 Crane up (rise)
@@ -247,6 +252,7 @@ Fight phases: 定场, 攻
 Tested: 《烨焖长月》 ep 1 (Grace likes its camera and effects, Dec 6): opens straight down on a white funeral line and a red bridal line passing each other in the snow (0 to 2 s)  
 Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A4 神雕侠侣 MV, 4.0 to 7.7 s: straight down on her spin, the white robe opening like a flower, a hard stare up into the lens; B3 blossom lyric video, 7.5 to 10.7 s: a top-down glide over a boat among koi. Grace picked both (Dec 8, 9) for character MVs, mood reels, flashbacks, guofeng lyric videos and scenery posts  
 Tested: 君蛟Ai 站位公式 (小红书, Dec 10): rings of guards round the lead and a pincer closing on a target, seen straight down or slightly above; Grace picked the top-down group shots for story entrances, court and power scenes, fights and ambushes (composition.md, Group formations)  
+Tested: Grace's favourites (Dec 10, her picks): 《Blossom in Darkness》: straight down on a gold blast round him lying in the grass (5 to 6 s) and on his fall along the green cliff face with her leaping after (17 to 22 s); Grace picked it (Dec 10)  
 Sources: yunjian, mj24, vocab, c100, pkt1209
 
 ### 环绕 Arc
@@ -377,7 +383,8 @@ Use: Spiral in, out or down around the subject.
 > 螺旋式下降环绕，边旋转边下降 (aigc12 螺旋下降镜头 ★3)
 
 Tested: Eigen H3 feixing F02B 盘旋上升: no spiral; flew straight at the pagoda (L050)  
-Sources: c100, aigc12
+Tested: R35 (Dec 21): spirals down a vortex in the sea, orange coils circling, 20 to 24 s; again through the clouds 24 to 27 s  
+Sources: c100, aigc12, lyq1221
 
 ### 飞跃俯冲镜 Dive and pull up
 `dive` · camera · where: prompt  
@@ -430,6 +437,7 @@ Use: Continuous movement with no cut. Split into segments: end frame of N = star
 Fight phases: 定场, 攻  
 Tested: fight refs R2, R3, R5 (gameplay, not AI): a whole fight in one wide take, small figures in a huge landscape. For AI keep fight takes to 3 to 5 s; 长风谣 S04's 15 s fight take broke (Nov 28)  
 Tested: Review packet (other agent, Grace ticked; `sources/20261209_review-packet-wuxia-and-guofeng-mood.md`): A3: a 10 s one-take world tour (aerial descent into a sideways track); A6 救郭芙 (1,068 likes): a whole rescue beat in one 9.5 s take (her blade close with the rider far off, his leap and flip, the arms-wide landing, the army appearing behind); B1: one flowing 15 s move. Grace picked all three (Dec 8, 9): openings, wuxia rescue or entrance beats, romance pairing clips, short hooks, guofeng mood loops  
+Tested: Grace's favourites (Dec 10, her picks): lansenai wuxia cyberpunk (IG, AI, `sources/20261210_lansenai-wuxia-cyberpunk-onetake.mp4`): one 42 s take chasing a hooded swordsman from tiled roofs into a neon city, over cars, under a hologram, along a moving train roof, up glass towers to a dusk rooftop; Grace picked the long one-take chase as a move, for fights in a story, standalone showcases and an ancient-meets-modern world  
 Sources: aigc12, dir8, fightrefs, pkt1209
 
 ### 碰撞点锁焦 Contact-point lock
@@ -446,6 +454,7 @@ Camera anchor: contact_point
 Fight phases: 挡, 击中  
 Repairs: contact_break  
 Tested: fight ref R10 (Seedance 2.5): used on both blade locks and the final blow  
+Tested: Grace's favourites (Dec 10, her picks): lansenai lightning vs fire (IG, AI, 13K likes, 3,248 shares; `sources/fight-refs/20261210_lansenai-lightning-fire-duel.mp4`, R31): blade and fire locked between the two faces in a two-shot close-up, 19 to 21 s; Grace picked it (Dec 10)  
 Sources: alasai
 
 ### 双体中心等距同步跟移 Pair-centre tracking
@@ -474,7 +483,8 @@ Use: The camera runs right beside the fighter at the same speed, close, so blows
 Camera anchor: hero  
 Fight phases: 攻, 挡  
 Tested: fight refs R10, R12, R15  
-Sources: alasai, liudajian
+Tested: R35 Mewtwo vs. Rayquaza (Dec 21): the camera tracks along the dragon's scales while Mewtwo runs on its back, 47 to 50 s, about 3 s, no cut. Grace picked ride-along tracking for all fights  
+Sources: alasai, liudajian, lyq1221
 
 ### 攻击轨迹跟拍 Weapon-path follow
 `attack_path_follow` · camera · where: prompt  
@@ -503,7 +513,8 @@ Use: The camera sits behind the hero's shoulder and moves with their momentum: p
 Camera anchor: hero  
 Fight phases: 起势, 攻  
 Tested: fight ref R16 (Seedance 2.0)  
-Sources: ciweixingqiu
+Tested: R35 (Dec 21): the camera follows Mewtwo's fall into the dark sea, 7 to 12 s, one move. Grace picked ride-along tracking  
+Sources: ciweixingqiu, lyq1221
 
 ### 受力反馈跟随 Follow the one hit
 `reaction_follow` · camera · where: prompt  
@@ -706,11 +717,12 @@ Sources: bossdrama1208
 
 ### 额印燃起 The forehead mark ignites (a power wakes on the face)
 `mark_ignites` · shot · where: prompt  
-Also listed as: 眉心印亮起 · 花钿发光 · awakening mark  
+Also listed as: 眉心印亮起 · 花钿发光 · awakening mark · 熔纹上臂 (molten veins glow up the arm)  
 Feeling: a power waking, menace, a true form  
 Use: Macro on the face: the mark or ornament on the forehead lights up as the power wakes, then settles to a small glow while the expression changes (a smile, a hardening). Any power awakening, hero or villain (Grace, Dec 8).  
 Needs: macro or close-up, face lit from the front or side; write how the light grows and settles and what the face does  
 Tested: live-action 仙侠 fan edit (veilofshadows): 6.5 to 10.5 s, a gold mark flares behind the staff and fades as he smiles; Grace (Dec 8) picked it. Untested on Seedance  
+Tested: Grace's favourites (Dec 10, her picks): 《Blossom in Darkness》 (Youku, live action, 22.9K likes; `sources/narrative-refs/20261210_youku-blossomindarkness-sacrifice.mp4`): molten veins glow up his forearm as the power wakes, then an extreme close-up of his eyes (1 to 4 s); Grace picked it (Dec 10), so the mark can be on the arm, not only the face  
 Sources: veil1208
 
 ### 双手掩面揭面 Hands cross over the face and pull away to reveal it
@@ -739,7 +751,27 @@ Use: A close hold, about 1.5 s, on the hands slowly drawing the blade out of the
 Needs: a close shot of hands and hilt, the scabbard visible; the draw written as slow and the rest of the clip at speed  
 Fight phases: 起势  
 Tested: shiyanpei 功夫 drill (live action): 17.5 to 19 s between spinning-blade bursts; Grace (Dec 8) picked it. Untested on Seedance  
+Tested: Grace's favourite (Dec 11, her picks): 雪中悍刀行 move sampler (R33): the sword drawn from its scabbard in close-up, at the open and again at the loop point; Grace picked it (Dec 11)  
 Sources: shiyanpei1208
+
+### 大小对比镜 Scale contrast (a giant in the foreground, the hero tiny)
+`scale_contrast` · shot · where: prompt  
+Also listed as: giant vs tiny · 以小见大  
+Feeling: scale, threat, awe  
+Use: Put the giant's jaw, eye or body huge in the foreground and the hero small in the same frame, or go top-down with the hero a speck against a vortex or a coil. Tells the viewer the odds without a word. Use at the threat and again after the turn, when the hero is the one filling the frame.  
+Camera anchor: hero  
+Fight phases: 定场, 起势, 亮相  
+Tested: R35 Mewtwo vs. Rayquaza (Dec 21): the roaring jaw with tiny Mewtwo in front (2.0 s); top-down vortex with Mewtwo a speck (20 to 23, 45 s); the Earth's curve at the end. Grace picked it for all fights  
+Sources: lyq1221
+
+### 升入画面 Rise-into-frame reveal (an empty frame, then the giant rises from below its edge)
+`rise_into_frame` · shot · where: prompt  
+Also listed as: empty sky reveal  
+Feeling: dread, awe, a turn of power  
+Use: Hold an empty sky or horizon for a beat (about 0.5 s), then let the creature or the hero rise into frame from below the bottom edge, filling it. The empty beat makes the entrance. Good after a fall or a blast, when the viewer thinks the fight is over.  
+Fight phases: 起势, 亮相  
+Tested: R35 (Dec 21): empty sky at 54 s, the dragon rises from below the frame 54.5 to 57 s. Grace picked it for all fights  
+Sources: lyq1221
 
 ## Effects
 
@@ -835,6 +867,16 @@ Tested: baojun G02 (Dec 4, Seedance 2.5, 20 s): written as A with B on every cla
 Tested: fight refs R7, R8, R18, R21 (seen, frames in sources/fight-refs/); not tested by us on its own. First planned use: the 露娜 and 李白 desert duel prompt (Dec 4), with impact_burst on every clash and shock_ring twice  
 Sources: hulijing, aigczyb, yitao
 
+### 环身法相 Power ring around the body
+`power_ring` · effect · where: prompt  
+Also listed as: 火龙环绕 · 火环隧道 · fire ring tunnel · dragon coil ring  
+Feeling: power, a peak, a shield  
+Use: An element or a creature coils into a ring around the subject and holds there: a fire dragon circling a purple vortex, a ring of fire wrapped round a fighter like a tunnel. It wraps; shock_ring spreads outward. Use at the peak of a power or once per duel.  
+Needs: the ring's material and colour, where it starts and how it closes, what the face does inside it; the set answers (L074)  
+Fight phases: 起势, 亮相  
+Tested: Grace's favourites (Dec 10, her picks): two queens duel (lansenai, IG, AI; `sources/fight-refs/20261210_lansenai-two-queens-duel.mp4`, R32): a fire dragon coils into a ring round the purple vortex, 16 to 17 s; lightning vs fire (R31): a ring of fire wraps round him like a tunnel, 21 to 26 s. Grace picked it as a move (Dec 10). Untested by us  
+Sources: lansenai1210
+
 ### 环形光波 Ring or wall of light (shock ring)
 `shock_ring` · effect · where: prompt  
 Also listed as: 环形冲击波 · 光墙 · 竖直光墙 · 环形扩散 · shockwave ring  
@@ -850,6 +892,7 @@ Fight phases: 击中, 亮相
 Formats: drama yes, mv yes  
 Tested: baojun G02 (Dec 4): the prompt limited rings to two named time spans and the model kept to it (ring at 4.6 s, lotus array at 16.8 s, none elsewhere)  
 Tested: fight refs R7, R8, R18, R21, R22 (seen); not tested by us. Grace (Dec 4): 'A plus B with C twice' for the desert duel  
+Tested: Grace's favourites (Dec 10, her picks): lansenai wuxia cyberpunk: a ring of dust bursts out every time he lands (0 to 42 s, about eight times); Grace picked it (Dec 10)  
 Sources: hulijing, aigczyb, yitao
 
 ## Transitions
@@ -912,6 +955,7 @@ Needs: both shots designed with the fill
 
 Fight phases: 攻  
 Repairs: join_mismatch, hidden_jump, scene_geometry  
+Tested: Dear Enemy (`sources/narrative-refs/20261223_luzhile-*`), 98 to 106 s, seen, not ours; Grace picked it (Dec 23): the camera circles to the back of her head in the courtroom and comes out through a wedding veil, so one turn carries present to past  
 Tested: Dec 6 refs, seen (not ours), 7 times in 5 clips: cape whipped into the lens and the black wave filling the frame to black (R24 6.4 s, 10.3 s), dark fur filling the frame (R24 25 s), white hair sweeping over the 法相 wolf (yunwu 10.5 s), red silk across the frame into the 婚书 scroll (kaixin 5.8 s), a red sleeve over the light array (kaixin 24 s), the falling body swallowed by cloud (xiaojuchang 10.5 s)  
 Tested: jiuweihu4: the pine sweeping the lens in S05_v1 used as a join  
 Tested: fight ref R8 (Seedance 2.5): two occlusions written inside one 15 s generation, both done  
@@ -1170,7 +1214,9 @@ Needs: the eye generated solo, with what the lid and pupil do written as physica
 Tested: 武则天 30 s edit: 7.43, 14.23, 20.35 s  
 Tested: 孙悟空 cinematic (R28): 13.6 shut, 29.0 open, 85.3 relit  
 Tested: CEO temple (AI 短剧): his eyes open as the turn of a first sight (6.8 to 10.1 s); Grace (Dec 8) picked 'eyes open on cue', for any first sight  
-Sources: zetian1207, wukong1207
+Tested: Grace's favourites (Dec 10, her picks): Donghua Ph red-gold trailer (TikTok, 3D 国漫; `sources/20261210_donghuaph-trailer-redgold.mp4`): a dragon's eye ignites yellow in close-up (9 to 10 s); Grace picked it (Dec 10)  
+Tested: R35 (Dec 21): an extreme close-up of glowing eyes at each turn: purple eyes 30 s (rage), giant red eyes 39 s (the reversal line), the dragon's red eye 52 s. Grace picked 'eye ECU at each turn' for all fights  
+Sources: zetian1207, wukong1207, lyq1221
 
 ### 多角度连切 Angle cycle (one action seen from many angles, ending on a wide)
 `angle_cycle` · edit · where: both  
@@ -1371,6 +1417,7 @@ Edit: HyperFrames text animation over the clip
 Tested: mv ref 5: one 14 s shot  
 Tested: fight ref R4: each move's name written on screen as the move lands (斩月, 秋风扫落叶, 燎原百斩)  
 Tested: 李白 portrait edit (R29): calligraphy labels in the corners (谪仙, 凡间, 世间, 长安) mark the chapters; his own poem lines run as subtitles, one couplet per section  
+Tested: Grace's favourite (Dec 11, her picks): 雪中悍刀行 donghua move sampler (TikTok beautiful house, 11.6K likes, 1,704 saves; `sources/fight-refs/20261211_beautifulhouse-xuezhong-lichungang-moves.mp4`, R33): each sword move named in large brush calligraphy beside the action with a small subtitle (梦龙旋, 刀断沧海, 北凉风起, 刀劈); Grace picked named-move title cards as a move, for character showcases, fights in a story, series intros and trailers, and the 露娜 / 李白 videos  
 Sources: mvrefs, fightrefs, libai1207
 
 ### 片名卡 Title card
@@ -1436,11 +1483,11 @@ Sources: maggie
 
 | Style | Prefer | Allow | Avoid |
 |---|---|---|---|
-| xianxia (seeded) | breathing_push, occlusion_cut, step_print, time_freeze, ink_bleed, one_look_grade |  | colour_split, mirror_split |
+| xianxia (seeded) | breathing_push, occlusion_cut, step_print, time_freeze, ink_bleed |  | colour_split, mirror_split |
 | wuxia (seeded) | cut_on_action, jump_cut, speed_ramp, whip, handheld | hero_hang, arming_montage, eye_chapter_mark, time_freeze, step_print, impact_burst, calligraphy_text, long_take, collision_lock, pair_center_track, body_parallel_truck, attack_path_follow, momentum_follow, reaction_follow, hit_stop | memory_dissolve |
 | modern (seeded) | jump_cut, cut_on_action, punch_zoom, match_cut | whip, speed_ramp | memory_dissolve |
 
-**xianxia.** Mostly slow and medium with one release; joins through mist and cloud (the style's world dissolves into cloud and mist); one marked moment per film (step print or freeze). Shake only at the one release. Never slow motion to hide a weak action.  
+**xianxia.** No grade or look by default (Grace, Dec 10 2026: the teal and gold look read darker and greyer on night footage); add a look only when the footage needs it or Grace asks. Mostly slow and medium with one release; joins through mist and cloud (the style's world dissolves into cloud and mist); one marked moment per film (step print or freeze). Shake only at the one release. Never slow motion to hide a weak action.  
 Evidence: kb style.md (stylized-cinematic-mythic-realism: restraint, mist, mood over detail); editing.md section 1 (quiet 古风 films); jiuweihu4 v8 (Grace liked the step print); viewer backlash in 2025 to 2026 against slow motion and 闪白 used to cover weak fight scenes
 
 **wuxia.** Build fights from short shots cut on the impact (constructive editing); jump cuts for speed; show the hit, don't stretch it. One freeze at most, on the decisive blow. Step printing has a 武侠 precedent (Wong Kar-wai's 东邪西毒 fights), so it is allowed, not preferred. Never slow the contact itself, and never use slow motion or a flash to hide a weak action; viewers call this out. Slow motion on the consequence of a hit (the fall, the face, the last wind-up) is fine and may run long (Grace, Dec 7 2026; fight-rhythm.md phrase rule 4, R28). Fight refs (Nov 30): two modes, the cut montage (short shots, a burst on every hit) and the scale take (one wide take, small figures, one or two big bursts); see fight-rhythm.md. A burst inside the shot is the hit itself. Batch 3 (Nov 30): every fight shot names its camera anchor (hero, receiver, pair centre, contact point, weapon path); see action-principles.md.  
@@ -1533,3 +1580,5 @@ Order: trim first, then hide, then bridge.
 - `caidiao2`: 《被裁掉的女孩2》 (@菲菲飞 ep 25, Aug 28; @桃不掉衡 fan edits), Douyin, Dec 6 2026; narrative-refs
 - `shiqu`: @拾趣漫剧 她纵身挡咒他一瞬白头 (Douyin, Nov 7), Dec 6 2026; narrative-refs
 - `pkt1209`: Other agent's review packet with Grace's ticks, 11 clips: 7 Douyin 武侠 AI clips (A1 to A7, Dec 8) and 4 TikTok 国风 mood clips (B1 to B4, Dec 9); clips not filed; craft/sources/20261209_review-packet-wuxia-and-guofeng-mood.md
+- `lansenai1210`: lansenai (Instagram, AI-generated profile): two queens duel, wuxia cyberpunk one take, lightning vs fire duel; saved by Grace Dec 10 2026
+- `lyq1221`: lyq__017 Mewtwo vs. Rayquaza (Instagram Reels, AI content, 32.8K likes), Dec 21 2026; fight-refs R35

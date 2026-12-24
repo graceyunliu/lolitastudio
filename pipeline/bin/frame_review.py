@@ -251,7 +251,7 @@ def make_sheets(path, folder, mode, info, frames, found, ffmpeg="ffmpeg"):
     label = r"%{n}  %{pts\:hms}"
     vf = ("scale=%d:-2,%sdrawtext=text='%s':x=2:y=2:fontsize=%d:fontcolor=white:box=1:boxcolor=black@0.6,%stile=%dx%d"
           % (width, boxes, label, max(10, width // 10), "fps=%d," % FAST_FPS if mode == "fast" else "", cols, rows))
-    run = subprocess.run([ffmpeg, "-v", "error", "-nostdin", "-y", "-i", path, "-an", "-vf", vf, "-vsync", "0", "-q:v", "4",
+    run = subprocess.run([ffmpeg, "-v", "error", "-nostdin", "-y", "-i", path, "-an", "-vf", vf, "-fps_mode", "passthrough", "-q:v", "4",
                           os.path.join(folder, prefix + "-%03d.jpg")], capture_output=True, timeout=900)
     if run.returncode:
         raise ReviewError("the sheets failed: %s" % run.stderr.decode("utf-8", "replace")[-160:])

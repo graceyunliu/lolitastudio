@@ -34,6 +34,11 @@ Compare the still to:
    ceiling, windows, floor, light and the room's signature features must be the same room; only the camera angle and the
    people change. A still in a different room is REDO, never FIX, and its reason starts `ROOM:` and says what differs
    (Dec 7, 罗真与杨也: S03 came out as a classical hall while S01 and S02 were a minimal gallery, and nothing compared them).
+6. **Hands, faces and text, zoomed in** (Grace, Dec 11). Look at hands, fingers, faces and any text or seal at about
+   200%: fingers countable and the right number, eyes and mouth whole and the same person as the master, no garbled
+   characters. A still with a broken hand or face is FIX when one edit can mend it, else REDO.
+7. **The scene's other stills side by side.** Light direction, colour temperature and shadows must match `scenes.yaml`
+   and the scene's other stills; a still whose light jumps is FIX or REDO even if it looks right alone.
 
 ## Verdict per still
 

@@ -1,0 +1,27 @@
+{
+ "prompt": "Create a single isolated reference photograph of this object: 一幅抽象水墨式大画布，灰蓝晕染，无人物无文字，细黑框，由一盏柔和聚光灯照亮. Physical size: 约1.3m高×1.8m宽，含细黑框. Show its complete shape, material and colour. Seamless plain light-grey studio background, with no room, furniture, scenery, people, text or other objects. If a source image is attached, use it for object identity only, removing its entire environment.",
+ "references": [],
+ "model": "gpt-image-2.5-flare",
+ "still_model": "openai_flare",
+ "provider": "openai",
+ "size": "2048x1152",
+ "quality": "high",
+ "prediction": "openai-1796974714-1",
+ "est_cost": 0.1494,
+ "cost_usd": 0.043015,
+ "cost_src": "usage",
+ "usage": {
+  "input_tokens": 125,
+  "input_tokens_details": {
+   "image_tokens": 0,
+   "text_tokens": 125
+  },
+  "output_tokens": 1413,
+  "output_tokens_details": {
+   "image_tokens": 1413,
+   "text_tokens": 0
+  },
+  "total_tokens": 1538
+ },
+ "usage_images_in_call": 1
+}

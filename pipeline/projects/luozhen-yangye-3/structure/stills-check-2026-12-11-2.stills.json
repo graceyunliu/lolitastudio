@@ -1,0 +1,20 @@
+{
+ "S01_start_c3.png": {
+  "props": {
+   "artwork": {
+    "detail": "Same idea and same thin black frame, same blue grey ink wash with a light centre and a dark mass at the right, but the size relative to the room is wrong. Measured against the far man at about 1.75m it reads roughly 2.1m to 2.5m high and 3.2m or more wide, where the plan fixes it at 1.3m high by 1.8m wide including the frame. The wash pattern also does not match the master stroke for stroke",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-2d38b72b40efe9abeba510a4567563a8d9c523c39313efc7e6b5a10a80c903ed.png",
+    "verdict": "DIFFERENT"
+   },
+   "bench": {
+    "detail": "Backless light oak bench, slab seat, board trestle legs with a low stretcher rail, as in the master. One note: it sits at the very near end of the left wall and is cut by the left frame edge, where the plan marks it one third along the left wall",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-5125c6a5492c9fdc117202679ed941d32d4cb1aa7a4a8217ebdbd3d366c9876d.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "8a5b4208255935987c725757f0fcd7ba9d267312",
+  "shot": "S01",
+  "size": 2716781,
+  "verdict": "REDO"
+ }
+}

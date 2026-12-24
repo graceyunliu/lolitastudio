@@ -1,0 +1,20 @@
+{
+ "S07_start_c5.png": {
+  "props": {
+   "front_door": {
+    "detail": "same dark walnut flush slab, same long black bar handle on the leaf's outer edge, three black hinges on the viewer's left and inward opening, same proportion at about 2m by 0.9m against the wall; only its place in frame is wrong, far left instead of the planned near right",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "the master and the shot's prop state want the upper box open, flaps up, with blue grey book spines showing; here both boxes are closed and taped, the upper box is nearly as large as the lower one instead of the master's smaller open box on a bigger sealed one, and the soft worn corners and reopened tape of the master do not read",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "DIFFERENT"
+   }
+  },
+  "sha1": "4dfdf35b0686e40e860fdd25798feb911cd47002",
+  "shot": "S07",
+  "size": 2887613,
+  "verdict": "REDO"
+ }
+}

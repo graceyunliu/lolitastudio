@@ -1,0 +1,20 @@
+{
+ "S23_start_c6.png": {
+  "props": {
+   "front_door": {
+    "detail": "Same dark walnut solid door in the same frame, three black hinge plates on the left jamb, one long black vertical bar handle on the leading right edge with his left hand on it, closed and flush as the start state requires, matching the prop master and S07 in colour, grain, proportion and size against the wall",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "Two kraft cardboard boxes, the smaller one above the larger, soft worn corners and clear tape streaks on the seams, size right against his body and the door at about 40cm across each, matching the master and the pair that stood on the floor in S07; one flap of the upper box stands up at its left corner, consistent with the open top, but the mouth and the blue grey book spines face up and away at this carrying angle and cannot be read, and his carrying hand is hidden behind the stack",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "f5810b8c1e47abb35e91bcf013f8199448f4b1a3",
+  "shot": "S23",
+  "size": 3023731,
+  "verdict": "REDO"
+ }
+}

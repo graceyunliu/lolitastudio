@@ -1,0 +1,38 @@
+{
+ "S07_start_c13.png": {
+  "props": {
+   "front_door": {
+    "detail": "dark walnut flush slab, black vertical bar handle on the right, three black hinges on the left edge, closed, plain dark casing, as the master",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "two worn kraft boxes stacked left of the front door, top box open with flaps splayed and blue grey book spines showing, old tape marks, about knee high against the 2m door, as the master",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "c36bb4c1a81a0eeef63b58ed2edf44fd7fa2f42c",
+  "shot": "S07",
+  "size": 3015422,
+  "verdict": "REDO"
+ },
+ "S07_start_c14.png": {
+  "props": {
+   "front_door": {
+    "detail": "dark walnut flush slab, black vertical bar handle on the right, hinges on the left, closed, as the master",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "same two kraft boxes stacked left of the door, top one open with blue grey spines, taped seams, scale right against the door, as the master",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "a4cb82124d4914742fdd674adbfe69f0d72d38a7",
+  "shot": "S07",
+  "size": 2996387,
+  "verdict": "REDO"
+ }
+}

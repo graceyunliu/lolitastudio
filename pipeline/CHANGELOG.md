@@ -2,6 +2,146 @@
 
 The full history, one row per change with the reason and the backup folder, is in `docs/HISTORY.md` (newest first). Entries below are newest first too; add new ones at the top, under these lines.
 
+## 2026-12-23 23:10: The Cure remix marked as used in the Part 7 test cut
+- songs.md "Used in" line only. Backup: `_to_delete/cure-used-in-2026-12-23/`.
+
+## 2026-12-23 22:01: Song bank gets a words map per song
+- songs.md and songs-data.json (`words_map`): who speaks, the feeling and what each part means with times, for 19 single songs. One More Step (ZELDA DAY) added. The line saying lyrics are not stored is removed.
+- Backup: `_to_delete/song-words-map-2026-12-23/`.
+
+## 2026-12-23 21:45: Two new songs in the music bank
+- songs.md and songs-data.json: The Cure remix, and Stronger Than Yesterday (ZELDA DAY). Measured by music_bank.py, then fit, voice and lift notes added.
+- Backup: `_to_delete/cure-remix-song-2026-12-23/`.
+
+## 2026-12-23 14:13: gate.py shows why a step was reopened
+- quick/gate.py `status` prints the last reopen reason while that step is still open. Nordic episode gates reset for story v4.
+- Backup: `_to_delete/gate-reset-story-v4-2026-12-23/`.
+
+## 2026-12-23 12:54: Story score, compare inside one round only
+- quality-gates.md 2c: earlier videos are scored again beside the new cut. Backup: `_to_delete/story-score-round-2026-12-23/`.
+
+## 2026-12-23 12:47: Story score and two-question check
+- quality-gates.md 2c (YouTube Shorts story pieces, advice): what carries the story without words, what really changes, then the 12-question score; before credits, after the edit, after posting.
+- structure.md, kb README, showrunner and independent checker cards, quick/gate.py step texts point to it. Log: `testing /story-scores.csv`.
+- Backup: `_to_delete/story-score-2026-12-23/`.
+
+## 2026-12-23 kb: principles over fixed rules
+
+- `kb/README.md`: lessons are written as principles with examples; fixed rules only where one right answer can be checked.
+- `kb/craft/editing.md`, YouTube Shorts: the opening lesson is now "Open on a question the viewer wants answered".
+- Backup: `_to_delete/principles-2026-12-23/`.
+
+## 2026-12-23 10:12: Story lessons from Frost Bride
+- structure.md: let the viewer in on a secret; a relationship before scenery (YouTube Shorts, hypothesis).
+
+## 2026-12-23 10:08: YouTube Shorts openings and endings
+- editing.md: first-second event on a person, ending on a face with a question (Grace picks; YouTube only).
+
+## 2026-12-23 09:48: Film lessons from eleven reference videos
+- dialogue-scenes.md 40 to 44, structure.md (See, feel, choose; The line that turns the scene), seedance-prompting.md (faces, places and props block), composition.md, techniques.yaml (tilt, occlusion_cut).
+- quality-gates.md 2b: stranger test, required for film cuts; gate.py names it in the film form.
+
+## 2026-12-23 01:55: Form labels, everything by default
+- kb README: unlabelled by default, one principle with a line per form, whole-lesson labels only when needed.
+
+## 2026-12-23 01:52: Film and music video kept apart
+- kb README: form scope with "Film:" and "Music video:" labels; editing.md planner rules labelled Music video; dialogue-scenes.md points films to it first.
+- quick/gate.py: new `form` command, required before intent or source; status shows it with the files to open.
+
+## 2026-12-22 19:51: Sound effects bank, free use
+- editing.md 1d: no verdict needed before use; bad sounds noted in the edit and in sources.csv.
+
+## 2026-12-22 19:49: Sound effects bank in the kb
+- editing.md 1d: pointer to ~/lolitagc/sfx with its rules; quality-gates.md 2b principle 4: bank is the second resort.
+
+## 2026-12-22 19:44: Packaging and release notes (YouTube Shorts)
+- quality-gates.md section 3: Packaging (title, pinned comment, description, hashtags, related video, no end card, baked-in song).
+- quality-gates.md section 4: reading early Shorts numbers, Part 5 baseline.
+
+## 2026-12-22 19:38: Production lessons from the Dec 22 re-cuts
+- quality-gates.md section 2: beat lock measured against the song; a character's state holds across a cut.
+- structure.md: YouTube Shorts series part may end on an open question (hypothesis, YouTube only).
+
+## 2026-12-22 04:57: Three more songs in the bank (batch 3)
+- Dusk Till Dawn, Get You The Moon, Thank God.
+
+## 2026-12-22 04:02: The recognisable moment
+- structure.md section, L099, beat-card tell, seat pointers; quick gate wording; storylint prints ADVICE lines (never FLAG).
+
+## 2026-12-22 03:31: Three more songs in the bank
+- Sezairi It's You, SLANDER Love Is Gone (acoustic), Ali Gatie It's You.
+
+## 2026-12-22 03:21: Three new songs fully measured
+- Studio measure_entry v2 numbers, starting sections, voice lines; Infinity 122.0 BPM.
+
+## 2026-12-22 03:17: Hits: timing before zoom and shake
+- action-principles.md Editor row; impact_audit.py fix text.
+
+## 2026-12-22 03:12: Picture detail check
+- tools/detail_check.sh; quality-gates.md section 2 gets a Picture detail row. Studio's lgc.py check does not run it yet (Linear ticket).
+
+## 2026-12-22 03:05: Text overlays without quality loss
+- editing.md 1c: render text alone with alpha, overlay once; L098 note.
+
+## 2026-12-22 02:10: Three new songs in the bank
+- songs.md: Ordinary, Glimpse of Us, Infinity entries.
+
+## 2026-12-22 01:55: Trending compilation snippet map
+- songs.md: snippet starts, longest single-song stretches, warning not to pick windows by loudness jump.
+
+## 2026-12-22 00:55: Keep the picture sharp
+- editing.md 1c and L098 (edit phase).
+
+## 2026-12-22 00:50: Hunt v2 tested
+- Rule 15 and phrase rule 11 now carry a Tested line from the hunt MV v2.
+
+## 2026-12-21 17:40: Story reference, Calliope (Grace's picks)
+- Running gag to a pattern break, screen as dialogue, fixed visual anchor.
+
+## 2026-12-21 16:05: Fight reference R35 (Grace's picks)
+- Escalation by place and light, earned turn, escalating rhythm; deck: scale_contrast, rise_into_frame; L096, L097.
+
+## 2026-12-20 11:10: Medley windows
+- Two clean one-song windows for the hunt MV recorded in songs.md.
+
+## 2026-12-20 10:40: Song bank, three songs
+- Overboard, Snowman, YouTube Shorts trending compilation measured into songs.md and songs-data.json; music source/README.md points to the sheet.
+
+## 2026-12-20 09:50: AlexNazarov_ai study (Grace's picks)
+- YouTube Shorts: 16-second twist, reaction-face opening, key-line music dip, end on an object; L094 titles now a short caps line.
+
+## 2026-12-19 15:10: Platform scope (Grace)
+- kb/README.md Platform scope principle; YouTube Shorts findings tagged; L094/L095 text says YouTube only until AGE-469 adds a platform trigger in Studio.
+
+## 2026-12-19 14:55: YouTube Shorts study (Grace's picks)
+- Four Shorts openings in structure.md, Shorts opening text in text-overlay.md, L094 (titles) and L095 (Shorts plan) at the release gate, pointers on showrunner, editor, copywriter, growth cards.
+
+## 2026-12-19 01:00: Three craft principles (Grace's picks)
+- Everything earns its place; one lever per beat; wides rare and on purpose. Lessons L091 to L093 show in `lgc.py status` at plan and edit; seat-card pointers for cinematographer, seedance engineer, editor, independent checker, showrunner.
+
+## 2026-12-18 19:30: Opening timing principles
+- 2/5/15 rhythm and cold open then flashback added to kb/story/structure.md (Grace's picks from a 抖音 thread); editing.md points to them.
+
+## 2026-12-18 17:20: Three new songs in the song bank
+- One Last Time x 珊瑚海 (TikTok remix), QUEEN ENERGY playlist (10 tracks), 抖音热门古风 DJ 串烧 (12 songs, beat-matched, no gaps). Measured with librosa 0.11; backup in _to_delete/songs-2026-12-18/.
+
+## 2026-12-17 12:15: Reverted the lone-facts change
+- Grace decided against it. The four files are restored from _to_delete/lone-facts-2026-12-17/; ticket AGE-468 canceled.
+
+## 2026-12-17 12:10: Lone facts in the room (hidden-profile trap)
+- house-rules.md: lead with what only your files hold, naming the file; several seats from the same brief count as one point; a lone fact is answered, never outvoted.
+- Chief of staff and independent checker cards; quality-gates.md 2b note merging. Code ask for source tags on claims: ticket filed.
+
+## 2026-12-17 09:50: Story principles: character drives the story
+- kb/story/structure.md "Character drives the story": five principles as questions, with the Nordic film as a worked example (proposed). Source note in kb/story/sources.
+- rules/story-check.yaml common: five matching questions for the independent checker (live in `lgc.py storycheck` now).
+- quality-gates.md 2b: the beat card's motive comes from the character lines; choice beats get their own row.
+- Cards: showrunner, independent_checker, editor, staging_director, copywriter.
+- Spec for `lgc.py storylint` (deterministic presence and link checks): docs/specs/story-principles-2026-12-17/spec.md.
+
+## 2026-12-17 05:20: Follow the force (camera principle)
+- action-principles.md rule 1: a principle, not a rule. Each beat says what the viewer must see and what the camera rides on; the camera hands off when the force passes. Example R34 (live-action battle, Dec 17), with the clip and notes in fight-refs.
+
 ## 2026-12-17 02:07: Keep this: a still Grace likes keeps its prompt and why
 - AGE-459, first slice. Any still opened large (shot page, Scenes, References, Beats) has a **Keep this** button. One tap opens three or four picks written from that still's own prompt (written as a photograph, real skin, one light per face, the effect as a physical event, colour by zone, matte materials, an edit that locks the layout), one optional line, and Save. Kept is separate from approved.
 - The prompt travels with the still: Studio reads it from the record it already writes beside every still it made or filed from a ChatGPT job. A still saved by hand has no record, so the panel asks for one paste, once.
@@ -48,6 +188,11 @@ The full history, one row per change with the reason and the backup folder, is i
 - Git: Studio's .<name>.previous safety copies (20 files in 6 projects) are no longer tracked and are ignored; they stay on disk. They changed on every save and filled every status and diff.
 - Looked at and left alone: no shell=True, eval or unsafe yaml load anywhere; uploads sanitise file names; file serving goes through allowed_path; the server binds to 127.0.0.1 and refuses POSTs from other sites.
 
+## 2026-12-17 01:20: The bundled ffprobe answers -of json, so frame reviews and the Editor review can run on the Mac
+- Found while filming Studio demos (Aurora Lake, Cut tab, Dec 16): every clip and the cut failed the frame review with "could not read the video: Extra data: line 1 column 4", so the Editor and Independent checker never ran on any edit. Cause: `tools/ffprobe` is a stand-in script (the bundled ffmpeg has no ffprobe) and it ignored `-of json`, printing CSV ("720,1280") to `frame_review.probe`, which parses JSON. It also ignored `-select_streams v:0` and did not know `avg_frame_rate` / `r_frame_rate`.
+- Fix, for every production: the stand-in now prints JSON when asked (`{"streams":[...]}`, `{"format":{"duration":...}}`), filters `v:0` / `a:0` style stream picks, and reports frame rates from ffmpeg's "fps" and "tbr". CSV answers are unchanged. Checked with a fake ffmpeg banner: `frame_review.probe` now returns {w:720, h:1280, fps:24}. Not yet reviewed by a second checker; a real ffprobe on the Mac would make the stand-in unnecessary.
+- Second cause, same review: the bundled ffmpeg is version 8, which removed `-vsync`, so the frame sheets failed ("Unrecognized option 'vsync'"). `frame_review.sheets` now passes `-fps_mode passthrough` (same meaning as `-vsync 0`, available since ffmpeg 5.1). Checked the exact command on ffmpeg 6.1.
+
 ## 2026-12-17 00:40: Debrief: what Grace kept and picked; pick questions before a reference study is filed (AGE-418)
 - AGE-418, free signals: Studio now logs the two choices no file kept: the story direction Grace picks and the ones she passes over (in `approve_source_direction`), and the edit version she keeps, approves or goes back to (autoedit keep/approve). They go to `<project>/learning/signals.jsonl`. `debrief.signals` reads them together with the takes log (takes and stills kept and rejected, and why, counting the one-tap causes and grouping older free-text reasons as "your own notes"). The Cut tab debrief shows them under "What Studio noticed" as soft evidence; nothing is filed from them.
 - AGE-418, reference studies: before a study is filed, its review asks three pick questions written from the study itself (What pulled you in? Where would you use it? Which of these should the team be able to propose?). Picks lie beside the staged study (`interview.yaml`); on approval only the uses and moves she ticked go into a new concept card, and the picks are kept in the saved study. An unanswered question changes nothing. Route: POST /api/reference-study/picks.
@@ -87,6 +232,30 @@ The full history, one row per change with the reason and the backup folder, is i
 - knowledge_health_service.compact takes `now`; test_knowledge_health had started failing on Dec 14 because compact read the real clock.
 - 124 stray temp files from the Dec 12 full-disk test runs moved out of pipeline/ to _to_delete/tmpdirs-dec12/.
 
+## 2026-12-14 14:11: Screening picks filed (Aurora part 3 V3)
+- quality-gates.md 2b: Grace picked fixes by watching 2 to 4 variants per note. Principle 2: avalanche push-in plus the take's own rumble (no shake), ring fast burst then 0.6x hold, slam crash zoom with no white flash. Principle 4: the take's boom on the flash with no song dip, song down 5 dB under her breath. The 3.9x pull-down was cut by principle 5 but is not filed (Grace unsure). Backup: _to_delete/screening-picks-2026-12-14/.
+
+## 2026-12-14 about 13:55: Beat cards and a speed map
+- quality-gates.md 2b: the intent is written as one beat card per beat (task, motive, situation, feeling, speed lane); the lane follows from the other columns. Principle 5 notes why speed falls to the edit (one generation, one speed). Editor card: plan the speed map before the first cut.
+
+## 2026-12-14 about 13:45: Screening review: show, don't ask
+- quality-gates.md 2b step 3: for each likely miss, cut 2 or 3 short variants of the moment (no credits) and let Grace pick by watching; her pick is the finding. First run on Aurora part 3: avalanche, ring and slam notes confirmed and filed under principle 2.
+
+## 2026-12-14 about 13:35: Screening review principles confirmed
+- Five principles now (Grace's picks): intent decides; every move picks a lane; bodies match the stakes; music videos tune the take's own sound under the song; change speed inside the move. Contrast dropped as too rigid. Library sound effects are not added by default.
+
+## 2026-12-14 about 13:22: Screening review: principles, not rules
+- quality-gates.md 2b now works from six principles asked against each film's intent; Grace's confirmed findings sit under them as Seen-in examples (aurora cont v3: ice spike with no sound, the in-between fire crawl and weak eruption, the casual walk). New principles only with her yes.
+- Seats: Independent checker leads; Cinematographer (principles 2, 3, 6) and Creative director (4, 5) add up to three notes each. Card pointers added. Studio version: AGE-464.
+
+## 2026-12-14 about 12:59: Screening review after the cut check
+- kb/craft/quality-gates.md section 2b: the Independent checker writes down the film's intent from its own files, watches the finished cut twice at real speed with sound, then compares cut and intent on motion pacing, the emotion curve and effects with sound. No fixed shape; each finding is likely a miss or maybe a choice. Verdict PASS, FIX or RESHOOT, with a one-page strip for Grace.
+- Pointers on the independent_checker and editor cards. Already loaded via output_check, edit_planning and edit_review. Studio version: ticket filed. Backup: _to_delete/screening-review-2026-12-14/.
+
+## 2026-12-13 23:55: Song bank: two new mixes added
+- Measured once (loudness every second, track starts from quiet gaps): `【BGM】中國玄幻風純音樂 走進仙俠的世界.mp3` (1 h instrumental 仙侠 BGM, 30 clean track starts, music ends at 59:55) and `好听的古风DJ，TOP10 ….mp3` (36 min 古风 DJ remixes, 9 of 10 track starts found because of crossfades, first-guess tempo per track in `track_tempos`).
+- Entries in kb/shenmei/songs.md and songs-data.json (new optional keys: `music_ends`, `track_tempos`). Backup: _to_delete/songs-add-2026-12-13/.
+
 ## 2026-12-12 22:49: End-of-film debrief: questions from the film, picks become proposals (AGE-418, first slice)
 - AGE-418, first slice (back end and routes; no screen yet). New bin/debrief.py: when a cut is locked, Studio opens a debrief in `<project>/debrief/debrief.yaml` with up to three multi-select questions written from the film's own files (shots kept, camera moves, framing, emotion and transitions of the kept shots, shots that took the most files to settle). Every option names the shot it is about.
 - Picks become proposals (tested, taste_for, taste_against), pending. A skipped question is not an answer. One tap approves or rejects each; approval appends one line to `kb/shenmei/debrief-picks.md`, rejection files nothing. Routes: /api/debrief/answer, /api/debrief/decide (records who approved); the project state carries `debrief`.
@@ -96,6 +265,9 @@ The full history, one row per change with the reason and the backup folder, is i
 - AGE-437: locking a cut now writes `release/release-record.md` in the project (tools/release_record.write_record): what was made, what it cost, the checks the kept stills passed, overrides, and what the record cannot see. A failure to write it never blocks the lock (it prints to stderr).
 - AGE-431: the same file ends with how often the stills check and Grace agreed (approved KEEPs, rejected FIX/REDOs, too lenient, too strict). Still missing: a before/after number when a check prompt changes, and a place on a Studio screen.
 - test_release_record covers the file and the lock_cut wiring.
+
+## 2026-12-12 17:30: Five sound layers in the take check; SeedAudio to-try (kb only, no code)
+- quality-gates.md section 1 item 4 checks ambience, environment, foley, voice and music separately. to-try row 35: SeedAudio 1.5, one paid test with Grace's yes.
 
 ## 2026-12-12 07:12: Dialogue cuts get no automatic song; one re-read try for beat prompts; take review sees approvals
 - Dec 12, luozhen-yangye-3 testing, three fixes from Grace's tester patches.
@@ -122,6 +294,9 @@ The full history, one row per change with the reason and the backup folder, is i
 - Fit proposals after the song is picked: hold or trim the shot before the payoff by under 0.5 s, move the biggest hits onto beats, or shift the song's section start. Approved together; video edits go into the plan's draft edit and the plan goes back to draft.
 - Limits: Studio does not detect singing, so `vocal_spans` stay empty for new songs; section edges are loudness changes, not timbre; tempo can read double or half (check by ear).
 
+## 2026-12-12 05:05: Music bank catalog (kb, packs and cards; no code)
+- The 8 songs in music source measured once into kb/shenmei/songs.md and songs-data.json; loaded for music_video projects; song shortlist at source, lock after the rough cut (editing.md). Scanner, matcher and Cut tab: AGE-462.
+
 ## 2026-12-12 02:11: Cut check, anchor cut, retention import (AGE-461 items 6 to 8)
 - AGE-461 items 6, 7, 8.
 - Cut check (`bin/cut_check.py`, printed by `lgc.py check`, saved as `qc/<render>-cutcheck.json`, and handed to the Editor review and the independent checker with the joins sheets): six dimensions, each with a time on every finding. Opening (movement in the first 0.5 s, black at frame 1, time of the first face), story (planned shots present and in order, and where each lands), rhythm (lengths against the plan, bursts with no rest, twin long holds), joins (last frame before and first frame after every cut on a sheet, with the brightness change), sound and picture (each sound onset against the nearest picture hit, in frames), text (burned subtitles read back with OCR against the script, and reading time). Studio measures; the Editor and checker judge; nothing fails an export by itself. Chinese OCR data is in `pipeline/models/tessdata`; the OCR needs `tesseract` installed, and says "not run" when it is missing.
@@ -138,11 +313,19 @@ The full history, one row per change with the reason and the backup folder, is i
 - Cause: the review must carry `cause` (input_still, prompt_abstract, rule_conflict, model_limit, reference_copied, sound_picture_conflict, other) on revise and reject, or it fails. Grace's reject on a beat card is one tap per cause (the reviewer's pick is highlighted); `takes.csv` `failure_reasons` is written as `cause: note`; the Seedance engineer's direction and prompt tasks read `inputs/past-causes.yaml` (this group's rejects first).
 - Evidence checker timestamps may fall on the 8 fps strips. Independent checker card: sound only from supplied audio evidence.
 
+## 2026-12-12 01:55: Quality gates for every video (kb, packs and cards; no code)
+- kb/craft/quality-gates.md: take check (three frames, zoom on hands and faces, scene light row, sound alone, verdict card with cause), cut check (six dimensions weighted by type), release rights, drop-off at learn. Loaded at video_review, output_check, edit_planning and edit_review.
+- team/stills-check-method.md items 6 and 7 (live in the stills check runner). Card pointers for five seats. Code gaps in AGE-461.
+
 ## 2026-12-11 22:55: References filed for a person are sent with their shots; Add to this shot fixed
 - Grace, Dec 11 (patch from luozhen-yangye-3): a picture added on the References tab "For 罗真" is filed under a Latin id with `character: 罗真`, but stills and takes only read `cast:`, so drawers said "Masters sent with it: none" and the first six stills came back with the wrong people. `videogen.master_people` reads both `cast:` and `character:`; stills (`images.shot_ref_ids`) and takes use it. A `refs` entry like `height_pair: what it must match` is read by its id.
 - A setup named "钥匙圈insert" counts as an insert (it gets no character master).
 - "Add to this shot" no longer fails on shots whose `refs:` is already a list, or whose `set:` holds a line break: a field runs until the shot's next key (`ui.set_shot_field`, `field_end`).
 - tests/test_character_masters.py (new) and more cases in tests/test_set_shot_field.py.
+
+## 2026-12-11 21:00: Cut check covers logic and sound, for every route (kb and card; no code)
+- kb/craft/quality-gates.md section 2: new Logic row (one tile per shot; effect after cause; nothing undoes itself; setups paid off) and Sound row (loudness, true peak, song found each second, level relative to the song). New rule: the check runs on cuts built outside Studio too.
+- kb/craft/editing.md export QC line and team/cards/editor.md point at it. Found on the Nordic MVs: cuts at -9 LUFS peaking above 0 dB, a dissolve shown before its moment, a fall cut straight to standing.
 
 ## 2026-12-11 07:20: Re-plan one scene: files named by the scene's number (AGE-445)
 - Tester Dec 11 2:18 am: "Re-plan this scene's shots" failed on luozhen-yangye-3 with FileNotFoundError: the scene id ("第2场+第3场 · 公寓（玄关/客厅/走廊）") went into the names of the system file, receipt and turn, and its "/" made a path.

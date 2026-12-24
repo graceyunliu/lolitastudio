@@ -1,0 +1,24 @@
+zilangjun-couple-in-car
+Source: 小红书, 子朗君, AI韩剧, 52 likes. Seen Dec 23, 2026 (Grace's screen recording). AI video.
+Measured by software; nobody listened. Speech lines are machine transcripts and contain errors (video 9: 愿 is almost certainly 怨).
+
+Length 44.4 s, 16 shots, median 2.50 s, longest 4.1 s
+Cuts: [2.43, 4.7, 7.13, 10.3, 12.53, 16.63, 19.8, 21.93, 25.63, 29.47, 32.73, 35.23, 37.57, 40.4, 42.43]
+
+Camera per shot (percent of frame per second): 14/16 near still
+ 0.0-2.4 pull out 3%/s act1 | 2.4-4.7 locked/near still act2 | 4.7-7.1 locked/near still act1 | 7.1-10.3 locked/near still act1 | 10.3-12.5 locked/near still act1 | 12.5-16.6 locked/near still act1 | 16.6-19.8 locked/near still act2 | 19.8-21.9 locked/near still act1 | 21.9-25.6 locked/near still act2 | 25.6-29.5 locked/near still act1 | 29.5-32.7 locked/near still act1 | 32.7-35.2 locked/near still act1 | 35.2-37.6 push in 16%/s + left 12 + up 9 act8 | 37.6-40.4 locked/near still act2 | 40.4-42.4 locked/near still act2 | 42.4-44.4 locked/near still act2
+
+Sound (voice split from the rest, dB per half second): bed under speech -21.0 voice -17.0 bed no speech -17.0 speech share 76%
+voc [-26, -19, -29, -35, -41, -51, -47, -46, -54, -57, -65, -66, -19, -15, -13, -16, -23, -57, -71, -16, -24, -24, -15, -15, -17, -22, -20, -24, -16, -31, -17, -15, -16, -41, -20, -20, -22, -15, -16, -20, -21, -23, -41, -23, -16, -16, -22, -21, -17, -17, -18, -22, -28, -21, -21, -14, -16, -15, -17, -22, -26, -21, -19, -16, -16, -19, -36, -25, -27, -34, -21, -12, -14, -16, -15, -14, -18, -20, -29, -16, -15, -29, -54, -14, -13, -14, -18, -13, -17]
+bed [-15, -19, -19, -17, -12, -17, -12, -17, -16, -12, -12, -17, -13, -19, -21, -21, -13, -17, -18, -22, -23, -20, -23, -25, -25, -22, -26, -26, -22, -22, -27, -23, -31, -21, -22, -20, -27, -23, -25, -27, -27, -20, -25, -20, -25, -29, -20, -20, -24, -21, -26, -23, -25, -20, -26, -23, -24, -27, -20, -20, -23, -22, -21, -28, -30, -21, -21, -20, -13, -17, -13, -17, -14, -19, -13, -17, -18, -18, -12, -19, -13, -16, -18, -13, -13, -20, -13, -20, -19]
+accents [1.0, 4.0, 7.1, 8.6, 10.2, 34.8, 39.4, 40.9]
+
+Lines:
+9.4 to 12.8: 저기, 우리 어디까지 가는 거야?
+14.0 to 16.8: 왜? 내가 널 납치라도 할까 봐?
+18.4 to 20.0: 그럴 뱃장은 있고?
+22.2 to 23.4: 어디 가고 싶어?
+24.1 to 25.8: 네가 가고 싶은 곳으로 가자
+27.4 to 29.7: 그럼 내가 계속 앞으로만 가자고 하면?
+31.4 to 33.0: 그럼 계속 가는 거지?
+41.1 to 44.4: 나 지금처럼 가장 가까이

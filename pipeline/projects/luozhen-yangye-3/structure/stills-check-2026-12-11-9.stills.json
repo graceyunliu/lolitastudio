@@ -1,0 +1,20 @@
+{
+ "S07_start_c15.png": {
+  "props": {
+   "front_door": {
+    "detail": "Dark walnut slab, black bar handle on the right, dark barrel hinges on the left as seen from inside, flat slim frame, closed as the prop state requires; matches the master in shape, material and colour",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "Stacked on the floor left of the front door as the plan asks, worn kraft with tape seams, top box open showing plain blue grey book spines, bottom box closed; the stack reads a little taller than the 40 by 30 by 30 spec but that is within the near perspective",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "69e482d3b703bf44119045ac04fa5cfeedead44d",
+  "shot": "S07",
+  "size": 3109337,
+  "verdict": "REDO"
+ }
+}

@@ -26,3 +26,15 @@ library_setting: any
 ## Costume sheet labels
 
 For costume design sheets (see `../guzhuang/formulas.md`, F1): generate the garment with no text, then render the calligraphy title, swatches and leader-line labels from an HTML template so Chinese text is always exact.
+
+## YouTube Shorts: opening text (fantasy romance study, Grace's picks Dec 19)
+
+YouTube only until another platform tests it (Platform scope, `../README.md`). Who uses it: Editor and Copywriter at the edit and release gates, with the openings in `../story/structure.md` (Voiceover openings, Shorts openings). Inferences from one search until our own posts test them.
+
+- **Text that contradicts the picture.** Three or four words, in caps, that say the opposite of what the face shows ("I HATE HER" over his adoring look). The gap is the hook. Short loops (8 s) carry it.
+- **A question pinned for the whole Short.** One question in a box at the top, on screen from frame 1 to the end; dialogue lines appear under it. Keep the faces below it.
+- **A word-by-word reveal on a reaction close-up.** Large serif, upper third, one dialogue line at a time ("HE'S A KING?"). Count reading time from the moment the line is complete.
+- **Her first-person situation line.** One captioned sentence of her voice that states the premise, then cut to the past.
+- **Not ours:** the big white text in a black box, bottom left, is the look of the male/male channels that fill #fantasyromance; the man-and-woman hits barely use it.
+- Our hook text already follows these: the ink-column style and the rules above about faces, hands and reading time still apply.
+Source: `sources/20261219_yt-fantasy-romance-shorts.md`.

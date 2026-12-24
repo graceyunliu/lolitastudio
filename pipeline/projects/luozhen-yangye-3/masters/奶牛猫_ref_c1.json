@@ -1,0 +1,27 @@
+{
+ "prompt": "Reference sheet for the animal 奶牛猫: the same animal shown twice side by side, a full side view and a three-quarter front view, sitting, plain light grey studio background, soft even light, photoreal. Follow this character bible exactly (face anchors first; where it lists looks for different scenes, use the look for the most scenes):\n身份: 罗真与杨也养了几年的猫，本集按 story.md 选定方向（D1-grounded）只作'字面意义上的宠物'出现，不暗示它日后的物件链/隐喻身份。\n外观标记（固定，供全系列延续）: 短毛家猫，白色为底色，左眼和左耳整片黑斑如'眼罩'，背部一块黑色'鞍状'斑，尾尖纯黑；胸口、腹部、四足白色；黄绿色眼睛；成年中等体型。\n姿态签名: B07从沙发跳下跟着杨也走到门口，在他脚边坐下；B21他出门后，猫留在原地坐着看门，不跟出去；B24仍坐在同一位置看着关上的门——它替罗真做了她不肯做的动作（story.md原文）。\n成本备注: 暂不做完整四视图 master，只用上面的文字标记锁定外观一致性，待后续集数它成为剧情道具时再升级为正式 master（见 open_questions）。\n\nFraming Wide 16:9 landscape frame. No text, no labels, no captions.",
+ "refs": [],
+ "model": "gpt-image-2.5-flare",
+ "still_model": "openai_flare",
+ "provider": "openai",
+ "size": "2048x1152",
+ "quality": "high",
+ "prediction": "openai-1796974461-1",
+ "est_cost": 0.1502,
+ "cost_usd": 0.04419,
+ "cost_src": "usage",
+ "usage": {
+  "input_tokens": 360,
+  "input_tokens_details": {
+   "image_tokens": 0,
+   "text_tokens": 360
+  },
+  "output_tokens": 1413,
+  "output_tokens_details": {
+   "image_tokens": 1413,
+   "text_tokens": 0
+  },
+  "total_tokens": 1773
+ },
+ "usage_images_in_call": 1
+}

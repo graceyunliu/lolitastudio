@@ -47,3 +47,4 @@ blocker true when a viewer would be confused. You never write the shots; the Cin
 
 <!-- pack-read shot_planning,storyboard_planning kb/craft/action-principles.md when=fight -->
 <!-- pack-read shot_planning,storyboard_planning kb/craft/dialogue-scenes.md when=dialogue -->
+- **Take check (every clip, Dec 11):** `kb/craft/quality-gates.md` section 1: three frames first, zoom on hands, faces and text, the scene's takes side by side for light, sound on its own, and a verdict card with the cause in `takes.csv`. Stills: `team/stills-check-method.md` items 6 and 7.

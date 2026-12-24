@@ -1,0 +1,40 @@
+{
+ "S09_start_c4.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "The pair he carries matches the master: kraft brown, softened corners, clear tape patches, upper box open with its flaps up; the books are not visible because the open top faces away. A blurred tan shape with box corners also sits on the floor behind her shoulder at mid left, which would be the same prop a second time.",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "648bb57871e37df5ddef4eaf99f1b8766d87b9d4",
+  "shot": "S09",
+  "size": 2650581,
+  "verdict": "REDO"
+ },
+ "S09_start_c5.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "The pair he carries matches the master in kraft colour, worn corners, clear tape and the open upper box. But a second identical stack, top box open with blue grey book spines, stands on the floor at the left, so the prop appears twice and the floor stack contradicts the lifted state set in S08.",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "dd97f5fa023900fb2a327bbe999f6ddb71506f36",
+  "shot": "S09",
+  "size": 2767673,
+  "verdict": "FIX"
+ },
+ "S15_start_c4.png": {
+  "sha1": "3c99b000559b827d04c75ba29054fcbde81a8d2e",
+  "shot": "S15",
+  "size": 2674031,
+  "verdict": "FIX"
+ },
+ "S15_start_c5.png": {
+  "sha1": "ed7d25ca3801ceb5a883e14ef0f7d32bcd64a5c4",
+  "shot": "S15",
+  "size": 2689710,
+  "verdict": "FIX"
+ }
+}

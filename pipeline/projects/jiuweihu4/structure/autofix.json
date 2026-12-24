@@ -1,24 +1,24 @@
 {
  "run": {
   "state": "done",
-  "started": "2026-11-28T02:05:55",
+  "started": "2026-12-16T20:26:42",
   "spent": 0.0,
   "max": 1.0,
   "model": "atlas_flare",
   "rounds": 2,
-  "check": "structure/stills-check-2026-11-28-4.md",
+  "check": "structure/stills-check-2026-12-16.md",
   "checks": [
-   "structure/stills-check-2026-11-28-4.md"
+   "structure/stills-check-2026-12-16.md"
   ],
-  "msg": "Auto-fix done: 0 stills sent, $0.00; for you: S02. Nothing was approved.",
-  "finished": "2026-11-28T02:05:55"
+  "msg": "Auto-fix done: 0 stills sent, $0.00; for you: S05. Nothing was approved.",
+  "finished": "2026-12-16T20:26:42"
  },
  "shots": {
-  "S02": {
+  "S05": {
    "state": "grace",
-   "reason": "the stills check gave no fix line Studio can read; fix it in ChatGPT",
+   "reason": "the camera is at the two figures' eye height looking up a sheer wall while the spec wants a high wide from behind looking down, and the rock is not the promontory of S05 end gpt1 or the flat shelf of S06; since shots.yaml already names S05_end_gpt1.png as this shot's start frame, whether S05 needs a new start still at all is Grace's call",
    "round": 0,
-   "t": 1795849555.628653,
+   "t": 1797470802.4373891,
    "rounds": 2
   }
  }

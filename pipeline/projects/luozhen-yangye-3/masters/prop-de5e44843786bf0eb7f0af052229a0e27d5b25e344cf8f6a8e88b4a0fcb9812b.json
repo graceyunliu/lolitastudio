@@ -1,0 +1,27 @@
+{
+ "prompt": "Create a single isolated reference photograph of this object: 一个小金属圈，两把钥匙，一块磨旧发暗的牛皮挂牌. Physical size: 约4cm金属圈直径，挂牌约3cm×2cm. Show its complete shape, material and colour. Seamless plain light-grey studio background, with no room, furniture, scenery, people, text or other objects. If a source image is attached, use it for object identity only, removing its entire environment.",
+ "references": [],
+ "model": "gpt-image-2.5-flare",
+ "still_model": "openai_flare",
+ "provider": "openai",
+ "size": "2048x1152",
+ "quality": "high",
+ "prediction": "openai-1796974752-1",
+ "est_cost": 0.1494,
+ "cost_usd": 0.04293,
+ "cost_src": "usage",
+ "usage": {
+  "input_tokens": 108,
+  "input_tokens_details": {
+   "image_tokens": 0,
+   "text_tokens": 108
+  },
+  "output_tokens": 1413,
+  "output_tokens_details": {
+   "image_tokens": 1413,
+   "text_tokens": 0
+  },
+  "total_tokens": 1521
+ },
+ "usage_images_in_call": 1
+}

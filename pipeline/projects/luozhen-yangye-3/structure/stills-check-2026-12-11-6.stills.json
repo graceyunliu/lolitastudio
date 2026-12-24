@@ -1,0 +1,118 @@
+{
+ "S01_start_c7.png": {
+  "props": {
+   "artwork": {
+    "detail": "thin black frame, blue grey ink wash with the dark mass at the right, lit by one soft spot from above, alone on the far wall, about the planned 1.3m by 1.8m",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-2d38b72b40efe9abeba510a4567563a8d9c523c39313efc7e6b5a10a80c903ed.png",
+    "verdict": "SAME"
+   },
+   "bench": {
+    "detail": "backless light oak bench, slab legs, low stretcher rail, against the left wall about a third along, empty",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-5125c6a5492c9fdc117202679ed941d32d4cb1aa7a4a8217ebdbd3d366c9876d.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "701fb4c77b6c8214ca728b815d42845395d8f6d1",
+  "shot": "S01",
+  "size": 2690639,
+  "verdict": "REDO"
+ },
+ "S01_start_c8.png": {
+  "props": {
+   "artwork": {
+    "detail": "same framed ink wash and spot, the dark wash sits a little lower and heavier at the bottom left than the reference, nothing that reads on screen",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-2d38b72b40efe9abeba510a4567563a8d9c523c39313efc7e6b5a10a80c903ed.png",
+    "verdict": "SAME"
+   },
+   "bench": {
+    "detail": "same bench and build, nearer camera so larger in frame, still empty and on the left wall",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-5125c6a5492c9fdc117202679ed941d32d4cb1aa7a4a8217ebdbd3d366c9876d.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "ba00a1e3ec1f54e7c9735859408c90d454fc7605",
+  "shot": "S01",
+  "size": 2745424,
+  "verdict": "REDO"
+ },
+ "S07_start_c6.png": {
+  "props": {
+   "front_door": {
+    "detail": "dark walnut slab, black bar handle at the right, hinges on the left seen from inside, closed",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "stacked on the floor left of the front door as planned, but the top box is taped shut with no open flaps and no blue grey book spines, where the reference has the top box open with spines showing",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "DIFFERENT"
+   }
+  },
+  "sha1": "0bde4e922b8fa96e9cdc887658b7088f696bd655",
+  "shot": "S07",
+  "size": 3064783,
+  "verdict": "REDO"
+ },
+ "S07_start_c7.png": {
+  "props": {
+   "front_door": {
+    "detail": "same walnut slab, black bar handle right, hinges left, closed",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "two soft cornered kraft boxes stacked left of the door, top one open, blue grey book spines showing, old tape marks on both",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "1e9169b4919d2e857a613c22ca8878240278f47c",
+  "shot": "S07",
+  "size": 3008195,
+  "verdict": "REDO"
+ },
+ "S07_start_c8.png": {
+  "props": {
+   "front_door": {
+    "detail": "same walnut slab, black bar handle right, hinges left, closed",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "same stack and size against the door, top box open with blue grey spines, worn tape",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "261a22d9db73b076a3feb6bd5062993c2c05dad7",
+  "shot": "S07",
+  "size": 2936093,
+  "verdict": "REDO"
+ },
+ "S26_start_c5.png": {
+  "props": {
+   "key_ring": {
+    "detail": "small metal split ring, two worn silver keys, dark brown leather tag with a rivet, lying untouched on the table near corner",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-de5e44843786bf0eb7f0af052229a0e27d5b25e344cf8f6a8e88b4a0fcb9812b.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "ec57b522798373c20819ac8b8b79fe06a4567e28",
+  "shot": "S26",
+  "size": 2733472,
+  "verdict": "KEEP"
+ },
+ "S26_start_c6.png": {
+  "props": {
+   "key_ring": {
+    "detail": "same ring, two keys and dark worn leather tag, untouched on the table",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-de5e44843786bf0eb7f0af052229a0e27d5b25e344cf8f6a8e88b4a0fcb9812b.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "60f1bcf80bb7be26da5f41d2b272180d1d8906ce",
+  "shot": "S26",
+  "size": 2580477,
+  "verdict": "KEEP"
+ }
+}

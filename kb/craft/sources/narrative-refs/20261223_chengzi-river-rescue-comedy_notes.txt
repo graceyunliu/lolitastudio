@@ -1,0 +1,26 @@
+chengzi-river-rescue-comedy
+Source: 小红书, AI橙子同学, 882 likes, 714 saves; tutorial after 16 s, recording stops at 24 s of 2:18. Seen Dec 23, 2026 (Grace's screen recording). AI video.
+Measured by software; nobody listened. Speech lines are machine transcripts and contain errors (video 9: 愿 is almost certainly 怨).
+
+Length 24.3 s, 11 shots, median 2.00 s, longest 3.2 s
+Cuts: [2.23, 4.23, 5.93, 7.4, 8.47, 11.7, 13.17, 16.4, 19.33, 22.37]
+
+Camera per shot (percent of frame per second): 2/11 near still
+ 0.0-2.2 push in 10%/s + left 2 act5 | 2.2-4.2 push in 4%/s act2 | 4.2-5.9 down 4 act4 | 5.9-7.4 push in 3%/s + up 9 act9 | 7.4-8.5 locked/near still act3 | 8.5-11.7 push in 8%/s act3 | 11.7-13.2 pull out 3%/s + right 14 + up 15 act15 | 13.2-16.4 push in 15%/s + left 8 + up 13 act11 | 16.4-19.3 push in 5%/s act5 | 19.3-22.4 right 12 + down 4 act10 | 22.4-24.3 locked/near still act6
+
+Sound (voice split from the rest, dB per half second): bed under speech -37.0 voice -15.0 bed no speech -22.0 speech share 73%
+voc [-67, -14, -12, -14, -28, -64, -13, -18, -52, -15, -16, -15, -26, -14, -17, -20, -13, -19, -15, -14, -16, -69, -76, -77, -53, -32, -35, -58, -52, -60, -27, -12, -13, -13, -13, -12, -15, -13, -13, -15, -15, -18, -16, -15, -19, -15, -16, -15, -16]
+bed [-28, -29, -41, -44, -31, -22, -31, -32, -27, -35, -43, -30, -22, -28, -36, -31, -41, -26, -26, -44, -36, -22, -21, -18, -19, -16, -18, -29, -32, -37, -47, -55, -58, -52, -41, -41, -45, -38, -41, -36, -35, -37, -35, -34, -35, -37, -44, -46, -38]
+accents [0.3, 0.9, 1.9, 14.4, 19.7, 20.3, 22.3, 24.1]
+
+Lines:
+0.5 to 2.5: 姑娘既已碰過我的身子
+2.5 to 4.5: 我便娶你為妻
+4.5 to 6.5: 不用 我只是救人
+6.5 to 8.5: 姑娘放心 即便日後納妾
+8.5 to 10.5: 我也會給你留個位置
+10.5 to 16.4: 早知道撈條魚上來了
+16.4 to 18.4: 這種古偶如光濾鏡的AI短劇
+18.4 to 20.4: 畫面微美 劇情卻有點荒誕
+20.4 to 22.4: 是不是還挺有意思的
+22.4 to 24.4: 其實很多時候咱們不缺好的創意

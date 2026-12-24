@@ -19,7 +19,9 @@
       "Read(//sessions/rcw-01buvwxr2uwx26reycsmexmh/mnt/lolitagc/_to_delete/**)",
       "Read(//sessions/rcw-01buvwxr2uwx26reycsmexmh/mnt/lolitagc/pipeline/.env)",
       "Read(//sessions/rcw-01buvwxq3jnqhbzjv2m6xn89/mnt/lolitagc/_to_delete/**)",
-      "Read(//sessions/rcw-01buvwxq3jnqhbzjv2m6xn89/mnt/lolitagc/pipeline/.env)"
+      "Read(//sessions/rcw-01buvwxq3jnqhbzjv2m6xn89/mnt/lolitagc/pipeline/.env)",
+      "Read(//sessions/rcw-01buvwxpodiogqv3btv6he1u/mnt/lolitagc/_to_delete/**)",
+      "Read(//sessions/rcw-01buvwxpodiogqv3btv6he1u/mnt/lolitagc/pipeline/.env)"
     ]
   },
   "disableAllHooks": true

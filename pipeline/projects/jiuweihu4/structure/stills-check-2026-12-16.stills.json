@@ -1,0 +1,14 @@
+{
+ "S02_start_gpt2.png": {
+  "sha1": "6a0eabfc9be662e1d990d13c49440996011d07c9",
+  "shot": "S02",
+  "size": 2152771,
+  "verdict": "KEEP"
+ },
+ "S05_start_gpt2.png": {
+  "sha1": "c45c776bb9dae09af78c94b75a08bb3b6ca6a3ac",
+  "shot": "S05",
+  "size": 2415222,
+  "verdict": "REDO"
+ }
+}

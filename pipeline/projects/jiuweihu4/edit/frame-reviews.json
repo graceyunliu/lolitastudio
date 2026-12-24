@@ -1,0 +1,18 @@
+{
+ "clips": {},
+ "cuts": {
+  "main:export": [
+   {
+    "id": "c9fa6f81984804ec37b1",
+    "file": "montage-v12.mp4",
+    "mode": "full",
+    "frames": 720,
+    "review": "done",
+    "at": "2026-12-16T20:58:55",
+    "round": 0,
+    "opened": 12,
+    "outcome": "no issue raised"
+   }
+  ]
+ }
+}

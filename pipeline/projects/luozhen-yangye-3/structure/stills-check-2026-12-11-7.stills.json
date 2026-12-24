@@ -1,0 +1,136 @@
+{
+ "S01_start_c10.png": {
+  "props": {
+   "artwork": {
+    "detail": "Misty blue grey wash, no figures and no text, thin black frame, dark mass at the right edge, lit by one soft spot, hung alone and centred on the far wall, about 1.9m wide against her shoulder width",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-2d38b72b40efe9abeba510a4567563a8d9c523c39313efc7e6b5a10a80c903ed.png",
+    "verdict": "SAME"
+   },
+   "bench": {
+    "detail": "Backless light oak plank with slab legs, on the left wall about a third along, roughly 1.6m, no back and no cushion as the master shows",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-5125c6a5492c9fdc117202679ed941d32d4cb1aa7a4a8217ebdbd3d366c9876d.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "2ff37e66cb4f7028aa8ccec876ff6c1fef0e9de9",
+  "shot": "S01",
+  "size": 2470383,
+  "verdict": "FIX"
+ },
+ "S01_start_c9.png": {
+  "props": {
+   "artwork": {
+    "detail": "Same canvas and thin black frame as the master, same soft spot; it reads nearer 2.4m wide against her height, a little larger than the 1.8m in scenes.yaml",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-2d38b72b40efe9abeba510a4567563a8d9c523c39313efc7e6b5a10a80c903ed.png",
+    "verdict": "SAME"
+   },
+   "bench": {
+    "detail": "Only the right half shows past the man's shoulder, same light oak backless plank and slab leg, same left wall position",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-5125c6a5492c9fdc117202679ed941d32d4cb1aa7a4a8217ebdbd3d366c9876d.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "3386bc2ca99ebd67716826250b7060680881dd0f",
+  "shot": "S01",
+  "size": 2652178,
+  "verdict": "KEEP"
+ },
+ "S07_start_c10.png": {
+  "props": {
+   "front_door": {
+    "detail": "Dark walnut flush slab in a walnut casing, closed, long black bar handle on the right of the leaf, black barrel hinges on the left, opens inward",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "Two kraft boxes stacked on the floor, soft corners, tape patches, top box open with plain blue grey book spines upright; the top box reads slightly larger against the lower one than in the master",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "c6eb93ee3f5da5c6aa1ba0c45156d60771021fbe",
+  "shot": "S07",
+  "size": 3037968,
+  "verdict": "REDO"
+ },
+ "S07_start_c11.png": {
+  "props": {
+   "front_door": {
+    "detail": "Same walnut slab and casing, closed, black bar handle right, hinges left",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "Same stack, soft corners, tape patches, top box open with blue grey spines, no readable text on the spines",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "65e9f1f588bd0abb7f899998916ad7bb006fa107",
+  "shot": "S07",
+  "size": 3023859,
+  "verdict": "KEEP"
+ },
+ "S07_start_c12.png": {
+  "props": {
+   "front_door": {
+    "detail": "Same walnut slab and casing, closed, black bar handle right, hinges left",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "Same stack at the far left, top box open with blue grey spines; the two boxes read closer in size than the master's smaller top box",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "08d867f09c2ce87803bc62b477df8e7fe92634df",
+  "shot": "S07",
+  "size": 3094679,
+  "verdict": "REDO"
+ },
+ "S07_start_c9.png": {
+  "props": {
+   "front_door": {
+    "detail": "Same walnut slab and casing, closed, black bar handle right, hinges left, seen more side on than the master",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "Same stack between the door and the arch wall, top box open with blue grey spines, worn corners and tape patches",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "d27298c306c1968934d3b24ea3741e251e7ddaae",
+  "shot": "S07",
+  "size": 3010899,
+  "verdict": "KEEP"
+ },
+ "S12_start_c1.png": {
+  "props": {
+   "key_ring": {
+    "detail": "Small worn metal split ring, two silver keys, dark brown worn leather tag with a metal rivet and contrast stitching, no text, untouched on the near corner of the table",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-de5e44843786bf0eb7f0af052229a0e27d5b25e344cf8f6a8e88b4a0fcb9812b.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "56bacd4d02eb91ded503fbf498a568fe124a2af9",
+  "shot": "S12",
+  "size": 2398525,
+  "verdict": "KEEP"
+ },
+ "S12_start_c2.png": {
+  "props": {
+   "key_ring": {
+    "detail": "Same ring, two keys and riveted brown leather tag, same orientation with the tag to the right, untouched on the near corner",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-de5e44843786bf0eb7f0af052229a0e27d5b25e344cf8f6a8e88b4a0fcb9812b.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "fe2ab91e42dfea83b4d54d940ebc50d5ec766644",
+  "shot": "S12",
+  "size": 2451902,
+  "verdict": "KEEP"
+ }
+}

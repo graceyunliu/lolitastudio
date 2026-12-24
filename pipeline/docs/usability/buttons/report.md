@@ -1,11 +1,12 @@
-# Every button clicked (2026-12-10 08:13)
+# Every button clicked (2026-12-10 23:39)
 
-Throwaway copy of jiuweihu4, 1512x793. 40 buttons clicked; 0 did nothing; 0 errored.
+Throwaway copy of jiuweihu4, 1512x793. 43 buttons clicked; 1 did nothing; 0 errored.
 
 | Tab | Button | What happened | Screenshot |
 |---|---|---|---|
+| story | Redo | does nothing | story-000.png |
 | story | Redo | changed the page |  |
-| story | Redo | changed the page |  |
+| story | Redo | sent a request |  |
 | story | Assign Visual bibles | showed a message |  |
 | refs | Unapprove | showed a message |  |
 | refs | Remove | asked to confirm (cancelled by the test) |  |
@@ -23,6 +24,8 @@ Throwaway copy of jiuweihu4, 1512x793. 40 buttons clicked; 0 did nothing; 0 erro
 | refs | Remove | asked to confirm (cancelled by the test) |  |
 | refs | Unapprove | showed a message |  |
 | refs | Remove | asked to confirm (cancelled by the test) |  |
+| scenes | Run blocking | showed a message |  |
+| scenes | Rebuild sheets | showed a message |  |
 | shots | all 11 | changed the page |  |
 | shots | planned 1 | changed the page |  |
 | shots | frames to review 1 | sent a request |  |
@@ -37,7 +40,7 @@ Throwaway copy of jiuweihu4, 1512x793. 40 buttons clicked; 0 did nothing; 0 erro
 | cut | Create edit plan | showed a message |  |
 | bridge | Pick stills | opened a dialog |  |
 | bridge | Copy prompt | showed a message |  |
-| bridge | Open ChatGPT | showed a message |  |
+| bridge | Open ChatGPT | sent a request |  |
 | bridge | Show in Finder | showed a message |  |
 | bridge | Show inbox in Finder | showed a message |  |
 | jobs | Check now | showed a message |  |

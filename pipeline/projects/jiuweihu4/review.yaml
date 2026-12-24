@@ -1,3 +1,4 @@
+# Written by `lgc.py ui`: approvals per version, merged over shots.yaml by lgc.load(). Safe to edit by hand.
 _:
   S05:
     flags_ok: true
@@ -27,6 +28,14 @@ _:
   S02:
     review_note: 'Unhidden 2026-11-29: Grace''s Dreamina clip S02_v1 used in montage
       v6.'
+    keeper_still: S02_start_gpt2.png
+    status: stills_approved
+    start_image_sha1: 6a0eabfc9be662e1d990d13c49440996011d07c9
+    start_approved_by:
+      by: grace
+      via: studio page
+      at: '2026-12-16T20:27:46'
+    reviewed: '2026-12-16T20:27:46'
   S03:
     status: motion_ready
     keeper_still: S03_start_gpt1.png

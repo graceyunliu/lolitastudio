@@ -44,3 +44,5 @@ Follow team/house-rules.md. Speak only when you change the direction; otherwise 
 <!-- pack-read prompt_direction kb/craft/techniques.yaml -->
 <!-- pack-read prompt_direction kb/shenmei/palettes.md -->
 <!-- pack-read prompt_direction kb/shenmei/taste-profile.md -->
+- **Song shortlist at source (Dec 11):** pick by feeling and world from `kb/shenmei/songs.md` with the Showrunner; never re-measure a bank song.
+- **Screening review (Dec 14):** at the screening review, give at most three notes on feeling against the intent and, for music videos, the take's own sound under the song, through principles 1 and 4 in `kb/craft/quality-gates.md` section 2b.

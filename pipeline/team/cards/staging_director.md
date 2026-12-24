@@ -61,3 +61,4 @@ Follow team/house-rules.md. Speak only when you change the direction; otherwise 
 
 <!-- pack-read staging kb/craft/staging.md -->
 <!-- pack-read staging kb/craft/dialogue-scenes.md when=dialogue -->
+- **Choice beats (Dec 17):** stage the lead's choice so what they would lose is in frame or in their eyeline (`kb/story/structure.md` principle 3).

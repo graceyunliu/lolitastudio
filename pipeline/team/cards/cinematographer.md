@@ -53,3 +53,11 @@ reads the cuts as a viewer would. Fix by the smallest change, keep shot ids that
 <!-- pack-read shot_planning,storyboard_planning kb/craft/action-principles.md when=fight -->
 <!-- pack-read shot_planning,storyboard_planning kb/craft/fight-rhythm.md when=fight -->
 <!-- pack-read shot_planning,storyboard_planning kb/craft/dialogue-scenes.md when=dialogue -->
+- **Take check light and framing (Dec 11):** `kb/craft/quality-gates.md` section 1, items 1 and 3: first and last frames against the start still and the planned end framing; the scene's takes side by side for light direction, colour temperature and shadows.
+- **Screening review (Dec 14):** at the screening review, give at most three notes on motion, speed and how bodies move, through principles 2, 3 and 5 in `kb/craft/quality-gates.md` section 2b.
+
+## Principles added Dec 19 (pointers only)
+
+- Wides: rare and on purpose; count them at the shot plan and give each a job (`kb/craft/composition.md`, Wides; L091). One lever per beat for the feeling (`kb/craft/quality-gates.md` 2b, the lever; L092).
+- Fights: ride-along tracking, follow the fall, scale contrast, eye close-up at each turn, rise-into-frame reveal (deck cards; R35, Dec 21; L097).
+- Fixed visual anchor across scenes when one beat repeats (`kb/craft/composition.md`; Dec 21).

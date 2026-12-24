@@ -1,0 +1,37 @@
+# Stills check: 罗真与杨也 · plan test (2026-12-11)
+
+Claude, working from Studio as script supervisor, checked the two candidate start stills for S07 (`S07_start_c13.png`, `S07_start_c14.png`) against the layout guide `media/qc/blocking/S07_view.png` (no map file exists for this shot), the shot spec and decision line in `shots.yaml`, the floor plan, marks, cameras and palette in `scenes.yaml`, the looks in `bibles/characters.yaml`, the approved character masters and their zoomed crops, the approved same scene still of 罗真 (`S26_start_c6.png`, which is also the 客厅 master in the floor plan), and the approved prop masters for `two_boxes` and `front_door`. Nothing was changed, moved, made or approved; approvals stay with Grace.
+
+**Result: 0 KEEP, 0 FIX, 2 REDO.**
+
+## Verdicts
+
+| Shot | Still | Shape and framing | Who, where, facing | Direction, sun, geography | Identity and costume | Joins | Verdict |
+|---|---|---|---|---|---|---|---|
+| S07 | S07_start_c13.png | 16:9 at 2048x1152, wide lens with real depth, reads as the 20mm master; 罗真 on the right third, front door left of centre, arch centre right | 罗真 leans on the grey wall at the right, arms crossed, bare feet, looking left toward the arch, which fits her mark and her facing; 杨也 small and far beyond the arch, facing back toward the entry; the cat is on a sofa in the near foreground left, not on the living room sofa its mark and S08 need | No sun in scenes.yaml, interior dusk, warm grey, lamps the only sources; geography is wrong, a sofa and a second wooden table stand in the entry itself where the plan has a narrow entry, and beyond the arch is a dining room with a pendant lamp, not the S26 living room; the ceiling light over her wall is a recessed downlight, not the warm brass fixture | 罗真 matches the master face and S26 exactly, high bun with the same loose strands, deep berry knit, high waist black trousers, bare feet; 杨也 is too far to read his face, his knit reads cool mid grey rather than the misty lotus grey the shot decision names; the cat's black eye patch cannot be read as sitting over its left eye and ear at this size | Front door closed with hinges left and the black bar handle right, boxes stacked left of the door with the open top box, both as the masters; but S08 cannot play, the cat has nothing to jump down from inside the living room, and S12, S26 and S27 need the key ring table beyond the arch, not a table in the entry | **REDO** |
+| S07 | S07_start_c14.png | 16:9 at 2048x1152, wide lens with depth, reads as the 20mm master; 罗真 on the right third, door far left, arch centre | 罗真 leans on the grey wall at the right, arms crossed, bare feet, but her face and eyes are turned to the lens rather than to 杨也, which the staging asks for; 杨也 small and far in the living room by the curtain, not at the inner door of his mark; the cat is on the living room sofa, which is right | No sun in scenes.yaml, interior dusk, the only warm source should be the ceiling lamp; here the window beyond the arch is blown out white daylight, far brighter and cooler than the blue grey dusk city window of S26, and the whole frame sits a stop brighter than S26; geography is wrong, the dining table stands in the entry on the camera side of the arch instead of showing its near corner through the arch, and no closed inner door is visible on the living room back wall | 罗真 matches the master face and S26, high bun, deep berry knit, high waist black trousers, bare feet; 杨也 wears a dark coffee brown turtleneck like the master's full body, not the misty lotus grey the shot decision and the bible name, and his jeans are right; the cat's markings are too small to read the left eye patch | Front door closed, hinges left, black bar handle right, boxes stacked left of the door with blue grey spines showing, all matching the masters; but the key ring table is in the wrong room for S12, S26 and S27, and the daylight window will not cut with S26's dusk | **REDO** |
+
+## Fix lines for ChatGPT (attach the still named, then paste the line)
+
+No FIX stills in this run.
+
+~~~autofix
+S07 start c13 | REDO | auto | - | ROOM: a sofa carrying the cat and a second wooden table stand inside the entry and the space beyond the arch is a dining room with a pendant lamp, where the plan wants a narrow entry with only the closed front door, the boxes and the grey wall, and the S26 living room beyond the arch
+S07 start c14 | REDO | auto | - | ROOM: the dining table sits in the entry on the camera side of the arch instead of showing its near corner through the arch, and the window beyond is blown out daylight instead of the blue grey dusk of S26, so neither the entry nor the living room reads as the planned apartment
+~~~
+
+## Recurring props
+
+| PROP | S07_start_c13.png | two_boxes | SAME | two worn kraft boxes stacked left of the front door, top box open with flaps splayed and blue grey book spines showing, old tape marks, about knee high against the 2m door, as the master |
+| PROP | S07_start_c14.png | two_boxes | SAME | same two kraft boxes stacked left of the door, top one open with blue grey spines, taped seams, scale right against the door, as the master |
+| PROP | S07_start_c13.png | front_door | SAME | dark walnut flush slab, black vertical bar handle on the right, three black hinges on the left edge, closed, plain dark casing, as the master |
+| PROP | S07_start_c14.png | front_door | SAME | dark walnut flush slab, black vertical bar handle on the right, hinges on the left, closed, as the master |
+
+## Notes
+
+- Both candidates fail the same way, in opposite directions. c13 puts the living room furniture and the cat in the entry and a dining room beyond the arch; c14 puts the dining table in the entry and the living room beyond the arch. The plan wants one order from the lens: narrow entry with the closed front door and the boxes, then the wide arch, then the near corner of the dining table, then the low sofa with the cat, then 杨也 at the closed inner door.
+- These are candidates 13 and 14 for one start still, so the shot card, not luck, is probably what is failing. The remake prompt should say in plain words that nothing stands on the camera side of the arch, and that what shows through the arch is the S26 living room at dusk, with the dining table's near corner first.
+- The master camera mark for 玄关定机位广角 is at (-1.5, 2.0) while the front door mark is at (0, 0.9). That places the lens about 1.5m beyond the front door's plane, which reads as standing outside the apartment. This may be why every attempt invents extra room on the near side. Worth a look when Grace next opens the staging.
+- Light to watch across the scene: S26 sets the apartment at dusk, dim, with a blue grey city window and a warm dome lamp. c14's blown out white window would not cut with it. c13 is closer in mood but its pendant lit dining room is not the S26 living room.
+- 杨也's knit: the master full body wears a dark coffee brown turtleneck, while the bible and the S07 decision line both say misty lotus grey. The decision says reference pictures are for faces only, so I read misty lotus grey as the plan and marked c14's brown against it. If Grace meant the brown of the master, one line in the bible would settle it for the whole scene.
+- The two autofix rows both belong to the S07 start slot, so I named them `S07 start c13` and `S07 start c14` to keep each candidate traceable; they are in the same order as the table.

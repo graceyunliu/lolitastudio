@@ -656,3 +656,92 @@ lessons:
     confirmed: false
     evidence: kb
     checked: 2026-12-10
+  - id: L089
+    rule: "Review the first cut of every film at the clip's own frame rate before Grace sees it: scan every frame by number (kb/craft/fx/frame_scan.py: hard jumps, near-still runs of 6 frames or more, one-frame flashes), look at every frame in each flagged window, fix, re-scan. Revisions may be checked at 2 frames a second. See kb/craft/editing.md section 0c."
+    why: "aurora-lake (Dec 10): Grace, 'in the first editing pass, the whole video should be checked frame by frame, that's 24 fps; in revisions that can loosen to 2 frames a second'. The full-rate review of Studio's cut C found a one-frame white flash, 7 still runs and a late fall cut that 2 frames a second had hidden; after the fixes she said C was definitely better."
+    trigger: {phase: edit}
+    source: aurora-lake
+    confirmed: true
+    evidence: once
+    checked: 2026-12-10
+  - id: L090
+    rule: "No look, vignette or hard film grade is added to a cut by default (Studio's teal_gold for 仙侠 is off). Add one only when the footage needs it or Grace asks, and compare brightness and colour with the source on a few frames before sending."
+    why: "aurora-lake (Dec 10): Grace, version C 'is making everything look darker ... I noticed this was applied to previous videos too'. The planner added teal_gold to every 仙侠 cut: brightness matched the raw takes but the look pulled blue out and saturation down, so the night read darker and greyer; a hand-built vignette cut brightness from 84 to 66. Removed from the xianxia leans in kb/craft/techniques.yaml."
+    trigger: {phase: edit}
+    source: aurora-lake
+    confirmed: true
+    evidence: once
+    checked: 2026-12-10
+  - id: L091
+    rule: "Wides are rare and on purpose: at the shot plan count the wide shots and name each one's job (where we are, or the turn). One or two per piece plus at most one held for the turn; the rest medium or closer. See kb/craft/composition.md, Wides."
+    why: "Grace picked 'Few wides' from @花海's AI 短剧 talk (Dec 19); This Guy Edits says the same (save the wide for the moment that matters)."
+    trigger: {phase: plan}
+    source: craft
+    confirmed: true
+    evidence: kb
+    checked: 2026-12-19
+  - id: L092
+    rule: "One lever per beat: the beat card names the one or two craft choices the beat's feeling depends on (lens, angle, light); only those go into the prompt, the rest take the model's default; the take check asks whether the take got the lever right. See kb/craft/seedance-prompting.md, One lever per beat."
+    why: "Grace, Dec 19, on @花海's lens and light advice: guiding principles, not 'a hundred different details to every single beat in the prompt'."
+    trigger: {phase: plan}
+    source: craft
+    confirmed: true
+    evidence: kb
+    checked: 2026-12-19
+  - id: L093
+    rule: "Everything earns its place: before a cut goes to Grace, every shot and every line of on-screen text must give the viewer something they didn't have a second before (a fact, a feeling, a turn); text never repeats what the picture shows. See kb/craft/quality-gates.md 2b, principle 6."
+    why: "olt-relationship-mv (Dec 18): poetic lines that described the picture did not hook; @花海 (Dec 19): flat shots carry too little information. Grace asked for these as principles the agents use in production."
+    trigger: {phase: edit}
+    source: craft
+    confirmed: true
+    evidence: once
+    checked: 2026-12-19
+  - id: L094
+    rule: "YouTube Shorts only (check project.yaml platform): title = a 2 to 3 word line in caps, ideally a line of dialogue or on-screen text that changes meaning by the end (NOT TONIGHT, EXCEPT HER). The description tells the story in 3 short lines: setup, turn, payoff. Holiday or New Year stories go out ahead of the date."
+    why: "Grace's picks, Dec 20 (AlexNazarov_ai study, kb/craft/sources/20261220_alexnazarov-not-tonight.md): 'Short line replaces' the Dec 19 hook-sentence rule. His caps-line titles hold a median of 46K views and a third pass 100K."
+    trigger: {phase: release}
+    source: craft
+    confirmed: true
+    evidence: once
+    checked: 2026-12-20
+  - id: L095
+    rule: "YouTube Shorts only (check project.yaml platform): 25 to 45 s cuts; one recurring couple first (the Nordic prince and Snow), new couples later; open with one of the four Shorts openings in kb/story/structure.md, never an empty wide or a still object in the first 8 s."
+    why: "Grace's picks, Dec 19; first Short retention lost a third of viewers at a still object (4 s) and a lake wide (7 s); One Heart Studio AI holds three top-ten hits with one couple."
+    trigger: {phase: release}
+    source: craft
+    confirmed: true
+    evidence: once
+    checked: 2026-12-19
+  - id: L096
+    rule: "Fights: plan each act in a bigger place with new light (night sea, cloud vortex, dawn above the clouds, orbit), and earn the turn: a real loss, a beat of near silence on the beaten hero, then the transformation with its own light and one line naming the reversal. See kb/craft/action-principles.md rules 5 and 15."
+    why: "Grace's picks, Dec 21, from R35 Mewtwo vs. Rayquaza (kb/craft/sources/fight-refs/20261221_lyq017-mewtwo-rayquaza_notes.txt); scope: all fights."
+    trigger: {module: fight, phase: structure}
+    source: craft
+    confirmed: true
+    evidence: once
+    checked: 2026-12-21
+  - id: L097
+    rule: "Fights: the rhythm escalates. Long moving holds early (the camera riding the action: ride-along tracking, follow the fall), shorter cuts act by act, the fastest cutting (0.2 to 0.5 s) only at the climax; mark each turn with an eye close-up. See kb/craft/fight-rhythm.md phrase rule 11 and the deck cards body_parallel_truck, momentum_follow, eye_chapter_mark, scale_contrast, rise_into_frame."
+    why: "Grace's picks, Dec 21 (R35). Our hunt MV cut every beat at one speed for 30 s and did not grow."
+    trigger: {module: fight, phase: plan}
+    source: craft
+    confirmed: true
+    evidence: once
+    checked: 2026-12-21
+  - id: L098
+    rule: "Keep the picture sharp: export at the takes' own size (720x1280 today; no upscale unless a platform needs it, and then once at the end); fix a weak hit with timing before digital zoom, punch-in or shake, which soften every frame they touch. See kb/craft/editing.md 1c."
+    why: "Hunt MV v2 (native 720, no zoom or shake) measured about 50% sharper than v1 (1080 export with impact passes); Grace noticed it (Dec 22)."
+    trigger: {phase: edit}
+    source: craft
+    confirmed: true
+    evidence: once
+    checked: 2026-12-22
+    note: "Text overlays too: render the text alone with alpha and overlay it once on the cut; never re-render the cut inside the text tool (Dec 22, lost ~70% detail)."
+  - id: L099
+    rule: "Story Shorts and TikTok cuts: before the beats, pick one recognisable moment and write want, block, tell (a filmable body action, not a feeling word), viewer (the ordinary situation it matches) and beat. The opening text and title point at it, in the form that platform's own findings ask for. Mood pieces name one feeling instead. See kb/story/structure.md, The recognisable moment."
+    why: "Grace, Dec 22: build emotion, specificity and story from the 7-rules note (kb/story/sources/20261222_baokuan-7-guilv.md) into how her YouTube Shorts and TikTok videos are made. A hypothesis from a general note, not our numbers."
+    trigger: {phase: source}
+    source: craft
+    confirmed: true
+    evidence: none
+    checked: 2026-12-22

@@ -1,0 +1,102 @@
+{
+ "S09_start_c1.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "two worn kraft cartons with clear tape patches, carried at his chest, the open top turned away so no book spines show; a second open carton with blue grey spines also appears on the floor behind him, which the scene does not have",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "b2c34fcf688d6f570d9066df3b41ac2635d47462",
+  "shot": "S09",
+  "size": 2780189,
+  "verdict": "REDO"
+ },
+ "S09_start_c2.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "the same two worn kraft cartons, carried, top flaps slightly open, size right against his body",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "7c744342856671b9fd1a1481d94e7879291ec21d",
+  "shot": "S09",
+  "size": 2744526,
+  "verdict": "REDO"
+ },
+ "S15_start_c1.png": {
+  "sha1": "18c1d6aa2906a1a41bc5d91f81f76c6ae6becc14",
+  "shot": "S15",
+  "size": 2637251,
+  "verdict": "FIX"
+ },
+ "S15_start_c2.png": {
+  "sha1": "dc45a6a374949bebf995a58d5eca8f6522144c73",
+  "shot": "S15",
+  "size": 2687774,
+  "verdict": "REDO"
+ },
+ "S17_start_c1.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "the same two cartons, worn corners and tape, top box flaps standing open as in the master",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "4e8eb0daa30480f8a5fe74b20135f198df341c59",
+  "shot": "S17",
+  "size": 3063823,
+  "verdict": "FIX"
+ },
+ "S17_start_c2.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "the same two cartons, carried at his chest, the top box reads closed from this angle, which the plan does not forbid at this point",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "b2727a0d54308ab23c5bf657769845172fc28c39",
+  "shot": "S17",
+  "size": 3040500,
+  "verdict": "FIX"
+ },
+ "S23_start_c1.png": {
+  "props": {
+   "front_door": {
+    "detail": "dark walnut slab, black bar handle, black hinges on the left seen from inside, closed, matches the master",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "the same two cartons, braced at his right side and off the floor as the state asks",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "ba8c0b2b489e13a1cf199fed0a6c7c257e00ba92",
+  "shot": "S23",
+  "size": 3026734,
+  "verdict": "FIX"
+ },
+ "S23_start_c2.png": {
+  "props": {
+   "front_door": {
+    "detail": "same door, same handle and hinge side, still closed with his hand on the bar",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "the same two cartons, carried at his right side, tape and wear match the master",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "f6fd2684d423544c7a385d11392d224488b5f8cc",
+  "shot": "S23",
+  "size": 3076429,
+  "verdict": "FIX"
+ }
+}

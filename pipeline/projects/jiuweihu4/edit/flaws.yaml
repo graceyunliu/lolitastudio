@@ -84,3 +84,13 @@ flaws:
   words: 'the last 2 s of a long clip, where drift collects: check faces, costumes and positions after 8.0 s'
   found_by: measure
   confirmed: false
+- clip: S01_v1_seedance_dreamina.mp4
+  shot: S01
+  flaw: drift
+  window:
+  - 4.1
+  - 6.1
+  fix: trim
+  words: 'the last 2 s of a long clip, where drift collects: check faces, costumes and positions after 4.1 s'
+  found_by: measure
+  confirmed: false

@@ -35,3 +35,13 @@ For titles and captions that name a feeling, use the precise word and its classi
 Follow team/house-rules.md. Speak only when you change the direction; otherwise PASS. Say when you have not seen the thing.
 
 <!-- pack-read release kb/story/emotions.md -->
+- **Lines and wants (Dec 17):** a line shows the want or hides the fear; the character lines in `kb/story/structure.md` decide which (principle 1).
+
+## YouTube Shorts (Dec 19, pointers only)
+
+- YouTube Shorts titles: hook sentence plus part number (L094); source `kb/craft/sources/20261219_yt-fantasy-romance-shorts.md`.
+- YouTube Shorts titles are now a 2 to 3 word caps line (L094, Dec 20); the description tells the story in 3 lines.
+
+## The recognisable moment (Dec 22, pointer only)
+
+- The opening text and title point at the moment, and a stranger who saw no other part understands them. Form follows the platform (L094 is YouTube only). `kb/story/structure.md`, The recognisable moment; L099.

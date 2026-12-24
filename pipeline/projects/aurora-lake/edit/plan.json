@@ -1,0 +1,1036 @@
+{
+ "status": "approved",
+ "made": "2026-12-16T20:00",
+ "approved": "2026-12-16 20:01",
+ "changes": [
+  {
+   "text": "开头前11秒太长、太静了。前面节奏快一点，早点进到他抓住她手腕那一下。",
+   "date": "2026-12-16 20:00"
+  }
+ ],
+ "project": "aurora-lake",
+ "fps": 30,
+ "title": "Aurora Lake (YOU'RE MY SHELTER)",
+ "story": "The empty dock, storm wall far off, before anything happens → They hold each other, final image",
+ "direction": "开头节奏快一点，早点进到他抓住她手腕的高潮",
+ "style": "xianxia",
+ "style_words": "仙侠",
+ "mode": "music",
+ "mode_line": "Music video: cuts follow your plan and snap to the song's beats.",
+ "direction_echo": "Your direction: \"开头节奏快一点，早点进到他抓住她手腕的高潮\", so cuts stay tight and hits come in where the style allows them.",
+ "review": [],
+ "offers": [],
+ "song": {
+  "file": "youre-my-shelter-26s.wav",
+  "tempo": 73.8,
+  "beats": 29,
+  "duration": 26.0,
+  "loudest": [
+   12.3,
+   18.3
+  ]
+ },
+ "song_length": 26.0,
+ "placeholder": false,
+ "hook": false,
+ "opening": "Opens on the story: S01, The empty dock, storm wall far off, before anything happens (no hook; your direction does not ask for one)",
+ "peak": {
+  "shot": "S07",
+  "words": "He catches her wrist, red thread joins them (the peak)",
+  "start": 11.192,
+  "end": 13.63,
+  "loudest": [
+   12.3,
+   18.3
+  ]
+ },
+ "sections": [
+  {
+   "scene": "frozen lake",
+   "name": "The empty dock, storm wall far off, before anything happens",
+   "feeling": "stillness",
+   "start": 0.0,
+   "end": 11.192,
+   "shots": [
+    {
+     "shot": "S01",
+     "label": "S01",
+     "clip": "S01_v1_inbox.mp4",
+     "words": "The empty dock, storm wall far off, before anything happens",
+     "feeling": "stillness",
+     "bucket": "quiet",
+     "start": 0.0,
+     "land": 0.0,
+     "end": 2.5,
+     "land_beat": null,
+     "beats": 3,
+     "length": 2.5,
+     "pieces": [
+      [
+       0.0,
+       2.5,
+       1.0
+      ]
+     ],
+     "transition_in": null,
+     "transition_beats": 0,
+     "moves": [
+      {
+       "card": "breathing_push",
+       "zh": "呼吸推拉镜",
+       "en": "Breathing push",
+       "label": "prefer",
+       "by": "style",
+       "why": "stillness: a slow push, no hit",
+       "tried": true
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S02",
+     "label": "S02",
+     "clip": "S02_v1_inbox.mp4",
+     "words": "Her face, worried, looking toward the storm",
+     "feeling": "longing",
+     "bucket": "quiet",
+     "start": 2.5,
+     "land": 2.5,
+     "end": 5.0,
+     "land_beat": null,
+     "beats": 3,
+     "length": 2.5,
+     "pieces": [
+      [
+       0.0,
+       2.5,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "match_cut",
+      "zh": "匹配剪辑转场",
+      "en": "Match cut",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, the last frame meets the next first frame (99% alike): a straight cut on the beat",
+      "tried": true
+     },
+     "transition_beats": 0,
+     "moves": [
+      {
+       "card": "breathing_push",
+       "zh": "呼吸推拉镜",
+       "en": "Breathing push",
+       "label": "prefer",
+       "by": "style",
+       "why": "longing: a slow push, no hit",
+       "tried": true
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S03",
+     "label": "S03",
+     "clip": "S03_v1_inbox.mp4",
+     "words": "The ice cracks and she falls",
+     "feeling": "thrill",
+     "bucket": "peak",
+     "start": 5.0,
+     "land": 5.0,
+     "end": 7.5,
+     "land_beat": null,
+     "beats": 3,
+     "length": 2.5,
+     "pieces": [
+      [
+       0.0,
+       2.5,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "match_cut",
+      "zh": "匹配剪辑转场",
+      "en": "Match cut",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, the last frame meets the next first frame (99% alike): a straight cut on the beat",
+      "tried": true
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S04",
+     "label": "S04",
+     "clip": "S04_v1_inbox.mp4",
+     "words": "Her fear, she reaches up",
+     "feeling": "urgency",
+     "bucket": "steady",
+     "start": 7.5,
+     "land": 7.5,
+     "end": 9.0,
+     "land_beat": null,
+     "beats": 2,
+     "length": 1.5,
+     "pieces": [
+      [
+       0.0,
+       1.5,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "match_cut",
+      "zh": "匹配剪辑转场",
+      "en": "Match cut",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, the last frame meets the next first frame (92% alike): a straight cut on the beat",
+      "tried": true
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S05",
+     "label": "S05",
+     "clip": "S05_v1_inbox.mp4",
+     "words": "His pupils widen, sparks on his cheek",
+     "feeling": "tension",
+     "bucket": "steady",
+     "start": 9.0,
+     "land": 9.0,
+     "end": 9.83,
+     "land_beat": null,
+     "beats": 1,
+     "length": 0.83,
+     "pieces": [
+      [
+       0.0,
+       0.8,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "match_cut",
+      "zh": "匹配剪辑转场",
+      "en": "Match cut",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, the last frame meets the next first frame (92% alike): a straight cut on the beat",
+      "tried": true
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S06",
+     "label": "S06",
+     "clip": "S06_v1_inbox.mp4",
+     "words": "He runs across the ice to her",
+     "feeling": "urgency",
+     "bucket": "steady",
+     "start": 9.83,
+     "land": 9.83,
+     "end": 11.192,
+     "land_beat": null,
+     "beats": 2,
+     "length": 1.362,
+     "pieces": [
+      [
+       0.1,
+       1.462,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": true
+     },
+     "transition_beats": 0,
+     "moves": [
+      {
+       "card": "step_print",
+       "zh": "抽帧",
+       "en": "Step print (Wong Kar-wai)",
+       "label": "prefer",
+       "by": "signature",
+       "why": "the film's signature, once: the marked moment on her power",
+       "tried": true
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    }
+   ],
+   "peak": false
+  },
+  {
+   "scene": "frozen lake",
+   "name": "He catches her wrist, red thread joins them",
+   "feeling": "peak",
+   "start": 11.192,
+   "end": 13.63,
+   "shots": [
+    {
+     "shot": "S07",
+     "label": "S07",
+     "clip": "S07_v1_inbox.mp4",
+     "words": "He catches her wrist, red thread joins them (the peak)",
+     "feeling": "peak",
+     "bucket": "peak",
+     "start": 11.192,
+     "land": 11.192,
+     "end": 13.63,
+     "land_beat": null,
+     "beats": 3,
+     "length": 2.438,
+     "pieces": [
+      [
+       0.0,
+       2.4,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "white_flash",
+      "zh": "闪白",
+      "en": "White flash",
+      "label": "unsure",
+      "by": "rule",
+      "why": "enters the peak section: the one white flash, on the landing beat",
+      "tried": true
+     },
+     "transition_beats": 0,
+     "moves": [
+      {
+       "card": "zoom_blur_burst",
+       "zh": "径向模糊冲刺",
+       "en": "Zoom-blur burst",
+       "label": "unsure",
+       "by": "direction",
+       "why": "the peak comes in: a zoom-blur burst with a punch on the landing beat",
+       "tried": true
+      }
+     ],
+     "repairs": [],
+     "peak": true
+    }
+   ],
+   "peak": true
+  },
+  {
+   "scene": "frozen lake",
+   "name": "He pulls her up into his arms",
+   "feeling": "release",
+   "start": 13.63,
+   "end": 22.57,
+   "shots": [
+    {
+     "shot": "S08",
+     "label": "S08",
+     "clip": "S08_v1_inbox.mp4",
+     "words": "He pulls her up into his arms",
+     "feeling": "release",
+     "bucket": "peak",
+     "start": 13.63,
+     "land": 13.63,
+     "end": 15.256,
+     "land_beat": null,
+     "beats": 2,
+     "length": 1.626,
+     "pieces": [
+      [
+       0.474,
+       2.1,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": true
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S09",
+     "label": "S09",
+     "clip": "S09_v1_inbox.mp4",
+     "words": "Their faces close, breath between them",
+     "feeling": "tenderness",
+     "bucket": "quiet",
+     "start": 15.256,
+     "land": 15.256,
+     "end": 16.556,
+     "land_beat": null,
+     "beats": 2,
+     "length": 1.3,
+     "pieces": [
+      [
+       0.0,
+       1.3,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": true
+     },
+     "transition_beats": 0,
+     "moves": [
+      {
+       "card": "breathing_push",
+       "zh": "呼吸推拉镜",
+       "en": "Breathing push",
+       "label": "prefer",
+       "by": "style",
+       "why": "tenderness: a slow push, no hit",
+       "tried": true
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S10",
+     "label": "S10",
+     "clip": "S10_v1_inbox.mp4",
+     "words": "The shard wall arrives",
+     "feeling": "thrill",
+     "bucket": "peak",
+     "start": 16.556,
+     "land": 16.556,
+     "end": 18.176,
+     "land_beat": null,
+     "beats": 2,
+     "length": 1.62,
+     "pieces": [
+      [
+       0.0,
+       1.6,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "match_cut",
+      "zh": "匹配剪辑转场",
+      "en": "Match cut",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, the last frame meets the next first frame (90% alike): a straight cut on the beat",
+      "tried": true
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S11",
+     "label": "S11",
+     "clip": "S11_v1_inbox.mp4",
+     "words": "His blue flame and shield hold the shards off",
+     "feeling": "power",
+     "bucket": "lift",
+     "start": 18.176,
+     "land": 18.176,
+     "end": 20.108,
+     "land_beat": null,
+     "beats": 2,
+     "length": 1.932,
+     "pieces": [
+      [
+       0.568,
+       2.5,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "match_cut",
+      "zh": "匹配剪辑转场",
+      "en": "Match cut",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place, the last frame meets the next first frame (91% alike): a straight cut on the beat",
+      "tried": true
+     },
+     "transition_beats": 0,
+     "moves": [],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S12",
+     "label": "S12",
+     "clip": "S12_v1_inbox.mp4",
+     "words": "Two silhouettes in the glow, storm quiets",
+     "feeling": "wonder",
+     "bucket": "quiet",
+     "start": 20.108,
+     "land": 20.108,
+     "end": 20.921,
+     "land_beat": null,
+     "beats": 1,
+     "length": 0.813,
+     "pieces": [
+      [
+       0.3,
+       1.113,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "cut_on_action",
+      "zh": "动作剪辑",
+      "en": "Cut on action (match on action)",
+      "label": "unsure",
+      "by": "rule",
+      "why": "same place: cut on the beat, on the movement",
+      "tried": true
+     },
+     "transition_beats": 0,
+     "moves": [
+      {
+       "card": "breathing_push",
+       "zh": "呼吸推拉镜",
+       "en": "Breathing push",
+       "label": "prefer",
+       "by": "style",
+       "why": "wonder: a slow push, no hit",
+       "tried": true
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    },
+    {
+     "shot": "S13",
+     "label": "S13",
+     "clip": "S13_v1_inbox.mp4",
+     "words": "They hold each other, final image",
+     "feeling": "certainty",
+     "bucket": "quiet",
+     "start": 20.555,
+     "land": 20.921,
+     "end": 22.57,
+     "land_beat": null,
+     "beats": 2,
+     "length": 1.649,
+     "pieces": [
+      [
+       0.0,
+       2.015,
+       1.0
+      ]
+     ],
+     "transition_in": {
+      "card": "light_leak",
+      "zh": "漏光转场",
+      "en": "Light leak dissolve",
+      "label": "unsure",
+      "by": "exploration",
+      "why": "the arrival: light carries the ride into the last place, over 2 beats",
+      "tried": false
+     },
+     "transition_beats": 1,
+     "moves": [
+      {
+       "card": "breathing_push",
+       "zh": "呼吸推拉镜",
+       "en": "Breathing push",
+       "label": "prefer",
+       "by": "style",
+       "why": "certainty: a slow push, no hit",
+       "tried": true
+      }
+     ],
+     "repairs": [],
+     "peak": false
+    }
+   ],
+   "peak": false
+  }
+ ],
+ "signature": {
+  "card": "step_print",
+  "zh": "抽帧",
+  "en": "Step print (Wong Kar-wai)",
+  "shot": "S06",
+  "words": "He runs across the ice to her",
+  "why": "one marked moment per film"
+ },
+ "exploration": {
+  "card": "light_leak",
+  "zh": "漏光转场",
+  "en": "Light leak dissolve",
+  "shot": "S13",
+  "why": "never tried in 仙侠; it fits the arrival"
+ },
+ "repairs": [],
+ "gaps": [],
+ "notes": [
+  "The cut after S01 is 0.2 s off the beat; the plan's time is kept.",
+  "The cut after S02 is 0.3 s off the beat; the plan's time is kept.",
+  "The cut after S03 is 0.3 s off the beat; the plan's time is kept.",
+  "The cut after S04 is 0.2 s off the beat; the plan's time is kept.",
+  "The cut after S05 is 0.2 s off the beat; the plan's time is kept.",
+  "S08 has 2.3 s of picture, the plan wanted 2.4 s, so it is shortened. Make a longer S08 to restore it.",
+  "The cut after S09 is 0.3 s off the beat; the plan's time is kept.",
+  "The cut after S10 is 0.3 s off the beat; the plan's time is kept.",
+  "S11 has 2.6 s of picture, the plan wanted 2.7 s, so it is shortened. Make a longer S11 to restore it.",
+  "S12 has 1.5 s of picture, the plan wanted 1.6 s, so it is shortened. Make a longer S12 to restore it.",
+  "S13 has 2.1 s of picture, the plan wanted 2.1 s plus 0.4 s under the dissolve, so it is shortened to 1.6 s. Make a longer S13 to restore it."
+ ],
+ "length": 22.57,
+ "draft_edit": {
+  "base": "montage",
+  "source": {
+   "kind": "plan",
+   "style": "xianxia"
+  },
+  "size": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "grade": {
+   "contrast": 1.05,
+   "saturation": 1.0,
+   "grain": 4
+  },
+  "fade_out_s": 1.0,
+  "end_t": 22.57,
+  "segments": [
+   {
+    "clip": "S01_v1_inbox.mp4",
+    "shot": "S01",
+    "pieces": [
+     [
+      0.0,
+      2.5,
+      1.0
+     ]
+    ],
+    "note": "The empty dock, storm wall far off, before anything happens",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "moves": [
+     "breathing_push"
+    ]
+   },
+   {
+    "clip": "S02_v1_inbox.mp4",
+    "shot": "S02",
+    "pieces": [
+     [
+      0.0,
+      2.5,
+      1.0
+     ]
+    ],
+    "note": "Her face, worried, looking toward the storm",
+    "land_t": 2.5,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "moves": [
+     "breathing_push",
+     "match_cut"
+    ]
+   },
+   {
+    "clip": "S03_v1_inbox.mp4",
+    "shot": "S03",
+    "pieces": [
+     [
+      0.0,
+      2.5,
+      1.0
+     ]
+    ],
+    "note": "The ice cracks and she falls",
+    "land_t": 5.0,
+    "moves": [
+     "match_cut"
+    ]
+   },
+   {
+    "clip": "S04_v1_inbox.mp4",
+    "shot": "S04",
+    "pieces": [
+     [
+      0.0,
+      1.5,
+      1.0
+     ]
+    ],
+    "note": "Her fear, she reaches up",
+    "land_t": 7.5,
+    "moves": [
+     "match_cut"
+    ]
+   },
+   {
+    "clip": "S05_v1_inbox.mp4",
+    "shot": "S05",
+    "pieces": [
+     [
+      0.0,
+      0.8,
+      1.0
+     ]
+    ],
+    "note": "His pupils widen, sparks on his cheek",
+    "land_t": 9.0,
+    "moves": [
+     "match_cut"
+    ]
+   },
+   {
+    "clip": "S06_v1_inbox.mp4",
+    "shot": "S06",
+    "pieces": [
+     [
+      0.1,
+      1.462,
+      1.0
+     ]
+    ],
+    "note": "He runs across the ice to her",
+    "land_t": 9.83,
+    "step_print": {
+     "at": 0.56,
+     "dur": 1.22,
+     "fps": 8,
+     "smear": 6
+    },
+    "moves": [
+     "step_print",
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "S07_v1_inbox.mp4",
+    "shot": "S07",
+    "pieces": [
+     [
+      0.0,
+      2.4,
+      1.0
+     ]
+    ],
+    "note": "He catches her wrist, red thread joins them (the peak)",
+    "land_t": 11.192,
+    "punch": {
+     "at": 0.0,
+     "amount": 0.1,
+     "tau": 0.2
+    },
+    "burst": {
+     "at": 0.0,
+     "tau": 0.3
+    },
+    "flash_in": 0.12,
+    "moves": [
+     "zoom_blur_burst",
+     "white_flash"
+    ]
+   },
+   {
+    "clip": "S08_v1_inbox.mp4",
+    "shot": "S08",
+    "pieces": [
+     [
+      0.474,
+      2.1,
+      1.0
+     ]
+    ],
+    "note": "He pulls her up into his arms",
+    "land_t": 13.63,
+    "moves": [
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "S09_v1_inbox.mp4",
+    "shot": "S09",
+    "pieces": [
+     [
+      0.0,
+      1.3,
+      1.0
+     ]
+    ],
+    "note": "Their faces close, breath between them",
+    "land_t": 15.256,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "moves": [
+     "breathing_push",
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "S10_v1_inbox.mp4",
+    "shot": "S10",
+    "pieces": [
+     [
+      0.0,
+      1.6,
+      1.0
+     ]
+    ],
+    "note": "The shard wall arrives",
+    "land_t": 16.556,
+    "moves": [
+     "match_cut"
+    ]
+   },
+   {
+    "clip": "S11_v1_inbox.mp4",
+    "shot": "S11",
+    "pieces": [
+     [
+      0.568,
+      2.5,
+      1.0
+     ]
+    ],
+    "note": "His blue flame and shield hold the shards off",
+    "land_t": 18.176,
+    "moves": [
+     "match_cut"
+    ]
+   },
+   {
+    "clip": "S12_v1_inbox.mp4",
+    "shot": "S12",
+    "pieces": [
+     [
+      0.3,
+      1.113,
+      1.0
+     ]
+    ],
+    "note": "Two silhouettes in the glow, storm quiets",
+    "land_t": 20.108,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "moves": [
+     "breathing_push",
+     "cut_on_action"
+    ]
+   },
+   {
+    "clip": "S13_v1_inbox.mp4",
+    "shot": "S13",
+    "pieces": [
+     [
+      0.0,
+      2.015,
+      1.0
+     ]
+    ],
+    "note": "They hold each other, final image",
+    "land_t": 20.921,
+    "xfade_in": 0.366,
+    "xfade_type": "fade",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "light_wipe_in": 0.8,
+    "moves": [
+     "breathing_push",
+     "light_leak"
+    ]
+   }
+  ],
+  "song": {
+   "beats": [
+    0.65,
+    1.463,
+    2.276,
+    3.088,
+    3.901,
+    4.714,
+    5.526,
+    6.339,
+    7.152,
+    7.964,
+    8.777,
+    9.59,
+    10.379,
+    11.192,
+    12.005,
+    12.817,
+    13.63,
+    14.443,
+    15.256,
+    16.068,
+    16.881,
+    17.694,
+    18.506,
+    19.319,
+    20.108,
+    20.921,
+    21.734,
+    22.57,
+    23.359
+   ],
+   "duration": 26.0
+  }
+ },
+ "fps_why": "the edit already in the project",
+ "direction_from": "you",
+ "style_from": "you",
+ "measured": {
+  "ran": 0,
+  "reused": 13
+ },
+ "sources_read": [
+  "pipeline/team/cards/editor.md",
+  "kb/craft/editing.md",
+  "kb/craft/techniques.yaml"
+ ],
+ "sheets": [
+  {
+   "kind": "join",
+   "between": [
+    "S01",
+    "S02"
+   ],
+   "file": "sheets/join-S01-S02_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S02",
+    "S03"
+   ],
+   "file": "sheets/join-S02-S03_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S03",
+    "S04"
+   ],
+   "file": "sheets/join-S03-S04_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S04",
+    "S05"
+   ],
+   "file": "sheets/join-S04-S05_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S05",
+    "S06"
+   ],
+   "file": "sheets/join-S05-S06_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S06",
+    "S07"
+   ],
+   "file": "sheets/join-S06-S07_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S07",
+    "S08"
+   ],
+   "file": "sheets/join-S07-S08_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S08",
+    "S09"
+   ],
+   "file": "sheets/join-S08-S09_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S09",
+    "S10"
+   ],
+   "file": "sheets/join-S09-S10_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S10",
+    "S11"
+   ],
+   "file": "sheets/join-S10-S11_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S11",
+    "S12"
+   ],
+   "file": "sheets/join-S11-S12_v1.jpg"
+  },
+  {
+   "kind": "join",
+   "between": [
+    "S12",
+    "S13"
+   ],
+   "file": "sheets/join-S12-S13_v1.jpg"
+  }
+ ],
+ "approved_by": {
+  "by": "grace",
+  "via": "studio page",
+  "at": "2026-12-16T20:01:06"
+ }
+}

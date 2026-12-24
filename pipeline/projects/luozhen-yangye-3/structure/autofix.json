@@ -1,0 +1,40 @@
+{
+ "run": {
+  "state": "done",
+  "started": "2026-12-12T02:39:29",
+  "spent": 0.1998,
+  "max": 1.0,
+  "model": "openai_flare",
+  "rounds": 2,
+  "check": "structure/stills-check-2026-12-12-8.md",
+  "checks": [
+   "structure/stills-check-2026-12-12-7.md",
+   "structure/stills-check-2026-12-12-8.md"
+  ],
+  "msg": "Auto-fix done: 1 still sent, $0.20; fixed: S09, S15. Nothing was approved.",
+  "finished": "2026-12-12T02:45:47"
+ },
+ "shots": {
+  "S07": {
+   "state": "stuck",
+   "round": 2,
+   "reason": "ROOM: past the arch is a study with bookshelves and a bright curtained window, while the approved 客厅 master S26 is a dusk city window with a low sectional and a round wood table, and the dining table and sofa sit in the near right foreground instead of beyond the arch, so the dining table corner, the sofa with the cat and 杨也 at the inner door are all off the map in scenes.yaml",
+   "t": 1797050765.199668,
+   "rounds": 2
+  },
+  "S15": {
+   "state": "fixed",
+   "round": 1,
+   "reason": "",
+   "t": 1797061547.5878558,
+   "rounds": 2
+  },
+  "S09": {
+   "state": "fixed",
+   "round": 0,
+   "reason": "",
+   "t": 1797061547.588348,
+   "rounds": 2
+  }
+ }
+}

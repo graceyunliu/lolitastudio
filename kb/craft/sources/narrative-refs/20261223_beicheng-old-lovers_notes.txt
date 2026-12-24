@@ -1,0 +1,27 @@
+beicheng-old-lovers
+Source: 小红书, 北呈BEiCHENG, 故梦未歇, 1,250 likes, 593 saves. Seen Dec 23, 2026 (Grace's screen recording). AI video.
+Measured by software; nobody listened. Speech lines are machine transcripts and contain errors (video 9: 愿 is almost certainly 怨).
+
+Length 32.0 s, 6 shots, median 3.54 s, longest 13.8 s
+Cuts: [6.8, 9.83, 12.63, 14.63, 18.17]
+
+Camera per shot (percent of frame per second): 2/6 near still
+ 0.0-6.8 push in 4%/s + right 2 act2 | 6.8-9.8 push in 2%/s act2 | 9.8-12.6 push in 1%/s act2 | 12.6-14.6 left 2 act2 | 14.6-18.2 locked/near still act2 | 18.2-32.0 locked/near still act1
+
+Sound (voice split from the rest, dB per half second): bed under speech -19.0 voice -16.0 bed no speech -18.5 speech share 47%
+voc [-54, -75, -19, -24, -55, -68, -26, -24, -50, -72, -67, -19, -24, -61, -68, -70, -64, -69, -16, -33, -63, -16, -12, -39, -51, -51, -11, -16, -20, -55, -11, -12, -14, -30, -43, -59, -35, -41, -43, -54, -65, -13, -11, -20, -60, -31, -12, -13, -23, -16, -16, -21, -32, -35, -14, -8, -13, -22, -42, -33, -49, -31, -17, -16]
+bed [-19, -21, -25, -25, -21, -20, -22, -17, -18, -21, -19, -14, -14, -14, -13, -16, -19, -14, -15, -17, -19, -16, -19, -20, -18, -17, -19, -18, -17, -17, -22, -24, -21, -19, -18, -18, -13, -15, -20, -17, -15, -16, -19, -14, -19, -19, -17, -19, -20, -21, -17, -20, -23, -18, -20, -19, -20, -16, -17, -21, -20, -20, -19, -17]
+accents [0.1, 1.9, 5.5, 7.0, 9.1, 11.7, 18.0, 19.8]
+
+Lines:
+0.8 to 1.9: 这么多年
+3.1 to 4.2: 你可曾
+9.1 to 10.1: 愿
+10.6 to 11.6: 我曾经愿过
+12.9 to 14.4: 愿你为何不解释
+14.9 to 16.7: 愿你为何一句话都不留
+20.5 to 22.0: 可后来我才明白
+22.7 to 24.2: 这世间最难求的
+24.5 to 25.7: 不是一个答案
+26.7 to 28.7: 而是一个人明明就在眼前
+29.2 to 32.2: 却再也回不到从

@@ -1,0 +1,19 @@
+yitianbugan-after-dark-door
+Source: 小红书, 一天不干正事儿, After Dark, 38 likes. Seen Dec 23, 2026 (Grace's screen recording). AI video.
+Measured by software; nobody listened. Speech lines are machine transcripts and contain errors (video 9: 愿 is almost certainly 怨).
+
+Length 25.7 s, 7 shots, median 4.47 s, longest 6.3 s
+Cuts: [0.5, 6.77, 11.9, 16.37, 20.2, 25.33]
+
+Camera per shot (percent of frame per second): 3/7 near still
+ 0.0-0.5 pull out 23%/s + down 3 act4 | 0.5-6.8 down 2 act4 | 6.8-11.9 right 11 act1 | 11.9-16.4 pull out 3%/s + right 3 act1 | 16.4-20.2 locked/near still act0 | 20.2-25.3 locked/near still act2 | 25.3-25.7 locked/near still act0
+
+Sound (voice split from the rest, dB per half second): bed under speech -21.0 voice -20.0 bed no speech -19.0 speech share 77%
+voc [-27, -28, -26, -21, -31, -34, -34, -30, -28, -27, -27, -25, -21, -27, -34, -18, -28, -30, -25, -25, -20, -18, -14, -20, -21, -19, -18, -23, -29, -31, -23, -14, -16, -21, -20, -17, -18, -25, -24, -17, -20, -17, -20, -19, -19, -18, -14, -19, -23, -30, -17, -16]
+bed [-27, -19, -30, -26, -10, -12, -12, -19, -21, -23, -18, -21, -20, -10, -12, -11, -16, -20, -31, -18, -22, -38, -48, -10, -12, -11, -20, -26, -27, -21, -26, -21, -13, -12, -10, -16, -22, -30, -20, -28, -29, -20, -11, -12, -11, -20, -30, -25, -22, -24, -25, -30]
+accents [3.9, 6.2, 7.4, 8.6, 9.8, 13.4, 19.3, 25.3]
+
+Lines:
+0.0 to 2.0: 그 형 좋대는데?
+11.2 to 13.2: 실장님이요
+15.2 to 17.2: 그 형 좋대는데 지금

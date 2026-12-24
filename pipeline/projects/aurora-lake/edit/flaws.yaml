@@ -1,0 +1,43 @@
+# Flaws found in this project's clips (auto-edit repair pass). Kept per clip, so every plan starts from them.
+# window: source seconds the viewer must not see. fix: trim | hide | bridge | regenerate. confirmed: false = look here.
+flaws:
+- clip: S02_v1_inbox.mp4
+  shot: S02
+  flaw: hidden_jump
+  window:
+  - 0
+  - 0.4
+  fix: hide
+  words: 'a sudden change at 0.2 s: the model may have cut inside the clip'
+  found_by: measure
+  confirmed: false
+- clip: S03_v1_inbox.mp4
+  shot: S03
+  flaw: hidden_jump
+  window:
+  - 0
+  - 0.4
+  fix: hide
+  words: 'a sudden change at 0.2 s: the model may have cut inside the clip'
+  found_by: measure
+  confirmed: false
+- clip: S04_v1_inbox.mp4
+  shot: S04
+  flaw: hidden_jump
+  window:
+  - 0
+  - 0.4
+  fix: hide
+  words: 'a sudden change at 0.2 s: the model may have cut inside the clip'
+  found_by: measure
+  confirmed: false
+- clip: S10_v1_inbox.mp4
+  shot: S10
+  flaw: hidden_jump
+  window:
+  - 0.8
+  - 1.2
+  fix: hide
+  words: 'a sudden change at 1.0 s: the model may have cut inside the clip'
+  found_by: measure
+  confirmed: false

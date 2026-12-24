@@ -50,3 +50,8 @@ Follow team/house-rules.md. Speak only when you change the direction; otherwise 
 <!-- pack-read group_prompt_fight kb/craft/fight-prompts.md -->
 <!-- pack-read group_prompt_fight kb/craft/fight-rhythm.md -->
 <!-- pack-read group_prompt_fight kb/craft/sources/fight-refs/fight-prompts-library.md -->
+- **Before writing a group's next prompt (Dec 11):** read the causes logged in `takes.csv` `failure_reasons` for this project (`kb/craft/quality-gates.md` section 1, item 5) and avoid each known trap.
+
+## Principles added Dec 19 (pointers only)
+
+- One lever per beat: write only the beat card's lever (lens, angle or light) into the prompt; leave the rest to defaults (`kb/craft/seedance-prompting.md`, One lever per beat; L092).

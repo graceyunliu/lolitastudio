@@ -4,6 +4,7 @@ Raw files for dialogue and story references. Rules drawn from them live in `../.
 
 | Key | Source | What | Files |
 |---|---|---|---|
+| 20261210_youku-blossomindarkness-sacrifice | youkuindonesia (Instagram; 22.9K likes, 825 shares; live-action drama 《Blossom in Darkness》) | Power awakening and 虐 fall: molten veins up his arm, eye close-up, top-down gold blast, flight, spear, top-down fall along a cliff, she screams at the edge; 25 s, no dialogue. Grace (Dec 10) picked the veins and the top-down blast and fall | `.mp4` |
 | 20261210_tako-open-close-loops | TikTok Tako AI summary of a TikTok video (video not seen) | Open and close loops: each line answers the last question and opens a new one. Grace (Dec 10): not sure yet where it applies, so not filed into any rule | `_notes.txt`, `.png` |
 | 20261208_xiaoyuchuan-jintian-biezou | @萧屿川 (Douyin; 11.2万 likes, 1.2万 saves; labelled 虚构演绎, looks AI) | 《今天别走，行吗?》 a couple's night and morning in one apartment: depth shot of the map, one master wide reused, tender small talk, sides held; 50 s, 2.35:1 | `.mp4`, `_1fps.jpg`, `_notes.txt` |
 | 20261208_yikeshutang-ditie-dazi | @一颗薯糖 (Douyin, AI; 12.3万 likes, 6,811 saves) | 地铁搭子: first-person voiceover, split-screen mornings, the sleeve moment, station announcements as lines; 43 s, 16:9 | same |
@@ -50,3 +51,17 @@ How it was read (the post could not be downloaded): Claude in Chrome, the page's
 Dec 6 Douyin clips are 3D 国漫 漫剧: studied for story, dialogue and editing only (Grace: our look stays live-action).
 
 The three 《被裁掉的女孩2》 clips (Dec 6, batch 5) are photoreal AI in a live-action look, set in the US: studied for look, editing and dialogue (Grace's picks in `../../dialogue-scenes.md`, "现实题材").
+| 20261220_alexnazarov-not-tonight | YouTube Short, @Alexnazarov_ai, "NOT TONIGHT" (18K likes, 1,291 saves) | Photoreal AI cheating reveal in 15.6 s under Wham!'s "Last Christmas": 4 lines of 1 to 3 words on the turns only, cuts on a line's first word else on the beat, 8 of 14 shots reaction close-ups, a 0.34 s eye close-up as the reveal, fireworks as the wordless ending, loop. Grace's picks (Dec 20): the shocked face + line at 0 s, the bright song over heartbreak, the pace of the close-ups, the eye reveal; her tears while he stares into the lens, 'Babe, it's not!', fireworks then loop. Moves not filed as rules yet (Grace: not sure). Use for: MV-style edits with lines, trailers and episode hooks. |
+| 20261221_calliope-instant-reply-boyfriend | Calliope "The Instant Reply Boyfriend" (TikTok, 112.3K likes, 43K shares), 58.7 s anime comedy: running gag to a pattern break, screen as dialogue | Grace's picks Dec 21 |
+| 20261223_zilangjun-couple-in-car | 小红书, 子朗君 (AI) | Couple driving, 44 s, 16 shots: teasing talk, matched angles. Picks: hidden feeling, pauses, angles, light | `.mp4`, `_notes.txt` |
+| 20261223_yitianbugan-after-dark-door | 小红书, 一天不干正事儿 (AI) | Two men at a door, 26 s, 7 shots, 4 lines. Picks: the wait, the dangerous smile | `.mp4`, `_notes.txt` |
+| 20261223_luzhile-dear-enemy-court | 小红书, 鹿之乐 (12K likes) (AI) | 《亲爱的敌人》 courtroom trailer, 124 s. Picks: the turning line, the listener, clue objects, turn into the wedding | `.mp4`, `_notes.txt` |
+| 20261223_sansanye-rescue-with-prompt | 小红书, SansanYe (AI) | Rescue trailer, 51 s, most of its prompt read from the screen. Picks: places block, props chain, heels-to-face entrance | `.mp4`, `_notes.txt` |
+| 20261223_beicheng-street-spots-him | 小红书, 北呈BEiCHENG (AI) | She spots him from a balcony, 24 s, wordless. Picks: all of it (see, feel, choose; living street). Closest to the Nordic target with 《亲爱的敌人》 | `.mp4`, `_notes.txt` |
+| 20261223_chengzi-river-rescue-comedy | 小红书, AI橙子同学 (AI) | River comedy, first 16 s. Pick: the fixed smile | `.mp4`, `_notes.txt` |
+| 20261223_aiyishujia-eight-micro-expressions | 小红书, AI艺术家 (1,212 saves) (AI) | Eight A to B expressions with prompts, 46 s. Pick: a face changing | `.mp4`, `_notes.txt` |
+| 20261223_beicheng-old-lovers | 小红书, 北呈BEiCHENG (AI) | 《故梦未歇》 two old lovers, 32 s, 6 shots. Picks: the eye path, close over-the-shoulder | `.mp4`, `_notes.txt` |
+| 20261223_chengchengxiaolizi-snow-crying | 小红书, 橙橙小栗子 (AI) | Crying in the snow, 18 s. Picks: one slow tear, his hand covering hers | `.mp4`, `_notes.txt` |
+
+Dec 23 batch: `20261223_batch_key-moments-1-7.jpg` and `-8-11.jpg` show all eleven; videos 1 (two sisters trailer) and 11 (cloud giant) were studied and not filed because Grace did not pick them.
+| 20261223_tinypicturehouse | YouTube Shorts, @TinyPictureHouse, all 14 (AI) | Stats, comments, editing and site of the Frost Bride channel. Grace watched only Frost Bride. Picks: thrown to the floor in the first second, ending on a face with a question, the relationship before scenery, the secret the viewer knows. The rest stays in the notes | `_notes.txt` |

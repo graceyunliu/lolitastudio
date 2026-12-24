@@ -1,0 +1,64 @@
+{
+ "S17_start_c3_fix_c1.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "kraft board with softened corners and the same clear tape patches, top box flaps splayed with plain blue grey book spines, stack about 40cm per box against the door wall, as the reference",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "c959d96ed1446f4fc97364932e8bee440b3b44ea",
+  "shot": "S17",
+  "size": 2918016,
+  "verdict": "FIX"
+ },
+ "S17_start_c4_fix_c1.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "same kraft stack, open top box with blue grey spines, tape marks and size relative to his chest match the reference",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "9eba807c0310b841936fdc236f1b5ae0a61af7a8",
+  "shot": "S17",
+  "size": 2955693,
+  "verdict": "KEEP"
+ },
+ "S23_start_c3_fix_c1.png": {
+  "props": {
+   "front_door": {
+    "detail": "dark walnut flush leaf, black bar handle on the opening edge, hinges on the left, closed, same width and height against the wall as the reference and the room master",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "open top box with blue grey spines, closed lower box, tape patches and proportions as the reference, carried clear of the floor",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "6795c19dee387292cdf54e0e0fc0b1b1e26f32c2",
+  "shot": "S23",
+  "size": 2986907,
+  "verdict": "KEEP"
+ },
+ "S23_start_c5.png": {
+  "props": {
+   "front_door": {
+    "detail": "same dark walnut leaf, black bar handle under his left hand, hinges left, still closed, size as the reference",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "the top box is closed and sealed flat, no splayed flaps and no book spines, so the stack reads as two identical sealed boxes instead of the reference's open book box on a sealed box",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "DIFFERENT"
+   }
+  },
+  "sha1": "8ac018ab54faf40c753e44a637714c9d8bb7357e",
+  "shot": "S23",
+  "size": 2981862,
+  "verdict": "REDO"
+ }
+}

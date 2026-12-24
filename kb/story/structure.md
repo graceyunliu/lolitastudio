@@ -60,6 +60,11 @@ What makes it work: a false lead who is guilty of something smaller (so the firs
 
 Use a first-person voiceover only where the picture can't do the job fast enough. Line rules for the script: `../craft/dialogue-scenes.md` rule 22.
 - **The premise in seconds.** 悍妻进门 opens: "我意外穿成了屠户的女儿，竟还倒贴嫁妆嫁了个猎户…", a 穿越 setup in 12 s. 我妈的闺蜜 Ep 3 opens on a role reversal over a montage ("而我每天下班只能盯着卡里冷冰冰的四十亿发呆"). The premise is the hook.
+- **2 / 5 / 15 (a principle, not a rule; Grace's pick, Dec 18).** Get to the point within 2 s, a big moment (爆点) by 5 s, a reversal by 15 s, then an emotional swing about every 15 s. Pretty, atmospheric shots go later as 插叙 or flashback, never first. No title or "episode N" card before the hook. From: 抖音 comment thread on AIGC王富贵's 《第五次擦肩》 (汤圆漫剧, 挽星 and others, Dec 2026), source note `sources/20261218_diwuci-cajian-comments.md`. Seen in: olt-relationship-mv-v5 (reveal moved from 25 s to 15 s). Untested on numbers.
+- **Cold open, then flashback (Grace's pick, Dec 18).** Open on the strongest relatable moment from later in the story (代入), then go back ("that year, I met…"); the flashback answers the question the open raised. Same source. Seen in: olt-relationship-mv-v5 (the red thread opens and ends it).
+- **YouTube Shorts: the 16-second twist (Grace's picks, Dec 20; AlexNazarov_ai "NOT TONIGHT", 1.4M views; YouTube only, a hypothesis).** One refusal that flips meaning twice in 16 shots: open on a reaction face with no context (0 to 1 s, why is she shocked?); the refusal line ("Not tonight.", 1.5 s); the reveal (he turns her to the window, 4.5 s; the boyfriend kissing someone else, 5.8 s); the one line that explains everything ("Every Friday.", 8.3 s); the culprit sees her and runs out (9 to 12 s); the protector shields her (12.7 s); close on an object that ends the twist without words (the velvet rope clips shut, 15 s). Reaction face first is a fifth YouTube opening alongside A to D/E. For the Nordic film Shorts. Source: `../craft/sources/20261220_alexnazarov-not-tonight.md`.
+- **YouTube Shorts: a series part may end on an open question (Grace's pick, Dec 22; YouTube only, a hypothesis, untested).** When the aim is comments, leave the next question open in the last image and line, and let the story ask it. Part 5 closed its loop (he saves her, the forehead kiss, the flower) and drew 0.47 comments per 1,000 views at about 10,600 views. Part 6 (Infinity B v11) ends on her collapse under "And it took everything she had.", which leaves "will she wake up?" open. No end card and no comment prompt added after the story ends: a dead tail costs stay rate and breaks the loop. If a question goes on screen, it replaces the last story line and belongs to the story. The series still answers its opening question at the end (principle 5 below); one part need not. Test: Part 6 comments per 1,000 views against Part 5.
+- **YouTube Shorts: openings for fantasy romance (Grace's picks, Dec 19; YouTube study, inferences until tested; YouTube only, see Platform scope in `../README.md`).** Four openings a seat may propose for a 25 to 45 s YouTube Short: (A) frame 1 is already danger or conflict, no text (Vampire Love Story 1.9M: the floor cracks, he catches her); (B) her first-person situation line, then the flashback ("They sent me to marry a monster... in my cousin's place." then "This was my life."); (C) on-screen text that contradicts the picture ("I HATE HER" over his adoring look, 1.2M); (D/E) a question pinned at the top, or a dialogue line revealed word by word on a reaction close-up ("Do you know why a mortal can never be with a god?" 9.4M; "HE'S A KING?" 681K). Text formats: `../craft/text-overlay.md`, Shorts opening text. On YouTube, never open on an empty wide; a wide opens only when the place itself is the wonder (TikTok may differ: our Dec 12 TikTok post opened on a wide and held better than the close-up opening of Dec 14). Seen in our own first YouTube Short (Dec 19): the hook held 100%, then a still object at 4 s and a lake wide at 7 s lost a third of viewers. Source: `../craft/sources/20261219_yt-fantasy-romance-shorts.md`.
 - **The rules of the world, with the stakes.** 《黄大仙》: "这是碰上黄皮子讨封了。说他像人他就能化形…说他像妖他道行受损，回头非缠死我不可". The rule and the dilemma together, so the next question lands.
 - **Where and when.** The desert caravan opens on one 10 s aerial take, descending to the station and tracking through the camp, over a date-and-place voiceover (豆包, 1,736 likes, 687 saves; Grace picked it Dec 8 for historical or wuxia openings and episode cold opens; `../craft/sources/20261209_review-packet-wuxia-and-guofeng-mood.md` A3).
 - Not kept: introducing the cast one line per person (use name cards), narrating what we can see.
@@ -149,7 +154,86 @@ Two acts in two looks with one hard turn at about a third. Seconds per beat for 
 
 The hook names every item in one line each before the first one starts ("one snow fell for four hundred years, one became a curse, one killed a person…"), then a one-line thesis. Each numbered item: the story in plain words, one classical line, then what it means. The close widens from the items to the viewer ("what is the one you can't forget?"). A single-text essay (小石潭记) runs the other way: one line read slowly, the writer's life laid under it, the meaning arriving at the last line. Fits Grace's 小红书 process series and any explainer; for a film it is a structure for a montage of short scenes under one theme.
 
+## Running gag to a pattern break (any story Short; Grace's picks, Dec 21)
+
+*From:* Calliope "The Instant Reply Boyfriend" (TikTok, 112.3K likes, 14.3K saves, 43K shares), `../craft/sources/narrative-refs/20261221_calliope-instant-reply-boyfriend_notes.txt`. Grace was pulled in by the running gag, the relatable premise, the anime look and the dream reveal.
+
+- **Screen as dialogue.** With no spoken lines, a screen carries the words: a phone chat ("hello? / ?? / Why aren't you replying??" at 39.5 s, "sorry" at 56 s). In our worlds: a letter, a written order, the notches on the birch. It is the one text in the film, so it lands.
+- **Pattern-break ending.** Repeat one beat across the piece, then break it at the end for the punchline or the turn: every scene he replies instantly, then the one time he doesn't, a whiteout, he wakes, the phone is dead. Plan the break first; the repeats exist to set it up.
+- **Fixed visual anchor** (framing, see `../craft/composition.md`): the same framing of the hero in every scene so the viewer reads "same beat, new place" in a second.
+- Shape in seconds: setup 0 to 2.5; six escalating worlds of 4 to 9 s each (home, traffic, crime, the uncanny, myth, space); the break at 39.5 to 43.5; the reveal 44 to 49.5; the punchline 50 to 58.7. A relatable premise drove the shares (0.38 shares per like).
+
+## Character drives the story (five principles, any length)
+
+These are questions for each seat to ask while it works, not a checklist to fill (Grace, Dec 17: "operating principles that help them produce a higher quality output", not "super stringent rules"). They come from a screenwriting article (`sources/20261217_baitao-bianju-siwei.md`) and sit on top of 立人设 above.
+
+1. **Start from what the character wants, not what happens to them.** For each lead, write four lines:
+   - the outer goal (what they want to get);
+   - the inner need (why they need it so badly);
+   - the deep fear (what they fear losing if they fail);
+   - what they won't give up.
+   The same goal with a different need gives a different person. Every beat card's motive comes from these lines (`../craft/quality-gates.md` 2b).
+2. **The drama is two wants that can't both be kept.** Ask what pulls against the goal, so that getting closer to one moves the other away. A story with one want and outside obstacles reads as a to-do list.
+3. **Give choices, not only obstacles.** An obstacle tests whether they can; a choice shows who they are. Each part (episode, act, a 30 s film's turn) needs at least one moment where the lead chooses between two things they care about, and the choice costs something we see. On screen, the choice is a held beat on a face or a hand, not a line.
+4. **Each solution causes the next problem.** Link every beat to the one before by "because", not "and then". When the story needs a next beat, first look for an unseen consequence of what they did, a contradiction they covered up, or a new risk created by their last success, before adding a new villain or a new crisis.
+5. **The ending answers the opening question.** Name the inner question at the start (will he let anyone close? does she still choose him?). The ending may reach the goal, miss it, or reinterpret it, and the character need not grow (an obsession kept at full cost is an ending too), but it must answer that question.
+
+**Nordic film, as an example of the lines** (proposed, Grace's call):
+- The prince wants to bring the girl to his brother and be cured. He needs to be touched without burning anyone. He fears being a monster who hurts what he loves. He won't give up his brother.
+- The two wants: his brother against her. Every "tomorrow" moves him closer to her and further from his brother.
+- The opening question: can a man nobody can touch be loved?
+
+## See, feel, choose (any form; Grace's picks, Dec 23)
+
+A story moment needs three things on screen: **what they see, what it does to them, what they choose.** We usually generate only the action in the middle, and a song hides the gap. Plan all three as their own shots or as timed beats in one shot.
+
+- **Wordless, whole:** she looks out from a balcony, he appears in the crowd, her eyes lift and soften into a smile (3 s), we see her view, then she turns and runs down to him. No line needed. *`../craft/sources/narrative-refs/20261223_beicheng-street-*` 2 to 16 s.*
+- **A gesture can be the choice:** her hand is on his cheek; his hand covers hers. *`../craft/sources/narrative-refs/20261223_chengchengxiaolizi-*` 8 to 12 s.*
+- **Film:** every turn shows all three. Missing ones are why a blind viewer of Nordic ep 1 (cut v4) could not tell why she touched him after "You'll burn" or what it did to him.
+- **Music video:** the song may carry one of the three; the choice still needs a picture.
+
+## Two questions before spending (YouTube Shorts story pieces; Grace, Dec 23)
+
+Ask them of every story version: **what carries the story without words, and what really changes?** The method, the full score and the evidence are in `../craft/quality-gates.md` section 2c.
+
+## The line that turns the scene (any story; Grace's picks, Dec 23)
+
+Let the viewer settle into one reading, plant objects that fit both readings, then one plain line changes what everything meant. 《亲爱的敌人》: a prosecutor questions a murder suspect in a flat voice for a minute, with handcuffs and a clock in close-up; at 66 s he says "it's our wedding anniversary". It works because the line is short, said softly, and true of every earlier look. Then pay it off in pictures (the wedding), not explanation. Grace wants twist and tension in the Nordic film because they hold attention (Dec 23). Difference from a shock: the clues were on screen. *`../craft/sources/narrative-refs/20261223_luzhile-*` 0 to 67 s.*
+
+## Let the viewer in on a secret (any story; Grace's pick, Dec 23)
+
+Show the viewer something that one or more characters don't know, then play an ordinary scene on top of it. Every look and line now carries tension, for the whole scene and not only for the moment of a reveal. Frost Bride 1: a flower grows under her hand on the ice and she hides it before the king comes near. We wait for him to find out. Seen once. *`../craft/sources/narrative-refs/20261223_tinypicturehouse_notes.txt`*
+- At the story step, ask: who knows what, and does the viewer know more than someone on screen? Write it on the beat card.
+- Different from "The line that turns the scene": there the viewer learns last; here the viewer learns first. Choose one per scene.
+
+## A relationship before scenery (YouTube Shorts: a hypothesis; Grace's pick, Dec 23)
+
+The same channel used one ice palace twice. With an old king, an attack and no relationship: 24.5K views. Four days later, with a young king, a wronged bride and a stepmother: 1.24M. More than the love story changed (cast, length, title), so this is a strong hint, not proof. Our own channel leans the same way: Part 5 (he runs to save her) against Part 6 (mostly battle), with Part 6 still at a very small sample. In practice: name what one person wants from the other before choosing the spectacle, and let the spectacle change something between them. *`../craft/sources/narrative-refs/20261223_tinypicturehouse_notes.txt`*
+
+## The recognisable moment (story Shorts and TikTok cuts; Grace, Dec 22)
+
+*From: a 小红书 note on 7 rules of posts that spread, `sources/20261222_baokuan-7-guilv.md`. Untested by us: a hypothesis until our own retention and shares say otherwise. For story pieces; a mood piece names one feeling instead ("Mood piece, no plot").*
+
+**Used by:** Showrunner at source and structure, Copywriter for the opening text and title, Editor at the edit plan, Independent checker at the screening, Growth at learn.
+
+The world can be strange; one moment in it must be something a stranger has lived. Choose that moment before writing the beats, and write it as five short lines:
+- **want:** what the character wants in that second;
+- **block:** what stops them;
+- **tell:** what the body does because of it, as an action a camera can see (never a feeling word);
+- **viewer:** the ordinary situation a viewer has been in that is the same;
+- **beat:** which beat carries it.
+
+*Worked example (Nordic episode 5, beat b7, already in the script):* she wants him not to blame himself; her hand is frosted from saving him; she slides it into her sleeve and says "It doesn't hurt"; the viewer has told someone they love "I'm fine".
+
+How the seats use it:
+- **Opening and title** point at this moment, in the form the platform's own findings ask for (YouTube Shorts: the openings above, L094 and L095). A stranger who has seen no other part should understand the opening.
+- **The edit** gives the tell its time and a clear view: nothing covers the hand or the face that does it.
+- **Every other main beat** also gets a tell. "Tender" or "dread" on a beat card is the target; the tell is how the viewer sees it.
+- One moment per piece. If two compete, the second is another Short.
+
 ## How this maps to Studio
+- The `source` gate: write the four character lines (want, need, fear, won't give up) for each lead and the opening question, in `source/` (see "Character drives the story").
+- The `source` gate, story Shorts and TikTok cuts: write the recognisable moment (want, block, tell, viewer, beat).
 - The `structure` gate: a 30 s film still needs a 导语 (one line with 落差 or 猎奇) and one reversal. 为你而来's is "the fox takes the arrow meant for the hunter".
 - For a series, write the 情节细纲 per episode and end each on the hook into the next.
 - For a dialogue episode, mark every line `face`, `over` or `vo` in the script before the plan gate (`../craft/dialogue-scenes.md` rule 1).

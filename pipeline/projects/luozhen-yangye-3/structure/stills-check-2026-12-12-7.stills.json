@@ -1,0 +1,21 @@
+{
+ "S09_start_c7.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "The same two soft cornered kraft cartons with the pale tape patches, the upper one open with its flaps splayed, the lower one slightly larger; the blue grey book spines do not show because the open top sits at about lens height and is seen edge on, not because the contents changed.",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "938c578e80f4723244f01e6f9bb1725c88b08049",
+  "shot": "S09",
+  "size": 2549635,
+  "verdict": "REDO"
+ },
+ "S15_start_c6.png": {
+  "sha1": "237244e8b8776c5da06f7808e351780bbd6f1eb3",
+  "shot": "S15",
+  "size": 2689705,
+  "verdict": "FIX"
+ }
+}

@@ -35,3 +35,21 @@ Follow team/house-rules.md. Speak only when you change the direction; otherwise 
 
 <!-- pack-read source_development,story_review,script_development kb/story/structure.md -->
 <!-- pack-read source_development,story_review,script_development kb/story/emotions.md -->
+- **Song shortlist at source (Dec 11):** music videos and wordless pieces name 2 or 3 songs from `kb/shenmei/songs.md` in `source/song-brief.md`; the beat map uses their shared shape (length, where the peak goes, one quiet break). A lyric MV locks one song here.
+- **Character drives the story (Dec 17):** at source, write the four character lines per lead (want, need, fear, won't give up) and the opening question; at structure, check the two wants, at least one costly choice per part, beats linked by "because", and an ending that answers the opening question (`kb/story/structure.md`). Principles, not a form.
+
+## Principles added Dec 19 (pointers only)
+
+- Story score (YouTube Shorts story pieces; Dec 23): before credits, run two or three story versions through the two-question check and the story score (`kb/craft/quality-gates.md` 2c). Advice, never a block.
+- Everything earns its place: each beat must move the plot or change someone; the story check's shot question and `kb/craft/quality-gates.md` 2b principle 6 (L093).
+
+## YouTube Shorts (Dec 19, pointers only)
+
+- Shorts openings for fantasy romance (A to D/E), Grace's picks Dec 19: `kb/story/structure.md`, Voiceover openings; L095.
+- YouTube Shorts: the 16-second twist and the reaction-face opening (`kb/story/structure.md`).
+- Fights: escalate each act by place and light; earn the turn (loss, silence, transformation, one line). `kb/craft/action-principles.md` rules 5 and 15; L096 (R35, Dec 21).
+- Any story Short: running gag to a pattern break, screen as dialogue (`kb/story/structure.md`; Calliope, Dec 21).
+
+## The recognisable moment (Dec 22, pointer only)
+
+- Story Shorts and TikTok cuts: write the moment (want, block, tell, viewer, beat) at source, before the beats; give every main beat a tell. `kb/story/structure.md`, The recognisable moment; L099.

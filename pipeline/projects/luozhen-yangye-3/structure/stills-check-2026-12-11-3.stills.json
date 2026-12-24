@@ -1,0 +1,20 @@
+{
+ "S01_start_c4.png": {
+  "props": {
+   "artwork": {
+    "detail": "abstract blue grey ink wash canvas, thin dark frame, light mass top centre and dark mass down the right edge as in the master, lit by one soft spot from above; it spans about 40 percent of the far wall, which reads as about 1.8m to 2m on a roughly 5m wall, the stated size",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-2d38b72b40efe9abeba510a4567563a8d9c523c39313efc7e6b5a10a80c903ed.png",
+    "verdict": "SAME"
+   },
+   "bench": {
+    "detail": "backless pale oak bench on the left wall, plank end legs with one low stretcher rail and a slightly live edged top, matching the master; sits in the first third of the left wall as the scene asks, empty",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-5125c6a5492c9fdc117202679ed941d32d4cb1aa7a4a8217ebdbd3d366c9876d.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "a270b3a9b76da60ae19761e12d334beae5159dc9",
+  "shot": "S01",
+  "size": 2527770,
+  "verdict": "REDO"
+ }
+}

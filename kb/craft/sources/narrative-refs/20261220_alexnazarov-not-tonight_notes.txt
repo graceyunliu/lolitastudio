@@ -1,0 +1,12 @@
+20261220_alexnazarov-not-tonight: YouTube Short by @Alexnazarov_ai, "NOT TONIGHT" (Grace's screen recording, Dec 20 2026)
+Numbers: 18K likes, 95 comments, 1,291 saves (save/like 7.2%), 1 remix. Song: "Last Christmas", Wham!. Photoreal AI video with spoken English lines (model not confirmed; voices appear generated with the clips, possibly Veo 3). 15.6 s loop.
+
+Shots (cropped video region, 24 fps strips; 14 shots, median about 1.1 s, longest 1.7 s, shortest 0.34 s):
+0.07 her shocked face, cold blue light (to 1.23) | 1.23 his eyes, extreme close-up, glance aside | 1.99 wide from behind her, he faces camera | 2.82 her profile leaning in to kiss | 3.77 his frown, close-up | 4.52 the two embrace at the bar, wide | 5.82 across the bar, warm gold light: another couple making out | 7.52 her tearful face, the bearded man holds her from behind and looks into the lens | 9.19 the cheater mid-kiss, eyes open | 10.44 extreme close-up of his eye (0.34 s): he sees her | 10.78 the blonde, he pulls away | 11.28 him, arms out, protesting | 12.70 the two stare back at him | 13.81 fireworks over the city (1.8 s) | 15.65 brass rail, loop
+Lines (faster-whisper small.en; no burned subtitles to check against): 0.00-2.60 "Not tonight." | 2.86-3.42 "Are you serious?" | 7.70-8.96 "Every Friday." | 11.20-12.30 "Babe, it's not!" (cut off). About 7 words in 15.6 s; gap 3.4-7.7 s with no line (the reveal is told by faces). Speaker of the first line not certain under the music.
+Music: 107.7 BPM (librosa). Cuts within 0.1 s of a beat: 7 of 13 (chance about 36%, so about 4.7). Cuts on a line's first word: "Are you serious?" 0.04 s after its cut; "Babe" with the shot of him.
+Text on screen: none burned in. The caption "NOT TONIGHT" is the first line (title = hook = line).
+Look: two colour worlds, cold blue (her) vs warm tungsten gold (the cheating bar); 35mm, shallow focus; 8 of 14 shots are reaction close-ups; one look into the lens (the bearded man, 7.5 s).
+
+Grace's picks (Dec 20): what pulled her in: her shocked face + "Not tonight" at 0 s; the upbeat Christmas song over heartbreak; the pace of the close-ups; the 0.34 s eye close-up reveal. Moments she liked: her tears while he stares into the lens; "Babe, it's not!" with arms out; fireworks as the wordless ending, then the loop. Moves for the seats: "not sure yet" (none filed as rules). Use it for: the sweet MV now, all MV-style edits with lines, story trailers and episode hooks.
+Not picked (kept here only): cold blue vs warm gold worlds.

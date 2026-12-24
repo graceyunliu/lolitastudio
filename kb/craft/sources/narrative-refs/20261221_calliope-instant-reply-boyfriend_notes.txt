@@ -1,0 +1,9 @@
+Source notes: "The Instant Reply Boyfriend", Calliope (TikTok, "Contains AI-generated media"), seen 2026-12-21 (Grace's screen recording)
+Numbers: 112.3K likes, 512 comments, 14.3K saves, 43K shares (shares/likes 0.38). 58.7 s, 16:9 anime style, warm amber palette.
+Clip: 20261221_calliope-instant-reply-boyfriend.mp4 (video region, 24 fps).
+
+Shape: one running gag escalated. He replies to his girlfriend instantly whatever happens.
+0-2.5 room, eye ECU, grabs the phone in bed | 3-7 glass smash, shower with shampoo piled up, sprints out in a towel, types dripping | 7.5-14.5 motorbike, buses flip, truck explodes, white impact frame, flames, he never looks up | 15-19 night alley, a mugger runs past | 19.5-21 empty plain, a stick creature beside him | 21.5-29.5 burnt desert, dragon breathes fire on him, charred with an afro, still typing | 30-39 ruins then space, demon knight, sword fight before a red sun | 39.5-43.5 chat screen "hello? / ?? / Why aren't you replying??", he shrugs, the slash goes red | 44-49.5 whiteout, wakes in bed, phone dead | 50-58.7 she at the door with her phone, he plugs his in, screen "sorry", grinning ECU.
+Edit: 44 cuts, median 1.1 s; each world 2 to 4 shots (wide, him with the phone, one gag beat). Fixed anchor: his face lit by the phone in every world. Impact frames pure white or black (13, 14.5, 44). Only on-screen text: the phone screen.
+Sound (Demucs + whisper): a song with vocals about 103 BPM throughout, action effects under it; no dialogue. Cuts on the beat 15 of 44 (34%, chance about 28%).
+Grace's picks (Dec 21): pulled in by the running gag, the relatable premise, the anime look, the dream reveal. Moves: screen as dialogue, fixed visual anchor, pattern-break ending. Scope: any story Short.

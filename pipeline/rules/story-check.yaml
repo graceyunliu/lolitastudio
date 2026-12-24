@@ -66,9 +66,14 @@ common:
   - "Emotion curve: score each beat from -10 to +10 and show the run of numbers. Healthy is a strong start (7 or more), waves that climb (each peak above the last), real dips, and an ending at 9 or more. A curve that only climbs is predictable; one that stays high is flat. (craft-notes note 18)"
   - "Vertical checks: does something move or a conflict appear in the first 3 seconds? Is there new information every 3 to 5 seconds? For a series, does the end leave both an immediate hook and a world hook? (notes 7, 18)"
   - "Does each shot tell the audience something the one before didn't? Where Grace has written a feeling line on a shot (intent), judge the shot against it; never write those lines for her."
-  - "What real human feeling anchors this story? Name it in one line, or flag that it's missing. (note 8)"
+  - "What real human feeling anchors this story? Name it in one line, or flag that it's missing. For a story piece, also point to the one moment a viewer has lived themselves, and the body action that shows it; a feeling word with no action on screen is a flag. A mood piece needs only its one feeling. (note 8; kb/story/structure.md, The recognisable moment, Dec 22)"
   - "Opposition and stakes: in each part, who or what stands against the lead, and what do they lose if they fail? A part with no opponent and nothing at stake is a flag at the story stage: re-prompting or re-cutting cannot fix it. (Grace, Dec 6: the climb read as a quest and the gate had no choice to make)"
   - "Cold read on the plan: describe each part as a stranger would from the shot descriptions alone, then compare with the intended meaning. Flag every part where the two differ. (Grace, Dec 6: \"two mortals trespassing\" read as \"two people on a quest\")"
+  - "Character lines (structure.md 'Character drives the story'): for each lead, are the outer goal, inner need, deep fear and what they won't give up written, and does the lead's behaviour on screen follow from them? Flag a lead whose actions could belong to anyone."
+  - "Two wants: what pulls against the lead's goal, so that getting closer to one moves the other away? Flag a story where all the trouble comes from outside."
+  - "Choices, not only obstacles: in each part, where does the lead choose between two things they care about, and what does the choice visibly cost? Flag a part with hardships but no choice."
+  - "Because, not and then: does each beat follow from the one before (a consequence, a covered contradiction, a risk from the last success)? Flag a beat that could be moved or cut without breaking the chain."
+  - "Opening question: name the inner question the story opens with. Does the ending answer it (reached, missed or reinterpreted)? Flag an ending that only resolves the plot."
   - "Each flag: problem, proposed fix, which stage fixes it. End with the decisions only Grace can make (max 3)."
 
 modules:

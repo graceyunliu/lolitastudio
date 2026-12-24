@@ -1,4 +1,4 @@
-# Edit plan: 九尾狐 IV: 山海经 journey (为你而来 part 4) (auto-edit draft, 2026-11-30 03:43)
+# Edit plan: 九尾狐 IV: 山海经 journey (为你而来 part 4) (auto-edit draft, 2026-12-16 20:35)
 
 Drafted by Studio's planner (docs/specs/auto-edit-2026-11-29). Grace approves the last line.
 
@@ -6,21 +6,23 @@ Drafted by Studio's planner (docs/specs/auto-edit-2026-11-29). Grace approves th
 After the arrow they leave together; each place in the 山海经 world shows a power, growing from tender (her lotus light) to vast (his phoenix), and they arrive at 扶桑 where the sun rises.
 
 ## 2. Direction, style, song
-- Your direction: "the Douyin feel, many cuts, movement, scenes flashing in and out"
+- Your direction: "the Douyin feel, many cuts, movement, scenes flashing in and out", so cuts stay tight and hits come in where the style allows them.
+- Music video, old shot times: the planner keeps its own beat allocation (see the note below).
+- About 24 s of picture.
 - Style: 仙侠
-- Song: song-ref-tiktok-24s.wav, 136 bpm, 24.008 s; loudest 15.3 to 21.3 s
+- Song: 知我.mp3, 83.4 bpm, 24.01 s; loudest 13.9 to 19.9 s
 - Opens on the story: S01, she lays a path of light across the still water (the wonder open) (no hook; your direction does not ask for one)
-- The peak: S07 (they ride east into the dawn) from 15.1 to 21.3 s, on the loudest stretch.
+- The peak: S07 (they ride east into the dawn) from 13.9 to 19.7 s, on the loudest stretch.
 
 ## 3. Sections
 
 | Section | Time | Feeling | Shots, beats | Moves and why |
 |---|---|---|---|---|
-| she lays a path of light across the still water | 0.0 to 5.8 s | her: quiet certainty; him: watching, soft wonder | S01 7 beats, S02 6 beats | 呼吸推拉镜 Breathing push: him: watching, soft wonder: a slow push, no hit [prefer]<br>匹配剪辑转场 Match cut: same place, the last frame meets the next first frame (93% alike): a straight cut on the beat [unsure]<br>抽帧 Step print (Wong Kar-wai) (signature): the film's signature, once: the marked moment on her power [prefer] |
-| dusk on the hill | 4.9 to 7.6 s | quiet, travelling together | S03 4 beats | 形变叠化 Shape dissolve (beat-locked): a change of place: the shapes dissolve into each other over 2 beats, starting on a beat [unsure]<br>呼吸推拉镜 Breathing push: quiet, travelling together: a slow push, no hit [prefer] |
-| above the cloud sea | 6.7 to 15.1 s | awe, scale | S05 5 beats, S05 6 beats, S06 6 beats | 形变叠化 Shape dissolve (beat-locked): a change of place: the shapes dissolve into each other over 2 beats, starting on a beat [unsure]<br>匹配剪辑转场 Match cut: same place, the last frame meets the next first frame (98% alike): a straight cut on the beat [unsure]<br>动作剪辑 Cut on action (match on action): same place: cut on the beat, on the movement [unsure]<br>时间凝滞镜 Impact freeze: awe held, then released: a short freeze before the release, on a beat [prefer] |
-| they ride east into the dawn | 15.1 to 21.3 s | exhilaration, the peak | S07 12 beats | 闪白 White flash: enters the peak section: the one white flash, on the landing beat [prefer]<br>冲击推近 Punch zoom (your direction): exhilaration: one hit on the landing beat [unsure] |
-| they land at the sunrise tree | 20.4 to 24.0 s | breath | S09 6 beats | 漏光转场 Light leak dissolve (trying something new): the arrival: light carries the ride into the last place, over 2 beats [unsure]<br>呼吸推拉镜 Breathing push: breath: a slow push, no hit [prefer] |
+| she lays a path of light across the still water | 0.0 to 4.7 s | her: quiet certainty; him: watching, soft wonder | S01 2 beats, S02 4 beats | 呼吸推拉镜 Breathing push: her: quiet certainty: a slow push, no hit [prefer]<br>匹配剪辑转场 Match cut: same place, the last frame meets the next first frame (93% alike): a straight cut on the beat [unsure]<br>抽帧 Step print (Wong Kar-wai) (signature): the film's signature, once: the marked moment on her power [prefer] |
+| dusk on the hill | 3.2 to 6.8 s | quiet, travelling together | S03 3 beats | 水墨晕染转场 Ink bleed: a change of place: the next place shows through spreading ink, over 2 beats, starting on a beat [prefer]<br>呼吸推拉镜 Breathing push: quiet, travelling together: a slow push, no hit [prefer] |
+| above the cloud sea | 5.4 to 13.9 s | awe, scale | S05 4 beats, S05 3 beats, S06 3 beats | 水墨晕染转场 Ink bleed: a change of place: the next place shows through spreading ink, over 2 beats, starting on a beat [prefer]<br>匹配剪辑转场 Match cut: same place, the last frame meets the next first frame (98% alike): a straight cut on the beat [unsure]<br>动作剪辑 Cut on action (match on action): same place: cut on the beat, on the movement [unsure]<br>时间凝滞镜 Impact freeze: awe held, then released: a short freeze before the release, on a beat [prefer] |
+| they ride east into the dawn | 13.9 to 19.7 s | exhilaration, the peak | S07 6 beats | 闪白 White flash: enters the peak section: the one white flash, on the landing beat [unsure]<br>径向模糊冲刺 Zoom-blur burst (your direction): the peak comes in: a zoom-blur burst with a punch on the landing beat [unsure] |
+| they land at the sunrise tree | 18.2 to 24.0 s | breath | S09 8 beats | 漏光转场 Light leak dissolve (trying something new): the arrival: light carries the ride into the last place, over 2 beats [unsure]<br>呼吸推拉镜 Breathing push: breath: a slow push, no hit [prefer] |
 
 ## 4. Signature and exploration
 - Signature: 抽帧 Step print (Wong Kar-wai) on S02 (one marked moment per film).
@@ -36,6 +38,13 @@ After the arrow they leave together; each place in the 山海经 world shows a p
 - S11 (the end) has no clip
 
 ## 7. Notes
+- Your shot times add up to 85 s and the song section is 24.01 s, so the planner keeps its own beat allocation. Re-time the shots to the song to plan on your times.
 - The song section is 24 s; project.yaml's target is 85 s. The cut follows the song.
+- Grace asked for a change (2026-12-16 20:35): "Fit to the song: S06: trimmed 0.18 s; S07: held 0.08 s longer; S07: trimmed 0.27 s"
 
-Approved by Grace: 2026-11-30 03:43
+## Sources read
+- `pipeline/team/cards/editor.md`
+- `kb/craft/editing.md`
+- `kb/craft/techniques.yaml`
+
+Approved by Grace: 2026-12-16 20:36

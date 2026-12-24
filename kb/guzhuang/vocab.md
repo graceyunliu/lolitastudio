@@ -263,6 +263,9 @@ Organized by topic (re-sorted and deduplicated 2026-11-27). Each topic starts wi
 | 缂丝 | kesi tapestry silk | kesi tapestry-woven silk panel |
 | 暗纹 / 暗花 | tone-on-tone pattern | tone-on-tone woven pattern visible in the light |
 | 棉麻 / 粗麻 | cotton-linen / coarse hemp | coarse cotton-linen, slightly wrinkled |
+| 苎麻 / 夏布 | ramie, the main bast cloth of ancient China (cards/20261210_mianliao-tujian) | crisp ramie cloth, slightly stiff, dry matte sheen, slubby weave |
+| 柞蚕丝 | tussah (wild) silk (cards/20261210_mianliao-tujian) | honey-beige wild tussah silk, uneven slubs, low sheen |
+| 汉麻布 | hemp cloth, common people's cloth (cards/20261210_mianliao-tujian) | coarse hemp cloth, rough and stiff, undyed |
 | 扎染 | tie-dye | soft tie-dye in ochre and white |
 | 鎏金 | gilded | gilded metal |
 | 錾刻 | chased (engraved metal) | chased scroll pattern |

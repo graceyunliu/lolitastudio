@@ -1,0 +1,64 @@
+{
+ "S17_start_c3.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "Same two kraft boxes, same size against the door and the man, same soft corners and clear tape patches, but the top box is sealed shut with its flaps folded down and no blue grey book spines show; the master and the approved S07 both have the top box open with the spines visible",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "DIFFERENT"
+   }
+  },
+  "sha1": "1ef2ff60bc58fc5567d45a9e006db3e633e6ee95",
+  "shot": "S17",
+  "size": 2982137,
+  "verdict": "FIX"
+ },
+ "S17_start_c4.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "Same as c3: right boxes, right size and material, top box closed and taped instead of open with the book spines",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "DIFFERENT"
+   }
+  },
+  "sha1": "70b4137078d8aa28935b186e5e69ca2c3ebd665e",
+  "shot": "S17",
+  "size": 2994510,
+  "verdict": "FIX"
+ },
+ "S23_start_c3.png": {
+  "props": {
+   "front_door": {
+    "detail": "Deep walnut slab with the same grain, black bar handle on the right at the same height, black hinges on the left, closed, right height and width for the hallway",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "Same stack, same proportions and wear, but the top box is closed; the open flaps and blue grey spines of the master and S07 are gone",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "DIFFERENT"
+   }
+  },
+  "sha1": "e45e16acea5771b50c7fa9c00635fbceeaa678a7",
+  "shot": "S23",
+  "size": 2975234,
+  "verdict": "FIX"
+ },
+ "S23_start_c4.png": {
+  "props": {
+   "front_door": {
+    "detail": "Same walnut slab, same black bar handle on the right, hinges left, closed, same size in the room",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-1ce34d52749bbc89b21e795cb10a40a83f81b69b5c14cf2c57f375fe62e78dbe.png",
+    "verdict": "SAME"
+   },
+   "two_boxes": {
+    "detail": "Same as c3: top box sealed shut, no spines, otherwise the same kraft boxes at the same size",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "DIFFERENT"
+   }
+  },
+  "sha1": "9b6fd21a5714e19dea752a666cf1b4e94b5c706c",
+  "shot": "S23",
+  "size": 3040894,
+  "verdict": "REDO"
+ }
+}

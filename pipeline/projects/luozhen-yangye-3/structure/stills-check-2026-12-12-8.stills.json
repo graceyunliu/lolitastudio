@@ -1,0 +1,21 @@
+{
+ "S09_start_c5_fix_c1.png": {
+  "props": {
+   "two_boxes": {
+    "detail": "Two kraft boxes, top one open with splayed flaps, lower one closed, soft worn corners and a clear tape strip down the centre of each front face, same proportion to his chest as in the master and in approved S17 and S23. The blue grey book spines are not readable here because the open top faces up at about lens height and the near flap turns toward camera, which is what this hold would do.",
+    "reference": "/Users/graceliu/lolitagc/pipeline/projects/luozhen-yangye-3/masters/prop-9a20f79186922c3759b25e9b72b2862f75d9ff5ef935c128243b8decc61872ab.png",
+    "verdict": "SAME"
+   }
+  },
+  "sha1": "63ba30066c9bf8af409431ac4184bc7561bd7009",
+  "shot": "S09",
+  "size": 2843359,
+  "verdict": "KEEP"
+ },
+ "S15_start_c6_fix_c1.png": {
+  "sha1": "d5e7b7a7cbe3eca9a3f86c183235d22c5fde11de",
+  "shot": "S15",
+  "size": 2794029,
+  "verdict": "KEEP"
+ }
+}

@@ -59,6 +59,8 @@ Status: **untested** unless the Result column says otherwise. Started Dec 7, 202
 | 风刃 | 袖子一挥，空气里看得见一道弯弯的气浪，削断草叶 | wind power, a visible slash without glow | 仙侠 | |
 | 落叶成刃 | 手一招，满地落叶飞起排成一道，像刀一样扫过去 | turning the set into a weapon | 仙侠 | |
 | 莲开步步 | 每一步脚下开出一朵发光的莲花 | lotus magic (part 4's power) | ours / 佛教意象 | |
+| 梦龙旋 | 剑客身后一条水龙盘旋升起，龙眼金光，随剑势绕身一周 | a signature move named on screen; showcases, story fights, 露娜 / 李白 (Grace, Dec 11) | 雪中悍刀行 donghua (R33) | |
+| 刀断沧海 | 一刀劈下，海面从中裂开成两道水墙，人站在裂缝中 | the biggest named move, a sea parted | 雪中悍刀行 donghua (R33) | |
 
 ## Creature-like (fox, bird, snake)
 

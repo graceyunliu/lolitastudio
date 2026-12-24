@@ -70,3 +70,24 @@ When a scene's emotion, the brief or Grace says 震撼 (or 燃, 爆, impact, epi
 <!-- pack-read edit_planning,edit_review kb/shenmei/taste-profile.md -->
 <!-- pack-read edit_planning,edit_review kb/craft/dialogue-scenes.md when=dialogue -->
 <!-- pack-read edit_planning,edit_review kb/craft/fight-rhythm.md when=fight -->
+- **No route skips the check (Grace, Dec 11):** a cut built outside Studio (a chat's own script) still gets `lgc.py check` on the delivery file and the cut check's Logic and Sound rows before Grace sees it. Frame sheets alone are not a check.
+- **Cut check before Grace watches (Dec 11):** `kb/craft/quality-gates.md` section 2, every dimension with one concrete change, weighted by video type; `lgc.py check` stays the technical half. Release rights: section 3; drop-off learning: section 4.
+- **Music (Dec 11):** music videos and wordless pieces lock the song after the rough cut from the shortlist in `kb/shenmei/songs.md` (`craft/editing.md`, "Pick the song after the rough cut"); never re-measure a bank song.
+- **Screening review (Dec 14):** after your cut check passes, the Independent checker screens the whole film (`kb/craft/quality-gates.md` section 2b). Answer each finding with a fix or a reason; RESHOOT findings go back to the beat plan.
+- **Speed map before cutting (Dec 14):** one generation comes out at one speed, so write a beat card per beat (task, motive, situation, feeling, speed lane; `kb/craft/quality-gates.md` 2b) and plan where each beat speeds up or slows down before the first cut.
+- **Choice beats (Dec 17):** a beat where the lead chooses between two things they care about gets held time on the face or hand; never cut through it (`kb/story/structure.md` principle 3).
+
+## Principles added Dec 19 (pointers only)
+
+- Everything earns its place: every shot and every text line gives the viewer something new; text never repeats the picture (`kb/craft/quality-gates.md` 2b principle 6; L093).
+
+## YouTube Shorts (Dec 19, pointers only)
+
+- Shorts opening text (text vs picture, pinned question, word-by-word reveal, first-person line): `kb/craft/text-overlay.md`; no still object or empty wide in the first 8 s (L095).
+- YouTube Shorts: dip the music for the one key line only; end on an object that closes the twist (`kb/craft/editing.md`, YouTube Shorts: the key line and the last image).
+- Fights: the rhythm escalates, long moving holds early, fastest cutting only at the climax (`kb/craft/fight-rhythm.md` phrase rule 11; L097).
+- Keep the picture sharp: native size, timing before zoom or shake (`kb/craft/editing.md` 1c; L098).
+
+## The recognisable moment (Dec 22, pointer only)
+
+- Beat cards carry the feeling and its tell; give the tell time and a clear view, no text over it. `kb/story/structure.md`, The recognisable moment; L099.

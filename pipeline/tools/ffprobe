@@ -2,7 +2,7 @@
 """Stand-in for ffprobe (not included with the bundled ffmpeg). Answers the two questions the pipeline asks:
   ffprobe -v error -show_entries format=duration -of csv=p=0 FILE           -> seconds
   ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 FILE  -> "1" if the file has sound
-  (also: -show_entries stream=width,height / codec_type, best effort). Delete if a real ffprobe is installed."""
+  (also: -show_entries stream=width,height,avg_frame_rate,r_frame_rate / codec_type, best effort, as CSV or -of json). Delete if a real ffprobe is installed."""
 import os, re, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__))
 args = sys.argv[1:]
@@ -14,20 +14,53 @@ if not os.path.exists(f):
 ent = args[args.index("-show_entries") + 1] if "-show_entries" in args else ""
 sel = args[args.index("-select_streams") + 1] if "-select_streams" in args else ""
 streams = re.findall(r"Stream #\d+:(\d+)[^:]*: (Video|Audio): ([^\n]*)", info)
-if sel == "a":
+kind_sel, _, nth = sel.partition(":")
+as_json = "-of" in args and args[args.index("-of") + 1].startswith("json")
+if kind_sel == "a" and not as_json:
     for idx, kind, rest in streams:
         if kind == "Audio":
             print(idx)
     sys.exit(0)
-if sel == "v":
-    streams = [s for s in streams if s[1] == "Video"]
-if "format=duration" in ent:
-    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", info)
-    print(f"{int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)):.6f}" if m else "N/A")
+if kind_sel in ("v", "a"):
+    streams = [s for s in streams if s[1] == ("Video" if kind_sel == "v" else "Audio")]
+    if nth.isdigit():
+        streams = streams[int(nth):int(nth) + 1]
+
+
+def _fields(idx, kind, rest):
+    wh = re.search(r", (\d{2,5})x(\d{2,5})", rest)
+    fps = re.search(r"([\d.]+) fps", rest)
+    tbr = re.search(r"([\d.]+) tbr", rest)
+    vid = kind == "Video"
+    return {"index": idx, "codec_type": kind.lower(), "width": wh.group(1) if wh and vid else "",
+            "height": wh.group(2) if wh and vid else "",
+            "avg_frame_rate": (fps.group(1) + "/1") if fps and vid else "",
+            "r_frame_rate": ((tbr or fps).group(1) + "/1") if (tbr or fps) and vid else ""}
+
+
+m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", info)
+duration = f"{int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)):.6f}" if m else "N/A"
+if as_json:   # Dec 16, 2026: -of json was ignored, so frame_review.probe got CSV and every frame review failed
+    import json
+    out = {}
+    if "format=duration" in ent:
+        out["format"] = {"duration": duration}
+    if "stream=" in ent:
+        want = ent.split("stream=", 1)[1].split(":")[0].split(",")
+        rows = []
+        for idx, kind, rest in streams:
+            v = _fields(idx, kind, rest)
+            row = {}
+            for w in want:
+                if v.get(w, "") != "":
+                    row[w] = int(v[w]) if w in ("width", "height", "index") else v[w]
+            rows.append(row)
+        out["streams"] = rows
+    print(json.dumps(out))
+elif "format=duration" in ent:
+    print(duration)
 elif "stream=" in ent:
     want = ent.split("=", 1)[1].split(":")[0].split(",")
     for idx, kind, rest in streams:
-        wh = re.search(r", (\d{2,5})x(\d{2,5})", rest)
-        vals = {"index": idx, "codec_type": kind.lower(), "width": wh.group(1) if wh and kind == "Video" else "",
-                "height": wh.group(2) if wh and kind == "Video" else ""}
+        vals = _fields(idx, kind, rest)
         print(",".join(vals.get(w, "") for w in want).strip(","))

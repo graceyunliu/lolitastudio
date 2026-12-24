@@ -1,0 +1,4 @@
+# 抖音 comment thread on AIGC王富贵 《第五次擦肩》 (seen 2026-12-18, Grace's screenshots and screen recording)
+The post: "我做的AI短片很差吗？怎么一点推流都不给呢" (474 comments). The film (77 s, school romance, first-person voiceover subtitled on screen) opens on a watch and an abstract line ("NY is three hours ahead of California…"), a title card at 10 to 12 s and 2 s of black.
+What commenters said (summarized, untested): story first, editing second, visuals third (剧本>剪辑>画面); open on a strong 代入 moment and flash back; 2 s to the point, 5 s a 爆点, 15 s a reversal, a swing every 15 s; no episode or title card up front; pretty shots belong later as 插叙 or 倒叙; slow film pacing does not suit 抖音; generated footage lacks breathing room and performance ("像是在念稿"); hooks that look alike get swiped; a beautiful face pulls viewers in first; trope fatigue (campus romance), plots from web novels.
+Grace's picks (Dec 18): the 2/5/15 rhythm; cold open, then flashback. Filed in kb/story/structure.md.

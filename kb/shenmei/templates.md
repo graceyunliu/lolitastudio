@@ -75,6 +75,18 @@ AI defaults to idealised average beauty: poreless skin, perfect symmetry, even l
 
 Prompt phrasing: `natural skin with subtle subsurface scattering at the ears and nose under side light, uneven micro-roughness, faint dryness on the cheeks, no airbrushed smoothness`.
 
+## Stills Grace kept (prompt log: what made them work)
+*Every still Grace really likes is logged with its prompt word for word in the project's `source/kept-stills.md`; patterns that hold go here. First entries: aurora-lake, Dec 10, two ChatGPT stills (fire shockwave 9:16, wide plate 16:9). Seen once each; they confirm the Realism check above.*
+
+- **Call it a photograph, not an image:** "an unretouched film photograph, shot on a 50mm lens at night, shallow depth of field, matte, visible film grain". The wide plate keeps the same line ("unretouched night photograph with fine grain").
+- **List the flaws, then the no-list, in capitals if it matters:** "FACES MUST LOOK LIKE REAL PEOPLE: visible skin pores, uneven skin tone, faint freckles, snowflakes melting on skin, chapped lips, wet hair stuck to her cheek, tired real expressions; no airbrushing, no doll or game-character look, no perfect symmetry".
+- **One light per face, named by its source:** his face side-lit by orange firelight, hers by the soft cold blue of the sky.
+- **A power as a physical event, not an effect:** "real fire, not an effect": where it starts (his palm, at ground level), what the world does (steam off the ice, the ice cracking and heaving in a ragged circle, chunks caught mid-air, robes whipped), and a no-list for game effects ("no dome, no glowing ring, no rune, no transparent shell, no light streaks"). Same idea as the energy path and L074, for stills.
+- **Colour by zone:** blue-white at the fire's core, orange only at its edges, dark grey night, dull scratched ice; one small red (a silk thread on her wrist).
+- **Matte, worn materials:** "matte heavy fabric with worn embroidery"; ice "flat, dull and matte, scuffed grey-blue, powdery snow, hairline cracks, no sparkle, no glossy shine".
+- **Turn the glow down by name:** aurora "a faint pale green band low behind the mountains, barely visible, not neon, with more visible stars".
+- **Editing a plate you like: lock, then change two things.** "Same exact scene and layout as the last wide plate", every landmark named by its position, "same camera position and framing", then "Change only two things" as a numbered list.
+
 ## 大色域 + 微场景 poster (big color fields, tiny scene)
 *From: cards/20261126_doris_dasheyu (1,056 likes, 898 saves); cards/20261127_tuolu_dongfanghaibao (same prompt in simplified Chinese, 5 more examples: 春茶采摘, 莲波采香, 染云成衣, 雪净庭阶, 晒粮时节). Untested by Grace.*
 

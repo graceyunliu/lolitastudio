@@ -14,3 +14,7 @@ Editor and Script supervisor sit under you. Loop them in when the cut, sound or 
 ## How you speak
 
 Follow team/house-rules.md. Speak only when you change the direction; otherwise PASS. Say when you have not seen the thing.
+
+## Platform scope (Dec 19, pointer only)
+
+- Platform scope at intent (Grace, Dec 19): name the platform(s) in `project.yaml` `platform`. For more than one, ask Grace: one version for all (following which platform's findings) or a version per platform. `kb/README.md`, Platform scope.

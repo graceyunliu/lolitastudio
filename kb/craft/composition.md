@@ -140,6 +140,7 @@ Grace (Dec 7): camera choices should "resonate with the meaning of the plot", ne
 - **环形防御阵 (rings of defence).** The lead or the precious object at the centre, two or three rings of guards round it, shot straight down or slightly above. The circle reads as siege and loyalty at once: guarding the master, a palace guard, a pill-refining array, a 镖 escort holding out.
 - **双龙出水夹击 (pincer).** Two wings sweep in on curved paths from left and right onto the target in the centre; the commander stands behind the middle. The target is trapped before anyone strikes: an ambush, closing on a traitor, 逼宫, two sects against one demon.
 - **一字长蛇阵 (long column).** One column, vanguard, guards, the lead just ahead of the middle, a rear guard. Shoot it from above, at a high diagonal or low and following from behind, so the line runs deep into the frame: a march, a caravan, a procession, a flying line of 御剑 cultivators.
+- **Cast lineup (option).** The whole cast walks toward the camera side by side, spaced evenly, each in their own look (Donghua Ph trailer, end; Grace picked it Dec 10). An ending or a title beat for a series.
 - Top-down suits the rings and the pincer best (Grace picked the top-down group shots); the column wants depth. The source prompts are 9:16 stills: rebuild them in our shot-line format rather than pasting them. Untested: `to-try.md` row 30. Deck: `top_down`.
 
 ## 仙侠 scene types: flight vs spell (rough guide, untested; Dec 10)
@@ -176,6 +177,18 @@ Before planning a 仙侠 scene, ask which kind it is. They want different framin
 - **One unbroken take** makes it feel real: a couple on a sofa, she laughs, hides her face in her sweater, glances back (小酒儿, 15 s; one 0.2 s black blink hides a join, deck `black_blink`).
 - **Restraint.** No confession, no touching; a look carries it (the 戏中人 opera short; Grace likes it, Dec 7). Fits 罗真与杨也.
 Choose per scene. *Sources: `sources/narrative-refs/20261206_qingwuque-*`, `_xiaojiuer-*`, `20261207_mingxingnadianshi-*`.*
+
+## Wides: rare and on purpose (a principle, not a rule; Grace's pick, Dec 19)
+
+In a short drama or music video most shots are medium, close or extreme close. Use one or two wides to show where we are, and hold one back for the turn if the story has one. Give every wide a job; a wide with no job is a dead shot. At the shot plan, count the wides and name each one's job. From: @花海 《浅谈ai剧的学习心得》 (Douyin, 4,010 saves; source note `kb/craft/sources/20261219_huahai-ai-drama-talk.md`); This Guy Edits (save the big wide, use it once, at the moment that matters).
+
+## Fixed visual anchor across scenes (Grace's pick, Dec 21)
+
+When a piece repeats one beat across many places, give the hero the same framing every time: same size, same angle, same light on the face (Calliope: his face lit by the phone, centered, medium close, in a bedroom, on a motorbike, before a dragon, in space). The viewer reads "same beat, bigger world" instantly, and the changing background does the escalation. Source: `sources/narrative-refs/20261221_calliope-instant-reply-boyfriend_notes.txt`; structure in `../story/structure.md`, Running gag to a pattern break.
+
+## Places that feel lived in (Grace's picks, Dec 23; seen once each)
+
+A street reads as real when the people in it have their own errands: they carry, turn, pass close to the lens and block the lead for a moment (`sources/narrative-refs/20261223_beicheng-street-*` 0 to 7, 15 to 18 s). A plain setting reads as real when one natural light does the work (`sources/narrative-refs/20261223_zilangjun-*`). Ask what the background would be doing if the leads were not there.
 
 ## No dead areas
 

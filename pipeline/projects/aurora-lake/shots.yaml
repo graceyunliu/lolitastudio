@@ -1,0 +1,197 @@
+shots:
+- id: S01
+  beat: The empty dock, storm wall far off, before anything happens
+  time:
+  - 0.0
+  - 2.5
+  emotion: stillness
+  status: keeper
+  keeper_clip: S01_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: The empty dock, storm wall far off, before anything happens
+  transition_out: hard_cut
+  scene: frozen lake
+- id: S02
+  beat: Her face, worried, looking toward the storm
+  time:
+  - 2.5
+  - 5.0
+  emotion: longing
+  status: keeper
+  keeper_clip: S02_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: Her face, worried, looking toward the storm
+  transition_out: hard_cut
+  scene: frozen lake
+- id: S03
+  beat: The ice cracks and she falls
+  time:
+  - 5.0
+  - 7.5
+  emotion: thrill
+  status: keeper
+  keeper_clip: S03_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: The ice cracks and she falls
+  transition_out: hard_cut
+  scene: frozen lake
+- id: S04
+  beat: Her fear, she reaches up
+  time:
+  - 7.5
+  - 9.0
+  emotion: urgency
+  status: keeper
+  keeper_clip: S04_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: Her fear, she reaches up
+  transition_out: hard_cut
+  scene: frozen lake
+- id: S05
+  beat: His pupils widen, sparks on his cheek
+  time:
+  - 9.0
+  - 9.83
+  emotion: tension
+  status: keeper
+  keeper_clip: S05_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: His pupils widen, sparks on his cheek
+  transition_out: hard_cut
+  scene: frozen lake
+- id: S06
+  beat: He runs across the ice to her
+  time:
+  - 9.83
+  - 11.33
+  emotion: urgency
+  status: keeper
+  keeper_clip: S06_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: He runs across the ice to her
+  transition_out: hard_cut
+  scene: frozen lake
+- id: S07
+  beat: He catches her wrist, red thread joins them (the peak)
+  time:
+  - 11.33
+  - 13.75
+  emotion: peak
+  status: keeper
+  keeper_clip: S07_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: He catches her wrist, red thread joins them (the peak)
+  transition_out: hard_cut
+  scene: frozen lake
+  story_peak: true
+- id: S08
+  beat: He pulls her up into his arms
+  time:
+  - 13.75
+  - 16.04
+  emotion: release
+  status: keeper
+  keeper_clip: S08_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: He pulls her up into his arms
+  transition_out: hard_cut
+  scene: frozen lake
+- id: S09
+  beat: Their faces close, breath between them
+  time:
+  - 16.04
+  - 17.34
+  emotion: tenderness
+  status: keeper
+  keeper_clip: S09_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: Their faces close, breath between them
+  transition_out: hard_cut
+  scene: frozen lake
+- id: S10
+  beat: The shard wall arrives
+  time:
+  - 17.34
+  - 18.96
+  emotion: thrill
+  status: keeper
+  keeper_clip: S10_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: The shard wall arrives
+  transition_out: hard_cut
+  scene: frozen lake
+- id: S11
+  beat: His blue flame and shield hold the shards off
+  time:
+  - 18.96
+  - 21.59
+  emotion: power
+  status: keeper
+  keeper_clip: S11_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: His blue flame and shield hold the shards off
+  transition_out: hard_cut
+  scene: frozen lake
+- id: S12
+  beat: Two silhouettes in the glow, storm quiets
+  time:
+  - 21.59
+  - 23.09
+  emotion: wonder
+  status: keeper
+  keeper_clip: S12_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: Two silhouettes in the glow, storm quiets
+  transition_out: hard_cut
+  scene: frozen lake
+- id: S13
+  beat: They hold each other, final image
+  time:
+  - 23.09
+  - 25.21
+  emotion: certainty
+  status: keeper
+  keeper_clip: S13_v1_inbox.mp4
+  set: frozen aurora lake, broken ice, storm wall
+  sfx: none (song added in the edit)
+  tier: C
+  video_model: seedance_dreamina
+  subject_action: They hold each other, final image
+  transition_out: hard_cut
+  scene: frozen lake
