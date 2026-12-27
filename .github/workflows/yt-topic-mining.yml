@@ -1,17 +1,16 @@
 name: YouTube 短剧 topic mining
 
-# Weekly, plus manual. Mines new comments on top AI 短剧 and 古风/仙侠 videos, keeps the
-# wants that fit the lane, and writes report.json (see pipeline/research/topic-mining/README.md).
+# Every other day, plus manual (live since Dec 26 2026). See pipeline/research/topic-mining-next/README.md.
 # Public repo: only report.json goes to a 14-day artifact and is never committed.
 # The job summary shows numbers and cost only.
 on:
   schedule:
-    - cron: "0 13 * * 1"   # Mondays 13:00 UTC (8 AM New York in winter)
+    - cron: "0 13 */2 * *"   # odd days of the month, 13:00 UTC. mine.previous_run() assumes this rule: change both together
   workflow_dispatch:
     inputs:
       window_days:
-        description: "How many days of new comments to read"
-        default: "7"
+        description: "Days of new comments to read. Empty: exactly the days since the last scheduled run"
+        default: ""
 
 permissions:
   contents: read
@@ -33,9 +32,9 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          WINDOW_DAYS: ${{ github.event.inputs.window_days || '7' }}
+          WINDOW_DAYS: ${{ github.event.inputs.window_days }}
           OUT_DIR: topic-mining-out
-        run: python3 pipeline/research/topic-mining/mine.py
+        run: python3 pipeline/research/topic-mining-next/mine.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
