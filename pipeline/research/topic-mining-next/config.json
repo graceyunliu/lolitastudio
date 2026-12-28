@@ -131,5 +131,108 @@
  "audience_per_video": {
   "most_liked": 40,
   "newest": 10
- }
+ },
+ "watch": [
+  {
+   "name": "Film Drawer",
+   "id": "UCxOcx_uXIaOKXBeXVN1FnZQ"
+  },
+  {
+   "name": "The Romance Corner",
+   "id": "UCBlaPmJRpg3MqntRm5Y8gIg"
+  },
+  {
+   "name": "One Heart Studio AI",
+   "id": "UC8S11FpNjabwPzkE2IFJJsQ"
+  },
+  {
+   "name": "Superstition Atlas",
+   "id": "UCT_TNSGq8Sz9GAc-Y8vjwGA"
+  },
+  {
+   "name": "Fae Fantasy Studio",
+   "id": "UCGnotK1Nip_hIzMNbJf2qBg"
+  },
+  {
+   "name": "FAE REALM TALES",
+   "id": "UC__P9z6NgHLNlsq-tKY-rAQ"
+  },
+  {
+   "name": "Shadowbloom Chronicles",
+   "id": "UCzPpc4_Xxo4Ch2cOwlJVKow"
+  },
+  {
+   "name": "Fae World Ai Studio",
+   "id": "UCBJTdlyGndWXh4kz6wa1GVA"
+  },
+  {
+   "name": "AI Fantasy Drama",
+   "id": "UCMGiZcQkQmB33yydi2Dv5dQ"
+  },
+  {
+   "name": "Nam AI",
+   "id": "UC2I00r5T3SYm7AcB_8n4Rcw"
+  },
+  {
+   "name": "DRAEVORY FILMS",
+   "id": "UCL7x-uraux5ojN1BjzmIY_Q"
+  },
+  {
+   "name": "AI Love Stories",
+   "id": "UCyw02wRjooTr7h252drToFQ"
+  },
+  {
+   "name": "Cinevor AI",
+   "id": "UC0J-gsO0R9jntuWeVUypBcQ"
+  },
+  {
+   "name": "Lunveil Romance Fantasy",
+   "handle": "LunveilRomance"
+  },
+  {
+   "name": "Forbidden Fae Love",
+   "handle": "Forbidden_Fae_Love"
+  },
+  {
+   "name": "Unreal Hearts",
+   "handle": "UnrealHearts"
+  },
+  {
+   "name": "Velvet Romance",
+   "handle": "aiVelvetRomance"
+  },
+  {
+   "name": "Luna AI Cinema",
+   "handle": "LunaAICinema"
+  },
+  {
+   "name": "Sia Velinska",
+   "handle": "SiaVelinska"
+  },
+  {
+   "name": "AlexNazarov_ai",
+   "handle": "AlexNazarov_ai"
+  },
+  {
+   "name": "NeoAI Cinema",
+   "handle": "NeoAICinema"
+  },
+  {
+   "name": "The Firelords Saga",
+   "handle": "TheFirelordsSaga"
+  },
+  {
+   "name": "Fantasy World AI",
+   "handle": "FantasyWorldAI"
+  },
+  {
+   "name": "Secret Hearts Studio",
+   "handle": "SecretHeartsStudio"
+  },
+  {
+   "name": "Whisper of Romantic",
+   "handle": "WhisperofRomantic"
+  }
+ ],
+ "watch_uploads": 15
 }

@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 CFG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 OUT_DIR = Path(os.environ.get("OUT_DIR", "topic-mining-out"))
 WINDOW_DAYS = int(os.environ.get("WINDOW_DAYS") or 0)      # 0: exactly the days since the last scheduled run
+WATCH_ONLY = bool(os.environ.get("WATCH_ONLY"))              # test: read the watch list, no comments, no model
 MODEL = "claude-sonnet-5-5"
 RATES = {"input_tokens": 2.0, "output_tokens": 10.0,            # USD per million tokens, Sonnet 5.5
          "cache_creation_input_tokens": 2.5, "cache_read_input_tokens": 0.10}
@@ -140,6 +141,36 @@ def rising():
     for g in dict.fromkeys(t["group"] for t in CFG["trend_searches"]):
         best += [x for x in out if x["group"] == g][:6]
     return best
+
+
+def watchlist():
+    """AI-made channels like hers (config "watch"): each one's latest uploads with YouTube's own numbers, unchanged.
+    No score, ratio or average on purpose: YouTube's API policy (III.E.4.h) bars metrics calculated from its data unless
+    Google has accepted an analytics amendment. Costs 3 units a channel, no model."""
+    out, missing, last_run = [], [], previous_run(datetime.date.today())
+    for w in CFG.get("watch", []):
+        who = {"id": w["id"]} if "id" in w else {"forHandle": "@" + w["handle"]}
+        got = yt("channels", 1, part="snippet,statistics", **who).get("items") or []
+        if not got:
+            missing.append(w["name"])
+            continue
+        ch, st = got[0], got[0].get("statistics", {})
+        r = yt("playlistItems", 1, part="contentDetails", playlistId="UU" + ch["id"][2:], maxResults=CFG["watch_uploads"])
+        ids = [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+        vids = yt("videos", 1, part="snippet,statistics,contentDetails", id=",".join(ids)).get("items", []) if ids else []
+        rows = []
+        for v in vids:
+            s = v.get("statistics", {})
+            rows.append({"title": HANDLE.sub("", v["snippet"]["title"])[:120].strip(), "url": "https://www.youtube.com/watch?v=" + v["id"],
+                         "published": v["snippet"]["publishedAt"][:10], "duration": v["contentDetails"].get("duration", ""),
+                         "views": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)), "comments": int(s.get("commentCount", 0)),
+                         "new": v["snippet"]["publishedAt"][:10] >= last_run.isoformat()})
+        rows.sort(key=lambda x: x["published"], reverse=True)
+        row = {"name": ch["snippet"]["title"], "id": ch["id"], "subscribers": int(st.get("subscriberCount", 0)), "videos": rows}
+        if WATCH_ONLY:
+            row.update(listed_as=w["name"], about=ch["snippet"].get("description", "")[:300], country=ch["snippet"].get("country"))
+        out.append(row)
+    return out, missing
 
 
 def read_comments(video, since):
@@ -399,6 +430,15 @@ def main():
         return since <= r["date"] < until
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    try:                                 # an extra: it must never cost her the comment report
+        watch, watch_missing = watchlist()
+    except Exception as e:
+        print(f"watch list failed: {type(e).__name__}", file=sys.stderr)
+        watch, watch_missing = [], ["all: " + type(e).__name__]
+    if WATCH_ONLY:
+        (OUT_DIR / "report.json").write_text(json.dumps({"watch": watch, "watch_missing": watch_missing}, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"Watch list only: {len(watch)} channels, {len(watch_missing)} missing, {units} YouTube units.")
+        return
 
     aud_since = (today - datetime.timedelta(days=int(os.environ.get("AUDIENCE_DAYS") or CFG["audience_days"]))).isoformat()
     videos = find_videos()
@@ -511,6 +551,8 @@ def main():
                 "stopped": stopped},
         "summary": plain(synth["summary"]) if synth else "",
         "rising": trends,
+        "watch": watch,
+        "watch_missing": watch_missing,
         "audience": audience,
         "moments": moments,
         "cant_make": cant,

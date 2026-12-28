@@ -11,6 +11,10 @@ on:
       window_days:
         description: "Days of new comments to read. Empty: exactly the days since the last scheduled run"
         default: ""
+      watch_only:
+        description: "Test: read only the AI channel watch list (no comments, no model cost)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,12 +37,13 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WINDOW_DAYS: ${{ github.event.inputs.window_days }}
+          WATCH_ONLY: ${{ github.event.inputs.watch_only == 'true' && '1' || '' }}
           OUT_DIR: topic-mining-out
         run: python3 pipeline/research/topic-mining-next/mine.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: topic-mining-${{ github.run_number }}
+          name: ${{ github.event.inputs.watch_only == 'true' && 'watch-test' || 'topic-mining' }}-${{ github.run_number }}
           path: topic-mining-out/report.json
           if-no-files-found: ignore
           retention-days: 14
