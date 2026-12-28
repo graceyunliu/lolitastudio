@@ -12,6 +12,10 @@ Edit channels, searches and word lists in `config.json`.
    `usable` means 3 comments on 2 videos. Words are counted by searching every comment read.
 4. **Rising.** Videos of the last 7 days by views per day.
 5. **Moments.** As before, from new comments only.
+6. **AI watch list** (Dec 28 2026). 15 channels making AI fantasy romance for English speakers, in `watch` in `config.json`: latest 15 uploads each,
+   with views, likes and comments exactly as YouTube returns them. No scores or averages: YouTube's API policy (III.E.4.h) bars metrics
+   calculated from its data unless Google accepts an analytics amendment. `new: true` means published since the last run.
+   Test it for free from the Actions tab with "watch_only". To add a channel give its `id`, `handle`, or one `video` id.
 
 ## Every other day, with nothing remembered
 
@@ -28,7 +32,7 @@ Hard stop per run: `cap_usd`. YouTube: about 1,000 units a run (9 searches at 10
 
 ## Report
 
-`report.json` keeps every old field, so Studio still reads it. New: `rising[]`, `audience`, `run.last_run`,
+`report.json` keeps every old field, so Studio still reads it. New: `rising[]`, `watch[]`, `watch_missing[]`, `audience`, `run.last_run`,
 `run.new_comments`, and `channel`, `group`, `list`, `languages` on each video. No commenter names; handles are cut from the text.
 The repo is public: never commit a report. Delete it within 30 days (YouTube API policy).
 
