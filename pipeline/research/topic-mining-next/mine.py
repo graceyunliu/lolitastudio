@@ -149,6 +149,9 @@ def watchlist():
     Google has accepted an analytics amendment. Costs 3 units a channel, no model."""
     out, missing, last_run = [], [], previous_run(datetime.date.today())
     for w in CFG.get("watch", []):
+        if "video" in w:                 # a candidate known only by one of its videos (used when choosing the list)
+            v = yt("videos", 1, part="snippet", id=w["video"]).get("items") or [{}]
+            w = {**w, "id": v[0].get("snippet", {}).get("channelId", "none")}
         who = {"id": w["id"]} if "id" in w else {"forHandle": "@" + w["handle"]}
         got = yt("channels", 1, part="snippet,statistics", **who).get("items") or []
         if not got:
